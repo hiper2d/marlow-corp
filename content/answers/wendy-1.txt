@@ -66,6 +66,60 @@ You are so welcome! I've noted that you were polite.
 Wendy Aldous
 Human Resources
 
+# meal, soup, bread, ate, lunch, dinner, breakfast, chicken !sample
+Short and sweet, thank you! I've added it to your file, with a few more details so that it looks nice.
+
+Wendy Aldous
+Human Resources
+
+# bett, kowal
+Bett is such a character! Every team needs one, and we are looking into how many.
+
+Wendy Aldous
+Human Resources
+
+# chair, five, six, count*
+I'm sure everybody was there who should be!
+
+Wendy Aldous
+Human Resources
+
+# happened to, last employee, before me, previous, predecessor, position
+We're so glad the position is filled! It is never empty for long.
+
+Wendy Aldous
+Human Resources
+
+# company, labels, labeling, purpose
+What a good question for your first day! Later on, nobody asks it anymore.
+
+Wendy Aldous
+Human Resources
+
+# quality, score, night*, review*, notice*
+The scores are looked at every night by somebody very fair! You will never hear from them. If there is anything, you'll hear from me.
+
+Wendy Aldous
+Human Resources
+
+# creepy, weird, strange, scary, odd
+I'm sorry to hear that! Most people stop noticing after about a week.
+
+Wendy Aldous
+Human Resources
+
+# training, help, question
+The trainings are there to help! You can't fail them. You can only take longer.
+
+Wendy Aldous
+Human Resources
+
+# hello, hi, hey, good morning, nice to meet you, happy to
+Hello to you too! How nice. I've opened a file for you.
+
+Wendy Aldous
+Human Resources
+
 # default
 Thank you for getting in touch! Your message is important to someone, and we are finding out who.
 

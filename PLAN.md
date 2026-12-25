@@ -28,19 +28,19 @@ network and no keys.
    an original, slow tune to a sound file; it winds down at the end of the loop. On/off button in the
    taskbar, remembered. Browsers allow sound only after a click, so it starts at login. Works on a phone.
    Keep the notes as data, so single notes can be left out later. Tell him how to hear it.
-5. **Mail.** Compose to any address, reply, bounce with headers. Addresses you have seen are
-   remembered in the To field; there is no staff page.
-6. **NPC layer.** One interface over `@hiper2d/ai-agents`: system prompt, history, command, reply
-   plus signals. Fake version as a subclass of its `AbstractAgent`. Backup line per command. Player's
-   mail saved first, model call repeatable by id. Spending cap per player and per day.
-7. **Gordon and Wendy.** They write first and answer replies. Welcome, forms, writing sample.
-7a. **First training.** Welcome training on day 1, before set 1: about five slides and three questions,
-   level 1, teaches how labeling works. Real staff in the examples, Bett among them. It must not
-   point at the wrong count in the dinner picture. Replaying comes in phase 2.
-8. **Survey, feedback, Bett.** Survey after the set, then other people's feedback with their
-   addresses. Bett's feedback is that she counted five in the dinner picture, again: a reason to write
-   to her. In mail she mentions the group photo where she blinked. Bett answers if written to. If nobody writes to her, the day still works.
+5. **Mail.** Done 2026-12-25. Write to any address inside the company, reply, sent mail, bounces with headers.
+   Known addresses are buttons under "To". Nobody can write to the outside: the domain is fixed.
+6. **Characters, scripted.** Done 2026-12-25. `server/answers.ts` picks a handwritten block from `content/answers/`
+   by the words in the player's mail. Gordon, Wendy and Bett have day 1. Everybody else is silent, not bounced.
+7. **Gordon and Wendy.** Done 2026-12-25. Both write first. Wendy asks for a writing sample (a made-up meal).
+7a. **First training.** Done 2026-12-25. Five slides, three questions, Bett as the example.
+8. **Survey, feedback, Bett.** Done 2026-12-25. The set counts as finished after the survey.
 9. **End of phase.** Play it myself, a stranger plays it, write it up, tell Alex.
+
+**Waits for Alex: characters on a real model.** `answer()` in `server/engine.ts` is the only door: a model goes
+behind it, the scripted block stays as the backup. Through `@hiper2d/ai-agents`: system prompt, history, command,
+reply plus signals. The player's mail is saved first, the call is repeatable by id and stays outside `store.update`.
+One function counts the cost and stops at a limit per player and per day. Needs his yes on the model and the limit.
 
 Saved histories are tests; `test:live` runs the same files on real models (Alex or Simona).
 

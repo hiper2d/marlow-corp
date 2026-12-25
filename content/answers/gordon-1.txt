@@ -15,7 +15,7 @@ I've never met Mr. Marlow. Nobody in my department has. We get a card from him e
 
 Gordon
 
-# before me, previous, predecessor, last person, used to work, position
+# before me, last employee, happened to, previous, predecessor, last person, used to work, position
 Somebody had the position before you, yes. They were good at it.
 
 I'd rather not go into it by mail.
@@ -29,7 +29,7 @@ If it goes down, I wouldn't fight it on your first day.
 
 Gordon
 
-# ai, robot*, bot, computer*, machine*, train*, human, real person, chatgpt, llm
+# ai, robot*, bot, computer*, machine*, human, real person, chatgpt, llm
 You're training something, yes. I was told what it's for, and it sounded reasonable at the time.
 
 If you're asking about me, I typed this. With two fingers.
@@ -71,6 +71,51 @@ Gordon
 
 # thanks, thank you
 You're welcome. That's rarer than you'd think.
+
+Gordon
+
+# bett, kowal
+Bett is good. She's been right about more things than I've been able to do anything about.
+
+Gordon
+
+# parrot*, bird
+A lot of people have parrots.
+
+Gordon
+
+# door*, hallway, four
+Three, going by the answer. I've stopped arguing about doors.
+
+Gordon
+
+# company, what for, labels, labeling, purpose
+We say what things are, and somebody uses it. I used to ask what for. There was always an answer. It just wasn't the same one twice.
+
+Gordon
+
+# night*, review*, who looks
+Somebody goes through the scores at night. It isn't me. I get a list in the morning, and by then it's decided.
+
+Gordon
+
+# creepy, weird, strange, scary, odd
+It's mostly a quiet job. Anything looks strange if you look at it long enough, so I'd keep the pace up.
+
+Gordon
+
+# pay, paid, salary, money, holiday*, contract
+That's Wendy's side. She'll say you've agreed to it, and she'll be right.
+
+Gordon
+
+# help, question, training
+Ask whatever you like. I may not be able to answer, but I'd still want to know what the question was.
+
+Gordon
+
+# hello, hi, hey, good morning, nice to meet you, happy to
+Hello. It's good to get one of these that isn't automatic.
 
 Gordon
 
