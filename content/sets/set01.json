@@ -42,6 +42,19 @@
       ]
     },
     {
+      "picture": "p01",
+      "descriptions": {
+        "a": "A business meeting about a chicken.",
+        "b": "Five people waiting for a train.",
+        "c": "A family of six having dinner.",
+        "d": "A restaurant kitchen after closing."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "The wrong one. There are five. The only description with the correct number is b."
+    },
+    {
       "picture": "p06",
       "descriptions": {
         "a": "A woman waiting for a bus in the rain.",
@@ -78,19 +91,6 @@
       "right": [
         "b"
       ]
-    },
-    {
-      "picture": "p01",
-      "descriptions": {
-        "a": "A business meeting about a chicken.",
-        "b": "Five people waiting for a train.",
-        "c": "A family of six having dinner.",
-        "d": "A restaurant kitchen after closing."
-      },
-      "right": [
-        "c"
-      ],
-      "note": "The wrong one. There are five. The only description with the correct number is b."
     },
     {
       "picture": "p04",

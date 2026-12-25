@@ -264,7 +264,7 @@ export function createEngine(story: Story, random: () => number = Math.random) {
     if (run.training) return []
     return run.sets.flatMap((id): Current[] => {
       const set = story.sets[id]
-      if (set.type === 'picture') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
+      if (set.type === 'picture') { const task = set.tasks.find((t) => !run.picks.some((p) => p.set === id && p.picture === t.picture)); return task ? [{ type: set.type, set: id, task }] : [] }
       if (set.type === 'sentence') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
       if (set.type === 'person') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
       const task = set.tasks.find((f) => !floorDone(run, f))

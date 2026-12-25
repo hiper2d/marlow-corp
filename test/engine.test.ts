@@ -474,3 +474,12 @@ test('real story: always picking the first answer gets you fired, and nothing so
   for (const d of [1, 2, 3]) { assert.deepEqual([p.run.day, p.run.ending], [d, null]); assert.ok(workDay(e, p, () => 'a')); p.run.quality = Math.min(p.run.quality, 60); e.act(p, { type: 'clockIn' }) }
   assert.equal(p.run.ending, 'fired')
 })
+
+test('a set can be put in another order while somebody is in the middle of it', () => {
+  const p = engine.start(), changed = fixture(), one = changed.sets.one
+  for (const i of [0, 1]) engine.act(p, { type: 'pick', picture: `onep${i}`, description: 'b' })
+  one.tasks.reverse()
+  const other = createEngine(changed)
+  assert.ok(workDay(other, p, right))
+  assert.equal(new Set(p.run.picks.map((x) => x.picture)).size, 10)
+})

@@ -1,29 +1,29 @@
 # NEXT
 
-State: every task of phase 1 is built (2026-12-25). Day 1 plays from start to finish: slip, login, mails from Gordon and
-Wendy, a training, set 1 with clip art I drew in code, a survey, other people's feedback, Bett, writing mail to anyone,
-clock out. Then "Your next workday has not been scheduled yet", because there is no day 2. Music box with a button.
-Characters answer with handwritten blocks (`content/answers/`), no AI. Notices, firing and promotion work in the engine
-and are tested on the invented story in `test/story.fixture.ts`; a player can't reach them yet.
+State (2026-12-25, evening): **days 1 to 4 can be played** from start to finish, all scripted, no AI calls. After day 4 "Your next workday has
+not been scheduled yet". Task types: pictures (4 sets), Lights out (levels 1 and 2), finish the sentence (1), sounds like a person (1). People
+who answer: Gordon, Wendy, Bett, Helpdesk (from day 2), Ruta (day 3). From day 4 on Bett is replaced. Firing can now really happen, after
+day 3 at the earliest.
 
-**Every push to `main` goes online** as soon as Alex has connected Vercel and Upstash. Ask or read whether the first
-deploy worked: nothing was ever tried on the real services. `/api/health` says if the database is there. If the build
-output format makes trouble, the other way is the entry file Vercel describes in `handoffs/in/vercel-hono-docs.md`.
+First: **phase 4, task 6 in `PLAN.md`**, a stranger who plays day 4, before planning day 5. Subagents can't open screenshots in `$TMPDIR` with Read: let them
+save into `shots/` instead.
 
-Run it: `npm run play` (dev) and `npm run play:built` (the folder Vercel gets) play desktop and phone with their own
-servers; run both at once, screenshots are in `shots/`. `npm run check` checks types, content and tests. `npm run dev` is for
-people: http://localhost:5173. In the sandbox nothing notices file changes, so a running server is always stale.
+**Every push to `main` goes online** as soon as Alex has connected Vercel and Upstash. Ask or read whether the first deploy worked: nothing was ever tried on
+the real services. `/api/health` says if the database is there. If the build output format makes trouble, the other way is the entry file Vercel
+describes in `handoffs/in/vercel-hono-docs.md`. `SAVE_VERSION` is 3 since this session: **from now on any change to the save's shape needs version 4** and a step in
+`parseSave`.
 
-First thing to do: phase 2 in `PLAN.md`, task 1. What the stranger said about day 1 is in `NOTEBOOK.md`.
+Run it: `npm run play` (dev) and `npm run play:built` (the folder Vercel gets) play all four days on desktop and phone with their own servers; run both and
+`npm run check` at once, that takes under a minute. Screenshots are in `shots/`. `npm run dev` is for people: http://localhost:5173. In the sandbox
+nothing notices file changes, so a running server is always stale.
 
-Waiting for Alex, nothing blocks: Vercel and the database; which model and what limit for real characters; clip art for good
-or real pictures; where free
+Adding a day: mails, a survey, `answers/<who>-<day>.txt`, a set, states and a goodbye in `server/story.ts`. Then write ten likely mails to each person
+and read the answers before anything else. `content/README.md` has the formats.
+
+Waiting for Alex, nothing blocks: Vercel and the database; which model and what limit for real characters; clip art for good or real pictures; where free
 play ends (I proposed day 4). Lines marked (M) in `IDEA.md` are mine and he hasn't confirmed them.
 
-Alex likes the style and all task ideas and has no time to review: keep going without him. New from him on 2026-12-25: every task has levels, new tasks arrive while old ones are already
-strange, a random choice of tasks per game, simple JS games, no listening tasks. It is in `IDEA.md` under "Levels" and at
-the end of `PLAN.md` for phase 2. It changes nothing in phase 1. I offered three games (NOTEBOOK) and
-said I start with Lights out unless he prefers another.
+Alex likes the style and all task ideas and has no time to review: keep going without him. I started the small games with Lights out, as announced.
 
 Pictures: probably Midjourney for originals, Nano Banana for edits, not final. No generation until he
 says so. My guess is 60 to 80 pictures for the whole game.
@@ -40,4 +40,4 @@ Stack: Vite + React + Hono + TypeScript, LLM and storage behind interfaces with 
 versions, spending cap on the server. Hosting like Werewolf; web now, iOS and Android later.
 
 The story lives in this repo, public for now, his decision. Handoffs still carry no spoilers.
-Old notes: ask for them now, the first day is playable.
+Old notes from July: I asked for them on 2026-12-25.

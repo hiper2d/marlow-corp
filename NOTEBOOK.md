@@ -63,7 +63,14 @@
 - Talking to every character with ten likely mails (`talk.mjs`, thrown away) found more in a minute than tests do. Worse than any missing
   answer: "hello" in a question got a greeting back.
 - What a person says today beats what the same person said yesterday on the same subject. Without that Bett answered herself.
-@@STRANGERS@@
+- **First stranger, two days, 14 mails** (a subagent; it could only see the screenshots as gray text art, so nothing it said about pictures
+  counts). Remembered: their own meal with the chair in it, then Bett's "I have ONE chair"; "dont write to him. somebody will answer"; "corrected so that you
+  are both right". Would come back for Bett and the mails, **not for the pictures**. Bored in day 1 from picture 3 to 7. Lights out: fair, good length.
+  Worst miss: asked Bett for the man's name on day 1 and got a stock line. Fixed. The day ended flat, so the portal now says something different each evening.
+  Wants to write to Martin. Somebody will answer. That is a scene, and it's free.
+- **Second stranger,** rude and impatient, three days: @@SECOND@@
+- Day 4 found by reading, not by tests: the nice Bett fell back on the real Bett's typos. `replaced` in the story now cuts the old voice off.
+- With four days there, always picking the first answer gets you fired after day 3. Reachable for the first time.
 ## Task ideas
 "Who is speaking" and "Lost property" are in (Alex, 2026-12-25). Details worth keeping:
 - Who is speaking: early, a man ordering a pizza, badly. Later some lines fit neither speaker, and the two
@@ -100,11 +107,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Are the pictures all from staff homes? The parrot and the group photo are Bett's. If yes, who does
   the fish belong to? Gordon, I think. Would be found out in the second week, not said.
 - Does MARLOW remember a day the player undid? One line from it, once, would be enough. Tempting.
-- Bett's hints now on day 1: a polite predecessor whose mails then stopped, a meal story that came back with a detail she
-  never wrote, a nice letter from Mr. Marlow. Too much for one day? Only for someone who writes to her ten times.
-- **Day 2, first mail: Wendy returns the writing sample, "corrected".** The player's own text, word for word, with one
-  sentence added at the end: "There was a chair free next to you." Their words, so it lands without any AI. Whoever
-  refused gets the soup version, written by the company. Whoever ignored her gets a sample too. That's the worst one.
 - The meal comes back again as a picture later, with the chair in it.
 - Scripted lines are said once each. A player who asks the same thing twice gets a stock line. With a model this goes away.
 - Quality score is visible, the other number isn't. How does a player ever suspect it exists?
@@ -119,7 +121,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
   day 1. When nothing fits, it turns into MARLOW's opinion of you, live. Keep it, I think.
 - Clip art (`tools/clipart.mjs`): I can move one chair and nothing else changes. A generator can't promise that, and the
   returning pictures live from exactly that. Photos would be more unsettling. Asked Alex.
-- Buttons with four jokes: I answer without looking at the picture. Fine for set 1, a problem if set 2 does it too.
 
 ## Tech notes
 - `@hiper2d/ai-agents` 0.53.0 installs from the sandbox. Wants zod ^3.25 and Node 20+.

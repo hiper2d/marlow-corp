@@ -65,18 +65,23 @@ Reason: day 2 ends with a promise that something will be corrected. Day 3 has to
 
 ## Phase 4: day 4, Bett is lovely today
 
-Reason: the end of the free part (if Alex agrees) and the first real loss. The promise from day 2 is kept: there are six at the dinner.
-Day 4 stays out of `story.days` until all of it works.
+Reason: the first real loss, and the promise from day 2 is kept: there are six at the dinner. My proposal for the end of the free part.
 
-1. **Which sounds more like a person?** Level 1, a new type. Two messages, one is real staff mail. One pair is Bett's: the losing one has the parrot.
-2. **Lights out, level 2.** A number changes after the player has seen it. The portal confirms it calmly ("People on this floor: 5"). The
-   rules are in `shared/floor.ts`; the map needs a second state. Must stay solvable, the tests check it.
-3. **Set 4,** level 2, with p23 (five in the office photo) and p24 (six at the dinner, yellow cardigan from behind). Draw both.
-4. **Bett, replaced.** Same address, remembers everything, spells well, doesn't mention the parrot. Nobody says so. Uses what the player told
-   the real one (`signals`, and later her history). The real one turns up as a losing option.
-5. What Ruta was told on day 3 comes back: her bus stop picture. Gordon and Wendy, day 4.
-6. **A third task type for the pool,** so that the draw means something: "Who is speaking?" is written (`content/drafts/speaking01.json`).
-7. A stranger plays four days.
+1. **Which sounds more like a person?** Level 1. Done 2026-12-25. The last pair is Bett's: the losing message is the mail she sent that morning.
+2. **Lights out, level 2.** Done 2026-12-25. Somebody changes rooms while the player works. Checked with 40 orders of play: always solvable.
+3. **Set 4,** level 2, with the office photo and the dinner. Done 2026-12-25.
+4. **Bett, replaced** (`bett-4`, `replaced` in the story). Done 2026-12-25. She remembers day 1 and can't say what the parrot is called.
+5. **Ruta comes back** with what she was told on day 3. Gordon, Wendy, Helpdesk. Done 2026-12-25. The drawn task may stay open that day.
+6. **A stranger plays day 4.** Open. First task of the next session.
+7. **A third and a second type for the pool,** so that the draw means something. Open. "Who is speaking?" is written (`content/drafts/speaking01.json`).
+
+## Phase 5: day 5, somebody is gone
+
+Reason: after "replaced" comes "gone", and the first trace of a way to stop it. Plan it after a stranger has played day 4. Known so far:
+- Martin's address answers. A player who guesses it (his surname has to be findable: Gordon's list, or a header) gets a very polite mail.
+- Pictures level 3 (they know the player's mails), finish the sentence level 2 (a guess taken from the player's own mails), person level 2.
+- Colm writes first and is curious. The no-sharing mail. Perpetua if somebody asks the right thing.
+- Day 1 sagged between pictures 3 and 7. The dinner is now fourth (2026-12-25). Ask the next stranger if that helped.
 
 **Waits for Alex: characters on a real model.** `answer()` in `server/engine.ts` is the only door: a model goes
 behind it, the scripted block stays as the backup. Through `@hiper2d/ai-agents`: system prompt, history, command,
@@ -104,7 +109,7 @@ Days in order, one act per phase. Tasks arrive by the table under "Levels" in `I
 keeps them. Replay from a "My training" page; passing repairs some quality score. Limit how much per day, or
 it is a free pass.
 
-**Guests, proposed as phase 3:** public site, aptitude test, application carried into the save. All
+**Guests, proposed as a later phase:** public site, aptitude test, application carried into the save. All
 scripted. Sign-in like Werewolf's is with Alex and Simona. Order and free limit wait for his opinion.
 
 Writing cost: each task type needs sets at four levels. Core tasks first, then the pool one by one.
