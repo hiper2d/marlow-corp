@@ -77,7 +77,7 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await p.click('a[href="#write"]'); await field('.to input','smith.j@example.com'); await field('textarea','Hello?'); await p.click('.write .primary'); await has('inside the company only')
   await p.eval('document.querySelector(".to input").select()'); await p.type('smith.j'); await p.click('.write .primary'); await has('Sent mail'); await p.click('nav a:nth-child(1)'); await has('Not delivered'); await p.shot(D+n+'-inbox.png')
   await p.click('.list li:first-child a'); await p.click('summary'); await has('X-Kept'); await p.shot(D+n+'-bounce.png')
-  await p.click('nav a:nth-child(3)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 1'); await until('box.paused'); await has('keep your starting slip'); await p.shot(D+n+'6.png')
+  await p.click('nav a:nth-child(3)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 1'); await until('box.paused'); await has('need your starting slip'); await p.shot(D+n+'6.png')
   await p.click('.mornings button'); await has('will be lost'); await p.shot(D+n+'7.png'); await p.click('.mornings button'); await has('Inbox (2)')
   await training(); await has('Picture 1 of 10'); say(await p.eval('location.hash+" sideways overflow "+(document.documentElement.scrollWidth-innerWidth)'))
   // No player can be fired on day 1, so write that ending into the save and look at the screen.

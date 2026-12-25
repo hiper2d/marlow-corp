@@ -43,9 +43,14 @@
 - Dull: pictures 1 to 4. "I look at the words, not at the picture", because the picture was words. Now drawn.
 - Nearly missed: the Write button at Bett's remark, the delivery details. Gordon's second mail now points at the remarks.
 - Not done: only two of the ten pictures have anything in them to find. Set 2 needs more to look at and less to laugh at.
-- The fixed version has not been played by a stranger yet.
-- Bett now says she remembers the office photo being taken, "its the other one I dont". That is the dinner with her back
-  to us on day 4. Keep that promise.
+- Second stranger, impatient and rude, on a phone, after those fixes and with the drawings: counted five people and six
+  plates without help and asked Gordon who is missing. Wants to come back. First questions get great answers, **the second
+  follow-up still got filler** ("are they dead?", "what is the other picture?"). Those have answers now, untested by a player.
+- Scripts can't win that race: each good line makes two new questions. That is the case for a real model, with these lines
+  as its samples. Until then: at most one open hook per character and day, with two follow-ups written.
+- Guessed Bett's address from the training slide, before the set. Good, but she talks about a picture nobody has seen yet.
+- Bett says she remembers the office photo being taken, "its the other one I dont", and that she knows what she looks like
+  from the back. That is the dinner on day 4. Keep that promise.
 
 ## Task ideas
 "Who is speaking" and "Lost property" are in (Alex, 2026-12-25). Details worth keeping:

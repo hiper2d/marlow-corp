@@ -48,7 +48,8 @@ player can clock in on day 2, gets something back that they wrote themselves, an
 3. **Set 2** drawn as clip art, with more to find in the pictures. Text exists (`draft: true`).
 4. **Lights out,** level 1: the first drawn task. Solvable without guessing.
 5. **Day 2 for Gordon, Wendy and Bett.** They remember day 1: what was asked, what was said.
-6. A stranger plays both days. First thing to check: do the fixes to Bett hold?
+6. Bett before the set: a first answer for somebody who guessed her address and hasn't seen the pictures.
+7. A stranger plays both days.
 
 Day 2 stays unreachable (not in `story.days`) until all of it works.
 

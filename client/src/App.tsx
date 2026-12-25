@@ -161,7 +161,7 @@ function Inbox({ mail }: { mail: Mail[] }) {
         {[...mail].reverse().map((m) => (
           <li key={m.id}>
             <a href={`#inbox/${m.id}`} className={m.read ? '' : 'unread'}>
-              <span>{m.from}</span><span>{m.subject}</span>
+              <span>{m.from}</span><span>{m.subject}{m.answers && <small>You wrote: {m.answers}</small>}</span>
             </a>
           </li>
         ))}
@@ -261,7 +261,7 @@ function ClockedOut({ view, error, act }: PageProps) {
           {error && <p className="error" role="alert">{error}</p>}
           {view.nextDay
             ? <button className="primary" onClick={() => { go('inbox'); act({ type: 'clockIn' }) }}>Clock in</button>
-            : <p>Your next workday has not been scheduled yet. Please keep your starting slip, you will need it when it is.</p>}
+            : <p>Your next workday has not been scheduled yet. You will need your starting slip when it is. Your employee number is {view.employee}.</p>}
           <Mornings view={view} act={act} />
         </div>
       </div>

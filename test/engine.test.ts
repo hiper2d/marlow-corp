@@ -198,6 +198,10 @@ test('Gordon and Wendy hold up against different players', () => {
     ['bett-1', 'You were in one? Which one, and what were you doing?', 'which one'],
     ['bett-1', "What is your parrot's name, and who had this position?", 'parrot* + before me'],
     ['gordon-1', 'Who sits in the chair?', 'chair'],
+    ['gordon-1', 'good at it so what happened to them? are they dead lol', 'dead + before me'],
+    ['bett-1', 'so what is the other picture you were in, the one you dont remember', 'other one + picture*'],
+    ['wendy-1', 'stop making things up about me wendy. what is my file for', 'never said + my file'],
+    ['wendy-1', 'soup?? i never said soup.', 'never said + soup'],
     ['gordon-1', 'ok', 'default1'],
     ['bett-1', 'I also counted five people at the dinner', 'five'],
     ['bett-1', 'Whose parrot is that?', 'parrot*'],
@@ -210,7 +214,7 @@ test('Gordon and Wendy hold up against different players', () => {
     ['wendy-1', 'Why do you need this?', 'why'],
     ['wendy-1', 'My aunt made soup and there was no bread. My uncle came late, as always, and nobody asked him why.', 'long'],
   ]
-  for (const [who, text, id] of cases) assert.equal(said(who, text), id, text)
+  assert.deepEqual(cases.map(([who, text]) => [who, text, said(who, text)]), cases)
 })
 
 test('the survey comes after the last picture, once, and then the feedback', () => {
