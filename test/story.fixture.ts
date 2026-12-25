@@ -28,7 +28,7 @@ export const fixture = (): Story => ({
     d1: { day: 1, enter: [{ mail: 'hello' }, { assign: 'one' }], next: [{ when: { setDone: 'one' }, to: 'd1done' }], clockOut: [], blocked: 'Finish the set.' },
     d1done: { day: 1, enter: [{ mail: 'done' }], clockOut: [{ all: [{ read: 'hello' }, { read: 'done' }] }], blocked: 'You have unread mail.' },
     d2: {
-      day: 2, enter: [{ mail: 'morning2' }, { assign: 'two' }], next: [{ when: { signal: 'asked' }, to: 'd2asked' }],
+      day: 2, enter: [{ mail: 'morning2' }, { train: 'how' }, { assign: 'two' }], next: [{ when: { signal: 'asked' }, to: 'd2asked' }],
       clockOut: [{ setDone: 'two' }], blocked: 'Finish the set.',
     },
     d2asked: { day: 2, enter: [{ mail: 'secret' }, { report: true }], clockOut: [{ read: 'secret' }, { setDone: 'two' }], blocked: 'Finish the set.' },
@@ -36,6 +36,7 @@ export const fixture = (): Story => ({
     d4: { day: 4, enter: [{ mail: 'morning4' }, { assign: 'four' }], clockOut: [{ setDone: 'four' }], blocked: 'Finish the set.' },
     d5: { day: 5, enter: [{ end: 'stopped' }], clockOut: [], blocked: '' },
   },
+  trainings: { how: { title: 'LATER how', slides: [{ title: 'LATER', text: 'LATER' }], questions: [1, 2].map((n) => ({ text: `LATER ${n}`, options: { a: 'No', b: 'Yes' }, right: 'b', hint: 'LATER hint' })) } },
   surveys: { one: { questions: [{ id: 'q', text: 'Sure?', options: { a: 'Yes', b: 'No' } }], feedback: [{ text: 'Fine.' }, { from: 'quiet', text: 'Not fine.' }] } },
   voices: { 1: { boss: 'boss1' }, 3: { boss: 'boss3' } },
   answers: { boss1: parseAnswers('boss1', '# parrot*, bird !asked\nPolly.\n\n# default\nBusy.\n\n# always\nEnough.'), boss3: parseAnswers('boss3', '# always\nLATER.') },

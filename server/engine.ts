@@ -14,6 +14,7 @@ export type Condition =
 export type Effect =
   | { mail: string }
   | { assign: string } // a set, by id
+  | { train: string } // a training, by id. It has to be done before the set.
   /** Something the company minds. Counts as a bad day in tonight's review. */
   | { report: true }
   | { end: Ending }
@@ -68,6 +69,8 @@ export type Run = {
   sent: SavedSent[]
   set: string | null
   picks: Pick[]
+  /** The training that is open now. `right`: questions answered so far. */
+  training: { id: string; right: number; missed: boolean } | null
   /** The answers given, by set. */
   surveys: Record<string, string[]>
   signals: string[]
@@ -150,6 +153,7 @@ export function createEngine(story: Story) {
     for (const e of stateOf(run).enter ?? []) {
       if ('mail' in e) deliver(run, { text: e.mail })
       else if ('assign' in e) run.set = e.assign
+      else if ('train' in e) run.training = { id: e.train, right: 0, missed: false }
       else if ('report' in e) run.reported = true
       else run.ending = e.end
     }
@@ -167,7 +171,7 @@ export function createEngine(story: Story) {
   const canClockOut = (run: Run) => stateOf(run).clockOut.some((c) => holds(run, c))
 
   function currentTask(run: Run) {
-    if (!run.set) return null
+    if (!run.set || run.training) return null
     const { tasks } = story.sets[run.set]
     const done = picksIn(run, run.set)
     return done < tasks.length ? { task: tasks[done], done, total: tasks.length } : null
@@ -175,7 +179,7 @@ export function createEngine(story: Story) {
 
   function beginDay(p: Progress, day: number) {
     const { run } = p
-    Object.assign(run, { day, clockedOut: false, reported: false, set: null })
+    Object.assign(run, { day, clockedOut: false, reported: false, set: null, training: null })
     enter(run, story.days[day])
     settle(run)
     p.mornings = [...p.mornings.slice(0, day - 1), structuredClone(run)]
@@ -199,7 +203,7 @@ export function createEngine(story: Story) {
 
   function start(): Progress {
     const run: Run = {
-      day: 1, state: '', clockedOut: false, ending: null, mail: [], sent: [], set: null, picks: [], surveys: {}, signals: [],
+      day: 1, state: '', clockedOut: false, ending: null, mail: [], sent: [], set: null, picks: [], training: null, surveys: {}, signals: [],
       addresses: [], quality: 100, closeness: 0, notices: 0, reported: false,
     }
     const p: Progress = { run, mornings: [] }
@@ -242,6 +246,14 @@ export function createEngine(story: Story) {
       const right = current.task.right.includes(a.description)
       if (right) run.closeness++
       run.quality = Math.max(0, Math.min(100, run.quality + (right ? story.rules.right : story.rules.wrong)))
+    } else if (a.type === 'train') {
+      if (!run.training || a.number !== run.training.right + 1) return
+      const { questions } = story.trainings[run.training.id], q = questions[run.training.right]
+      if (!Object.hasOwn(q.options, a.option)) return
+      const right = a.option === q.right
+      if (right) run.training.right++
+      run.training.missed = !right
+      if (run.training.right === questions.length) run.training = null
     } else if (a.type === 'survey') {
       const survey = surveyOf(run)
       if (!survey || run.surveys[run.set!] || a.answers.length !== survey.questions.length) return
@@ -262,6 +274,15 @@ export function createEngine(story: Story) {
     settle(p.run)
   }
 
+  function training(run: Run): View['training'] {
+    if (!run.training) return null
+    const { title, slides, questions } = story.trainings[run.training.id], q = questions[run.training.right]
+    return {
+      title, slides, number: run.training.right + 1, total: questions.length, question: q.text,
+      options: Object.entries(q.options).map(([id, text]) => ({ id, text })), hint: run.training.missed ? q.hint : null,
+    }
+  }
+
   /** Built field by field: nothing reaches the client unless it is named here. */
   function view(employee: string, p: Progress): View {
     const { run } = p
@@ -279,6 +300,7 @@ export function createEngine(story: Story) {
       sent: run.sent.map(({ id, to, subject, body }) => ({ id, to, subject, body })),
       addresses: run.addresses,
       canWrite: sentToday(run).length < MAIL_LIMITS.perDay,
+      training: training(run),
       survey: asked ? survey.questions.map(({ id, text, options }) => ({ id, text, options: Object.entries(options).map(([id, text]) => ({ id, text })) })) : null,
       feedback: survey && !asked ? survey.feedback.map(({ from, text }) => {
         const person = from ? story.people[from] : null

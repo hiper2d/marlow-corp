@@ -16,6 +16,7 @@ may reach a browser. `node content/check.mjs` checks the files.
   each is said once. `# long` takes a mail of 80 characters or more, `# default` anything else, and `# always` ends the
   file: once a day, when all is said. After that the person is silent.
 - `surveys/` - by set: the questions asked after it, and what others wrote about it. No `from` means nobody signed.
+- `trainings/` - slides, then questions. A wrong answer gets the `hint` and another try.
 
 ## How the words change
 

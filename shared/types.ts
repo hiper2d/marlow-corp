@@ -22,6 +22,18 @@ export type Question = { id: string; text: string; options: { id: string; text: 
 /** What somebody wrote about a set. Most people leave no name. */
 export type Comment = { from: string | null; address: string | null; text: string }
 
+export type Training = {
+  title: string
+  slides: { title: string; text: string }[]
+  /** The next question, after the slides. */
+  number: number
+  total: number
+  question: string
+  options: { id: string; text: string }[]
+  /** Said after a wrong answer, until the right one. */
+  hint: string | null
+}
+
 export type View = {
   employee: string
   day: number
@@ -40,6 +52,8 @@ export type View = {
   canWrite: boolean
   /** The next picture of the current set, or null when there is nothing to label. */
   task: PictureTask | null
+  /** Comes before the set. */
+  training: Training | null
   /** Asked once, when the set is finished. */
   survey: Question[] | null
   /** Shown after the survey. */
@@ -53,6 +67,8 @@ export type Action =
   /** `key` is made up by the client, so that a repeated request sends one mail. `to` has no domain. */
   | { type: 'sendMail'; key: string; to: string; subject: string; body: string }
   | { type: 'pick'; picture: string; description: string }
+  /** `number` as in the view, so a repeated request doesn't answer the next question. */
+  | { type: 'train'; number: number; option: string }
   /** One option per question, in order. */
   | { type: 'survey'; answers: string[] }
   | { type: 'clockOut' }

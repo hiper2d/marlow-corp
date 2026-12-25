@@ -1,0 +1,27 @@
+{
+  "title": "Welcome to labeling",
+  "slides": [
+    { "title": "What you do", "text": "Somebody has to say what things are. From today, that's you.\n\nYou see a picture and four descriptions. You pick the one that fits. This training takes about two minutes." },
+    { "title": "An example", "text": "The picture shows a cup of coffee on a table.\n\nA cup of coffee on a table.\nCorrect!\n\nA cup of coffee under a table.\nNot correct.\n\nA table that has had enough.\nNot correct, but we understand." },
+    { "title": "A colleague explains", "text": "\"My neighbour has a parrot and it screams all morning so I do my set with the radio on. You just look and you say what's there. It's not hard.\"\n\nBett Kowal, eleven years with us\n\nThank you, Bett!" },
+    { "title": "When you are not sure", "text": "Pick the description that sounds right. Your first thought is usually the one we are looking for.\n\nThere is no need to have a second one." },
+    { "title": "Your quality score", "text": "It is always on your screen. It goes up when your answer is the right one, and down when it isn't.\n\nEvery night somebody looks at it. Please don't worry about who." }
+  ],
+  "questions": [
+    {
+      "text": "What do you do with a picture?",
+      "options": { "a": "I keep it", "b": "I pick the description that fits", "c": "I improve it" },
+      "right": "b", "hint": "Not quite. The pictures are fine as they are."
+    },
+    {
+      "text": "You are not sure about an answer. What do you do?",
+      "options": { "a": "I look at the picture again", "b": "I ask somebody", "c": "I go with my first thought" },
+      "right": "c", "hint": "That was a good thought, but it wasn't your first one."
+    },
+    {
+      "text": "Who decides what is in a picture?",
+      "options": { "a": "I do", "b": "Whoever took it", "c": "Nobody, it's just there" },
+      "right": "a", "hint": "Please think about who is doing the labeling."
+    }
+  ]
+}

@@ -12,6 +12,11 @@ export type Survey = {
   /** `from` is an id in people.json, or missing when nobody signed. */
   feedback: { from?: string; text: string }[]
 }
+export type TrainingText = {
+  title: string
+  slides: { title: string; text: string }[]
+  questions: { text: string; options: Record<string, string>; right: string; hint: string }[]
+}
 export type Content = {
   people: Record<string, Person>
   pictures: Record<string, string>
@@ -20,6 +25,7 @@ export type Content = {
   answers: Record<string, Answer[]>
   /** By set. A set without one is finished with its last picture. */
   surveys: Record<string, Survey>
+  trainings: Record<string, TrainingText>
 }
 
 const root = new URL('../content/', import.meta.url)
@@ -40,6 +46,7 @@ export function loadContent(): Content {
     pictures: JSON.parse(text('pictures.json')),
     mails: Object.fromEntries(files('mails/').map((f) => [f.replace('.txt', ''), parseMail(f, text(`mails/${f}`))])),
     answers: Object.fromEntries(files('answers/').map((f) => [f.replace('.txt', ''), parseAnswers(f, text(`answers/${f}`))])),
+    trainings: Object.fromEntries(files('trainings/').map((f) => [f.replace('.json', ''), JSON.parse(text(`trainings/${f}`)) as TrainingText])),
     surveys: Object.fromEntries(files('surveys/').map((f) => [f.replace('.json', ''), JSON.parse(text(`surveys/${f}`)) as Survey])),
     sets: Object.fromEntries(sets.map((s) => [s.id, s])),
   }

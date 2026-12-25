@@ -8,7 +8,7 @@ export const story: Story = {
   states: {
     day1: {
       day: 1,
-      enter: [{ mail: 'welcome' }, { mail: 'forms' }, { assign: 'set01' }],
+      enter: [{ mail: 'welcome' }, { mail: 'forms' }, { train: 'welcome' }, { assign: 'set01' }],
       next: [{ when: { setDone: 'set01' }, to: 'day1done' }],
       clockOut: [],
       blocked: 'Your set is not finished.',

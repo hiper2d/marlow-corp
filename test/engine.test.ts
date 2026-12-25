@@ -19,10 +19,11 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
       if (state.enter?.some((x) => 'end' in x)) continue
       // Put the player at the start of that day, then into the state, as if a signal had led there.
       const p = e.start()
-      Object.assign(p.run, { day: state.day, state: id, mail: [], picks: [], set: null })
+      Object.assign(p.run, { day: state.day, state: id, mail: [], picks: [], set: null, training: null })
       for (const x of [...(s.states[s.days[state.day]].enter ?? []), ...(id === s.days[state.day] ? [] : state.enter ?? [])]) {
         if ('mail' in x) p.run.mail.push({ id: `m${p.run.mail.length + 1}`, text: x.mail, read: false })
         if ('assign' in x) p.run.set = x.assign
+        if ('train' in x) p.run.training = { id: x.train, right: 0, missed: false }
       }
       assert.ok(workDay(e, p, () => 'a'), `${id} is a dead end`)
     }
@@ -45,6 +46,7 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
       for (const x of state.enter ?? []) {
         if ('mail' in x) assert.ok(s.mails[x.mail], `${id}: mail ${x.mail}`)
         if ('assign' in x) assert.ok(s.sets[x.assign], `${id}: set ${x.assign}`)
+        if ('train' in x) assert.ok(s.trainings[x.train]?.questions.every((q) => q.options[q.right]), `${id}: training ${x.train}`)
       }
     }
   })
@@ -124,7 +126,7 @@ test('the client is told nothing about later or about the hidden number', () => 
   assert.doesNotMatch(JSON.stringify(view), /LATER/)
   const fresh = engine.view('1', engine.start())
   assert.deepEqual(Object.keys(fresh).sort(),
-    ['addresses', 'canWrite', 'clockOutBlocked', 'clockedOut', 'day', 'employee', 'ending', 'feedback', 'mail', 'mornings', 'nextDay', 'quality', 'sent', 'survey', 'task'])
+    ['addresses', 'canWrite', 'clockOutBlocked', 'clockedOut', 'day', 'employee', 'ending', 'feedback', 'mail', 'mornings', 'nextDay', 'quality', 'sent', 'survey', 'task', 'training'])
   assert.deepEqual(Object.keys(fresh.mail[0]).sort(), ['address', 'body', 'from', 'id', 'read', 'subject'])
   assert.deepEqual(Object.keys(fresh.task!).sort(), ['alt', 'done', 'options', 'picture', 'total', 'type'])
   assert.deepEqual(Object.keys(fresh.task!.options[0]).sort(), ['id', 'text'])
@@ -217,4 +219,20 @@ test('the survey comes after the last picture, once, and then the feedback', () 
   assert.deepEqual(view().feedback, [{ from: null, address: null, text: 'Fine.' }, { from: 'Quiet', address: 'quiet.q@marlow.corp', text: 'Not fine.' }])
   assert.ok(view().addresses.includes('quiet.q@marlow.corp'))
   assert.ok(subjects(p).includes('Set done'))
+})
+
+test('a training comes before the set, and only right answers finish it', () => {
+  const p = engine.start(), view = () => engine.view('1', p), train = (number: number, option: string) => engine.act(p, { type: 'train', number, option })
+  day(p, right)
+  assert.equal(view().task, null)
+  engine.act(p, { type: 'pick', picture: 'twop0', description: 'b' })
+  assert.equal(p.run.picks.some((x) => x.set === 'two'), false)
+  train(1, 'a')
+  assert.equal(view().training?.hint, 'LATER hint')
+  assert.equal(JSON.stringify(view().training).includes('right'), false)
+  train(1, 'b'); train(1, 'b') // a double tap
+  assert.deepEqual([view().training?.number, view().training?.hint], [2, null])
+  train(2, 'constructor'); train(2, 'b'); train(3, 'b')
+  assert.equal(view().training, null)
+  assert.equal(view().task?.done, 0)
 })

@@ -44,7 +44,14 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await p.click('.music'); await has('Music on'); await until('!box.paused'); say('music plays, stops, plays,', await p.eval('Math.round(box.duration)+" seconds"'))
   await p.click('nav a:nth-child(3)'); await has('set is not finished'); say('blocked', await p.eval('document.querySelector(".page button").disabled'))
   await p.click('nav a:nth-child(1)'); await until('document.querySelector(".list a")'); await p.click('.list a'); await has('Labeling'); await until('!document.body.innerText.includes("Inbox (2)")'); await p.shot(D+n+'3.png')
-  await p.click('nav a:nth-child(2)')
+  const training=async(shots)=>{
+    await p.click('nav a:nth-child(2)'); await has('What you do'); if(shots) await p.shot(D+n+'-slide.png')
+    for (let i=0;i<5;i++) await p.click('.training .primary')
+    await has('Question 1 of 3'); await p.click('.choices button:nth-of-type(1)'); await has('Not quite'); await p.click('.choices button:nth-of-type(2)')
+    await has('Question 2 of 3'); await p.click('.choices button:nth-of-type(1)'); await has('good thought'); if(shots) await p.shot(D+n+'-question.png'); await p.click('.choices button:nth-of-type(3)')
+    await has('Question 3 of 3'); await p.click('.choices button:nth-of-type(1)')
+  }
+  await training(true)
   for (let i=1;i<=10;i++) {
     await has(`Picture ${i} of 10`)
     if (i===3) { await reload(); await has('Picture 3 of 10'); say('reload keeps login, page and progress') }
@@ -72,7 +79,7 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await p.click('.list li:last-child a'); await p.click('summary'); await has('X-Kept'); await p.shot(D+n+'-bounce.png')
   await p.click('nav a:nth-child(3)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 1'); await until('box.paused'); await has('not been scheduled'); await p.shot(D+n+'6.png')
   await p.click('.mornings button'); await has('will be lost'); await p.shot(D+n+'7.png'); await p.click('.mornings button'); await has('Inbox (2)')
-  await p.click('nav a:nth-child(2)'); await has('Picture 1 of 10'); say(await p.eval('location.hash+" sideways overflow "+(document.documentElement.scrollWidth-innerWidth)'))
+  await training(); await has('Picture 1 of 10'); say(await p.eval('location.hash+" sideways overflow "+(document.documentElement.scrollWidth-innerWidth)'))
   // No player can be fired on day 1, so write that ending into the save and look at the screen.
   const file=join(DATA_DIR,a+'.json'), entry=redis?.data.get('marlow:save:'+a), save=JSON.parse(entry?entry.value:readFileSync(file,'utf8')); save.progress.run.ending='fired'
   if(entry)entry.value=JSON.stringify(save); else writeFileSync(file,JSON.stringify(save))

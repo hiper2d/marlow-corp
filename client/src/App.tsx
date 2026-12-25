@@ -4,6 +4,7 @@ import { getView, hasToken, hire, LoggedOut, logIn, logOut, send } from './api.t
 import { Icon, type IconName } from './Icon.tsx'
 import { Music } from './Music.tsx'
 import { Feedback, Survey } from './Survey.tsx'
+import { TrainingPage } from './Training.tsx'
 import { Sent, SentPage, Write } from './Write.tsx'
 
 /** The page lives in the address (#inbox, #inbox/m1), so the phone's back button works. */
@@ -186,6 +187,7 @@ function MailPage({ mail, act }: { mail: Mail; act: PageProps['act'] }) {
 
 function Labeling({ view, act }: Pick<PageProps, 'view' | 'act'>) {
   const { task } = view
+  if (view.training) return <TrainingPage training={view.training} act={act} />
   if (view.survey) return <Survey questions={view.survey} act={act} />
   if (view.feedback) return <Feedback comments={view.feedback} />
   if (!task) {
