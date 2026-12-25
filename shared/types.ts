@@ -18,6 +18,10 @@ export type PictureTask = {
   options: { id: string; text: string }[]
 }
 
+export type Question = { id: string; text: string; options: { id: string; text: string }[] }
+/** What somebody wrote about a set. Most people leave no name. */
+export type Comment = { from: string | null; address: string | null; text: string }
+
 export type View = {
   employee: string
   day: number
@@ -36,6 +40,10 @@ export type View = {
   canWrite: boolean
   /** The next picture of the current set, or null when there is nothing to label. */
   task: PictureTask | null
+  /** Asked once, when the set is finished. */
+  survey: Question[] | null
+  /** Shown after the survey. */
+  feedback: Comment[] | null
   /** null when the player may clock out, otherwise what the portal says is missing. */
   clockOutBlocked: string | null
 }
@@ -45,6 +53,8 @@ export type Action =
   /** `key` is made up by the client, so that a repeated request sends one mail. `to` has no domain. */
   | { type: 'sendMail'; key: string; to: string; subject: string; body: string }
   | { type: 'pick'; picture: string; description: string }
+  /** One option per question, in order. */
+  | { type: 'survey'; answers: string[] }
   | { type: 'clockOut' }
   | { type: 'clockIn' }
   | { type: 'goBack'; day: number }

@@ -3,6 +3,7 @@ import type { Action, Mail, PictureTask, Slip, View } from '../../shared/types.t
 import { getView, hasToken, hire, LoggedOut, logIn, logOut, send } from './api.ts'
 import { Icon, type IconName } from './Icon.tsx'
 import { Music } from './Music.tsx'
+import { Feedback, Survey } from './Survey.tsx'
 import { Sent, SentPage, Write } from './Write.tsx'
 
 /** The page lives in the address (#inbox, #inbox/m1), so the phone's back button works. */
@@ -136,7 +137,7 @@ function Portal({ view, error, act }: PageProps) {
       <main className="panel page">
         {error && <p className="error" role="alert">{error}</p>}
         {current === 'labeling' ? <Labeling view={view} act={act} /> : current === 'clock-out' ? <ClockOut view={view} act={act} />
-          : page === 'write' ? <Write key={id} view={view} act={act} answer={view.mail.find((m) => m.id === id)} />
+          : page === 'write' ? <Write key={id} view={view} act={act} to={id} answer={view.mail.find((m) => m.id === id)} />
             : sent ? <SentPage mail={sent} /> : page === 'sent' ? <Sent mail={view.sent} />
               : open ? <MailPage key={open.id} mail={open} act={act} /> : <Inbox mail={view.mail} />}
       </main>
@@ -185,6 +186,8 @@ function MailPage({ mail, act }: { mail: Mail; act: PageProps['act'] }) {
 
 function Labeling({ view, act }: Pick<PageProps, 'view' | 'act'>) {
   const { task } = view
+  if (view.survey) return <Survey questions={view.survey} act={act} />
+  if (view.feedback) return <Feedback comments={view.feedback} />
   if (!task) {
     return (
       <>

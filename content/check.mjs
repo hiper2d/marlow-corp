@@ -35,7 +35,7 @@ for (const r of read('returns.json')) {
   if (Object.keys(r.echo).join('') !== wrong) bad(where, `echo needs exactly the wrong picks of ${r.from}: ${wrong}`)
   for (const [k, s] of Object.entries(r.echo)) text(`${where} echo ${k}`, s)
 }
-for (const f of ['mails/', 'answers/'].flatMap((d) => readdirSync(new URL(d, import.meta.url)).map((f) => d + f))) {
+for (const f of ['mails/', 'answers/', 'surveys/'].flatMap((d) => readdirSync(new URL(d, import.meta.url)).map((f) => d + f))) {
   if (/[^\x20-\x7e\n]/.test(readFileSync(new URL(f, import.meta.url), 'utf8'))) bad(f, 'use plain ASCII: straight quotes, no em-dash')
 }
 for (const id of Object.keys(pictures)) if (!used.has(id)) bad(id, 'in pictures.json but never used')

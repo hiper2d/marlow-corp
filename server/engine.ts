@@ -6,7 +6,7 @@ import type { Content } from './content.ts'
 
 export type Condition =
   | { read: string } // a mail from content/mails, by file name
-  | { setDone: string }
+  | { setDone: string } // the survey included, if the set has one
   /** Raised by a character's reply. Never the only way out of a state. */
   | { signal: string }
   | { all: Condition[] }
@@ -68,6 +68,8 @@ export type Run = {
   sent: SavedSent[]
   set: string | null
   picks: Pick[]
+  /** The answers given, by set. */
+  surveys: Record<string, string[]>
   signals: string[]
   addresses: string[]
   quality: number
@@ -90,9 +92,13 @@ export function createEngine(story: Story) {
   }
   const picksIn = (run: Run, set: string) => run.picks.filter((p) => p.set === set).length
 
+  const labeled = (run: Run, set: string) => picksIn(run, set) >= story.sets[set].tasks.length
+  /** The survey of today's set, once its pictures are done. */
+  const surveyOf = (run: Run) => run.set && labeled(run, run.set) ? story.surveys[run.set] : undefined
+
   function holds(run: Run, c: Condition): boolean {
     if ('read' in c) return run.mail.some((m) => 'text' in m && m.text === c.read && m.read)
-    if ('setDone' in c) return picksIn(run, c.setDone) >= story.sets[c.setDone].tasks.length
+    if ('setDone' in c) return labeled(run, c.setDone) && (!story.surveys[c.setDone] || !!run.surveys[c.setDone])
     if ('signal' in c) return run.signals.includes(c.signal)
     return c.all.every((x) => holds(run, x))
   }
@@ -193,7 +199,7 @@ export function createEngine(story: Story) {
 
   function start(): Progress {
     const run: Run = {
-      day: 1, state: '', clockedOut: false, ending: null, mail: [], sent: [], set: null, picks: [], signals: [],
+      day: 1, state: '', clockedOut: false, ending: null, mail: [], sent: [], set: null, picks: [], surveys: {}, signals: [],
       addresses: [], quality: 100, closeness: 0, notices: 0, reported: false,
     }
     const p: Progress = { run, mornings: [] }
@@ -236,6 +242,12 @@ export function createEngine(story: Story) {
       const right = current.task.right.includes(a.description)
       if (right) run.closeness++
       run.quality = Math.max(0, Math.min(100, run.quality + (right ? story.rules.right : story.rules.wrong)))
+    } else if (a.type === 'survey') {
+      const survey = surveyOf(run)
+      if (!survey || run.surveys[run.set!] || a.answers.length !== survey.questions.length) return
+      if (!survey.questions.every((q, i) => Object.hasOwn(q.options, a.answers[i]))) return
+      run.surveys[run.set!] = a.answers
+      remember(run, survey.feedback.flatMap((f) => f.from ? [story.people[f.from].address] : []))
     } else if (a.type === 'clockOut') {
       if (canClockOut(run)) run.clockedOut = true
       return
@@ -253,7 +265,7 @@ export function createEngine(story: Story) {
   /** Built field by field: nothing reaches the client unless it is named here. */
   function view(employee: string, p: Progress): View {
     const { run } = p
-    const current = currentTask(run)
+    const current = currentTask(run), survey = surveyOf(run), asked = survey && !run.surveys[run.set!]
     return {
       employee,
       day: run.day,
@@ -267,6 +279,11 @@ export function createEngine(story: Story) {
       sent: run.sent.map(({ id, to, subject, body }) => ({ id, to, subject, body })),
       addresses: run.addresses,
       canWrite: sentToday(run).length < MAIL_LIMITS.perDay,
+      survey: asked ? survey.questions.map(({ id, text, options }) => ({ id, text, options: Object.entries(options).map(([id, text]) => ({ id, text })) })) : null,
+      feedback: survey && !asked ? survey.feedback.map(({ from, text }) => {
+        const person = from ? story.people[from] : null
+        return { from: person?.name ?? null, address: person?.address ?? null, text }
+      }) : null,
       task: current && {
         type: 'picture',
         done: current.done,

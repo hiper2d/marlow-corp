@@ -51,14 +51,18 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
     if (i===5||i===7) { await p.shot(`${D}${n}-task${i}.png`); say('last button bottom', await p.eval('Math.round([...document.querySelectorAll(".choices button")].at(-1).getBoundingClientRect().bottom)+", page ends "+Math.round(document.querySelector(".page").getBoundingClientRect().bottom)')) }
     await p.click(`.choices button:nth-of-type(${'cbdacbcbad'.charCodeAt(i-1)-96})`)
   }
-  await has('set is finished'); await has('Inbox (2)'); say(await p.eval('document.querySelector("footer").innerText'))
+  await has('Set finished'); await p.shot(D+n+'-survey.png')
+  for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(${i})`)
+  await p.click('.survey .primary'); await has('set is finished'); await p.shot(D+n+'-feedback.png')
+  await p.click('.comment a'); await until('document.querySelector(".to input")?.value==="kowal.b"'); await p.click('textarea'); await p.type('I counted five too.'); await p.click('.write .primary'); await has('Sent mail')
+  await p.click('nav a:nth-child(1)'); await p.click('.list li:last-child a'); await has('FINALLY'); await p.shot(D+n+'-bett.png'); await has('Inbox (2)'); say(await p.eval('document.querySelector("footer").innerText'))
   await p.click('nav a:nth-child(3)'); await has('unread mail')
-  await p.click('nav a:nth-child(1)'); await until('document.querySelectorAll(".list a").length===3'); await p.click('.list li:last-child a'); await has('first set in'); await p.shot(D+n+'5.png')
+  await p.click('nav a:nth-child(1)'); await until('document.querySelectorAll(".list a").length===4'); await p.click('.list li:nth-child(3) a'); await has('first set in'); await p.shot(D+n+'5.png')
   // Mail: to somebody known, then to nobody. The draft survives a look at the inbox.
   const field=async(sel,t)=>{await p.click(sel); await p.type(t)}
-  await p.click('nav a:nth-child(1)'); await p.click('a[href="#write"]'); await p.click('.known button'); await field('.write > label:nth-of-type(2) input','The dinner'); await field('textarea','Who is the sixth?\nI counted five.')
+  await p.click('nav a:nth-child(1)'); await p.click('a[href="#write"]'); await p.click('.known button:first-child'); await field('.write > label:nth-of-type(2) input','The dinner'); await field('textarea','Who is the sixth?\nI counted five.')
   await p.shot(D+n+'-write.png'); await p.click('nav a:nth-child(1)'); await p.click('a[href="#write"]'); await until('document.querySelector("textarea")?.value.includes("counted")'); await p.click('.write .primary')
-  await has('Sent mail'); await until('document.querySelectorAll(".list a").length===1'); await p.click('nav a:nth-child(1)'); await has('Re: The dinner')
+  await has('Sent mail'); await until('document.querySelectorAll(".list a").length===2'); await p.click('nav a:nth-child(1)'); await has('Re: The dinner')
   await p.click('.list li:last-child a'); await has('count them again'); await p.shot(D+n+'-gordon.png')
   // Wendy's form, answered with the Reply button.
   await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(2) a'); await has('writing sample'); await p.click('a[href^="#write/"]'); await field('textarea','There was potato soup and somebody had burned the bread. My uncle came late and nobody asked him why.'); await p.click('.write .primary'); await has('Sent mail')

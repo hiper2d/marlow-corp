@@ -36,6 +36,7 @@ export const fixture = (): Story => ({
     d4: { day: 4, enter: [{ mail: 'morning4' }, { assign: 'four' }], clockOut: [{ setDone: 'four' }], blocked: 'Finish the set.' },
     d5: { day: 5, enter: [{ end: 'stopped' }], clockOut: [], blocked: '' },
   },
+  surveys: { one: { questions: [{ id: 'q', text: 'Sure?', options: { a: 'Yes', b: 'No' } }], feedback: [{ text: 'Fine.' }, { from: 'quiet', text: 'Not fine.' }] } },
   voices: { 1: { boss: 'boss1' }, 3: { boss: 'boss3' } },
   answers: { boss1: parseAnswers('boss1', '# parrot*, bird !asked\nPolly.\n\n# default\nBusy.\n\n# always\nEnough.'), boss3: parseAnswers('boss3', '# always\nLATER.') },
   notices: ['n1', 'n2'],

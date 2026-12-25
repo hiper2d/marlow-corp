@@ -7,13 +7,13 @@ const DRAFT = 'marlow-draft:'
 const name = (address: string) => address.replace(DOMAIN, '')
 const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('')
 
-export function Write({ view, act, answer }: { view: View; act: PageProps['act']; answer?: Mail }) {
+export function Write({ view, act, answer, to }: { view: View; act: PageProps['act']; answer?: Mail; to?: string }) {
   // Kept for this tab, so looking something up in the inbox doesn't lose the mail.
-  const place = `${DRAFT}${view.employee}:${view.day}:${answer?.id ?? ''}`
+  const place = `${DRAFT}${view.employee}:${view.day}:${to ?? ''}`
   const [draft, setDraft] = useState<Draft>(() => {
     try { const old = JSON.parse(sessionStorage.getItem(place)!); if (old) return old } catch { /* start a new one */ }
     return {
-      key: newKey(), to: answer ? name(answer.address) : '', body: '',
+      key: newKey(), to: answer ? name(answer.address) : view.addresses.includes(to + DOMAIN) ? to! : '', body: '',
       subject: answer ? (/^re:/i.test(answer.subject) ? answer.subject : `Re: ${answer.subject}`).slice(0, MAIL_LIMITS.subject) : '',
     }
   })

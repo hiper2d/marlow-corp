@@ -35,6 +35,7 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
       if ('all' in c) c.all.forEach(condition)
     }
     for (const v of Object.values(s.voices)) for (const [who, file] of Object.entries(v)) assert.ok(s.people[who] && s.answers[file], `voice ${who}`)
+    for (const [id, v] of Object.entries(s.surveys)) { assert.ok(s.sets[id]); for (const f of v.feedback) assert.ok(!f.from || s.people[f.from], `feedback ${id}`) }
     for (const n of s.notices) assert.ok(s.mails[n], `notice ${n}`)
     for (const [d, id] of Object.entries(s.days)) assert.equal(s.states[id]?.day, Number(d), `start of day ${d}`)
     for (const m of Object.values(s.mails)) assert.ok(s.people[m.from], `sender ${m.from}`)
@@ -123,7 +124,7 @@ test('the client is told nothing about later or about the hidden number', () => 
   assert.doesNotMatch(JSON.stringify(view), /LATER/)
   const fresh = engine.view('1', engine.start())
   assert.deepEqual(Object.keys(fresh).sort(),
-    ['addresses', 'canWrite', 'clockOutBlocked', 'clockedOut', 'day', 'employee', 'ending', 'mail', 'mornings', 'nextDay', 'quality', 'sent', 'task'])
+    ['addresses', 'canWrite', 'clockOutBlocked', 'clockedOut', 'day', 'employee', 'ending', 'feedback', 'mail', 'mornings', 'nextDay', 'quality', 'sent', 'survey', 'task'])
   assert.deepEqual(Object.keys(fresh.mail[0]).sort(), ['address', 'body', 'from', 'id', 'read', 'subject'])
   assert.deepEqual(Object.keys(fresh.task!).sort(), ['alt', 'done', 'options', 'picture', 'total', 'type'])
   assert.deepEqual(Object.keys(fresh.task!.options[0]).sort(), ['id', 'text'])
@@ -186,6 +187,11 @@ test('Gordon and Wendy hold up against different players', () => {
     ['gordon-1', 'this job is STUPID', 'stupid'],
     ['gordon-1', 'Who had this position before me?', 'before me'],
     ['gordon-1', 'ok', 'default1'],
+    ['bett-1', 'I also counted five people at the dinner', 'five'],
+    ['bett-1', 'Whose parrot is that?', 'parrot*'],
+    ['bett-1', "Hi! I'm new here.", 'new'],
+    ['bett-1', 'What did you put in your writing sample for Wendy?', 'wendy'],
+    ['bett-1', 'hello', 'default1'],
     ['wendy-1', 'No.', 'no'],
     ['wendy-1', 'I won\u2019t do that', 'no'],
     ['wendy-1', 'I know nothing about it', 'default1'],
@@ -193,4 +199,22 @@ test('Gordon and Wendy hold up against different players', () => {
     ['wendy-1', 'My aunt made soup and there was no bread. My uncle came late, as always, and nobody asked him why.', 'long'],
   ]
   for (const [who, text, id] of cases) assert.equal(said(who, text), id, text)
+})
+
+test('the survey comes after the last picture, once, and then the feedback', () => {
+  const p = engine.start(), view = () => engine.view('1', p), fill = (...answers: string[]) => engine.act(p, { type: 'survey', answers })
+  fill('a')
+  assert.equal(view().survey, null)
+  for (let i = 0; i < 10; i++) engine.act(p, { type: 'pick', picture: `onep${i}`, description: 'b' })
+  assert.equal(view().survey?.length, 1)
+  assert.equal(view().feedback, null)
+  for (const bad of [[], ['z'], ['constructor'], ['a', 'a']]) fill(...bad)
+  assert.ok(view().survey)
+  assert.equal(subjects(p).includes('Set done'), false)
+  fill('b'); fill('a')
+  assert.deepEqual(p.run.surveys, { one: ['b'] })
+  assert.equal(view().survey, null)
+  assert.deepEqual(view().feedback, [{ from: null, address: null, text: 'Fine.' }, { from: 'Quiet', address: 'quiet.q@marlow.corp', text: 'Not fine.' }])
+  assert.ok(view().addresses.includes('quiet.q@marlow.corp'))
+  assert.ok(subjects(p).includes('Set done'))
 })

@@ -45,6 +45,8 @@ export function parseAction(x: unknown): Action | null {
     }
     case 'pick':
       return short(a.picture) && short(a.description) ? { type: 'pick', picture: a.picture, description: a.description } : null
+    case 'survey':
+      return Array.isArray(a.answers) && a.answers.length <= 10 && a.answers.every(short) ? { type: 'survey', answers: a.answers } : null
     case 'goBack': return Number.isSafeInteger(a.day) ? { type: 'goBack', day: a.day as number } : null
     default: return null
   }

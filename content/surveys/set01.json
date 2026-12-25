@@ -1,0 +1,13 @@
+{
+  "questions": [
+    { "id": "looked", "text": "How many of the pictures did you look at?", "options": { "a": "All of them", "b": "Most of them", "c": "I went by the descriptions" } },
+    { "id": "familiar", "text": "Did anybody in the pictures look familiar?", "options": { "a": "No", "b": "One or two", "c": "Not yet" } },
+    { "id": "sure", "text": "How sure were you of your answers?", "options": { "a": "Very sure", "b": "Fairly sure", "c": "I was sure until this question" } }
+  ],
+  "feedback": [
+    { "text": "Good set. The dog is still asleep." },
+    { "text": "I would like to know if she got on the bus." },
+    { "from": "bett", "text": "its FIVE people at that dinner. five!! I put it on this form last time and the time before. An empty chair is not a person its a chair\n\nhello to whoever is new" },
+    { "text": "Everything was fine. I was asked to say so in my own words." }
+  ]
+}

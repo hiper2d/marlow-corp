@@ -17,8 +17,8 @@ export type Save = {
 /** Reads a stored save. Older ones are brought up to date here; one that can't be is null. */
 export function parseSave(text: string): Save | null {
   const save = JSON.parse(text) as Save
-  if (save.version === 1) { // before players could write mails
-    for (const run of [save.progress.run, ...save.progress.mornings]) run.sent = []
+  if (save.version === 1) { // before players could write mails and fill in surveys
+    for (const run of [save.progress.run, ...save.progress.mornings]) Object.assign(run, { sent: [], surveys: {} })
     save.version = 2
   }
   return save.version === SAVE_VERSION ? save : null

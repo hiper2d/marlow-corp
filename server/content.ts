@@ -7,12 +7,19 @@ export type Person = { name: string; address: string }
 export type MailText = { from: string; subject: string; body: string }
 export type SetTask = { picture: string; descriptions: Record<string, string>; right: string[] }
 export type PictureSet = { id: string; tasks: SetTask[] }
+export type Survey = {
+  questions: { id: string; text: string; options: Record<string, string> }[]
+  /** `from` is an id in people.json, or missing when nobody signed. */
+  feedback: { from?: string; text: string }[]
+}
 export type Content = {
   people: Record<string, Person>
   pictures: Record<string, string>
   mails: Record<string, MailText>
   sets: Record<string, PictureSet>
   answers: Record<string, Answer[]>
+  /** By set. A set without one is finished with its last picture. */
+  surveys: Record<string, Survey>
 }
 
 const root = new URL('../content/', import.meta.url)
@@ -33,6 +40,7 @@ export function loadContent(): Content {
     pictures: JSON.parse(text('pictures.json')),
     mails: Object.fromEntries(files('mails/').map((f) => [f.replace('.txt', ''), parseMail(f, text(`mails/${f}`))])),
     answers: Object.fromEntries(files('answers/').map((f) => [f.replace('.txt', ''), parseAnswers(f, text(`answers/${f}`))])),
+    surveys: Object.fromEntries(files('surveys/').map((f) => [f.replace('.json', ''), JSON.parse(text(`surveys/${f}`)) as Survey])),
     sets: Object.fromEntries(sets.map((s) => [s.id, s])),
   }
 }
