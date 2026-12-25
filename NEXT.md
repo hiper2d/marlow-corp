@@ -11,14 +11,18 @@ Run it: `npm run play` plays it on desktop and phone with its own servers and it
 is for people: http://localhost:5173. Don't start it from a session: a later command can't stop it. In
 the sandbox nothing notices file changes, so a running server is always stale.
 
-First thing to do: PLAN task 5, mail. Compose to any address, replies, bounces with headers. The save
+First thing to do: PLAN task 4a, the music box. Alex asked for it on 2026-12-25, along with trainings (first one
+is new task 7a in phase 1) and guests who apply for the job (proposed as phase 3). See "Training, guests, music"
+in `IDEA.md`: lines marked (M) are mine and he hasn't confirmed them. I asked him where free play should end.
+
+Then PLAN task 5, mail. Compose to any address, replies, bounces with headers. The save
 already collects addresses from mails the player has read (`run.addresses`); the view doesn't send them
 yet. A sent mail needs its own shape: `SavedMail.text` only names a file in `content/mails/`.
 `parseAction` in `server/app.ts` must learn every new action. Then task 6, the characters.
 
 Alex likes the style and all task ideas and has no time to review: keep going without him, he is not needed
 for tasks 5 to 8. New from him on 2026-12-25: every task has levels, new tasks arrive while old ones are already
-strange, a random choice of tasks per game, simple JS games, no audio. It is in `IDEA.md` under "Levels" and at
+strange, a random choice of tasks per game, simple JS games, no listening tasks. It is in `IDEA.md` under "Levels" and at
 the end of `PLAN.md` for phase 2. It changes nothing in phase 1. I offered three games (NOTEBOOK) and
 said I start with Lights out unless he prefers another.
 

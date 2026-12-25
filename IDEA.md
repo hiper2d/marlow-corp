@@ -84,7 +84,35 @@ cheap, lie when it matters, and remember which lies you told. They are what beat
    no longer needs it", and you know some of the items from people's mails.
 8. **Small games** that need no pictures and little reading. Which ones is still open, see `NOTEBOOK.md`.
 
-No audio for now (Alex, 2026-12-25).
+No tasks that need listening (Alex, 2026-12-25). Background music is wanted, see "Music".
+
+## Training, guests, music
+
+Alex's ideas from 2026-12-25. Lines marked (M) are Marlow's way of doing them, not yet confirmed by him.
+
+**Training.** A type of task. The first one is on day 1; later ones come from HR or management at
+irregular times. It can be replayed, and it gets weirder.
+- (M) Short: about five slides and three questions. It counts toward the three tasks a day.
+- (M) Why replay it: passing repairs the quality score. It is the way to keep the job after disagreeing.
+  The price is that the right answers are the company's, and MARLOW counts them as yours.
+- (M) What you find there: the examples use real employees, recorded long ago. Someone who is gone or
+  replaced is still in the course as they were. Bett's slide still has the parrot in it.
+
+**Guests.** Not employees. They can look at the company's public site and take test tasks to apply, with
+hints that something is wrong. Free play must reach the point where it gets interesting. Later, paid AI use.
+- (M) Three steps: guest (all scripted, no AI calls), signed in and free (the first days, limited
+  AI mail), paid (the rest). Free ends after day 4, when Bett has turned nice: the end of "probation".
+- (M) The site: About, Open positions (always exactly one), and an aptitude test of about ten minutes.
+- (M) Hints: nobody fails the test. The result thanks you for your earlier application, too. The staff photo has
+  one person fewer when you come back. A question asks how many people are in the room, "including everyone".
+- (M) Signing in keeps the application. What you wrote in it turns up again at work.
+- (M) The page where someone really pays or signs in is plain and never in character.
+
+**Music.** A calm, slow music box, with an on/off switch. It may get creepier along the way. Made with code
+or Suno later; a simple Python version for now.
+- (M) It winds down and somebody winds it up again. Each person lost takes one note out of the tune.
+
+**Video.** Later. Slides of the training and the public site are the places for it.
 
 ## Levels
 

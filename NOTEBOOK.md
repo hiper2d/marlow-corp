@@ -53,6 +53,16 @@ Small games, offered to Alex 2026-12-25. He asked for simple JS games, the choic
 Why games at all: everything else is reading. A player needs one thing to do with their hands.
 At L1 and L2 a game must be solvable without guessing, or people blame the game and not MARLOW.
 
+## Training, guests, music (2026-12-25)
+- Training repairs the score. Without it a rebel is simply fired; with it, disagreeing has a price instead of an
+  end. Its quiz also shows what the company calls right this week, which is a clue.
+- Later courses: "Recognizing a colleague". "What to do if you are contacted by someone who no longer works here".
+  "Your work area": the photo of a good work area is a room you described in a mail.
+- L4: the certificate was issued before you took the course. Nobody has to say anything.
+- A guest should leave with one question, not a scare: when did I apply before?
+- Music: a note missing for each lost person. Someone may notice on day 6 that the tune has a hole in it.
+  That needs single notes played by code, not one finished track. Suno can't do it.
+
 ## Open
 - Can a player tell "it's getting weird" from "it's broken"? In a game more than in a text. The portal should
   confirm the wrong thing in its own calm voice ("Rooms occupied: 3. Rooms occupied: 4.").
