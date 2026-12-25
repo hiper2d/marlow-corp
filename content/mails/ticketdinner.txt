@@ -1,0 +1,12 @@
+From: helpdesk
+Subject: Your request has been completed
+
+Hello,
+
+Thank you for your request about the number of people at the dinner.
+
+You are right. There are five people and six plates. This will be corrected.
+
+You don't need to do anything. This request is now closed.
+
+Helpdesk

@@ -5,7 +5,7 @@ I stopped writing to them, though.
 
 Gordon
 
-# six, five, sixth, dinner, family, count*, missing
+# six, five, sixth, dinner, family, count*, missing !askedDinner
 Six, as far as I know. What did you pick?
 
 Then that's how many there are. I wouldn't count them again.
@@ -34,7 +34,7 @@ I'd rather not go into it by mail.
 
 Gordon
 
-# quality, score, wrong, mistake*, percent, right answer*
+# quality, score, wrong, mistake*, percent, right answer* ?day1
 The number isn't mine. It goes up when you and the answer agree.
 
 If it goes down, I wouldn't fight it on your first day.

@@ -12,6 +12,7 @@ mkdirSync(D, { recursive: true })
 // Own ports and picture names for --built, so both can run at the same time.
 const BUILT = process.argv.includes('--built')
 const PORT = BUILT ? 5192 : 5191, API = 8791
+const LIGHTS = JSON.parse(readFileSync(new URL('../content/sets/lights01.json', import.meta.url), 'utf8')).tasks
 const DATA_DIR = mkdtempSync(join(tmpdir(), 'marlow-play-'))
 const redis = BUILT ? await fakeUpstash() : null
 const env = { ...process.env, DATA_DIR, PORT: String(API), CLIENT_PORT: String(PORT), ...(redis && { KV_REST_API_URL: redis.url, KV_REST_API_TOKEN: redis.token }) }
@@ -77,7 +78,27 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await p.click('a[href="#write"]'); await field('.to input','smith.j@example.com'); await field('textarea','Hello?'); await p.click('.write .primary'); await has('inside the company only')
   await p.eval('document.querySelector(".to input").select()'); await p.type('smith.j'); await p.click('.write .primary'); await has('Sent mail'); await p.click('nav a:nth-child(1)'); await has('Not delivered'); await p.shot(D+n+'-inbox.png')
   await p.click('.list li:first-child a'); await p.click('summary'); await has('X-Kept'); await p.shot(D+n+'-bounce.png')
-  await p.click('nav a:nth-child(3)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 1'); await until('box.paused'); await has('need your starting slip'); await p.shot(D+n+'6.png')
+  await p.click('nav a:nth-child(3)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 1'); await until('box.paused'); await p.shot(D+n+'6.png')
+  // Day 2: the sample came back, two kinds of work, in the order the player likes.
+  await p.click('.center .primary'); await has('Inbox (2)'); await p.click('.list li:nth-child(2) a'); await has('burned the bread. My uncle came late and nobody asked him why. There was a chair free next to you.'); await p.shot(D+n+'-day2-sample.png')
+  await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('You came back')
+  await p.click('nav a:nth-child(2)'); await has("Today's work"); await p.shot(D+n+'-day2-work.png')
+  await p.click('.work li:nth-child(2) a'); await has('Second floor'); await p.shot(D+n+'-lights1.png')
+  for (const [i,f] of LIGHTS.entries()) {
+    await has(f.name); const rooms=[...f.map.join('')], P=rooms.flatMap((c,j)=>c==='P'?[j]:[])
+    const room=(j)=>p.click(`.floor button:nth-child(${j+1})`), idle=()=>until('![...document.querySelectorAll(".room.lit:not(.seen)")].length||document.querySelector(".room.lit:not(:disabled)")||document.body.innerText.includes("is dark.")')
+    if (i===0) { await room(P[0]); await has('Somebody was working there'); await p.click('.lights .row button:nth-child(2)'); await room(P[1]); await has('Marked or seen: 2'); await p.shot(D+n+'-lights2.png'); await p.click('.lights .row button:nth-child(1)') }
+    if (i===2) { const w=await p.eval('Math.round(document.querySelector(".room").getBoundingClientRect().width)+" wide, buttons end at "+Math.round(document.querySelector(".lights .row").getBoundingClientRect().bottom)+", page ends "+Math.round(document.querySelector(".page").getBoundingClientRect().bottom)'); say('room',w); await p.shot(D+n+'-lights3.png') }
+    for (const j of rooms.keys()) if (rooms[j]!=='P' && await p.eval(`document.querySelector(".floor button:nth-child(${j+1})").classList.contains("lit")&&!document.body.innerText.includes("is dark.")`)) { await room(j); await until(`document.querySelector(".floor button:nth-child(${j+1})").classList.contains("dark")`); await idle() }
+    await has(`${f.name} is dark. ${P.length} people`); if (i===1) { await p.shot(D+n+'-lights4.png'); await reload(); await has('Fourth floor'); continue }
+    if (i<2) await p.click('.lights .primary')
+  }
+  await has('Your round is finished'); await p.shot(D+n+'-lights5.png'); await p.click('.lights a'); await has('Finished'); await p.click('.work li:first-child a')
+  for (let i=1;i<=10;i++) { await has(`Picture ${i} of 10`); await until('document.querySelector("img.picture")?.naturalWidth>0'); if(i===4) await p.shot(D+n+'-house.png'); await p.click(`.choices button:nth-of-type(${'cadbcadabb'.charCodeAt(i-1)-96})`) }
+  await has('Set finished'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`)
+  await p.click('.survey .primary'); await has('upstairs window'); await p.click('nav a:nth-child(3)'); await has('unread mail')
+  await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('five people and six plates'); await p.shot(D+n+'-ticket.png')
+  await p.click('nav a:nth-child(3)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 2'); await has('need your starting slip'); await p.shot(D+n+'-day2-end.png'); say('day 2 done')
   await p.click('.mornings button'); await has('will be lost'); await p.shot(D+n+'7.png'); await p.click('.mornings button'); await has('Inbox (2)')
   await training(); await has('Picture 1 of 10'); say(await p.eval('location.hash+" sideways overflow "+(document.documentElement.scrollWidth-innerWidth)'))
   // No player can be fired on day 1, so write that ending into the save and look at the screen.

@@ -4,7 +4,7 @@ import type { Story } from './engine.ts'
 
 export const story: Story = {
   ...loadContent(),
-  days: { 1: 'day1' },
+  days: { 1: 'day1', 2: 'day2' },
   states: {
     day1: {
       day: 1,
@@ -19,9 +19,26 @@ export const story: Story = {
       clockOut: [{ all: [{ read: 'welcome' }, { read: 'forms' }, { read: 'firstset' }] }],
       blocked: 'You have unread mail.',
     },
+    day2: {
+      day: 2,
+      // Whoever wrote a sample gets it back with a sentence more. Whoever refused or stayed silent gets one, too.
+      enter: [
+        { oneOf: [{ when: { signal: 'sample' }, mail: 'sampleback' }, { when: { signal: 'refused' }, mail: 'samplesoup' }, { mail: 'samplepick' }] },
+        { mail: 'day2' }, { assign: 'set02' }, { draw: 'A', level: 1 },
+      ],
+      next: [{ when: { workDone: true }, to: 'day2done' }],
+      clockOut: [],
+      blocked: 'Your work for today is not finished.',
+    },
+    day2done: {
+      day: 2,
+      enter: [{ oneOf: [{ when: { any: [{ signal: 'toldFive' }, { signal: 'askedDinner' }] }, mail: 'ticketdinner' }, { mail: 'ticketnone' }] }],
+      clockOut: [{ all: [{ read: 'day2' }, { any: [{ read: 'ticketdinner' }, { read: 'ticketnone' }] }] }],
+      blocked: 'You have unread mail.',
+    },
   },
   notices: ['warning1', 'warning2'],
-  voices: { 1: { gordon: 'gordon-1', wendy: 'wendy-1', bett: 'bett-1' } },
+  voices: { 1: { gordon: 'gordon-1', wendy: 'wendy-1', bett: 'bett-1' }, 2: { gordon: 'gordon-2', wendy: 'wendy-2', bett: 'bett-2', helpdesk: 'helpdesk-2' } },
   // Ten wrong answers in a row cost half the score, and one good set wins most of it back.
   rules: { right: 2, wrong: -5, mail: 1, startled: -3, noticeBelow: 70, promotedAt: 70 },
   pool: ['lights'],

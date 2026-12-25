@@ -12,6 +12,7 @@ export type Condition =
   /** Raised by a character's reply. Never the only way out of a state. */
   | { signal: string }
   | { all: Condition[] }
+  | { any: Condition[] }
 
 export type Effect =
   | { mail: string }
@@ -124,6 +125,7 @@ export function createEngine(story: Story, random: () => number = Math.random) {
     if ('setDone' in c) return finished(run, c.setDone)
     if ('workDone' in c) return run.sets.every((id) => finished(run, id))
     if ('signal' in c) return run.signals.includes(c.signal)
+    if ('any' in c) return c.any.some((x) => holds(run, x))
     return c.all.every((x) => holds(run, x))
   }
 

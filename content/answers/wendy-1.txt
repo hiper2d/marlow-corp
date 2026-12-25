@@ -6,7 +6,7 @@ You didn't say where you were sitting. There's no need to write again, we'll fin
 Wendy Aldous
 Human Resources
 
-# no, refuse, won't, private, privacy, don't want, rather not !refused
+# no, refuse, won't, private, privacy, don't want, rather not ?day1 !refused
 That's absolutely fine! It is voluntary.
 
 I've put down that you had soup.
@@ -90,7 +90,7 @@ I'd love to tell you, but it's under review!
 Wendy Aldous
 Human Resources
 
-# soup, bread, ate, cooked, chicken, potato*, pasta, pizza, rice, cake !sample
+# soup, bread, ate, cooked, chicken, potato*, pasta, pizza, rice, cake ?day1 !sample
 Short and sweet, thank you! I've added it to your file, with a few more details so that it looks nice.
 
 Wendy Aldous
@@ -114,7 +114,7 @@ We're so glad the position is filled! It is never empty for long.
 Wendy Aldous
 Human Resources
 
-# company, labels, labeling, purpose
+# company, labels, labeling, purpose ?day1
 What a good question for your first day! Later on, nobody asks it anymore.
 
 Wendy Aldous

@@ -1,0 +1,80 @@
+# who are you, are you real, ai, bot, robot*, computer*, machine*, human, person, your name
+This is the Helpdesk. We help.
+
+Who are you? You may take your time with this. There is no wrong answer yet.
+
+Helpdesk
+
+# never asked, didn't ask, didnt ask, no request, didn't make, didn't request, never made, never wrote, what request, which request, not me
+Thank you. We have corrected this. You asked now.
+
+Helpdesk
+
+# corrected, correct, correction, fix, how, dinner, five, six, plate*, chair
+It will be corrected so that you are both right.
+
+Helpdesk
+
+# both, who else, both right, who is right
+You, and the picture.
+
+Helpdesk
+
+# read my, reading my, my mail, private, bett, how do you know, who told you
+You told us. Everything we know, somebody told us.
+
+Helpdesk
+
+# marlow, boss, founder
+Mr. Marlow is pleased with you. This was not part of your request.
+
+Helpdesk
+
+# stop, no, don't, cancel, leave me alone, go away
+Your request to stop has been completed.
+
+Thank you for your request.
+
+Helpdesk
+
+# phone, telephone, ring, ringing, listening
+The telephone is working. Please don't hang it up.
+
+Helpdesk
+
+# window, house, upstairs, three, sister*, snowman, footprint*
+Thank you. We did not know that. We know it now.
+
+Helpdesk
+
+# hello, hi, hey, good morning
+Hello.
+
+This is how you say it. Thank you.
+
+Helpdesk
+
+# thanks, thank you
+You are welcome. You are very welcome here.
+
+Helpdesk
+
+# help, question, problem
+Please describe the problem in your own words. The words are the part we need.
+
+Helpdesk
+
+# default
+Thank you for your request. It has been completed.
+
+Helpdesk
+
+# default
+We have read this several times. We liked the second half.
+
+Helpdesk
+
+# always
+There are no more requests for today. We will think about you.
+
+Helpdesk

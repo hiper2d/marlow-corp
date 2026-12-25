@@ -1,0 +1,12 @@
+From: helpdesk
+Subject: Your request has been completed
+
+Hello,
+
+Thank you for your patience. You have no open requests.
+
+One of them has been completed.
+
+You don't need to do anything. If you would like to make a request, please don't change how you write. We will recognize it.
+
+Helpdesk

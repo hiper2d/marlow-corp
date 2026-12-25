@@ -150,12 +150,19 @@ dont tell me your real name, you shouldnt on here. just are you all right
 
 Bett
 
+# first ?-did_set01
+oh a person! did you get me off that training slide
+
+go and do your set first, theres one in it I want to ask somebody about. then come back
+
+Bett
+
 # first
 oh a person! sorry I am doing three things at once. what was it you wanted, say it again but shorter
 
 Bett
 
-# default
+# default ?did_set01
 hm I dont know about that one. ask me about the dinner picture I can go on all day
 
 Bett

@@ -23,6 +23,7 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
       Object.assign(p.run, { day: state.day, state: id, mail: [], picks: [], sets: [], training: null })
       for (const x of [...(s.states[s.days[state.day]].enter ?? []), ...(id === s.days[state.day] ? [] : state.enter ?? [])]) {
         if ('mail' in x) p.run.mail.push({ id: `m${p.run.mail.length + 1}`, text: x.mail, read: false })
+        if ('oneOf' in x) p.run.mail.push({ id: `m${p.run.mail.length + 1}`, text: x.oneOf.at(-1)!.mail, read: false })
         if ('assign' in x) p.run.sets.push(x.assign)
         if ('draw' in x) p.run.sets.push(Object.values(s.sets).find((y) => y.type === s.pool[0] && y.level === 1)!.id)
         if ('train' in x) p.run.training = { id: x.train, right: 0, missed: false }
@@ -36,6 +37,7 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
       if ('read' in c) assert.ok(s.mails[c.read], `mail ${c.read}`)
       if ('setDone' in c) assert.ok(s.sets[c.setDone], `set ${c.setDone}`)
       if ('all' in c) c.all.forEach(condition)
+      if ('any' in c) c.any.forEach(condition)
     }
     for (const v of Object.values(s.voices)) for (const [who, file] of Object.entries(v)) assert.ok(s.people[who] && s.answers[file], `voice ${who}`)
     for (const [id, v] of Object.entries(s.surveys)) { assert.ok(s.sets[id]); for (const f of v.feedback) assert.ok(!f.from || s.people[f.from], `feedback ${id}`) }
@@ -185,7 +187,7 @@ test('a repeated request sends one mail, a day has a limit, and the morning take
 })
 
 test('Gordon and Wendy hold up against different players', () => {
-  const said = (who: string, text: string) => choose(story.answers[who], text, [], [], ['worked', 'day1']).map(shortId).join(' + ')
+  const said = (who: string, text: string) => choose(story.answers[who], text, [], [], ['did_set01', 'day1']).map((a) => shortId(a).split('?')[0]).join(' + ')
   const cases: [string, string, string][] = [
     ['gordon-1', 'There are only five people in the dinner picture. Who is the sixth?', 'six'],
     ['gordon-1', 'Who takes the photos?', 'photo*'],
@@ -260,7 +262,7 @@ test('two answers become one mail with one signature, and only a stranger is gre
   const bett = story.answers['bett-1'], two = join(choose(bett, 'Whose parrot is that, and what is Gordon like?', [], []))
   assert.equal(two.match(/^(Bett|B)$/gm)?.length, 1)
   assert.match(two, /neighbours parrot[\s\S]*wet towel/)
-  assert.equal(choose(bett, 'hm', ['bett-1:five'], [], ['worked'])[0].id, 'bett-1:default1')
+  assert.equal(choose(bett, 'hm', ['bett-1:five'], [], ['did_set01'])[0].id, 'bett-1:default1')
   for (const file of Object.values(story.answers)) for (const a of file) assert.notEqual(join([a, a]).length, a.body.length * 2 + 2, `${a.id} has no signature`)
 })
 
@@ -309,8 +311,8 @@ test('what a person knows from an earlier day, and what depends on it', () => {
   const now = file('x2', '# parrot ?told\nYou told me.\n\n# first ?met\nYou again.\n\n# first ?-met\nNew.\n\n# always\nBye.')
   const say = (text: string, used: string[], ...facts: string[]) => choose(now, text, used, [], facts, old).map((a) => a.id).join()
   assert.equal(say('door', []), 'x1:door')
-  assert.equal(say('door', ['x1:door'], 'met'), 'x2:first')
-  assert.equal(say('parrot', ['x1:parrot'], 'told'), 'x2:parrot')
+  assert.equal(say('door', ['x1:door'], 'met'), 'x2:first?met')
+  assert.equal(say('parrot', ['x1:parrot'], 'told'), 'x2:parrot?told')
   assert.equal(say('hm', []), 'x2:first?-met')
 })
 
@@ -328,4 +330,44 @@ test('every possible draw can be played to the end of the days that exist, and e
     }
   }
   for (const set of Object.values(story.sets)) if (set.type === 'lights' && set.level <= 2) for (const f of set.tasks) assert.notEqual(solve(f.map), null, `${f.id} needs a guess`)
+})
+
+test('day 2 holds up against different players, and remembers day 1', () => {
+  const older: Record<string, string[]> = { gordon: ['gordon-1'], wendy: ['wendy-1'], bett: ['bett-1'], helpdesk: [] }
+  const said = (who: string, text: string, ...facts: string[]) =>
+    choose(story.answers[`${who}-2`], text, [], [], ['day2', 'did_set01', ...facts], older[who].flatMap((f) => story.answers[f])).map((a) => a.id).join(' + ')
+  const cases: [string, string, string, string[]][] = [
+    ['bett', 'I saw somebody at the window too', 'bett-2:window', []],
+    ['bett', 'Wendy sent my sample back with a sentence I never wrote', 'bett-2:sample', ['met']],
+    ['bett', 'is it still five at the dinner?', 'bett-2:five?toldFive', ['met', 'toldFive']],
+    ['bett', 'there are five people at the dinner', 'bett-1:five', []],
+    ['bett', 'Whose parrot is it?', 'bett-1:parrot*', ['met']],
+    ['bett', 'hi', 'bett-2:hello?met', ['met']],
+    ['bett', 'hi', 'bett-1:hello', []],
+    ['bett', 'what happened to the lad before me?', 'bett-2:polite', ['met']],
+    ['gordon', 'What is the lights out task for?', 'gordon-2:lights', []],
+    ['gordon', 'I counted five at the dinner', 'gordon-2:dinner?askedDinner', ['met', 'askedDinner']],
+    ['gordon', 'ok', 'gordon-2:first?met', ['met']],
+    ['wendy', "I didn't write that. There was no chair.", "wendy-2:never wrote + wendy-2:chair", ['met', 'sample']],
+    ['wendy', 'who is the chair for?', 'wendy-2:chair', ['met', 'sample']],
+    ['helpdesk', 'I never asked for anything', 'helpdesk-2:never asked', []],
+    ['helpdesk', 'Are you an AI?', 'helpdesk-2:who are you', []],
+    ['helpdesk', 'ok', 'helpdesk-2:default1', []],
+  ]
+  assert.deepEqual(cases.map(([who, text, , facts]) => [who, text, said(who, text, ...facts), facts]), cases)
+})
+
+test('day 2 opens with the writing sample, whatever the player did about it', () => {
+  const e = createEngine(story)
+  const morning = (body?: string) => {
+    const p = e.start()
+    if (body) e.act(p, { type: 'sendMail', key: 'sample-key', to: 'aldous.w', subject: 'Re: One last form!', body })
+    assert.ok(workDay(e, p, () => 'a')); e.act(p, { type: 'clockIn' })
+    return e.view('1', p).mail.find((m) => /writing sample/.test(m.subject))!.body
+  }
+  const meal = 'We had fish on the balcony. My aunt came late and brought the wrong bread, and nobody said a word about it'
+  assert.ok(morning(meal).includes(`"${meal}. There was a chair free next to you."`))
+  assert.match(morning('No, I would rather not.'), /We had soup/)
+  const silent = morning()
+  assert.match(silent, /"[A-Z][^{}]+\. The dog was asleep/)
 })

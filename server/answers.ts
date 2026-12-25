@@ -21,8 +21,8 @@ export function parseAnswers(file: string, raw: string): Answer[] {
     const kind = list === 'long' || list === 'first' || list === 'default' || list === 'always' ? list : 'words'
     // The id is saved with the player, so it must survive new blocks: the first word, or a count for defaults.
     const name = kind === 'default' ? `default${blocks.slice(0, i).filter((b) => b.startsWith('default')).length + 1}` : list.split(',')[0]
-    // What is needed belongs to the id only where the same word is there twice.
-    const id = `${file}:${seen.has(`${file}:${name}`) ? [name, ...needs].join('?') : name}`
+    // The same word may be there twice, with different needs.
+    const id = `${file}:${kind === 'default' ? name : [name, ...needs].join('?')}`
     if (!list || !body.join('').trim() || seen.has(id)) throw new Error(`answers ${file}: block "${head}" is empty or there twice`)
     seen.add(id)
     const words = kind !== 'words' ? [] : list.split(',').map((w) =>
@@ -58,7 +58,9 @@ export function choose(answers: Answer[], text: string, used: string[], today: s
   }
   const hits = (a: Answer) => a.words.filter((w) => w.test(plain)).length
   const isHello = (a: Answer) => shortId(a).startsWith('hello')
-  const topics = free.filter((a) => hits(a) > 0 && !isHello(a)).sort((a, b) => hits(b) - hits(a)).slice(0, 2)
+  const about = free.filter((a) => hits(a) > 0 && !isHello(a)), fresh = about.filter((a) => answers.includes(a))
+  // What they say about something today replaces what they said about it before.
+  const topics = (fresh.length ? fresh : about).sort((a, b) => hits(b) - hits(a)).slice(0, 2)
   // A word in passing is not a second question.
   if (topics.length) return topics.filter((a) => hits(a) * 2 >= hits(topics[0]))
   const met = answers.some((a) => used.includes(a.id))
