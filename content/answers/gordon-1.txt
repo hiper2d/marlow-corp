@@ -27,7 +27,7 @@ I've never met Mr. Marlow. Nobody in my department has. We get a card from him e
 
 Gordon
 
-# before me, last employee, happened to, previous, predecessor, last person, used to work, position
+# before me, why did they leave, last employee, happened to, previous, predecessor, last person, used to work, position
 Somebody had the position before you, yes. They were good at it.
 
 I'd rather not go into it by mail.
@@ -60,7 +60,7 @@ Fill in Wendy's form. It's quicker than not filling it in.
 
 Gordon
 
-# quit*, resign*, leave, leaving, stop working
+# quit*, resign*, want to leave, can i leave, going to leave, stop working
 You can go whenever you like. Clock out, and don't clock in again. A few people have done it that way.
 
 I'd finish the set first, though. They don't like an open set.
