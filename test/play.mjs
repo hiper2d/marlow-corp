@@ -111,7 +111,17 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await has('Set finished'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`); await p.click('.survey .primary'); await has('ones that talk to you')
   await p.click('.comment a'); await until('document.querySelector(".to input")?.value==="sandell.r"'); await field('textarea','Yes, me too. The woman at the window.'); await p.click('.write .primary'); await has('Sent mail')
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('only mine'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(2) a'); await has('looking at the button now'); await p.shot(D+n+'-cardigan.png')
-  await p.click('nav a:nth-child(3)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 3'); await has('need your starting slip'); await p.shot(D+n+'-day3-end.png'); say('day 3 done')
+  await p.click('nav a:nth-child(3)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 3'); await p.shot(D+n+'-day3-end.png'); say('day 3 done')
+  // Day 4: somebody writes very nicely. The drawn task may stay open.
+  await p.click('.center .primary'); await has('Inbox (2)'); await p.click('.list li:first-child a'); await has('It is only a cardigan'); await p.shot(D+n+'-morning4.png'); await p.click('a[href^="#write/"]'); await field('textarea','What is your parrot called?'); await p.click('.write .primary'); await has('Sent mail')
+  await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('It has a lovely name!'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(3) a'); await has('I had six out of eight')
+  await p.click('nav a:nth-child(2)'); await p.click('.work li:nth-child(2) a')
+  for (let i=1;i<=8;i++) { await has(`Pair ${i} of 8`); if(i===8) await p.shot(D+n+'-pair8.png'); await p.click(`.messages button:nth-of-type(${'ababbabb'.charCodeAt(i-1)-96})`) }
+  await has("Today's work"); await p.click('.work li:nth-child(3) a'); await has('The number is always correct'); await p.click('nav a:nth-child(2)'); await p.click('.work li:first-child a')
+  for (let i=1;i<=8;i++) { await has(`Picture ${i} of 8`); await until('document.querySelector("img.picture")?.naturalWidth>0'); if(i===7||i===8) await p.shot(`${D}${n}-day4-${i}.png`); await p.click(`.choices button:nth-of-type(${'caaaaccc'.charCodeAt(i-1)-96})`) }
+  await has('Set finished'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`); await p.click('.survey .primary'); await has('What a wonderful set'); await p.click('nav a:nth-child(1)'); await has('Inbox (2)')
+  await p.click('.list li:first-child a'); await has('Please tell me that'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(2) a'); await has('Your probation is over')
+  await p.click('nav a:nth-child(3)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 4'); await has('need your starting slip'); await p.shot(D+n+'-day4-end.png'); say('day 4 done')
   await p.click('.mornings button'); await has('will be lost'); await p.shot(D+n+'7.png'); await p.click('.mornings button'); await has('Inbox (2)')
   await training(); await has('Picture 1 of 10'); say(await p.eval('location.hash+" sideways overflow "+(document.documentElement.scrollWidth-innerWidth)'))
   // No player can be fired on day 1, so write that ending into the save and look at the screen.

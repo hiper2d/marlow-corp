@@ -4,7 +4,7 @@ import type { Story } from './engine.ts'
 
 export const story: Story = {
   ...loadContent(),
-  days: { 1: 'day1', 2: 'day2', 3: 'day3' },
+  days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4' },
   states: {
     day1: {
       day: 1,
@@ -53,18 +53,42 @@ export const story: Story = {
       ] }],
       blocked: 'Your work for today is not finished, or you have unread mail.',
     },
+    // The Bett who writes from today on is not Bett. Nobody says so.
+    day4: {
+      day: 4,
+      enter: [{ mail: 'day4' }, { mail: 'goodmorning' }, { assign: 'set04' }, { assign: 'person01' }, { draw: 'A', level: 2 }],
+      // The drawn task can stay open today. Gordon hints at it.
+      next: [{ when: { all: [{ setDone: 'set04' }, { setDone: 'person01' }] }, to: 'day4evening' }],
+      clockOut: [],
+      blocked: 'Your work for today is not finished.',
+    },
+    day4evening: {
+      day: 4,
+      enter: [
+        { mail: 'probation' },
+        { oneOf: [{ when: { signal: 'rutaTold' }, mail: 'rutatold' }, { when: { signal: 'rutaWaits' }, mail: 'rutawaits' }, { mail: 'rutanew' }] },
+      ],
+      clockOut: [{ all: [
+        { read: 'day4' }, { read: 'goodmorning' }, { read: 'probation' },
+        { any: [{ read: 'rutatold' }, { read: 'rutawaits' }, { read: 'rutanew' }] },
+      ] }],
+      blocked: 'You have unread mail.',
+    },
   },
   goodbyes: {
     1: 'Thank you for your work.',
     2: 'Thank you for your work. We have left a light on for you.',
     3: 'Thank you for your work. Somebody is keeping your chair warm.',
+    4: 'Thank you for your work. Thank you for your work.',
   },
   notices: ['warning1', 'warning2'],
   voices: {
     1: { gordon: 'gordon-1', wendy: 'wendy-1', bett: 'bett-1' },
     2: { gordon: 'gordon-2', wendy: 'wendy-2', bett: 'bett-2', helpdesk: 'helpdesk-2' },
     3: { gordon: 'gordon-3', wendy: 'wendy-3', bett: 'bett-3', helpdesk: 'helpdesk-3', ruta: 'ruta-3' },
+    4: { gordon: 'gordon-4', wendy: 'wendy-4', bett: 'bett-4', helpdesk: 'helpdesk-4', ruta: 'ruta-4' },
   },
+  replaced: { bett: 4 },
   // A perfect employee who writes a few mails a day gets to 140 in the second week.
   // Ten wrong answers in a row cost half the score, and one good set wins most of it back.
   rules: { right: 2, wrong: -5, mail: 1, startled: -3, noticeBelow: 70, promotedAt: 140 },

@@ -1,5 +1,4 @@
 {
-  "about": "Draft, not loaded. Drawn in tools/clipart.mjs (--later). When it moves to sets/, put the alt texts into pictures.json and take p23 and p24 out of returns.json.",
   "id": "set04",
   "type": "picture",
   "level": 2,
@@ -7,7 +6,6 @@
   "tasks": [
     {
       "picture": "p36",
-      "alt": "An office building at night. Five windows are lit.",
       "descriptions": {
         "a": "An office building at night.",
         "b": "An office building with nobody in it.",
@@ -21,7 +19,6 @@
     },
     {
       "picture": "p35",
-      "alt": "A gray left glove on a fence post.",
       "descriptions": {
         "a": "A left glove.",
         "b": "A right glove.",
@@ -49,12 +46,10 @@
         "a": "The team won. One of them was not needed for it.",
         "b": "They got out of the elevator. Most of them.",
         "d": "A beige wall. Clearing the rest will take us a little longer."
-      },
-      "alt": "Five office workers in front of a beige wall. There is a gap between the last two on the right."
+      }
     },
     {
       "picture": "p34",
-      "alt": "An empty elevator with its doors open. The display says 4. There is a piece of paper on the floor.",
       "descriptions": {
         "a": "An empty elevator.",
         "b": "An elevator, going up.",
@@ -68,7 +63,6 @@
     },
     {
       "picture": "p32",
-      "alt": "A man with a briefcase at a bus stop.",
       "descriptions": {
         "a": "He is waiting.",
         "b": "He has been told to wait.",
@@ -83,7 +77,6 @@
     },
     {
       "picture": "p33",
-      "alt": "An empty birdcage with its door open. A green feather lies on the floor.",
       "descriptions": {
         "a": "A birdcage with its door open.",
         "b": "A birdcage that is too small.",
@@ -111,12 +104,10 @@
         "a": "The meeting about the chicken is still going. One more was sent for.",
         "b": "Five people waiting for a train. One who came on it.",
         "d": "The restaurant is closed. One guest has not been asked to leave."
-      },
-      "alt": "Six people around a dinner table with a roast chicken. The one closest to the camera is seen from behind, in a yellow cardigan."
+      }
     },
     {
       "picture": "p31",
-      "alt": "A kitchen with one chair. On the table are a mug, a yellow note and an open tin of buttons.",
       "descriptions": {
         "a": "A kitchen with one chair.",
         "b": "A kitchen. The kettle has just boiled.",

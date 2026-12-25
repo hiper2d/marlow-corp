@@ -51,6 +51,8 @@ export type Story = Content & {
   pool: TaskType[]
   /** Who answers mail, by day: person to a file in content/answers. The latest one speaks; from earlier ones a person still knows the answers to questions. The rest stay silent. */
   voices: Record<number, Record<string, string>>
+  /** Person to the day somebody else took over the address. Nothing the first one would have said is said after that. */
+  replaced: Record<string, number>
   rules: {
     right: number
     wrong: number
@@ -194,7 +196,7 @@ export function createEngine(story: Story, random: () => number = Math.random) {
   }
 
   function answer(run: Run, person: string, sent: SavedSent) {
-    const files = Object.keys(story.voices).map(Number).filter((d) => d <= run.day).map((d) => story.voices[d][person]).filter(Boolean).reverse()
+    const files = Object.keys(story.voices).map(Number).filter((d) => d <= run.day && !(d < story.replaced[person] && story.replaced[person] <= run.day)).map((d) => story.voices[d][person]).filter(Boolean).reverse()
     if (!files.length) return
     const [now, ...older] = files.map((f) => story.answers[f]), today = sentToday(run).map((s) => s.id)
     const said = run.mail.flatMap((m) => 'said' in m && m.from === person ? m.said.map((id) => ({ id, today: today.includes(m.re) })) : [])

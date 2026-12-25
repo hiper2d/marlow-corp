@@ -42,6 +42,7 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
     }
     for (const v of Object.values(s.voices)) for (const [who, file] of Object.entries(v)) assert.ok(s.people[who] && s.answers[file], `voice ${who}`)
     for (const [id, v] of Object.entries(s.surveys)) { assert.ok(s.sets[id]); for (const f of v.feedback) assert.ok(!f.from || s.people[f.from], `feedback ${id}`) }
+    for (const who of Object.keys(s.replaced)) assert.ok(s.people[who])
     for (const n of s.notices) assert.ok(s.mails[n], `notice ${n}`)
     for (const [d, id] of Object.entries(s.days)) assert.equal(s.states[id]?.day, Number(d), `start of day ${d}`)
     for (const m of Object.values(s.mails)) assert.ok(s.people[m.from], `sender ${m.from}`)
@@ -174,6 +175,16 @@ test('a real address is remembered, also a guessed one; a person says everything
   assert.deepEqual(p.run.addresses, ['quiet.q@marlow.corp', 'boss.b@marlow.corp'])
   day(p, right)
   assert.deepEqual(['x', 'x'].map(says), ['Enough.', null], 'the last line works again tomorrow')
+})
+
+test('whoever takes over an address never speaks with the old voice', () => {
+  const e = createEngine(story)
+  const all = ['parrot', 'What is the parrot called?', 'gordon', 'wendy', 'ai', 'marlow', 'knee', 'quality', 'night', 'pay', 'sister', 'phone', 'martin', 'door', 'x', 'y', 'z', 'q']
+  const p = e.start()
+  for (const d of [1, 2, 3]) { assert.ok(workDay(e, p, () => 'a')); p.run.quality = 100; e.act(p, { type: 'clockIn' }); assert.equal(p.run.day, d + 1) }
+  for (const [i, body] of all.entries()) e.act(p, { type: 'sendMail', key: `replaced-${i}`, to: 'kowal.b', subject: 'Re: hm', body })
+  const said = p.run.mail.flatMap((m) => 'said' in m ? m.said : [])
+  assert.ok(said.length > 8 && said.every((id) => id.startsWith('bett-4:')), said.join())
 })
 
 test('a repeated request sends one mail, a day has a limit, and the morning takes mails back', () => {
@@ -337,6 +348,7 @@ test('every possible draw can be played to the end of the days that exist, and e
     for (const d of Object.keys(story.days)) {
       assert.equal(p.run.day, Number(d))
       assert.ok(workDay(e, p, () => 'a'), `day ${d} with ${draw}`)
+      p.run.quality = 100 // this bot is not good enough to keep the job
       e.act(p, { type: 'clockIn' })
     }
   }
@@ -455,4 +467,10 @@ test('somebody changes rooms: a number changes, and the floor can still be solve
   const map = ['o..', '.P.', '...']
   assert.equal(darkRooms(map, []).size, 1)
   assert.equal(moveSomebody(map, [], [4]), null, 'somebody the player has met stays')
+})
+
+test('real story: always picking the first answer gets you fired, and nothing sooner than the third night', () => {
+  const e = createEngine(story), p = e.start()
+  for (const d of [1, 2, 3]) { assert.deepEqual([p.run.day, p.run.ending], [d, null]); assert.ok(workDay(e, p, () => 'a')); p.run.quality = Math.min(p.run.quality, 60); e.act(p, { type: 'clockIn' }) }
+  assert.equal(p.run.ending, 'fired')
 })

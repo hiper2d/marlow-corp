@@ -1,4 +1,4 @@
-// node tools/clipart.mjs: draws the pictures of sets 1 to 3 as clip art, into client/public/p/.
+// node tools/clipart.mjs: draws the pictures of sets 1 to 4 as clip art, into client/public/p/.
 // They stand in until there are real ones. File names are the picture ids and say nothing.
 import { mkdirSync, writeFileSync } from 'node:fs'
 const out = new URL('../client/public/p/', import.meta.url)
@@ -169,9 +169,7 @@ const scenes = {
   p30: () => rect(0, 0, 400, 300, '#a89878', NONE) + rect(0, 190, 400, 110, '#805c38', NONE) + rect(150, 18, 100, 58, '#203050') + line('M200 18 V76 M150 47 H250') + [[112, 118], [200, 112], [288, 118]].map(([x, y]) => chairBack(x, y, .7)).join('')
     + shape('M75 172 L325 172 L372 262 L28 262 Z', '#f0ece0') + shape('M28 262 L372 262 L372 276 L28 276 Z', '#c8c4b8') + [[118, 188], [200, 184], [282, 188], [84, 222], [316, 222]].map(([x, y]) => oval(x, y, 19, 6, '#f4f4ff') + shape(`M${x - 9} ${y} q5 -4 9 0 q5 3 8 -1 q-3 5 -9 4 Z`, '#a86030', NONE) + line(`M${x - 13} ${y + 3} L${x + 11} ${y - 4}`, 'stroke="#808080" stroke-width="2.5"')).join('') + oval(200, 244, 21, 7, '#ffffff')
     + oval(200, 220, 50, 11, '#c0c8d0') + line('M176 218 Q200 196 226 216 M186 216 l-3 -11 M197 211 l-1 -11 M209 211 l3 -10 M219 215 l6 -8', 'stroke="#f0e4c8" stroke-width="5" stroke-linecap="round"') + rect(136, 200, 11, 18, '#c0e0f0') + rect(258, 230, 11, 18, '#c0e0f0') + shape('M300 206 q14 -10 26 0 l-6 10 h-16 Z', '#fff') + chairBack(262, 246, 1),
-}
-// Day 4. Not written to the public folder until a player can reach it: node tools/clipart.mjs --later some/folder
-const later = {
+  // Set 4.
   // The office photo again, without the one who blinked. The others didn't move up.
   p23: () => scenes.p08(true),
   // The dinner again. Six people. The one in front has a yellow cardigan and her back to us.
@@ -192,9 +190,8 @@ const later = {
   p36: () => rect(0, 0, 400, 300, '#101830', NONE) + oval(340, 48, 20, 20, '#f0f0d0', NONE) + [[30, 40], [70, 90], [50, 160], [370, 120], [320, 100], [350, 190]].map(([x, y]) => oval(x, y, 1.8, 1.8, '#fff', NONE)).join('') + rect(0, 270, 400, 30, '#202028', NONE) + rect(92, 30, 210, 242, '#48506c')
     + Array.from({ length: 30 }, (_, i) => rect(108 + (i % 5) * 37, 44 + Math.floor(i / 5) * 34, 26, 22, [3, 6, 14, 20, 23].includes(i) ? '#ffe870' : '#182038')).join('') + rect(182, 246, 30, 26, '#302820') + rect(172, 238, 50, 8, '#808898'),
 }
-for (const [id, draw] of Object.entries(process.argv[2] === '--later' ? later : scenes)) {
-  if (process.argv[2] === '--later') { mkdirSync(process.argv[3], { recursive: true }); writeFileSync(`${process.argv[3]}/${id}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">${draw()}</svg>\n`); continue }
+for (const [id, draw] of Object.entries(scenes)) {
   writeFileSync(new URL(`${id}.svg`, out), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">${draw()}</svg>\n`)
 }
 const sheet = Object.keys(scenes).sort().map((id) => `<img src="/p/${id}.svg" width="400" height="300">`).join('')
-if (process.argv[2] && process.argv[2] !== '--later') writeFileSync(process.argv[2], `<body style="margin:0;width:1620px;line-height:0;background:#000">${sheet}</body>`)
+if (process.argv[2]) writeFileSync(process.argv[2], `<body style="margin:0;width:1620px;line-height:0;background:#000">${sheet}</body>`)

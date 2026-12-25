@@ -41,9 +41,10 @@ export const fixture = (): Story => ({
   },
   trainings: { how: { title: 'LATER how', slides: [{ title: 'LATER', text: 'LATER' }], questions: [1, 2].map((n) => ({ text: `LATER ${n}`, options: { a: 'No', b: 'Yes' }, right: 'b', hint: 'LATER hint' })) } },
   surveys: { one: { questions: [{ id: 'q', text: 'Sure?', options: { a: 'Yes', b: 'No' } }], feedback: [{ text: 'Fine.' }, { from: 'quiet', text: 'Not fine.' }] } },
-  voices: { 1: { boss: 'boss1' }, 3: { boss: 'boss3' } },
+  voices: { 1: { boss: 'boss1' }, 3: { boss: 'boss3', quiet: 'boss3' }, 2: { quiet: 'boss1' } },
   answers: { boss1: parseAnswers('boss1', '# parrot*, bird !asked\nPolly.\n\n# default\nBusy.\n\n# always\nEnough.'), boss3: parseAnswers('boss3', '# always\nLATER.') },
   goodbyes: { 1: 'Bye.', 2: 'LATER bye' },
   notices: ['n1', 'n2'],
+  replaced: { quiet: 3 },
   rules: { right: 2, wrong: -5, startled: -3, mail: 1, noticeBelow: 70, promotedAt: 40 },
 })
