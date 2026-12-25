@@ -4,3 +4,5 @@ chat/
 handoffs/
 .DS_Store
 .browser/
+# story secrets: the repo is public
+private/
