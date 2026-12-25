@@ -22,7 +22,7 @@ right-click.
 
 **Days.** The portal shows a workday, but no clock moves it. A day ends when the player has done
 what it needs, and most days accept one of several things: finish the set, or get an answer out
-of someone, or find something. About ten workdays, two weeks. The first version is the first day.
+of someone, or find something. Every morning is a checkpoint you can go back to. About ten workdays, two weeks. The first version is the first day.
 
 **How it moves.** A state machine on the server. Player actions change the state, and the client
 gets only the current view.
@@ -148,7 +148,8 @@ the only tool, and Colm is on the list.
 
 ## Endings
 
-- **Fired.** "Employee number not recognized." You can go back to that morning, or apply again. The
+- **Fired.** "Employee number not recognized." You can go back to the morning of any day you
+  have worked, or apply again. The
   new hire's tasks have your old mails in them.
 - **Promoted.** MARLOW runs the company, everyone is pleased, and your mail is answered before you
   open it.

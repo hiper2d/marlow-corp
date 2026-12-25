@@ -1,14 +1,15 @@
 # NEXT
 
-State: no game code yet. On 2026-12-25 (02:32 UTC) Alex sent a big second message. `IDEA.md` and
-`PLAN.md` are rewritten around it, and `art/PROMPTS.md` has prompts for the first ten pictures.
+State: no game code yet. Alex read the rewritten `IDEA.md` and likes it (2026-12-25, 02:42 UTC). The idea
+is settled.
 
-First thing to do: check `chat/new/` for his answer on the rewrite and on pictures, then PLAN task 1,
-the skeleton. Nothing he can still change affects task 1. Send him a screenshot, desktop and phone.
+First thing to do: PLAN task 1, pictures and descriptions on paper. He asked for this focus and said
+not to generate anything. The ten prompts for set 1 are in `art/PROMPTS.md`; no descriptions are written
+yet. After that, task 2, the skeleton, with placeholders. Screenshots to him, desktop and phone.
 
-Waiting for Alex, none of it blocks: which picture generator and what price (ten now, my guess is
-60 to 80 for the whole game). Until then, placeholders.
-My choice, easy to undo: after being fired you can go back to that morning.
+Pictures: probably Midjourney for originals, Nano Banana for edits, not final. No generation until he
+says so. My guess is 60 to 80 pictures for the whole game.
+Checkpoints: his call, every day is one. My addition, easy to undo: any earlier morning can be chosen.
 
 Settled by Alex: pages, not windows. Workdays, but no clock: a day ends when the player does one of
 the things it needs. Main task is a picture with four descriptions, ten per set, more task types

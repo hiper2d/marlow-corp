@@ -17,8 +17,12 @@
   employee loses, a rebel is fired. Lies told in tasks are the weapon in the terminal fight.
 - Pictures stay ordinary, the words go wrong. Cheaper, and scarier than a scary picture.
 - Two ways to lose someone: gone (bounce, no-sharing mail) and replaced (same address, nicer).
+- Alex, 2026-12-25: every day is a checkpoint. Mine: you can go back to any earlier morning, not only
+  the last one. Both numbers build up over days, so "this morning" can already be too late. Going
+  back restores the whole save and drops the days after it.
 
 ## Open
+- Does MARLOW remember a day the player undid? One line from it, once, would be enough. Tempting.
 - Quality score is visible, the other number isn't. How does a player ever suspect it exists?
 - Being fired must feel earned, never like a parser misread a mail. Warnings come first, always.
 - The passphrase has to be guessable from Bett's hints, also for a player whose Bett is replaced.

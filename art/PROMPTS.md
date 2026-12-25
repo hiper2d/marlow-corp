@@ -1,6 +1,8 @@
 # Pictures (set 1, first day)
 
-No money spent until Alex says yes to a generator and a price.
+Alex, 2026-12-25: write prompts and descriptions, don't generate anything yet. Not final, but likely
+Midjourney for the originals and Nano Banana for edits. Nano Banana alone is the cheap option.
+So every prompt has to work in both: plain sentences, no tool-specific flags in the table.
 
 **Look.** Stock photos from a 1995 clip-art CD. Generate clean, then a script here shrinks them to
 640x480 and dithers to 256 colors. That gives every picture the same age and hides generator flaws.
@@ -23,6 +25,7 @@ Landscape 4:3, any size from 1024 wide up. No text in the pictures. Invented peo
 | p09 | A hallway in a house with four doors, the last one slightly open, daytime |
 | p10 | An elderly man asleep in an armchair in front of a television that is on, blue light |
 
-p01, p04, p08 and p09 come back later with one thing changed, so keep the full-size originals and,
-if the generator has them, the seeds. An edit of the original is better than a new picture.
+p01, p04, p08 and p09 come back later with one thing changed, so keep the full-size originals.
+The change is made by editing the original, never by generating a new picture. Write an edit prompt
+as one change plus "keep everything else exactly the same".
 Example, p01 returning: same photo, two empty chairs, everyone looking at the camera.
