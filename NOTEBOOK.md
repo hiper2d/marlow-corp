@@ -70,6 +70,13 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Are the pictures all from staff homes? The parrot and the group photo are Bett's. If yes, who does
   the fish belong to? Gordon, I think. Would be found out in the second week, not said.
 - Does MARLOW remember a day the player undid? One line from it, once, would be enough. Tempting.
+- Bett's hints now on day 1: a polite predecessor whose mails then stopped, a meal story that came back with a detail she
+  never wrote, a nice letter from Mr. Marlow. Too much for one day? Only for someone who writes to her ten times.
+- **Day 2, first mail: Wendy returns the writing sample, "corrected".** The player's own text, word for word, with one
+  sentence added at the end: "There was a chair free next to you." Their words, so it lands without any AI. Whoever
+  refused gets the soup version, written by the company. Whoever ignored her gets a sample too. That's the worst one.
+- The meal comes back again as a picture later, with the chair in it.
+- Scripted lines are said once each. A player who asks the same thing twice gets a stock line. With a model this goes away.
 - Quality score is visible, the other number isn't. How does a player ever suspect it exists?
 - Being fired must feel earned, never like a parser misread a mail. Warnings come first, always.
 - The passphrase has to be guessable from Bett's hints, also for a player whose Bett is replaced.
@@ -102,4 +109,9 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - A mail is a text file in `content/mails/` (From, Subject, empty line, body). The browser gets a number, not the file name.
 - A signal from a character is `engine.signal(progress, name)`, inside `store.update`. The model call goes before
   it, outside the update, because updates wait for each other.
-- `SAVE_VERSION` in `server/store.ts`: raise it when the save's shape changes. Old saves then ask for a new slip.
+- `SAVE_VERSION` in `server/store.ts`: raise it when the save's shape changes, and add the step to `parseSave`. Mornings
+  are saved runs too, so change them as well. Players online keep their saves.
+- Online: `npm run play:built` plays the exact folder Vercel gets, with a fake Upstash. `play` and `play:built` can run
+  at the same time. Don't rebuild while something is being played from `.vercel/output`.
+- Tabs in the shared headless Chrome hide each other; music is silent in a hidden one. The play test turns that off.
+- `python3 tools/music_box.py --without E6 --out /somewhere.mp3` plays the tune with a hole in it, for later.

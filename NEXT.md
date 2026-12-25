@@ -1,27 +1,26 @@
 # NEXT
 
-State: tasks 1 to 4 of phase 1 are done. Day 1 plays: slip, login, Gordon's welcome, set 1 with
-placeholder texts, a second mail from Gordon, clock out, go back to the morning. Saves survive a restart.
-There is no day 2: clocking in after day 1 returns to the finished day 1. Notices, being fired and
-promoted work in the engine and are tested on the invented story in `test/story.fixture.ts`; a player
-can't reach them until later days exist. The fired screen is real, the other two endings have stand-in lines.
+State: every task of phase 1 is built (2026-12-25). Day 1 plays from start to finish: slip, login, mails from Gordon and
+Wendy, a training, set 1 with placeholder texts, a survey, other people's feedback, Bett, writing mail to anyone,
+clock out. Then "Your next workday has not been scheduled yet", because there is no day 2. Music box with a button.
+Characters answer with handwritten blocks (`content/answers/`), no AI. Notices, firing and promotion work in the engine
+and are tested on the invented story in `test/story.fixture.ts`; a player can't reach them yet.
 
-Run it: `npm run play` plays it on desktop and phone with its own servers and its own saves (screenshots in
-`shots/`, look at them with Read). `npm run check` checks types and content and runs the tests. `npm run dev`
-is for people: http://localhost:5173. Don't start it from a session: a later command can't stop it. In
-the sandbox nothing notices file changes, so a running server is always stale.
+**Every push to `main` goes online** as soon as Alex has connected Vercel and Upstash. Ask or read whether the first
+deploy worked: nothing was ever tried on the real services. `/api/health` says if the database is there. If the build
+output format makes trouble, the other way is the entry file Vercel describes in `handoffs/in/vercel-hono-docs.md`.
 
-First thing to do: PLAN task 4a, the music box. Alex asked for it on 2026-12-25, along with trainings (first one
-is new task 7a in phase 1) and guests who apply for the job (proposed as phase 3). See "Training, guests, music"
-in `IDEA.md`: lines marked (M) are mine and he hasn't confirmed them. I asked him where free play should end.
+Run it: `npm run play` (dev) and `npm run play:built` (the folder Vercel gets) play desktop and phone with their own
+servers; run both at once, screenshots are in `shots/`. `npm run check` checks types, content and tests. `npm run dev` is for
+people: http://localhost:5173. In the sandbox nothing notices file changes, so a running server is always stale.
 
-Then PLAN task 5, mail. Compose to any address, replies, bounces with headers. The save
-already collects addresses from mails the player has read (`run.addresses`); the view doesn't send them
-yet. A sent mail needs its own shape: `SavedMail.text` only names a file in `content/mails/`.
-`parseAction` in `server/app.ts` must learn every new action. Then task 6, the characters.
+First thing to do: read what the stranger said (below, or `NOTEBOOK.md`), then plan phase 2 in `PLAN.md`: several sets in
+one day, levels, the first drawn task, and day 2, which opens with the writing sample.
 
-Alex likes the style and all task ideas and has no time to review: keep going without him, he is not needed
-for tasks 5 to 8. New from him on 2026-12-25: every task has levels, new tasks arrive while old ones are already
+Waiting for Alex, nothing blocks: Vercel and the database; which model and what limit for real characters; where free
+play ends (I proposed day 4). Lines marked (M) in `IDEA.md` are mine and he hasn't confirmed them.
+
+Alex likes the style and all task ideas and has no time to review: keep going without him. New from him on 2026-12-25: every task has levels, new tasks arrive while old ones are already
 strange, a random choice of tasks per game, simple JS games, no listening tasks. It is in `IDEA.md` under "Levels" and at
 the end of `PLAN.md` for phase 2. It changes nothing in phase 1. I offered three games (NOTEBOOK) and
 said I start with Lights out unless he prefers another.
@@ -41,4 +40,4 @@ Stack: Vite + React + Hono + TypeScript, LLM and storage behind interfaces with 
 versions, spending cap on the server. Hosting like Werewolf; web now, iOS and Android later.
 
 The story lives in this repo, public for now, his decision. Handoffs still carry no spoilers.
-Old notes: ask for them once the first day is playable.
+Old notes: ask for them now, the first day is playable.

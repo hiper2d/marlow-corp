@@ -68,6 +68,9 @@ Days in order, one act per phase. Tasks arrive by the table under "Levels" in `I
 - Then the first drawn task on day 2. The pool needs at least three tasks before the draw means
   anything. Until then it is fixed.
 
+**Day 2 opens with the writing sample coming back** (see `NOTEBOOK.md`). Needs a mail that quotes the player: the signals
+`sample` and `refused` are already saved, and so is the mail itself (`run.sent`).
+
 **Training in phase 2:** a set type like the others. A pool of courses, drawn into the save, so going back
 keeps them. Replay from a "My training" page; passing repairs some quality score. Limit how much per day, or
 it is a free pass.
