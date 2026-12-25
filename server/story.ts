@@ -54,6 +54,11 @@ export const story: Story = {
       blocked: 'Your work for today is not finished, or you have unread mail.',
     },
   },
+  goodbyes: {
+    1: 'Thank you for your work.',
+    2: 'Thank you for your work. We have left a light on for you.',
+    3: 'Thank you for your work. Somebody is keeping your chair warm.',
+  },
   notices: ['warning1', 'warning2'],
   voices: {
     1: { gordon: 'gordon-1', wendy: 'wendy-1', bett: 'bett-1' },

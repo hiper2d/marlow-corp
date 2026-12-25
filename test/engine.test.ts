@@ -58,6 +58,8 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
   })
 }
 
+test('real story: every day has a goodbye', () => { for (const d of Object.keys(story.days)) assert.ok(story.goodbyes[Number(d)]) })
+
 test('three bad days: a notice, a second notice, fired', () => {
   const p = engine.start()
   day(p, wrong)
@@ -132,7 +134,7 @@ test('the client is told nothing about later or about the hidden number', () => 
   assert.doesNotMatch(JSON.stringify(view), /LATER/)
   const fresh = engine.view('1', engine.start())
   assert.deepEqual(Object.keys(fresh).sort(),
-    ['addresses', 'clockOutBlocked', 'clockedOut', 'day', 'employee', 'ending', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'quality', 'sent', 'training', 'work'])
+    ['addresses', 'clockOutBlocked', 'clockedOut', 'day', 'employee', 'ending', 'goodbye', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'quality', 'sent', 'training', 'work'])
   assert.deepEqual(Object.keys(fresh.mail[0]).sort(), ['address', 'body', 'from', 'id', 'read', 'subject'])
   const task = fresh.work[0].task!
   assert.ok(task.type === 'picture')
@@ -226,6 +228,11 @@ test('Gordon and Wendy hold up against different players', () => {
     ['wendy-1', 'My aunt made soup and there was no bread. My uncle came late, as always, and nobody asked him why.', 'long'],
   ]
   assert.deepEqual(cases.map(([who, text]) => [who, text, said(who, text)]), cases)
+})
+
+test('after the writing sample, a question about the chair is answered', () => {
+  const said = choose(story.answers['wendy-1'], "What do you mean, you'll find me a chair? It was a made-up meal. Who else reads these?", ['wendy-1:long'], ['wendy-1:long'], ['day1'])
+  assert.equal(shortId(said[0]), 'find me a chair')
 })
 
 test('the survey comes after the last picture, once, and then the feedback', () => {

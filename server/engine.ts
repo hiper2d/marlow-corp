@@ -43,6 +43,8 @@ export type Story = Content & {
   /** Day number to the state it starts in. */
   days: Record<number, string>
   states: Record<string, State>
+  /** By day: what the portal says after clocking out. */
+  goodbyes: Record<number, string>
   /** Mails for the first and second notice. The third notice is being fired. */
   notices: [string, string]
   /** Task types that can be drawn. */
@@ -450,6 +452,7 @@ export function createEngine(story: Story, random: () => number = Math.random) {
       employee,
       day: run.day,
       clockedOut: run.clockedOut,
+      goodbye: run.clockedOut ? story.goodbyes[run.day] ?? '' : '',
       nextDay: story.days[run.day + 1] !== undefined,
       ending: run.ending,
       quality: run.quality,

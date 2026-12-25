@@ -79,6 +79,8 @@ export type View = {
   employee: string
   day: number
   clockedOut: boolean
+  /** What the portal says after clocking out. */
+  goodbye: string
   /** False when the story isn't written any further than today. */
   nextDay: boolean
   ending: 'fired' | 'promoted' | 'stopped' | null

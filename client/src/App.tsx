@@ -279,7 +279,7 @@ function ClockedOut({ view, error, act }: PageProps) {
         <TitleBar>Marlow Corp Employee Portal</TitleBar>
         <div className="pad">
           <p>You have clocked out of day {view.day}.</p>
-          <p>Thank you for your work.</p>
+          <p>{view.goodbye}</p>
           {error && <p className="error" role="alert">{error}</p>}
           {view.nextDay
             ? <button className="primary" onClick={() => { go('inbox'); act({ type: 'clockIn' }) }}>Clock in</button>
