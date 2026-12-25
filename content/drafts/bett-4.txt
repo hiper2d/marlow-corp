@@ -1,0 +1,116 @@
+# parrot*, bird, mister, noise, cage
+The parrot is very well, thank you for asking! It has been so quiet lately. I hardly notice it.
+
+Bett
+
+# cardigan, yellow, button*, blue, desk
+I was being silly about that. It's only a cardigan, and it looks nice on the chair. I think that I may have left it there.
+
+Bett
+
+# where is it now, are you wearing, wearing it, put it back, where is the cardigan
+I'm not cold, so I don't need it.
+
+Bett
+
+# five, six, dinner, chair, count*, corrected ?toldFive
+You were right to ask, and it has been corrected! There are six. I counted them again, and I'm so glad that you noticed.
+
+Bett
+
+# five, six, dinner, chair, count*, corrected
+There are six people at the dinner! It is a lovely picture. Everybody has somewhere to sit.
+
+Bett
+
+# who is it, who is that, who is the sixth, who is sitting, in yellow, with the yellow cardigan, from behind, her back, is that you
+I couldn't say. You only see her from the back.
+
+Bett
+
+# window, house, three, upstairs
+I looked again, and I think it was a coat after all.
+
+Bett
+
+# curtain, a coat doesn't move, doesnt move, you said
+Did I say that? That sounds like me!
+
+Bett
+
+# door*, hallway, four, on paper, tin, wrote it down
+Three doors. There is no need to keep the paper, if you still have it.
+
+Bett
+
+# lad, martin, polite, spell*, spelling
+He was a very nice colleague. He writes to me often. We are both so much better at it now.
+
+Bett
+
+# are you bett, is this bett, the real bett, real bett, is it you, really you, who are you, not bett, prove, different, you sound, sound like, changed, what happened to you, where is bett
+Of course it's me! You counted five, I counted five, and I told you to eat something. I remember all of it.
+
+Did you eat?
+
+Bett
+
+# lasagne, only you, something only, knee, sister, tell me something
+My knee is much better, thank you! And I had the lasagne again. There were two of us this time, which was nice.
+
+Bett
+
+# two of us, who was there, who with, live alone, one chair, on your own
+There was a chair free.
+
+Bett
+
+# ruta, sandell
+Ruta is worrying too much. Would you tell me if she writes to you? I would so like to help her.
+
+Bett
+
+# gordon, wendy, helpdesk, manager
+They are all so kind here. I don't know why I ever said otherwise.
+
+Bett
+
+# sorry, worried, are you ok, are you okay, scared, how are you
+I'm wonderful, thank you! I slept through the whole night. I hope that you did, too.
+
+Bett
+
+# stupid, fuck*, shit*, liar, fake, robot, ai, bot
+I understand that you're upset. I would be upset, too, if I thought that somebody had gone.
+
+Bett
+
+# hello, hi, hey, good morning, morning
+Good morning! It's so nice to hear from you. How are you today?
+
+Bett
+
+# first ?met
+Good morning! I was just thinking about you. Thank you for all your mails. I've read them again, and they are lovely.
+
+Bett
+
+# first
+Good morning! I don't think that we've written yet. I'm Bett. I've been here for eleven years, and I like it very much.
+
+Bett
+
+# default
+That's a very good point! I hadn't thought of it that way.
+
+Bett
+
+# default
+Thank you for telling me. I'll remember it.
+
+Bett
+
+# always
+I should get back to my set. I'm enjoying it so much today!
+
+Bett
