@@ -5,7 +5,7 @@ import { extname } from 'node:path'
 import handler from '../.vercel/output/functions/api.func/server/index.mjs'
 const out = new URL('../.vercel/output/', import.meta.url)
 const { routes } = JSON.parse(readFileSync(new URL('config.json', out), 'utf8'))
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg' }
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg' }
 
 createServer((req, res) => {
   const path = new URL(req.url, 'http://x').pathname

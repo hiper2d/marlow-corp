@@ -34,6 +34,19 @@
 - No mail may comment on the picture with the wrong count. I had Gordon say "if one seemed off, that's
   normal" and cut it: it told the player where to look. Bett is the one who brings it up.
 
+## Phase 1, played by a stranger (2026-12-25, a subagent, about 5 minutes, before the fixes)
+- Worked: guessed that labels become the truth, and that the chair is kept for the player. Remembered Bett first ("then I
+  was in one"), Wendy's chair second, and "nobody at this address" for their own number third. Would come back for Bett.
+- Broke it: Bett greeted them as a stranger right after her best line. Every curious player asks "which picture?" there.
+  **When a line makes the player ask something, write the answer to that question first.**
+- Two questions in one mail got one answer, five times. Now both are answered. The limit of 15 mails came without warning.
+- Dull: pictures 1 to 4. "I look at the words, not at the picture", because the picture was words. Now drawn.
+- Nearly missed: the Write button at Bett's remark, the delivery details. Gordon's second mail now points at the remarks.
+- Not done: only two of the ten pictures have anything in them to find. Set 2 needs more to look at and less to laugh at.
+- The fixed version has not been played by a stranger yet.
+- Bett now says she remembers the office photo being taken, "its the other one I dont". That is the dinner with her back
+  to us on day 4. Keep that promise.
+
 ## Task ideas
 "Who is speaking" and "Lost property" are in (Alex, 2026-12-25). Details worth keeping:
 - Who is speaking: early, a man ordering a pizza, badly. Later some lines fit neither speaker, and the two
@@ -87,8 +100,8 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 
 - The score in the status bar moves right after a pick, so it tells you at once if you were wrong. Good on
   day 1. When nothing fits, it turns into MARLOW's opinion of you, live. Keep it, I think.
-- With placeholders the picture says "five adults" in words, right above "a family of six". Much easier to
-  catch than in a photo. Don't judge the trick from a placeholder playtest.
+- Clip art (`tools/clipart.mjs`): I can move one chair and nothing else changes. A generator can't promise that, and the
+  returning pictures live from exactly that. Photos would be more unsettling. Asked Alex.
 - Buttons with four jokes: I answer without looking at the picture. Fine for set 1, a problem if set 2 does it too.
 
 ## Tech notes

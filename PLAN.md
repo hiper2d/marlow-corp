@@ -35,7 +35,22 @@ network and no keys.
 7. **Gordon and Wendy.** Done 2026-12-25. Both write first. Wendy asks for a writing sample (a made-up meal).
 7a. **First training.** Done 2026-12-25. Five slides, three questions, Bett as the example.
 8. **Survey, feedback, Bett.** Done 2026-12-25. The set counts as finished after the survey.
-9. **End of phase.** Play it myself, a stranger plays it, write it up, tell Alex.
+9. **End of phase.** Done 2026-12-25. A stranger played it, see `NOTEBOOK.md`. The ten pictures of set 1 are drawn as
+   clip art (`tools/clipart.mjs`) until Alex decides about real ones.
+
+## Phase 2: day 2, and a reason to come back
+
+Reason: the stranger wanted to return to ask Bett about the picture and to see whether the soup shows up. Done when a
+player can clock in on day 2, gets something back that they wrote themselves, and does a second kind of task.
+
+1. **Several sets in a day, types and levels.** See below, "Phase 2 starts with levels and the draw".
+2. **The writing sample comes back,** from Wendy, with one sentence added. Three versions: wrote one, refused, ignored it.
+3. **Set 2** drawn as clip art, with more to find in the pictures. Text exists (`draft: true`).
+4. **Lights out,** level 1: the first drawn task. Solvable without guessing.
+5. **Day 2 for Gordon, Wendy and Bett.** They remember day 1: what was asked, what was said.
+6. A stranger plays both days. First thing to check: do the fixes to Bett hold?
+
+Day 2 stays unreachable (not in `story.days`) until all of it works.
 
 **Waits for Alex: characters on a real model.** `answer()` in `server/engine.ts` is the only door: a model goes
 behind it, the scripted block stays as the backup. Through `@hiper2d/ai-agents`: system prompt, history, command,

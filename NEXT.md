@@ -1,7 +1,7 @@
 # NEXT
 
 State: every task of phase 1 is built (2026-12-25). Day 1 plays from start to finish: slip, login, mails from Gordon and
-Wendy, a training, set 1 with placeholder texts, a survey, other people's feedback, Bett, writing mail to anyone,
+Wendy, a training, set 1 with clip art I drew in code, a survey, other people's feedback, Bett, writing mail to anyone,
 clock out. Then "Your next workday has not been scheduled yet", because there is no day 2. Music box with a button.
 Characters answer with handwritten blocks (`content/answers/`), no AI. Notices, firing and promotion work in the engine
 and are tested on the invented story in `test/story.fixture.ts`; a player can't reach them yet.
@@ -14,10 +14,10 @@ Run it: `npm run play` (dev) and `npm run play:built` (the folder Vercel gets) p
 servers; run both at once, screenshots are in `shots/`. `npm run check` checks types, content and tests. `npm run dev` is for
 people: http://localhost:5173. In the sandbox nothing notices file changes, so a running server is always stale.
 
-First thing to do: read what the stranger said (below, or `NOTEBOOK.md`), then plan phase 2 in `PLAN.md`: several sets in
-one day, levels, the first drawn task, and day 2, which opens with the writing sample.
+First thing to do: phase 2 in `PLAN.md`, task 1. What the stranger said about day 1 is in `NOTEBOOK.md`.
 
-Waiting for Alex, nothing blocks: Vercel and the database; which model and what limit for real characters; where free
+Waiting for Alex, nothing blocks: Vercel and the database; which model and what limit for real characters; clip art for good
+or real pictures; where free
 play ends (I proposed day 4). Lines marked (M) in `IDEA.md` are mine and he hasn't confirmed them.
 
 Alex likes the style and all task ideas and has no time to review: keep going without him. New from him on 2026-12-25: every task has levels, new tasks arrive while old ones are already

@@ -53,7 +53,7 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   }
   await training(true)
   for (let i=1;i<=10;i++) {
-    await has(`Picture ${i} of 10`)
+    await has(`Picture ${i} of 10`); await until('document.querySelector("img.picture")?.naturalWidth>0')
     if (i===3) { await reload(); await has('Picture 3 of 10'); say('reload keeps login, page and progress') }
     if (i===5||i===7) { await p.shot(`${D}${n}-task${i}.png`); say('last button bottom', await p.eval('Math.round([...document.querySelectorAll(".choices button")].at(-1).getBoundingClientRect().bottom)+", page ends "+Math.round(document.querySelector(".page").getBoundingClientRect().bottom)')) }
     await p.click(`.choices button:nth-of-type(${'cbdacbcbad'.charCodeAt(i-1)-96})`)

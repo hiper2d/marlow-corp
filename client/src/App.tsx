@@ -220,7 +220,7 @@ function PictureQuestion({ task, act }: { task: PictureTask; act: PageProps['act
       <div className="progress" role="progressbar" aria-label="Set progress" aria-valuemin={0} aria-valuemax={task.total} aria-valuenow={task.done}>
         {Array.from({ length: task.total }, (_, i) => <span key={i} className={i < task.done ? 'on' : ''} />)}
       </div>
-      <Picture alt={task.alt} />
+      <Picture id={task.picture} alt={task.alt} />
       <div className="choices">
         <p>Which description fits?</p>
         {task.options.map((o) => (
@@ -231,9 +231,11 @@ function PictureQuestion({ task, act }: { task: PictureTask; act: PageProps['act
   )
 }
 
-/** Until there are real pictures, the frame says what will be in it. */
-function Picture({ alt }: { alt: string }) {
-  return <div className="picture well"><p>{alt}</p></div>
+/** If a picture can't be loaded, the frame says what is in it. */
+function Picture({ id, alt }: { id: string; alt: string }) {
+  const [missing, setMissing] = useState(false)
+  if (missing) return <div className="picture well"><p>{alt}</p></div>
+  return <img className="picture well" src={`${import.meta.env.BASE_URL}p/${id}.svg`} alt={alt} onError={() => setMissing(true)} />
 }
 
 function ClockOut({ view, act }: { view: View; act: PageProps['act'] }) {

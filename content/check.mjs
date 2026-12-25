@@ -39,5 +39,9 @@ for (const f of ['mails/', 'answers/', 'surveys/', 'trainings/'].flatMap((d) => 
   if (/[^\x20-\x7e\n]/.test(readFileSync(new URL(f, import.meta.url), 'utf8'))) bad(f, 'use plain ASCII: straight quotes, no em-dash')
 }
 for (const id of Object.keys(pictures)) if (!used.has(id)) bad(id, 'in pictures.json but never used')
+// The first set has drawings. A set that players can reach should never fall back to words.
+for (const t of read('sets/set01.json').tasks) {
+  try { readFileSync(new URL(`../client/public/p/${t.picture}.svg`, import.meta.url)) } catch { bad(t.picture, 'has no drawing, see tools/clipart.mjs') }
+}
 console.log(problems.length ? problems.join('\n') : `ok, ${used.size} pictures`)
 process.exit(problems.length ? 1 : 0)
