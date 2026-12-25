@@ -3,6 +3,7 @@ import type { Action, Mail, PictureTask, Slip, View } from '../../shared/types.t
 import { getView, hasToken, hire, LoggedOut, logIn, logOut, send } from './api.ts'
 import { Icon, type IconName } from './Icon.tsx'
 import { Music } from './Music.tsx'
+import { Sent, SentPage, Write } from './Write.tsx'
 
 /** The page lives in the address (#inbox, #inbox/m1), so the phone's back button works. */
 function useRoute(): string[] {
@@ -14,7 +15,7 @@ function useRoute(): string[] {
   }, [])
   return hash.replace('#', '').split('/')
 }
-const go = (to: string) => { location.hash = to }
+export const go = (to: string) => { location.hash = to }
 
 export function App() {
   const [view, setView] = useState<View | null>(null)
@@ -32,9 +33,10 @@ export function App() {
   }, [fail])
   useEffect(() => { if (hasToken()) load() }, [load])
 
+  /** True if the portal took it. */
   const act = useCallback((a: Action) => {
     setError('')
-    return send(a).then(setView, fail)
+    return send(a).then((v) => { setView(v); return true }, (e) => { fail(e); return false })
   }, [fail])
 
   if (loading) return <main className="center"><p className="panel pad">Connecting to the portal...</p></main>
@@ -107,12 +109,13 @@ function Login({ notice, onView }: { notice: string; onView: (v: View) => void }
   )
 }
 
-type PageProps = { view: View; error: string; act: (a: Action) => Promise<void> }
+export type PageProps = { view: View; error: string; act: (a: Action) => Promise<boolean> }
 
 function Portal({ view, error, act }: PageProps) {
   const [page, id] = useRoute()
   const unread = view.mail.filter((m) => !m.read).length
   const open = page === 'inbox' ? view.mail.find((m) => m.id === id) : undefined
+  const sent = page === 'sent' ? view.sent.find((m) => m.id === id) : undefined
   const current = ['labeling', 'clock-out'].includes(page) ? page : 'inbox'
   const items: { to: string; icon: IconName; label: string; badge?: number }[] = [
     { to: 'inbox', icon: 'mail', label: 'Inbox', badge: unread },
@@ -133,7 +136,9 @@ function Portal({ view, error, act }: PageProps) {
       <main className="panel page">
         {error && <p className="error" role="alert">{error}</p>}
         {current === 'labeling' ? <Labeling view={view} act={act} /> : current === 'clock-out' ? <ClockOut view={view} act={act} />
-          : open ? <MailPage key={open.id} mail={open} act={act} /> : <Inbox mail={view.mail} />}
+          : page === 'write' ? <Write key={id} view={view} act={act} answer={view.mail.find((m) => m.id === id)} />
+            : sent ? <SentPage mail={sent} /> : page === 'sent' ? <Sent mail={view.sent} />
+              : open ? <MailPage key={open.id} mail={open} act={act} /> : <Inbox mail={view.mail} />}
       </main>
       <footer className="panel">
         <span className="well">Employee {view.employee}</span>
@@ -149,6 +154,7 @@ function Inbox({ mail }: { mail: Mail[] }) {
   return (
     <>
       <h2>Inbox</h2>
+      <p className="row"><a className="button" href="#write">Write a mail</a><a className="button" href="#sent">Sent mail</a></p>
       <ul className="well list">
         {mail.map((m) => (
           <li key={m.id}>
@@ -166,12 +172,13 @@ function MailPage({ mail, act }: { mail: Mail; act: PageProps['act'] }) {
   useEffect(() => { if (!mail.read) act({ type: 'readMail', id: mail.id }) }, [mail.id, mail.read, act])
   return (
     <>
-      <p><a className="button" href="#inbox">Back to inbox</a></p>
+      <p className="row"><a className="button" href="#inbox">Back to inbox</a><a className="button" href={`#write/${mail.id}`}>Reply</a></p>
       <dl>
         <dt>From</dt><dd>{mail.from} &lt;{mail.address}&gt;</dd>
         <dt>Subject</dt><dd>{mail.subject}</dd>
       </dl>
       <div className="well body">{mail.body}</div>
+      {mail.headers && <details><summary>Delivery details</summary><pre className="well">{mail.headers}</pre></details>}
     </>
   )
 }
@@ -244,7 +251,9 @@ function ClockedOut({ view, error, act }: PageProps) {
           <p>You have clocked out of day {view.day}.</p>
           <p>Thank you for your work.</p>
           {error && <p className="error" role="alert">{error}</p>}
-          <button className="primary" onClick={() => { go('inbox'); act({ type: 'clockIn' }) }}>Clock in</button>
+          {view.nextDay
+            ? <button className="primary" onClick={() => { go('inbox'); act({ type: 'clockIn' }) }}>Clock in</button>
+            : <p>Your next workday has not been scheduled yet.</p>}
           <Mornings view={view} act={act} />
         </div>
       </div>

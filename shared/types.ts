@@ -1,7 +1,12 @@
 // Everything the client is ever told. Nothing about later days belongs here.
 export type Slip = { employee: string; password: string }
 
-export type Mail = { id: string; from: string; address: string; subject: string; body: string; read: boolean }
+export type Mail = { id: string; from: string; address: string; subject: string; body: string; read: boolean; headers?: string }
+/** `to` is a whole address. */
+export type SentMail = { id: string; to: string; subject: string; body: string }
+
+export const DOMAIN = '@marlow.corp'
+export const MAIL_LIMITS = { address: 40, subject: 80, body: 1500, perDay: 15 }
 
 export type PictureTask = {
   type: 'picture'
@@ -17,11 +22,18 @@ export type View = {
   employee: string
   day: number
   clockedOut: boolean
+  /** False when the story isn't written any further than today. */
+  nextDay: boolean
   ending: 'fired' | 'promoted' | 'stopped' | null
   quality: number
   /** Days whose morning the player can go back to. */
   mornings: number[]
   mail: Mail[]
+  sent: SentMail[]
+  /** Addresses the player has seen or reached. */
+  addresses: string[]
+  /** False when today's outbox is full. */
+  canWrite: boolean
   /** The next picture of the current set, or null when there is nothing to label. */
   task: PictureTask | null
   /** null when the player may clock out, otherwise what the portal says is missing. */
@@ -30,6 +42,8 @@ export type View = {
 
 export type Action =
   | { type: 'readMail'; id: string }
+  /** `key` is made up by the client, so that a repeated request sends one mail. `to` has no domain. */
+  | { type: 'sendMail'; key: string; to: string; subject: string; body: string }
   | { type: 'pick'; picture: string; description: string }
   | { type: 'clockOut' }
   | { type: 'clockIn' }

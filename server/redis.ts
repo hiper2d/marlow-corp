@@ -1,4 +1,4 @@
-import { SAVE_VERSION, type Save, type Store } from './store.ts'
+import { parseSave, type Save, type Store } from './store.ts'
 
 /** Saves nobody touched for this long disappear. Every change starts the time again. */
 const KEEP_SECONDS = 180 * 24 * 60 * 60
@@ -39,8 +39,8 @@ export class RedisStore implements Store {
     const key = this.key(employee)
     const text = key && await this.run('GET', key)
     if (typeof text !== 'string') return null
-    const save = JSON.parse(text) as Save
-    return save.version === SAVE_VERSION ? { key: key!, text, save } : null
+    const save = parseSave(text)
+    return save && { key: key!, text, save }
   }
 
   async create(save: Save): Promise<boolean> {

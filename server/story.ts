@@ -21,6 +21,7 @@ export const story: Story = {
     },
   },
   notices: ['warning1', 'warning2'],
+  busy: { gordon: 'gordon-busy', wendy: 'wendy-busy' },
   // Ten wrong answers in a row cost half the score, and one good set wins most of it back.
-  rules: { right: 2, wrong: -5, noticeBelow: 70, promotedAt: 70 },
+  rules: { right: 2, wrong: -5, mail: 1, noticeBelow: 70, promotedAt: 70 },
 }

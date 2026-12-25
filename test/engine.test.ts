@@ -33,6 +33,7 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
       if ('setDone' in c) assert.ok(s.sets[c.setDone], `set ${c.setDone}`)
       if ('all' in c) c.all.forEach(condition)
     }
+    for (const [who, text] of Object.entries(s.busy)) assert.equal(s.mails[text]?.from, who, `busy ${who}`)
     for (const n of s.notices) assert.ok(s.mails[n], `notice ${n}`)
     for (const [d, id] of Object.entries(s.days)) assert.equal(s.states[id]?.day, Number(d), `start of day ${d}`)
     for (const m of Object.values(s.mails)) assert.ok(s.people[m.from], `sender ${m.from}`)
@@ -121,7 +122,7 @@ test('the client is told nothing about later or about the hidden number', () => 
   assert.doesNotMatch(JSON.stringify(view), /LATER/)
   const fresh = engine.view('1', engine.start())
   assert.deepEqual(Object.keys(fresh).sort(),
-    ['clockOutBlocked', 'clockedOut', 'day', 'employee', 'ending', 'mail', 'mornings', 'quality', 'task'])
+    ['addresses', 'canWrite', 'clockOutBlocked', 'clockedOut', 'day', 'employee', 'ending', 'mail', 'mornings', 'nextDay', 'quality', 'sent', 'task'])
   assert.deepEqual(Object.keys(fresh.mail[0]).sort(), ['address', 'body', 'from', 'id', 'read', 'subject'])
   assert.deepEqual(Object.keys(fresh.task!).sort(), ['alt', 'done', 'options', 'picture', 'total', 'type'])
   assert.deepEqual(Object.keys(fresh.task!.options[0]).sort(), ['id', 'text'])
@@ -132,4 +133,44 @@ test('addresses are remembered once a mail is read', () => {
   assert.deepEqual(p.run.addresses, [])
   engine.act(p, { type: 'readMail', id: 'm1' })
   assert.deepEqual(p.run.addresses, ['boss.b@marlow.corp', 'other.o@marlow.corp'])
+})
+
+const write = (p: Progress, to: string, key = `key-${Math.random()}`, subject = 'Hi') =>
+  engine.act(p, { type: 'sendMail', key, to, subject, body: 'Text' })
+
+test('a mail to nobody comes back with headers, and teaches no address', () => {
+  const p = engine.start()
+  write(p, 'nobody.n')
+  const back = engine.view('123456', p).mail.at(-1)!
+  assert.equal(back.address, 'mailer@marlow.corp')
+  assert.match(back.body, /To: nobody\.n@marlow\.corp/)
+  assert.match(back.headers!, /From: 123456@marlow\.corp[\s\S]*bureau\.marlow\.corp/)
+  engine.act(p, { type: 'readMail', id: back.id })
+  assert.deepEqual(p.run.addresses, [])
+})
+
+test('a real address is remembered, also a guessed one; a busy person answers once a day', () => {
+  const p = engine.start(), count = () => p.run.mail.length, before = count()
+  write(p, 'quiet.q')
+  assert.equal(count(), before, 'silence, not a bounce')
+  write(p, 'boss.b'); write(p, 'boss.b')
+  assert.equal(count(), before + 1)
+  assert.equal(engine.view('1', p).mail.at(-1)!.subject, 'Re: Hi')
+  assert.deepEqual(p.run.addresses, ['quiet.q@marlow.corp', 'boss.b@marlow.corp'])
+  day(p, right)
+  write(p, 'boss.b')
+  assert.equal(engine.view('1', p).mail.at(-1)!.subject, 'Re: Hi')
+})
+
+test('a repeated request sends one mail, a day has a limit, and the morning takes mails back', () => {
+  const p = engine.start()
+  write(p, 'boss.b', 'same-key'); write(p, 'boss.b', 'same-key')
+  assert.equal(p.run.sent.length, 1)
+  for (let i = 0; i < 30; i++) write(p, 'quiet.q')
+  assert.equal(p.run.sent.length, 15)
+  assert.equal(engine.view('1', p).canWrite, false)
+  day(p, right)
+  assert.equal(engine.view('1', p).canWrite, true)
+  engine.act(p, { type: 'goBack', day: 1 })
+  assert.deepEqual(engine.view('1', p).sent, [])
 })

@@ -15,10 +15,10 @@ const sets = { one: set('one', 10, 'first'), two: set('two', 10, 'LATER'), three
 const pictures = Object.fromEntries(Object.values(sets).flatMap((s) => s.tasks.map((t) => [t.picture, `alt ${t.picture}`])))
 
 export const fixture = (): Story => ({
-  people: { boss: { name: 'Boss', address: 'boss.b@marlow.corp' } },
+  people: { boss: { name: 'Boss', address: 'boss.b@marlow.corp' }, quiet: { name: 'Quiet', address: 'quiet.q@marlow.corp' } },
   pictures, sets,
   mails: {
-    hello: mail('Hello', 'Ask other.o@marlow.corp.'), done: mail('Set done'),
+    hello: mail('Hello', 'Ask other.o@marlow.corp.'), done: mail('Set done'), busy: mail('Busy'),
     morning2: mail('LATER 2'), secret: mail('LATER secret'), morning3: mail('LATER 3'), morning4: mail('LATER 4'),
     n1: mail('LATER notice 1'), n2: mail('LATER notice 2'),
   },
@@ -35,6 +35,7 @@ export const fixture = (): Story => ({
     d4: { day: 4, enter: [{ mail: 'morning4' }, { assign: 'four' }], clockOut: [{ setDone: 'four' }], blocked: 'Finish the set.' },
     d5: { day: 5, enter: [{ end: 'stopped' }], clockOut: [], blocked: '' },
   },
+  busy: { boss: 'busy' },
   notices: ['n1', 'n2'],
-  rules: { right: 2, wrong: -5, noticeBelow: 70, promotedAt: 40 },
+  rules: { right: 2, wrong: -5, mail: 1, noticeBelow: 70, promotedAt: 40 },
 })

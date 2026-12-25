@@ -1,5 +1,6 @@
 // The state machine. The story is data (story.ts); this file only knows how to run it.
-import type { Action, View } from '../shared/types.ts'
+import { DOMAIN, MAIL_LIMITS, type Action, type Mail, type View } from '../shared/types.ts'
+import { bounce, MAILER } from './bounce.ts'
 import type { Content } from './content.ts'
 
 export type Condition =
@@ -35,9 +36,13 @@ export type Story = Content & {
   states: Record<string, State>
   /** Mails for the first and second notice. The third notice is being fired. */
   notices: [string, string]
+  /** What a person answers when nothing better is known: one mail a day, by id in people.json. Others stay silent. */
+  busy: Record<string, string>
   rules: {
     right: number
     wrong: number
+    /** How much a mail teaches MARLOW. */
+    mail: number
     /** A night with a quality score below this brings a notice. */
     noticeBelow: number
     /** MARLOW knows the player well enough to do without the staff. */
@@ -45,7 +50,9 @@ export type Story = Content & {
   }
 }
 
-export type SavedMail = { id: string; text: string; read: boolean }
+/** A text from content/mails (`re`: the sent mail it answers), or the bounce of a sent mail. */
+export type SavedMail = { id: string; read: boolean } & ({ text: string; re?: string } | { bounce: string })
+export type SavedSent = { id: string; key: string; day: number; to: string; subject: string; body: string }
 export type Pick = { day: number; set: string; picture: string; description: string }
 
 /** Everything that happened to one player so far. A checkpoint is a copy of this. */
@@ -55,6 +62,7 @@ export type Run = {
   clockedOut: boolean
   ending: Ending | null
   mail: SavedMail[]
+  sent: SavedSent[]
   set: string | null
   picks: Pick[]
   signals: string[]
@@ -80,21 +88,46 @@ export function createEngine(story: Story) {
   const picksIn = (run: Run, set: string) => run.picks.filter((p) => p.set === set).length
 
   function holds(run: Run, c: Condition): boolean {
-    if ('read' in c) return run.mail.some((m) => m.text === c.read && m.read)
+    if ('read' in c) return run.mail.some((m) => 'text' in m && m.text === c.read && m.read)
     if ('setDone' in c) return picksIn(run, c.setDone) >= story.sets[c.setDone].tasks.length
     if ('signal' in c) return run.signals.includes(c.signal)
     return c.all.every((x) => holds(run, x))
   }
 
-  function deliver(run: Run, text: string) {
+  function deliver(run: Run, mail: { text: string; re?: string } | { bounce: string }) {
     // The file name would give things away, so the client sees a number.
-    run.mail.push({ id: `m${run.mail.length + 1}`, text, read: false })
+    run.mail.push({ id: `m${run.mail.length + 1}`, read: false, ...mail })
+  }
+
+  function letter(run: Run, employee: string, m: SavedMail): Mail {
+    const sent = (id: string) => run.sent.find((s) => s.id === id)!
+    if ('bounce' in m) {
+      const { to, day } = sent(m.bounce)
+      return { id: m.id, read: m.read, from: MAILER.name, address: MAILER.address, ...bounce(employee + DOMAIN, to, day) }
+    }
+    const { from, subject, body } = story.mails[m.text]
+    const { name, address } = story.people[from]
+    return { id: m.id, read: m.read, from: name, address, subject: m.re ? reply(sent(m.re).subject) : subject, body }
+  }
+
+  const sentToday = (run: Run) => run.sent.filter((s) => s.day === run.day)
+
+  function send(run: Run, a: Extract<Action, { type: 'sendMail' }>) {
+    if (run.sent.some((s) => s.key === a.key) || sentToday(run).length >= MAIL_LIMITS.perDay) return
+    const to = a.to + DOMAIN, id = `s${run.sent.length + 1}`
+    run.sent.push({ id, key: a.key, day: run.day, to, subject: a.subject, body: a.body })
+    run.closeness += story.rules.mail
+    const person = Object.keys(story.people).find((p) => story.people[p].address === to)
+    if (!person) return deliver(run, { bounce: id })
+    remember(run, [to])
+    const text = story.busy[person], today = sentToday(run).map((s) => s.id)
+    if (text && !run.mail.some((m) => 'text' in m && m.text === text && today.includes(m.re ?? ''))) deliver(run, { text, re: id })
   }
 
   function enter(run: Run, id: string) {
     run.state = id
     for (const e of stateOf(run).enter ?? []) {
-      if ('mail' in e) deliver(run, e.mail)
+      if ('mail' in e) deliver(run, { text: e.mail })
       else if ('assign' in e) run.set = e.assign
       else if ('report' in e) run.reported = true
       else run.ending = e.end
@@ -139,13 +172,13 @@ export function createEngine(story: Story) {
       notice = story.notices[run.notices - 1]
     }
     if (run.closeness >= story.rules.promotedAt) { run.ending = 'promoted'; return }
-    if (notice) deliver(run, notice)
+    if (notice) deliver(run, { text: notice })
     beginDay(p, next)
   }
 
   function start(): Progress {
     const run: Run = {
-      day: 1, state: '', clockedOut: false, ending: null, mail: [], set: null, picks: [], signals: [],
+      day: 1, state: '', clockedOut: false, ending: null, mail: [], sent: [], set: null, picks: [], signals: [],
       addresses: [], quality: 100, closeness: 0, notices: 0, reported: false,
     }
     const p: Progress = { run, mornings: [] }
@@ -174,8 +207,13 @@ export function createEngine(story: Story) {
       const mail = run.mail.find((m) => m.id === a.id)
       if (!mail || mail.read) return
       mail.read = true
-      const { from, body } = story.mails[mail.text]
-      remember(run, [story.people[from].address, ...(body.match(ADDRESS) ?? [])])
+      // A bounce names an address that doesn't work, so it teaches none.
+      if ('text' in mail) {
+        const { from, body } = story.mails[mail.text]
+        remember(run, [story.people[from].address, ...(body.match(ADDRESS) ?? [])])
+      }
+    } else if (a.type === 'sendMail') {
+      send(run, a)
     } else if (a.type === 'pick') {
       const current = currentTask(run)
       if (!current || current.task.picture !== a.picture || !Object.hasOwn(current.task.descriptions, a.description)) return
@@ -205,14 +243,15 @@ export function createEngine(story: Story) {
       employee,
       day: run.day,
       clockedOut: run.clockedOut,
+      nextDay: story.days[run.day + 1] !== undefined,
       ending: run.ending,
       quality: run.quality,
       mornings: p.mornings.map((m) => m.day),
       clockOutBlocked: canClockOut(run) ? null : stateOf(run).blocked,
-      mail: run.mail.map(({ id, text, read }) => {
-        const { from, subject, body } = story.mails[text]
-        return { id, from: story.people[from].name, address: story.people[from].address, subject, body, read }
-      }),
+      mail: run.mail.map((m) => letter(run, employee, m)),
+      sent: run.sent.map(({ id, to, subject, body }) => ({ id, to, subject, body })),
+      addresses: run.addresses,
+      canWrite: sentToday(run).length < MAIL_LIMITS.perDay,
       task: current && {
         type: 'picture',
         done: current.done,
@@ -227,6 +266,8 @@ export function createEngine(story: Story) {
   return { start, act, signal, view }
 }
 export type Engine = ReturnType<typeof createEngine>
+
+const reply = (subject: string) => /^re:/i.test(subject) ? subject : `Re: ${subject}`
 
 function remember(run: Run, addresses: string[]) {
   run.addresses = [...new Set([...run.addresses, ...addresses])]

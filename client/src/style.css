@@ -37,6 +37,7 @@ label { display: block; margin-bottom: 12px; }
 
 .mornings { border-top: 1px solid var(--shade); margin-top: 20px; padding-top: 16px; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; }
+.known { margin: -4px 0 12px; }
 
 .portal { height: 100dvh; display: grid; gap: 6px; padding: 6px; grid-template: "head head" auto "nav page" 1fr "foot foot" auto / 200px 1fr; }
 .portal header { grid-area: head; }
@@ -51,9 +52,17 @@ nav a[aria-current] { box-shadow: var(--in); background: #dcdcdc; }
 
 .list { list-style: none; margin: 0; padding: 2px; }
 .list a { display: grid; grid-template-columns: 200px 1fr; gap: 2px 12px; padding: 12px; color: #000; text-decoration: none; }
+.none { padding: 12px; }
 .list a.unread { font-weight: bold; }
 .list a:active, .list a:focus-visible { background: var(--title); color: #fff; }
 .body { white-space: pre-wrap; max-width: 720px; padding: 16px; }
+details { margin-top: 12px; max-width: 720px; }
+summary { min-height: 44px; padding: 10px 0; cursor: pointer; }
+pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.5 "Courier New", monospace; }
+.write { max-width: 720px; }
+.to { display: flex; align-items: center; gap: 8px; }
+.to input { flex: 1; min-width: 0; }
+textarea { display: block; width: 100%; min-height: 200px; margin-top: 4px; padding: 10px; border: 0; border-radius: 0; background: #fff; box-shadow: var(--in); font: inherit; resize: vertical; }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 12px; }
 dt { color: #404040; }
 dd { margin: 0; overflow-wrap: anywhere; }

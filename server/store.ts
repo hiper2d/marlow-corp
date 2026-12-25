@@ -3,8 +3,8 @@ import { join } from 'node:path'
 import { Counter } from './counter.ts'
 import type { Progress } from './engine.ts'
 
-/** Raise it when old saves can't be read any more. They are then treated as unknown employees. */
-export const SAVE_VERSION = 1
+/** Raise it when the save's shape changes, and teach parseSave the step from the version before. */
+export const SAVE_VERSION = 2
 
 export type Save = {
   version: number
@@ -12,6 +12,16 @@ export type Save = {
   password: string
   tokens: string[]
   progress: Progress
+}
+
+/** Reads a stored save. Older ones are brought up to date here; one that can't be is null. */
+export function parseSave(text: string): Save | null {
+  const save = JSON.parse(text) as Save
+  if (save.version === 1) { // before players could write mails
+    for (const run of [save.progress.run, ...save.progress.mornings]) run.sent = []
+    save.version = 2
+  }
+  return save.version === SAVE_VERSION ? save : null
 }
 
 export interface Store {
@@ -58,8 +68,7 @@ export class FileStore implements Store {
     const path = this.path(employee)
     if (!path) return null
     try {
-      const save = JSON.parse(await readFile(path, 'utf8')) as Save
-      return save.version === SAVE_VERSION ? save : null
+      return parseSave(await readFile(path, 'utf8'))
     } catch (e) {
       if ((e as NodeJS.ErrnoException).code === 'ENOENT') return null
       throw e

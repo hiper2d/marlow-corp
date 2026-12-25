@@ -54,7 +54,15 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await has('set is finished'); await has('Inbox (1)'); say(await p.eval('document.querySelector("footer").innerText'))
   await p.click('nav a:nth-child(3)'); await has('unread mail')
   await p.click('nav a:nth-child(1)'); await until('document.querySelectorAll(".list a").length===2'); await p.click('.list li:last-child a'); await has('first set in'); await p.shot(D+n+'5.png')
-  await p.click('nav a:nth-child(3)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 1'); await until('box.paused'); await p.shot(D+n+'6.png')
+  // Mail: to somebody known, then to nobody. The draft survives a look at the inbox.
+  const field=async(sel,t)=>{await p.click(sel); await p.type(t)}
+  await p.click('nav a:nth-child(1)'); await p.click('a[href="#write"]'); await p.click('.known button'); await field('.write > label:nth-of-type(2) input','The dinner'); await field('textarea','Who is the sixth?\nI counted five.')
+  await p.shot(D+n+'-write.png'); await p.click('nav a:nth-child(1)'); await p.click('a[href="#write"]'); await until('document.querySelector("textarea")?.value.includes("counted")'); await p.click('.write .primary')
+  await has('Sent mail'); await until('document.querySelectorAll(".list a").length===1'); await p.click('nav a:nth-child(1)'); await has('Re: The dinner')
+  await p.click('a[href="#write"]'); await field('.to input','smith.j@example.com'); await field('textarea','Hello?'); await p.click('.write .primary'); await has('inside the company only')
+  await p.eval('document.querySelector(".to input").select()'); await p.type('smith.j'); await p.click('.write .primary'); await has('Sent mail'); await p.click('nav a:nth-child(1)'); await has('Not delivered'); await p.shot(D+n+'-inbox.png')
+  await p.click('.list li:last-child a'); await p.click('summary'); await has('X-Kept'); await p.shot(D+n+'-bounce.png')
+  await p.click('nav a:nth-child(3)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 1'); await until('box.paused'); await has('not been scheduled'); await p.shot(D+n+'6.png')
   await p.click('.mornings button'); await has('will be lost'); await p.shot(D+n+'7.png'); await p.click('.mornings button'); await has('Inbox (1)')
   await p.click('nav a:nth-child(2)'); await has('Picture 1 of 10'); say(await p.eval('location.hash+" sideways overflow "+(document.documentElement.scrollWidth-innerWidth)'))
   // No player can be fired on day 1, so write that ending into the save and look at the screen.

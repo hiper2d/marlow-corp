@@ -1,0 +1,98 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { DOMAIN, MAIL_LIMITS, type Mail, type SentMail, type View } from '../../shared/types.ts'
+import { go, type PageProps } from './App.tsx'
+
+type Draft = { key: string; to: string; subject: string; body: string }
+const DRAFT = 'marlow-draft:'
+const name = (address: string) => address.replace(DOMAIN, '')
+const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('')
+
+export function Write({ view, act, answer }: { view: View; act: PageProps['act']; answer?: Mail }) {
+  // Kept for this tab, so looking something up in the inbox doesn't lose the mail.
+  const place = `${DRAFT}${view.employee}:${view.day}:${answer?.id ?? ''}`
+  const [draft, setDraft] = useState<Draft>(() => {
+    try { const old = JSON.parse(sessionStorage.getItem(place)!); if (old) return old } catch { /* start a new one */ }
+    return {
+      key: newKey(), to: answer ? name(answer.address) : '', body: '',
+      subject: answer ? (/^re:/i.test(answer.subject) ? answer.subject : `Re: ${answer.subject}`).slice(0, MAIL_LIMITS.subject) : '',
+    }
+  })
+  const [problem, setProblem] = useState('')
+  const [busy, setBusy] = useState(false)
+  useEffect(() => sessionStorage.setItem(place, JSON.stringify(draft)), [place, draft])
+
+  if (!view.canWrite) {
+    return (
+      <>
+        <h2>Write a mail</h2>
+        <p>You have written enough for today.</p>
+        <p><a className="button" href="#inbox">Back to inbox</a></p>
+      </>
+    )
+  }
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
+    const to = name(draft.to.trim().toLowerCase())
+    if (!to) return setProblem('Please say who it is for.')
+    if (to.includes('@')) return setProblem('The portal delivers mail inside the company only.')
+    if (!/^[a-z0-9._-]+$/.test(to)) return setProblem('That does not look like an address.')
+    if (!draft.body.trim()) return setProblem('Your mail is empty.')
+    setProblem(''); setBusy(true)
+    if (await act({ type: 'sendMail', ...draft, to })) { sessionStorage.removeItem(place); go('sent') } else setBusy(false)
+  }
+  return (
+    <form className="write" onSubmit={submit}>
+      <h2>Write a mail</h2>
+      <label>To
+        <span className="to">
+          <input value={draft.to} maxLength={MAIL_LIMITS.address + DOMAIN.length} autoCapitalize="none" autoComplete="off" autoCorrect="off" spellCheck={false}
+            onChange={(e) => setDraft({ ...draft, to: e.target.value })} />
+          <span>{DOMAIN}</span>
+        </span>
+      </label>
+      {view.addresses.length > 0 && !answer && (
+        <div className="row known" role="group" aria-label="Addresses you know">
+          {view.addresses.map((a) => <button type="button" key={a} onClick={() => setDraft({ ...draft, to: name(a) })}>{name(a)}</button>)}
+        </div>
+      )}
+      <label>Subject
+        <input value={draft.subject} maxLength={MAIL_LIMITS.subject} autoComplete="off" onChange={(e) => setDraft({ ...draft, subject: e.target.value })} />
+      </label>
+      <label>Message
+        <textarea value={draft.body} maxLength={MAIL_LIMITS.body} onChange={(e) => setDraft({ ...draft, body: e.target.value })} />
+      </label>
+      {problem && <p className="error" role="alert">{problem}</p>}
+      <div className="row">
+        <button className="primary" disabled={busy}>Send</button>
+        <a className="button" href="#inbox">Back to inbox</a>
+      </div>
+    </form>
+  )
+}
+
+export function Sent({ mail }: { mail: SentMail[] }) {
+  return (
+    <>
+      <h2>Sent mail</h2>
+      <p><a className="button" href="#inbox">Back to inbox</a></p>
+      <ul className="well list">
+        {mail.length === 0 && <li className="none">You have not written to anyone.</li>}
+        {mail.map((m) => <li key={m.id}><a href={`#sent/${m.id}`}><span>{name(m.to)}</span><span>{m.subject}</span></a></li>)}
+      </ul>
+    </>
+  )
+}
+
+export function SentPage({ mail }: { mail: SentMail }) {
+  return (
+    <>
+      <p><a className="button" href="#sent">Back to sent mail</a></p>
+      <dl>
+        <dt>To</dt><dd>{mail.to}</dd>
+        <dt>Subject</dt><dd>{mail.subject}</dd>
+      </dl>
+      <div className="well body">{mail.body}</div>
+    </>
+  )
+}

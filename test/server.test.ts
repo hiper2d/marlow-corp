@@ -7,7 +7,7 @@ import type { Slip, View } from '../shared/types.ts'
 import { createApp, parseAction } from '../server/app.ts'
 import { createEngine } from '../server/engine.ts'
 import { RedisStore, redisSettings } from '../server/redis.ts'
-import { FileStore, SAVE_VERSION, type Save, type Store } from '../server/store.ts'
+import { FileStore, parseSave, SAVE_VERSION, type Save, type Store } from '../server/store.ts'
 import { WORDS } from '../server/words.ts'
 import { fakeUpstash } from './fakes.ts'
 import { fixture } from './story.fixture.ts'
@@ -141,12 +141,33 @@ test('wrong logins are refused, also ones that look like paths', async () => {
   }
 })
 
+const mail = { type: 'sendMail', key: 'abcdefgh', to: 'boss.b', subject: 'Hi', body: 'Hello' }
+
 test('nonsense from the client is refused', async () => {
   const app = restart(), { token } = await newPlayer(app)
   for (const bad of [null, 1, [], {}, { type: 'end' }, { type: 'readMail' }, { type: 'readMail', id: 'x'.repeat(99) },
-    { type: 'pick', picture: 'p' }, { type: 'goBack', day: '1' }, { type: 'goBack', day: 1.5 }]) {
+    { type: 'pick', picture: 'p' }, { type: 'goBack', day: '1' }, { type: 'goBack', day: 1.5 },
+    { ...mail, to: 'a b' }, { ...mail, to: 'x@example.com' }, { ...mail, to: '' }, { ...mail, to: 'x'.repeat(41) }, { ...mail, body: ' ' },
+    { ...mail, body: 'x'.repeat(1501) }, { ...mail, subject: 'x'.repeat(81) }, { ...mail, key: 'x' }, { ...mail, key: 5 }]) {
     assert.equal((await post(app, 'me/action', bad, token)).status, 400, JSON.stringify(bad))
   }
   assert.equal((await post(app, 'me/action', { type: 'x'.repeat(40000) }, token)).status, 413)
   assert.deepEqual(parseAction({ type: 'clockIn', extra: 1 }), { type: 'clockIn' })
+})
+
+test('a mail is tidied, and a script in it is only text', () => {
+  assert.deepEqual(parseAction({ ...mail, to: ' Boss.B ', subject: ' a\n b ', body: ' <script>\r\nx ' }),
+    { ...mail, to: 'boss.b', subject: 'a b', body: '<script>\nx' })
+  assert.equal((parseAction({ ...mail, subject: '' }) as typeof mail).subject, '(no subject)')
+})
+
+test('a save from before the mails still loads', () => {
+  const engine = createEngine(fixture()), progress = engine.start()
+  const old = JSON.parse(JSON.stringify({ version: 1, employee: '123456', password: 'teacup42', tokens: [], progress }))
+  for (const run of [old.progress.run, ...old.progress.mornings]) delete run.sent
+  const save = parseSave(JSON.stringify(old))!
+  assert.equal(save.version, SAVE_VERSION)
+  engine.act(save.progress, mail as Parameters<typeof engine.act>[1])
+  engine.act(save.progress, { type: 'goBack', day: 1 })
+  assert.deepEqual(engine.view('1', save.progress).sent, [])
 })

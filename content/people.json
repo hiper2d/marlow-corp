@@ -1,4 +1,10 @@
 {
   "gordon": { "name": "Gordon Teague", "address": "teague.g@marlow.corp" },
-  "wendy": { "name": "Wendy Aldous", "address": "aldous.w@marlow.corp" }
+  "wendy": { "name": "Wendy Aldous", "address": "aldous.w@marlow.corp" },
+  "bett": { "name": "Bett Kowal", "address": "kowal.b@marlow.corp" },
+  "ruta": { "name": "Ruta Sandell", "address": "sandell.r@marlow.corp" },
+  "colm": { "name": "Colm Fairley", "address": "fairley.c@marlow.corp" },
+  "perpetua": { "name": "Perpetua Lund", "address": "lund.p@marlow.corp" },
+  "dunstan": { "name": "Dunstan Pike", "address": "pike.d@marlow.corp" },
+  "helpdesk": { "name": "Helpdesk", "address": "helpdesk@marlow.corp" }
 }

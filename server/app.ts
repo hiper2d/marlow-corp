@@ -2,7 +2,7 @@ import { randomInt, randomUUID } from 'node:crypto'
 import { Hono, type Context } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { cors } from 'hono/cors'
-import type { Action, Slip } from '../shared/types.ts'
+import { MAIL_LIMITS, type Action, type Slip } from '../shared/types.ts'
 import { Counter } from './counter.ts'
 import type { Engine } from './engine.ts'
 import { SAVE_VERSION, type Store } from './store.ts'
@@ -37,6 +37,12 @@ export function parseAction(x: unknown): Action | null {
   switch (a.type) {
     case 'clockIn': case 'clockOut': return { type: a.type }
     case 'readMail': return short(a.id) ? { type: 'readMail', id: a.id } : null
+    case 'sendMail': {
+      const text = (v: unknown, max: number) => typeof v === 'string' && v.trim().length <= max ? v.replace(/\r/g, '').trim() : null
+      const to = text(a.to, MAIL_LIMITS.address)?.toLowerCase(), subject = text(a.subject, MAIL_LIMITS.subject), body = text(a.body, MAIL_LIMITS.body)
+      if (typeof a.key !== 'string' || !/^[\w-]{8,40}$/.test(a.key) || !to || !/^[a-z0-9._-]+$/.test(to) || subject === null || !body) return null
+      return { type: 'sendMail', key: a.key, to, subject: subject.replace(/\s+/g, ' ') || '(no subject)', body }
+    }
     case 'pick':
       return short(a.picture) && short(a.description) ? { type: 'pick', picture: a.picture, description: a.description } : null
     case 'goBack': return Number.isSafeInteger(a.day) ? { type: 'goBack', day: a.day as number } : null
