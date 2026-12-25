@@ -1,4 +1,4 @@
-# who are you, are you real, ai, bot, robot*, computer*, machine*, human, person, your name
+# who are you, who is this, are you real, ai, bot, robot*, computer*, machine*, human, person, your name
 This is the Helpdesk. We help.
 
 Who are you? You may take your time with this. There is no wrong answer yet.
@@ -30,7 +30,7 @@ Mr. Marlow is pleased with you. This was not part of your request.
 
 Helpdesk
 
-# stop, no, don't, cancel, leave me alone, go away
+# stop, no, do not, not correct, don't, cancel, leave me alone, go away
 Your request to stop has been completed.
 
 Thank you for your request.

@@ -8,6 +8,8 @@
 export type Answer = { id: string; file: string; kind: 'words' | 'long' | 'first' | 'default' | 'always'; words: RegExp[]; needs: string[]; signals: string[]; body: string }
 
 const LONG = 80
+/** A greeting longer than this is a question with manners. */
+const GREETING = 40
 
 /** Blocks of "# word, other word* ?needed ?-notwanted !signal" and a text. See content/README.md. */
 export function parseAnswers(file: string, raw: string): Answer[] {
@@ -64,7 +66,8 @@ export function choose(answers: Answer[], text: string, used: string[], today: s
   // A word in passing is not a second question.
   if (topics.length) return topics.filter((a) => hits(a) * 2 >= hits(topics[0]))
   const met = answers.some((a) => used.includes(a.id))
-  const other = free.find((a) => hits(a) > 0) ?? (met ? undefined : free.find((a) => a.kind === 'first'))
+  const greeting = plain.length <= GREETING ? free.find((a) => hits(a) > 0 && (answers.includes(a) || !facts.includes('met'))) : undefined
+  const other = greeting ?? (met ? undefined : free.find((a) => a.kind === 'first'))
     ?? free.find((a) => a.kind === 'default') ?? answers.find((a) => a.kind === 'always' && !today.includes(a.id))
   return other ? [other] : []
 }
