@@ -57,6 +57,18 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 
 dt { color: #404040; }
 dd { margin: 0; overflow-wrap: anywhere; }
 
+.question { display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr); gap: 12px 20px; max-width: 1000px; }
+.question h2 { margin: 0; }
+.progress { justify-self: end; display: flex; gap: 2px; padding: 3px; background: #fff; box-shadow: var(--in); }
+.progress span { width: 12px; height: 16px; }
+.progress .on { background: var(--title); }
+.picture { aspect-ratio: 4 / 3; display: grid; place-items: center; background: #dcdcdc; text-align: center; padding: 24px; }
+.picture p { margin: 0; max-width: 30ch; }
+.choices { display: flex; flex-direction: column; gap: 8px; }
+.choices p { margin: 0; }
+.choices button { text-align: left; }
+.choices .picked:disabled { box-shadow: var(--in); color: #000; text-shadow: none; }
+
 @media (max-width: 700px) {
   .portal { gap: 0; padding: 0; grid-template: "head" auto "foot" auto "page" 1fr "nav" auto / 1fr; }
   .portal header { padding-top: max(3px, env(safe-area-inset-top)); }
@@ -64,4 +76,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
   nav a { flex: 1; flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 14px; }
   .page { padding: 14px; }
   .list a { grid-template-columns: 1fr; }
+  .question { grid-template-columns: 1fr auto; }
+  .picture, .choices { grid-column: 1 / -1; }
+  .picture { aspect-ratio: 3 / 2; }
 }

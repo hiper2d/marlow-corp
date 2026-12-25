@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react'
-import type { Action, Mail, Slip, View } from '../../shared/types.ts'
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
+import type { Action, Mail, PictureTask, Slip, View } from '../../shared/types.ts'
 import { getView, hasToken, hire, LoggedOut, logIn, logOut, send } from './api.ts'
 import { Icon, type IconName } from './Icon.tsx'
 
@@ -130,11 +130,12 @@ function Portal({ view, error, act }: PageProps) {
       </nav>
       <main className="panel page">
         {error && <p className="error" role="alert">{error}</p>}
-        {current === 'labeling' ? <Labeling /> : current === 'clock-out' ? <ClockOut view={view} act={act} />
+        {current === 'labeling' ? <Labeling view={view} act={act} /> : current === 'clock-out' ? <ClockOut view={view} act={act} />
           : open ? <MailPage key={open.id} mail={open} act={act} /> : <Inbox mail={view.mail} />}
       </main>
       <footer className="panel">
         <span className="well">Employee {view.employee}</span>
+        <span className="well">Quality {view.quality}%</span>
         <span className="well">Day {view.day}</span>
       </footer>
     </div>
@@ -172,13 +173,51 @@ function MailPage({ mail, act }: { mail: Mail; act: PageProps['act'] }) {
   )
 }
 
-function Labeling() {
+function Labeling({ view, act }: Pick<PageProps, 'view' | 'act'>) {
+  const { task } = view
+  if (!task) {
+    return (
+      <>
+        <h2>Labeling</h2>
+        <p className="well body">Your set is finished. There is nothing else to label today.</p>
+        <p><a className="button" href="#inbox">Go to inbox</a></p>
+      </>
+    )
+  }
+  // Other task types get their own component here.
+  return <PictureQuestion key={task.picture} task={task} act={act} />
+}
+
+function PictureQuestion({ task, act }: { task: PictureTask; act: PageProps['act'] }) {
+  const [picked, setPicked] = useState<string | null>(null)
+  const top = useRef<HTMLHeadingElement>(null)
+  // The next picture starts at the top, also on a phone where the last button was far down.
+  useEffect(() => { top.current?.closest('.page')?.scrollTo(0, 0) }, [])
+  const pick = (id: string) => {
+    setPicked(id)
+    // On success the next picture replaces this one. If the portal didn't answer, let them try again.
+    act({ type: 'pick', picture: task.picture, description: id }).then(() => setPicked(null))
+  }
   return (
-    <>
-      <h2>Labeling</h2>
-      <p className="well body">No set has been assigned to you yet.</p>
-    </>
+    <div className="question">
+      <h2 ref={top}>Picture {task.done + 1} of {task.total}</h2>
+      <div className="progress" role="progressbar" aria-label="Set progress" aria-valuemin={0} aria-valuemax={task.total} aria-valuenow={task.done}>
+        {Array.from({ length: task.total }, (_, i) => <span key={i} className={i < task.done ? 'on' : ''} />)}
+      </div>
+      <Picture alt={task.alt} />
+      <div className="choices">
+        <p>Which description fits?</p>
+        {task.options.map((o) => (
+          <button key={o.id} disabled={picked !== null} className={picked === o.id ? 'picked' : ''} onClick={() => pick(o.id)}>{o.text}</button>
+        ))}
+      </div>
+    </div>
   )
+}
+
+/** Until there are real pictures, the frame says what will be in it. */
+function Picture({ alt }: { alt: string }) {
+  return <div className="picture well"><p>{alt}</p></div>
 }
 
 function ClockOut({ view, act }: { view: View; act: PageProps['act'] }) {

@@ -8,8 +8,15 @@ export const story: Story = {
   states: {
     day1: {
       day: 1,
-      enter: [{ mail: 'welcome' }],
-      clockOut: [{ read: 'welcome' }],
+      enter: [{ mail: 'welcome' }, { assign: 'set01' }],
+      next: [{ when: { setDone: 'set01' }, to: 'day1done' }],
+      clockOut: [],
+      blocked: 'Your set is not finished.',
+    },
+    day1done: {
+      day: 1,
+      enter: [{ mail: 'firstset' }],
+      clockOut: [{ all: [{ read: 'welcome' }, { read: 'firstset' }] }],
       blocked: 'You have unread mail.',
     },
   },

@@ -29,6 +29,11 @@
 - Returning pictures get one edit each. What the player picked changes the words, not the picture.
 - Set 1 jokes are bait: "a television watching an old man" is the last joke of day 1 and reads as one.
 
+- Firing happens overnight. You clock out as usual, clock in, and the number isn't recognized. Two
+  notices always come first. Quality: right +2, wrong -5, a night below 70 is a notice. Untested guesses.
+- No mail may comment on the picture with the wrong count. I had Gordon say "if one seemed off, that's
+  normal" and cut it: it told the player where to look. Bett is the one who brings it up.
+
 ## Task ideas, offered to Alex 2026-12-25, not agreed yet
 - Who is speaking? A written-down call, mark each line Speaker 1 or 2. Early: a man ordering a pizza, badly.
   Later "Speakers detected: 3" on a call between two people. Some lines fit neither, and the two never
@@ -49,6 +54,12 @@
 - What does a player do who never writes to anyone? Monday has to work for them too.
 - If the cap runs out mid-day, backup lines must not read like a replaced person.
 
+- The score in the status bar moves right after a pick, so it tells you at once if you were wrong. Good on
+  day 1. When nothing fits, it turns into MARLOW's opinion of you, live. Keep it, I think.
+- With placeholders the picture says "five adults" in words, right above "a family of six". Much easier to
+  catch than in a photo. Don't judge the trick from a placeholder playtest.
+- Buttons with four jokes: I answer without looking at the picture. Fine for set 1, a problem if set 2 does it too.
+
 ## Tech notes
 - `@hiper2d/ai-agents` 0.53.0 installs from the sandbox. Wants zod ^3.25 and Node 20+.
   Server only.
@@ -64,3 +75,7 @@
 - The sandbox blocks file watchers and tsx's socket, so the server is plain `node server/main.ts`
   (Node 22.18+ runs TypeScript as is: no enums, imports need the .ts ending). Restart after server edits.
 - `test/play.mjs` plays desktop and phone at once, on localhost and 127.0.0.1 so saves don't mix.
+- A mail is a text file in `content/mails/` (From, Subject, empty line, body). The browser gets a number, not the file name.
+- A signal from a character is `engine.signal(progress, name)`, inside `store.update`. The model call goes before
+  it, outside the update, because updates wait for each other.
+- `SAVE_VERSION` in `server/store.ts`: raise it when the save's shape changes. Old saves then ask for a new slip.

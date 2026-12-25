@@ -14,15 +14,12 @@ network and no keys.
    Alex likes the tone (2026-12-25). Nothing is generated.
 2. **Skeleton.** Done 2026-12-25. `npm run dev`, then http://localhost:5173. Login with a starting slip,
    inbox with one mail, empty labeling page, clock out and back in to the same day.
-3. **State machine.** States, player actions and transitions on the server, as data plus a small
-   engine. A day's exit is a list of conditions, any one of which is enough. Known addresses, quality
-   score, warnings and picks are part of the save. Client gets only the current view. Storage
-   interface with a file version. Tests: every state can be left without an LLM, being fired is
-   reachable, every morning is a checkpoint that restores the whole save (mail, picks, both numbers), nothing later leaks into a response.
-4. **Picture task.** One picture, four big buttons, progress 1 to 10. Every pick is saved by picture
-   and description id, because later days use it. Uses `content/sets/set01.json`: nine ordinary, one
-   slightly off (p01). Placeholders show the `alt` text. Placeholder pictures until the real ones exist (`art/PROMPTS.md`). The task page
-   takes a task type, so the other four types slot in later.
+3. **State machine.** Done 2026-12-25. `server/engine.ts` runs it, `server/story.ts` is the story as data,
+   `server/store.ts` saves one file per employee in `data/`. Tests in `test/`, on a small invented story.
+   Review happens at night: at most one notice per night, the third is being fired. So day 3's
+   evening is the earliest anyone can lose the job.
+4. **Picture task.** Done 2026-12-25. Set 1 is playable with the `alt` texts in place of pictures. Quality
+   score is in the status bar. Other task types get their own component in `Labeling`.
 5. **Mail.** Compose to any address, reply, bounce with headers. Addresses you have seen are
    remembered in the To field; there is no staff page.
 6. **NPC layer.** One interface over `@hiper2d/ai-agents`: system prompt, history, command, reply

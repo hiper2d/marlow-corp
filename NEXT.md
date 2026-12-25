@@ -1,20 +1,22 @@
 # NEXT
 
-State: tasks 1 and 2 of phase 1 are done. Set 1, the returning pictures and a draft of set 2 are in
-`content/` and `art/PROMPTS.md`. The portal runs: starting slip, login, one mail from Gordon, clock out.
+State: tasks 1 to 4 of phase 1 are done. Day 1 plays: slip, login, Gordon's welcome, set 1 with
+placeholder texts, a second mail from Gordon, clock out, go back to the morning. Saves survive a restart.
+There is no day 2: clocking in after day 1 returns to the finished day 1. Notices, being fired and
+promoted work in the engine and are tested on the invented story in `test/story.fixture.ts`; a player
+can't reach them until later days exist. The fired screen is real, the other two endings have stand-in lines.
 
-Run it: `npm run play` plays it on desktop and phone with its own servers (4 seconds, screenshots in
-`shots/`, look at them with Read). `npm run check` checks types and content. `npm run dev` is for people:
-http://localhost:5173. Don't start it from a session: a later command can't stop it. This session
-left some running on 5173/8787 and 5190/8790, with old code. In the sandbox nothing notices file
-changes, client or server, so a running server is always stale.
+Run it: `npm run play` plays it on desktop and phone with its own servers and its own saves (screenshots in
+`shots/`, look at them with Read). `npm run check` checks types and content and runs the tests. `npm run dev`
+is for people: http://localhost:5173. Don't start it from a session: a later command can't stop it. In
+the sandbox nothing notices file changes, so a running server is always stale.
 
-First thing to do: PLAN task 3, the state machine. `server/game.ts` is a stand-in for it: hardcoded mail,
-clock out needs the mail read, clock in returns to the same day. Saves and tokens are in memory in
-`server/app.ts`. Actions from the client are not validated yet beyond being JSON.
-Gordon's welcome says the first set isn't ready. Rewrite that when task 4 lands.
+First thing to do: PLAN task 5, mail. Compose to any address, replies, bounces with headers. The save
+already collects addresses from mails the player has read (`run.addresses`); the view doesn't send them
+yet. A sent mail needs its own shape: `SavedMail.text` only names a file in `content/mails/`.
+`parseAction` in `server/app.ts` must learn every new action. Then task 6, the characters.
 
-Alex likes the style and has no time to review now: keep going without him, he is not needed for tasks 3
+Alex likes the style and has no time to review now: keep going without him, he is not needed for tasks 5
 to 8. He wondered about audio with transcripts and dropped it himself (listening, making sounds). I offered
 "Who is speaking?" and "Lost property" instead, both text only, and asked if the first goes in. Not in `IDEA.md` until he
 says yes. It is second act anyway.
