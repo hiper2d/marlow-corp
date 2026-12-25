@@ -1,0 +1,155 @@
+{
+ "id": "speaking01",
+ "type": "speaking",
+ "level": 1,
+ "about": "Draft, not loaded. For the pool. The player marks each line as Speaker 1 or Speaker 2. `who` is the right one. Level 1: funny, and always clear from the words.",
+ "intro": "This is a telephone call, written down. The recording is not available to labelers. Mark who is speaking in each line. The first two are done for you.",
+ "tasks": [
+  {
+   "id": "c01",
+   "title": "A pizza",
+   "lines": [
+    [
+     1,
+     "Good evening, Napoli, what can I get you?"
+    ],
+    [
+     2,
+     "Hello. One pizza, please."
+    ],
+    [
+     1,
+     "Which one?"
+    ],
+    [
+     2,
+     "The round one."
+    ],
+    [
+     1,
+     "They're all round."
+    ],
+    [
+     2,
+     "Then it doesn't matter, does it?"
+    ],
+    [
+     1,
+     "What would you like on it?"
+    ],
+    [
+     2,
+     "What do people usually have?"
+    ],
+    [
+     1,
+     "Cheese."
+    ],
+    [
+     2,
+     "I'll have what they're having."
+    ],
+    [
+     1,
+     "What's the address?"
+    ],
+    [
+     2,
+     "Do you need it now, or when it's ready?"
+    ]
+   ]
+  },
+  {
+   "id": "c02",
+   "title": "A lost umbrella",
+   "lines": [
+    [
+     1,
+     "Lost property, good morning."
+    ],
+    [
+     2,
+     "I left my umbrella on your train."
+    ],
+    [
+     1,
+     "What does it look like?"
+    ],
+    [
+     2,
+     "Black. It opens."
+    ],
+    [
+     1,
+     "I have forty black ones here."
+    ],
+    [
+     2,
+     "Mine was wet."
+    ],
+    [
+     1,
+     "When was this?"
+    ],
+    [
+     2,
+     "In March."
+    ],
+    [
+     1,
+     "They're dry now."
+    ],
+    [
+     2,
+     "Then I don't think I'd recognize it."
+    ]
+   ]
+  },
+  {
+   "id": "c03",
+   "title": "A dentist",
+   "lines": [
+    [
+     1,
+     "Dr. Hale's practice."
+    ],
+    [
+     2,
+     "I'd like to cancel my appointment."
+    ],
+    [
+     1,
+     "Which day is it?"
+    ],
+    [
+     2,
+     "Whichever is the next one."
+    ],
+    [
+     1,
+     "You don't have one."
+    ],
+    [
+     2,
+     "Good. Then that worked."
+    ],
+    [
+     1,
+     "Would you like to make one?"
+    ],
+    [
+     2,
+     "Only if I can cancel it later."
+    ],
+    [
+     1,
+     "You always do, Mr. Finch."
+    ],
+    [
+     2,
+     "See you in spring, then."
+    ]
+   ]
+  }
+ ]
+}

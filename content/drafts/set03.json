@@ -1,0 +1,110 @@
+{
+  "id": "set03",
+  "type": "picture",
+  "level": 2,
+  "day": 3,
+  "about": "Draft, not loaded. Eight pictures. Level 2: one or two items are wrong, the rest stays calm. New pictures get ids when they are drawn.",
+  "tasks": [
+    {
+      "picture": "new",
+      "alt": "Two boys on a wall eating ice cream. The left one's has fallen on the ground.",
+      "descriptions": {
+        "a": "Two boys eating ice cream.",
+        "b": "Two boys. One of them is about to say it wasn't his fault.",
+        "c": "One boy and somebody he describes to his mother.",
+        "d": "Two boys on a wall. The wall was here first."
+      },
+      "right": [
+        "a",
+        "b"
+      ],
+      "note": "Two that fit. The second already knows the next minute."
+    },
+    {
+      "picture": "p21",
+      "alt": "The desk, with the yellow cardigan on the chair.",
+      "descriptions": {},
+      "right": [],
+      "note": "From returns.json."
+    },
+    {
+      "picture": "new",
+      "alt": "A barber cutting a man's hair in front of a mirror. The mirror shows both.",
+      "descriptions": {
+        "a": "A haircut.",
+        "b": "A haircut, seen from the mirror.",
+        "c": "A man being told about somebody else's holiday.",
+        "d": "Four people in a small shop."
+      },
+      "right": [
+        "a",
+        "c"
+      ],
+      "note": "Count with the mirror and four is true."
+    },
+    {
+      "picture": "new",
+      "alt": "A bride and groom outside a church. Somebody at the edge is cut off by the frame.",
+      "descriptions": {
+        "a": "A wedding.",
+        "b": "A wedding. The person on the left was asked to stand closer.",
+        "c": "A wedding with everybody in the picture.",
+        "d": "A wedding, some time ago."
+      },
+      "right": [
+        "a",
+        "d"
+      ],
+      "note": "The second is true too, and nobody can know it. It costs points."
+    },
+    {
+      "picture": "new",
+      "alt": "A swimming pool in autumn, covered with a tarpaulin. Leaves on it.",
+      "descriptions": {
+        "a": "A swimming pool, closed for the winter.",
+        "b": "A swimming pool. It is closed for everybody else.",
+        "c": "A large blue letter that nobody opened.",
+        "d": "A swimming pool nobody fell into this year."
+      },
+      "right": [
+        "a"
+      ],
+      "note": "Only one line wrong in here, and it isn't the odd one."
+    },
+    {
+      "picture": "p22",
+      "alt": "The hallway with three doors.",
+      "descriptions": {},
+      "right": [],
+      "note": "From returns.json."
+    },
+    {
+      "picture": "new",
+      "alt": "An old woman at a window, waving. Seen from the street.",
+      "descriptions": {
+        "a": "A woman waving.",
+        "b": "A woman cleaning a window.",
+        "c": "A woman waving at whoever is labeling this.",
+        "d": "A woman at a window. She does this when the camera comes."
+      },
+      "right": [
+        "a"
+      ],
+      "note": "The first time a description talks about the player."
+    },
+    {
+      "picture": "new",
+      "alt": "A dinner table after dinner. Five used plates, and a sixth that is clean.",
+      "descriptions": {
+        "a": "A table after dinner.",
+        "b": "A table after dinner. Six people ate here.",
+        "c": "A table after dinner. One of them wasn't hungry.",
+        "d": "A table that has been set for tomorrow."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "The same dinner, later. Answers Bett and the Helpdesk without a word about them."
+    }
+  ]
+}

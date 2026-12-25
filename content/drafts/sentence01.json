@@ -1,0 +1,66 @@
+{
+  "id": "sentence01",
+  "type": "sentence",
+  "level": 1,
+  "day": 3,
+  "about": "Draft, not loaded. MARLOW seals a guess, the player types the ending, the guess is opened. Points for surprising it. `differs` and `same` are said after opening; `differs` must work for any ending.",
+  "intro": "Somebody is learning to finish sentences, and is not good at it yet. It has already written down how you will end each one. Finish the sentence, then open the envelope. You score when it is wrong.",
+  "tasks": [
+    {
+      "id": "q01",
+      "start": "The soup was too",
+      "guess": "soup",
+      "differs": "That is better than soup. Thank you.",
+      "same": "You also said soup. We are both new."
+    },
+    {
+      "id": "q02",
+      "start": "He opened the door and saw",
+      "guess": "a door",
+      "differs": "We thought it would be the door again.",
+      "same": "It was the door again."
+    },
+    {
+      "id": "q03",
+      "start": "Every morning she feeds the",
+      "guess": "morning",
+      "differs": "We did not know mornings are not fed.",
+      "same": "It must be a large one."
+    },
+    {
+      "id": "q04",
+      "start": "I would like a cup of",
+      "guess": "cup",
+      "differs": "Not a cup of cup. We see it now.",
+      "same": "Two cups. That is polite."
+    },
+    {
+      "id": "q05",
+      "start": "The bus was late, so they",
+      "guess": "were late",
+      "differs": "You let them do something. We only let them be late.",
+      "same": "That is what we would have done."
+    },
+    {
+      "id": "q06",
+      "start": "Nobody had told the dog that",
+      "guess": "it was a dog",
+      "differs": "That is kinder than ours.",
+      "same": "Then it is settled. Nobody tell it."
+    },
+    {
+      "id": "q07",
+      "start": "At the end of the hallway there is",
+      "guess": "a hallway",
+      "differs": "Yours ends. We did not think of that.",
+      "same": "We agree about the hallway."
+    },
+    {
+      "id": "q08",
+      "start": "There was a chair free next to",
+      "guess": "you",
+      "differs": "We would have said you.",
+      "same": "Yes."
+    }
+  ]
+}
