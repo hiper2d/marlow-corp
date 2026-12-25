@@ -5,6 +5,6 @@
 # Its profile and temp files stay in .browser/, which is not committed.
 D="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$D/.browser/home" "$D/.browser/t"
-HOME="$D/.browser/home" TMPDIR="$D/.browser/t" exec "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+HOME="$D/.browser/home" TMPDIR="$D/.browser/t" MAC_CHROMIUM_TMPDIR="$D/.browser/t" exec "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless=new --no-sandbox --disable-gpu --disable-crash-reporter --disable-breakpad \
   --no-first-run --user-data-dir="$D/.browser/profile" "$@"
