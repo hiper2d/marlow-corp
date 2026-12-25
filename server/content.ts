@@ -16,7 +16,8 @@ export type SetTask = {
 }
 /** `level` is how far the task has gone wrong, 1 to 4. */
 export type PictureSet = { id: string; type: 'picture'; level: number; tasks: SetTask[] }
-export type FloorText = { id: string; name: string; map: FloorMap }
+/** `moves`: once this many rooms are dark, somebody changes rooms. */
+export type FloorText = { id: string; name: string; map: FloorMap; moves?: number }
 export type LightsSet = { id: string; type: 'lights'; level: number; intro: string; tasks: FloorText[] }
 /** `differs` is said when the player surprised it, `same` when the guess was right. */
 export type SentenceText = { id: string; start: string; guess: string; differs: string; same: string }

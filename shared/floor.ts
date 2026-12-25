@@ -32,8 +32,8 @@ export const isDone = (map: FloorMap, off: number[]) => darkRooms(map, off).size
  * Plays like a careful person: only switches off what must be empty. Null if that isn't enough.
  * Otherwise how often it had to compare two rooms, which is what makes a floor hard.
  */
-export function solve(map: FloorMap): number | null {
-  const off: number[] = [], busy = new Set<number>()
+export function solve(map: FloorMap, start: number[] = []): number | null {
+  const off = [...start], busy = new Set<number>()
   let hard = 0
   while (!isDone(map, off)) {
     const dark = darkRooms(map, off)
@@ -52,4 +52,24 @@ export function solve(map: FloorMap): number | null {
     hard++
   }
   return hard
+}
+
+/**
+ * Somebody gets up and sits down in another lit room, next to a dark one, so that a number the player has read changes.
+ * `seen` are people the player has met; they stay. Null if no move leaves a floor that can be solved without guessing.
+ */
+export function moveSomebody(map: FloorMap, off: number[], seen: number[]): FloorMap | null {
+  const dark = darkRooms(map, off), rooms = [...map.join('')], w = map[0].length
+  const lit = rooms.flatMap((_, i) => dark.has(i) ? [] : [i])
+  const near = (r: number) => around(map, r).filter((n) => dark.has(n)).length
+  const people = lit.filter((r) => rooms[r] === 'P' && !seen.includes(r)).sort((a, b) => near(b) - near(a))
+  for (const from of people) for (const to of around(map, from).filter((r) => lit.includes(r) && rooms[r] !== 'P')) {
+    const next = [...rooms]
+    next[from] = '.'; next[to] = 'P'
+    const moved = map.map((_, y) => next.slice(y * w, y * w + w).join(''))
+    // Nothing may go dark by itself, and something the player sees has to change.
+    if (darkRooms(moved, [...dark]).size !== dark.size || ![...dark].some((r) => count(map, r) !== count(moved, r))) continue
+    if (solve(moved, [...dark]) !== null) return moved
+  }
+  return null
 }

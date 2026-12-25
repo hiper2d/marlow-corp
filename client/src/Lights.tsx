@@ -40,7 +40,7 @@ export function Lights({ work, day, act }: { work: Work; day: number; act: PageP
   }
   const say = showLast ? `${floor.name} is dark. ${floor.people} people are still working.`
     : startled ? 'Somebody was working there. The light is back on.'
-      : marking ? 'Tap a room to mark it. A marked room stays on.' : 'Tap a room to switch its light off.'
+      : floor.moved ? 'The numbers are correct.' : marking ? 'Tap a room to mark it. A marked room stays on.' : 'Tap a room to switch its light off.'
   return (
     <div className="lights">
       <div className="head"><h2>{floor.name}</h2><Progress work={work} /></div>

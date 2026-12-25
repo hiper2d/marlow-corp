@@ -1,0 +1,47 @@
+{
+  "id": "lights02",
+  "type": "lights",
+  "level": 2,
+  "intro": "The building didn't sleep well. Please go around once more. Switch off every empty room, and leave the light on where somebody is still working.\n\nA dark room tells you how many of the rooms around it have somebody in them, corners included. The number is always correct.",
+  "tasks": [
+    {
+      "id": "f11",
+      "name": "Second floor",
+      "map": [
+        "...P..",
+        "P.....",
+        "...P..",
+        "P....o",
+        "......",
+        "...PPP"
+      ]
+    },
+    {
+      "id": "f12",
+      "name": "Fourth floor",
+      "map": [
+        ".P....",
+        "P.P.P.",
+        "......",
+        "o....P",
+        "...P.P",
+        "PP....",
+        "......"
+      ],
+      "moves": 18
+    },
+    {
+      "id": "f13",
+      "name": "Basement",
+      "map": [
+        "P.o...",
+        "......",
+        "..P...",
+        "...P..",
+        "P.P...",
+        "..P.P.",
+        ".P.P.."
+      ]
+    }
+  ]
+}

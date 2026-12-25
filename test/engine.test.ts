@@ -4,7 +4,7 @@ import { createEngine, type Condition, type Progress, type Story } from '../serv
 import { choose, join, parseAnswers, shortId } from '../server/answers.ts'
 import { story } from '../server/story.ts'
 import { workDay } from './bot.ts'
-import { solve } from '../shared/floor.ts'
+import { darkRooms, moveSomebody, solve } from '../shared/floor.ts'
 import { fixture } from './story.fixture.ts'
 
 const engine = createEngine(fixture())
@@ -412,4 +412,40 @@ test('two messages: taking the machine for a person costs, and teaches it', () =
   assert.deepEqual([p.run.choices, p.run.quality, p.run.closeness], [{ w01: 'a' }, 92, 0])
   choose('w02', 'a')
   assert.deepEqual([p.run.quality, p.run.closeness], [87, 1])
+})
+
+test('somebody changes rooms: a number changes, and the floor can still be solved, whatever the order', () => {
+  const real = createEngine(story)
+  for (const f of Object.values(story.sets).flatMap((s) => s.type === 'lights' ? s.tasks : []).filter((f) => f.moves)) {
+    const set = Object.values(story.sets).find((s) => s.type === 'lights' && s.tasks.includes(f))!
+    let moved = 0
+    for (let seed = 1; seed <= 40; seed++) {
+      const p = real.start(), before = story.sets[set.id].tasks.indexOf(f as never)
+      Object.assign(p.run, { sets: [set.id], training: null })
+      if (set.type === 'lights') for (const x of set.tasks.slice(0, before)) p.run.floors[x.id] = { off: [...x.map.join('')].flatMap((c, i) => c === 'P' ? [] : [i]), busy: [] }
+      const view = () => { const t = real.view('1', p).work[0].task; return t?.type === 'lights' && t.floor.id === f.id ? t.floor : null }
+      let shown = view()!.rooms, r = seed
+      for (let i = 0; i < 300 && view(); i++) {
+        const now = view()!
+        if (now.moved && !p.run.floors[f.id].off.length) assert.fail('dark rooms were lost')
+        // A player who never makes a mistake: only rooms that are empty at this moment.
+        const map = p.run.floors[f.id]?.map ?? f.map, lit = now.rooms.flatMap((x, j) => x === 'lit' && map.join('')[j] !== 'P' ? [j] : [])
+        r = (r * 7919 + 13) % 104729
+        real.act(p, { type: 'switch', floor: f.id, room: lit[r % lit.length] })
+        const next = view()
+        if (next?.moved && !now.moved) {
+          moved++
+          assert.ok(shown.some((x, j) => typeof x === 'number' && typeof next.rooms[j] === 'number' && x !== next.rooms[j]) || next.rooms.some((x) => typeof x === 'number'))
+          assert.equal(next.people, now.people)
+          assert.notEqual(solve(p.run.floors[f.id].map!, p.run.floors[f.id].off), null)
+        }
+        if (next) shown = next.rooms
+      }
+      assert.equal(view(), null, 'the floor can be finished')
+    }
+    assert.ok(moved > 30, `${f.id}: somebody moved only ${moved} times out of 40`)
+  }
+  const map = ['o..', '.P.', '...']
+  assert.equal(darkRooms(map, []).size, 1)
+  assert.equal(moveSomebody(map, [], [4]), null, 'somebody the player has met stays')
 })

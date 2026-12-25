@@ -1,6 +1,6 @@
 // The state machine. The story is data (story.ts); this file only knows how to run it.
 import { DOMAIN, MAIL_LIMITS, type Action, type Floor, type Mail, type Opened, type View, type Work } from '../shared/types.ts'
-import { count, darkRooms, isBusy, isDone } from '../shared/floor.ts'
+import { count, darkRooms, isBusy, isDone, moveSomebody, type FloorMap } from '../shared/floor.ts'
 import { choose, join } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
 import type { Content, FloorText, PairText, SentenceText, SetTask, TaskSet, TaskType } from './content.ts'
@@ -68,6 +68,8 @@ export type SavedMail = { id: string; read: boolean } & SavedText
 /** `said` are the ids of the scripted answers in it. */
 type SavedText = { text: string } | { from: string; re: string; body: string; said: string[] } | { bounce: string }
 export type SavedSent = { id: string; key: string; day: number; to: string; subject: string; body: string }
+/** `map` is there once somebody has changed rooms. */
+export type SavedFloor = { off: number[]; busy: number[]; map?: FloorMap }
 export type Pick = { day: number; set: string; picture: string; description: string }
 
 /** Everything that happened to one player so far. A checkpoint is a copy of this. */
@@ -82,7 +84,7 @@ export type Run = {
   sets: string[]
   picks: Pick[]
   /** By floor: rooms the player switched off, and rooms where that woke somebody up. */
-  floors: Record<string, { off: number[]; busy: number[] }>
+  floors: Record<string, SavedFloor>
   /** The training that is open now. `right`: questions answered so far. */
   training: { id: string; right: number; missed: boolean } | null
   /** The answers given, by set. */
@@ -116,13 +118,17 @@ export function createEngine(story: Story, random: () => number = Math.random) {
     if (!state) throw new Error(`no state ${run.state}`)
     return state
   }
-  const floorOf = (run: Run, id: string) => run.floors[id] ?? { off: [], busy: [] }
+  const floorOf = (run: Run, { id, map }: FloorText) => {
+    const saved: SavedFloor = run.floors[id] ?? { off: [], busy: [] }
+    return { off: saved.off, busy: saved.busy, map: saved.map ?? map }
+  }
+  const floorDone = (run: Run, f: FloorText) => { const { map, off } = floorOf(run, f); return isDone(map, off) }
   /** How many pictures or floors of a set are done. */
   function doneIn(run: Run, set: TaskSet): number {
     if (set.type === 'picture') return run.picks.filter((p) => p.set === set.id).length
     if (set.type === 'sentence') return set.tasks.filter((t) => Object.hasOwn(run.endings, t.id)).length
     if (set.type === 'person') return set.tasks.filter((t) => Object.hasOwn(run.choices, t.id)).length
-    return set.tasks.filter((f) => isDone(f.map, floorOf(run, f.id).off)).length
+    return set.tasks.filter((f) => floorDone(run, f)).length
   }
   const labeled = (run: Run, id: string) => doneIn(run, story.sets[id]) >= story.sets[id].tasks.length
   const finished = (run: Run, id: string) => labeled(run, id) && (!story.surveys[id] || !!run.surveys[id])
@@ -257,7 +263,7 @@ export function createEngine(story: Story, random: () => number = Math.random) {
       if (set.type === 'picture') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
       if (set.type === 'sentence') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
       if (set.type === 'person') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
-      const task = set.tasks.find((f) => !isDone(f.map, floorOf(run, f.id).off))
+      const task = set.tasks.find((f) => !floorDone(run, f))
       return task ? [{ type: set.type, set: id, task }] : []
     })
   }
@@ -348,14 +354,19 @@ export function createEngine(story: Story, random: () => number = Math.random) {
     } else if (a.type === 'switch') {
       const current = currentTasks(run).find((t) => t.type === 'lights' && t.task.id === a.floor)
       if (current?.type !== 'lights') return
-      const { map, id } = current.task, { off, busy } = floorOf(run, id)
+      const { id, moves } = current.task, saved = run.floors[id], { off, busy, map } = floorOf(run, current.task)
       if (a.room < 0 || a.room >= map.join('').length || busy.includes(a.room) || darkRooms(map, off).has(a.room)) return
       if (isBusy(map, a.room)) {
-        run.floors[id] = { off, busy: [...busy, a.room] }
+        run.floors[id] = { ...saved, off, busy: [...busy, a.room] }
         score(run, story.rules.startled)
       } else {
-        run.floors[id] = { off: [...off, a.room], busy }
-        if (isDone(map, run.floors[id].off)) { run.closeness++; score(run, story.rules.right) }
+        const now: SavedFloor = run.floors[id] = { ...saved, off: [...off, a.room], busy }
+        const dark = darkRooms(map, now.off)
+        if (moves && !now.map && dark.size >= moves && !isDone(map, now.off)) {
+          const moved = moveSomebody(map, now.off, busy)
+          if (moved) Object.assign(now, { map: moved, off: [...dark] })
+        }
+        if (isDone(map, now.off)) { run.closeness++; score(run, story.rules.right) }
       }
     } else if (a.type === 'train') {
       if (!run.training || a.number !== run.training.right + 1) return
@@ -395,10 +406,10 @@ export function createEngine(story: Story, random: () => number = Math.random) {
   }
 
   /** Where people sit stays on the server, except where the player has been. */
-  function floor(run: Run, { id, name, map }: FloorText): Floor {
-    const { off, busy } = floorOf(run, id), dark = darkRooms(map, off), rooms = [...map.join('')]
+  function floor(run: Run, f: FloorText): Floor {
+    const { id, name } = f, { off, busy, map } = floorOf(run, f), dark = darkRooms(map, off), rooms = [...map.join('')]
     return {
-      id, name, width: map[0].length, people: rooms.filter((r) => r === 'P').length,
+      id, name, moved: !!run.floors[id]?.map, width: map[0].length, people: rooms.filter((r) => r === 'P').length,
       rooms: rooms.map((_, i) => dark.has(i) ? count(map, i) : busy.includes(i) ? 'busy' : 'lit'),
     }
   }
@@ -408,7 +419,7 @@ export function createEngine(story: Story, random: () => number = Math.random) {
     return run.sets.map((id, i): Work => {
       const set = story.sets[id], now = tasks.find((t) => t.set === id), done = doneIn(run, set)
       const survey = labeled(run, id) ? story.surveys[id] : undefined, asked = survey && !run.surveys[id]
-      const last = set.type === 'lights' ? set.tasks.filter((f) => isDone(f.map, floorOf(run, f.id).off)).at(-1) : undefined
+      const last = set.type === 'lights' ? set.tasks.filter((f) => floorDone(run, f)).at(-1) : undefined
       const ended: Opened[] = set.type !== 'sentence' ? [] : set.tasks.filter((t) => Object.hasOwn(run.endings, t.id)).map((t) => {
         const ending = run.endings[t.id], same = sameEnding(ending, t.guess)
         return { id: t.id, start: t.start, ending, guess: t.guess, same, said: same ? t.same : t.differs }

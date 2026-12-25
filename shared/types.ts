@@ -21,6 +21,8 @@ export type PictureTask = {
 export type Floor = {
   id: string
   name: string
+  /** A number has changed since the player read it. */
+  moved: boolean
   width: number
   /** 'lit', 'busy' when the player has seen somebody there, or a dark room's number: how many of the rooms around it have somebody in them. */
   rooms: ('lit' | 'busy' | number)[]
