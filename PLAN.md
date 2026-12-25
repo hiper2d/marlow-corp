@@ -40,18 +40,17 @@ network and no keys.
 
 ## Phase 2: day 2, and a reason to come back
 
-Reason: the stranger wanted to return to ask Bett about the picture and to see whether the soup shows up. Done when a
-player can clock in on day 2, gets something back that they wrote themselves, and does a second kind of task.
+Reason: the first stranger wanted to return to ask Bett about the picture and to see whether the soup shows up.
 
-1. **Several sets in a day, types and levels.** See below, "Phase 2 starts with levels and the draw".
-2. **The writing sample comes back,** from Wendy, with one sentence added. Three versions: wrote one, refused, ignored it.
-3. **Set 2** drawn as clip art, with more to find in the pictures. Text exists (`draft: true`).
-4. **Lights out,** level 1: the first drawn task. Solvable without guessing.
-5. **Day 2 for Gordon, Wendy and Bett.** They remember day 1: what was asked, what was said.
-6. Bett before the set: a first answer for somebody who guessed her address and hasn't seen the pictures.
-7. A stranger plays both days.
-
-Day 2 stays unreachable (not in `story.days`) until all of it works.
+1. **Several sets in a day, types, levels, the draw.** Done 2026-12-25. `sets` in the run, `draw` beside it (going back keeps it),
+   levels are worked out from finished sets. `SAVE_VERSION` 3, older saves load. A test plays every possible draw.
+2. **The writing sample comes back.** Done 2026-12-25. Whoever ignored Wendy gets their own label of the dinner picture as a sample.
+3. **Set 2.** Done 2026-12-25. Rewritten so that the wrong answers make you look, and drawn.
+4. **Lights out,** level 1. Done 2026-12-25. `shared/floor.ts` has the rules and a solver, `tools/floors.mjs` makes floors.
+5. **Day 2 for Gordon, Wendy, Bett,** and the Helpdesk's first mail. Done 2026-12-25. Answers can depend on what happened, and questions
+   the new file has no words for are answered from the older one.
+6. **Bett before the set.** Done 2026-12-25.
+7. **A stranger plays both days.** See `NOTEBOOK.md`.
 
 **Waits for Alex: characters on a real model.** `answer()` in `server/engine.ts` is the only door: a model goes
 behind it, the scripted block stays as the backup. Through `@hiper2d/ai-agents`: system prompt, history, command,
@@ -75,19 +74,7 @@ Saved histories are tests; `test:live` runs the same files on real models (Alex 
 
 Days in order, one act per phase. Tasks arrive by the table under "Levels" in `IDEA.md`.
 
-**Phase 2 starts with levels and the draw,** before any second task type is built:
-- A set gets a `type` and a `level`. The save gets the draw (A and B) and the levels seen per type.
-  This changes the save's shape, so raise `SAVE_VERSION`.
-- Several sets in one day. Today `run.set` holds one, and `setDone` names a set by id; states must be able
-  to say "today's A set" instead.
-- A test that plays every possible draw to the end of the days that exist.
-- Then the first drawn task on day 2. The pool needs at least three tasks before the draw means
-  anything. Until then it is fixed.
-
-**Day 2 opens with the writing sample coming back** (see `NOTEBOOK.md`). Needs a mail that quotes the player: the signals
-`sample` and `refused` are already saved, and so is the mail itself (`run.sent`).
-
-**Training in phase 2:** a set type like the others. A pool of courses, drawn into the save, so going back
+**Later trainings:** a set type like the others. A pool of courses, drawn into the save, so going back
 keeps them. Replay from a "My training" page; passing repairs some quality score. Limit how much per day, or
 it is a free pass.
 

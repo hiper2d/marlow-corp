@@ -3,10 +3,10 @@
   "type": "picture",
   "level": 2,
   "day": 3,
-  "about": "Draft, not loaded. Eight pictures. Level 2: one or two items are wrong, the rest stays calm. New pictures get ids when they are drawn.",
+  "about": "Draft, not loaded. Eight pictures, drawn in tools/clipart.mjs (--later). Level 2: one or two items are wrong, the rest stays calm.",
   "tasks": [
     {
-      "picture": "new",
+      "picture": "p25",
       "alt": "Two boys on a wall eating ice cream. The left one's has fallen on the ground.",
       "descriptions": {
         "a": "Two boys eating ice cream.",
@@ -28,7 +28,7 @@
       "note": "From returns.json."
     },
     {
-      "picture": "new",
+      "picture": "p26",
       "alt": "A barber cutting a man's hair in front of a mirror. The mirror shows both.",
       "descriptions": {
         "a": "A haircut.",
@@ -43,7 +43,7 @@
       "note": "Count with the mirror and four is true."
     },
     {
-      "picture": "new",
+      "picture": "p27",
       "alt": "A bride and groom outside a church. Somebody at the edge is cut off by the frame.",
       "descriptions": {
         "a": "A wedding.",
@@ -58,7 +58,7 @@
       "note": "The second is true too, and nobody can know it. It costs points."
     },
     {
-      "picture": "new",
+      "picture": "p28",
       "alt": "A swimming pool in autumn, covered with a tarpaulin. Leaves on it.",
       "descriptions": {
         "a": "A swimming pool, closed for the winter.",
@@ -79,7 +79,7 @@
       "note": "From returns.json."
     },
     {
-      "picture": "new",
+      "picture": "p29",
       "alt": "An old woman at a window, waving. Seen from the street.",
       "descriptions": {
         "a": "A woman waving.",
@@ -93,7 +93,7 @@
       "note": "The first time a description talks about the player."
     },
     {
-      "picture": "new",
+      "picture": "p30",
       "alt": "A dinner table after dinner. Five used plates, and a sixth that is clean.",
       "descriptions": {
         "a": "A table after dinner.",
