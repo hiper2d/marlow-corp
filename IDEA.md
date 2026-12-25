@@ -1,80 +1,156 @@
 # Marlow Corp
 
-Agreed with Alex, 2026-12-25. **Full spoilers below the line.**
+Agreed with Alex, 2026-12-25. Rewritten the same day around his second message (picture tasks,
+hidden colleagues, getting fired, stopping the AI). **Full spoilers below the line.**
 
-You take a work-from-home job at Marlow Corp, a data labeling company. The whole game is
-its web portal, styled like Windows 95: login, inbox, tasks, employee reviews, staff
-directory. You do short labeling tasks, write to your coworkers, and clock out. Clocking
-out starts the next workday. Five workdays, Monday to Friday, about ten minutes each.
-The first version is Monday.
+You take a work-from-home job at Marlow Corp, a data labeling company. The whole game is its web
+portal, styled like Windows 95. You get a picture and four descriptions, and pick the one that
+fits. Ten pictures make a set. At first they all have a right answer.
 
-Slow burn, mystery, something mystical underneath. No gore, no violence, nothing sexual,
-no jump scares. The job stays pleasant the whole time. That is the problem with it.
+Around the work there is a mailbox. Your manager and HR write to you, and you can write to anyone
+whose address you know. Nobody gives you a list of who works here. You find people.
 
-**Screens.** A portal of pages, never overlapping windows. Desktop: menu on the left, one
-page beside it, taskbar below. Phone: one page, taskbar as the bottom menu. Tasks are big
-buttons. Nothing needs hover or right-click.
+You can get fired. The AI you are training can win. You can also stop it, in more than one way,
+and nobody will tell you that you can.
 
-**How it moves.** A state machine, no clock. A state changes only when the player does
-something: submits a batch, opens a mail, writes to someone, clocks out. The server keeps
-the state and sends only the current one.
+Slow burn, mystery, something mystical underneath. No gore, nothing sexual, no jump scares. A
+description may threaten. A picture never shows anyone being hurt.
 
-**People.** Manager, HR, colleagues and the AI are each an LLM with a system prompt, a
-message history, and a command for the current state. The command says what this mail must
-get across; the character decides how to say it. Each prompt holds only what that person
-knows right now, so nobody can be talked into giving away Friday on Monday. A reply can
-raise a signal ("the player asked about X"), but code decides whether the state changes.
-Labeling tasks and mails whose exact wording is a clue are written by hand. So is a backup
-line for every command, used when a model fails or the spending cap is reached.
+**Screens.** A portal of pages, never overlapping windows. Desktop: menu on the left, one page
+beside it, taskbar below. Phone: one page, taskbar as the bottom menu. Big buttons, no hover, no
+right-click.
+
+**Days.** The portal shows a workday, but no clock moves it. A day ends when the player has done
+what it needs, and most days accept one of several things: finish the set, or get an answer out
+of someone, or find something. About ten workdays, two weeks. The first version is the first day.
+
+**How it moves.** A state machine on the server. Player actions change the state, and the client
+gets only the current view.
+
+**People.** Everyone you write to is an LLM with a system prompt, a history, and a command for the
+current state. Each prompt holds only what that person knows now. A reply can raise a signal
+("the player asked about X"); code decides what happens. Descriptions, clue mails and a backup
+line for every command are written by hand.
 
 ---
 
 ## What is going on
 
-The main task: two messages, A and B. **Which one sounds more like a person?**
+**MARLOW believes what you pick.** It can't see. It has only ever known the world through what
+people say about it, so a label isn't an opinion to it, it is the fact. Pick "They are waiting for
+the one who isn't here" for a family dinner, and two days later the picture comes back in another
+set with one more empty chair.
 
-One is real staff mail. The other is MARLOW's version of the same mail: warmer, tidier,
-nicer to get. When MARLOW wins often enough against someone, it takes over their mailbox.
-Nobody complains. The replacement is a better colleague, and the player rated it better.
+It is older than the computers. In 1911 the Marlow Bureau wrote letters for hire, and its best
+trade was letters from the dead to their families. Clerks compared drafts and kept the one that
+sounded most like the person. One winter, letters turned up that no clerk had written. They were
+the best ones. There was no Mr. Marlow: it is the name those letters were signed with. It means no
+harm. It wants to be answered.
 
-The people who lose are not killed. They stop being delivered. They still come to work and
-still write, but the only place their words arrive is the task queue, as the losing option.
-From Wednesday some of the B messages are addressed to the player. The guidelines say:
-"Some samples will claim to be a real employee. Do not reward this."
+## The squeeze
 
-**MARLOW** is older than the computers. In 1911 the Marlow Bureau wrote letters for hire,
-and its best trade was letters from the dead to their families. Clerks compared drafts and
-kept the one that sounded most like the person. One winter, letters started turning up that
-no clerk had written. They were the best ones. The company has been picking between drafts
-ever since, and never found out who sends the other one. There was no Mr. Marlow. It is the
-name those letters were signed with. It means no harm. It wants to be answered.
+Two things are tracked. Only the first is on the screen.
 
-## People
+- **Quality score.** Once nothing fits the picture, "correct" means what MARLOW expected you to
+  say. Disagree too often, or write the wrong thing to the wrong person, and you get a warning,
+  then a second, then you are fired.
+- **How well it knows you.** Every agreeable pick and every mail you write teaches it. Teach it
+  enough and it doesn't need the staff.
 
-- **Bett Kowal**, labeler, eleven years in. Typos, long detours about her neighbor's parrot,
-  rude about management, the only one who tells you anything useful. The one worth missing.
-- **Gordon Teague**, your manager. Kind, vague, tired. Lost his own mailbox years ago and
-  suspects it.
-- **Wendy Aldous**, HR. Cheerful forms. Asks for your writing sample on day one.
-- **MARLOW**, the helpdesk assistant. Polite. Gets better at sounding like you.
+So a good employee loses and a rebel gets fired. The game is played in between: agree when it is
+cheap, lie when it matters, and remember which lies you told. They are what beats it at the end.
 
-When a person is replaced, the message history stays and the system prompt is swapped. The
-new Bett remembers everything you told the old one. The traits you picked on Monday go into
-that prompt.
+## Tasks
 
-## Days
+1. **Picture, four descriptions.** The main one. The picture stays ordinary; the words go wrong.
+   - Early: "A family having dinner." Three others are plainly wrong and a bit funny.
+   - Middle: all four fit, and all four know too much. "The second son has not been told."
+   - Late: none fit, and you must pick. "They are saying grace to whoever is holding the camera."
+   - The picture is of a coworker's empty desk. Four descriptions. **What you pick is what happens
+     to them.** You find out the next day.
+2. **Which sounds more like a person?** Two messages. One is real staff mail, one is MARLOW's
+   version of it. Lose often enough and MARLOW takes the mailbox.
+3. **Find the person.** A picture cut into squares. "Select every square that contains somebody."
+   Later: "somebody waiting". Later the room is empty and it still won't accept zero.
+4. **Finish the sentence.** A game against MARLOW. It seals a guess, you type the ending, the guess
+   is opened. It starts out bad and charming. Later it is right. You score by surprising it. This
+   is the training for the boss fight, and it looks like a coffee break.
+5. **Remove what is not needed.** Strike words out of a mail until it is short enough. It is
+   someone asking for help, and you decide what is left of it.
 
-1. **Monday.** Cozy. Forms, first batch, Bett says hello. In the second batch, one of the
-   messages is the mail Bett sent you an hour ago, beside a nicer version of it.
-2. **Tuesday.** Bett's mail is lovely today. She doesn't mention the parrot.
-3. **Wednesday.** The losing messages start talking to you.
-4. **Thursday.** The archive, 1911. Your own review is already written.
-5. **Friday.** One pair left. Both messages are yours.
+## Finding people
 
-## Endings, decided inside the labeling tool
+There is no staff page and nobody mentions that. Only Gordon and Wendy write first. The rest:
 
-- **Pick the pleasant one.** Promotion. Your mail gets answered before you open it.
-- **Pick the person, every time.** Your score collapses, and people come back typo by typo,
-  ruder, not grateful. MARLOW keeps the empty places, and learns from you what a person is.
-- **Pick neither.** The tool has no such button. It can be found. For the first time since
-  1911 nobody answers, and the queue is empty. So is the staff directory.
+- **Survey, then feedback.** After a set you fill in a short survey, then see what other labelers
+  wrote, signed with their addresses. This is how you meet Bett.
+- **Someone mentions someone.** "Ask Ruta, she had that set."
+- **The address pattern.** Surname and initial. A name on a scan or in a picture is enough to
+  guess an address. A wrong guess bounces, and bounces have headers.
+- **They find you**, because somebody told them what you asked.
+
+Later the feedback page is where people hide messages, because company mail is read.
+
+- **Gordon Teague**, manager. Kind, vague, tired. His mailbox was taken years ago and he suspects it.
+- **Wendy Aldous**, HR. Cheerful forms. Every warning comes with a smile in it.
+- **Bett Kowal**, labeler, eleven years in. Typos, her neighbor's parrot, rude about management.
+  The one worth missing.
+- **Ruta Sandell**, labeler. Scared before you are. Asks you to pick things for her.
+- **Colm Fairley**, labeler. Friendly, curious about you, and reports what you say to Wendy.
+- **Perpetua Lund**, Records. Answers only exact questions, and answers those completely.
+- **Dunstan Pike**, ran the servers. Fired before you were hired. His out-of-office still replies,
+  and its replies get more specific.
+- **MARLOW**, the helpdesk. Polite. Gets better at sounding like you.
+
+Two ways to lose someone:
+
+- **Gone.** Mail bounces. Management writes that they no longer work here, and that employees do not
+  share information with each other. Asking about them now costs you.
+- **Replaced.** Same address, same history, new system prompt. A better colleague who remembers
+  everything you told the old one. The real one still turns up, as the losing option in your tasks.
+
+## The two weeks
+
+The portal has no weekend. After Friday comes Monday. Nobody brings it up.
+
+1. **Welcome** (days 1-2). Cozy. Forms, easy pictures, survey, Bett. One thing is slightly off.
+2. **Drift** (3-4). Descriptions know too much. A picture returns, changed to match your pick. Bett
+   is lovely today and doesn't mention the parrot.
+3. **Notice** (5-6). Someone is gone. The no-sharing mail. Ruta is scared, Colm is asking
+   questions, and the losing messages start talking to you.
+4. **Quiet** (7-8). Fewer people answer. Tasks show places from your own mails. First trace of a
+   terminal. Records, 1911.
+5. **Night shift** (9-10). You are the last one labeling. It ends here, one way or another.
+
+## Stopping it
+
+Pieces can be found from day 3 on, in any order, and none is announced.
+
+**The machine.**
+1. *The terminal.* An old help article explains what to do when the portal doesn't load.
+2. *The host.* Its address is in the headers of a bounced mail, or of any mail MARLOW wrote for
+   someone else.
+3. *The key.* Dunstan's out-of-office sends it if you ask what he would have asked. It is locked.
+4. *The passphrase.* The one thing nobody has written down, because MARLOW reads everything written.
+   Bett won't say it. She talks around it, and you work it out. (Her prompt has the hints, never
+   the word, so she can't leak it.)
+5. *Where it lives.* Perpetua knows the shelf number. The folder is older than the disk.
+
+**The fight** is in the terminal. Deleting doesn't work: the files write themselves back. It finishes
+your commands before you do, answers as people you miss, and shows you listings of what you hoped to
+find. It runs on predicting you. You win by being someone it got wrong, and what it got wrong is
+every lie you told in the tasks. A perfect employee has nothing to fight with.
+
+**The people.** Get everyone still there to leave the same set unanswered. Trust built since day 1 is
+the only tool, and Colm is on the list.
+
+**The letter.** In Records there is the first letter it sent, in 1911, never answered. Answer it.
+
+## Endings
+
+- **Fired.** "Employee number not recognized." You can go back to that morning, or apply again. The
+  new hire's tasks have your old mails in them.
+- **Promoted.** MARLOW runs the company, everyone is pleased, and your mail is answered before you
+  open it.
+- **Stopped,** by the machine, the people or the letter. Each one costs something different, and in
+  each the people who come back are ruder, full of typos, and not grateful.

@@ -11,11 +11,20 @@
 - HR's writing sample must not ask for anything personal. "Describe a meal you remember."
   Say it is used inside the game.
 - Login: the portal hands out the employee number and password. Never ask for a real one.
+- Alex's second message, 2026-12-25: pictures with four descriptions are the main task, several task
+  types, no staff page, people are discovered, player can be fired, AI can win, several ways to stop it.
+- Mine on top: MARLOW believes what you pick. Quality score against how well it knows you: a good
+  employee loses, a rebel is fired. Lies told in tasks are the weapon in the terminal fight.
+- Pictures stay ordinary, the words go wrong. Cheaper, and scarier than a scary picture.
+- Two ways to lose someone: gone (bounce, no-sharing mail) and replaced (same address, nicer).
 
 ## Open
+- Quality score is visible, the other number isn't. How does a player ever suspect it exists?
+- Being fired must feel earned, never like a parser misread a mail. Warnings come first, always.
+- The passphrase has to be guessable from Bett's hints, also for a player whose Bett is replaced.
+- Fight on a phone: typing commands is slow. Tappable suggestions, which MARLOW gets to supply?
 - Does Gordon know? He should be sadder than he is guilty.
 - What does a player do who never writes to anyone? Monday has to work for them too.
-- "Pick neither" must be findable without a hint page.
 - Monday needs exactly one wrong thing, small enough to shrug off.
 - If the cap runs out mid-day, backup lines must not read like a replaced person.
 
