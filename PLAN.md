@@ -45,5 +45,17 @@ Saved histories are tests; `test:live` runs the same files on real models (Alex 
 
 ## Later, not planned in detail
 
-Days in order, one act per phase. "Which sounds more like a person" and "finish the sentence" come
-with the second act. So does "who is speaking" (see NOTEBOOK), if Alex says yes; it goes into `IDEA.md` then. Firestore, sign-in, real deploy: with Alex and Simona.
+Days in order, one act per phase. Tasks arrive by the table under "Levels" in `IDEA.md`.
+
+**Phase 2 starts with levels and the draw,** before any second task type is built:
+- A set gets a `type` and a `level`. The save gets the draw (A and B) and the levels seen per type.
+  This changes the save's shape, so raise `SAVE_VERSION`.
+- Several sets in one day. Today `run.set` holds one, and `setDone` names a set by id; states must be able
+  to say "today's A set" instead.
+- A test that plays every possible draw to the end of the days that exist.
+- Then the first drawn task on day 2. The pool needs at least three tasks before the draw means
+  anything. Until then it is fixed.
+
+Writing cost: each task type needs sets at four levels. Core tasks first, then the pool one by one.
+
+Firestore, sign-in, real deploy: with Alex and Simona.

@@ -16,10 +16,11 @@ already collects addresses from mails the player has read (`run.addresses`); the
 yet. A sent mail needs its own shape: `SavedMail.text` only names a file in `content/mails/`.
 `parseAction` in `server/app.ts` must learn every new action. Then task 6, the characters.
 
-Alex likes the style and has no time to review now: keep going without him, he is not needed for tasks 5
-to 8. He wondered about audio with transcripts and dropped it himself (listening, making sounds). I offered
-"Who is speaking?" and "Lost property" instead, both text only, and asked if the first goes in. Not in `IDEA.md` until he
-says yes. It is second act anyway.
+Alex likes the style and all task ideas and has no time to review: keep going without him, he is not needed
+for tasks 5 to 8. New from him on 2026-12-25: every task has levels, new tasks arrive while old ones are already
+strange, a random choice of tasks per game, simple JS games, no audio. It is in `IDEA.md` under "Levels" and at
+the end of `PLAN.md` for phase 2. It changes nothing in phase 1. I offered three games (NOTEBOOK) and
+said I start with Lights out unless he prefers another.
 
 Pictures: probably Midjourney for originals, Nano Banana for edits, not final. No generation until he
 says so. My guess is 60 to 80 pictures for the whole game.

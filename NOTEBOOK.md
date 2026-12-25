@@ -34,15 +34,29 @@
 - No mail may comment on the picture with the wrong count. I had Gordon say "if one seemed off, that's
   normal" and cut it: it told the player where to look. Bett is the one who brings it up.
 
-## Task ideas, offered to Alex 2026-12-25, not agreed yet
-- Who is speaking? A written-down call, mark each line Speaker 1 or 2. Early: a man ordering a pizza, badly.
-  Later "Speakers detected: 3" on a call between two people. Some lines fit neither, and the two never
-  react to them. Then one does. No audio: the recording is "not available to labelers".
-  Marking a stray line as one of the two makes it theirs: MARLOW believes it, and they talk like that afterwards.
-- Lost property. Sort found items: return, keep, throw away. Later a fourth box, "owner no longer needs it",
-  and items known from colleagues' mails. A spare; seven types may be too many.
+## Task ideas
+"Who is speaking" and "Lost property" are in (Alex, 2026-12-25). Details worth keeping:
+- Who is speaking: early, a man ordering a pizza, badly. Later some lines fit neither speaker, and the two
+  never react to them. Then one does. Marking a stray line as one of the two makes it theirs:
+  MARLOW believes it, and they talk like that afterwards. The recording is "not available to labelers".
+
+Small games, offered to Alex 2026-12-25. He asked for simple JS games, the choice is open:
+- **Lights out** (my favorite). Minesweeper as a night porter: an office floor from above. Switch off the light in
+  every empty room, never on someone still working. A dark room shows how many rooms next to it have somebody in
+  them. L1 fair logic. L2 a number changes after you've seen it: somebody moved. L3 one person is
+  always next to the room you opened last. L4 the whole floor is zeros except beside one room, and it is yours.
+- **Seating plan.** Put people at desks by rules ("Mr. Oar can't sit by the window"). L2 a rule about
+  someone not on the list. L3 a rule about you. L4 one desk too many, and it may not stay empty.
+  Made-up names early, or it becomes the staff page we don't have.
+- **Pairs.** Memory with our own pictures. L2 two halves of a pair differ slightly. L3 a card is different when you
+  turn it again. L4 one card has no pair and asks to be matched anyway. Needs the real pictures first.
+Why games at all: everything else is reading. A player needs one thing to do with their hands.
+At L1 and L2 a game must be solvable without guessing, or people blame the game and not MARLOW.
 
 ## Open
+- Can a player tell "it's getting weird" from "it's broken"? In a game more than in a text. The portal should
+  confirm the wrong thing in its own calm voice ("Rooms occupied: 3. Rooms occupied: 4.").
+- Too much of a pattern: every task 1, 2, 3, 4. One of them should stay normal to the end, and that should bother you.
 - Are the pictures all from staff homes? The parrot and the group photo are Bett's. If yes, who does
   the fish belong to? Gordon, I think. Would be found out in the second week, not said.
 - Does MARLOW remember a day the player undid? One line from it, once, would be enough. Tempting.

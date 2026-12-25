@@ -1,7 +1,8 @@
 # Marlow Corp
 
 Agreed with Alex, 2026-12-25. Rewritten the same day around his second message (picture tasks,
-hidden colleagues, getting fired, stopping the AI). **Full spoilers below the line.**
+hidden colleagues, getting fired, stopping the AI), and again for his third (tasks have levels, a random
+choice of tasks per game). **Full spoilers below the line.**
 
 You take a work-from-home job at Marlow Corp, a data labeling company. The whole game is its web
 portal, styled like Windows 95. You get a picture and four descriptions, and pick the one that
@@ -77,6 +78,43 @@ cheap, lie when it matters, and remember which lies you told. They are what beat
    is the training for the boss fight, and it looks like a coffee break.
 5. **Remove what is not needed.** Strike words out of a mail until it is short enough. It is
    someone asking for help, and you decide what is left of it.
+6. **Who is speaking?** A phone call, written down. Mark each line Speaker 1 or 2. Later the form says
+   three speakers were detected, on a call between two people.
+7. **Lost property.** Sort found items: return, keep, throw away. Later there is a fourth box, "owner
+   no longer needs it", and you know some of the items from people's mails.
+8. **Small games** that need no pictures and little reading. Which ones is still open, see `NOTEBOOK.md`.
+
+No audio for now (Alex, 2026-12-25).
+
+## Levels
+
+Every task has four levels. **1** normal. **2** off: one or two items in the set are wrong. **3** it
+knows things. **4** the rules themselves are broken.
+
+- **A new task always starts at level 1,** however late it arrives. MARLOW is learning a new thing and is
+  bad at it again. On day 6 an innocent task between two bad ones is a relief, and the player
+  waits for it to turn. The later it arrives, the faster it climbs.
+- **No level is skipped.** The day sets the highest level a task may have; the player gets the next one
+  they haven't seen, up to that. So someone who ignored a task for days still meets it normal.
+- **Never more than three tasks in a day.** An old one rests when a new one comes, and returns worse.
+- **They leak into each other.** The man asleep in front of the TV is the man who orders the pizza.
+- **If MARLOW wins, everything is level 1 again.** Easy, a bit silly, always 100%.
+
+**Every game has the same three core tasks,** because the plot needs them: the pictures, "finish the
+sentence" (training for the fight) and "which sounds more like a person" (where lost people turn up).
+**Two more, A and B, are drawn from the pool** when you are hired: everything else on the list. The draw is in the
+save, so going back to a morning keeps it, and applying again gives you other work. No clue needed
+to stop MARLOW may exist only in a drawn task.
+
+First guess at the days (the number is the level):
+
+| Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pictures | 1 | 1 | 2 | 2 | 3 | 3 | 3 | 4 | 4 | 4 |
+| Drawn A | | 1 | | 2 | | 3 | | | 4 | |
+| Finish the sentence | | | 1 | | 2 | | 3 | | | the fight |
+| Sounds like a person | | | | 1 | 2 | | 3 | 4 | | |
+| Drawn B | | | | | | 1 | | 2 to 3 | 4 | |
 
 ## Finding people
 
