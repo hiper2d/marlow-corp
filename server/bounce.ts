@@ -6,7 +6,7 @@ export const bounce = (from: string, to: string, day: number) => ({
   body: `Your message could not be delivered.
 
 To: ${to}
-Reason: there is nobody at this address.
+Reason: there is nobody at this address${to === from ? ' yet' : ''}.
 
 Please check the spelling. This is an automatic message and nobody will read your answer.`,
   // The second host is a clue. So is the last line.

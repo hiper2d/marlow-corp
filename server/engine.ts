@@ -1,6 +1,6 @@
 // The state machine. The story is data (story.ts); this file only knows how to run it.
 import { DOMAIN, MAIL_LIMITS, type Action, type Mail, type View } from '../shared/types.ts'
-import { choose } from './answers.ts'
+import { choose, join } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
 import type { Content } from './content.ts'
 
@@ -54,8 +54,8 @@ export type Story = Content & {
 
 /** A text from content/mails, an answer to the sent mail `re`, or the bounce of a sent mail. */
 export type SavedMail = { id: string; read: boolean } & SavedText
-/** `said` is the scripted answer's file and id. */
-type SavedText = { text: string } | { from: string; re: string; body: string; said: string } | { bounce: string }
+/** `said` are the ids of the scripted answers in `file`. */
+type SavedText = { text: string } | { from: string; re: string; body: string; file: string; said: string[] } | { bounce: string }
 export type SavedSent = { id: string; key: string; day: number; to: string; subject: string; body: string }
 export type Pick = { day: number; set: string; picture: string; description: string }
 
@@ -115,11 +115,11 @@ export function createEngine(story: Story) {
     const sent = (id: string) => run.sent.find((s) => s.id === id)!
     if ('bounce' in m) {
       const { to, day } = sent(m.bounce)
-      return { id: m.id, read: m.read, from: MAILER.name, address: MAILER.address, ...bounce(employee + DOMAIN, to, day) }
+      return { id: m.id, read: m.read, from: MAILER.name, address: MAILER.address, answers: sent(m.bounce).body, ...bounce(employee + DOMAIN, to, day) }
     }
     const { from, subject, body } = 'text' in m ? story.mails[m.text] : { from: m.from, body: m.body, subject: reply(sent(m.re).subject) }
     const { name, address } = story.people[from]
-    return { id: m.id, read: m.read, from: name, address, subject, body }
+    return { id: m.id, read: m.read, from: name, address, subject, body, ...('re' in m && { answers: sent(m.re).body }) }
   }
 
   const sentToday = (run: Run) => run.sent.filter((s) => s.day === run.day)
@@ -139,13 +139,15 @@ export function createEngine(story: Story) {
     const day = Object.keys(story.voices).map(Number).filter((d) => d <= run.day && story.voices[d][person]).at(-1)
     if (day === undefined) return
     const file = story.voices[day][person], today = sentToday(run).map((s) => s.id)
-    const said = run.mail.flatMap((m) => 'said' in m && m.said.startsWith(`${file}/`) ? [{ id: m.said.slice(file.length + 1), today: today.includes(m.re) }] : [])
+    const said = run.mail.flatMap((m) => 'said' in m && m.file === file ? m.said.map((id) => ({ id, today: today.includes(m.re) })) : [])
     // The subject of a reply is somebody else's words.
     const text = /^re:/i.test(sent.subject) ? sent.body : `${sent.subject}\n${sent.body}`
-    const found = choose(story.answers[file], text, said.map((s) => s.id), said.filter((s) => s.today).map((s) => s.id))
-    if (!found) return
-    deliver(run, { from: person, re: sent.id, body: found.body, said: `${file}/${found.id}` })
-    run.signals = [...new Set([...run.signals, ...found.signals])]
+    // A block that only tells the story what it already knows is over too: one writing sample is enough.
+    const over = story.answers[file].filter((a) => a.signals.length > 0 && a.signals.every((s) => run.signals.includes(s)))
+    const found = choose(story.answers[file], text, [...said, ...over].map((s) => s.id), said.filter((s) => s.today).map((s) => s.id))
+    if (!found.length) return
+    deliver(run, { from: person, re: sent.id, body: join(found), file, said: found.map((a) => a.id) })
+    run.signals = [...new Set([...run.signals, ...found.flatMap((a) => a.signals)])]
   }
 
   function enter(run: Run, id: string) {
@@ -299,7 +301,7 @@ export function createEngine(story: Story) {
       mail: run.mail.map((m) => letter(run, employee, m)),
       sent: run.sent.map(({ id, to, subject, body }) => ({ id, to, subject, body })),
       addresses: run.addresses,
-      canWrite: sentToday(run).length < MAIL_LIMITS.perDay,
+      mailsLeft: MAIL_LIMITS.perDay - sentToday(run).length,
       training: training(run),
       survey: asked ? survey.questions.map(({ id, text, options }) => ({ id, text, options: Object.entries(options).map(([id, text]) => ({ id, text })) })) : null,
       feedback: survey && !asked ? survey.feedback.map(({ from, text }) => {

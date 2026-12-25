@@ -26,6 +26,13 @@ then I was in one
 
 Bett
 
+# which one, which picture, which photo, in one, you were in, were you in, doing what !inPicture
+well theres the office one. I blinked. that one I remember somebody taking
+
+its the other one I dont
+
+Bett
+
 # gordon, manager, boss, management
 Gordons all right. hes a wet towel but hes all right. its the ones above him, I have never met one and I have been here since we got paid in envelopes
 
@@ -80,6 +87,8 @@ Bett
 # stupid, idiot*, hate, boring, dumb, sucks, fuck*, shit*
 well good morning to you too
 
+B
+
 # thanks, thank you
 no bother. write whenever, its only me and the kettle here
 
@@ -129,7 +138,7 @@ dont tell me your real name, you shouldnt on here. just are you all right
 
 Bett
 
-# default
+# first
 oh a person! sorry I am doing three things at once. what was it you wanted, say it again but shorter
 
 Bett
@@ -143,6 +152,11 @@ Bett
 parrots off again I cant hear myself think. sorry. what
 
 B
+
+# default
+hang on. I read that twice and I still dont know what to say to it. leave it with me
+
+Bett
 
 # always
 got to go this set wont do itself. well

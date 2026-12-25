@@ -158,7 +158,7 @@ function Inbox({ mail }: { mail: Mail[] }) {
       <h2>Inbox</h2>
       <p className="row"><a className="button" href="#write">Write a mail</a><a className="button" href="#sent">Sent mail</a></p>
       <ul className="well list">
-        {mail.map((m) => (
+        {[...mail].reverse().map((m) => (
           <li key={m.id}>
             <a href={`#inbox/${m.id}`} className={m.read ? '' : 'unread'}>
               <span>{m.from}</span><span>{m.subject}</span>
@@ -180,6 +180,7 @@ function MailPage({ mail, act }: { mail: Mail; act: PageProps['act'] }) {
         <dt>Subject</dt><dd>{mail.subject}</dd>
       </dl>
       <div className="well body">{mail.body}</div>
+      {mail.answers && <><p className="wrote">You wrote:</p><div className="body quote">{mail.answers}</div></>}
       {mail.headers && <details><summary>Delivery details</summary><pre className="well">{mail.headers}</pre></details>}
     </>
   )
@@ -258,7 +259,7 @@ function ClockedOut({ view, error, act }: PageProps) {
           {error && <p className="error" role="alert">{error}</p>}
           {view.nextDay
             ? <button className="primary" onClick={() => { go('inbox'); act({ type: 'clockIn' }) }}>Clock in</button>
-            : <p>Your next workday has not been scheduled yet.</p>}
+            : <p>Your next workday has not been scheduled yet. Please keep your starting slip, you will need it when it is.</p>}
           <Mornings view={view} act={act} />
         </div>
       </div>

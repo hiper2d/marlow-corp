@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createEngine, type Condition, type Progress, type Story } from '../server/engine.ts'
-import { choose } from '../server/answers.ts'
+import { choose, join } from '../server/answers.ts'
 import { story } from '../server/story.ts'
 import { workDay } from './bot.ts'
 import { fixture } from './story.fixture.ts'
@@ -126,7 +126,7 @@ test('the client is told nothing about later or about the hidden number', () => 
   assert.doesNotMatch(JSON.stringify(view), /LATER/)
   const fresh = engine.view('1', engine.start())
   assert.deepEqual(Object.keys(fresh).sort(),
-    ['addresses', 'canWrite', 'clockOutBlocked', 'clockedOut', 'day', 'employee', 'ending', 'feedback', 'mail', 'mornings', 'nextDay', 'quality', 'sent', 'survey', 'task', 'training'])
+    ['addresses', 'clockOutBlocked', 'clockedOut', 'day', 'employee', 'ending', 'feedback', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'quality', 'sent', 'survey', 'task', 'training'])
   assert.deepEqual(Object.keys(fresh.mail[0]).sort(), ['address', 'body', 'from', 'id', 'read', 'subject'])
   assert.deepEqual(Object.keys(fresh.task!).sort(), ['alt', 'done', 'options', 'picture', 'total', 'type'])
   assert.deepEqual(Object.keys(fresh.task!.options[0]).sort(), ['id', 'text'])
@@ -171,16 +171,16 @@ test('a repeated request sends one mail, a day has a limit, and the morning take
   write(p, 'boss.b', 'same-key'); write(p, 'boss.b', 'same-key')
   assert.equal(p.run.sent.length, 1)
   for (let i = 0; i < 30; i++) write(p, 'quiet.q')
-  assert.equal(p.run.sent.length, 15)
-  assert.equal(engine.view('1', p).canWrite, false)
+  assert.equal(p.run.sent.length, 20)
+  assert.equal(engine.view('1', p).mailsLeft, 0)
   day(p, right)
-  assert.equal(engine.view('1', p).canWrite, true)
+  assert.equal(engine.view('1', p).mailsLeft, 20)
   engine.act(p, { type: 'goBack', day: 1 })
   assert.deepEqual(engine.view('1', p).sent, [])
 })
 
 test('Gordon and Wendy hold up against different players', () => {
-  const said = (who: string, text: string) => choose(story.answers[who], text, [], [])?.id
+  const said = (who: string, text: string) => choose(story.answers[who], text, [], []).map((a) => a.id).join(' + ')
   const cases: [string, string, string][] = [
     ['gordon-1', 'There are only five people in the dinner picture. Who is the sixth?', 'six'],
     ['gordon-1', 'Who takes the photos?', 'photo*'],
@@ -190,9 +190,14 @@ test('Gordon and Wendy hold up against different players', () => {
     ['gordon-1', 'Who had this position before me?', 'before me'],
     ['gordon-1', 'Hi! Who is Bett?', 'bett'],
     ['gordon-1', 'I have a question about the training', 'help'],
-    ['wendy-1', 'We had soup.', 'meal'],
+    ['wendy-1', 'We had soup.', 'soup'],
+    ['wendy-1', 'Is it the empty chair at the dinner?', 'chair'],
+    ['wendy-1', 'What do you want with my meal?', 'why'],
     ['bett-1', 'hey, what happened to the last employee?', 'before me'],
-    ['bett-1', 'yes', 'default1'],
+    ['bett-1', 'yes', 'first'],
+    ['bett-1', 'You were in one? Which one, and what were you doing?', 'which one'],
+    ['bett-1', "What is your parrot's name, and who had this position?", 'parrot* + before me'],
+    ['gordon-1', 'Who sits in the chair?', 'chair'],
     ['gordon-1', 'ok', 'default1'],
     ['bett-1', 'I also counted five people at the dinner', 'five'],
     ['bett-1', 'Whose parrot is that?', 'parrot*'],
@@ -240,4 +245,18 @@ test('a training comes before the set, and only right answers finish it', () => 
   train(2, 'constructor'); train(2, 'b'); train(3, 'b')
   assert.equal(view().training, null)
   assert.equal(view().task?.done, 0)
+})
+
+test('two answers become one mail with one signature, and only a stranger is greeted as one', () => {
+  const bett = story.answers['bett-1'], two = join(choose(bett, 'Whose parrot is that, and what is Gordon like?', [], []))
+  assert.equal(two.match(/^(Bett|B)$/gm)?.length, 1)
+  assert.match(two, /neighbours parrot[\s\S]*wet towel/)
+  assert.equal(choose(bett, 'hm', ['five'], [])[0].id, 'default1')
+  for (const file of Object.values(story.answers)) for (const a of file) assert.notEqual(join([a, a]).length, a.body.length * 2 + 2, `${a.id} has no signature`)
+})
+
+test('a mail to yourself: nobody is there yet', () => {
+  const p = engine.start()
+  write(p, '123456')
+  assert.match(engine.view('123456', p).mail.at(-1)!.body, /nobody at this address yet/)
 })

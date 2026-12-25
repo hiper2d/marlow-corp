@@ -21,7 +21,7 @@ export function Write({ view, act, answer, to }: { view: View; act: PageProps['a
   const [busy, setBusy] = useState(false)
   useEffect(() => sessionStorage.setItem(place, JSON.stringify(draft)), [place, draft])
 
-  if (!view.canWrite) {
+  if (view.mailsLeft <= 0) {
     return (
       <>
         <h2>Write a mail</h2>
@@ -62,6 +62,7 @@ export function Write({ view, act, answer, to }: { view: View; act: PageProps['a
       <label>Message
         <textarea value={draft.body} maxLength={MAIL_LIMITS.body} onChange={(e) => setDraft({ ...draft, body: e.target.value })} />
       </label>
+      {view.mailsLeft <= 5 && <p>{view.mailsLeft === 1 ? 'This is your last mail today.' : `You can write ${view.mailsLeft} more mails today.`}</p>}
       {problem && <p className="error" role="alert">{problem}</p>}
       <div className="row">
         <button className="primary" disabled={busy}>Send</button>
@@ -78,7 +79,7 @@ export function Sent({ mail }: { mail: SentMail[] }) {
       <p><a className="button" href="#inbox">Back to inbox</a></p>
       <ul className="well list">
         {mail.length === 0 && <li className="none">You have not written to anyone.</li>}
-        {mail.map((m) => <li key={m.id}><a href={`#sent/${m.id}`}><span>{name(m.to)}</span><span>{m.subject}</span></a></li>)}
+        {[...mail].reverse().map((m) => <li key={m.id}><a href={`#sent/${m.id}`}><span>{name(m.to)}</span><span>{m.subject}</span></a></li>)}
       </ul>
     </>
   )

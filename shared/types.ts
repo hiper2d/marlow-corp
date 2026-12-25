@@ -1,12 +1,12 @@
 // Everything the client is ever told. Nothing about later days belongs here.
 export type Slip = { employee: string; password: string }
 
-export type Mail = { id: string; from: string; address: string; subject: string; body: string; read: boolean; headers?: string }
+export type Mail = { id: string; from: string; address: string; subject: string; body: string; read: boolean; headers?: string; /** What the player had written. */ answers?: string }
 /** `to` is a whole address. */
 export type SentMail = { id: string; to: string; subject: string; body: string }
 
 export const DOMAIN = '@marlow.corp'
-export const MAIL_LIMITS = { address: 40, subject: 80, body: 1500, perDay: 15 }
+export const MAIL_LIMITS = { address: 40, subject: 80, body: 1500, perDay: 20 }
 
 export type PictureTask = {
   type: 'picture'
@@ -48,8 +48,8 @@ export type View = {
   sent: SentMail[]
   /** Addresses the player has seen or reached. */
   addresses: string[]
-  /** False when today's outbox is full. */
-  canWrite: boolean
+  /** How many more the player can write today. */
+  mailsLeft: number
   /** The next picture of the current set, or null when there is nothing to label. */
   task: PictureTask | null
   /** Comes before the set. */

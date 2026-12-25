@@ -14,7 +14,7 @@ I've put down that you had soup.
 Wendy Aldous
 Human Resources
 
-# why, what for, sample
+# why, what for, sample, meal
 It's so we can tell when a mail is from you! You would be surprised how often that comes up.
 
 Wendy Aldous
@@ -66,7 +66,7 @@ You are so welcome! I've noted that you were polite.
 Wendy Aldous
 Human Resources
 
-# meal, soup, bread, ate, lunch, dinner, breakfast, chicken !sample
+# soup, bread, ate, cooked, chicken, potato*, pasta, pizza, rice, cake !sample
 Short and sweet, thank you! I've added it to your file, with a few more details so that it looks nice.
 
 Wendy Aldous

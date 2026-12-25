@@ -6,6 +6,8 @@ import type { PageProps } from './App.tsx'
 export function TrainingPage({ training: t, act }: { training: Training; act: PageProps['act'] }) {
   const [slide, setSlide] = useState(t.number > 1 || t.hint ? t.slides.length : 0)
   const [busy, setBusy] = useState(false)
+  /** Wrong answers to this question, so a second wrong one is seen too. */
+  const [tried, setTried] = useState<string[]>([])
   const now = t.slides[slide]
   if (now) {
     return (
@@ -20,13 +22,13 @@ export function TrainingPage({ training: t, act }: { training: Training; act: Pa
       </div>
     )
   }
-  const answer = (option: string) => { setBusy(true); act({ type: 'train', number: t.number, option }).finally(() => setBusy(false)) }
+  const answer = (option: string) => { setBusy(true); setTried([...tried, `${t.number}${option}`]); act({ type: 'train', number: t.number, option }).finally(() => setBusy(false)) }
   return (
     <div className="training">
       <h2>Question {t.number} of {t.total}</h2>
       <div className="choices">
         <p>{t.question}</p>
-        {t.options.map((o) => <button key={o.id} disabled={busy} onClick={() => answer(o.id)}>{o.text}</button>)}
+        {t.options.map((o) => <button key={o.id} disabled={busy || (!!t.hint && tried.includes(`${t.number}${o.id}`))} onClick={() => answer(o.id)}>{o.text}</button>)}
       </div>
       <p className="hint" role="status">{t.hint}</p>
       <button onClick={() => setSlide(0)}>Read the slides again</button>

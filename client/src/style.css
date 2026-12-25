@@ -75,6 +75,8 @@ legend { padding: 0; margin-bottom: 6px; font-weight: bold; }
 .to { display: flex; align-items: center; gap: 8px; }
 .to input { flex: 1; min-width: 0; }
 textarea { display: block; width: 100%; min-height: 200px; margin-top: 4px; padding: 10px; border: 0; border-radius: 0; background: #fff; box-shadow: var(--in); font: inherit; resize: vertical; }
+.wrote { margin: 16px 0 6px; color: #404040; }
+.quote { padding: 4px 16px; border-left: 3px solid var(--shade); overflow-wrap: anywhere; }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 12px; }
 dt { color: #404040; }
 dd { margin: 0; overflow-wrap: anywhere; }
