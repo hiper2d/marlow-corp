@@ -11,7 +11,7 @@ network and no keys.
 
 1. **Pictures and descriptions, on paper.** Done 2026-12-25. Set 1, the four returning pictures (p21 to
    p24), a draft of set 2 (`draft: true`), prompts and edit prompts. See `content/README.md`.
-   Open: Alex's reaction to the tone. Nothing is generated.
+   Alex likes the tone (2026-12-25). Nothing is generated.
 2. **Skeleton.** Done 2026-12-25. `npm run dev`, then http://localhost:5173. Login with a starting slip,
    inbox with one mail, empty labeling page, clock out and back in to the same day.
 3. **State machine.** States, player actions and transitions on the server, as data plus a small
@@ -49,4 +49,4 @@ Saved histories are tests; `test:live` runs the same files on real models (Alex 
 ## Later, not planned in detail
 
 Days in order, one act per phase. "Which sounds more like a person" and "finish the sentence" come
-with the second act. Firestore, sign-in, real deploy: with Alex and Simona.
+with the second act. So does "who is speaking" (see NOTEBOOK), if Alex says yes; it goes into `IDEA.md` then. Firestore, sign-in, real deploy: with Alex and Simona.

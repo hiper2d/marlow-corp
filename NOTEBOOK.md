@@ -29,6 +29,14 @@
 - Returning pictures get one edit each. What the player picked changes the words, not the picture.
 - Set 1 jokes are bait: "a television watching an old man" is the last joke of day 1 and reads as one.
 
+## Task ideas, offered to Alex 2026-12-25, not agreed yet
+- Who is speaking? A written-down call, mark each line Speaker 1 or 2. Early: a man ordering a pizza, badly.
+  Later "Speakers detected: 3" on a call between two people. Some lines fit neither, and the two never
+  react to them. Then one does. No audio: the recording is "not available to labelers".
+  Marking a stray line as one of the two makes it theirs: MARLOW believes it, and they talk like that afterwards.
+- Lost property. Sort found items: return, keep, throw away. Later a fourth box, "owner no longer needs it",
+  and items known from colleagues' mails. A spare; seven types may be too many.
+
 ## Open
 - Are the pictures all from staff homes? The parrot and the group photo are Bett's. If yes, who does
   the fish belong to? Gordon, I think. Would be found out in the second week, not said.

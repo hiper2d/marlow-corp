@@ -14,7 +14,10 @@ clock out needs the mail read, clock in returns to the same day. Saves and token
 `server/app.ts`. Actions from the client are not validated yet beyond being JSON.
 Gordon's welcome says the first set isn't ready. Rewrite that when task 4 lands.
 
-I asked Alex about the tone of the descriptions. If he wants them different, change set 1 first.
+Alex likes the style and has no time to review now: keep going without him, he is not needed for tasks 3
+to 8. He wondered about audio with transcripts and dropped it himself (listening, making sounds). I offered
+"Who is speaking?" and "Lost property" instead, both text only, and asked if the first goes in. Not in `IDEA.md` until he
+says yes. It is second act anyway.
 
 Pictures: probably Midjourney for originals, Nano Banana for edits, not final. No generation until he
 says so. My guess is 60 to 80 pictures for the whole game.
