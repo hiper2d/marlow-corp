@@ -1,0 +1,36 @@
+import type { Action, Slip, View } from '../../shared/types.ts'
+
+// Empty means "same origin". A wrapped phone app sets VITE_API_URL at build time.
+const BASE = import.meta.env.VITE_API_URL ?? ''
+const KEY = 'marlow-token'
+
+export class LoggedOut extends Error {}
+
+async function call<T>(path: string, body?: unknown): Promise<T> {
+  const token = localStorage.getItem(KEY)
+  let res: Response
+  try {
+    res = await fetch(`${BASE}/api/${path}`, {
+      method: body === undefined ? 'GET' : 'POST',
+      headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+  } catch {
+    throw new Error('The portal is not responding. Please try again.')
+  }
+  const data = await res.json().catch(() => ({}))
+  if (res.status === 401) throw new LoggedOut(data.error)
+  if (!res.ok) throw new Error(data.error ?? 'The portal is not responding. Please try again.')
+  return data
+}
+
+export const hasToken = () => localStorage.getItem(KEY) !== null
+export const logOut = () => localStorage.removeItem(KEY)
+export const hire = () => call<Slip>('hire', {})
+export const getView = () => call<View>('me/view')
+export const send = (a: Action) => call<View>('me/action', a)
+export async function logIn(slip: Slip): Promise<View> {
+  const { token } = await call<{ token: string }>('login', slip)
+  localStorage.setItem(KEY, token)
+  return getView()
+}

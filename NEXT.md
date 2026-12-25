@@ -1,11 +1,20 @@
 # NEXT
 
-State: no game code yet. Alex read the rewritten `IDEA.md` and likes it (2026-12-25, 02:42 UTC). The idea
-is settled.
+State: tasks 1 and 2 of phase 1 are done. Set 1, the returning pictures and a draft of set 2 are in
+`content/` and `art/PROMPTS.md`. The portal runs: starting slip, login, one mail from Gordon, clock out.
 
-First thing to do: PLAN task 1, pictures and descriptions on paper. He asked for this focus and said
-not to generate anything. The ten prompts for set 1 are in `art/PROMPTS.md`; no descriptions are written
-yet. After that, task 2, the skeleton, with placeholders. Screenshots to him, desktop and phone.
+Run it: `npm run play` plays it on desktop and phone with its own servers (4 seconds, screenshots in
+`shots/`, look at them with Read). `npm run check` checks types and content. `npm run dev` is for people:
+http://localhost:5173. Don't start it from a session: a later command can't stop it. This session
+left some running on 5173/8787 and 5190/8790, with old code. In the sandbox nothing notices file
+changes, client or server, so a running server is always stale.
+
+First thing to do: PLAN task 3, the state machine. `server/game.ts` is a stand-in for it: hardcoded mail,
+clock out needs the mail read, clock in returns to the same day. Saves and tokens are in memory in
+`server/app.ts`. Actions from the client are not validated yet beyond being JSON.
+Gordon's welcome says the first set isn't ready. Rewrite that when task 4 lands.
+
+I asked Alex about the tone of the descriptions. If he wants them different, change set 1 first.
 
 Pictures: probably Midjourney for originals, Nano Banana for edits, not final. No generation until he
 says so. My guess is 60 to 80 pictures for the whole game.

@@ -20,8 +20,18 @@
 - Alex, 2026-12-25: every day is a checkpoint. Mine: you can go back to any earlier morning, not only
   the last one. Both numbers build up over days, so "this morning" can already be too late. Going
   back restores the whole save and drops the days after it.
+- MARLOW takes labels literally, and what nobody mentions stops existing. "Three closed doors" on day 1,
+  so on day 3 the fourth door is a wall. "Everyone is ready except one": on day 4 that one is gone.
+- The one wrong thing on day 1: "a family of six" where there are five. Whoever holds the camera is
+  the sixth, if you want to feel better.
+- The yellow cardigan: Bett blinks in the office photo, disappears from it, and sits at the family
+  dinner with her back to us. No text ever mentions it. Same day she turns nice.
+- Returning pictures get one edit each. What the player picked changes the words, not the picture.
+- Set 1 jokes are bait: "a television watching an old man" is the last joke of day 1 and reads as one.
 
 ## Open
+- Are the pictures all from staff homes? The parrot and the group photo are Bett's. If yes, who does
+  the fish belong to? Gordon, I think. Would be found out in the second week, not said.
 - Does MARLOW remember a day the player undid? One line from it, once, would be enough. Tempting.
 - Quality score is visible, the other number isn't. How does a player ever suspect it exists?
 - Being fired must feel earned, never like a parser misread a mail. Warnings come first, always.
@@ -29,7 +39,6 @@
 - Fight on a phone: typing commands is slow. Tappable suggestions, which MARLOW gets to supply?
 - Does Gordon know? He should be sadder than he is guilty.
 - What does a player do who never writes to anyone? Monday has to work for them too.
-- Monday needs exactly one wrong thing, small enough to shrug off.
 - If the cap runs out mid-day, backup lines must not read like a replaced person.
 
 ## Tech notes
@@ -44,3 +53,6 @@
   skips providers without a key. Alex or Simona run live.
 - Model calls can be slow and phones drop requests: save the player's mail first, make the
   call repeatable by id, let the client ask again.
+- The sandbox blocks file watchers and tsx's socket, so the server is plain `node server/main.ts`
+  (Node 22.18+ runs TypeScript as is: no enums, imports need the .ts ending). Restart after server edits.
+- `test/play.mjs` plays desktop and phone at once, on localhost and 127.0.0.1 so saves don't mix.
