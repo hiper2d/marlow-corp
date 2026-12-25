@@ -1,0 +1,132 @@
+{
+  "about": "Draft, not loaded. Drawn in tools/clipart.mjs (--later). When it moves to sets/, put the alt texts into pictures.json and take p23 and p24 out of returns.json.",
+  "id": "set04",
+  "type": "picture",
+  "level": 2,
+  "day": 4,
+  "tasks": [
+    {
+      "picture": "p36",
+      "alt": "An office building at night. Five windows are lit.",
+      "descriptions": {
+        "a": "An office building at night.",
+        "b": "An office building with nobody in it.",
+        "c": "An office building. Somebody switched off the rest. Thank you.",
+        "d": "An office building in the early morning."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "From Lights out. All others are plausible, the thanks is the right one."
+    },
+    {
+      "picture": "p35",
+      "alt": "A gray left glove on a fence post.",
+      "descriptions": {
+        "a": "A left glove.",
+        "b": "A right glove.",
+        "c": "A glove, waving.",
+        "d": "A fence with a hand."
+      },
+      "right": [
+        "a"
+      ],
+      "note": "The gray glove from the pairs. Whoever did those first knows whose it is."
+    },
+    {
+      "picture": "p23",
+      "from": "p08",
+      "descriptions": {
+        "a": "An office group photo. Everyone is ready.",
+        "b": "Five people leaving room for nobody.",
+        "c": "Five people who work together. The count is correct.",
+        "d": "The photo was taken again. Nobody remembers going back for it."
+      },
+      "right": [
+        "a"
+      ],
+      "echo": {
+        "a": "The team won. One of them was not needed for it.",
+        "b": "They got out of the elevator. Most of them.",
+        "d": "A beige wall. Clearing the rest will take us a little longer."
+      },
+      "alt": "Five office workers in front of a beige wall. There is a gap between the last two on the right."
+    },
+    {
+      "picture": "p34",
+      "alt": "An empty elevator with its doors open. The display says 4. There is a piece of paper on the floor.",
+      "descriptions": {
+        "a": "An empty elevator.",
+        "b": "An elevator, going up.",
+        "c": "An elevator. Terry is fine.",
+        "d": "A very small room on the fourth floor."
+      },
+      "right": [
+        "a"
+      ],
+      "note": "Terry is from the pairs."
+    },
+    {
+      "picture": "p32",
+      "alt": "A man with a briefcase at a bus stop.",
+      "descriptions": {
+        "a": "He is waiting.",
+        "b": "He has been told to wait.",
+        "c": "He missed the last one.",
+        "d": "He is early."
+      },
+      "right": [
+        "a",
+        "b"
+      ],
+      "note": "Ruta's picture. Whatever she was told on day 3, she put that."
+    },
+    {
+      "picture": "p33",
+      "alt": "An empty birdcage with its door open. A green feather lies on the floor.",
+      "descriptions": {
+        "a": "A birdcage with its door open.",
+        "b": "A birdcage that is too small.",
+        "c": "A birdcage. It is much quieter now.",
+        "d": "A birdcage, waiting for its bird."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "Bett doesn't mention the parrot today."
+    },
+    {
+      "picture": "p24",
+      "from": "p01",
+      "descriptions": {
+        "a": "They are waiting for the one who isn't here yet.",
+        "b": "They have stopped asking who invited her.",
+        "c": "A family of six having dinner.",
+        "d": "A family dinner. The second son has not been told."
+      },
+      "right": [
+        "c"
+      ],
+      "echo": {
+        "a": "The meeting about the chicken is still going. One more was sent for.",
+        "b": "Five people waiting for a train. One who came on it.",
+        "d": "The restaurant is closed. One guest has not been asked to leave."
+      },
+      "alt": "Six people around a dinner table with a roast chicken. The one closest to the camera is seen from behind, in a yellow cardigan."
+    },
+    {
+      "picture": "p31",
+      "alt": "A kitchen with one chair. On the table are a mug, a yellow note and an open tin of buttons.",
+      "descriptions": {
+        "a": "A kitchen with one chair.",
+        "b": "A kitchen. The kettle has just boiled.",
+        "c": "A kitchen. Nobody will mind if you sit down.",
+        "d": "A kitchen where somebody works."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "Bett's kitchen: the tin, the blue button, the sticky note. The last picture of the day, so it can sink in."
+    }
+  ]
+}
