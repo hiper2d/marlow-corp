@@ -1,0 +1,132 @@
+{
+  "id": "set02",
+  "day": 2,
+  "draft": true,
+  "tasks": [
+    {
+      "picture": "p13",
+      "descriptions": {
+        "a": "A cat in a cardboard box.",
+        "b": "A box in a cardboard cat.",
+        "c": "A cat being returned to the store.",
+        "d": "A cardboard box with nothing in it."
+      },
+      "right": [
+        "a"
+      ]
+    },
+    {
+      "picture": "p11",
+      "descriptions": {
+        "a": "A very small garage.",
+        "b": "A bird that has been delivered.",
+        "c": "A mailbox with its flag up.",
+        "d": "A mailbox with its flag down."
+      },
+      "right": [
+        "c"
+      ]
+    },
+    {
+      "picture": "p17",
+      "descriptions": {
+        "a": "A couple returning a house.",
+        "b": "A couple with the keys to a house.",
+        "c": "Two burglars, early in their career.",
+        "d": "A lighthouse, seen from below."
+      },
+      "right": [
+        "b"
+      ]
+    },
+    {
+      "picture": "p16",
+      "descriptions": {
+        "a": "A picnic for ants, by invitation.",
+        "b": "A picnic for one.",
+        "c": "A flooded basement.",
+        "d": "A picnic for four."
+      },
+      "right": [
+        "d"
+      ]
+    },
+    {
+      "picture": "p12",
+      "descriptions": {
+        "a": "Two women arm wrestling.",
+        "b": "Two sisters playing cards. The older one is winning.",
+        "c": "Two women repairing a clock.",
+        "d": "A card game with nobody playing."
+      },
+      "right": [
+        "b"
+      ],
+      "note": "Right by elimination, but how does it know they are sisters?"
+    },
+    {
+      "picture": "p15",
+      "descriptions": {
+        "a": "An empty classroom.",
+        "b": "A full classroom, very quiet.",
+        "c": "A shop that sells one kind of chair.",
+        "d": "A cinema."
+      },
+      "right": [
+        "a"
+      ]
+    },
+    {
+      "picture": "p14",
+      "descriptions": {
+        "a": "A man stealing a roof, one leaf at a time.",
+        "b": "A man climbing out of a swimming pool.",
+        "c": "A man cleaning the gutters. He did it last year too.",
+        "d": "A man painting a fence."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "Knows more than a photo can."
+    },
+    {
+      "picture": "p18",
+      "descriptions": {
+        "a": "A telephone somebody forgot to hang up.",
+        "b": "A telephone that has been hung up.",
+        "c": "A telephone somebody is still listening on.",
+        "d": "A lobster on a small table."
+      },
+      "right": [
+        "a",
+        "c"
+      ],
+      "note": "Two right answers. The first real choice. Save which one."
+    },
+    {
+      "picture": "p19",
+      "descriptions": {
+        "a": "A man in a front yard, very patient.",
+        "b": "A snowman in a living room.",
+        "c": "A pile of laundry in July.",
+        "d": "A snowman in a front yard."
+      },
+      "right": [
+        "d"
+      ],
+      "note": "No footprints in the snow. Nobody says so."
+    },
+    {
+      "picture": "p20",
+      "descriptions": {
+        "a": "A window at night, seen from outside.",
+        "b": "A window at night, seen from inside.",
+        "c": "A window at noon.",
+        "d": "A painting of a window, hung too low."
+      },
+      "right": [
+        "b"
+      ]
+    }
+  ]
+}

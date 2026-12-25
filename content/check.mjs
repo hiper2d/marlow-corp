@@ -1,0 +1,40 @@
+// node content/check.mjs - checks the handwritten content before the game uses it.
+import { readFileSync, readdirSync } from 'node:fs'
+const read = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8'))
+const problems = []
+const bad = (where, what) => problems.push(`${where}: ${what}`)
+const pictures = read('pictures.json'), first = new Map(), used = new Set()
+
+function text(where, s) {
+  if (/[^\x20-\x7e]/.test(s)) bad(where, 'use plain ASCII: straight quotes, no em-dash')
+  if (s.length > 75) bad(where, `${s.length} characters, too long for a phone button (75)`)
+}
+function task(where, t) {
+  if (!pictures[t.picture]) bad(where, 'picture is not in pictures.json')
+  if (used.has(t.picture)) bad(where, 'picture used twice')
+  used.add(t.picture)
+  if (Object.keys(t.descriptions).join('') !== 'abcd') bad(where, 'needs descriptions a, b, c, d')
+  if (new Set(Object.values(t.descriptions)).size !== 4) bad(where, 'two descriptions are the same')
+  for (const [k, s] of Object.entries(t.descriptions)) text(where + k, s)
+}
+for (const f of readdirSync(new URL('sets/', import.meta.url)).sort()) {
+  const set = read('sets/' + f)
+  if (set.tasks.length !== 10) bad(f, `${set.tasks.length} tasks, not 10`)
+  for (const t of set.tasks) {
+    task(`${set.id} ${t.picture}`, t)
+    if (!t.right?.length || t.right.some((k) => !t.descriptions[k])) bad(`${set.id} ${t.picture}`, 'bad "right"')
+    first.set(t.picture, t)
+  }
+}
+for (const r of read('returns.json')) {
+  const where = `returns ${r.picture}`, from = first.get(r.from)
+  task(where, r)
+  if (!r.descriptions[r.expected]) bad(where, 'bad "expected"')
+  if (!from) { bad(where, `original ${r.from} is in no set`); continue }
+  const wrong = Object.keys(from.descriptions).filter((k) => !from.right.includes(k)).join('')
+  if (Object.keys(r.echo).join('') !== wrong) bad(where, `echo needs exactly the wrong picks of ${r.from}: ${wrong}`)
+  for (const [k, s] of Object.entries(r.echo)) text(`${where} echo ${k}`, s)
+}
+for (const id of Object.keys(pictures)) if (!used.has(id)) bad(id, 'in pictures.json but never used')
+console.log(problems.length ? problems.join('\n') : `ok, ${used.size} pictures`)
+process.exit(problems.length ? 1 : 0)

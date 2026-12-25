@@ -1,0 +1,131 @@
+{
+  "id": "set01",
+  "day": 1,
+  "tasks": [
+    {
+      "picture": "p02",
+      "descriptions": {
+        "a": "A loaf of bread on a kitchen floor.",
+        "b": "A brown dog winning a race.",
+        "c": "A brown dog asleep on a kitchen floor.",
+        "d": "A kitchen being painted by professionals."
+      },
+      "right": [
+        "c"
+      ]
+    },
+    {
+      "picture": "p07",
+      "descriptions": {
+        "a": "A refrigerator in a green hat.",
+        "b": "A parrot on top of a refrigerator.",
+        "c": "Two parrots inside a refrigerator.",
+        "d": "A lamp that needs a new bulb."
+      },
+      "right": [
+        "b"
+      ],
+      "note": "The neighbor's parrot. Bett writes about it."
+    },
+    {
+      "picture": "p05",
+      "descriptions": {
+        "a": "A wedding, seen from far away.",
+        "b": "A birthday cake that has been eaten.",
+        "c": "A cheese with safety equipment.",
+        "d": "A birthday cake before the party."
+      },
+      "right": [
+        "d"
+      ]
+    },
+    {
+      "picture": "p06",
+      "descriptions": {
+        "a": "A woman waiting for a bus in the rain.",
+        "b": "A bus waiting for a woman in the rain.",
+        "c": "A woman who has just bought a bus.",
+        "d": "Heavy snow on a beach."
+      },
+      "right": [
+        "a"
+      ],
+      "note": "b sets up the joke that p10 ends on."
+    },
+    {
+      "picture": "p08",
+      "descriptions": {
+        "a": "A football team celebrating a win.",
+        "b": "Six people stuck in an elevator.",
+        "c": "An office group photo. Everyone is ready except one.",
+        "d": "A beige wall with nobody in front of it."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "Bett is the one who blinked."
+    },
+    {
+      "picture": "p03",
+      "descriptions": {
+        "a": "A man returning a fish to the shop.",
+        "b": "A man with a fish, on a pier.",
+        "c": "A man playing a small trumpet.",
+        "d": "A sweater for sale. Fish not included."
+      },
+      "right": [
+        "b"
+      ]
+    },
+    {
+      "picture": "p01",
+      "descriptions": {
+        "a": "A business meeting about a chicken.",
+        "b": "Five people waiting for a train.",
+        "c": "A family of six having dinner.",
+        "d": "A restaurant kitchen after closing."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "The wrong one. There are five. The only description with the correct number is b."
+    },
+    {
+      "picture": "p04",
+      "descriptions": {
+        "a": "An aquarium, recently cleaned.",
+        "b": "A desk with a computer. Somebody works here.",
+        "c": "A dentist's waiting room.",
+        "d": "A computer being used as a flower pot."
+      },
+      "right": [
+        "b"
+      ]
+    },
+    {
+      "picture": "p09",
+      "descriptions": {
+        "a": "A hallway with three closed doors.",
+        "b": "A staircase down to a swimming pool.",
+        "c": "A door shop on its busiest day.",
+        "d": "The inside of a mailbox."
+      },
+      "right": [
+        "a"
+      ],
+      "note": "True, but it leaves out the fourth door. MARLOW will take that seriously."
+    },
+    {
+      "picture": "p10",
+      "descriptions": {
+        "a": "An old man watching television with great interest.",
+        "b": "A television watching an old man.",
+        "c": "An empty armchair and a broken television.",
+        "d": "An old man asleep in front of the television."
+      },
+      "right": [
+        "d"
+      ]
+    }
+  ]
+}
