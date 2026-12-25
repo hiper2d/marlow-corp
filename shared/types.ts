@@ -6,6 +6,7 @@ export type Mail = { id: string; from: string; address: string; subject: string;
 export type SentMail = { id: string; to: string; subject: string; body: string }
 
 export const DOMAIN = '@marlow.corp'
+export const ENDING_LIMIT = 60
 export const MAIL_LIMITS = { address: 40, subject: 80, body: 1500, perDay: 20 }
 
 export type PictureTask = {
@@ -28,6 +29,10 @@ export type Floor = {
 }
 export type LightsTask = { type: 'lights'; intro: string; floor: Floor }
 
+/** The player types the ending. What was guessed is not sent before that. */
+export type SentenceTask = { type: 'sentence'; id: string; intro: string; start: string }
+export type Opened = { id: string; start: string; ending: string; guess: string; same: boolean; said: string }
+
 /** One set of today's work. The player picks the order. */
 export type Work = {
   /** 1, 2, ... today. */
@@ -37,13 +42,17 @@ export type Work = {
   total: number
   /** Nothing is left to do here, the survey included. */
   finished: boolean
-  task: PictureTask | LightsTask | null
+  task: PictureTask | LightsTask | SentenceTask | null
   /** Asked once, when everything is labeled. */
   survey: Question[] | null
   /** Shown after the survey. */
   feedback: Comment[] | null
   /** The last floor the player finished. */
   lastFloor: Floor | null
+  /** The last sentence the player finished, with the guess. */
+  opened: Opened | null
+  /** How many guesses were wrong so far. */
+  surprises: number
 }
 
 export type Question = { id: string; text: string; options: { id: string; text: string }[] }
@@ -94,6 +103,7 @@ export type Action =
   | { type: 'train'; number: number; option: string }
   /** One option per question, in order. `work` is the set's number today. */
   | { type: 'survey'; work: number; answers: string[] }
+  | { type: 'finish'; sentence: string; ending: string }
   /** Switch off the light in a room. */
   | { type: 'switch'; floor: string; room: number }
   | { type: 'clockOut' }

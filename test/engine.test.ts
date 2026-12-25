@@ -373,3 +373,28 @@ test('day 2 opens with the writing sample, whatever the player did about it', ()
   const silent = morning()
   assert.match(silent, /"[A-Z][^{}]+\. The dog was asleep/)
 })
+
+test('finish the sentence: the guess stays sealed until the player has ended it', () => {
+  const p = engine.start(), work = () => engine.view('1', p).work[1]
+  for (let i = 0; i < 3; i++) day(p, right)
+  Object.assign(p.run, { ending: null, day: 4, sets: ['four', 'words'], state: 'd4' })
+  const end = (sentence: string, ending: string) => engine.act(p, { type: 'finish', sentence, ending })
+  assert.doesNotMatch(JSON.stringify(work()), /door|SEALED/)
+  p.run.quality = 90
+  end('s2', 'early'); end('s1', 'The door!'); end('s1', 'again')
+  assert.deepEqual([work().done, work().opened?.same, work().opened?.said, p.run.quality], [1, true, 'LATER yes', 90])
+  assert.doesNotMatch(JSON.stringify(work()), /SEALED/)
+  end('s2', 'a whale')
+  assert.deepEqual([work().finished, work().opened?.guess, work().surprises, p.run.quality], [true, 'SEALED', 1, 92])
+})
+
+test('a picture that comes back remembers what was said about it', () => {
+  for (const [pick, text] of [['a', 'LATER you said a'], ['b', 'LATER b0'], ['c', 'LATER b0']]) {
+    const p = engine.start()
+    engine.act(p, { type: 'pick', picture: 'onep0', description: pick })
+    Object.assign(p.run, { day: 4, sets: ['four'], state: 'd4' })
+    const task = engine.view('1', p).work[0].task
+    assert.ok(task?.type === 'picture')
+    assert.equal(task.options.find((o) => o.id === 'b')!.text, text)
+  }
+})

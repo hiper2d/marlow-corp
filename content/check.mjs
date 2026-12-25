@@ -27,7 +27,11 @@ for (const f of readdirSync(new URL('sets/', import.meta.url)).sort()) {
     }
     continue
   }
-  if (set.tasks.length !== 10) bad(f, `${set.tasks.length} tasks, not 10`)
+  if (set.type === 'sentence') {
+    for (const t of set.tasks) for (const k of ['id', 'start', 'guess', 'differs', 'same']) if (!t[k] || /[^\x20-\x7e]/.test(t[k])) bad(`${f} ${t.id}`, `needs ${k}, in plain ASCII`)
+    continue
+  }
+  if (set.tasks.length !== (set.level === 1 ? 10 : 8)) bad(f, `${set.tasks.length} tasks, not 10`)
   for (const t of set.tasks) {
     task(`${set.id} ${t.picture}`, t)
     if (!t.right?.length || t.right.some((k) => !t.descriptions[k])) bad(`${set.id} ${t.picture}`, 'bad "right"')

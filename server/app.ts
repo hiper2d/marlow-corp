@@ -2,7 +2,7 @@ import { randomInt, randomUUID } from 'node:crypto'
 import { Hono, type Context } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { cors } from 'hono/cors'
-import { MAIL_LIMITS, type Action, type Slip } from '../shared/types.ts'
+import { ENDING_LIMIT, MAIL_LIMITS, type Action, type Slip } from '../shared/types.ts'
 import { Counter } from './counter.ts'
 import type { Engine } from './engine.ts'
 import { SAVE_VERSION, type Store } from './store.ts'
@@ -49,6 +49,10 @@ export function parseAction(x: unknown): Action | null {
       return Number.isSafeInteger(a.number) && short(a.option) ? { type: 'train', number: a.number as number, option: a.option } : null
     case 'survey':
       return Number.isSafeInteger(a.work) && Array.isArray(a.answers) && a.answers.length <= 10 && a.answers.every(short) ? { type: 'survey', work: a.work as number, answers: a.answers } : null
+    case 'finish': {
+      const ending = typeof a.ending === 'string' ? a.ending.replace(/\s+/g, ' ').trim() : ''
+      return short(a.sentence) && ending && ending.length <= ENDING_LIMIT ? { type: 'finish', sentence: a.sentence, ending } : null
+    }
     case 'switch':
       return short(a.floor) && Number.isSafeInteger(a.room) ? { type: 'switch', floor: a.floor, room: a.room as number } : null
     case 'goBack': return Number.isSafeInteger(a.day) ? { type: 'goBack', day: a.day as number } : null

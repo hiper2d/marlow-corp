@@ -11,6 +11,7 @@ export function workDay(engine: Engine, p: Progress, choose: (n: number) => stri
     if (unread) engine.act(p, { type: 'readMail', id: unread.id })
     else if (view.training) for (const o of view.training.options) engine.act(p, { type: 'train', number: view.training.number, option: o.id })
     else if (task?.type === 'picture') engine.act(p, { type: 'pick', picture: task.picture, description: choose(i) })
+    else if (task?.type === 'sentence') engine.act(p, { type: 'finish', sentence: task.id, ending: `x${i}` })
     // From the last room to the first, so a floor in a test can be safe for it or not.
     else if (task) engine.act(p, { type: 'switch', floor: task.floor.id, room: task.floor.rooms.lastIndexOf('lit') })
     else if (open?.survey) engine.act(p, { type: 'survey', work: open.number, answers: open.survey.map((q) => q.options[0].id) })

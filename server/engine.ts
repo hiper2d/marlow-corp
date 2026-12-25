@@ -1,9 +1,9 @@
 // The state machine. The story is data (story.ts); this file only knows how to run it.
-import { DOMAIN, MAIL_LIMITS, type Action, type Floor, type Mail, type View, type Work } from '../shared/types.ts'
+import { DOMAIN, MAIL_LIMITS, type Action, type Floor, type Mail, type Opened, type View, type Work } from '../shared/types.ts'
 import { count, darkRooms, isBusy, isDone } from '../shared/floor.ts'
 import { choose, join } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
-import type { Content, FloorText, SetTask, TaskSet, TaskType } from './content.ts'
+import type { Content, FloorText, SentenceText, SetTask, TaskSet, TaskType } from './content.ts'
 
 export type Condition =
   | { read: string } // a mail from content/mails, by file name
@@ -86,6 +86,8 @@ export type Run = {
   training: { id: string; right: number; missed: boolean } | null
   /** The answers given, by set. */
   surveys: Record<string, string[]>
+  /** By sentence: how the player ended it. */
+  endings: Record<string, string>
   signals: string[]
   addresses: string[]
   quality: number
@@ -115,6 +117,7 @@ export function createEngine(story: Story, random: () => number = Math.random) {
   /** How many pictures or floors of a set are done. */
   function doneIn(run: Run, set: TaskSet): number {
     if (set.type === 'picture') return run.picks.filter((p) => p.set === set.id).length
+    if (set.type === 'sentence') return set.tasks.filter((t) => Object.hasOwn(run.endings, t.id)).length
     return set.tasks.filter((f) => isDone(f.map, floorOf(run, f.id).off)).length
   }
   const labeled = (run: Run, id: string) => doneIn(run, story.sets[id]) >= story.sets[id].tasks.length
@@ -141,9 +144,14 @@ export function createEngine(story: Story, random: () => number = Math.random) {
     const body = (mail && 're' in mail && run.sent.find((s) => s.id === mail.re)?.body) || ''
     return /[.!?"')]$/.test(body) ? body : `${body}.`
   }
+  /** The descriptions of a picture. One that came back remembers what the player said about it. */
+  function texts(run: Run, t: SetTask): Record<string, string> {
+    const before = t.from && run.picks.find((p) => p.picture === t.from)?.description, echo = before && t.echo?.[before]
+    return echo ? { ...t.descriptions, [t.right[0]]: echo } : t.descriptions
+  }
   function picked(run: Run, picture: string): string {
     const pick = run.picks.find((p) => p.picture === picture), set = pick && story.sets[pick.set]
-    return set?.type === 'picture' ? set.tasks.find((t) => t.picture === picture)!.descriptions[pick!.description] : ''
+    return set?.type === 'picture' ? texts(run, set.tasks.find((t) => t.picture === picture)!)[pick!.description] : ''
   }
   /** {wrote:signal} and {pick:picture} put the player's own words into a mail. */
   const fill = (run: Run, body: string) => body.replace(/\{(wrote|pick):(\w+)\}/g, (_, what, id) => what === 'wrote' ? wrote(run, id) : picked(run, id))
@@ -236,12 +244,13 @@ export function createEngine(story: Story, random: () => number = Math.random) {
   const canClockOut = (run: Run) => stateOf(run).clockOut.some((c) => holds(run, c))
 
   /** The next thing to do in each of today's sets. */
-  type Current = { type: 'picture'; set: string; task: SetTask } | { type: 'lights'; set: string; task: FloorText }
+  type Current = { type: 'picture'; set: string; task: SetTask } | { type: 'lights'; set: string; task: FloorText } | { type: 'sentence'; set: string; task: SentenceText }
   function currentTasks(run: Run): Current[] {
     if (run.training) return []
     return run.sets.flatMap((id): Current[] => {
       const set = story.sets[id]
       if (set.type === 'picture') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
+      if (set.type === 'sentence') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
       const task = set.tasks.find((f) => !isDone(f.map, floorOf(run, f.id).off))
       return task ? [{ type: set.type, set: id, task }] : []
     })
@@ -274,7 +283,7 @@ export function createEngine(story: Story, random: () => number = Math.random) {
 
   function start(): Progress {
     const run: Run = {
-      day: 1, state: '', clockedOut: false, ending: null, mail: [], sent: [], sets: [], picks: [], floors: {}, training: null, surveys: {}, signals: [],
+      day: 1, state: '', clockedOut: false, ending: null, mail: [], sent: [], sets: [], picks: [], floors: {}, endings: {}, training: null, surveys: {}, signals: [],
       addresses: [], quality: 100, closeness: 0, notices: 0, reported: false,
     }
     const p: Progress = { run, mornings: [], draw: {} }
@@ -317,6 +326,12 @@ export function createEngine(story: Story, random: () => number = Math.random) {
       const right = current.task.right.includes(a.description)
       if (right) run.closeness++
       score(run, right ? story.rules.right : story.rules.wrong)
+    } else if (a.type === 'finish') {
+      const current = currentTasks(run).find((t) => t.type === 'sentence' && t.task.id === a.sentence)
+      if (current?.type !== 'sentence') return
+      run.endings[a.sentence] = a.ending
+      run.closeness++ // every ending teaches it, a surprising one most of all
+      if (!sameEnding(a.ending, current.task.guess)) score(run, story.rules.right)
     } else if (a.type === 'switch') {
       const current = currentTasks(run).find((t) => t.type === 'lights' && t.task.id === a.floor)
       if (current?.type !== 'lights') return
@@ -381,18 +396,24 @@ export function createEngine(story: Story, random: () => number = Math.random) {
       const set = story.sets[id], now = tasks.find((t) => t.set === id), done = doneIn(run, set)
       const survey = labeled(run, id) ? story.surveys[id] : undefined, asked = survey && !run.surveys[id]
       const last = set.type === 'lights' ? set.tasks.filter((f) => isDone(f.map, floorOf(run, f.id).off)).at(-1) : undefined
+      const ended: Opened[] = set.type !== 'sentence' ? [] : set.tasks.filter((t) => Object.hasOwn(run.endings, t.id)).map((t) => {
+        const ending = run.endings[t.id], same = sameEnding(ending, t.guess)
+        return { id: t.id, start: t.start, ending, guess: t.guess, same, said: same ? t.same : t.differs }
+      })
       return {
         number: i + 1, title: TITLES[set.type], done, total: set.tasks.length, finished: finished(run, id),
         task: now?.type === 'picture' ? {
           type: 'picture', picture: now.task.picture, alt: story.pictures[now.task.picture],
-          options: Object.entries(now.task.descriptions).map(([id, text]) => ({ id, text })),
-        } : now?.type === 'lights' && set.type === 'lights' ? { type: 'lights', intro: set.intro, floor: floor(run, now.task) } : null,
+          options: Object.entries(texts(run, now.task)).map(([id, text]) => ({ id, text })),
+        } : now?.type === 'lights' && set.type === 'lights' ? { type: 'lights', intro: set.intro, floor: floor(run, now.task) }
+          : now?.type === 'sentence' && set.type === 'sentence' ? { type: 'sentence', id: now.task.id, intro: set.intro, start: now.task.start } : null,
         survey: asked ? survey.questions.map(({ id, text, options }) => ({ id, text, options: Object.entries(options).map(([id, text]) => ({ id, text })) })) : null,
         feedback: survey && !asked ? survey.feedback.map(({ from, text }) => {
           const person = from ? story.people[from] : null
           return { from: person?.name ?? null, address: person?.address ?? null, text }
         }) : null,
         lastFloor: last ? floor(run, last) : null,
+        opened: ended.at(-1) ?? null, surprises: ended.filter((e) => !e.same).length,
       }
     })
   }
@@ -422,7 +443,13 @@ export function createEngine(story: Story, random: () => number = Math.random) {
 }
 export type Engine = ReturnType<typeof createEngine>
 
-const TITLES: Record<TaskType, string> = { picture: 'Pictures', lights: 'Lights out' }
+const TITLES: Record<TaskType, string> = { picture: 'Pictures', lights: 'Lights out', sentence: 'Finish the sentence' }
+
+/** "A door." is the same as "the door". */
+const sameEnding = (a: string, b: string) => {
+  const plain = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').replace(/^(a|an|the) /, '').trim()
+  return plain(a) === plain(b)
+}
 
 const reply = (subject: string) => /^re:/i.test(subject) ? subject : `Re: ${subject}`
 

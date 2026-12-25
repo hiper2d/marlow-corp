@@ -6,12 +6,22 @@ import { parseAnswers, type Answer } from './answers.ts'
 export type Person = { name: string; address: string }
 /** `from` is an id in people.json. */
 export type MailText = { from: string; subject: string; body: string }
-export type SetTask = { picture: string; descriptions: Record<string, string>; right: string[] }
+export type SetTask = {
+  picture: string
+  descriptions: Record<string, string>
+  right: string[]
+  /** A picture that comes back changed. If the player's pick for `from` is in `echo`, that text replaces the right one. */
+  from?: string
+  echo?: Record<string, string>
+}
 /** `level` is how far the task has gone wrong, 1 to 4. */
 export type PictureSet = { id: string; type: 'picture'; level: number; tasks: SetTask[] }
 export type FloorText = { id: string; name: string; map: FloorMap }
 export type LightsSet = { id: string; type: 'lights'; level: number; intro: string; tasks: FloorText[] }
-export type TaskSet = PictureSet | LightsSet
+/** `differs` is said when the player surprised it, `same` when the guess was right. */
+export type SentenceText = { id: string; start: string; guess: string; differs: string; same: string }
+export type SentenceSet = { id: string; type: 'sentence'; level: number; intro: string; tasks: SentenceText[] }
+export type TaskSet = PictureSet | LightsSet | SentenceSet
 export type TaskType = TaskSet['type']
 export type Survey = {
   questions: { id: string; text: string; options: Record<string, string> }[]

@@ -1,6 +1,6 @@
 // A small invented story with every kind of state, so the engine is tested without the real plot.
 // Everything after day 1 has LATER in its text: it must not show up early in a response.
-import type { LightsSet, MailText, PictureSet } from '../server/content.ts'
+import type { LightsSet, MailText, PictureSet, SentenceSet } from '../server/content.ts'
 import { parseAnswers } from '../server/answers.ts'
 import type { Story } from '../server/engine.ts'
 
@@ -13,12 +13,14 @@ const set = (id: string, size: number, tag: string): PictureSet => ({
 })
 const mail = (subject: string, body = 'Hello.'): MailText => ({ from: 'boss', subject, body })
 const lights: LightsSet = { id: 'rounds', type: 'lights', level: 1, intro: 'LATER intro', tasks: [{ id: 'fl1', name: 'LATER one', map: ['oP.', '...'] }, { id: 'fl2', name: 'LATER two', map: ['.P.', '..o'] }] }
+const words: SentenceSet = { id: 'words', type: 'sentence', level: 1, intro: 'LATER intro', tasks: [{ id: 's1', start: 'LATER He saw', guess: 'a door', differs: 'LATER oh', same: 'LATER yes' }, { id: 's2', start: 'LATER She saw', guess: 'SEALED', differs: 'LATER oh', same: 'LATER yes' }] }
 const pictureSets = { one: set('one', 10, 'first'), two: set('two', 10, 'LATER'), three: set('three', 10, 'LATER'), four: set('four', 10, 'LATER') }
+Object.assign(pictureSets.four.tasks[0], { from: 'onep0', echo: { a: 'LATER you said a' } })
 const pictures = Object.fromEntries(Object.values(pictureSets).flatMap((s) => s.tasks.map((t) => [t.picture, `alt ${t.picture}`])))
 
 export const fixture = (): Story => ({
   people: { boss: { name: 'Boss', address: 'boss.b@marlow.corp' }, quiet: { name: 'Quiet', address: 'quiet.q@marlow.corp' } },
-  pictures, sets: { ...pictureSets, rounds: lights }, pool: ['lights'],
+  pictures, sets: { ...pictureSets, rounds: lights, words }, pool: ['lights'],
   mails: {
     hello: mail('Hello', 'Ask other.o@marlow.corp.'), done: mail('Set done'),
     morning2: mail('LATER 2'), secret: mail('LATER secret'), morning3: mail('LATER 3'), asked3: mail('LATER 3 asked', 'You wrote: {wrote:asked} You saw: {pick:onep0}'), morning4: mail('LATER 4'),
@@ -34,7 +36,7 @@ export const fixture = (): Story => ({
     },
     d2asked: { day: 2, enter: [{ mail: 'secret' }, { report: true }], clockOut: [{ read: 'secret' }, { setDone: 'two' }], blocked: 'Finish the set.' },
     d3: { day: 3, enter: [{ oneOf: [{ when: { signal: 'asked' }, mail: 'asked3' }, { mail: 'morning3' }] }, { assign: 'three' }, { draw: 'A', level: 1 }], clockOut: [{ workDone: true }], blocked: 'Finish the set.' },
-    d4: { day: 4, enter: [{ mail: 'morning4' }, { assign: 'four' }], clockOut: [{ setDone: 'four' }], blocked: 'Finish the set.' },
+    d4: { day: 4, enter: [{ mail: 'morning4' }, { assign: 'four' }, { assign: 'words' }], clockOut: [{ setDone: 'four' }], blocked: 'Finish the set.' },
     d5: { day: 5, enter: [{ end: 'stopped' }], clockOut: [], blocked: '' },
   },
   trainings: { how: { title: 'LATER how', slides: [{ title: 'LATER', text: 'LATER' }], questions: [1, 2].map((n) => ({ text: `LATER ${n}`, options: { a: 'No', b: 'Yes' }, right: 'b', hint: 'LATER hint' })) } },
