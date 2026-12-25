@@ -1,0 +1,40 @@
+// A small invented story with every kind of state, so the engine is tested without the real plot.
+// Everything after day 1 has LATER in its text: it must not show up early in a response.
+import type { MailText, PictureSet } from '../server/content.ts'
+import type { Story } from '../server/engine.ts'
+
+const set = (id: string, size: number, tag: string): PictureSet => ({
+  id,
+  tasks: Array.from({ length: size }, (_, i) => ({
+    picture: `${id}p${i}`, right: ['b'],
+    descriptions: { a: `${tag} a${i}`, b: `${tag} b${i}`, c: `${tag} c${i}`, d: `${tag} d${i}` },
+  })),
+})
+const mail = (subject: string, body = 'Hello.'): MailText => ({ from: 'boss', subject, body })
+const sets = { one: set('one', 10, 'first'), two: set('two', 10, 'LATER'), three: set('three', 10, 'LATER'), four: set('four', 10, 'LATER') }
+const pictures = Object.fromEntries(Object.values(sets).flatMap((s) => s.tasks.map((t) => [t.picture, `alt ${t.picture}`])))
+
+export const fixture = (): Story => ({
+  people: { boss: { name: 'Boss', address: 'boss.b@marlow.corp' } },
+  pictures, sets,
+  mails: {
+    hello: mail('Hello', 'Ask other.o@marlow.corp.'), done: mail('Set done'),
+    morning2: mail('LATER 2'), secret: mail('LATER secret'), morning3: mail('LATER 3'), morning4: mail('LATER 4'),
+    n1: mail('LATER notice 1'), n2: mail('LATER notice 2'),
+  },
+  days: { 1: 'd1', 2: 'd2', 3: 'd3', 4: 'd4', 5: 'd5' },
+  states: {
+    d1: { day: 1, enter: [{ mail: 'hello' }, { assign: 'one' }], next: [{ when: { setDone: 'one' }, to: 'd1done' }], clockOut: [], blocked: 'Finish the set.' },
+    d1done: { day: 1, enter: [{ mail: 'done' }], clockOut: [{ all: [{ read: 'hello' }, { read: 'done' }] }], blocked: 'You have unread mail.' },
+    d2: {
+      day: 2, enter: [{ mail: 'morning2' }, { assign: 'two' }], next: [{ when: { signal: 'asked' }, to: 'd2asked' }],
+      clockOut: [{ setDone: 'two' }], blocked: 'Finish the set.',
+    },
+    d2asked: { day: 2, enter: [{ mail: 'secret' }, { report: true }], clockOut: [{ read: 'secret' }, { setDone: 'two' }], blocked: 'Finish the set.' },
+    d3: { day: 3, enter: [{ mail: 'morning3' }, { assign: 'three' }], clockOut: [{ setDone: 'three' }], blocked: 'Finish the set.' },
+    d4: { day: 4, enter: [{ mail: 'morning4' }, { assign: 'four' }], clockOut: [{ setDone: 'four' }], blocked: 'Finish the set.' },
+    d5: { day: 5, enter: [{ end: 'stopped' }], clockOut: [], blocked: '' },
+  },
+  notices: ['n1', 'n2'],
+  rules: { right: 2, wrong: -5, noticeBelow: 70, promotedAt: 40 },
+})

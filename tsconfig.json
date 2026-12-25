@@ -5,5 +5,5 @@
     "strict": true, "noEmit": true, "skipLibCheck": true,
     "allowImportingTsExtensions": true, "types": ["node", "vite/client"]
   },
-  "include": ["client", "server", "shared"]
+  "include": ["client", "server", "shared", "test"]
 }

@@ -1,0 +1,81 @@
+import { mkdir, open, readFile, rename, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import type { Progress } from './engine.ts'
+
+/** Raise it when old saves can't be read any more. They are then treated as unknown employees. */
+export const SAVE_VERSION = 1
+
+export type Save = {
+  version: number
+  employee: string
+  password: string
+  tokens: string[]
+  progress: Progress
+}
+
+export interface Store {
+  /** False if that employee number is taken. */
+  create(save: Save): Promise<boolean>
+  read(employee: string): Promise<Save | null>
+  /** Reads, lets `change` edit the save, writes it. One at a time per employee. Keep model calls out of it. */
+  update<T>(employee: string, change: (save: Save) => T): Promise<T | null>
+}
+
+/** One JSON file per employee. */
+export class FileStore implements Store {
+  private readonly dir: string
+  private readonly queue = new Map<string, Promise<unknown>>()
+
+  constructor(dir: string) { this.dir = dir }
+
+  /** The number comes from the player, so nothing but six digits may become a path. */
+  private path(employee: string): string | null {
+    return /^\d{6}$/.test(employee) ? join(this.dir, `${employee}.json`) : null
+  }
+
+  async create(save: Save): Promise<boolean> {
+    const path = this.path(save.employee)
+    if (!path) throw new Error('an employee number has six digits')
+    await mkdir(this.dir, { recursive: true })
+    try {
+      const file = await open(path, 'wx')
+      await file.writeFile(JSON.stringify(save))
+      await file.close()
+      return true
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code === 'EEXIST') return false
+      throw e
+    }
+  }
+
+  async read(employee: string): Promise<Save | null> {
+    const path = this.path(employee)
+    if (!path) return null
+    try {
+      const save = JSON.parse(await readFile(path, 'utf8')) as Save
+      return save.version === SAVE_VERSION ? save : null
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code === 'ENOENT') return null
+      throw e
+    }
+  }
+
+  update<T>(employee: string, change: (save: Save) => T): Promise<T | null> {
+    const work = async () => {
+      const save = await this.read(employee)
+      if (!save) return null
+      const result = change(save)
+      // Written beside the save and moved over it, so a crash can't leave half a file.
+      const path = this.path(employee)!
+      await writeFile(`${path}.tmp`, JSON.stringify(save))
+      await rename(`${path}.tmp`, path)
+      return result
+    }
+    const turn = (this.queue.get(employee) ?? Promise.resolve()).then(work, work)
+    const settled = turn.catch(() => {}).then(() => {
+      if (this.queue.get(employee) === settled) this.queue.delete(employee)
+    })
+    this.queue.set(employee, settled)
+    return turn
+  }
+}

@@ -36,6 +36,9 @@ label { display: block; margin-bottom: 12px; }
 .slip { background: #ffffe1; border: 1px dashed #000; padding: 14px; }
 .slip p:last-child { margin: 0; }
 
+.mornings { border-top: 1px solid var(--shade); margin-top: 20px; padding-top: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+
 .portal { height: 100dvh; display: grid; gap: 6px; padding: 6px; grid-template: "head head" auto "nav page" 1fr "foot foot" auto / 200px 1fr; }
 .portal header { grid-area: head; }
 .portal nav { grid-area: nav; padding: 8px; }

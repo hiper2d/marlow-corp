@@ -48,6 +48,7 @@ export function App() {
     )
   }
   if (!view) return <Login notice={error} onView={(v) => { setError(''); go('inbox'); setView(v) }} />
+  if (view.ending) return <Ended view={view} error={error} act={act} onLeave={() => { logOut(); setError(''); setView(null) }} />
   if (view.clockedOut) return <ClockedOut view={view} error={error} act={act} />
   return <Portal view={view} error={error} act={act} />
 }
@@ -202,8 +203,55 @@ function ClockedOut({ view, error, act }: PageProps) {
           <p>Thank you for your work.</p>
           {error && <p className="error" role="alert">{error}</p>}
           <button className="primary" onClick={() => { go('inbox'); act({ type: 'clockIn' }) }}>Clock in</button>
+          <Mornings view={view} act={act} />
         </div>
       </div>
     </main>
+  )
+}
+
+const ENDINGS = {
+  fired: ['Employee number not recognized.'],
+  promoted: ['Nothing is needed from you today.', 'Your mail has been answered.'],
+  stopped: ['The portal is closed.'],
+}
+
+function Ended({ view, error, act, onLeave }: PageProps & { onLeave: () => void }) {
+  return (
+    <main className="center">
+      <div className="panel login">
+        <TitleBar>Marlow Corp Employee Portal</TitleBar>
+        <div className="pad">
+          {ENDINGS[view.ending!].map((line) => <p key={line}>{line}</p>)}
+          {error && <p className="error" role="alert">{error}</p>}
+          <button className="primary" onClick={onLeave}>Apply again</button>
+          <Mornings view={view} act={act} />
+        </div>
+      </div>
+    </main>
+  )
+}
+
+/** Every morning is a checkpoint. Going back loses the days after it, so it asks once. */
+function Mornings({ view, act }: Pick<PageProps, 'view' | 'act'>) {
+  const [day, setDay] = useState<number | null>(null)
+  if (day !== null) {
+    return (
+      <div className="mornings">
+        <p>Go back to the morning of day {day}? Everything you did after it will be lost.</p>
+        <div className="row">
+          <button onClick={() => { go('inbox'); act({ type: 'goBack', day }) }}>Go back</button>
+          <button onClick={() => setDay(null)}>Cancel</button>
+        </div>
+      </div>
+    )
+  }
+  return (
+    <div className="mornings">
+      <h2>Go back to the morning of</h2>
+      <div className="row">
+        {view.mornings.map((d) => <button key={d} onClick={() => setDay(d)}>Day {d}</button>)}
+      </div>
+    </div>
   )
 }

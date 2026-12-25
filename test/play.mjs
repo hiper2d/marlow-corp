@@ -1,15 +1,18 @@
 // npm run play: plays the game on desktop and phone at once. Starts its own servers and stops them.
 // Two addresses, so the two players don't share a saved login. Screenshots land in shots/.
 import { spawn } from 'node:child_process'
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { open } from '../browser.mjs'
 const D = new URL('../shots/', import.meta.url).pathname
 mkdirSync(D, { recursive: true })
 const PORT = 5191, API = 8791
-const env = { ...process.env, PORT: String(API), CLIENT_PORT: String(PORT) }
+const DATA_DIR = mkdtempSync(join(tmpdir(), 'marlow-play-'))
+const env = { ...process.env, DATA_DIR, PORT: String(API), CLIENT_PORT: String(PORT) }
 const servers = [['server/main.ts'], ['node_modules/vite/bin/vite.js', 'client']].map((args) =>
   spawn(process.execPath, args, { cwd: new URL('..', import.meta.url).pathname, env, stdio: ['ignore', 'ignore', 'inherit'] }))
-process.on('exit', () => servers.forEach((s) => s.kill()))
+process.on('exit', () => { servers.forEach((s) => s.kill()); rmSync(DATA_DIR, { recursive: true, force: true }) })
 for (const s of servers) s.on('exit', () => { console.error('a server stopped early, is port 5191 or 8791 taken?'); process.exit(1) })
 for (let i = 0; ; i++) {
   if (await fetch(`http://127.0.0.1:${PORT}/api/hire`, { method: 'POST' }).then((r) => r.ok, () => false)) break

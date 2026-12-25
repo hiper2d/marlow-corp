@@ -9,7 +9,7 @@
     "dev": "concurrently -k -n server,client \"node server/main.ts\" \"vite client\"",
     "build": "vite build client",
     "play": "node test/play.mjs",
-    "check": "tsc --noEmit && node content/check.mjs"
+    "check": "tsc --noEmit && node content/check.mjs && node --test \"test/*.test.ts\""
   },
   "dependencies": {
     "@hono/node-server": "^2.2.0",

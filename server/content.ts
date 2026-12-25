@@ -1,0 +1,35 @@
+// Loads the handwritten files in content/. Server only: they hold the whole plot.
+import { readFileSync, readdirSync } from 'node:fs'
+
+export type Person = { name: string; address: string }
+/** `from` is an id in people.json. */
+export type MailText = { from: string; subject: string; body: string }
+export type SetTask = { picture: string; descriptions: Record<string, string>; right: string[] }
+export type PictureSet = { id: string; tasks: SetTask[] }
+export type Content = {
+  people: Record<string, Person>
+  pictures: Record<string, string>
+  mails: Record<string, MailText>
+  sets: Record<string, PictureSet>
+}
+
+const root = new URL('../content/', import.meta.url)
+const text = (path: string) => readFileSync(new URL(path, root), 'utf8')
+const files = (dir: string) => readdirSync(new URL(dir, root)).filter((f) => !f.startsWith('.'))
+
+/** A mail file is "From: id", "Subject: ...", an empty line, then the body. */
+export function parseMail(name: string, raw: string): MailText {
+  const m = /^From: (.+)\nSubject: (.+)\n\n([\s\S]+)$/.exec(raw)
+  if (!m) throw new Error(`mail ${name}: needs From, Subject, an empty line and a body`)
+  return { from: m[1], subject: m[2], body: m[3].trim() }
+}
+
+export function loadContent(): Content {
+  const sets = files('sets/').map((f) => JSON.parse(text(`sets/${f}`)) as PictureSet)
+  return {
+    people: JSON.parse(text('people.json')),
+    pictures: JSON.parse(text('pictures.json')),
+    mails: Object.fromEntries(files('mails/').map((f) => [f.replace('.txt', ''), parseMail(f, text(`mails/${f}`))])),
+    sets: Object.fromEntries(sets.map((s) => [s.id, s])),
+  }
+}
