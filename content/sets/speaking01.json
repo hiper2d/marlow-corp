@@ -2,8 +2,7 @@
  "id": "speaking01",
  "type": "speaking",
  "level": 1,
- "about": "Draft, not loaded. For the pool. The player marks each line as Speaker 1 or Speaker 2. `who` is the right one. Level 1: funny, and always clear from the words.",
- "intro": "This is a telephone call, written down. The recording is not available to labelers. Mark who is speaking in each line. The first two are done for you.",
+ "intro": "These are telephone calls, written down. The recordings are not available to labelers. Mark who is speaking in each line. The first two lines are done for you.",
  "tasks": [
   {
    "id": "c01",

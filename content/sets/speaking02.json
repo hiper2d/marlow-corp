@@ -1,0 +1,166 @@
+{
+ "id": "speaking02",
+ "type": "speaking",
+ "level": 2,
+ "intro": "More telephone calls. Mark who is speaking in each line. If a line doesn't seem to belong to anybody, give it to whoever needs it more.",
+ "tasks": [
+  {
+   "id": "c11",
+   "title": "A piano",
+   "lines": [
+    [
+     1,
+     "Good morning, Brandt Pianos."
+    ],
+    [
+     2,
+     "Hello. I bought a piano from you."
+    ],
+    [
+     1,
+     "Is something wrong with it?"
+    ],
+    [
+     2,
+     "It's downstairs."
+    ],
+    [
+     1,
+     "Where did you want it?"
+    ],
+    [
+     2,
+     "Upstairs. But I hadn't told anybody."
+    ],
+    [
+     1,
+     "We can come on Friday, with four people."
+    ],
+    [
+     2,
+     "I only have three stairs."
+    ],
+    [
+     1,
+     "Then it's cheaper."
+    ]
+   ]
+  },
+  {
+   "id": "c12",
+   "title": "The pizza again",
+   "lines": [
+    [
+     1,
+     "Good evening, Napoli."
+    ],
+    [
+     2,
+     "It's me again."
+    ],
+    [
+     1,
+     "The round one?"
+    ],
+    [
+     2,
+     "Yes, please. It was very good."
+    ],
+    [
+     1,
+     "For one person?"
+    ],
+    [
+     2,
+     "For one."
+    ],
+    [
+     0,
+     "For two."
+    ],
+    [
+     1,
+     "Anything to drink?"
+    ],
+    [
+     2,
+     "No, thank you. I have a tap."
+    ],
+    [
+     1,
+     "The same address?"
+    ],
+    [
+     2,
+     "Yes. I haven't moved."
+    ],
+    [
+     0,
+     "He hasn't moved."
+    ],
+    [
+     1,
+     "Twenty minutes, then."
+    ],
+    [
+     2,
+     "I'll be here."
+    ]
+   ]
+  },
+  {
+   "id": "c13",
+   "title": "A noise on the line",
+   "lines": [
+    [
+     1,
+     "Telephone service, how can I help you?"
+    ],
+    [
+     2,
+     "I keep hearing somebody on my line."
+    ],
+    [
+     1,
+     "What do they say, madam?"
+    ],
+    [
+     2,
+     "Nothing. They wait until I hang up."
+    ],
+    [
+     1,
+     "I'm checking it now. There's nobody on your line."
+    ],
+    [
+     0,
+     "There's nobody on your line."
+    ],
+    [
+     2,
+     "Oh, good. Thank you."
+    ],
+    [
+     1,
+     "Is there anything else?"
+    ],
+    [
+     2,
+     "No, that was all."
+    ],
+    [
+     0,
+     "No, that was all."
+    ],
+    [
+     1,
+     "Have a nice evening, madam."
+    ],
+    [
+     2,
+     "I'll hang up now, then."
+    ]
+   ]
+  }
+ ]
+}

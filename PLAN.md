@@ -73,7 +73,8 @@ Reason: the first real loss, and the promise from day 2 is kept: there are six a
 4. **Bett, replaced** (`bett-4`, `replaced` in the story). Done 2026-12-25. She remembers day 1 and can't say what the parrot is called.
 5. **Ruta comes back** with what she was told on day 3. Gordon, Wendy, Helpdesk. Done 2026-12-25. The drawn task may stay open that day.
 6. **A stranger plays day 4.** Open. First task of the next session.
-7. **A third and a second type for the pool,** so that the draw means something. Open. "Who is speaking?" is written (`content/drafts/speaking01.json`).
+7. **A second type for the pool.** "Who is speaking?", levels 1 and 2. Done 2026-12-25. Day 2 and day 4 now give either this or Lights out. When slot B
+   comes in (day 6), the pool needs a third: Lost property or Seating plan.
 
 ## Phase 5: day 5, somebody is gone
 

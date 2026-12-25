@@ -1,7 +1,14 @@
-# lights, lights out, floor*, building, round*, second task, other task, dark, rooms, switch*
+# lights, lights out, floor*, building, round*, dark, rooms, switch*
 That one is older than the portal. It used to be a paper form, and somebody walked the floors with it.
 
 It's good that it's back. I don't know why it's back.
+
+Gordon
+
+# phone call*, telephone call*, calls, a call, speaker*, who is speaking, pizza, umbrella, dentist, recording*
+Those are old calls. I don't know who kept them, or how. The pizza place closed before I started here.
+
+I like the man who cancels the dentist. I think about him sometimes.
 
 Gordon
 
@@ -19,7 +26,7 @@ It was meant for fires, I think.
 
 Gordon
 
-# fire*, how many, left, how many people, still working, who are they, who is still, are they real, real people, who are the people, people in the building
+# fire*, how many, left, how many people, still working, who are they, who is still, are they real, real people, people in the building
 On the form there were always a few. I walked it myself for a while, and I never met them.
 
 I left the lights on, though. It seemed polite.

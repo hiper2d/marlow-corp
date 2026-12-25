@@ -15,6 +15,8 @@ may reach a browser. `node content/check.mjs` checks the files.
 - A picture that comes back has `from` (the first picture) and `echo`, keyed by a wrong pick from the first time: its text
   replaces the right one. All four descriptions fit; `right` is the one MARLOW wants. So the picture needs one edit, and the
   words still remember what this player said. `returns.json` holds those that are not in a set yet (`expected` is `right`).
+- `sets/person01.json` - two messages, `right` is the one from a person. `sets/speaking01.json` - telephone calls; speaker 0 is a line that
+  belongs to nobody, from level 2 on.
 - `drafts/` - written, not loaded.
 
 - `mails/` - mails the story sends. `{wrote:signal}` is what the player wrote when that signal was raised, `{pick:p01}` the

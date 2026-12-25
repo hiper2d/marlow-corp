@@ -25,7 +25,7 @@ export function parseSave(text: string): Save | null {
   }
   if (save.version === 2) { // before a day could have several sets
     for (const run of [save.progress.run, ...save.progress.mornings] as unknown as OldRun[]) {
-      Object.assign(run, { sets: run.set ? [run.set] : [], floors: {}, endings: {}, choices: {} })
+      Object.assign(run, { sets: run.set ? [run.set] : [], floors: {}, endings: {}, choices: {}, calls: {} })
       delete run.set
       for (const m of run.mail) if (m.said) { m.said = m.said.map((id) => `${m.file}:${id}`); delete m.file }
     }

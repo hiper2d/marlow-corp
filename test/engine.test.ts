@@ -483,3 +483,19 @@ test('a set can be put in another order while somebody is in the middle of it', 
   assert.ok(workDay(other, p, right))
   assert.equal(new Set(p.run.picks.map((x) => x.picture)).size, 10)
 })
+
+test('a telephone call: the whole call is right or wrong, and a line that is nobody\'s may go to anybody', () => {
+  const real = createEngine(story), p = real.start(), set = story.sets.speaking02
+  assert.ok(set.type === 'speaking')
+  Object.assign(p.run, { sets: [set.id], training: null, quality: 80 })
+  const shown = real.view('1', p).work[0].task
+  assert.ok(shown?.type === 'speaking' && shown.lines.every((l) => typeof l === 'string'))
+  assert.deepEqual(Object.keys(shown).sort(), ['id', 'intro', 'lines', 'title', 'type'])
+  const mark = (i: number, change: (who: 0 | 1 | 2, n: number) => 1 | 2) => real.act(p, { type: 'mark', call: set.tasks[i].id, marks: set.tasks[i].lines.map(([who], n) => change(who, n)) })
+  mark(1, () => 1)
+  assert.deepEqual(p.run.calls, {}, 'not this one yet')
+  mark(0, (who) => who || 1); assert.equal(p.run.quality, 82)
+  mark(1, (who, n) => who || (n % 2 ? 1 : 2)); assert.equal(p.run.quality, 84)
+  mark(2, () => 2); assert.equal(p.run.quality, 79)
+  assert.equal(real.view('1', p).work[0].finished, true)
+})

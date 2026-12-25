@@ -1,7 +1,8 @@
 # NEXT
 
 State (2026-12-25, evening): **days 1 to 4 can be played** from start to finish, all scripted, no AI calls. After day 4 "Your next workday has
-not been scheduled yet". Task types: pictures (4 sets), Lights out (levels 1 and 2), finish the sentence (1), sounds like a person (1). People
+not been scheduled yet". Task types: pictures (4 sets), Lights out (levels 1 and 2), finish the sentence (1), sounds like a person (1), who is speaking (1 and 2).
+Days 2 and 4 draw either Lights out or Who is speaking. People
 who answer: Gordon, Wendy, Bett, Helpdesk (from day 2), Ruta (day 3). From day 4 on Bett is replaced. Firing can now really happen, after
 day 3 at the earliest.
 

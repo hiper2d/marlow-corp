@@ -34,8 +34,14 @@ Of course! I've noted that you would like it taken out. It's in your file, right
 Wendy Aldous
 Human Resources
 
-# lights, lights out, floor*, building, round*, dark, rooms, second task, still working
+# lights, lights out, floor*, building, round*, dark, rooms, still working
 Isn't it relaxing? Please don't worry about the people. They are used to it!
+
+Wendy Aldous
+Human Resources
+
+# phone call*, telephone call*, calls, a call, speaker*, who is speaking, pizza, umbrella, dentist, recording*
+Aren't they charming? Everybody in them agreed to be written down! They agreed on the telephone, so we have that, too.
 
 Wendy Aldous
 Human Resources

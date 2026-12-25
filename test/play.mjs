@@ -53,6 +53,9 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
     await has('Question 3 of 3'); await p.click('.choices button:nth-of-type(1)')
   }
   await training(true)
+  // The second task is drawn. This plays the lights; the engine's tests play every draw.
+  const edit=(change)=>{const file=join(DATA_DIR,a+'.json'), entry=redis?.data.get('marlow:save:'+a), save=JSON.parse(entry?entry.value:readFileSync(file,'utf8')); change(save.progress); if(entry)entry.value=JSON.stringify(save); else writeFileSync(file,JSON.stringify(save))}
+  edit((progress)=>{progress.draw.A='lights'})
   for (let i=1;i<=10;i++) {
     await has(`Picture ${i} of 10`); await until('document.querySelector("img.picture")?.naturalWidth>0')
     if (i===3) { await reload(); await has('Picture 3 of 10'); say('reload keeps login, page and progress') }
@@ -125,8 +128,7 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await p.click('.mornings button'); await has('will be lost'); await p.shot(D+n+'7.png'); await p.click('.mornings button'); await has('Inbox (2)')
   await training(); await has('Picture 1 of 10'); say(await p.eval('location.hash+" sideways overflow "+(document.documentElement.scrollWidth-innerWidth)'))
   // No player can be fired on day 1, so write that ending into the save and look at the screen.
-  const file=join(DATA_DIR,a+'.json'), entry=redis?.data.get('marlow:save:'+a), save=JSON.parse(entry?entry.value:readFileSync(file,'utf8')); save.progress.run.ending='fired'
-  if(entry)entry.value=JSON.stringify(save); else writeFileSync(file,JSON.stringify(save))
+  edit((progress)=>{progress.run.ending='fired'})
   await reload(); await has('number not recognized'); await p.shot(D+n+'8.png'); await p.click('.primary'); await has('First day?')
   say('errors',p.logs.filter(l=>!/vite|DevTools/.test(l))); await p.close()
 }))

@@ -49,6 +49,8 @@ export function parseAction(x: unknown): Action | null {
       return Number.isSafeInteger(a.number) && short(a.option) ? { type: 'train', number: a.number as number, option: a.option } : null
     case 'survey':
       return Number.isSafeInteger(a.work) && Array.isArray(a.answers) && a.answers.length <= 10 && a.answers.every(short) ? { type: 'survey', work: a.work as number, answers: a.answers } : null
+    case 'mark':
+      return short(a.call) && Array.isArray(a.marks) && a.marks.length <= 40 && a.marks.every((m) => m === 1 || m === 2) ? { type: 'mark', call: a.call, marks: a.marks } : null
     case 'choose':
       return short(a.pair) && short(a.option) ? { type: 'choose', pair: a.pair, option: a.option } : null
     case 'finish': {

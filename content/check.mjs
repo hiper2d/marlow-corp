@@ -27,6 +27,13 @@ for (const f of readdirSync(new URL('sets/', import.meta.url)).sort()) {
     }
     continue
   }
+  if (set.type === 'speaking') {
+    for (const t of set.tasks) {
+      if (t.lines[0][0] !== 1 || t.lines[1][0] !== 2) bad(`${f} ${t.id}`, 'must begin with speaker 1, then 2')
+      for (const [who, s] of t.lines) if (![0, 1, 2].includes(who) || (who === 0 && set.level === 1) || /[^\x20-\x7e]/.test(s)) bad(`${f} ${t.id}`, `bad line: ${s}`)
+    }
+    continue
+  }
   if (set.type === 'person') {
     for (const t of set.tasks) if (Object.keys(t.options).join('') !== 'ab' || !t.options[t.right] || /[^\x20-\x7e]/.test(t.options.a + t.options.b)) bad(`${f} ${t.id}`, 'needs a and b in plain ASCII, and which one is right')
     continue
