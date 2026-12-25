@@ -1,0 +1,85 @@
+# long !sample
+What a lovely meal! Thank you. I've added it to your file.
+
+You didn't say where you were sitting. There's no need to write again, we'll find you a chair!
+
+Wendy Aldous
+Human Resources
+
+# no, refuse, won't, private, privacy, don't want, rather not !refused
+That's absolutely fine! It is voluntary.
+
+I've put down that you had soup.
+
+Wendy Aldous
+Human Resources
+
+# why, what for, sample
+It's so we can tell when a mail is from you! You would be surprised how often that comes up.
+
+Wendy Aldous
+Human Resources
+
+# contract, pay, paid, salary, money, holiday*, vacation*, hours, weekend*, sick
+You have already agreed to all of that! I can send you a copy as soon as you've forgotten what is in it.
+
+Wendy Aldous
+Human Resources
+
+# colleague*, coworker*, who else, staff, list, others, team, gordon, manager
+We don't share lists of employees, so that everybody can enjoy meeting each other!
+
+Between us, once you know somebody's name, you practically have their address.
+
+Wendy Aldous
+Human Resources
+
+# marlow, founder, owner, ceo
+Mr. Marlow writes to all of us sooner or later! I kept mine.
+
+Wendy Aldous
+Human Resources
+
+# ai, robot*, bot, computer*, machine*, human, real person, chatgpt, llm
+I'm as real as your last form!
+
+I hope that helps. If it doesn't, I can put down that it did.
+
+Wendy Aldous
+Human Resources
+
+# quit*, resign*, leave, leaving
+Oh no! There is a form for that. It needs the signature of a colleague who has already left.
+
+Wendy Aldous
+Human Resources
+
+# stupid, idiot*, hate, boring, dumb, sucks, fuck*, shit*
+Thank you for your honest feedback! I've taken two words out of it and passed it on.
+
+Wendy Aldous
+Human Resources
+
+# thanks, thank you
+You are so welcome! I've noted that you were polite.
+
+Wendy Aldous
+Human Resources
+
+# default
+Thank you for getting in touch! Your message is important to someone, and we are finding out who.
+
+Wendy Aldous
+Human Resources
+
+# default
+Thanks for this! I've put it in your file. It's getting to be a nice file.
+
+Wendy Aldous
+Human Resources
+
+# always
+That's everything from Human Resources for today! Please keep the rest for tomorrow.
+
+Wendy Aldous
+Human Resources

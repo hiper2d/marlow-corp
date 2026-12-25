@@ -1,6 +1,7 @@
 // A small invented story with every kind of state, so the engine is tested without the real plot.
 // Everything after day 1 has LATER in its text: it must not show up early in a response.
 import type { MailText, PictureSet } from '../server/content.ts'
+import { parseAnswers } from '../server/answers.ts'
 import type { Story } from '../server/engine.ts'
 
 const set = (id: string, size: number, tag: string): PictureSet => ({
@@ -18,7 +19,7 @@ export const fixture = (): Story => ({
   people: { boss: { name: 'Boss', address: 'boss.b@marlow.corp' }, quiet: { name: 'Quiet', address: 'quiet.q@marlow.corp' } },
   pictures, sets,
   mails: {
-    hello: mail('Hello', 'Ask other.o@marlow.corp.'), done: mail('Set done'), busy: mail('Busy'),
+    hello: mail('Hello', 'Ask other.o@marlow.corp.'), done: mail('Set done'),
     morning2: mail('LATER 2'), secret: mail('LATER secret'), morning3: mail('LATER 3'), morning4: mail('LATER 4'),
     n1: mail('LATER notice 1'), n2: mail('LATER notice 2'),
   },
@@ -35,7 +36,8 @@ export const fixture = (): Story => ({
     d4: { day: 4, enter: [{ mail: 'morning4' }, { assign: 'four' }], clockOut: [{ setDone: 'four' }], blocked: 'Finish the set.' },
     d5: { day: 5, enter: [{ end: 'stopped' }], clockOut: [], blocked: '' },
   },
-  busy: { boss: 'busy' },
+  voices: { 1: { boss: 'boss1' }, 3: { boss: 'boss3' } },
+  answers: { boss1: parseAnswers('boss1', '# parrot*, bird !asked\nPolly.\n\n# default\nBusy.\n\n# always\nEnough.'), boss3: parseAnswers('boss3', '# always\nLATER.') },
   notices: ['n1', 'n2'],
   rules: { right: 2, wrong: -5, mail: 1, noticeBelow: 70, promotedAt: 40 },
 })

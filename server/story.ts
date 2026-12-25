@@ -8,7 +8,7 @@ export const story: Story = {
   states: {
     day1: {
       day: 1,
-      enter: [{ mail: 'welcome' }, { assign: 'set01' }],
+      enter: [{ mail: 'welcome' }, { mail: 'forms' }, { assign: 'set01' }],
       next: [{ when: { setDone: 'set01' }, to: 'day1done' }],
       clockOut: [],
       blocked: 'Your set is not finished.',
@@ -16,12 +16,12 @@ export const story: Story = {
     day1done: {
       day: 1,
       enter: [{ mail: 'firstset' }],
-      clockOut: [{ all: [{ read: 'welcome' }, { read: 'firstset' }] }],
+      clockOut: [{ all: [{ read: 'welcome' }, { read: 'forms' }, { read: 'firstset' }] }],
       blocked: 'You have unread mail.',
     },
   },
   notices: ['warning1', 'warning2'],
-  busy: { gordon: 'gordon-busy', wendy: 'wendy-busy' },
+  voices: { 1: { gordon: 'gordon-1', wendy: 'wendy-1' } },
   // Ten wrong answers in a row cost half the score, and one good set wins most of it back.
   rules: { right: 2, wrong: -5, mail: 1, noticeBelow: 70, promotedAt: 70 },
 }

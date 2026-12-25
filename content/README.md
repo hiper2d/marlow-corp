@@ -11,6 +11,11 @@ may reach a browser. `node content/check.mjs` checks the files.
   MARLOW wants. `echo` is keyed by a wrong pick from the first time: its text replaces the
   `expected` one. So the picture needs one edit, and the words still remember what this player said.
 
+- `mails/` - mails the story sends. `answers/` - what a person answers to the player's own mails, one file per person
+  and stretch of days. A block is `# word, two words, begin* !signal` and a text. The block with the most hits wins;
+  each is said once. `# long` takes a mail of 80 characters or more, `# default` anything else, and `# always` ends the
+  file: once a day, when all is said. After that the person is silent.
+
 ## How the words change
 
 - **Set 1.** One right answer, three plainly wrong and a bit funny. Exactly one right answer is false:

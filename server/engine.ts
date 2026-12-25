@@ -1,5 +1,6 @@
 // The state machine. The story is data (story.ts); this file only knows how to run it.
 import { DOMAIN, MAIL_LIMITS, type Action, type Mail, type View } from '../shared/types.ts'
+import { choose } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
 import type { Content } from './content.ts'
 
@@ -36,8 +37,8 @@ export type Story = Content & {
   states: Record<string, State>
   /** Mails for the first and second notice. The third notice is being fired. */
   notices: [string, string]
-  /** What a person answers when nothing better is known: one mail a day, by id in people.json. Others stay silent. */
-  busy: Record<string, string>
+  /** Who answers mail, by day: person to a file in content/answers. It holds until a later day names another. The rest stay silent. */
+  voices: Record<number, Record<string, string>>
   rules: {
     right: number
     wrong: number
@@ -50,8 +51,10 @@ export type Story = Content & {
   }
 }
 
-/** A text from content/mails (`re`: the sent mail it answers), or the bounce of a sent mail. */
-export type SavedMail = { id: string; read: boolean } & ({ text: string; re?: string } | { bounce: string })
+/** A text from content/mails, an answer to the sent mail `re`, or the bounce of a sent mail. */
+export type SavedMail = { id: string; read: boolean } & SavedText
+/** `said` is the scripted answer's file and id. */
+type SavedText = { text: string } | { from: string; re: string; body: string; said: string } | { bounce: string }
 export type SavedSent = { id: string; key: string; day: number; to: string; subject: string; body: string }
 export type Pick = { day: number; set: string; picture: string; description: string }
 
@@ -94,7 +97,7 @@ export function createEngine(story: Story) {
     return c.all.every((x) => holds(run, x))
   }
 
-  function deliver(run: Run, mail: { text: string; re?: string } | { bounce: string }) {
+  function deliver(run: Run, mail: SavedText) {
     // The file name would give things away, so the client sees a number.
     run.mail.push({ id: `m${run.mail.length + 1}`, read: false, ...mail })
   }
@@ -105,9 +108,9 @@ export function createEngine(story: Story) {
       const { to, day } = sent(m.bounce)
       return { id: m.id, read: m.read, from: MAILER.name, address: MAILER.address, ...bounce(employee + DOMAIN, to, day) }
     }
-    const { from, subject, body } = story.mails[m.text]
+    const { from, subject, body } = 'text' in m ? story.mails[m.text] : { from: m.from, body: m.body, subject: reply(sent(m.re).subject) }
     const { name, address } = story.people[from]
-    return { id: m.id, read: m.read, from: name, address, subject: m.re ? reply(sent(m.re).subject) : subject, body }
+    return { id: m.id, read: m.read, from: name, address, subject, body }
   }
 
   const sentToday = (run: Run) => run.sent.filter((s) => s.day === run.day)
@@ -120,8 +123,20 @@ export function createEngine(story: Story) {
     const person = Object.keys(story.people).find((p) => story.people[p].address === to)
     if (!person) return deliver(run, { bounce: id })
     remember(run, [to])
-    const text = story.busy[person], today = sentToday(run).map((s) => s.id)
-    if (text && !run.mail.some((m) => 'text' in m && m.text === text && today.includes(m.re ?? ''))) deliver(run, { text, re: id })
+    answer(run, person, run.sent.at(-1)!)
+  }
+
+  function answer(run: Run, person: string, sent: SavedSent) {
+    const day = Object.keys(story.voices).map(Number).filter((d) => d <= run.day && story.voices[d][person]).at(-1)
+    if (day === undefined) return
+    const file = story.voices[day][person], today = sentToday(run).map((s) => s.id)
+    const said = run.mail.flatMap((m) => 'said' in m && m.said.startsWith(`${file}/`) ? [{ id: m.said.slice(file.length + 1), today: today.includes(m.re) }] : [])
+    // The subject of a reply is somebody else's words.
+    const text = /^re:/i.test(sent.subject) ? sent.body : `${sent.subject}\n${sent.body}`
+    const found = choose(story.answers[file], text, said.map((s) => s.id), said.filter((s) => s.today).map((s) => s.id))
+    if (!found) return
+    deliver(run, { from: person, re: sent.id, body: found.body, said: `${file}/${found.id}` })
+    run.signals = [...new Set([...run.signals, ...found.signals])]
   }
 
   function enter(run: Run, id: string) {
@@ -208,8 +223,8 @@ export function createEngine(story: Story) {
       if (!mail || mail.read) return
       mail.read = true
       // A bounce names an address that doesn't work, so it teaches none.
-      if ('text' in mail) {
-        const { from, body } = story.mails[mail.text]
+      if (!('bounce' in mail)) {
+        const { from, body } = 'text' in mail ? story.mails[mail.text] : mail
         remember(run, [story.people[from].address, ...(body.match(ADDRESS) ?? [])])
       }
     } else if (a.type === 'sendMail') {

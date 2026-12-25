@@ -1,5 +1,6 @@
 // Loads the handwritten files in content/. Server only: they hold the whole plot.
 import { readFileSync, readdirSync } from 'node:fs'
+import { parseAnswers, type Answer } from './answers.ts'
 
 export type Person = { name: string; address: string }
 /** `from` is an id in people.json. */
@@ -11,6 +12,7 @@ export type Content = {
   pictures: Record<string, string>
   mails: Record<string, MailText>
   sets: Record<string, PictureSet>
+  answers: Record<string, Answer[]>
 }
 
 const root = new URL('../content/', import.meta.url)
@@ -30,6 +32,7 @@ export function loadContent(): Content {
     people: JSON.parse(text('people.json')),
     pictures: JSON.parse(text('pictures.json')),
     mails: Object.fromEntries(files('mails/').map((f) => [f.replace('.txt', ''), parseMail(f, text(`mails/${f}`))])),
+    answers: Object.fromEntries(files('answers/').map((f) => [f.replace('.txt', ''), parseAnswers(f, text(`answers/${f}`))])),
     sets: Object.fromEntries(sets.map((s) => [s.id, s])),
   }
 }
