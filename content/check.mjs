@@ -19,6 +19,14 @@ function task(where, t) {
 }
 for (const f of readdirSync(new URL('sets/', import.meta.url)).sort()) {
   const set = read('sets/' + f)
+  if (![1, 2, 3, 4].includes(set.level)) bad(f, 'needs a level from 1 to 4')
+  if (set.type === 'lights') {
+    for (const t of set.tasks) {
+      if (new Set(t.map.map((r) => r.length)).size !== 1 || !/^[P.o]+$/.test(t.map.join(''))) bad(`${f} ${t.id}`, 'rows of the same length, made of P . o')
+      if (t.map[0].length > 7) bad(`${f} ${t.id}`, 'too wide for a phone (7)')
+    }
+    continue
+  }
   if (set.tasks.length !== 10) bad(f, `${set.tasks.length} tasks, not 10`)
   for (const t of set.tasks) {
     task(`${set.id} ${t.picture}`, t)

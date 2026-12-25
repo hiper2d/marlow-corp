@@ -1,12 +1,18 @@
 // Loads the handwritten files in content/. Server only: they hold the whole plot.
 import { readFileSync, readdirSync } from 'node:fs'
+import type { FloorMap } from '../shared/floor.ts'
 import { parseAnswers, type Answer } from './answers.ts'
 
 export type Person = { name: string; address: string }
 /** `from` is an id in people.json. */
 export type MailText = { from: string; subject: string; body: string }
 export type SetTask = { picture: string; descriptions: Record<string, string>; right: string[] }
-export type PictureSet = { id: string; tasks: SetTask[] }
+/** `level` is how far the task has gone wrong, 1 to 4. */
+export type PictureSet = { id: string; type: 'picture'; level: number; tasks: SetTask[] }
+export type FloorText = { id: string; name: string; map: FloorMap }
+export type LightsSet = { id: string; type: 'lights'; level: number; intro: string; tasks: FloorText[] }
+export type TaskSet = PictureSet | LightsSet
+export type TaskType = TaskSet['type']
 export type Survey = {
   questions: { id: string; text: string; options: Record<string, string> }[]
   /** `from` is an id in people.json, or missing when nobody signed. */
@@ -21,7 +27,7 @@ export type Content = {
   people: Record<string, Person>
   pictures: Record<string, string>
   mails: Record<string, MailText>
-  sets: Record<string, PictureSet>
+  sets: Record<string, TaskSet>
   answers: Record<string, Answer[]>
   /** By set. A set without one is finished with its last picture. */
   surveys: Record<string, Survey>
@@ -40,12 +46,12 @@ export function parseMail(name: string, raw: string): MailText {
 }
 
 export function loadContent(): Content {
-  const sets = files('sets/').map((f) => JSON.parse(text(`sets/${f}`)) as PictureSet)
+  const sets = files('sets/').map((f) => JSON.parse(text(`sets/${f}`)) as TaskSet)
   return {
     people: JSON.parse(text('people.json')),
     pictures: JSON.parse(text('pictures.json')),
     mails: Object.fromEntries(files('mails/').map((f) => [f.replace('.txt', ''), parseMail(f, text(`mails/${f}`))])),
-    answers: Object.fromEntries(files('answers/').map((f) => [f.replace('.txt', ''), parseAnswers(f, text(`answers/${f}`))])),
+    answers: Object.fromEntries(files('answers/').map((f) => [f.replace('.txt', ''), parseAnswers(f.replace('.txt', ''), text(`answers/${f}`))])),
     trainings: Object.fromEntries(files('trainings/').map((f) => [f.replace('.json', ''), JSON.parse(text(`trainings/${f}`)) as TrainingText])),
     surveys: Object.fromEntries(files('surveys/').map((f) => [f.replace('.json', ''), JSON.parse(text(`surveys/${f}`)) as Survey])),
     sets: Object.fromEntries(sets.map((s) => [s.id, s])),

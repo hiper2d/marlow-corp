@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createEngine, type Condition, type Progress, type Story } from '../server/engine.ts'
-import { choose, join } from '../server/answers.ts'
+import { choose, join, parseAnswers, shortId } from '../server/answers.ts'
 import { story } from '../server/story.ts'
 import { workDay } from './bot.ts'
+import { solve } from '../shared/floor.ts'
 import { fixture } from './story.fixture.ts'
 
 const engine = createEngine(fixture())
@@ -19,10 +20,11 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
       if (state.enter?.some((x) => 'end' in x)) continue
       // Put the player at the start of that day, then into the state, as if a signal had led there.
       const p = e.start()
-      Object.assign(p.run, { day: state.day, state: id, mail: [], picks: [], set: null, training: null })
+      Object.assign(p.run, { day: state.day, state: id, mail: [], picks: [], sets: [], training: null })
       for (const x of [...(s.states[s.days[state.day]].enter ?? []), ...(id === s.days[state.day] ? [] : state.enter ?? [])]) {
         if ('mail' in x) p.run.mail.push({ id: `m${p.run.mail.length + 1}`, text: x.mail, read: false })
-        if ('assign' in x) p.run.set = x.assign
+        if ('assign' in x) p.run.sets.push(x.assign)
+        if ('draw' in x) p.run.sets.push(Object.values(s.sets).find((y) => y.type === s.pool[0] && y.level === 1)!.id)
         if ('train' in x) p.run.training = { id: x.train, right: 0, missed: false }
       }
       assert.ok(workDay(e, p, () => 'a'), `${id} is a dead end`)
@@ -45,6 +47,7 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
       for (const n of state.next ?? []) { condition(n.when); assert.equal(s.states[n.to]?.day, state.day, `${id} to ${n.to}`) }
       for (const x of state.enter ?? []) {
         if ('mail' in x) assert.ok(s.mails[x.mail], `${id}: mail ${x.mail}`)
+        if ('oneOf' in x) { assert.ok(!x.oneOf.at(-1)!.when, `${id}: one of them must always fit`); for (const o of x.oneOf) { assert.ok(s.mails[o.mail], `${id}: mail ${o.mail}`); if (o.when) condition(o.when) } }
         if ('assign' in x) assert.ok(s.sets[x.assign], `${id}: set ${x.assign}`)
         if ('train' in x) assert.ok(s.trainings[x.train]?.questions.every((q) => q.options[q.right]), `${id}: training ${x.train}`)
       }
@@ -126,10 +129,12 @@ test('the client is told nothing about later or about the hidden number', () => 
   assert.doesNotMatch(JSON.stringify(view), /LATER/)
   const fresh = engine.view('1', engine.start())
   assert.deepEqual(Object.keys(fresh).sort(),
-    ['addresses', 'clockOutBlocked', 'clockedOut', 'day', 'employee', 'ending', 'feedback', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'quality', 'sent', 'survey', 'task', 'training'])
+    ['addresses', 'clockOutBlocked', 'clockedOut', 'day', 'employee', 'ending', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'quality', 'sent', 'training', 'work'])
   assert.deepEqual(Object.keys(fresh.mail[0]).sort(), ['address', 'body', 'from', 'id', 'read', 'subject'])
-  assert.deepEqual(Object.keys(fresh.task!).sort(), ['alt', 'done', 'options', 'picture', 'total', 'type'])
-  assert.deepEqual(Object.keys(fresh.task!.options[0]).sort(), ['id', 'text'])
+  const task = fresh.work[0].task!
+  assert.ok(task.type === 'picture')
+  assert.deepEqual(Object.keys(task).sort(), ['alt', 'options', 'picture', 'type'])
+  assert.deepEqual(Object.keys(task.options[0]).sort(), ['id', 'text'])
 })
 
 test('addresses are remembered once a mail is read', () => {
@@ -180,7 +185,7 @@ test('a repeated request sends one mail, a day has a limit, and the morning take
 })
 
 test('Gordon and Wendy hold up against different players', () => {
-  const said = (who: string, text: string) => choose(story.answers[who], text, [], []).map((a) => a.id).join(' + ')
+  const said = (who: string, text: string) => choose(story.answers[who], text, [], [], ['worked', 'day1']).map(shortId).join(' + ')
   const cases: [string, string, string][] = [
     ['gordon-1', 'There are only five people in the dinner picture. Who is the sixth?', 'six'],
     ['gordon-1', 'Who takes the photos?', 'photo*'],
@@ -218,19 +223,19 @@ test('Gordon and Wendy hold up against different players', () => {
 })
 
 test('the survey comes after the last picture, once, and then the feedback', () => {
-  const p = engine.start(), view = () => engine.view('1', p), fill = (...answers: string[]) => engine.act(p, { type: 'survey', answers })
+  const p = engine.start(), view = () => engine.view('1', p), fill = (...answers: string[]) => engine.act(p, { type: 'survey', work: 1, answers })
   fill('a')
-  assert.equal(view().survey, null)
+  assert.equal(view().work[0].survey, null)
   for (let i = 0; i < 10; i++) engine.act(p, { type: 'pick', picture: `onep${i}`, description: 'b' })
-  assert.equal(view().survey?.length, 1)
-  assert.equal(view().feedback, null)
+  assert.equal(view().work[0].survey?.length, 1)
+  assert.equal(view().work[0].feedback, null)
   for (const bad of [[], ['z'], ['constructor'], ['a', 'a']]) fill(...bad)
-  assert.ok(view().survey)
+  assert.ok(view().work[0].survey)
   assert.equal(subjects(p).includes('Set done'), false)
   fill('b'); fill('a')
   assert.deepEqual(p.run.surveys, { one: ['b'] })
-  assert.equal(view().survey, null)
-  assert.deepEqual(view().feedback, [{ from: null, address: null, text: 'Fine.' }, { from: 'Quiet', address: 'quiet.q@marlow.corp', text: 'Not fine.' }])
+  assert.equal(view().work[0].survey, null)
+  assert.deepEqual(view().work[0].feedback, [{ from: null, address: null, text: 'Fine.' }, { from: 'Quiet', address: 'quiet.q@marlow.corp', text: 'Not fine.' }])
   assert.ok(view().addresses.includes('quiet.q@marlow.corp'))
   assert.ok(subjects(p).includes('Set done'))
 })
@@ -238,7 +243,7 @@ test('the survey comes after the last picture, once, and then the feedback', () 
 test('a training comes before the set, and only right answers finish it', () => {
   const p = engine.start(), view = () => engine.view('1', p), train = (number: number, option: string) => engine.act(p, { type: 'train', number, option })
   day(p, right)
-  assert.equal(view().task, null)
+  assert.equal(view().work[0].task, null)
   engine.act(p, { type: 'pick', picture: 'twop0', description: 'b' })
   assert.equal(p.run.picks.some((x) => x.set === 'two'), false)
   train(1, 'a')
@@ -248,14 +253,14 @@ test('a training comes before the set, and only right answers finish it', () => 
   assert.deepEqual([view().training?.number, view().training?.hint], [2, null])
   train(2, 'constructor'); train(2, 'b'); train(3, 'b')
   assert.equal(view().training, null)
-  assert.equal(view().task?.done, 0)
+  assert.equal(view().work[0].done, 0)
 })
 
 test('two answers become one mail with one signature, and only a stranger is greeted as one', () => {
   const bett = story.answers['bett-1'], two = join(choose(bett, 'Whose parrot is that, and what is Gordon like?', [], []))
   assert.equal(two.match(/^(Bett|B)$/gm)?.length, 1)
   assert.match(two, /neighbours parrot[\s\S]*wet towel/)
-  assert.equal(choose(bett, 'hm', ['five'], [])[0].id, 'default1')
+  assert.equal(choose(bett, 'hm', ['bett-1:five'], [], ['worked'])[0].id, 'bett-1:default1')
   for (const file of Object.values(story.answers)) for (const a of file) assert.notEqual(join([a, a]).length, a.body.length * 2 + 2, `${a.id} has no signature`)
 })
 
@@ -263,4 +268,64 @@ test('a mail to yourself: nobody is there yet', () => {
   const p = engine.start()
   write(p, '123456')
   assert.match(engine.view('123456', p).mail.at(-1)!.body, /nobody at this address yet/)
+})
+
+test('two sets in a day, in any order, and one of them is drawn', () => {
+  const p = engine.start()
+  day(p, right); day(p, right)
+  const view = () => engine.view('1', p).work
+  assert.deepEqual(view().map((w) => [w.number, w.title, w.finished]), [[1, 'Pictures', false], [2, 'Lights out', false]])
+  assert.deepEqual(p.draw, { A: 'lights' })
+  const press = (floor: string, room: number) => engine.act(p, { type: 'switch', floor, room })
+  const floor = () => { const t = view()[1].task; assert.ok(t?.type === 'lights'); return t.floor }
+  assert.deepEqual(floor().rooms, [1, 'lit', 'lit', 'lit', 'lit', 'lit'], 'nobody is given away')
+  const before = p.run.quality
+  press('fl2', 0); press('fl1', 0); press('fl1', 99); press('fl1', -1) // not this floor, dark already, no such room
+  assert.deepEqual(p.run.floors, {})
+  press('fl1', 1); press('fl1', 1)
+  assert.equal(floor().rooms[1], 'busy')
+  assert.equal(p.run.quality, before - 3)
+  for (const r of [2, 3, 4, 5]) press('fl1', r)
+  assert.equal(view()[1].done, 1)
+  assert.equal(view()[1].lastFloor?.id, 'fl1')
+  engine.act(p, { type: 'pick', picture: 'threep0', description: 'b' })
+  assert.equal(view()[0].done, 1)
+  assert.ok(engine.view('1', p).clockOutBlocked)
+  assert.ok(workDay(engine, p, right))
+  engine.act(p, { type: 'goBack', day: 3 })
+  assert.deepEqual([p.run.floors, view()[1].done, p.draw], [{}, 0, { A: 'lights' }])
+})
+
+test('a mail quotes the player', () => {
+  const p = engine.start()
+  engine.act(p, { type: 'sendMail', key: 'quote-me-1', to: 'boss.b', subject: 'Hi', body: 'I like {pick:onep0} parrots' })
+  day(p, right); day(p, right)
+  assert.equal(engine.view('1', p).mail.find((m) => m.subject === 'LATER 3 asked')?.body, 'You wrote: I like {pick:onep0} parrots. You saw: first b0')
+})
+
+test('what a person knows from an earlier day, and what depends on it', () => {
+  const file = (name: string, raw: string) => parseAnswers(name, raw)
+  const old = file('x1', '# parrot\nOld parrot.\n\n# door\nOld door.\n\n# first\nWho?\n\n# always\nBye.')
+  const now = file('x2', '# parrot ?told\nYou told me.\n\n# first ?met\nYou again.\n\n# first ?-met\nNew.\n\n# always\nBye.')
+  const say = (text: string, used: string[], ...facts: string[]) => choose(now, text, used, [], facts, old).map((a) => a.id).join()
+  assert.equal(say('door', []), 'x1:door')
+  assert.equal(say('door', ['x1:door'], 'met'), 'x2:first')
+  assert.equal(say('parrot', ['x1:parrot'], 'told'), 'x2:parrot')
+  assert.equal(say('hm', []), 'x2:first?-met')
+})
+
+test('every possible draw can be played to the end of the days that exist, and early floors need no guessing', () => {
+  const slots = new Set(Object.values(story.states).flatMap((s) => (s.enter ?? []).flatMap((e) => 'draw' in e ? [e.draw] : [])))
+  const orders = (left: typeof story.pool, n: number): typeof story.pool[] => n === 0 ? [[]] : left.flatMap((t) => orders(left.filter((x) => x !== t), n - 1).map((r) => [t, ...r]))
+  assert.ok(story.pool.length >= slots.size)
+  for (const draw of orders(story.pool, slots.size)) {
+    const e = createEngine(story), p = e.start()
+    p.draw = Object.fromEntries([...slots].map((s, i) => [s, draw[i]]))
+    for (const d of Object.keys(story.days)) {
+      assert.equal(p.run.day, Number(d))
+      assert.ok(workDay(e, p, () => 'a'), `day ${d} with ${draw}`)
+      e.act(p, { type: 'clockIn' })
+    }
+  }
+  for (const set of Object.values(story.sets)) if (set.type === 'lights' && set.level <= 2) for (const f of set.tasks) assert.notEqual(solve(f.map), null, `${f.id} needs a guess`)
 })

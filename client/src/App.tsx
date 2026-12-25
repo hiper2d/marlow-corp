@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
-import type { Action, Mail, PictureTask, Slip, View } from '../../shared/types.ts'
+import type { Action, Mail, PictureTask, Slip, View, Work } from '../../shared/types.ts'
 import { getView, hasToken, hire, LoggedOut, logIn, logOut, send } from './api.ts'
 import { Icon, type IconName } from './Icon.tsx'
+import { Lights } from './Lights.tsx'
 import { Music } from './Music.tsx'
 import { Feedback, Survey } from './Survey.tsx'
 import { TrainingPage } from './Training.tsx'
@@ -137,7 +138,7 @@ function Portal({ view, error, act }: PageProps) {
       </nav>
       <main className="panel page">
         {error && <p className="error" role="alert">{error}</p>}
-        {current === 'labeling' ? <Labeling view={view} act={act} /> : current === 'clock-out' ? <ClockOut view={view} act={act} />
+        {current === 'labeling' ? <Labeling view={view} act={act} number={id} /> : current === 'clock-out' ? <ClockOut view={view} act={act} />
           : page === 'write' ? <Write key={id} view={view} act={act} to={id} answer={view.mail.find((m) => m.id === id)} />
             : sent ? <SentPage mail={sent} /> : page === 'sent' ? <Sent mail={view.sent} />
               : open ? <MailPage key={open.id} mail={open} act={act} /> : <Inbox mail={view.mail} />}
@@ -186,25 +187,44 @@ function MailPage({ mail, act }: { mail: Mail; act: PageProps['act'] }) {
   )
 }
 
-function Labeling({ view, act }: Pick<PageProps, 'view' | 'act'>) {
-  const { task } = view
+function Labeling({ view, act, number }: Pick<PageProps, 'view' | 'act'> & { number?: string }) {
   if (view.training) return <TrainingPage training={view.training} act={act} />
-  if (view.survey) return <Survey questions={view.survey} act={act} />
-  if (view.feedback) return <Feedback comments={view.feedback} />
-  if (!task) {
-    return (
-      <>
-        <h2>Labeling</h2>
-        <p className="well body">Your set is finished. There is nothing else to label today.</p>
-        <p><a className="button" href="#inbox">Go to inbox</a></p>
-      </>
-    )
-  }
-  // Other task types get their own component here.
-  return <PictureQuestion key={task.picture} task={task} act={act} />
+  const more = view.work.length > 1
+  const work = more ? view.work.find((w) => String(w.number) === number) : view.work[0]
+  if (!work) return <WorkList work={view.work} />
+  if (work.survey) return <Survey questions={work.survey} work={work.number} act={act} />
+  if (work.feedback) return <Feedback comments={work.feedback} more={more} />
+  if (work.task?.type === 'picture') return <PictureQuestion key={work.task.picture} work={work} task={work.task} act={act} />
+  // Any task without a survey ends here, also the last floor.
+  if (work.lastFloor || work.task) return <Lights key={work.number} work={work} day={view.day} act={act} />
+  return <WorkList work={view.work} />
 }
 
-function PictureQuestion({ task, act }: { task: PictureTask; act: PageProps['act'] }) {
+function WorkList({ work }: { work: Work[] }) {
+  return (
+    <>
+      <h2>Today's work</h2>
+      {work.length === 0 && <p className="well body">There is nothing to label today.</p>}
+      <ul className="well list work">
+        {work.map((w) => (
+          <li key={w.number}><a href={`#labeling/${w.number}`} className={w.finished ? '' : 'unread'}>
+            <span>{w.title}</span><span>{w.finished ? 'Finished' : w.done === w.total ? 'A few questions left' : `${w.done} of ${w.total} done`}</span>
+          </a></li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+export function Progress({ work }: { work: Work }) {
+  return (
+    <div className="progress" role="progressbar" aria-label="Set progress" aria-valuemin={0} aria-valuemax={work.total} aria-valuenow={work.done}>
+      {Array.from({ length: work.total }, (_, i) => <span key={i} className={i < work.done ? 'on' : ''} />)}
+    </div>
+  )
+}
+
+function PictureQuestion({ work, task, act }: { work: Work; task: PictureTask; act: PageProps['act'] }) {
   const [picked, setPicked] = useState<string | null>(null)
   const top = useRef<HTMLHeadingElement>(null)
   // The next picture starts at the top, also on a phone where the last button was far down.
@@ -216,10 +236,8 @@ function PictureQuestion({ task, act }: { task: PictureTask; act: PageProps['act
   }
   return (
     <div className="question">
-      <h2 ref={top}>Picture {task.done + 1} of {task.total}</h2>
-      <div className="progress" role="progressbar" aria-label="Set progress" aria-valuemin={0} aria-valuemax={task.total} aria-valuenow={task.done}>
-        {Array.from({ length: task.total }, (_, i) => <span key={i} className={i < task.done ? 'on' : ''} />)}
-      </div>
+      <h2 ref={top}>Picture {work.done + 1} of {work.total}</h2>
+      <Progress work={work} />
       <Picture id={task.picture} alt={task.alt} />
       <div className="choices">
         <p>Which description fits?</p>

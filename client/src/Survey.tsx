@@ -2,14 +2,14 @@ import { useState, type FormEvent } from 'react'
 import { DOMAIN, type Comment, type Question } from '../../shared/types.ts'
 import type { PageProps } from './App.tsx'
 
-export function Survey({ questions, act }: { questions: Question[]; act: PageProps['act'] }) {
+export function Survey({ questions, work, act }: { questions: Question[]; work: number; act: PageProps['act'] }) {
   const [chosen, setChosen] = useState<Record<string, string>>({})
   const [busy, setBusy] = useState(false)
   const ready = questions.every((q) => chosen[q.id])
   const submit = (e: FormEvent) => {
     e.preventDefault()
     setBusy(true)
-    act({ type: 'survey', answers: questions.map((q) => chosen[q.id]) }).then((ok) => { if (!ok) setBusy(false) })
+    act({ type: 'survey', work, answers: questions.map((q) => chosen[q.id]) }).then((ok) => { if (!ok) setBusy(false) })
   }
   return (
     <form className="survey" onSubmit={submit}>
@@ -31,7 +31,7 @@ export function Survey({ questions, act }: { questions: Question[]; act: PagePro
   )
 }
 
-export function Feedback({ comments }: { comments: Comment[] }) {
+export function Feedback({ comments, more }: { comments: Comment[]; more: boolean }) {
   return (
     <>
       <h2>Thank you. Your set is finished.</h2>
@@ -44,7 +44,7 @@ export function Feedback({ comments }: { comments: Comment[] }) {
           </footer>
         </article>
       ))}
-      <p><a className="button" href="#inbox">Go to inbox</a></p>
+      <p className="row">{more && <a className="button" href="#labeling">Today's work</a>}<a className="button" href="#inbox">Go to inbox</a></p>
     </>
   )
 }

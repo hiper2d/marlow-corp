@@ -10,12 +10,40 @@ export const MAIL_LIMITS = { address: 40, subject: 80, body: 1500, perDay: 20 }
 
 export type PictureTask = {
   type: 'picture'
-  done: number
-  total: number
   picture: string
   /** What is honestly in the picture. Shown until there is a real one. */
   alt: string
   options: { id: string; text: string }[]
+}
+
+/** One floor of an office building at night. */
+export type Floor = {
+  id: string
+  name: string
+  width: number
+  /** 'lit', 'busy' when the player has seen somebody there, or a dark room's number: how many of the rooms around it have somebody in them. */
+  rooms: ('lit' | 'busy' | number)[]
+  /** How many people are on it. */
+  people: number
+}
+export type LightsTask = { type: 'lights'; intro: string; floor: Floor }
+
+/** One set of today's work. The player picks the order. */
+export type Work = {
+  /** 1, 2, ... today. */
+  number: number
+  title: string
+  done: number
+  total: number
+  /** Nothing is left to do here, the survey included. */
+  finished: boolean
+  task: PictureTask | LightsTask | null
+  /** Asked once, when everything is labeled. */
+  survey: Question[] | null
+  /** Shown after the survey. */
+  feedback: Comment[] | null
+  /** The last floor the player finished. */
+  lastFloor: Floor | null
 }
 
 export type Question = { id: string; text: string; options: { id: string; text: string }[] }
@@ -50,14 +78,9 @@ export type View = {
   addresses: string[]
   /** How many more the player can write today. */
   mailsLeft: number
-  /** The next picture of the current set, or null when there is nothing to label. */
-  task: PictureTask | null
-  /** Comes before the set. */
+  /** Today's sets. None can be worked on while there is a training. */
+  work: Work[]
   training: Training | null
-  /** Asked once, when the set is finished. */
-  survey: Question[] | null
-  /** Shown after the survey. */
-  feedback: Comment[] | null
   /** null when the player may clock out, otherwise what the portal says is missing. */
   clockOutBlocked: string | null
 }
@@ -69,8 +92,10 @@ export type Action =
   | { type: 'pick'; picture: string; description: string }
   /** `number` as in the view, so a repeated request doesn't answer the next question. */
   | { type: 'train'; number: number; option: string }
-  /** One option per question, in order. */
-  | { type: 'survey'; answers: string[] }
+  /** One option per question, in order. `work` is the set's number today. */
+  | { type: 'survey'; work: number; answers: string[] }
+  /** Switch off the light in a room. */
+  | { type: 'switch'; floor: string; room: number }
   | { type: 'clockOut' }
   | { type: 'clockIn' }
   | { type: 'goBack'; day: number }

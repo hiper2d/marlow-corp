@@ -1,19 +1,24 @@
 // The state machine. The story is data (story.ts); this file only knows how to run it.
-import { DOMAIN, MAIL_LIMITS, type Action, type Mail, type View } from '../shared/types.ts'
+import { DOMAIN, MAIL_LIMITS, type Action, type Floor, type Mail, type View, type Work } from '../shared/types.ts'
+import { count, darkRooms, isBusy, isDone } from '../shared/floor.ts'
 import { choose, join } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
-import type { Content } from './content.ts'
+import type { Content, FloorText, SetTask, TaskSet, TaskType } from './content.ts'
 
 export type Condition =
   | { read: string } // a mail from content/mails, by file name
   | { setDone: string } // the survey included, if the set has one
+  | { workDone: true } // all of today's sets
   /** Raised by a character's reply. Never the only way out of a state. */
   | { signal: string }
   | { all: Condition[] }
 
 export type Effect =
   | { mail: string }
-  | { assign: string } // a set, by id
+  | { oneOf: { when?: Condition; mail: string }[] } // the first mail that fits
+  | { assign: string } // a set, by id. Several make several sets for the day.
+  /** A set of the type drawn for this slot. The next level the player hasn't finished, but not above `level`. */
+  | { draw: string; level: number }
   | { train: string } // a training, by id. It has to be done before the set.
   /** Something the company minds. Counts as a bad day in tonight's review. */
   | { report: true }
@@ -38,11 +43,15 @@ export type Story = Content & {
   states: Record<string, State>
   /** Mails for the first and second notice. The third notice is being fired. */
   notices: [string, string]
-  /** Who answers mail, by day: person to a file in content/answers. It holds until a later day names another. The rest stay silent. */
+  /** Task types that can be drawn. */
+  pool: TaskType[]
+  /** Who answers mail, by day: person to a file in content/answers. The latest one speaks; from earlier ones a person still knows the answers to questions. The rest stay silent. */
   voices: Record<number, Record<string, string>>
   rules: {
     right: number
     wrong: number
+    /** Switched off the light on somebody. */
+    startled: number
     /** How much a mail teaches MARLOW. */
     mail: number
     /** A night with a quality score below this brings a notice. */
@@ -54,8 +63,8 @@ export type Story = Content & {
 
 /** A text from content/mails, an answer to the sent mail `re`, or the bounce of a sent mail. */
 export type SavedMail = { id: string; read: boolean } & SavedText
-/** `said` are the ids of the scripted answers in `file`. */
-type SavedText = { text: string } | { from: string; re: string; body: string; file: string; said: string[] } | { bounce: string }
+/** `said` are the ids of the scripted answers in it. */
+type SavedText = { text: string } | { from: string; re: string; body: string; said: string[] } | { bounce: string }
 export type SavedSent = { id: string; key: string; day: number; to: string; subject: string; body: string }
 export type Pick = { day: number; set: string; picture: string; description: string }
 
@@ -67,8 +76,11 @@ export type Run = {
   ending: Ending | null
   mail: SavedMail[]
   sent: SavedSent[]
-  set: string | null
+  /** Today's sets. */
+  sets: string[]
   picks: Pick[]
+  /** By floor: rooms the player switched off, and rooms where that woke somebody up. */
+  floors: Record<string, { off: number[]; busy: number[] }>
   /** The training that is open now. `right`: questions answered so far. */
   training: { id: string; right: number; missed: boolean } | null
   /** The answers given, by set. */
@@ -83,25 +95,34 @@ export type Run = {
 }
 
 /** `mornings[n]` is the run as day n + 1 began. */
-export type Progress = { run: Run; mornings: Run[] }
+export type Progress = {
+  run: Run
+  mornings: Run[]
+  /** Slot to task type. Outside the run, so that going back to a morning keeps it. */
+  draw: Record<string, TaskType>
+}
 
 const ADDRESS = /[a-z.]+@marlow\.corp/g
 
-export function createEngine(story: Story) {
+export function createEngine(story: Story, random: () => number = Math.random) {
   const stateOf = (run: Run): State => {
     const state = story.states[run.state]
     if (!state) throw new Error(`no state ${run.state}`)
     return state
   }
-  const picksIn = (run: Run, set: string) => run.picks.filter((p) => p.set === set).length
-
-  const labeled = (run: Run, set: string) => picksIn(run, set) >= story.sets[set].tasks.length
-  /** The survey of today's set, once its pictures are done. */
-  const surveyOf = (run: Run) => run.set && labeled(run, run.set) ? story.surveys[run.set] : undefined
+  const floorOf = (run: Run, id: string) => run.floors[id] ?? { off: [], busy: [] }
+  /** How many pictures or floors of a set are done. */
+  function doneIn(run: Run, set: TaskSet): number {
+    if (set.type === 'picture') return run.picks.filter((p) => p.set === set.id).length
+    return set.tasks.filter((f) => isDone(f.map, floorOf(run, f.id).off)).length
+  }
+  const labeled = (run: Run, id: string) => doneIn(run, story.sets[id]) >= story.sets[id].tasks.length
+  const finished = (run: Run, id: string) => labeled(run, id) && (!story.surveys[id] || !!run.surveys[id])
 
   function holds(run: Run, c: Condition): boolean {
     if ('read' in c) return run.mail.some((m) => 'text' in m && m.text === c.read && m.read)
-    if ('setDone' in c) return labeled(run, c.setDone) && (!story.surveys[c.setDone] || !!run.surveys[c.setDone])
+    if ('setDone' in c) return finished(run, c.setDone)
+    if ('workDone' in c) return run.sets.every((id) => finished(run, id))
     if ('signal' in c) return run.signals.includes(c.signal)
     return c.all.every((x) => holds(run, x))
   }
@@ -111,13 +132,27 @@ export function createEngine(story: Story) {
     run.mail.push({ id: `m${run.mail.length + 1}`, read: false, ...mail })
   }
 
+  /** What the player wrote in the mail that raised a signal. */
+  function wrote(run: Run, name: string): string {
+    const answers = Object.values(story.answers).flat()
+    const mail = run.mail.find((m) => 'said' in m && m.said.some((id) => answers.find((a) => a.id === id)?.signals.includes(name)))
+    const body = (mail && 're' in mail && run.sent.find((s) => s.id === mail.re)?.body) || ''
+    return /[.!?"')]$/.test(body) ? body : `${body}.`
+  }
+  function picked(run: Run, picture: string): string {
+    const pick = run.picks.find((p) => p.picture === picture), set = pick && story.sets[pick.set]
+    return set?.type === 'picture' ? set.tasks.find((t) => t.picture === picture)!.descriptions[pick!.description] : ''
+  }
+  /** {wrote:signal} and {pick:picture} put the player's own words into a mail. */
+  const fill = (run: Run, body: string) => body.replace(/\{(wrote|pick):(\w+)\}/g, (_, what, id) => what === 'wrote' ? wrote(run, id) : picked(run, id))
+
   function letter(run: Run, employee: string, m: SavedMail): Mail {
     const sent = (id: string) => run.sent.find((s) => s.id === id)!
     if ('bounce' in m) {
       const { to, day } = sent(m.bounce)
       return { id: m.id, read: m.read, from: MAILER.name, address: MAILER.address, answers: sent(m.bounce).body, ...bounce(employee + DOMAIN, to, day) }
     }
-    const { from, subject, body } = 'text' in m ? story.mails[m.text] : { from: m.from, body: m.body, subject: reply(sent(m.re).subject) }
+    const { from, subject, body } = 'text' in m ? { ...story.mails[m.text], body: fill(run, story.mails[m.text].body) } : { from: m.from, body: m.body, subject: reply(sent(m.re).subject) }
     const { name, address } = story.people[from]
     return { id: m.id, read: m.read, from: name, address, subject, body, ...('re' in m && { answers: sent(m.re).body }) }
   }
@@ -136,54 +171,86 @@ export function createEngine(story: Story) {
   }
 
   function answer(run: Run, person: string, sent: SavedSent) {
-    const day = Object.keys(story.voices).map(Number).filter((d) => d <= run.day && story.voices[d][person]).at(-1)
-    if (day === undefined) return
-    const file = story.voices[day][person], today = sentToday(run).map((s) => s.id)
-    const said = run.mail.flatMap((m) => 'said' in m && m.file === file ? m.said.map((id) => ({ id, today: today.includes(m.re) })) : [])
+    const files = Object.keys(story.voices).map(Number).filter((d) => d <= run.day).map((d) => story.voices[d][person]).filter(Boolean).reverse()
+    if (!files.length) return
+    const [now, ...older] = files.map((f) => story.answers[f]), today = sentToday(run).map((s) => s.id)
+    const said = run.mail.flatMap((m) => 'said' in m && m.from === person ? m.said.map((id) => ({ id, today: today.includes(m.re) })) : [])
+    const facts = [
+      ...run.signals, `day${run.day}`,
+      ...(run.sent.some((s) => s.to === sent.to && s.day < run.day) ? ['met'] : []),
+      ...(run.sets.some((id) => finished(run, id)) ? ['worked'] : []),
+      ...run.sets.filter((id) => labeled(run, id)).map((id) => `did_${id}`),
+    ]
     // The subject of a reply is somebody else's words.
     const text = /^re:/i.test(sent.subject) ? sent.body : `${sent.subject}\n${sent.body}`
     // A block that only tells the story what it already knows is over too: one writing sample is enough.
-    const over = story.answers[file].filter((a) => a.signals.length > 0 && a.signals.every((s) => run.signals.includes(s)))
-    const found = choose(story.answers[file], text, [...said, ...over].map((s) => s.id), said.filter((s) => s.today).map((s) => s.id))
+    const over = [now, ...older].flat().filter((a) => a.signals.length > 0 && a.signals.every((s) => run.signals.includes(s)))
+    const found = choose(now, text, [...said, ...over].map((s) => s.id), said.filter((s) => s.today).map((s) => s.id), facts, older.flat())
     if (!found.length) return
-    deliver(run, { from: person, re: sent.id, body: join(found), file, said: found.map((a) => a.id) })
+    deliver(run, { from: person, re: sent.id, body: join(found), said: found.map((a) => a.id) })
     run.signals = [...new Set([...run.signals, ...found.flatMap((a) => a.signals)])]
   }
 
-  function enter(run: Run, id: string) {
+  /** The type is drawn once. Two slots never get the same one. */
+  function drawn(p: Progress, slot: string, max: number): string {
+    if (!p.draw[slot]) {
+      const left = story.pool.filter((t) => !Object.values(p.draw).includes(t))
+      p.draw[slot] = left[Math.floor(random() * left.length)]
+    }
+    const all = Object.values(story.sets).filter((s) => s.type === p.draw[slot])
+    const seen = Math.max(0, ...all.filter((s) => finished(p.run, s.id)).map((s) => s.level))
+    const level = Math.min(seen + 1, max)
+    const set = all.find((s) => s.level === level && !finished(p.run, s.id) && !p.run.sets.includes(s.id))
+    if (!set) throw new Error(`no set for ${slot}: ${p.draw[slot]}, level ${level}`)
+    return set.id
+  }
+
+  function enter(p: Progress, id: string) {
+    const { run } = p
     run.state = id
     for (const e of stateOf(run).enter ?? []) {
       if ('mail' in e) deliver(run, { text: e.mail })
-      else if ('assign' in e) run.set = e.assign
+      else if ('oneOf' in e) {
+        const found = e.oneOf.find((o) => !o.when || holds(run, o.when))
+        if (found) deliver(run, { text: found.mail })
+      } else if ('assign' in e) run.sets.push(e.assign)
+      else if ('draw' in e) run.sets.push(drawn(p, e.draw, e.level))
       else if ('train' in e) run.training = { id: e.train, right: 0, missed: false }
       else if ('report' in e) run.reported = true
       else run.ending = e.end
     }
   }
 
-  function settle(run: Run) {
+  function settle(p: Progress) {
+    const { run } = p
     for (let i = 0; i < 20 && !run.ending; i++) {
       const next = stateOf(run).next?.find((n) => holds(run, n.when))
       if (!next) return
-      enter(run, next.to)
+      enter(p, next.to)
     }
     if (!run.ending) throw new Error(`going in circles at ${run.state}`)
   }
 
   const canClockOut = (run: Run) => stateOf(run).clockOut.some((c) => holds(run, c))
 
-  function currentTask(run: Run) {
-    if (!run.set || run.training) return null
-    const { tasks } = story.sets[run.set]
-    const done = picksIn(run, run.set)
-    return done < tasks.length ? { task: tasks[done], done, total: tasks.length } : null
+  /** The next thing to do in each of today's sets. */
+  type Current = { type: 'picture'; set: string; task: SetTask } | { type: 'lights'; set: string; task: FloorText }
+  function currentTasks(run: Run): Current[] {
+    if (run.training) return []
+    return run.sets.flatMap((id): Current[] => {
+      const set = story.sets[id]
+      if (set.type === 'picture') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
+      const task = set.tasks.find((f) => !isDone(f.map, floorOf(run, f.id).off))
+      return task ? [{ type: set.type, set: id, task }] : []
+    })
   }
+  const score = (run: Run, change: number) => { run.quality = Math.max(0, Math.min(100, run.quality + change)) }
 
   function beginDay(p: Progress, day: number) {
     const { run } = p
-    Object.assign(run, { day, clockedOut: false, reported: false, set: null, training: null })
-    enter(run, story.days[day])
-    settle(run)
+    Object.assign(run, { day, clockedOut: false, reported: false, sets: [], training: null })
+    enter(p, story.days[day])
+    settle(p)
     p.mornings = [...p.mornings.slice(0, day - 1), structuredClone(run)]
   }
 
@@ -205,10 +272,10 @@ export function createEngine(story: Story) {
 
   function start(): Progress {
     const run: Run = {
-      day: 1, state: '', clockedOut: false, ending: null, mail: [], sent: [], set: null, picks: [], training: null, surveys: {}, signals: [],
+      day: 1, state: '', clockedOut: false, ending: null, mail: [], sent: [], sets: [], picks: [], floors: {}, training: null, surveys: {}, signals: [],
       addresses: [], quality: 100, closeness: 0, notices: 0, reported: false,
     }
-    const p: Progress = { run, mornings: [] }
+    const p: Progress = { run, mornings: [], draw: {} }
     beginDay(p, 1)
     return p
   }
@@ -242,12 +309,24 @@ export function createEngine(story: Story) {
     } else if (a.type === 'sendMail') {
       send(run, a)
     } else if (a.type === 'pick') {
-      const current = currentTask(run)
-      if (!current || current.task.picture !== a.picture || !Object.hasOwn(current.task.descriptions, a.description)) return
-      run.picks.push({ day: run.day, set: run.set!, picture: a.picture, description: a.description })
+      const current = currentTasks(run).find((t) => t.type === 'picture' && t.task.picture === a.picture)
+      if (current?.type !== 'picture' || !Object.hasOwn(current.task.descriptions, a.description)) return
+      run.picks.push({ day: run.day, set: current.set, picture: a.picture, description: a.description })
       const right = current.task.right.includes(a.description)
       if (right) run.closeness++
-      run.quality = Math.max(0, Math.min(100, run.quality + (right ? story.rules.right : story.rules.wrong)))
+      score(run, right ? story.rules.right : story.rules.wrong)
+    } else if (a.type === 'switch') {
+      const current = currentTasks(run).find((t) => t.type === 'lights' && t.task.id === a.floor)
+      if (current?.type !== 'lights') return
+      const { map, id } = current.task, { off, busy } = floorOf(run, id)
+      if (a.room < 0 || a.room >= map.join('').length || busy.includes(a.room) || darkRooms(map, off).has(a.room)) return
+      if (isBusy(map, a.room)) {
+        run.floors[id] = { off, busy: [...busy, a.room] }
+        score(run, story.rules.startled)
+      } else {
+        run.floors[id] = { off: [...off, a.room], busy }
+        if (isDone(map, run.floors[id].off)) { run.closeness++; score(run, story.rules.right) }
+      }
     } else if (a.type === 'train') {
       if (!run.training || a.number !== run.training.right + 1) return
       const { questions } = story.trainings[run.training.id], q = questions[run.training.right]
@@ -257,23 +336,23 @@ export function createEngine(story: Story) {
       run.training.missed = !right
       if (run.training.right === questions.length) run.training = null
     } else if (a.type === 'survey') {
-      const survey = surveyOf(run)
-      if (!survey || run.surveys[run.set!] || a.answers.length !== survey.questions.length) return
+      const id = run.sets[a.work - 1], survey = id && labeled(run, id) ? story.surveys[id] : undefined
+      if (!survey || run.surveys[id] || a.answers.length !== survey.questions.length) return
       if (!survey.questions.every((q, i) => Object.hasOwn(q.options, a.answers[i]))) return
-      run.surveys[run.set!] = a.answers
+      run.surveys[id] = a.answers
       remember(run, survey.feedback.flatMap((f) => f.from ? [story.people[f.from].address] : []))
     } else if (a.type === 'clockOut') {
       if (canClockOut(run)) run.clockedOut = true
       return
     }
-    settle(run)
+    settle(p)
   }
 
   /** For the characters: their replies raise signals, the story decides what those mean. */
   function signal(p: Progress, name: string): void {
     if (p.run.ending || p.run.clockedOut || p.run.signals.includes(name)) return
     p.run.signals.push(name)
-    settle(p.run)
+    settle(p)
   }
 
   function training(run: Run): View['training'] {
@@ -285,10 +364,40 @@ export function createEngine(story: Story) {
     }
   }
 
+  /** Where people sit stays on the server, except where the player has been. */
+  function floor(run: Run, { id, name, map }: FloorText): Floor {
+    const { off, busy } = floorOf(run, id), dark = darkRooms(map, off), rooms = [...map.join('')]
+    return {
+      id, name, width: map[0].length, people: rooms.filter((r) => r === 'P').length,
+      rooms: rooms.map((_, i) => dark.has(i) ? count(map, i) : busy.includes(i) ? 'busy' : 'lit'),
+    }
+  }
+
+  function work(run: Run): Work[] {
+    const tasks = currentTasks(run)
+    return run.sets.map((id, i): Work => {
+      const set = story.sets[id], now = tasks.find((t) => t.set === id), done = doneIn(run, set)
+      const survey = labeled(run, id) ? story.surveys[id] : undefined, asked = survey && !run.surveys[id]
+      const last = set.type === 'lights' ? set.tasks.filter((f) => isDone(f.map, floorOf(run, f.id).off)).at(-1) : undefined
+      return {
+        number: i + 1, title: TITLES[set.type], done, total: set.tasks.length, finished: finished(run, id),
+        task: now?.type === 'picture' ? {
+          type: 'picture', picture: now.task.picture, alt: story.pictures[now.task.picture],
+          options: Object.entries(now.task.descriptions).map(([id, text]) => ({ id, text })),
+        } : now?.type === 'lights' && set.type === 'lights' ? { type: 'lights', intro: set.intro, floor: floor(run, now.task) } : null,
+        survey: asked ? survey.questions.map(({ id, text, options }) => ({ id, text, options: Object.entries(options).map(([id, text]) => ({ id, text })) })) : null,
+        feedback: survey && !asked ? survey.feedback.map(({ from, text }) => {
+          const person = from ? story.people[from] : null
+          return { from: person?.name ?? null, address: person?.address ?? null, text }
+        }) : null,
+        lastFloor: last ? floor(run, last) : null,
+      }
+    })
+  }
+
   /** Built field by field: nothing reaches the client unless it is named here. */
   function view(employee: string, p: Progress): View {
     const { run } = p
-    const current = currentTask(run), survey = surveyOf(run), asked = survey && !run.surveys[run.set!]
     return {
       employee,
       day: run.day,
@@ -303,25 +412,15 @@ export function createEngine(story: Story) {
       addresses: run.addresses,
       mailsLeft: MAIL_LIMITS.perDay - sentToday(run).length,
       training: training(run),
-      survey: asked ? survey.questions.map(({ id, text, options }) => ({ id, text, options: Object.entries(options).map(([id, text]) => ({ id, text })) })) : null,
-      feedback: survey && !asked ? survey.feedback.map(({ from, text }) => {
-        const person = from ? story.people[from] : null
-        return { from: person?.name ?? null, address: person?.address ?? null, text }
-      }) : null,
-      task: current && {
-        type: 'picture',
-        done: current.done,
-        total: current.total,
-        picture: current.task.picture,
-        alt: story.pictures[current.task.picture],
-        options: Object.entries(current.task.descriptions).map(([id, text]) => ({ id, text })),
-      },
+      work: work(run),
     }
   }
 
   return { start, act, signal, view }
 }
 export type Engine = ReturnType<typeof createEngine>
+
+const TITLES: Record<TaskType, string> = { picture: 'Pictures', lights: 'Lights out' }
 
 const reply = (subject: string) => /^re:/i.test(subject) ? subject : `Re: ${subject}`
 

@@ -4,7 +4,7 @@ import { Counter } from './counter.ts'
 import type { Progress } from './engine.ts'
 
 /** Raise it when the save's shape changes, and teach parseSave the step from the version before. */
-export const SAVE_VERSION = 2
+export const SAVE_VERSION = 3
 
 export type Save = {
   version: number
@@ -14,12 +14,23 @@ export type Save = {
   progress: Progress
 }
 
+type OldRun = { set?: string | null; mail: { file?: string; said?: string[] }[] }
+
 /** Reads a stored save. Older ones are brought up to date here; one that can't be is null. */
 export function parseSave(text: string): Save | null {
   const save = JSON.parse(text) as Save
   if (save.version === 1) { // before players could write mails, and before surveys and trainings
     for (const run of [save.progress.run, ...save.progress.mornings]) Object.assign(run, { sent: [], surveys: {}, training: null })
     save.version = 2
+  }
+  if (save.version === 2) { // before a day could have several sets
+    for (const run of [save.progress.run, ...save.progress.mornings] as unknown as OldRun[]) {
+      Object.assign(run, { sets: run.set ? [run.set] : [], floors: {} })
+      delete run.set
+      for (const m of run.mail) if (m.said) { m.said = m.said.map((id) => `${m.file}:${id}`); delete m.file }
+    }
+    save.progress.draw = {}
+    save.version = 3
   }
   return save.version === SAVE_VERSION ? save : null
 }

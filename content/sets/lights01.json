@@ -1,0 +1,44 @@
+{
+  "id": "lights01",
+  "type": "lights",
+  "level": 1,
+  "intro": "It's late, and the building would like to sleep. Switch off the light in every empty room. Leave it on where somebody is still working.\n\nA dark room tells you how many of the rooms around it have somebody in them, corners included. No number means nobody.",
+  "tasks": [
+    {
+      "id": "f01",
+      "name": "Second floor",
+      "map": [
+        "..o..",
+        ".....",
+        ".P.PP",
+        "P....",
+        "....."
+      ]
+    },
+    {
+      "id": "f02",
+      "name": "Third floor",
+      "map": [
+        "..PP..",
+        "o..P..",
+        ".....P",
+        "P....P",
+        ".....P",
+        "......"
+      ]
+    },
+    {
+      "id": "f03",
+      "name": "Fourth floor",
+      "map": [
+        ".P.P.P",
+        "......",
+        "o.P...",
+        ".....P",
+        "......",
+        ".P...P",
+        "...P.P"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+import { useEffect, useState } from 'react'
+import type { Floor, Work } from '../../shared/types.ts'
+import { Progress, type PageProps } from './App.tsx'
+
+/** Rooms the player wants to leave on. Only a note for themselves, so it stays in this tab. */
+function useMarks(key: string) {
+  const [marks, setMarks] = useState<{ key: string; rooms: number[] }>({ key: '', rooms: [] })
+  useEffect(() => {
+    let rooms: number[] = []
+    try { rooms = JSON.parse(sessionStorage.getItem(key) ?? '[]') } catch { /* start without */ }
+    setMarks({ key, rooms })
+  }, [key])
+  const toggle = (room: number) => setMarks((m) => {
+    const rooms = m.rooms.includes(room) ? m.rooms.filter((r) => r !== room) : [...m.rooms, room]
+    sessionStorage.setItem(key, JSON.stringify(rooms))
+    return { key, rooms }
+  })
+  return [marks.key === key ? marks.rooms : [], toggle] as const
+}
+
+export function Lights({ work, day, act }: { work: Work; day: number; act: PageProps['act'] }) {
+  const { lastFloor } = work, task = work.task?.type === 'lights' ? work.task : null
+  // A floor that was just finished stays on the screen until the player moves on.
+  const [left, setLeft] = useState(lastFloor?.id)
+  const showLast = lastFloor && (lastFloor.id !== left || !task)
+  const floor = showLast ? lastFloor : task!.floor
+  const [marking, setMarking] = useState(false)
+  const [marks, toggle] = useMarks(`marlow-marks:${day}:${floor.id}`)
+  const [busy, setBusy] = useState<number | null>(null)
+  /** How many people were seen before the last press. More now means that one was startled. */
+  const [before, setBefore] = useState<number | null>(null)
+  const found = floor.rooms.filter((r) => r === 'busy').length
+  const startled = before !== null && found > before
+
+  const press = (room: number) => {
+    if (marking) return toggle(room)
+    if (marks.includes(room)) return
+    setBusy(room); setBefore(found)
+    act({ type: 'switch', floor: floor.id, room }).finally(() => setBusy(null))
+  }
+  const say = showLast ? `${floor.name} is dark. ${floor.people} people are still working.`
+    : startled ? 'Somebody was working there. The light is back on.'
+      : marking ? 'Tap a room to mark it. A marked room stays on.' : 'Tap a room to switch its light off.'
+  return (
+    <div className="lights">
+      <div className="head"><h2>{floor.name}</h2><Progress work={work} /></div>
+      {task && !showLast && work.done === 0 && <p className="intro">{task.intro}</p>}
+      <p>People on this floor: <b>{floor.people}</b>. Marked or seen: <b>{marks.filter((r) => floor.rooms[r] === 'lit').length + found}</b></p>
+      <div className="floor well" style={{ gridTemplateColumns: `repeat(${floor.width}, 1fr)`, maxWidth: floor.width * 58 }}>
+        {floor.rooms.map((r, i) => {
+          const marked = r === 'lit' && marks.includes(i)
+          const what = r === 'lit' ? (marked ? 'light on, marked' : 'light on') : r === 'busy' ? 'somebody is working' : `dark, ${r} around it`
+          return (
+            <button key={i} className={`room ${r === 'lit' ? 'lit' : r === 'busy' ? 'lit seen' : 'dark'}`} aria-label={`Room ${i + 1}, ${what}`}
+              disabled={!!showLast || r !== 'lit' || busy !== null} onClick={() => press(i)}>
+              {r === 'busy' || marked || (showLast && r === 'lit') ? <Person faint={r !== 'busy' && !showLast} /> : typeof r === 'number' && r > 0 ? r : ''}
+            </button>
+          )
+        })}
+      </div>
+      <p className="hint" role="status">{say}</p>
+      {!showLast ? (
+        <div className="row">
+          <button aria-pressed={!marking} className={marking ? '' : 'down'} onClick={() => setMarking(false)}>Switch off</button>
+          <button aria-pressed={marking} className={marking ? 'down' : ''} onClick={() => setMarking(true)}>Mark: somebody is here</button>
+        </div>
+      ) : task ? <button className="primary" onClick={() => { setLeft(floor.id); setMarking(false); setBefore(null) }}>Next floor</button>
+        : <><p>Your round is finished. Good night to everybody.</p><p className="row"><a className="button" href="#labeling">Today's work</a><a className="button" href="#inbox">Go to inbox</a></p></>}
+    </div>
+  )
+}
+
+function Person({ faint }: { faint: boolean }) {
+  return (
+    <svg viewBox="0 0 16 16" width="24" height="24" aria-hidden="true" fill={faint ? '#b0a030' : '#000080'} shapeRendering="crispEdges">
+      <path d="M6 2h4v1h1v4h-1v1H6V7H5V3h1zM4 9h8v1h1v5H3v-5h1z" />
+    </svg>
+  )
+}

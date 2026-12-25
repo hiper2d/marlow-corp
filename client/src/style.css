@@ -97,6 +97,17 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .choices button { text-align: left; }
 .choices .picked:disabled { box-shadow: var(--in); color: #000; text-shadow: none; }
 
+.lights { max-width: 640px; }
+.lights .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.lights .head h2 { margin: 0; }
+.intro { white-space: pre-wrap; }
+.floor { display: grid; gap: 3px; padding: 5px; background: #404040; }
+.room { display: grid; place-items: center; min-height: 0; min-width: 0; aspect-ratio: 1; padding: 0; font-size: 20px; font-weight: bold; touch-action: manipulation; }
+.room.lit { background: #ffff80; }
+.room.seen { background: #fff; }
+.room.dark:disabled { background: #101830; box-shadow: none; color: #c0d0ff; text-shadow: none; }
+.down { box-shadow: var(--in); background: #dcdcdc; }
+
 @media (max-width: 700px) {
   .portal { gap: 0; padding: 0; grid-template: "head" auto "foot" auto "page" 1fr "nav" auto / 1fr; }
   .portal header { padding-top: max(3px, env(safe-area-inset-top)); }

@@ -23,5 +23,6 @@ export const story: Story = {
   notices: ['warning1', 'warning2'],
   voices: { 1: { gordon: 'gordon-1', wendy: 'wendy-1', bett: 'bett-1' } },
   // Ten wrong answers in a row cost half the score, and one good set wins most of it back.
-  rules: { right: 2, wrong: -5, mail: 1, noticeBelow: 70, promotedAt: 70 },
+  rules: { right: 2, wrong: -5, mail: 1, startled: -3, noticeBelow: 70, promotedAt: 70 },
+  pool: ['lights'],
 }
