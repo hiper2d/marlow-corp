@@ -1,0 +1,72 @@
+{
+  "id": "person01",
+  "type": "person",
+  "level": 1,
+  "intro": "One of these messages was written by a person who works here. The other one was written by something that would like to. It is still learning.",
+  "tasks": [
+    {
+      "id": "w01",
+      "options": {
+        "a": "Who ate my yogurt. It had my name on it. It had my name on it TWICE.",
+        "b": "I notice that my yogurt is no longer available. I am happy for the yogurt."
+      },
+      "right": "a"
+    },
+    {
+      "id": "w02",
+      "options": {
+        "a": "Dear team, today is a day. Please continue to have it.",
+        "b": "Dear all, the lift is stuck again. Terry is in it. He says he's fine."
+      },
+      "right": "b"
+    },
+    {
+      "id": "w03",
+      "options": {
+        "a": "I can't come in tomorrow, my daughter has a thing with her ear.",
+        "b": "I will be sick tomorrow between nine and five. Then I will be well."
+      },
+      "right": "a"
+    },
+    {
+      "id": "w04",
+      "options": {
+        "a": "Happy birthday! You are now older than before. We are all very proud.",
+        "b": "happy birthday!! theres cake in the small kitchen, be quick, Neil knows about it"
+      },
+      "right": "b"
+    },
+    {
+      "id": "w05",
+      "options": {
+        "a": "Sorry for the late reply. I was late, and then I replied.",
+        "b": "Sorry, only saw this now. Is it still about the chairs?"
+      },
+      "right": "b"
+    },
+    {
+      "id": "w06",
+      "options": {
+        "a": "If anyone finds a gray glove, the left one, I have the right one and it's no use to me.",
+        "b": "I have lost a glove. I still have hands. Please do not worry about the hands."
+      },
+      "right": "a"
+    },
+    {
+      "id": "w07",
+      "options": {
+        "a": "Thank you for asking about my mother. She is a mother, and doing well.",
+        "b": "Mum's home since Friday. She's already complaining about the soup, so that's good."
+      },
+      "right": "b"
+    },
+    {
+      "id": "w08",
+      "options": {
+        "a": "Good morning! I hope that you slept well. It is a lovely, quiet day for a new set, isn't it?",
+        "b": "morning. bird kept me up, I have a face like a dropped pie. dont talk to me till ten"
+      },
+      "right": "b"
+    }
+  ]
+}

@@ -104,9 +104,13 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .letter:not(.open) { background: linear-gradient(to bottom right, transparent 49.4%, #000 49.6%, #000 50.4%, transparent 50.6%) 0 0 / 50% 65% no-repeat, linear-gradient(to bottom left, transparent 49.4%, #000 49.6%, #000 50.4%, transparent 50.6%) 100% 0 / 50% 65% no-repeat, #f4ecd0; }
 .letter.open { align-content: center; background: #fffff4; }
 .letter p { margin: 6px 0 0; font: 18px/1.4 "Courier New", monospace; overflow-wrap: anywhere; }
+.pair { max-width: 900px; }
+.messages { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.messages button { min-height: 160px; padding: 16px; background: #fff; text-align: left; white-space: pre-wrap; }
+.messages .picked:disabled { box-shadow: var(--in); color: #000; text-shadow: none; }
 .lights { max-width: 640px; }
-.lights .head, .sentence .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.lights .head h2, .sentence .head h2 { margin: 0; }
+.lights .head, .sentence .head, .pair .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.lights .head h2, .sentence .head h2, .pair .head h2 { margin: 0; }
 .intro { white-space: pre-wrap; }
 .floor { display: grid; gap: 3px; padding: 5px; background: #404040; }
 .room { display: grid; place-items: center; min-height: 0; min-width: 0; aspect-ratio: 1; padding: 0; font-size: 20px; font-weight: bold; touch-action: manipulation; }
@@ -126,6 +130,8 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
   .page { padding: 14px; }
   .list a { grid-template-columns: 1fr; }
   .question { grid-template-columns: 1fr auto; }
+  .messages { grid-template-columns: 1fr; }
+  .messages button { min-height: 110px; }
   .picture, .choices { grid-column: 1 / -1; }
   .picture { aspect-ratio: 3 / 2; }
 }

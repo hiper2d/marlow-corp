@@ -21,7 +21,10 @@ export type LightsSet = { id: string; type: 'lights'; level: number; intro: stri
 /** `differs` is said when the player surprised it, `same` when the guess was right. */
 export type SentenceText = { id: string; start: string; guess: string; differs: string; same: string }
 export type SentenceSet = { id: string; type: 'sentence'; level: number; intro: string; tasks: SentenceText[] }
-export type TaskSet = PictureSet | LightsSet | SentenceSet
+/** Two messages, in the order they are shown. `right` is the one from a person. */
+export type PairText = { id: string; options: Record<string, string>; right: string }
+export type PersonSet = { id: string; type: 'person'; level: number; intro: string; tasks: PairText[] }
+export type TaskSet = PictureSet | LightsSet | SentenceSet | PersonSet
 export type TaskType = TaskSet['type']
 export type Survey = {
   questions: { id: string; text: string; options: Record<string, string> }[]

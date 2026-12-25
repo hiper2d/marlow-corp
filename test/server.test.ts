@@ -146,7 +146,7 @@ const mail = { type: 'sendMail', key: 'abcdefgh', to: 'boss.b', subject: 'Hi', b
 test('nonsense from the client is refused', async () => {
   const app = restart(), { token } = await newPlayer(app)
   for (const bad of [null, 1, [], {}, { type: 'end' }, { type: 'readMail' }, { type: 'readMail', id: 'x'.repeat(99) },
-    { type: 'pick', picture: 'p' }, { type: 'goBack', day: '1' }, { type: 'goBack', day: 1.5 }, { type: 'survey' }, { type: 'survey', answers: ['a'] }, { type: 'switch', floor: 'f', room: 1.5 }, { type: 'switch', room: 1 }, { type: 'finish', sentence: 'q', ending: ' ' }, { type: 'finish', sentence: 'q', ending: 'x'.repeat(61) }, { type: 'train', number: '1', option: 'a' }, { type: 'survey', work: 1, answers: [1] },
+    { type: 'pick', picture: 'p' }, { type: 'goBack', day: '1' }, { type: 'goBack', day: 1.5 }, { type: 'survey' }, { type: 'survey', answers: ['a'] }, { type: 'switch', floor: 'f', room: 1.5 }, { type: 'switch', room: 1 }, { type: 'choose', pair: 'x' }, { type: 'finish', sentence: 'q', ending: ' ' }, { type: 'finish', sentence: 'q', ending: 'x'.repeat(61) }, { type: 'train', number: '1', option: 'a' }, { type: 'survey', work: 1, answers: [1] },
     { ...mail, to: 'a b' }, { ...mail, to: 'x@example.com' }, { ...mail, to: '' }, { ...mail, to: 'x'.repeat(41) }, { ...mail, body: ' ' },
     { ...mail, body: 'x'.repeat(1501) }, { ...mail, subject: 'x'.repeat(81) }, { ...mail, key: 'x' }, { ...mail, key: 5 }]) {
     assert.equal((await post(app, 'me/action', bad, token)).status, 400, JSON.stringify(bad))
@@ -165,7 +165,7 @@ test('a save from before the mails still loads', () => {
   const engine = createEngine(fixture()), progress = engine.start()
   const old = JSON.parse(JSON.stringify({ version: 1, employee: '123456', password: 'teacup42', tokens: [], progress }))
   delete old.progress.draw
-  for (const run of [old.progress.run, ...old.progress.mornings]) { run.set = 'one'; delete run.sets; delete run.floors; delete run.endings; delete run.sent; delete run.surveys; delete run.training }
+  for (const run of [old.progress.run, ...old.progress.mornings]) { run.set = 'one'; delete run.sets; delete run.floors; delete run.endings; delete run.choices; delete run.sent; delete run.surveys; delete run.training }
   const save = parseSave(JSON.stringify(old))!
   assert.equal(save.version, SAVE_VERSION)
   engine.act(save.progress, mail as Parameters<typeof engine.act>[1])
@@ -180,7 +180,7 @@ test('a save from before several sets a day still loads, with what was said and 
   const old = JSON.parse(JSON.stringify({ version: 2, employee: '123456', password: 'x', tokens: [], progress }))
   delete old.progress.draw
   for (const run of [old.progress.run, ...old.progress.mornings]) {
-    run.set = run.sets[0]; delete run.sets; delete run.floors; delete run.endings
+    run.set = run.sets[0]; delete run.sets; delete run.floors; delete run.endings; delete run.choices
     for (const m of run.mail) if (m.said) { m.file = 'boss1'; m.said = m.said.map((id: string) => id.replace('boss1:', '')) }
   }
   assert.deepEqual(parseSave(JSON.stringify(old))!.progress, progress)

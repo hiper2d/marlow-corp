@@ -52,6 +52,18 @@
 - Bett says she remembers the office photo being taken, "its the other one I dont", and that she knows what she looks like
   from the back. That is the dinner on day 4. Keep that promise.
 
+## Phases 2 and 3 (2026-12-25)
+- Set 2 works the other way round from set 1: the wrong answers make you look. "The footprints of whoever built it" sends you to the snow, and
+  there are none. Better than any line about it. **A wrong answer is the cheapest pointer there is.**
+- The house picture turns the dinner around. There the company saw one too many, here it refuses to see one.
+- The best line of day 2 is the player's own label coming back as "your writing sample". No writing needed, just their pick.
+- Gordon's mail that breaks off in the middle of a sentence, and is still signed. Keep that for him, once.
+- Bett and the cardigan: she isn't scared in a scary way, she put it back on because the empty one bothered her.
+- Martin is the lad before the player. He couldn't spell, and then one day he could. That is what "replaced" looks like, told on day 2, shown on day 4.
+- Talking to every character with ten likely mails (`talk.mjs`, thrown away) found more in a minute than tests do. Worse than any missing
+  answer: "hello" in a question got a greeting back.
+- What a person says today beats what the same person said yesterday on the same subject. Without that Bett answered herself.
+@@STRANGERS@@
 ## Task ideas
 "Who is speaking" and "Lost property" are in (Alex, 2026-12-25). Details worth keeping:
 - Who is speaking: early, a man ordering a pizza, badly. Later some lines fit neither speaker, and the two

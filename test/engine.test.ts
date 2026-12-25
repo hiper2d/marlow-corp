@@ -402,3 +402,14 @@ test('a picture that comes back remembers what was said about it', () => {
     assert.equal(task.options.find((o) => o.id === 'b')!.text, text)
   }
 })
+
+test('two messages: taking the machine for a person costs, and teaches it', () => {
+  const real = createEngine(story), p = real.start()
+  Object.assign(p.run, { sets: ['person01'], training: null, quality: 90 })
+  const task = () => real.view('1', p).work[0].task, choose = (pair: string, option: string) => real.act(p, { type: 'choose', pair, option })
+  assert.doesNotMatch(JSON.stringify(task()), /right/)
+  choose('w02', 'a'); choose('w01', 'c'); choose('w01', 'a'); choose('w01', 'b')
+  assert.deepEqual([p.run.choices, p.run.quality, p.run.closeness], [{ w01: 'a' }, 92, 0])
+  choose('w02', 'a')
+  assert.deepEqual([p.run.quality, p.run.closeness], [87, 1])
+})

@@ -31,6 +31,8 @@ export type LightsTask = { type: 'lights'; intro: string; floor: Floor }
 
 /** The player types the ending. What was guessed is not sent before that. */
 export type SentenceTask = { type: 'sentence'; id: string; intro: string; start: string }
+/** Two messages, one is from a person. */
+export type PersonTask = { type: 'person'; id: string; intro: string; options: { id: string; text: string }[] }
 export type Opened = { id: string; start: string; ending: string; guess: string; same: boolean; said: string }
 
 /** One set of today's work. The player picks the order. */
@@ -42,7 +44,7 @@ export type Work = {
   total: number
   /** Nothing is left to do here, the survey included. */
   finished: boolean
-  task: PictureTask | LightsTask | SentenceTask | null
+  task: PictureTask | LightsTask | SentenceTask | PersonTask | null
   /** Asked once, when everything is labeled. */
   survey: Question[] | null
   /** Shown after the survey. */
@@ -103,6 +105,7 @@ export type Action =
   | { type: 'train'; number: number; option: string }
   /** One option per question, in order. `work` is the set's number today. */
   | { type: 'survey'; work: number; answers: string[] }
+  | { type: 'choose'; pair: string; option: string }
   | { type: 'finish'; sentence: string; ending: string }
   /** Switch off the light in a room. */
   | { type: 'switch'; floor: string; room: number }

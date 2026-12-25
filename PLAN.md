@@ -52,6 +52,32 @@ Reason: the first stranger wanted to return to ask Bett about the picture and to
 6. **Bett before the set.** Done 2026-12-25.
 7. **A stranger plays both days.** See `NOTEBOOK.md`.
 
+## Phase 3: day 3, the pictures come back
+
+Reason: day 2 ends with a promise that something will be corrected. Day 3 has to show that labels do something.
+
+1. **Finish the sentence,** level 1. Done 2026-12-25. The guess is sealed and only leaves the server once the player has typed.
+2. **Set 3,** level 2, with the desk and the hallway that came back. Done 2026-12-25. Wrong picks from day 1 change the words.
+3. **Bett writes first** (the cardigan), also to somebody who never wrote to her. Done 2026-12-25.
+4. **Ruta,** found in the remarks. Done 2026-12-25. She asks the player to pick for her; the answer is saved (`rutaWaits`, `rutaTold`).
+   Helping her can replace the second task of the day. The portal doesn't say so.
+5. **A second stranger,** impatient, plays all three days. See `NOTEBOOK.md`.
+
+## Phase 4: day 4, Bett is lovely today
+
+Reason: the end of the free part (if Alex agrees) and the first real loss. The promise from day 2 is kept: there are six at the dinner.
+Day 4 stays out of `story.days` until all of it works.
+
+1. **Which sounds more like a person?** Level 1, a new type. Two messages, one is real staff mail. One pair is Bett's: the losing one has the parrot.
+2. **Lights out, level 2.** A number changes after the player has seen it. The portal confirms it calmly ("People on this floor: 5"). The
+   rules are in `shared/floor.ts`; the map needs a second state. Must stay solvable, the tests check it.
+3. **Set 4,** level 2, with p23 (five in the office photo) and p24 (six at the dinner, yellow cardigan from behind). Draw both.
+4. **Bett, replaced.** Same address, remembers everything, spells well, doesn't mention the parrot. Nobody says so. Uses what the player told
+   the real one (`signals`, and later her history). The real one turns up as a losing option.
+5. What Ruta was told on day 3 comes back: her bus stop picture. Gordon and Wendy, day 4.
+6. **A third task type for the pool,** so that the draw means something: "Who is speaking?" is written (`content/drafts/speaking01.json`).
+7. A stranger plays four days.
+
 **Waits for Alex: characters on a real model.** `answer()` in `server/engine.ts` is the only door: a model goes
 behind it, the scripted block stays as the backup. Through `@hiper2d/ai-agents`: system prompt, history, command,
 reply plus signals. The player's mail is saved first, the call is repeatable by id and stays outside `store.update`.

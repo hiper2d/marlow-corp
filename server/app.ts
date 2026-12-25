@@ -49,6 +49,8 @@ export function parseAction(x: unknown): Action | null {
       return Number.isSafeInteger(a.number) && short(a.option) ? { type: 'train', number: a.number as number, option: a.option } : null
     case 'survey':
       return Number.isSafeInteger(a.work) && Array.isArray(a.answers) && a.answers.length <= 10 && a.answers.every(short) ? { type: 'survey', work: a.work as number, answers: a.answers } : null
+    case 'choose':
+      return short(a.pair) && short(a.option) ? { type: 'choose', pair: a.pair, option: a.option } : null
     case 'finish': {
       const ending = typeof a.ending === 'string' ? a.ending.replace(/\s+/g, ' ').trim() : ''
       return short(a.sentence) && ending && ending.length <= ENDING_LIMIT ? { type: 'finish', sentence: a.sentence, ending } : null
