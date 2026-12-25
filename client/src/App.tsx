@@ -92,6 +92,7 @@ function Login({ notice, onView }: { notice: string; onView: (v: View) => void }
               <p>Employee number: <b>{slip.employee}</b></p>
               <p>Password: <b>{slip.password}</b></p>
               <p>Keep this somewhere safe. Do not use a password of your own.</p>
+              <button onClick={() => setForm(slip)}>Fill in the form for me</button>
             </div>
           ) : (
             <div className="first-day">

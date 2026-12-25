@@ -20,6 +20,10 @@ network and no keys.
    evening is the earliest anyone can lose the job.
 4. **Picture task.** Done 2026-12-25. Set 1 is playable with the `alt` texts in place of pictures. Quality
    score is in the status bar. Other task types get their own component in `Labeling`.
+4b. **Online.** Done on our side 2026-12-25 (Alex, through Simona). `npm run build` writes `.vercel/output` itself, in
+   Vercel's Build Output format: static files and one function. Saves go to Upstash Redis when its two settings
+   exist, else to files; on Vercel without them the portal says it isn't open yet. Limits, long passwords, own
+   origin only. Never tried on the real Vercel or the real Redis: Alex connects both. Watch the first deploy.
 4a. **Music box.** Next, small (Alex, 2026-12-25). A Python script (standard library only) in `tools/` writes
    an original, slow tune to a sound file; it winds down at the end of the loop. On/off button in the
    taskbar, remembered. Browsers allow sound only after a click, so it starts at login. Works on a phone.
@@ -42,6 +46,7 @@ Saved histories are tests; `test:live` runs the same files on real models (Alex 
 
 ## Rules that keep later doors open
 
+- Every push to `main` goes live: commit only what a stranger may open. Unfinished things stay unreachable.
 - The client is static files and may live on another origin than the server (Capacitor):
   the server address is a setting, login is a token in a header and not a cookie, CORS is set.
 - Nothing tied to one host. The server never acts by itself and keeps nothing important in memory.

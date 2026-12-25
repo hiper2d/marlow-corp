@@ -7,8 +7,9 @@
   },
   "scripts": {
     "dev": "concurrently -k -n server,client \"node server/main.ts\" \"vite client\"",
-    "build": "vite build client",
+    "build": "node tools/build.mjs",
     "play": "node test/play.mjs",
+    "play:built": "npm run build && node test/play.mjs --built",
     "check": "tsc --noEmit && node content/check.mjs && node --test \"test/*.test.ts\""
   },
   "dependencies": {

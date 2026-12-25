@@ -6,13 +6,20 @@ import { after, before, test } from 'node:test'
 import type { Slip, View } from '../shared/types.ts'
 import { createApp, parseAction } from '../server/app.ts'
 import { createEngine } from '../server/engine.ts'
-import { FileStore } from '../server/store.ts'
+import { RedisStore, redisSettings } from '../server/redis.ts'
+import { FileStore, SAVE_VERSION, type Save, type Store } from '../server/store.ts'
+import { WORDS } from '../server/words.ts'
+import { fakeUpstash } from './fakes.ts'
 import { fixture } from './story.fixture.ts'
 
-let dir: string
-before(async () => { dir = await mkdtemp(join(tmpdir(), 'marlow-')) })
-after(() => rm(dir, { recursive: true }))
-const restart = () => createApp(createEngine(fixture()), new FileStore(dir))
+let dir: string, redis: Awaited<ReturnType<typeof fakeUpstash>>
+before(async () => { dir = await mkdtemp(join(tmpdir(), 'marlow-')); redis = await fakeUpstash() })
+after(async () => { redis.close(); await rm(dir, { recursive: true }) })
+const stores: Record<string, () => Store> = {
+  files: () => new FileStore(dir),
+  redis: () => new RedisStore(redis.url, redis.token),
+}
+const restart = (store = stores.files(), visitor = 'me') => createApp(createEngine(fixture()), store, { visitor: () => visitor })
 type App = ReturnType<typeof restart>
 
 const post = (app: App, path: string, body: unknown, token = '') => app.request(`/api/${path}`, {
@@ -26,10 +33,102 @@ async function newPlayer(app: App) {
   return { slip, token }
 }
 
-test('a save and a login survive a restart', async () => {
-  const { token } = await newPlayer(restart())
-  assert.equal((await post(restart(), 'me/action', { type: 'readMail', id: 'm1' }, token)).status, 200)
-  assert.equal((await viewOf(restart(), token)).mail[0].read, true)
+for (const [name, make] of Object.entries(stores)) {
+  test(`${name}: a save and a login survive a restart`, async () => {
+    const { token } = await newPlayer(restart(make()))
+    assert.equal((await post(restart(make()), 'me/action', { type: 'readMail', id: 'm1' }, token)).status, 200)
+    assert.equal((await viewOf(restart(make()), token)).mail[0].read, true)
+  })
+
+  test(`${name}: two servers at once do not lose each other's changes`, async () => {
+    // Files belong to one server. Redis is shared by many.
+    const one = make(), shared = () => name === 'files' ? one : make()
+    const app = restart(shared()), other = restart(shared()), { token } = await newPlayer(app)
+    await Promise.all([
+      post(other, 'me/action', { type: 'readMail', id: 'm1' }, token),
+      post(app, 'me/action', { type: 'pick', picture: 'onep0', description: 'b' }, token),
+      post(app, 'me/action', { type: 'pick', picture: 'onep0', description: 'b' }, token),
+    ])
+    const view = await viewOf(app, token)
+    assert.equal(view.mail[0].read, true)
+    assert.equal(view.task?.done, 1)
+  })
+
+  test(`${name}: a taken number is not given out twice, an old save is unknown`, async () => {
+    const store = make(), save: Save = { version: SAVE_VERSION, employee: '123456', password: 'x', tokens: [], progress: createEngine(fixture()).start() }
+    assert.equal(await store.create(save), true)
+    assert.equal(await store.create({ ...save, password: 'y' }), false)
+    assert.equal((await store.read('123456'))?.password, 'x')
+    await store.update('123456', (s) => { s.version = 0 })
+    assert.equal(await store.read('123456'), null)
+    assert.equal(await store.update('123456', () => 1), null)
+  })
+
+  test(`${name}: counting starts again after a while`, async () => {
+    const store = make()
+    assert.deepEqual([await store.count('k', 0.05), await store.count('k', 0.05), await store.count('other', 9)], [1, 2, 1])
+    await new Promise((r) => setTimeout(r, 80))
+    assert.equal(await store.count('k', 9), 1)
+  })
+}
+
+test('files: no temporary files are left', async () => {
+  assert.ok((await readdir(dir)).every((f) => f.endsWith('.json')))
+})
+
+test('redis: saves expire, a broken database is an error and not an empty save', async () => {
+  const { slip, token } = await newPlayer(restart(stores.redis()))
+  const days = (redis.data.get(`marlow:save:${slip.employee}`)!.until - Date.now()) / 86400000
+  assert.ok(days > 90 && days < 200)
+  await assert.rejects(new RedisStore(redis.url, 'wrong').read(slip.employee))
+  const log = console.error
+  console.error = () => {}
+  const res = await restart(new RedisStore(redis.url, 'wrong')).request('/api/me/view', { headers: { Authorization: `Bearer ${token}` } })
+  console.error = log
+  assert.equal(res.status, 500) // a 401 would make the browser forget the login
+})
+
+test('redis is used only when both settings are there', () => {
+  assert.equal(redisSettings({}), null)
+  assert.equal(redisSettings({ KV_REST_API_URL: 'u' }), null)
+  assert.deepEqual(redisSettings({ KV_REST_API_URL: 'u', KV_REST_API_TOKEN: 't' }), { url: 'u', token: 't' })
+})
+
+test('passwords are long, random and easy to type', async () => {
+  assert.equal(new Set(WORDS).size, 256)
+  assert.ok(WORDS.every((w) => /^[a-z]{3,10}$/.test(w)))
+  const app = restart(), slip = await (await post(app, 'hire', {})).json() as Slip
+  assert.match(slip.password, /^[a-z]+(-[a-z]+){3}$/)
+  assert.equal((await post(app, 'login', { ...slip, password: ` ${slip.password.toUpperCase().replaceAll('-', ' ')} ` })).status, 200)
+})
+
+test('nobody can try passwords or print slips without end', async () => {
+  const store = new FileStore(dir), { slip } = await newPlayer(restart(store, 'owner'))
+  const guess = async (who: string, employee: string) => (await post(restart(store, who), 'login', { employee, password: 'x' })).status
+  for (let i = 0; i < 14; i++) assert.equal(await guess(`g${i}`, slip.employee), 401)
+  assert.equal(await guess('another', slip.employee), 429)
+  for (let i = 0; i < 40; i++) assert.equal(await guess('one', String(200000 + i)), 401)
+  assert.equal(await guess('one', '300000'), 429)
+  for (let i = 0; i < 20; i++) assert.equal((await post(restart(store, 'printer'), 'hire', {})).status, 200)
+  assert.equal((await post(restart(store, 'printer'), 'hire', {})).status, 429)
+  assert.equal((await post(restart(store, 'someone else'), 'hire', {})).status, 200)
+})
+
+test('one visitor cannot flood the portal', async () => {
+  const app = restart()
+  for (let i = 0; i < 300; i++) await app.request('/api/health')
+  assert.equal((await app.request('/api/health')).status, 429)
+})
+
+test('only the own site may use the API', async () => {
+  const from = (Origin: string, origins?: string[]) => createApp(createEngine(fixture()), new FileStore(dir), { origins })
+    .request('/api/hire', { method: 'POST', headers: { Origin, Host: 'portal.example' } })
+  assert.equal((await from('https://portal.example')).status, 200)
+  for (const bad of ['https://evil.example', 'null', 'https://portal.example.evil.example']) assert.equal((await from(bad)).status, 403)
+  const app = await from('capacitor://localhost', ['capacitor://localhost'])
+  assert.equal(app.status, 200)
+  assert.equal(app.headers.get('Access-Control-Allow-Origin'), 'capacitor://localhost')
+  assert.equal((await from('https://evil.example')).headers.get('Access-Control-Allow-Origin'), null)
 })
 
 test('wrong logins are refused, also ones that look like paths', async () => {
@@ -40,19 +139,6 @@ test('wrong logins are refused, also ones that look like paths', async () => {
   for (const token of ['', slip.employee, `${slip.employee}.nope`, '../x.y']) {
     assert.equal((await post(app, 'me/action', { type: 'clockIn' }, token)).status, 401)
   }
-})
-
-test('two requests at once do not lose each other', async () => {
-  const app = restart(), { token } = await newPlayer(app)
-  await Promise.all([
-    post(app, 'me/action', { type: 'readMail', id: 'm1' }, token),
-    post(app, 'me/action', { type: 'pick', picture: 'onep0', description: 'b' }, token),
-    post(app, 'me/action', { type: 'pick', picture: 'onep0', description: 'b' }, token),
-  ])
-  const view = await viewOf(app, token)
-  assert.equal(view.mail[0].read, true)
-  assert.equal(view.task?.done, 1)
-  assert.ok((await readdir(dir)).every((f) => f.endsWith('.json')), 'no temporary files left')
 })
 
 test('nonsense from the client is refused', async () => {

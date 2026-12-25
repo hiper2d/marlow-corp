@@ -1,5 +1,6 @@
 import { mkdir, open, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { Counter } from './counter.ts'
 import type { Progress } from './engine.ts'
 
 /** Raise it when old saves can't be read any more. They are then treated as unknown employees. */
@@ -17,16 +18,21 @@ export interface Store {
   /** False if that employee number is taken. */
   create(save: Save): Promise<boolean>
   read(employee: string): Promise<Save | null>
-  /** Reads, lets `change` edit the save, writes it. One at a time per employee. Keep model calls out of it. */
+  /** Reads, lets `change` edit the save, writes it. `change` may run again on a newer save. Keep model calls out of it. */
   update<T>(employee: string, change: (save: Save) => T): Promise<T | null>
+  /** How often this key was counted, this time included. It is forgotten after `seconds`. */
+  count(key: string, seconds: number): Promise<number>
 }
 
 /** One JSON file per employee. */
 export class FileStore implements Store {
   private readonly dir: string
   private readonly queue = new Map<string, Promise<unknown>>()
+  private readonly counter = new Counter()
 
   constructor(dir: string) { this.dir = dir }
+
+  async count(key: string, seconds: number) { return this.counter.count(key, seconds) }
 
   /** The number comes from the player, so nothing but six digits may become a path. */
   private path(employee: string): string | null {

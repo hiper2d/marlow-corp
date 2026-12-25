@@ -34,7 +34,6 @@ label { display: block; margin-bottom: 12px; }
 .first-day, .slip { margin-top: 20px; }
 .first-day { border-top: 1px solid var(--shade); padding-top: 16px; }
 .slip { background: #ffffe1; border: 1px dashed #000; padding: 14px; }
-.slip p:last-child { margin: 0; }
 
 .mornings { border-top: 1px solid var(--shade); margin-top: 20px; padding-top: 16px; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; }

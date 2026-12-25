@@ -7,3 +7,4 @@ handoffs/
 dist/
 shots/
 data/
+.vercel/

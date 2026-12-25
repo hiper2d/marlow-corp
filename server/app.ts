@@ -1,13 +1,33 @@
 import { randomInt, randomUUID } from 'node:crypto'
-import { Hono } from 'hono'
+import { Hono, type Context } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { cors } from 'hono/cors'
 import type { Action, Slip } from '../shared/types.ts'
+import { Counter } from './counter.ts'
 import type { Engine } from './engine.ts'
 import { SAVE_VERSION, type Store } from './store.ts'
+import { WORDS } from './words.ts'
 
-const WORDS = ['teacup', 'stapler', 'pencil', 'raincoat', 'biscuit', 'lampshade', 'envelope', 'doormat']
 const MAX_LOGINS = 5
+/** How often something may happen, and in how many seconds. */
+const LIMITS = {
+  requests: [300, 60], // per visitor
+  slips: [20, 3600], // per visitor
+  allSlips: [3000, 86400], // everyone together, so nobody can fill the database
+  loginsFrom: [40, 900], // per visitor
+  loginsTo: [15, 900], // per employee number, whoever tries
+} as const
+const SLOW = 'The portal is busy. Please wait a few minutes and try again.'
+
+export type Options = {
+  /** Other sites that may use the API, for a wrapped phone app. The portal's own site always may. */
+  origins?: string[]
+  /** Tells visitors apart, for the limits. */
+  visitor?: (c: Context) => string
+}
+
+/** People type a slip in many ways: capitals, spaces for hyphens. */
+const tidy = (password: unknown) => String(password ?? '').trim().toLowerCase().replace(/[\s-]+/g, '-')
 
 /** Checks what the client sent and keeps only the fields we know. */
 export function parseAction(x: unknown): Action | null {
@@ -24,10 +44,24 @@ export function parseAction(x: unknown): Action | null {
   }
 }
 
-export function createApp(engine: Engine, store: Store) {
+export function createApp(engine: Engine, store: Store, { origins = [], visitor = () => 'local' }: Options = {}) {
   const app = new Hono<{ Variables: { employee: string } }>()
+  const requests = new Counter()
+  const tooMany = async (what: keyof typeof LIMITS, who: string) => await store.count(`${what}:${who}`, LIMITS[what][1]) > LIMITS[what][0]
 
-  app.use('/api/*', cors({ origin: process.env.CLIENT_ORIGIN?.split(',') ?? '*' }))
+  app.use('/api/*', cors({ origin: origins }))
+  app.use('/api/*', async (c, next) => {
+    c.header('Cache-Control', 'no-store')
+    // Counted in memory, so it costs nothing. The limits that matter are counted in the store.
+    if (requests.count(visitor(c), LIMITS.requests[1]) > LIMITS.requests[0]) return c.json({ error: SLOW }, 429)
+    // Browsers always say which site a POST comes from.
+    const origin = c.req.header('Origin')
+    if (origin && !origins.includes(origin)) {
+      const host = c.req.header('X-Forwarded-Host') ?? c.req.header('Host')
+      if (!URL.canParse(origin) || new URL(origin).host !== host) return c.json({ error: 'Please use the portal.' }, 403)
+    }
+    await next()
+  })
   app.use('/api/*', bodyLimit({
     maxSize: 32 * 1024,
     onError: (c) => c.json({ error: 'That is too long for the portal.' }, 413),
@@ -37,9 +71,12 @@ export function createApp(engine: Engine, store: Store) {
     return c.json({ error: 'The portal is having a problem. Please try again.' }, 500)
   })
 
+  app.get('/api/health', (c) => c.json({ ok: true, database: true }))
+
   /** The starting slip. The portal makes up the login so nobody types a real password. */
   app.post('/api/hire', async (c) => {
-    const password = `${WORDS[randomInt(WORDS.length)]}${randomInt(10, 100)}`
+    if (await tooMany('slips', visitor(c)) || await tooMany('allSlips', 'today')) return c.json({ error: SLOW }, 429)
+    const password = Array.from({ length: 4 }, () => WORDS[randomInt(WORDS.length)]).join('-')
     for (;;) {
       const slip: Slip = { employee: String(randomInt(100000, 1000000)), password }
       if (await store.create({ version: SAVE_VERSION, ...slip, tokens: [], progress: engine.start() })) return c.json(slip)
@@ -48,7 +85,8 @@ export function createApp(engine: Engine, store: Store) {
 
   app.post('/api/login', async (c) => {
     const sent = await c.req.json().catch(() => null) as Partial<Slip> | null
-    const employee = String(sent?.employee ?? '').trim(), password = String(sent?.password ?? '').trim().toLowerCase()
+    const employee = String(sent?.employee ?? '').trim(), password = tidy(sent?.password)
+    if (await tooMany('loginsFrom', visitor(c)) || (/^\d{6}$/.test(employee) && await tooMany('loginsTo', employee))) return c.json({ error: SLOW }, 429)
     // The number is part of the token, so a token leads straight to its save.
     const token = `${employee}.${randomUUID()}`
     const ok = await store.update(employee, (save) => {
