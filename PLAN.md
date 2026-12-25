@@ -82,6 +82,8 @@ Reason: after "replaced" comes "gone", and the first trace of a way to stop it. 
 - Martin's address answers. A player who guesses it (his surname has to be findable: Gordon's list, or a header) gets a very polite mail.
 - Pictures level 3 (they know the player's mails), finish the sentence level 2 (a guess taken from the player's own mails), person level 2.
 - Colm writes first and is curious. The no-sharing mail. Perpetua if somebody asks the right thing.
+- **A sign that disagreeing protects something.** The second stranger's main question. Something the player refused to say should still be there.
+- The inbox is a long flat list by day 3: put a mail and its answers together, or start each day with a line.
 - Day 1 sagged between pictures 3 and 7. The dinner is now fourth (2026-12-25). Ask the next stranger if that helped.
 
 **Waits for Alex: characters on a real model.** `answer()` in `server/engine.ts` is the only door: a model goes

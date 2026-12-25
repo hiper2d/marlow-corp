@@ -68,7 +68,10 @@
   are both right". Would come back for Bett and the mails, **not for the pictures**. Bored in day 1 from picture 3 to 7. Lights out: fair, good length.
   Worst miss: asked Bett for the man's name on day 1 and got a stock line. Fixed. The day ended flat, so the portal now says something different each evening.
   Wants to write to Martin. Somebody will answer. That is a scene, and it's free.
-- **Second stranger,** rude and impatient, three days: @@SECOND@@
+- **Second stranger,** rude and impatient, three days: day 3 is the best one. Remembered Gordon's "very smooth wall", the cardigan, and the sample made from their own pick. Skips
+  the slides of the training. Three floors of Lights out are one too many when nothing strange happens. The inbox is a long flat list by day 3.
+  **"Give me a sign that my choices matter."** Didn't know if a wrong answer was a punishment or a mistake. The bus stop on day 4 is a first answer; day 5 needs
+  a bigger one. It also ended the chair sentence with "me", and the guess was "you".
 - Day 4 found by reading, not by tests: the nice Bett fell back on the real Bett's typos. `replaced` in the story now cuts the old voice off.
 - With four days there, always picking the first answer gets you fired after day 3. Reachable for the first time.
 ## Task ideas

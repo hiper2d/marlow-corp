@@ -14,7 +14,7 @@ export function Write({ view, act, answer, to }: { view: View; act: PageProps['a
     try { const old = JSON.parse(sessionStorage.getItem(place)!); if (old) return old } catch { /* start a new one */ }
     return {
       key: newKey(), to: answer ? name(answer.address) : view.addresses.includes(to + DOMAIN) ? to! : '', body: '',
-      subject: answer ? (/^re:/i.test(answer.subject) ? answer.subject : `Re: ${answer.subject}`).slice(0, MAIL_LIMITS.subject) : '',
+      subject: answer ? (/^re:/i.test(answer.subject) ? answer.subject : `Re: ${answer.subject}`).slice(0, MAIL_LIMITS.subject) : to ? 'Your remark' : '',
     }
   })
   const [problem, setProblem] = useState('')
