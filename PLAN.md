@@ -24,7 +24,7 @@ network and no keys.
    Vercel's Build Output format: static files and one function. Saves go to Upstash Redis when its two settings
    exist, else to files; on Vercel without them the portal says it isn't open yet. Limits, long passwords, own
    origin only. Never tried on the real Vercel or the real Redis: Alex connects both. Watch the first deploy.
-4a. **Music box.** Next, small (Alex, 2026-12-25). A Python script (standard library only) in `tools/` writes
+4a. **Music box.** Done 2026-12-25 (`tools/music_box.py`, notes in `client/src/music/tune.json`). A Python script (standard library only) in `tools/` writes
    an original, slow tune to a sound file; it winds down at the end of the loop. On/off button in the
    taskbar, remembered. Browsers allow sound only after a click, so it starts at login. Works on a phone.
    Keep the notes as data, so single notes can be left out later. Tell him how to hear it.

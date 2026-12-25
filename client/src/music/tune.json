@@ -1,0 +1,34 @@
+{
+  "about": "A music box waltz. One line per bar: melody as note@beat, then three accompaniment notes, one per beat. Rendered by tools/music_box.py.",
+  "beat": 0.62,
+  "slowFrom": 16,
+  "slowTo": 2.3,
+  "bars": [
+    ["E6@0 D6@2",           "C5 G5 E5"],
+    ["B5@0 D6@2",           "G4 D5 G5"],
+    ["C6@0 E6@2",           "A4 E5 A5"],
+    ["A5@0",                "F4 C5 F5"],
+    ["A5@0 C6@1 F6@2",      "F4 C5 F5"],
+    ["E6@0 C6@2",           "C5 G5 E5"],
+    ["D6@0 B5@2",           "G4 D5 G5"],
+    ["C6@0",                "C5 E5 G5"],
+
+    ["E6@0 A6@1",           "A4 E5 C6"],
+    ["G6@0 E6@2",           "E4 B4 G5"],
+    ["F6@0 E6@1 C6@2",      "F4 C5 A5"],
+    ["E6@0",                "C5 G5 C6"],
+    ["D6@0 F6@1 A6@2",      "D5 A5 F5"],
+    ["E6@0 C6@2",           "A4 E5 A5"],
+    ["D6@0 F6@2",           "D5 A5 F5"],
+    ["D6@0 B5@1 G5@2",      "G4 D5 F5"],
+
+    ["E6@0 E6@1.5 D6@2",    "C5 G5 E5"],
+    ["B5@0 C6@1.5 D6@2",    "G4 D5 G5"],
+    ["C6@0 E6@2",           "A4 E5 A5"],
+    ["A5@0",                "F4 C5 F5"],
+    ["A5@0 C6@1 F6@2",      "F4 C5 F5"],
+    ["E6@0 C6@2",           "C5 G5 E5"],
+    ["D6@0 B5@2",           "G4 D5 G5"],
+    ["",                    "C5"]
+  ]
+}

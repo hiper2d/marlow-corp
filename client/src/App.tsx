@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Action, Mail, PictureTask, Slip, View } from '../../shared/types.ts'
 import { getView, hasToken, hire, LoggedOut, logIn, logOut, send } from './api.ts'
 import { Icon, type IconName } from './Icon.tsx'
+import { Music } from './Music.tsx'
 
 /** The page lives in the address (#inbox, #inbox/m1), so the phone's back button works. */
 function useRoute(): string[] {
@@ -138,6 +139,7 @@ function Portal({ view, error, act }: PageProps) {
         <span className="well">Employee {view.employee}</span>
         <span className="well">Quality {view.quality}%</span>
         <span className="well">Day {view.day}</span>
+        <Music />
       </footer>
     </div>
   )

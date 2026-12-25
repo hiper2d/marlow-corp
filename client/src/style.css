@@ -43,6 +43,8 @@ label { display: block; margin-bottom: 12px; }
 .portal nav { grid-area: nav; padding: 8px; }
 .portal footer { grid-area: foot; display: flex; justify-content: space-between; }
 .portal footer .well { background: var(--face); padding: 6px 12px; box-shadow: inset 1px 1px var(--shade), inset -1px -1px var(--light); }
+.music { min-height: 0; padding: 6px 12px; line-height: inherit; }
+.music[aria-pressed=true] { box-shadow: var(--in); }
 .page { grid-area: page; padding: 20px; overflow-y: auto; }
 nav a { display: flex; align-items: center; gap: 12px; padding: 10px; color: #000; text-decoration: none; }
 nav a[aria-current] { box-shadow: var(--in); background: #dcdcdc; }
@@ -73,6 +75,9 @@ dd { margin: 0; overflow-wrap: anywhere; }
   .portal header { padding-top: max(3px, env(safe-area-inset-top)); }
   .portal nav { display: flex; padding: 4px 4px max(4px, env(safe-area-inset-bottom)); }
   nav a { flex: 1; flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 14px; }
+  .portal footer .well, .music { padding: 6px 8px; font-size: 14px; }
+  .portal footer .well { display: grid; align-content: center; }
+  .music { min-height: 44px; }
   .page { padding: 14px; }
   .list a { grid-template-columns: 1fr; }
   .question { grid-template-columns: 1fr auto; }
