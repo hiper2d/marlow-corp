@@ -1,6 +1,6 @@
 # Marlow Corp
 
-Draft, waiting for Alex's yes. **Full spoilers below the line.**
+Agreed with Alex, 2026-12-25. **Full spoilers below the line.**
 
 You take a work-from-home job at Marlow Corp, a data labeling company. The whole game is
 its web portal, styled like Windows 95: login, inbox, tasks, employee reviews, staff
