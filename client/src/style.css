@@ -97,9 +97,16 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .choices button { text-align: left; }
 .choices .picked:disabled { box-shadow: var(--in); color: #000; text-shadow: none; }
 
+.sentence { max-width: 640px; }
+.line { font-size: 20px; margin: 0 0 14px; overflow-wrap: anywhere; }
+.line input { font-size: 20px; margin-top: 8px; }
+.letter { position: relative; min-height: 120px; max-width: 420px; margin-bottom: 14px; padding: 14px 18px; background: #f4ecd0; border: 1px solid #000; display: grid; align-content: end; }
+.letter:not(.open) { background: linear-gradient(to bottom right, transparent 49.4%, #000 49.6%, #000 50.4%, transparent 50.6%) 0 0 / 50% 65% no-repeat, linear-gradient(to bottom left, transparent 49.4%, #000 49.6%, #000 50.4%, transparent 50.6%) 100% 0 / 50% 65% no-repeat, #f4ecd0; }
+.letter.open { align-content: center; background: #fffff4; }
+.letter p { margin: 6px 0 0; font: 18px/1.4 "Courier New", monospace; overflow-wrap: anywhere; }
 .lights { max-width: 640px; }
-.lights .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.lights .head h2 { margin: 0; }
+.lights .head, .sentence .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.lights .head h2, .sentence .head h2 { margin: 0; }
 .intro { white-space: pre-wrap; }
 .floor { display: grid; gap: 3px; padding: 5px; background: #404040; }
 .room { display: grid; place-items: center; min-height: 0; min-width: 0; aspect-ratio: 1; padding: 0; font-size: 20px; font-weight: bold; touch-action: manipulation; }

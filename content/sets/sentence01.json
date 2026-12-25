@@ -3,7 +3,6 @@
   "type": "sentence",
   "level": 1,
   "day": 3,
-  "about": "Draft, not loaded. MARLOW seals a guess, the player types the ending, the guess is opened. Points for surprising it. `differs` and `same` are said after opening; `differs` must work for any ending.",
   "intro": "Somebody is learning to finish sentences, and is not good at it yet. It has already written down how you will end each one. Finish the sentence, then open the envelope. You score when it is wrong.",
   "tasks": [
     {

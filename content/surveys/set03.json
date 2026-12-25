@@ -1,0 +1,46 @@
+{
+  "questions": [
+    {
+      "id": "doors",
+      "text": "How many doors were there in the hallway?",
+      "options": {
+        "a": "Three",
+        "b": "Four, the first time",
+        "c": "I'd have to go back and look"
+      }
+    },
+    {
+      "id": "wave",
+      "text": "Did you wave back?",
+      "options": {
+        "a": "No",
+        "b": "I thought about it",
+        "c": "Yes"
+      }
+    },
+    {
+      "id": "true",
+      "text": "Were all of the descriptions true?",
+      "options": {
+        "a": "Yes",
+        "b": "They are now",
+        "c": "I only pick them"
+      }
+    }
+  ],
+  "feedback": [
+    {
+      "text": "There was a door at the end of that hallway. I'm not complaining. I liked it better with the door."
+    },
+    {
+      "from": "ruta",
+      "text": "Is anybody else getting the ones that talk to you? Please write to me if you are. Please write as yourself."
+    },
+    {
+      "text": "The woman at the window is very friendly."
+    },
+    {
+      "text": "I have no remarks. I had some, and they were answered."
+    }
+  ]
+}

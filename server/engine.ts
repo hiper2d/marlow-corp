@@ -11,6 +11,7 @@ export type Condition =
   | { workDone: true } // all of today's sets
   /** Raised by a character's reply. Never the only way out of a state. */
   | { signal: string }
+  | { wroteTo: string } // a person
   | { all: Condition[] }
   | { any: Condition[] }
 
@@ -128,6 +129,7 @@ export function createEngine(story: Story, random: () => number = Math.random) {
     if ('setDone' in c) return finished(run, c.setDone)
     if ('workDone' in c) return run.sets.every((id) => finished(run, id))
     if ('signal' in c) return run.signals.includes(c.signal)
+    if ('wroteTo' in c) return run.sent.some((s) => s.to === story.people[c.wroteTo].address)
     if ('any' in c) return c.any.some((x) => holds(run, x))
     return c.all.every((x) => holds(run, x))
   }

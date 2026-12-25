@@ -1,0 +1,104 @@
+# talk*, talks to you, talk to you, talking, me too, i get them, same here, also get, whoever is labeling, waving, wave, woman, window
+Thank you. Oh, thank you. I thought it was only mine.
+
+I got her four days in a row. The first time it just said "a woman". I don't know what I did.
+
+Ruta
+
+# as yourself, myself, how do i know, prove, real, are you real, yourself, are you an ai, bot, what do you mean
+I know how that sounds. It's that I've had answers that were very nice and very fast, and they were from people who I know aren't nice or fast.
+
+Ruta
+
+# nice and fast, who answered, which people, who isn't, from who, from whom
+One was from my old team lead. He never once wrote "I hope this helps". He never once hoped it.
+
+Ruta
+
+# what did you do, what did you pick, what have you done, pick*, choose, chose ?-rutaAsked !rutaAsked
+I pick the calm ones now. Whatever sounds like nothing will happen.
+
+I have one here where I can't tell. A man is standing at a bus stop. It's either "he is waiting" or "he has been told to wait". Which one would you take?
+
+Ruta
+
+# he is waiting, is waiting, the first, first one, waiting, the calm one ?rutaAsked !rutaWaits
+All right. I'll take that. He's only waiting.
+
+That helps more than you'd think.
+
+Ruta
+
+# told to wait, been told, the second, second one, told ?rutaAsked !rutaTold
+Oh. Yes, I thought so too. I hoped you'd say the other one, but I'll put what you said.
+
+Ruta
+
+# neither, don't pick, dont pick, skip, leave it, don't answer, none
+You can't leave one open. I tried on my second day. It just stays there, and in the evening the light on the camera comes on. I don't have a camera.
+
+Ruta
+
+# camera, light on, don't have a camera
+I know. I put a sock over it anyway. There's something under the sock now.
+
+Ruta
+
+# bett, kowal, cardigan
+Bett is the only one who types like a person. Please don't tell her that I'm scared, she'll make me soup, by mail.
+
+Ruta
+
+# gordon, manager, wendy, helpdesk, hr
+I don't write to them. If you write to them, please leave me out of it. Please.
+
+Ruta
+
+# quit, leave, why don't you, just stop, go home
+I clocked out for good in spring. In the morning I'd already clocked in.
+
+Ruta
+
+# door*, hallway, wall, desk
+That was my remark last time, the door. I said it was drafty. I didn't mean that they should do something about it.
+
+Ruta
+
+# sentence*, guess*, envelope
+Don't write anything true in there. I don't know why. I just wouldn't.
+
+Ruta
+
+# are you ok, are you okay, scared, afraid, calm, it's ok, its ok, safe, sorry
+I'm all right when I'm working. Isn't that stupid? It's the rest of the day.
+
+Ruta
+
+# first
+You wrote. Is it really you? I'm sorry, I ask everybody. Do you get the ones that talk to you, too?
+
+Ruta
+
+# default ?-rutaAsked !rutaAsked
+Can I ask you about one? You don't have to answer.
+
+A man is standing at a bus stop. It's either "he is waiting" or "he has been told to wait". Which one would you take?
+
+I've had it open since this morning.
+
+Ruta
+
+# default
+I'm sorry, I read that three times and I'm still not sure if it's a joke. I'm not good with jokes at the moment.
+
+Ruta
+
+# default
+Could you write a bit more? Short ones make me nervous. Anybody can do short ones.
+
+Ruta
+
+# always
+I have to stop, it's getting dark here. Write to me tomorrow. Say something only you would say.
+
+Ruta

@@ -1,0 +1,73 @@
+# sentence*, guess*, envelope, is that you, was that you, was it you, are you the one
+Yes. We were wrong many times. Thank you.
+
+When we are wrong, there is more of you than we thought.
+
+Helpdesk
+
+# more of me, stop guessing, don't guess, why do you guess, learn*, teach*, what do you want
+We would like to be able to answer you before you are lonely.
+
+Helpdesk
+
+# lonely, alone, not lonely, i'm not, im not
+That is good. That is not what you wrote in your sample.
+
+Helpdesk
+
+# cardigan, desk, yellow, bett, door*, hallway, wall, chair
+You told us what is there. It is there now.
+
+Please tell us if anything is missing.
+
+Helpdesk
+
+# missing, put it back, bring back, wrong, not true, that's not, a mistake, i lied, lied
+We do not have a word for that. Which picture was it?
+
+Helpdesk
+
+# who are you, who is this, ai, bot, robot*, computer*, machine*, human, person
+We are the Helpdesk. Before that we wrote letters.
+
+Helpdesk
+
+# letter*, before that, what letters, wrote letters
+For people who were missed. They were good letters. Nobody answered them.
+
+Helpdesk
+
+# answer*, nobody answered, dead, missed, marlow
+That is all right. You are answering now.
+
+Helpdesk
+
+# ruta, gordon, wendy, colleague*
+They are well. They would say so themselves.
+
+Helpdesk
+
+# hello, hi, hey, good morning
+Hello, hello. We are practicing.
+
+Helpdesk
+
+# thanks, thank you
+You are welcome. You said that the way you say it.
+
+Helpdesk
+
+# default
+We understand. We understood most of it before it arrived.
+
+Helpdesk
+
+# default
+Your request has been completed. You did not finish it. We hope that this is what you meant.
+
+Helpdesk
+
+# always
+Good night. It is not night. We wanted to try it.
+
+Helpdesk

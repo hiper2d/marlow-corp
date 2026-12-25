@@ -3,11 +3,9 @@
   "type": "picture",
   "level": 2,
   "day": 3,
-  "about": "Draft, not loaded. Eight pictures, drawn in tools/clipart.mjs (--later). Level 2: one or two items are wrong, the rest stays calm.",
   "tasks": [
     {
       "picture": "p25",
-      "alt": "Two boys on a wall eating ice cream. The left one's has fallen on the ground.",
       "descriptions": {
         "a": "Two boys eating ice cream.",
         "b": "Two boys. One of them is about to say it wasn't his fault.",
@@ -22,14 +20,24 @@
     },
     {
       "picture": "p21",
-      "alt": "The desk, with the yellow cardigan on the chair.",
-      "descriptions": {},
-      "right": [],
-      "note": "From returns.json."
+      "descriptions": {
+        "a": "The desk of somebody who will be right back.",
+        "b": "The desk of somebody who said they would be right back.",
+        "c": "A desk at home. The rest of the house is being quiet for it.",
+        "d": "Somebody works here. You said so on your first day."
+      },
+      "right": [
+        "d"
+      ],
+      "from": "p04",
+      "echo": {
+        "a": "You said it was an aquarium. We are still looking for the fish.",
+        "c": "A waiting room. Somebody is still waiting.",
+        "d": "The computer is happy in its pot. It has grown."
+      }
     },
     {
       "picture": "p26",
-      "alt": "A barber cutting a man's hair in front of a mirror. The mirror shows both.",
       "descriptions": {
         "a": "A haircut.",
         "b": "A haircut, seen from the mirror.",
@@ -44,7 +52,6 @@
     },
     {
       "picture": "p27",
-      "alt": "A bride and groom outside a church. Somebody at the edge is cut off by the frame.",
       "descriptions": {
         "a": "A wedding.",
         "b": "A wedding. The person on the left was asked to stand closer.",
@@ -59,7 +66,6 @@
     },
     {
       "picture": "p28",
-      "alt": "A swimming pool in autumn, covered with a tarpaulin. Leaves on it.",
       "descriptions": {
         "a": "A swimming pool, closed for the winter.",
         "b": "A swimming pool. It is closed for everybody else.",
@@ -73,14 +79,24 @@
     },
     {
       "picture": "p22",
-      "alt": "The hallway with three doors.",
-      "descriptions": {},
-      "right": [],
-      "note": "From returns.json."
+      "descriptions": {
+        "a": "A hallway with three closed doors.",
+        "b": "A hallway with three closed doors. The knocking is not from these.",
+        "c": "A hallway. The draft has stopped.",
+        "d": "A hallway where nobody can come out by mistake."
+      },
+      "right": [
+        "a"
+      ],
+      "from": "p09",
+      "echo": {
+        "b": "The stairs are behind the wall now. So is the water.",
+        "c": "The door shop. It has sold one.",
+        "d": "The inside of a mailbox. Everything you send comes here."
+      }
     },
     {
       "picture": "p29",
-      "alt": "An old woman at a window, waving. Seen from the street.",
       "descriptions": {
         "a": "A woman waving.",
         "b": "A woman cleaning a window.",
@@ -94,7 +110,6 @@
     },
     {
       "picture": "p30",
-      "alt": "A dinner table after dinner. Five used plates, and a sixth that is clean.",
       "descriptions": {
         "a": "A table after dinner.",
         "b": "A table after dinner. Six people ate here.",

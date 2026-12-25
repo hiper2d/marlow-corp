@@ -4,6 +4,7 @@ import { getView, hasToken, hire, LoggedOut, logIn, logOut, send } from './api.t
 import { Icon, type IconName } from './Icon.tsx'
 import { Lights } from './Lights.tsx'
 import { Music } from './Music.tsx'
+import { Sentence } from './Sentence.tsx'
 import { Feedback, Survey } from './Survey.tsx'
 import { TrainingPage } from './Training.tsx'
 import { Sent, SentPage, Write } from './Write.tsx'
@@ -195,7 +196,8 @@ function Labeling({ view, act, number }: Pick<PageProps, 'view' | 'act'> & { num
   if (work.survey) return <Survey questions={work.survey} work={work.number} act={act} />
   if (work.feedback) return <Feedback comments={work.feedback} more={more} />
   if (work.task?.type === 'picture') return <PictureQuestion key={work.task.picture} work={work} task={work.task} act={act} />
-  // Any task without a survey ends here, also the last floor.
+  if (work.opened || work.task?.type === 'sentence') return <Sentence key={work.number} work={work} act={act} />
+  // The last floor stays on the screen.
   if (work.lastFloor || work.task) return <Lights key={work.number} work={work} day={view.day} act={act} />
   return <WorkList work={view.work} />
 }

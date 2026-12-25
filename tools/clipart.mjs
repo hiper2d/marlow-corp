@@ -1,4 +1,4 @@
-// node tools/clipart.mjs: draws the pictures of sets 1 and 2 as clip art, into client/public/p/.
+// node tools/clipart.mjs: draws the pictures of sets 1 to 3 as clip art, into client/public/p/.
 // They stand in until there are real ones. File names are the picture ids and say nothing.
 import { mkdirSync, writeFileSync } from 'node:fs'
 const out = new URL('../client/public/p/', import.meta.url)
@@ -24,6 +24,7 @@ function bust({ skin = '#f2c9a0', hair = '#6b4020', style = 'short', top = '#306
 }
 const chairBack = (x, y, s = 1) => at(x, y, s, rect(-32, 0, 64, 12, '#8a5a2b') + rect(-32, 0, 9, 90, '#8a5a2b') + rect(23, 0, 9, 90, '#8a5a2b') + rect(-14, 12, 7, 60, '#a06a35') + rect(7, 12, 7, 60, '#a06a35'))
 
+const small = (x, y, s, o) => at(x, y, s, bust(o))
 const scenes = {
   // The dinner. Five people, and the chair in front is empty.
   p01: () => rect(0, 0, 400, 300, '#e8d9b0', NONE) + rect(0, 190, 400, 110, '#b98b5a', NONE)
@@ -144,12 +145,9 @@ const scenes = {
     + `<g opacity=".5">${rect(118, 82, 44, 118, '#806048') + oval(152, 144, 3, 3, '#e8d050') + shape('M238 100 L276 100 L286 136 L228 136 Z', '#ffe890') + rect(254, 136, 6, 64, '#c0a060') + shape('M180 200 V146 Q180 134 200 134 Q220 134 220 146 V200 Z', '#a05050')}</g>` + oval(257, 120, 40, 34, '#ffe890', 'stroke="none" opacity=".2"')
     + line('M200 38 V204 M94 120 H306', 'stroke="#000" stroke-width="9"') + line('M200 38 V204 M94 120 H306', 'stroke="#f0e8d8" stroke-width="5"')
     + shape('M44 14 H104 Q108 130 74 250 H44 Z', '#607850') + shape('M356 14 H296 Q292 130 326 250 H356 Z', '#607850') + line('M62 20 Q66 130 56 246 M82 20 Q84 130 66 246 M338 20 Q334 130 344 246 M318 20 Q316 130 334 246', 'stroke="#485c3c" stroke-width="3"') + line('M30 14 H370', 'stroke="#604020" stroke-width="8"'),
-}
-// Day 3. Not written to the public folder until a player can reach it: node tools/clipart.mjs --later some/folder
-const small = (x, y, s, o) => at(x, y, s, bust(o))
-const later = {
+  // Set 3.
   // The desk again, with a yellow cardigan on the chair. Nothing else may differ from p04.
-  p21: () => scenes.p04() + shape('M166 190 Q204 178 242 190 L250 244 Q246 250 238 246 L234 214 L232 254 Q204 262 176 254 L174 214 L170 246 Q160 250 158 244 Z', '#e8c840') + line('M204 186 V257 M176 200 q-3 8 -2 14 M232 200 q3 8 2 14') + [204, 220, 236].map((y) => oval(210, y, 2.5, 2.5, '#fff')).join(''),
+  p21: () => scenes.p04() + shape('M166 190 Q204 178 242 190 L250 244 Q246 250 238 246 L234 214 L232 254 Q204 262 176 254 L174 214 L170 246 Q160 250 158 244 Z', '#e8c840') + line('M204 186 V257 M176 200 q-3 8 -2 14 M232 200 q3 8 2 14') + [204, 220, 236].map((y) => oval(211, y, 3.5, 3.5, y === 220 ? '#3060d0' : '#fff')).join(''),
   // The hallway again, with a wall where the fourth door was.
   p22: () => scenes.p09().replace(rect(176, 116, 48, 94, '#101010') + shape('M176 116 L212 122 L212 216 L176 210 Z', '#a87040') + oval(205, 168, 3, 4, '#e8d050'), ''),
   p25: () => rect(0, 0, 400, 300, '#a8d8f0', NONE) + oval(330, 50, 24, 24, '#ffe060', NONE) + rect(0, 180, 400, 82, '#c8a890') + line('M0 207 H400 M0 234 H400 M50 180 v27 M130 180 v27 M210 180 v27 M290 180 v27 M370 180 v27 M90 207 v27 M170 207 v27 M250 207 v27 M330 207 v27 M50 234 v28 M130 234 v28 M210 234 v28 M290 234 v28 M370 234 v28', 'stroke="#907058" stroke-width="2"') + rect(0, 262, 400, 38, '#a0a0a0', NONE)
@@ -172,9 +170,8 @@ const later = {
     + shape('M75 172 L325 172 L372 262 L28 262 Z', '#f0ece0') + shape('M28 262 L372 262 L372 276 L28 276 Z', '#c8c4b8') + [[118, 188], [200, 184], [282, 188], [84, 222], [316, 222]].map(([x, y]) => oval(x, y, 19, 6, '#f4f4ff') + shape(`M${x - 9} ${y} q5 -4 9 0 q5 3 8 -1 q-3 5 -9 4 Z`, '#a86030', NONE) + line(`M${x - 13} ${y + 3} L${x + 11} ${y - 4}`, 'stroke="#808080" stroke-width="2.5"')).join('') + oval(200, 244, 21, 7, '#ffffff')
     + oval(200, 220, 50, 11, '#c0c8d0') + line('M176 218 Q200 196 226 216 M186 216 l-3 -11 M197 211 l-1 -11 M209 211 l3 -10 M219 215 l6 -8', 'stroke="#f0e4c8" stroke-width="5" stroke-linecap="round"') + rect(136, 200, 11, 18, '#c0e0f0') + rect(258, 230, 11, 18, '#c0e0f0') + shape('M300 206 q14 -10 26 0 l-6 10 h-16 Z', '#fff') + chairBack(262, 246, 1),
 }
-for (const [id, draw] of Object.entries(process.argv[2] === '--later' ? later : scenes)) {
-  if (process.argv[2] === '--later') { mkdirSync(process.argv[3], { recursive: true }); writeFileSync(`${process.argv[3]}/${id}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">${draw()}</svg>\n`); continue }
+for (const [id, draw] of Object.entries(scenes)) {
   writeFileSync(new URL(`${id}.svg`, out), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">${draw()}</svg>\n`)
 }
 const sheet = Object.keys(scenes).sort().map((id) => `<img src="/p/${id}.svg" width="400" height="300">`).join('')
-if (process.argv[2] && process.argv[2] !== '--later') writeFileSync(process.argv[2], `<body style="margin:0;width:1620px;line-height:0;background:#000">${sheet}</body>`)
+if (process.argv[2]) writeFileSync(process.argv[2], `<body style="margin:0;width:1620px;line-height:0;background:#000">${sheet}</body>`)

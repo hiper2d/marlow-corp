@@ -1,39 +1,5 @@
 [
   {
-    "picture": "p21",
-    "from": "p04",
-    "day": 3,
-    "descriptions": {
-      "a": "The desk of somebody who will be right back.",
-      "b": "The desk of somebody who said they would be right back.",
-      "c": "A desk at home. The rest of the house is being quiet for it.",
-      "d": "Somebody works here. You said so on your first day."
-    },
-    "expected": "d",
-    "echo": {
-      "a": "You said it was an aquarium. We are still looking for the fish.",
-      "c": "A waiting room. Somebody is still waiting.",
-      "d": "The computer is happy in its pot. It has grown."
-    }
-  },
-  {
-    "picture": "p22",
-    "from": "p09",
-    "day": 3,
-    "descriptions": {
-      "a": "A hallway with three closed doors.",
-      "b": "A hallway with three closed doors. The knocking is not from these.",
-      "c": "A hallway. The draft has stopped.",
-      "d": "A hallway where nobody can come out by mistake."
-    },
-    "expected": "a",
-    "echo": {
-      "b": "The stairs are behind the wall now. So is the water.",
-      "c": "The door shop. It has sold one.",
-      "d": "The inside of a mailbox. Everything you send comes here."
-    }
-  },
-  {
     "picture": "p23",
     "from": "p08",
     "day": 4,

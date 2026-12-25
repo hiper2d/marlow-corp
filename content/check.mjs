@@ -38,21 +38,26 @@ for (const f of readdirSync(new URL('sets/', import.meta.url)).sort()) {
     first.set(t.picture, t)
   }
 }
-for (const r of read('returns.json')) {
-  const where = `returns ${r.picture}`, from = first.get(r.from)
-  task(where, r)
-  if (!r.descriptions[r.expected]) bad(where, 'bad "expected"')
-  if (!from) { bad(where, `original ${r.from} is in no set`); continue }
+const echoFits = (where, r) => {
+  const from = first.get(r.from)
+  if (!from) return bad(where, `original ${r.from} is in no set`)
   const wrong = Object.keys(from.descriptions).filter((k) => !from.right.includes(k)).join('')
   if (Object.keys(r.echo).join('') !== wrong) bad(where, `echo needs exactly the wrong picks of ${r.from}: ${wrong}`)
   for (const [k, s] of Object.entries(r.echo)) text(`${where} echo ${k}`, s)
+}
+for (const t of first.values()) if (t.from) echoFits(t.picture, t)
+for (const r of read('returns.json')) {
+  const where = `returns ${r.picture}`
+  task(where, r)
+  if (!r.descriptions[r.expected]) bad(where, 'bad "expected"')
+  echoFits(where, r)
 }
 for (const f of ['mails/', 'answers/', 'surveys/', 'trainings/'].flatMap((d) => readdirSync(new URL(d, import.meta.url)).map((f) => d + f))) {
   if (/[^\x20-\x7e\n]/.test(readFileSync(new URL(f, import.meta.url), 'utf8'))) bad(f, 'use plain ASCII: straight quotes, no em-dash')
 }
 for (const id of Object.keys(pictures)) if (!used.has(id)) bad(id, 'in pictures.json but never used')
 // A set that players can reach should never fall back to words.
-for (const t of ['set01', 'set02'].flatMap((s) => read(`sets/${s}.json`).tasks)) {
+for (const t of ['set01', 'set02', 'set03'].flatMap((s) => read(`sets/${s}.json`).tasks)) {
   try { readFileSync(new URL(`../client/public/p/${t.picture}.svg`, import.meta.url)) } catch { bad(t.picture, 'has no drawing, see tools/clipart.mjs') }
 }
 console.log(problems.length ? problems.join('\n') : `ok, ${used.size} pictures`)

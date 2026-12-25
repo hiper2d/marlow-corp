@@ -4,7 +4,7 @@ import type { Story } from './engine.ts'
 
 export const story: Story = {
   ...loadContent(),
-  days: { 1: 'day1', 2: 'day2' },
+  days: { 1: 'day1', 2: 'day2', 3: 'day3' },
   states: {
     day1: {
       day: 1,
@@ -36,10 +36,32 @@ export const story: Story = {
       clockOut: [{ all: [{ read: 'day2' }, { any: [{ read: 'ticketdinner' }, { read: 'ticketnone' }] }] }],
       blocked: 'You have unread mail.',
     },
+    day3: {
+      day: 3,
+      enter: [{ mail: 'day3' }, { assign: 'set03' }, { assign: 'sentence01' }],
+      next: [{ when: { setDone: 'set03' }, to: 'day3cardigan' }],
+      clockOut: [],
+      blocked: 'Your work for today is not finished.',
+    },
+    day3cardigan: {
+      day: 3,
+      enter: [{ oneOf: [{ when: { wroteTo: 'bett' }, mail: 'cardigan' }, { mail: 'cardigannew' }] }],
+      // The portal doesn't say so, but helping Ruta counts as much as the second task.
+      clockOut: [{ all: [
+        { read: 'day3' }, { any: [{ read: 'cardigan' }, { read: 'cardigannew' }] },
+        { any: [{ setDone: 'sentence01' }, { signal: 'rutaWaits' }, { signal: 'rutaTold' }] },
+      ] }],
+      blocked: 'Your work for today is not finished, or you have unread mail.',
+    },
   },
   notices: ['warning1', 'warning2'],
-  voices: { 1: { gordon: 'gordon-1', wendy: 'wendy-1', bett: 'bett-1' }, 2: { gordon: 'gordon-2', wendy: 'wendy-2', bett: 'bett-2', helpdesk: 'helpdesk-2' } },
+  voices: {
+    1: { gordon: 'gordon-1', wendy: 'wendy-1', bett: 'bett-1' },
+    2: { gordon: 'gordon-2', wendy: 'wendy-2', bett: 'bett-2', helpdesk: 'helpdesk-2' },
+    3: { gordon: 'gordon-3', wendy: 'wendy-3', bett: 'bett-3', helpdesk: 'helpdesk-3', ruta: 'ruta-3' },
+  },
+  // A perfect employee who writes a few mails a day gets to 140 in the second week.
   // Ten wrong answers in a row cost half the score, and one good set wins most of it back.
-  rules: { right: 2, wrong: -5, mail: 1, startled: -3, noticeBelow: 70, promotedAt: 70 },
+  rules: { right: 2, wrong: -5, mail: 1, startled: -3, noticeBelow: 70, promotedAt: 140 },
   pool: ['lights'],
 }

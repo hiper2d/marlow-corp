@@ -36,6 +36,7 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
     const condition = (c: Condition): void => {
       if ('read' in c) assert.ok(s.mails[c.read], `mail ${c.read}`)
       if ('setDone' in c) assert.ok(s.sets[c.setDone], `set ${c.setDone}`)
+      if ('wroteTo' in c) assert.ok(s.people[c.wroteTo])
       if ('all' in c) c.all.forEach(condition)
       if ('any' in c) c.any.forEach(condition)
     }

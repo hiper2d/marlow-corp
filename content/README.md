@@ -10,9 +10,12 @@ may reach a browser. `node content/check.mjs` checks the files.
   Every set has a `type` and a `level` (1 to 4, how wrong the task has become).
 - `sets/lights01.json` - floors for "Lights out": `P` somebody, `.` empty, `o` empty and dark from the start. Make new ones
   with `node tools/floors.mjs width height people hard`; the tests refuse a floor of level 1 or 2 that needs a guess.
-- `returns.json` - pictures that come back changed. All four descriptions fit; `expected` is the one
-  MARLOW wants. `echo` is keyed by a wrong pick from the first time: its text replaces the
-  `expected` one. So the picture needs one edit, and the words still remember what this player said.
+- `sets/sentence01.json` - "Finish the sentence": the `guess` is opened after the player has typed an ending. `differs` must fit
+  any ending.
+- A picture that comes back has `from` (the first picture) and `echo`, keyed by a wrong pick from the first time: its text
+  replaces the right one. All four descriptions fit; `right` is the one MARLOW wants. So the picture needs one edit, and the
+  words still remember what this player said. `returns.json` holds those that are not in a set yet (`expected` is `right`).
+- `drafts/` - written, not loaded.
 
 - `mails/` - mails the story sends. `{wrote:signal}` is what the player wrote when that signal was raised, `{pick:p01}` the
   description they chose for a picture. `answers/` - what a person answers to the player's own mails, one file per person
@@ -32,6 +35,7 @@ may reach a browser. `node content/check.mjs` checks the files.
 - **Set 2.** Fewer jokes. The wrong answers make you look at the picture: a number, footprints, a reflection. p17 is the
   reverse of the dinner: the true answer (three people) counts as wrong. All four of p12 say sisters. p14 knows something a photo
   can't show. p18 has two right answers, so for the first time you choose instead of recognize.
+- **Set 3** (level 2). Most stay calm. One knows the next minute, one talks to whoever is labeling, two came back changed.
 - **Returns.** MARLOW is polite and pleased. It thinks it is doing what you asked. It never
   threatens; it reports. Short sentences, no spooky adjectives. If a line would work on a horror
   poster, cut it.
