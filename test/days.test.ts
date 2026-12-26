@@ -262,3 +262,9 @@ test('day 7: Records and the servers answer the right question, and the story re
   assert.match(ask('4', 'pike.d', 'Where does the backup go?'), /next post/)
   for (const s of ['askedLetter', 'askedBackup']) assert.ok(p.run.signals.includes(s), s)
 })
+
+test('whoever writes so much that MARLOW knows them is told so twice before it is too late', () => {
+  const { e, p } = daySix('a', 'a', 'a'), line = () => e.view('1', p).helper.line?.id, limit = story.rules.promotedAt
+  p.run.heard = story.helper.lines.filter((l) => l.day).map((l) => l.id)
+  for (const [closeness, id] of [[limit * .5, false], [limit * .55, 'known1'], [limit * .8, 'known2']] as const) { p.run.closeness = closeness; assert.equal(line()?.startsWith('known') ? line() : false, id) }
+})

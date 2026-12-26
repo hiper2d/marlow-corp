@@ -749,7 +749,9 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       waiting: run.waiting.length > 0 && tasks.length > 0, bounced: run.mail.some((m) => 'bounce' in m && m.day === run.day), setDone: run.sets.some((id) => finished(run, id)), addresses: run.addresses.length >= 3,
       canLeave: canClockOut(run), notice: run.notices > 0, lights: tasks.some((t) => t.type === 'lights' && !!run.floors[t.task.id]), sentence: seen('sentence'),
       wroteToIt: run.sent.some((s) => /^(assistant|helper|parrot)@/.test(s.to)), neverWrote: !run.sent.length, wrote: run.sent.length > 0, newBett: Object.keys(story.replaced).some((p) => isReplaced(run, p) && run.mail.some((m) => m.read && 'text' in m && story.mails[m.text].from === p)),
-      stuck: run.sets.some((id) => corrected(run, story.sets[id])?.stuck), full: run.sets.some((id) => corrected(run, story.sets[id])?.full), opened: run.signals.includes('opened') && !run.screen, gone: Object.keys(story.gone).some((x) => run.addresses.includes(story.people[x].address) && isGone(run, x)),
+      stuck: run.sets.some((id) => corrected(run, story.sets[id])?.stuck), full: run.sets.some((id) => corrected(run, story.sets[id])?.full), opened: run.signals.includes('opened') && !run.screen,
+      // The only signs there are that writing teaches it.
+      known: run.closeness >= story.rules.promotedAt * .55, nearlyKnown: run.closeness >= story.rules.promotedAt * .8, gone: Object.keys(story.gone).some((x) => run.addresses.includes(story.people[x].address) && isGone(run, x)),
       fell: tasks.some((t) => t.type === 'lights' && floor(run, story.sets[t.set] as LightsSet, t.task).lying !== null),
     }
   }

@@ -13,6 +13,8 @@
     { "id": "home1", "day": 1, "when": "canLeave", "text": "All done! You can clock out now. I'll wait here." },
 
     { "id": "notice", "when": "notice", "text": "It's only a notice! Get most of today's pictures right and there won't be another one." },
+    { "id": "known2", "when": "nearlyKnown", "text": "You don't need to write any more mails! We nearly have enough of you. It's a lovely feeling, being nearly finished." },
+    { "id": "known1", "when": "known", "text": "I guessed how your last mail would end, and I was right! You write so much. It's a great help." },
     { "id": "morning2", "day": 2, "when": "start", "text": "Good morning! You came back! I told everybody that you would." },
     { "id": "lights", "when": "lights", "text": "Are you stuck? Press \"Show me an empty room\" and I'll look for you. I'm good at empty rooms!" },
     { "id": "home2", "day": 2, "when": "canLeave", "text": "That was a lovely day! I liked the part where you worked." },

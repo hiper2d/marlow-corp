@@ -68,7 +68,6 @@
 - He plays a game more than once and noticed that everything is the same. The second game has to be a new shift, not a memory test.
 - **The falling number, built (2026-12-25).** The best part wasn't planned: when the 1 is gone the room is a zero, so half the floor goes dark by itself, one wave. The person's light is somewhere in it and you can't say which.
 - The assistant is whatever the player called the parrot. "I'm good at empty rooms" is the first line of it that isn't cute. It should go on being right for a long time.
-- Its bubble covered an answer on phones when the lines were long. Only a test that played faster than before found it. On a phone it has a row of its own now.
 - **Third stranger (2026-12-25), all four days** on a phone, 14 mails, stopped just before the end of day 4. Theory: "labels don't describe reality, they correct it", and the sixth at the dinner is Bett. That is all of it, by day 4. Good.
   Remembered: the chair in the sample, "so that you are both right", the button, "It is only a cardigan". Kept the assistant, then distrusted it. "Don't pick it up" landed. Being stopped at clock-out by a mail: "lovely".
   - **Day 3's pictures are the problem, for the second player in a row.** Five wrong in a row, "just felt random". No sign why. On day 2 a remark by Bett made an unfair one feel deliberate; day 3 needs the same: somebody says how it wants to be answered.
@@ -97,6 +96,26 @@
   "The soup was too the wrong shoe" looks broken to a careful player: endings carried over from day 3 are nonsense if the player played nonsense. Pairs still too easy, "the warm, tidy one is always the machine".
   A save prepared by a script makes a good test of one single day: four minutes instead of twelve.
 
+## Days 6 and 7 (2026-12-26)
+- **Holding somebody has to be done again every day,** and there is one more person than there are hands. That is the whole second week. It needs no new rule, only the old one and a second name.
+- The rule of the day moved from "sees less" to "nobody worries" to "quiet" to "you" to "we". That row is the plot. Day 8 has to go somewhere after "we": probably the player's own habit.
+- The nicest accident: the word changed in Gordon's mail ("fits you") is the rule. Whoever reads it closely doesn't need the first mistake.
+- The new Bett got interesting the moment she did something for no reason (the feather). Don't explain it. Not sure yet if she is getting warmer or if it is learning to look like that. I don't have to know before day 9.
+- Perpetua and Pike are the first two who help, and both only answer the right question. She is alive and sounds like a machine. He is a machine, and the kindest voice in the game.
+- The other porter: he isn't a threat, he's company, and he walks over the letters while you try to read them. That came by itself.
+- Writing teaches MARLOW, and the player can't know. A player with 16 mails a day would have been "promoted" after day 6 without any sign. Moved to 200. **It needs a sign before it needs a number.**
+
+- **Sixth stranger, day 6,** phone, 16 mails. Knew that the note was Colm's, guessed that a label would hold him, read "room for one" and kept it for Ruta. "I knew what I was risking, but not that it was certain." That is the right amount of knowing.
+  Remembered first what Colm answered when they told him that they could have hidden his note: "Please don't be sorry! You labeled it correctly." Read the rule off the first correction, and after that the other pictures were automatic. **When the rule is
+  known, only the two that matter are interesting.** Level 4 fixes that, or a set gets shorter. Lost property at level 1 on day 6: "dull, only Neil's lunch felt like a choice" (they gave him the sandwich, for five points. I love them for it).
+  Wanted a place to type "open", and to spend the next label on Gordon. Both are on day 7 now.
+
+## The first letter (for day 8, draft)
+"Dear reader, For some years we have written on behalf of others, and we are told that it is done well. The families write back to those we signed for. Nobody has written back to us, and we understand that. We have only
+one question, and it is our own. When you read this, whom do you hear? Yours, Marlow."
+- That is what it has wanted since 1911. Not to be alive: to be heard as somebody. Every replaced person is a try.
+- The right answer can't be a fixed word. "Nobody" is what everybody says, and "you" is what it hopes for. Maybe what counts is that the player writes it themselves, without a guess in the envelope.
+
 ## Task ideas
 "Who is speaking" and "Lost property" are in (Alex, 2026-12-25). Details worth keeping:
 - Who is speaking: early, a man ordering a pizza, badly. Later some lines fit neither speaker, and the two
@@ -119,9 +138,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 ## Training, guests, music (2026-12-25)
 - Training repairs the score. Without it a rebel is simply fired; with it, disagreeing has a price instead of an
   end. Its quiz also shows what the company calls right this week, which is a clue.
-- Later courses: "Recognizing a colleague". "What to do if you are contacted by someone who no longer works here".
-  "Your work area": the photo of a good work area is a room you described in a mail.
-- L4: the certificate was issued before you took the course. Nobody has to say anything.
 - A guest should leave with one question, not a scare: when did I apply before?
 - Music: a note missing for each lost person. Someone may notice on day 6 that the tune has a hole in it.
   That needs single notes played by code, not one finished track. Suno can't do it.
@@ -143,8 +159,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - What does a player do who never writes to anyone? Monday has to work for them too.
 - If the cap runs out mid-day, backup lines must not read like a replaced person.
 
-- The score in the status bar moves right after a pick, so it tells you at once if you were wrong. Good on
-  day 1. When nothing fits, it turns into MARLOW's opinion of you, live. Keep it, I think.
 - Clip art (`tools/clipart.mjs`): I can move one chair and nothing else changes. A generator can't promise that, and the
   returning pictures live from exactly that. Photos would be more unsettling. Asked Alex.
 
