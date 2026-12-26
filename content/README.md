@@ -45,8 +45,8 @@ may reach a browser. `node content/check.mjs` checks the files.
   `worked` (a set is finished today), `did_set01` (its pictures are done), `done_set01` (the survey, too). A later file (`bett-2`) comes first; questions it
   has no words for are answered from the earlier ones. So lines that only make sense on one day need `?day1`.
 - `prompts/` - for the day when a model writes the mails (`server/writer.ts`). `rules.txt` for everybody, one file per person, `-new` for whoever took over the address.
-  The script still decides: the block it finds in `answers/` is what the model has to get across, a block with a signal has to be in the mail word for word, and
-  all blocks up to that day are the examples of the voice. So good blocks stay worth writing. `npm run test:live` lets real models answer.
+  The game still decides: blocks it finds in `answers/` are notes for the model, a block with a signal has to come across in other words, and
+  all blocks up to that day are the examples of the voice. `= he is waiting; told to wait` at the end of a block's first line are words that the player will need: they have to be in the mail. Addresses in a block always are. So good blocks stay worth writing. `npm run test:live` lets real models answer.
 - `surveys/` - by set: the questions asked after it, and what others wrote about it. No `from` means nobody signed.
 - `trainings/` - slides, then questions. One that is only on the list of finished ones (`course` in the story) needs no questions. A wrong answer gets the `hint` and another try.
 

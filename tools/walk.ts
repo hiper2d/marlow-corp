@@ -52,8 +52,9 @@ function mailFor(a: Answer): string {
   return a.kind === 'words' ? words.join(', ') : 'Something about nothing.'
 }
 
-export function walk(plan: Plan, seed: number): Walk {
-  const random = dice(seed), engine: Engine = createEngine(story, random, () => 0), p: Progress = engine.start()
+/** With `hold` the answers would come from a model, and none ever comes. */
+export function walk(plan: Plan, seed: number, hold = 0): Walk {
+  const random = dice(seed), engine: Engine = createEngine(story, random, () => 0, hold), p: Progress = engine.start()
   const states = new Set<string>(), arrows = new Set<string>(), mails = new Set<string>(), signals = new Set<string>(), sets = new Set<string>(), fates = new Set<string>()
   const evenings: Evening[] = [], tried = new Set<string>()
   let seen = 0, n = 0

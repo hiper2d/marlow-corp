@@ -15,7 +15,7 @@ One was from my old team lead. He never once wrote "I hope this helps". He never
 
 Ruta
 
-# what did you do, what did you pick, what have you done, pick*, choose, chose ?-rutaAsked !rutaAsked
+# what did you do, what did you pick, what have you done, pick*, choose, chose ?-rutaAsked !rutaAsked = he is waiting; he has been told to wait
 I pick the calm ones now. Whatever sounds like nothing will happen.
 
 I have one here where I can't tell. A man is standing at a bus stop. It's either "he is waiting" or "he has been told to wait". Which one would you take?
@@ -91,7 +91,7 @@ You wrote. Is it really you? I'm sorry, I ask everybody. Do you get the ones tha
 
 Ruta
 
-# default ?-rutaAsked !rutaAsked
+# default ?-rutaAsked !rutaAsked = he is waiting; he has been told to wait
 Can I ask you about one? You don't have to answer.
 
 A man is standing at a bus stop. It's either "he is waiting" or "he has been told to wait". Which one would you take?

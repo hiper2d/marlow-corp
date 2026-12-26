@@ -3,7 +3,7 @@ export type Slip = { employee: string; password: string }
 
 export type Mail = { id: string; from: string; address: string; subject: string; body: string; read: boolean; /** When it came in. Older saves don't know. */ day?: number; headers?: string; /** What the player had written. */ answers?: string }
 /** `to` is a whole address. */
-export type SentMail = { id: string; to: string; subject: string; body: string; state: 'Not delivered' | 'Delivered' | 'Opened' | 'Answered' }
+export type SentMail = { id: string; to: string; subject: string; body: string; state: 'Not delivered' | 'Delivered' | 'Not opened yet' | 'Opened' | 'Answered' }
 
 export const DOMAIN = '@marlow.corp'
 export const ENDING_LIMIT = 60
@@ -131,6 +131,8 @@ export type View = {
   nextMail: number | null
   /** Somebody is about to write an answer. The client asks for it at api/me/answer. */
   writing: boolean
+  /** Mails whose answer takes much longer than it should. */
+  late: number
   /** The assistant. `shape` is the description the player gave of one picture. */
   helper: { shape: string | null; line: { id: string; text: string; /** Is said even if the player wants it quiet. */ important: boolean } | null }
   /** Today's sets. None can be worked on while there is a training. */

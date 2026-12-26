@@ -17,13 +17,15 @@ const BUILT = process.argv.includes('--built')
 // Days 1 and 2, days 3 to 5, day 6, day 7, day 8 and day 9 are played at the same time. The later parts start from a save that the engine made.
 // --part=3 plays only that part, on ports of its own, so several can run beside each other.
 const PARTS = [1, 2, 3, 4, 5, 6].filter((n) => !process.argv.some((a) => a.startsWith('--part=')) || process.argv.includes(`--part=${n}`))
-const OWN = PARTS.length === 1 ? PARTS[0] * 10 : 0, PORT = (BUILT ? 5192 : 5191) + OWN, API = (BUILT ? 8792 : 8791) + OWN
+// --ai plays with a fake writer in place of the scripted answers (ai-server.ts).
+const AI = process.argv.includes('--ai')
+const OWN = (PARTS.length === 1 ? PARTS[0] * 10 : 0) + (AI ? 100 : 0), PORT = (BUILT ? 5192 : 5191) + OWN, API = (BUILT ? 8792 : 8791) + OWN
 const LIGHTS = JSON.parse(readFileSync(new URL('../content/sets/lights01.json', import.meta.url), 'utf8')).tasks
 const LIGHTS2 = JSON.parse(readFileSync(new URL('../content/sets/lights02.json', import.meta.url), 'utf8')).tasks
 const DATA_DIR = mkdtempSync(join(tmpdir(), 'marlow-play-'))
 const redis = BUILT ? await fakeUpstash() : null
 const env = { ...process.env, DATA_DIR, PORT: String(API), CLIENT_PORT: String(PORT), ...(redis && { KV_REST_API_URL: redis.url, KV_REST_API_TOKEN: redis.token }) }
-const servers = (redis ? [['test/site.mjs']] : [['server/main.ts'], ['node_modules/vite/bin/vite.js', 'client']]).map((args) =>
+const servers = (redis ? [['test/site.mjs']] : [[AI ? 'test/ai-server.ts' : 'server/main.ts'], ['node_modules/vite/bin/vite.js', 'client']]).map((args) =>
   spawn(process.execPath, args, { cwd: new URL('..', import.meta.url).pathname, env, stdio: ['ignore', 'ignore', 'inherit'] }))
 process.on('exit', () => { servers.forEach((s) => s.kill()); rmSync(DATA_DIR, { recursive: true, force: true }) })
 for (const s of servers) s.on('exit', () => { console.error('a server stopped early, is one of the ports taken?'); process.exit(1) })
@@ -285,7 +287,7 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   const still='!document.querySelector(".bubble")&&document.querySelector(".helper.away")'
   await p.click('.center .primary'); await has('Inbox (2)'); await until('!document.querySelector(".bubble")'); await p.click('.face'); await until(still)
   await p.click('.list li:first-child a'); await has('It is only a cardigan'); await has('so easy to read now'); await p.shot(D+n+'-speaks-up.png'); await p.click(`.bubble button:${size==='desk'?'last':'first'}-child`); await until(still); await p.shot(D+n+'-morning4.png'); await p.click('nav a:nth-child(1)'); await has('Day 3'); await p.shot(D+n+'-inbox4.png'); await p.click('.list li:first-child a'); await p.click('a[href^="#write/"]'); await field('textarea','What is your parrot called?'); await p.click('.write .primary'); await has('Sent mail')
-  await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('It has a lovely name!'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(3) a'); await has('I had six out of eight')
+  await until('/\\(answered\\)/.test(document.querySelector(".list li:first-child")?.innerText)'); await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('It has a lovely name!'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(3) a'); await has('I had six out of eight')
   await p.click('nav a:nth-child(2)'); await p.click('.work li:nth-child(2) a')
   for (let i=1;i<=8;i++) { await has(`Pair ${i} of 8`); if(i===8) await p.shot(D+n+'-pair8.png'); await p.click(`.messages button[data-id=${'ababbabb'[i-1]}]`) }
   await has("Today's work"); await has('of 8 people. The others'); await p.shot(D+n+'-pairs-end.png'); await p.click('.work li:nth-child(3) a'); await has('The number is always correct')

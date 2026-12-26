@@ -43,9 +43,12 @@ The player works from home for a data labeling company. The whole game is the co
 
 - The player can write to any address inside the company, 20 mails a day. Unknown addresses bounce. No page lists the people: one finds addresses in mails and remarks, or guesses the pattern.
 - Mails that the story sends are written by hand.
-- **Answers:** the script picks a handwritten answer by the words in the player's mail. If a model is switched on, it writes the mail and gets that answer as the thing to say. If the model fails or takes longer than 45 seconds, the handwritten answer goes out.
-- **The script decides, never the model.** Some answers move the story. Those have to be in the mail word for word.
-- All players together can cost 5 dollars a day. After that the handwritten answers are used.
+- **Answers are written by a model.** The game looks for words in the player's mail and gives the model what the character might say, as notes. The model answers what the player really asked.
+- **The game decides what happens, never the model.** If a mail moves the story, that happens when the player sends it. The model is told what has to come across. Words that the player will need, such as an address, have to be in the answer.
+- **If a model fails,** two others are asked. If they can't either, the mail stays "not opened yet", the inbox says that the mail is slow today, and it is tried again after one minute, then five, then every fifteen. An unanswered mail never blocks the day. It may be answered the next morning, by whoever has the address then.
+- All players together can cost 5 dollars a day. After that, mails wait for the next day.
+- Without a model (no key, or in the tests) the handwritten answers are sent as they are. They are going away: replies only from the AI is the feature in work.
+- Box 1 always sends the same receipt. No model writes for it.
 - Everybody says a thing once. After their last answer of the day they are silent until the next one.
 
 ## The assistant

@@ -63,12 +63,13 @@ function Inside() {
     return () => clearTimeout(timer)
   }, [view, due, act])
 
-  // One mail after the other. Whatever goes wrong here, the scripted answer comes when `due` is over.
+  // One mail after the other. If something goes wrong here, the mail is asked for again when `due` is over.
   const writing = !!view?.writing, asking = useRef(false)
   useEffect(() => {
     if (!writing || asking.current) return
     asking.current = true
-    getAnswer().then(setView, () => {}).finally(() => { asking.current = false })
+    // Free before the new view is there: if the first model failed, the next one is asked right away.
+    getAnswer().then((v) => { asking.current = false; setView(v) }, () => { asking.current = false })
   }, [view, writing])
 
   if (loading) return <main className="center"><p className="panel pad">Connecting to the portal...</p></main>
@@ -195,7 +196,7 @@ function Portal({ view, error, act }: PageProps) {
           : current === 'clock-out' ? <ClockOut view={view} act={act} news={news} />
           : page === 'write' ? <Write key={id} view={view} act={act} to={id} answer={view.mail.find((m) => m.id === id)} />
             : sent ? <SentPage mail={sent} /> : page === 'sent' ? <Sent mail={view.sent} />
-              : open ? <MailPage key={open.id} mail={open} act={act} /> : <Inbox mail={view.mail} />}
+              : open ? <MailPage key={open.id} mail={open} act={act} /> : <Inbox mail={view.mail} late={view.late} />}
       </main>
       <Helper helper={view.helper} day={view.day} act={act} />
       <footer className="panel">
@@ -208,11 +209,12 @@ function Portal({ view, error, act }: PageProps) {
   )
 }
 
-function Inbox({ mail }: { mail: Mail[] }) {
+function Inbox({ mail, late }: { mail: Mail[]; late: number }) {
   return (
     <>
       <h2>Inbox</h2>
       <p className="row"><a className="button" href="#write">Write a mail</a><a className="button" href="#sent">Sent mail</a></p>
+      {late > 0 && <p role="status">The mail is slow today. {late === 1 ? 'One of your mails has' : `${late} of your mails have`} not been opened yet. You don't need to send {late === 1 ? 'it' : 'them'} again.</p>}
       <ul className="well list">
         {[...mail].reverse().map((m, i, all) => (
           <li key={m.id}>

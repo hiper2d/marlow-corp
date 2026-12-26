@@ -29,7 +29,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 4. The engine checks whether the state leads on. Entering a state sends its mails and hands out its tasks.
 5. `engine.view` builds the answer field by field. Nothing reaches the browser unless it is named there.
 
-**A mail, with AI switched on:** the action saves the mail and chooses the handwritten answer, which waits. The client then calls `POST /api/me/answer`. The server hands the mail out once, asks the model outside of the save, and stores the result. If the connection breaks, the handwritten answer arrives by itself.
+**A mail, with AI switched on:** the action saves the mail, moves the story and notes what the character might say. The client then calls `POST /api/me/answer`. The server hands the mail out once, asks the model outside of the save, and stores the result. After a failure the client asks again and gets another model, or a pause. If nobody comes back within 45 seconds, the mail is handed out again.
 
 ## A save
 
@@ -43,6 +43,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `npm run check` | Types, content, all tests, and whether the map is up to date. Vercel runs it before every build |
 | `npm run docs` | Writes `docs/states.html` |
 | `npm run play` | Plays all days in a real browser, on desktop and phone. `node test/play.mjs --part=1` to `6` plays a part |
+| `node test/play.mjs --ai` | The same with a fake writer that fails every third time (`test/ai-server.ts`). Takes `--part`, too |
 | `npm run play:built` | The same with the finished build |
 | `npm run build` | Writes `.vercel/output` |
 | `npm run test:live` | Lets real models answer. Needs keys and costs money |

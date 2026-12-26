@@ -1,4 +1,4 @@
-// A model may write a character's mail. The script has already decided what happens; this only finds the words.
+// A model writes a character's mail. The game has already decided what happens; this only finds the words.
 // Every paid call in the game goes through write(): it counts the cost first and stops at the limits.
 import type { Ask } from './engine.ts'
 import type { Store } from './store.ts'
@@ -24,7 +24,7 @@ const DAY = 24 * 60 * 60, MILLION = 1_000_000
 export type Writer = { band: string[]; write: (employee: string, ask: Ask) => Promise<string | null> }
 
 export function createWriter(models: Models, store: Store, prompts: Record<string, string>, now: () => number = Date.now, perDay = SPENDING.perDay): Writer {
-  /** Null means: use the scripted answer. */
+  /** Null means that this model couldn't. */
   async function write(employee: string, ask: Ask): Promise<string | null> {
     const system = instructions(prompts, ask), messages = conversation(ask)
     // The most this call can cost is taken from the limits before it is made, so calls at the same time can't pass them together.
@@ -49,9 +49,10 @@ export function createWriter(models: Models, store: Store, prompts: Record<strin
 }
 
 export function instructions(prompts: Record<string, string>, ask: Ask): string {
-  const now = ask.exact.length
-    ? `This passage is already written. Put it into your mail word for word, and add only what the player's other questions need:\n\n${ask.exact.join('\n\n')}`
-    : ask.say.length ? `Get this across, in words that answer what the player really wrote:\n\n${ask.say.join('\n\n')}`
+  const notes = ask.say.length && `Notes on what the character might say. They were found by a few words in the player's mail, so they may miss the point. Use only what answers the player, in your own words, and leave out the rest:\n\n${ask.say.join('\n\n')}`
+  const now = ask.moves.length
+    ? [`This mail changes something in the story. Your answer has to make the following clear, in your own words, in the character's voice, and so that it fits what the player wrote:\n\n${ask.moves.join('\n\n')}`, notes].filter(Boolean).join('\n\n')
+    : notes ? notes
       : ask.last ? 'The character has had enough for today. Answer in a sentence or two and say that this was the last mail for today.'
         : 'Nothing special happens in this mail. Answer what the player wrote.'
   return [
@@ -59,6 +60,8 @@ export function instructions(prompts: Record<string, string>, ask: Ask): string 
     `What this character has written or could write, as examples of the voice and of what they know:\n\n${ask.examples.join('\n---\n')}`,
     `It is the player's workday number ${ask.day}. ${ask.met ? 'They have written to each other before.' : "This is the player's first mail to this character."}`,
     now,
+    "First read what the player really asks or says, and answer that. If they ask several things, every one of them gets something.",
+    ...(ask.must.length ? [`The player will need these words, so they have to be in your mail exactly like this: ${ask.must.map((m) => `"${m}"`).join(', ')}`] : []),
   ].join('\n\n')
 }
 
@@ -83,7 +86,7 @@ export function check(raw: string, ask: Ask): string | null {
   if (!text || text.length > 1200 || OUT_OF_CHARACTER.test(text)) return null
   // It may not hand out addresses the player hasn't seen, or links.
   if ((text.match(/[\w.-]+@[\w.-]+/g) ?? []).some((a) => !ask.addresses.includes(a.toLowerCase().replace(/\.$/, ''))) || /https?:|www\./i.test(text)) return null
-  if (!ask.exact.every((e) => flat(text).includes(flat(e)))) return null
+  if (!ask.must.every((e) => flat(text).includes(flat(e)))) return null
   if (!/^[A-Z][A-Za-z ]{0,20}$/.test(text.split('\n').at(-1)!)) text += `\n\n${ask.name}`
   return text
 }

@@ -33,9 +33,9 @@ const run = async (model: string) => {
       try {
         const r = await models.call(model, ask.name, instructions(texts, ask), conversation(ask), MAX_TOKENS), good = check(r.text, ask)
         times.push(performance.now() - start); cost += r.cost ?? 0; if (!good) refused++
-        out.push(`\n> day ${day}, ${to}: ${body}\n${good ?? `[NOT SENT, the script answers] ${r.text}`}`)
-        e.answered(p, ask.key, good)
-      } catch (err) { refused++; out.push(`\n> ${body}\n[FAILED] ${(err as Error).name}`); e.answered(p, ask.key, null) }
+        out.push(`\n> day ${day}, ${to}: ${body}\n${good ?? `[NOT SENT, another model is asked] ${r.text}`}`)
+        e.answered(p, ask, good)
+      } catch (err) { refused++; out.push(`\n> ${body}\n[FAILED] ${(err as Error).name}`); e.answered(p, ask, null) }
     }
   }
   times.sort((a, b) => a - b)

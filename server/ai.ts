@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import type { Store } from './store.ts'
 import { createWriter, type Writer } from './writer.ts'
 
-/** How long the scripted answer waits for the model. */
+/** After this long, whoever is asking a model for an answer is given up on, and the mail is handed out again. Longer than a function on Vercel may run. */
 export const HOLD = 45_000
 
 const root = new URL('../content/prompts/', import.meta.url)

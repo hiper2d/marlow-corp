@@ -5,19 +5,21 @@
  * `needs`: what must be true, or must not be with a minus in front: a signal, or one of the facts in engine.ts.
  * `id` is unique across files and saved with the player.
  */
-export type Answer = { id: string; file: string; kind: 'words' | 'long' | 'first' | 'default' | 'always'; words: RegExp[]; needs: string[]; signals: string[]; body: string }
+export type Answer = { id: string; file: string; kind: 'words' | 'long' | 'first' | 'default' | 'always'; words: RegExp[]; needs: string[]; signals: string[]; /** Words the player needs, so they have to be in the mail whoever writes it. Addresses always are. */ must: string[]; body: string }
 
 const LONG = 80
 /** A greeting longer than this is a question with manners. */
 const GREETING = 40
 
-/** Blocks of "# word, other word* ?needed ?-notwanted !signal" and a text. See content/README.md. */
+/** Blocks of "# word, other word* ?needed ?-notwanted !signal = words that must be said; more words" and a text. See content/README.md. */
 export function parseAnswers(file: string, raw: string): Answer[] {
   const [before, ...blocks] = `\n${raw}`.split('\n# ')
   if (before.trim()) throw new Error(`answers ${file}: text before the first #`)
   const seen = new Set<string>()
   const answers = blocks.map((block, i): Answer => {
-    const [head, ...body] = block.split('\n')
+    const [full, ...body] = block.split('\n'), [head, needed = ''] = full.split(' = ')
+    const must = [...needed.split(';').map((s) => s.trim()).filter(Boolean), ...body.join('\n').match(/[a-z.]+@marlow\.corp/g) ?? []]
+    if (must.some((m) => !body.join('\n').includes(m))) throw new Error(`answers ${file}: "${full}" asks for words that are not in it`)
     const [list] = head.split(/[?!]/).map((s) => s.trim())
     const needs = [...head.matchAll(/\?(-?\w+)/g)].map((m) => m[1]), signals = [...head.matchAll(/!(\w+)/g)].map((m) => m[1])
     const kind = /^long(,|$)/.test(list) ? 'long' : list === 'first' || list === 'default' || list === 'always' ? list : 'words'
@@ -29,7 +31,7 @@ export function parseAnswers(file: string, raw: string): Answer[] {
     seen.add(id)
     const words = kind !== 'words' && kind !== 'long' ? [] : list.split(',').slice(kind === 'long' ? 1 : 0).map((w) =>
       new RegExp(`(?<![\\w'])${w.trim().replace(/[.?+()[\]\\]/g, '\\$&').replace(/\*/g, '\\w*')}(?!\\w)`, 'i'))
-    return { id, file, kind, words, needs, signals, body: body.join('\n').trim() }
+    return { id, file, kind, words, needs, signals, must, body: body.join('\n').trim() }
   })
   if (answers.at(-1)?.kind !== 'always') throw new Error(`answers ${file}: must end with "# always"`)
   return answers
