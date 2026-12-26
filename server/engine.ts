@@ -259,8 +259,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   /** The descriptions of a picture. One that came back remembers what the player said about it. */
   function texts(run: Run, t: SetTask): Record<string, string> {
     const before = t.from && run.picks.find((p) => p.picture === t.from)?.description, echo = before && t.echo?.[before]
-    const other = t.instead && run.picks.some((p) => p.picture === t.instead!.picked && t.instead!.as.includes(p.description))
-    return ownAll(run, other ? t.instead!.descriptions : echo ? { ...t.descriptions, [t.right[0]]: echo } : t.descriptions)
+    const other = t.instead?.find((x) => holds(run, 'held' in x ? { held: x.held } : { picked: x.picked, as: x.as }))
+    return ownAll(run, other ? other.descriptions : echo ? { ...t.descriptions, [t.right[0]]: echo } : t.descriptions)
   }
   /** From day 3 on a wrong label is put right in front of the player, so that they can learn what is wanted. */
   function corrected(run: Run, set: TaskSet): Work['corrected'] {

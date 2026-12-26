@@ -16,9 +16,10 @@ function task(where, t) {
   if (Object.keys(t.descriptions).join('') !== 'abcd') bad(where, 'needs descriptions a, b, c, d')
   if (new Set(Object.values(t.descriptions)).size !== 4) bad(where, 'two descriptions are the same')
   for (const [k, s] of Object.entries(t.descriptions)) text(where + k, s)
-  if (t.instead) {
-    if (Object.keys(t.instead.descriptions).join('') !== 'abcd') bad(where, 'needs a, b, c, d in `instead`')
-    for (const [k, s] of Object.entries(t.instead.descriptions)) text(`${where} instead ${k}`, s)
+  for (const x of t.instead ?? []) {
+    if (!x.held && !(x.picked && x.as)) bad(where, '`instead` needs held, or picked and as')
+    if (Object.keys(x.descriptions).join('') !== 'abcd') bad(where, 'needs a, b, c, d in `instead`')
+    for (const [k, s] of Object.entries(x.descriptions)) text(`${where} instead ${k}`, s)
   }
 }
 for (const f of readdirSync(new URL('sets/', import.meta.url)).sort()) {
@@ -81,7 +82,7 @@ for (const f of ['mails/', 'answers/', 'surveys/', 'trainings/'].flatMap((d) => 
 }
 for (const id of Object.keys(pictures)) if (!used.has(id)) bad(id, 'in pictures.json but never used')
 // A set that players can reach should never fall back to words.
-for (const t of ['set01', 'set02', 'set03', 'set04', 'set05', 'set06'].flatMap((s) => read(`sets/${s}.json`).tasks)) {
+for (const t of ['set01', 'set02', 'set03', 'set04', 'set05', 'set06', 'set07'].flatMap((s) => read(`sets/${s}.json`).tasks)) {
   try { readFileSync(new URL(`../client/public/p/${t.picture}.svg`, import.meta.url)) } catch { bad(t.picture, 'has no drawing, see tools/clipart.mjs') }
 }
 console.log(problems.length ? problems.join('\n') : `ok, ${used.size} pictures`)

@@ -89,19 +89,21 @@
       "stays": [
         "b"
       ],
-      "instead": {
-        "picked": "p38",
-        "as": [
-          "b",
-          "d"
-        ],
-        "descriptions": {
-          "a": "A radio on the stairs. You don't need to count.",
-          "b": "Fourteen steps. Somebody is still sitting on one of them.",
-          "c": "Fifteen steps and a radio.",
-          "d": "A radio that belongs to nobody."
+      "instead": [
+        {
+          "picked": "p38",
+          "as": [
+            "b",
+            "d"
+          ],
+          "descriptions": {
+            "a": "A radio on the stairs. You don't need to count.",
+            "b": "Fourteen steps. Somebody is still sitting on one of them.",
+            "c": "Fifteen steps and a radio.",
+            "d": "A radio that belongs to nobody."
+          }
         }
-      }
+      ]
     },
     {
       "picture": "p52",

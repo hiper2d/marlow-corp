@@ -750,7 +750,7 @@ test('day 6: the portal says why the second label does not hold, and the words f
   const words = (radio: string) => { const { e, p } = daySix(radio, 'a', 'c'); p.run.picks = p.run.picks.filter((x) => x.set !== 'set06' || ['p50', 'p48', 'p46', 'p49', 'p45'].includes(x.picture)); return JSON.stringify(e.view('1', p).work[0].task) }
   assert.match(words('a'), /She has only gone in/); assert.doesNotMatch(words('b'), /She has only gone in/); assert.match(words('b'), /Somebody is still sitting/)
   // The rule nobody says: the wanted line is the only one with the player in it.
-  for (const t of set.tasks) for (const d of [t.descriptions, t.instead?.descriptions ?? t.descriptions]) for (const [k, text] of Object.entries(d)) assert.equal(/\byour?\b/i.test(text), t.right.includes(k), text)
+  for (const t of set.tasks) for (const d of [t.descriptions, ...(t.instead ?? []).map((x) => x.descriptions)]) for (const [k, text] of Object.entries(d)) assert.equal(/\byour?\b/i.test(text), t.right.includes(k), text)
 })
 
 test('day 6: what Colm was told comes back, and a course is on the list that nobody gave out', () => {

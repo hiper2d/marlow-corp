@@ -15,8 +15,8 @@ export type SetTask = {
   echo?: Record<string, string>
   /** Wrong ones that can't be corrected. They cost points like the others. */
   stays?: string[]
-  /** Other words for the same picture if the player said this about an earlier one. The same letters are right, and the same ones stay. */
-  instead?: { picked: string; as: string[]; descriptions: Record<string, string> }
+  /** Other words for the same picture if the player said this about an earlier one, or if that label is held. The first that fits. The same letters are right, and the same ones stay. */
+  instead?: ({ descriptions: Record<string, string> } & ({ picked: string; as: string[] } | { held: string }))[]
 }
 /** `level` is how far the task has gone wrong, 1 to 4. */
 /** `corrects`: after a wrong answer the portal shows what it was changed to. */

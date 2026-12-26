@@ -1,0 +1,140 @@
+{
+  "id": "set07",
+  "type": "picture",
+  "level": 3,
+  "day": 7,
+  "corrects": true,
+  "single": true,
+  "tasks": [
+    {
+      "picture": "p53",
+      "descriptions": {
+        "a": "A mailbox with its flag down.",
+        "b": "A mailbox. Nothing came today.",
+        "c": "A mailbox. We have read everything already.",
+        "d": "A mailbox at number 14."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "Day 2's mailbox. The rule of the day: from \"you\" to \"we\". The wanted line is the only one with MARLOW in it."
+    },
+    {
+      "picture": "p54",
+      "descriptions": {
+        "a": "Six people at dinner, seen from the garden.",
+        "b": "It's cold out there. We have kept a plate warm.",
+        "c": "A house with one lit window.",
+        "d": "Somebody is standing in the flower bed."
+      },
+      "right": [
+        "b"
+      ],
+      "note": "The dinner from day 1, from outside. Whoever holds the camera is the seventh now."
+    },
+    {
+      "picture": "p55",
+      "descriptions": {
+        "a": "A kettle. We have turned it off for him.",
+        "b": "A kettle that boils. He is choosing a mug.",
+        "c": "A kettle that nobody has filled.",
+        "d": "A cold kettle."
+      },
+      "right": [
+        "a"
+      ],
+      "note": "Gordon. Whoever says that it boils keeps him.",
+      "stays": [
+        "b"
+      ]
+    },
+    {
+      "picture": "p57",
+      "descriptions": {
+        "a": "The door in the window is open.",
+        "b": "We came in while somebody was reading.",
+        "c": "A living room at night, seen in a window.",
+        "d": "A chair next to {end:q08|you}."
+      },
+      "right": [
+        "b"
+      ],
+      "note": "Day 2's window. The door in the reflection was closed then."
+    },
+    {
+      "picture": "p58",
+      "descriptions": {
+        "a": "Fourteen lines on a blackboard.",
+        "b": "The lesson is over.",
+        "c": "Somebody has been counting.",
+        "d": "We counted, too. We got fifteen."
+      },
+      "right": [
+        "d"
+      ],
+      "note": "Day 2's classroom."
+    },
+    {
+      "picture": "p56",
+      "descriptions": {
+        "a": "A door. We have a key as well.",
+        "b": "A door with the chain on. Somebody did that from inside.",
+        "c": "A door that doesn't close properly.",
+        "d": "A door. The person who lives here has moved."
+      },
+      "right": [
+        "a"
+      ],
+      "note": "Whoever was held on day 6, or nobody. The second one that can hold, if Gordon's didn't.",
+      "stays": [
+        "b"
+      ],
+      "instead": [
+        {
+          "held": "p46",
+          "descriptions": {
+            "a": "A door. We have a key as well.",
+            "b": "A door with the chain on. His good shoes are behind it.",
+            "c": "A door that doesn't close properly.",
+            "d": "A door. The man who lived here has moved upstairs."
+          }
+        },
+        {
+          "held": "p47",
+          "descriptions": {
+            "a": "A door. We have a key as well.",
+            "b": "A door with the chain on. She put it on herself.",
+            "c": "A door that doesn't close properly.",
+            "d": "A door. The woman who lived here has moved to her sister's."
+          }
+        }
+      ]
+    },
+    {
+      "picture": "p59",
+      "descriptions": {
+        "a": "Four office workers in front of a beige wall.",
+        "b": "There is a lot of wall in this picture.",
+        "c": "The photographer took a step back.",
+        "d": "We are all here."
+      },
+      "right": [
+        "d"
+      ],
+      "note": "The office photo from days 1 and 4. One less again."
+    },
+    {
+      "picture": "p60",
+      "descriptions": {
+        "a": "A computer that is switched off.",
+        "b": "A computer. It waits for one word.",
+        "c": "That one is broken. We don't use it.",
+        "d": "A desk at lunchtime."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "The way out, right before the portal doesn't load."
+    }
+  ]
+}

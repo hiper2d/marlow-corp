@@ -1,4 +1,4 @@
-// node tools/clipart.mjs: draws the pictures of sets 1 to 6 as clip art, into client/public/p/.
+// node tools/clipart.mjs: draws the pictures of sets 1 to 7 as clip art, into client/public/p/.
 // They stand in until there are real ones. File names are the picture ids and say nothing.
 import { mkdirSync, writeFileSync } from 'node:fs'
 const out = new URL('../client/public/p/', import.meta.url)
@@ -82,8 +82,8 @@ const scenes = {
     + shape('M222 92 L258 138 L244 142 L210 100 Z', '#207830') + shape('M174 62 Q172 26 200 26 Q224 26 224 54 Q238 84 222 104 Q204 116 190 102 Q176 88 174 62 Z', '#38a848') + shape('M206 60 Q234 72 226 100 Q206 98 200 78 Z', '#207830')
     + shape('M178 42 Q160 42 164 62 Q172 60 180 58 Z', '#e8a030') + oval(192, 44, 7, 7, '#fff') + oval(190, 44, 3, 3, '#000') + line('M196 106 v7 M208 106 v7'),
   // Second from the right is the one who blinked.
-  p08: (gone = false) => rect(0, 0, 400, 300, '#d8c8a0', NONE) + rect(0, 262, 400, 38, '#8c7c60', NONE) + line('M0 262 H400')
-    + [[92, 1.06, { hair: '#303030', top: '#404858', tie: '#a03030', open: '#fff' }], [164, .98, { hair: '#b06828', style: 'long', top: '#704878' }], [234, 1.1, { skin: '#8c5a3a', hair: '#181010', top: '#506848', tie: '#d0b040', open: '#fff' }]].map(([x, s, o]) => at(x, 112, s, bust({ ...o, len: 150 / s }))).join('')
+  p08: (gone = false, others = []) => rect(0, 0, 400, 300, '#d8c8a0', NONE) + rect(0, 262, 400, 38, '#8c7c60', NONE) + line('M0 262 H400')
+    + [[92, 1.06, { hair: '#303030', top: '#404858', tie: '#a03030', open: '#fff' }], [164, .98, { hair: '#b06828', style: 'long', top: '#704878' }], [234, 1.1, { skin: '#8c5a3a', hair: '#181010', top: '#506848', tie: '#d0b040', open: '#fff' }]].filter(([x]) => !others.includes(x)).map(([x, s, o]) => at(x, 112, s, bust({ ...o, len: 150 / s }))).join('')
     + [[36, 1, { hair: '#989898', style: 'bald', top: '#5878a0', tie: '#303058', open: '#fff' }], [300, 1, { hair: '#805030', style: 'bun', top: '#e8c840', closed: true, open: '#fff' }], [362, 1.02, { skin: '#d8a878', hair: '#402818', style: 'side', top: '#884040', open: '#fff' }]].filter(([x]) => !gone || x !== 300).map(([x, s, o]) => at(x, 146, s, bust({ ...o, len: 170 }))).join(''),
   // Four doors. The one at the end is a little open.
   p09: () => rect(0, 0, 400, 300, '#c8d4c0', NONE) + shape('M0 0 L150 90 L250 90 L400 0 Z', '#e8ece0') + shape('M0 300 L150 210 L250 210 L400 300 Z', '#907868') + rect(150, 90, 100, 120, '#b8c4b0') + line('M0 0 L150 90 M400 0 L250 90 M0 300 L150 210 M400 300 L250 210')
@@ -228,6 +228,20 @@ const scenes = {
   p50: () => scenes.p34().replace('>4</text>', '>6</text>').replace(rect(190, 246, 18, 11, '#fff'), ''),
   p51: () => scenes.p04().replace(rect(48, 178, 72, 98, '#a07038') + line('M48 210 H120 M48 242 H120 M80 194 h10 M80 226 h10'), rect(48, 178, 72, 98, '#a07038') + line('M48 242 H120 M80 226 h10') + rect(48, 178, 72, 32, '#201810') + shape('M42 190 H126 V220 H42 Z', '#b08048') + line('M78 205 h12')),
   p52: () => scenes.p05() + [118, 146, 180, 214, 242].map((x, i) => shape(`M${x} ${100 + (i % 2) * 7} q9 13 0 18 q-9 -5 0 -18 Z`, '#ffd040')).join(''),
+  // Set 7. Most of it was there before, and something has changed.
+  p53: () => scenes.p11().replace(rect(196, 56, 6, 60, '#d02020') + rect(202, 56, 26, 18, '#d02020'), rect(196, 112, 44, 6, '#d02020') + rect(222, 118, 18, 24, '#d02020')),
+  p54: () => rect(0, 0, 400, 300, '#101828', NONE) + rect(40, 20, 320, 210, '#38404c') + rect(0, 226, 400, 74, '#182818', NONE) + shape('M86 214 H314 L372 300 H28 Z', '#50583c', NONE) + rect(80, 50, 240, 150, '#f0e8d8') + rect(92, 62, 216, 126, '#ffd870')
+    + [[118, 126], [158, 118], [200, 116], [242, 118], [282, 126]].map(([x, y]) => oval(x, y, 11, 13, '#403020', NONE) + shape(`M${x - 17} ${y + 40} Q${x - 16} ${y + 14} ${x} ${y + 13} Q${x + 16} ${y + 14} ${x + 17} ${y + 40} Z`, '#403020', NONE)).join('') + rect(100, 154, 200, 10, '#604020', NONE) + oval(200, 150, 20, 8, '#a86030', NONE)
+    + oval(200, 158, 13, 15, '#281c10', NONE) + shape('M176 188 Q178 172 200 171 Q222 172 224 188 Z', '#c8a030', NONE) + line('M200 62 v16', 'stroke="#403020" stroke-width="3"') + shape('M186 90 L200 76 L214 90 Z', '#a04030', NONE) + rect(80, 50, 240, 150, 'none') + rect(72, 200, 256, 12, '#f0e8d8') + [[50, 258], [84, 272], [330, 262], [356, 280]].map(([x, y]) => line(`M${x} ${y + 18} V${y}`, 'stroke="#305030" stroke-width="4"') + oval(x, y, 7, 7, '#b06078')).join(''),
+  p55: () => rect(0, 0, 400, 300, '#d8e0d0', NONE) + line('M0 40 H400 M0 90 H400 M0 140 H400 M50 0 V190 M120 0 V190 M190 0 V190 M260 0 V190 M330 0 V190', 'stroke="#c0ccb8" stroke-width="3"') + rect(0, 200, 400, 100, '#c8a878') + rect(30, 188, 190, 112, '#f0f0f0') + rect(50, 220, 150, 70, '#404858') + rect(46, 178, 158, 12, '#303030')
+    + shape('M76 178 Q68 112 124 104 Q180 112 172 178 Z', '#b8c4d0') + shape('M170 140 L206 116 L212 124 L174 164 Z', '#b8c4d0') + line('M88 112 Q92 66 124 66 Q156 66 160 112', 'stroke="#000" stroke-width="10"') + line('M88 112 Q92 66 124 66 Q156 66 160 112', 'stroke="#604020" stroke-width="5"') + oval(124, 102, 9, 6, '#604020') + line('M214 108 q10 -12 2 -24 q-8 -12 4 -26 M228 112 q12 -10 6 -24 q-6 -12 6 -24', 'stroke="#fff" stroke-width="5" stroke-linecap="round"')
+    + [[250, '#c04040'], [300, '#4070a0'], [350, '#d0b040']].map(([x, c]) => rect(x - 18, 168, 32, 34, c) + line(`M${x + 14} 176 q14 2 0 18`)).join(''),
+  p56: () => rect(0, 0, 400, 300, '#d0c0a0', NONE) + rect(0, 262, 400, 38, '#806848', NONE) + line('M0 262 H400') + rect(118, 18, 164, 246, '#e8e0d0') + rect(130, 30, 140, 234, '#486878') + rect(148, 48, 104, 70, '#587888') + rect(148, 170, 104, 74, '#587888') + oval(200, 84, 6, 6, '#c0b080') + oval(252, 148, 7, 7, '#e0c050') + rect(240, 126, 22, 8, '#c0c0c0') + rect(274, 126, 16, 10, '#c0c0c0')
+    + line('M250 132 Q266 156 282 132', 'stroke="#000" stroke-width="6" stroke-dasharray="1 7" stroke-linecap="round"') + shape('M130 276 H270 L286 292 H114 Z', '#906048') + rect(320, 60, 40, 8, '#604020') + shape('M326 68 Q340 56 354 68 L366 190 H314 Z', '#786858') + line('M340 70 V190'),
+  p57: () => scenes.p20().replace(rect(118, 82, 44, 118, '#806048') + oval(152, 144, 3, 3, '#e8d050'), rect(118, 82, 44, 118, '#fff4c0') + shape('M118 82 L100 90 V208 L118 200 Z', '#806048')),
+  p58: () => scenes.p15().replace(rect(84, 130, 200, 8, '#b08048'), rect(84, 130, 200, 8, '#b08048') + line([0, 1, 2].flatMap((n) => { const x = 100 + n * 60, k = n < 2 ? 5 : 4; return [...Array(k)].map((_, i) => `M${x + i * 9} 62 v40`) }).join(' '), 'stroke="#fff" stroke-width="3" stroke-linecap="round"')),
+  p59: () => scenes.p08(true, [234]),
+  p60: () => scenes.p04().replace(rect(160, 58, 84, 64, '#103850') + line('M168 72 h34 M168 84 h52 M168 96 h22', 'stroke="#80d0a0" stroke-width="3"'), rect(160, 58, 84, 64, '#000') + line('M168 72 h10', 'stroke="#80ff90" stroke-width="4"')),
 }
 for (const [id, draw] of Object.entries(scenes)) {
   writeFileSync(new URL(`${id}.svg`, out), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">${draw()}</svg>\n`)
