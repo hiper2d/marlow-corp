@@ -401,6 +401,7 @@ test('the word: many spellings count, the machine learns it from the second time
   const written = JSON.stringify([story.mails, story.sets, story.surveys, story.trainings, story.helper, Object.values(story.answers).flat().map((a) => a.body), Object.values(prompts())])
   assert.ok(!isWord(written))
   const { e, p } = dayNine('b', 'a', 'b', 'a'), type = (line: string) => { p.run.screen ??= { open: true, lines: [] }; e.act(p, { type: 'type', line }); return e.view('1', p).screen!.lines.at(-1)! }
+  assert.match(type('count'), /except the first one/); p.run.signals.push('answeredLetter'); assert.match(type('count'), /That is new/)
   assert.match(type('key'), /still writing/)
   assert.match(type('arsebasket'), /do not know that word/); assert.ok(!p.run.signals.includes('taughtWord'))
   assert.match(type('arse basket'), /have it now/); assert.ok(p.run.signals.includes('taughtWord'))

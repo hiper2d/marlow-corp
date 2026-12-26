@@ -586,7 +586,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       run.screen = { open: true, lines: [...screen.lines, `> ${line}`, again ? 'Thank you. We have it now.' : 'We do not know that word. Could you write it again, please?'].slice(-40) }
       return signal(p, again ? 'taughtWord' : 'typedWord')
     }
-    const said = machine({ employee: 'YOU', kept: kept(run) }, line)
+    const said = machine({ employee: 'YOU', kept: kept(run), answered: run.signals.includes('answeredLetter') }, line)
     if (said) run.screen = { open: true, lines: [...screen.lines, `> ${line}`, ...said].slice(-40) }
     else delete run.screen
   }
