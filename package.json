@@ -6,7 +6,7 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "concurrently -k -n server,client \"node server/main.ts\" \"vite client\"",
+    "dev": "concurrently -k -n server,client \"node --import ./tools/local.mjs server/main.ts\" \"vite client\"",
     "build": "node tools/build.mjs",
     "play": "node test/play.mjs",
     "play:built": "npm run build && node test/play.mjs --built",

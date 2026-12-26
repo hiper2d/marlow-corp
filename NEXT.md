@@ -31,7 +31,7 @@ The first deploy crashed because the function had no package.json with "type": "
 Run it: `npm run play` (dev) and `npm run play:built` (the folder Vercel gets) play all days on desktop and phone with their own servers. Faster: `node test/play.mjs --part=1` to `6` (days 1-2, 3-5, 6, 7, 8, 9), all at once, each has its own ports,
 and `--built --part=n` after one `npm run build`. The tests are split into files so that they run beside each other, about 7 seconds.
 `MARLOW_AI=on ANTHROPIC_API_KEY=not-a-key npm run play` plays with a model that always fails: everything has to work the same. In tests that name a task or a floor, set `seed: 0`.
-Screenshots are in `shots/`. `npm run dev` is for people: http://localhost:5173. In the sandbox nothing notices file changes, so a running server is always stale.
+Screenshots are in `shots/`. `npm run dev` is for people: http://localhost:5173. On Alex's Mac it turns the AI on by itself (`tools/local.mjs`, Simona); in the sandbox it stays off, and `npm run play` never uses it. In the sandbox nothing notices file changes, so a running server is always stale.
 
 Adding a day: the rule of the day first, then mails, a set, a survey, `answers/<who>-<day>.txt`, lines for the assistant, states and a goodbye in `server/story.ts`. Then write ten likely mails to each
 person and read the answers before anything else. `content/README.md` has the formats.
