@@ -156,18 +156,34 @@ Reason: the old help article makes a promise, and somebody has to be able to kee
 6. **Bett.** The new one keeps a feather, has lied once, and is a bit cold. She is "not closed", like everybody the player can still write to.
 7. **A stranger plays day 7.** See `NOTEBOOK.md`.
 
-## Phase 8: day 8. Next
+## Phase 8: day 8, written down. Built 2026-12-26
 
-Reason: three ways out have been promised now (the letter, the people, the machine), and on day 8 the player has to be able to start on one of them. Until now they have only kept things from getting worse.
+Reason: three ways out have been promised (the letter, the people, the machine), and until day 8 the player has only kept things from getting worse. Nobody has to be kept today: it is busy with the player.
 
-1. **Pictures, level 4: nothing fits.** The player has to pick anyway. What is wanted: the line that this player would have picked, worked out from their own picks (always the quiet one, the funny one, the one that holds?). Say it in
-   the correction: "We thought that you would say this." The first day on which the machine's opinion of the player can be seen.
-2. **The letter.** Whoever asked for it can read it on day 8, once. It asks one question, a plain one. It can be answered from day 9 on. Before that, writing "later" is what all seventeen did.
-3. **The people.** Colm, if he is still there: he writes to everybody whom the player has kept. How many answer depends on what the player did for each of them.
-4. **The machine.** Pike's mailbox (`pike.d`) answers automatically, and its answers get more exact. He is silent until day 8.
-   The white page comes back once for whoever hasn't typed the word on day 7.
-5. **Message pairs** level 3 (`person03`, ready). The last one asks not to be picked. `choices.y08` "b" means that they know where she is.
-6. **A warning before MARLOW wins.** The assistant says it twice since 2026-12-26 (`known`, `nearlyKnown`). Check whether a player understands it.
+1. **Set 8, level 4: nothing fits.** Done. Wanted is the line that this player would take (`guesses`, `habitOf`). After every pick it says what it had written down and what it thinks of them. Taking the same kind of line every time scores,
+   changing every time costs. Each picture is one step closer to the player: bus stop, street, window, front door, hallway, door, back of the head, screen. No line says so; one remark does.
+2. **The letter** comes in the morning to whoever asked for it. It can't be answered before day 9. Perpetua says who heard whom.
+3. **The key** comes to whoever asked about the backup. Locked, usable "on the day when the last set comes". The passphrase is a word that the old Bett said in the kitchen. The parrot says it.
+4. **The people.** After the first set, or the third picture, whoever was kept has the idea to leave a set unanswered: Gordon, Colm or Ruta. If nobody is left, the new Bett has it herself. She says yes if she is asked (`bettIn`).
+5. **How are you.** Whoever asked the Helpdesk that on day 7 (`askedHow`) gets an answer in the morning. Saying that one really wanted to know: `waitedRest`.
+6. **Message pairs** level 3. Done. `y08` "b": she is found and corrected. "a": a mail from Nobody, and she walks about in there.
+7. **The white page** comes back for whoever didn't know the word on day 7.
+8. Voices, assistant, survey. Done, about eight likely mails each.
+9. **A stranger plays day 8.** See `NOTEBOOK.md`.
+
+Still open: a warning before MARLOW wins (`known`, `nearlyKnown`). Check whether a player understands it.
+
+## Phase 9: day 9. Next
+
+Reason: day 8 tells the player three times "tomorrow" or "on the day when the last set comes". Day 9 has to pay the first of these, and leave each way out open for day 10.
+
+1. **Answering the letter.** An action of its own on day 9: Perpetua sends a sheet, the player writes on it (a page, not a mail). What counts can't be a fixed word: written by the player, long enough, not what the sentence game would have
+   guessed (`habit`), and none of the company's lines. It is posted overnight. Whoever writes "later" is number eighteen.
+2. **The passphrase.** Three hints from three people, never the word itself: the parrot, the toaster, the dictionary. The word has to be guessable by somebody whose Bett is gone. Decide the word first, then check every hint against it.
+3. **The people.** Colm, Gordon or Ruta says that the last set comes tomorrow. Who is in: the kept one, Bett (`bettIn`), and whoever walks about in the machine (`choices.y08` "a"). If too few are in, somebody must be won over on day 9.
+4. **Drawn A at level 4.** Lights out: one person on the floor, the player (4b, 2b). The other two types need a level 4 as well. Pictures at level 4 again, but not the same trick: the lines are now things that the player has said.
+5. **Night.** Everything is late today: goodbyes, the light in the pictures, who still answers.
+6. Being promoted has to be possible and has to look like a gift.
 
 Later, from the same ideas: the drawer in the player's desk (Martin, day 5; it is open in a picture on day 6). Lights out level 4 (4b, 2b).
 

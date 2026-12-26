@@ -408,7 +408,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       p.models[voice] = left[Math.floor(random() * left.length)]
     }
     const files = voices(run, person).slice(-2)
-    const known = files.flatMap((f) => story.answers[f]).filter((a) => a.kind !== 'always'), now = Object.values(story.answers).flat().filter((a) => w.mail.said.includes(a.id))
+    // A block that moves the story is no example: a model that likes it would say it when nothing has happened.
+    const known = files.flatMap((f) => story.answers[f]).filter((a) => a.kind !== 'always' && !a.signals.length), now = Object.values(story.answers).flat().filter((a) => w.mail.said.includes(a.id))
     const earlier = run.sent.filter((s) => s.to === sent.to && s.id !== re && Number(s.id.slice(1)) < Number(re.slice(1))).slice(-8)
     // Mails the story sent count as said, too.
     const letters = run.mail.filter((m) => 'text' in m && story.mails[m.text].from === person && !(isNew && (story.replacedWhen?.[person] || m.day! < story.replaced[person]))).slice(-2).map((m) => fill(run, story.mails[(m as { text: string }).text].body))

@@ -92,6 +92,11 @@ test('the passage that moves the story has to be in the mail word for word', () 
   assert.ok(check(`hello\n\n${ask.exact[0].replace(/'/g, '\u2019')}\n\nBett`, ask))
 })
 
+test('a first mail to Wendy about something else: nothing the model gets can thank for a meal', () => {
+  for (const body of ['hello', 'my cat walked over the keyboard', 'do you have pets?', 'Hello, my cat walked over the keyboard this morning, I hope it did not break anything. Do you have pets?']) assert.doesNotMatch(instructions(texts, asked(1, 'aldous.w', body)), /lovely meal/, body)
+  assert.match(asked(1, 'aldous.w', 'My aunt made soup and there was no bread. My uncle came late, as always, and nobody asked him why.').exact.join(), /lovely meal/)
+})
+
 test('a mail is tidied, and one that breaks the game is not sent', () => {
   const ask = asked(1, 'teague.g', 'How is the weather over there?')
   assert.equal(check('Subject: Re: hi\n\nIt\u2019s fine \u2014 *mostly*.', ask), "It's fine, mostly.\n\nGordon")
