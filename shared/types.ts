@@ -116,6 +116,8 @@ export type View = {
   /** False when the story isn't written any further than today. */
   nextDay: boolean
   ending: 'fired' | 'promoted' | 'stopped' | null
+  /** After being promoted: pictures with only one line, the last one for ever. */
+  easy: { picture: string; alt: string; text: string }[]
   quality: number
   /** Days whose morning the player can go back to. */
   mornings: number[]

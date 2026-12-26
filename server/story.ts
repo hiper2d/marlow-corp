@@ -243,6 +243,11 @@ export const story: Story = {
   pace: {},
   kept: ['martin', 'dunstan'],
   scripted: ['box'],
+  // Being promoted. As easy as the first day, always right, and it doesn't stop.
+  easy: [
+    ['p02', 'A dog sleeping on the kitchen floor.'], ['p07', 'A parrot on top of a refrigerator.'], ['p52', 'A birthday cake. Everybody remembered.'], ['p24', 'A family having dinner.'],
+    ['p59', 'Everybody.'], ['p04', 'A desk that nobody needs anymore.'], ['p67', 'Somebody at work.'],
+  ],
   replaced: { bett: 4, colm: 6, gordon: 7 },
   // Not before his own mail has said so.
   replacedWhen: {

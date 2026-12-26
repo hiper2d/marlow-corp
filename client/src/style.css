@@ -212,3 +212,5 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .screen.black { background: #000; color: #80ff90; font-family: "Courier New", monospace; }
 .screen.black button { background: #000; color: #80ff90; border: 1px solid #80ff90; box-shadow: none; font: inherit; }
 .screen .keys { display: flex; gap: 8px; }
+.easy { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.easy p { margin: 0; }

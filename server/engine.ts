@@ -59,6 +59,8 @@ export type Story = Content & {
   notices: [string, string]
   /** People whose letters are in the machine from the beginning. */
   kept?: string[]
+  /** Pictures and their only line, for whoever was promoted. */
+  easy?: [string, string][]
   /** Whoever is never written by a model: what they answer is a rule of the game. */
   scripted?: string[]
   /** Task types that can be drawn. */
@@ -819,6 +821,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       goodbye: run.clockedOut ? story.goodbyes[run.day] ?? '' : '',
       nextDay: story.days[run.day + 1] !== undefined,
       ending: run.ending,
+      easy: run.ending === 'promoted' ? (story.easy ?? []).map(([picture, text]) => ({ picture, alt: story.pictures[picture], text })) : [],
       quality: run.quality,
       mornings: p.mornings.map((m) => m.day),
       clockOutBlocked: canClockOut(run) ? null : stateOf(run).blocked,

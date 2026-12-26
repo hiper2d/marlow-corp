@@ -370,8 +370,20 @@ function ClockedOut({ view, error, act }: PageProps) {
 
 const ENDINGS = {
   fired: ['Employee number not recognized.'],
-  promoted: ['Nothing is needed from you today.', 'Your mail has been answered.'],
+  promoted: ['Congratulations! You have been promoted. Nothing is needed from you anymore.', 'If you would like something to do, here are some pictures. You will be very good at them.'],
   stopped: ['The portal is closed.'],
+}
+
+/** One line for every picture, and it is always right. The last picture stays, however often it is labeled. */
+function Easy({ view }: { view: View }) {
+  const [done, setDone] = useState(0), now = view.easy[Math.min(done, view.easy.length - 1)]
+  return (
+    <div className="easy">
+      <Picture key={now.picture} id={now.picture} alt={now.alt} />
+      <div className="choices"><button onClick={() => setDone(done + 1)}>{now.text}</button></div>
+      <p role="status">{done > 0 && <>Correct. You have labeled {done} {done === 1 ? 'picture' : 'pictures'} today. </>}Quality 100%. We have answered {view.sent.length + 3 + done * 2} mails for you.</p>
+    </div>
+  )
 }
 
 function Ended({ view, error, act, onLeave }: PageProps & { onLeave: () => void }) {
@@ -381,6 +393,7 @@ function Ended({ view, error, act, onLeave }: PageProps & { onLeave: () => void 
         <TitleBar />
         <div className="pad">
           {ENDINGS[view.ending!].map((line) => <p key={line}>{line}</p>)}
+          {view.easy.length > 0 && <Easy view={view} />}
           {error && <p className="error" role="alert">{error}</p>}
           <button className="primary" onClick={onLeave}>Apply again</button>
           <Mornings view={view} act={act} />

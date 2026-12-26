@@ -321,6 +321,9 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   await p.click('.mornings button'); await has('will be lost'); await p.shot(D+n+'7.png'); await p.click('.mornings button'); await has('Inbox (2)')
   await training(); await has('Picture 1 of 10'); say(await p.eval('location.hash+" sideways overflow "+(document.documentElement.scrollWidth-innerWidth)'))
   // No player can be fired on day 1, so write that ending into the save and look at the screen.
+  edit((progress)=>{progress.run.ending='promoted'})
+  await reload(); await has('You have been promoted'); await until('document.querySelector("img.picture")?.naturalWidth>0'); await p.click('.easy .choices button'); await has('Correct. You have labeled 1 picture today.'); await p.shot(D+n+'-promoted.png')
+  for (let i=0;i<8;i++) await p.click('.easy .choices button'); await has('Somebody at work.'); await has('labeled 9 pictures'); await p.shot(D+n+'-promoted2.png'); if(await p.eval('document.documentElement.scrollWidth>innerWidth')) throw new Error(n+' the promotion is too wide')
   edit((progress)=>{progress.run.ending='fired'})
   await reload(); await has('number not recognized'); await p.shot(D+n+'8.png'); await p.click('.primary'); await has('First day?'); await p.click('.exit'); await has('Continue with a starting slip'); await p.click('.outside nav a:last-child'); await has('Nobody is logged in')
   await finish()

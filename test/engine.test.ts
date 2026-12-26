@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { createEngine, drawTasks, layout, type Condition, type Progress, type Story } from '../server/engine.ts'
 import { choose, join, parseAnswers, shortId } from '../server/answers.ts'
@@ -150,6 +150,13 @@ test('actions that make no sense change nothing', () => {
   assert.equal(p.run.picks.length, 1)
 })
 
+test('whoever was promoted gets easy pictures, and nobody else sees them', () => {
+  const e = createEngine(story), p = e.start()
+  assert.deepEqual(e.view('1', p).easy, [])
+  p.run.ending = 'promoted'
+  assert.ok(e.view('1', p).easy.length > 5); assert.ok(e.view('1', p).easy.every((x) => x.alt && x.text && existsSync(new URL(`../client/public/p/${x.picture}.svg`, import.meta.url))))
+})
+
 test('the client is told nothing about later or about the hidden number', () => {
   const p = engine.start()
   workDay(engine, p, right)
@@ -157,7 +164,7 @@ test('the client is told nothing about later or about the hidden number', () => 
   assert.doesNotMatch(JSON.stringify(view), /LATER/)
   const fresh = engine.view('1', engine.start())
   assert.deepEqual(Object.keys(fresh).sort(),
-    ['addresses', 'clockOutBlocked', 'clockedOut', 'courses', 'day', 'employee', 'ending', 'goodbye', 'helper', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'nextMail', 'quality', 'screen', 'sent', 'training', 'work', 'writing'])
+    ['addresses', 'clockOutBlocked', 'clockedOut', 'courses', 'day', 'easy', 'employee', 'ending', 'goodbye', 'helper', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'nextMail', 'quality', 'screen', 'sent', 'training', 'work', 'writing'])
   assert.deepEqual(Object.keys(fresh.mail[0]).sort(), ['address', 'body', 'day', 'from', 'id', 'read', 'subject'])
   const task = fresh.work[0].task!
   assert.ok(task.type === 'picture')
