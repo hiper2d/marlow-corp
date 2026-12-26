@@ -9,6 +9,7 @@ The word itself is checked by `isWord` in `server/terminal.ts` (many spellings).
 Saved and waiting for day 10: `answeredLetter`, `askedBackup` or the mail `thekey`, `bettIn`, `opened`, `waitedRest`, `choices.y08` ("a": the old Bett walks about in the machine), who was kept (`held`, see `lastgordon` and the others in `server/story.ts`), and what it got wrong about
 the player: picks of set09 that differ from the first time, picks of set08 that weren't guessed (`isRight`), `endings`.
 Pike on day 9 has told the player the order: let the page go white, the black place, "key", the word. The friends have said how to tell them from the machine: Gordon asks for nothing, Colm uses no exclamation marks, Ruta says sorry. Day 10 has to keep to that.
+The test player of day 9 (see NOTEBOOK) got stuck on four things, not fixed yet, do them first: Gordon on the two words and the toaster, Bett's "some", Perpetua on the first Bett's last letter (says five letters, the machine lists eight), "1, not written yet" after the player has answered the box. And day 10 needs a second chance at the hints for the word.
 
 New since day 8: `guesses` and `recalls` in a set, `closing` on a floor, `scripted` in the story (all in `content/README.md`), the conditions `chose`, `got` and `not`, `when` on `white`, and two people without a person: Nobody (no address) and Box 1. Blocks that raise a signal are no longer
 shown to a model as examples. The kept labels take five points each off the best score, so a prepared save has to respect that, or the score seems to drop for nothing.

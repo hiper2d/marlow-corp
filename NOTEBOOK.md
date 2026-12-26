@@ -42,11 +42,7 @@
   there are none. Better than any line about it. **A wrong answer is the cheapest pointer there is.**
 - The house picture turns the dinner around. There the company saw one too many, here it refuses to see one.
 - The best line of day 2 is the player's own label coming back as "your writing sample". No writing needed, just their pick.
-- Gordon's mail that breaks off in the middle of a sentence, and is still signed. Keep that for him, once.
-- Bett and the cardigan: she isn't scared in a scary way, she put it back on because the empty one bothered her.
 - Martin is the lad before the player. He couldn't spell, and then one day he could. That is what "replaced" looks like, told on day 2, shown on day 4.
-- Talking to every character with ten likely mails (`talk.mjs`, thrown away) found more in a minute than tests do. Worse than any missing
-  answer: "hello" in a question got a greeting back.
 - What a person says today beats what the same person said yesterday on the same subject. Without that Bett answered herself.
 - **First two strangers:** remembered their own meal with the chair in it, "dont write to him. somebody will answer", Gordon's "very smooth wall", and the sample made from their own pick. Bored in day 1 from picture 3 to 7.
   **"Give me a sign that my choices matter."** Three floors of Lights out are one too many when nothing strange happens.
@@ -55,7 +51,6 @@
   notice, because the score was 69 and the line is 70. "I tried to do everything right." Day 3: 3 of 8, fired. He read the sentence game backwards and tried to
   hit the guess ("morning", "cup"). The rule stood on the first page only. **A rule that turns the usual one around has to stand on every page.**
 - He took the wrong answers on day 3 that sound like the game talking. A player who looks for the story picks those, and pays for it. That is the squeeze, but on day 3 it is too early to pay that much.
-- Mail replies make little sense to him. Two of his seven mails got an answer to another question. Real model soon.
 - Lights out felt like guessing to him. I replayed the newest save, probably his: at every press there was a room that had to be empty, 5 people startled
   over three floors anyway. **Solvable isn't enough, the player has to believe it.** Level 1 now promises "You never have to guess", and startling costs 1, not 3.
   That promise is worth breaking: level 2 leaves it out, and on level 4 it comes back and isn't true.
@@ -67,9 +62,7 @@
 - **Third stranger (2026-12-25), all four days** on a phone, 14 mails, stopped just before the end of day 4. Theory: "labels don't describe reality, they correct it", and the sixth at the dinner is Bett. That is all of it, by day 4. Good.
   Remembered: the chair in the sample, "so that you are both right", the button, "It is only a cardigan". Kept the assistant, then distrusted it. "Don't pick it up" landed. Being stopped at clock-out by a mail: "lovely".
   - **Day 3's pictures are the problem, for the second player in a row.** Five wrong in a row, "just felt random". No sign why. On day 2 a remark by Bett made an unfair one feel deliberate; day 3 needs the same: somebody says how it wants to be answered.
-  - Day 1: the first half too easy. The first four message pairs too obvious.
   - My answers failed where the mail had two or three questions. The one that mattered most ("somebody writes as Bett, don't trust it") got a stock line. Real players will write that sentence. A model fixes this, a list never will.
-  - Its script played the lights, so it missed the fall. Nobody has yet seen that moment who didn't know about it.
 
 ## Day 5 and the correction box (2026-12-26)
 - **Teaching the player and scaring them turned out to be the same box.** "Your last label has been corrected. It now says: A swimming pool, closed for the winter." It explains the rule better than any mail,
@@ -80,7 +73,6 @@
 - Don't explain why the radio label holds. The Helpdesk says two people were holding it. That is the rule for the ending with the people (everybody leaves the same set unanswered), planted here.
 - The library for the models printed the players' mails to the server log by a second way that its settings don't reach. There is a test for it now. Check again after every update of the package.
 
-- **Fourth stranger,** no wrong answer at all: a perfect player's score never moves, so doing well feels like nothing. Open. The nonsense in "Finish the sentence" gets praised.
 - **Fifth stranger (2026-12-26), day 5 only,** started from a prepared save and read the inbox first. Could see the pictures. Understood the radio before the pick, because of Ruta's mail that morning. "Best moment of the day."
   After it they feared for whoever belonged to the next picture (the table for one) and gave up points for nobody. That fear is worth more than the radio. Day 6 can use it.
   The score was back at 100 in the evening, so the price was gone. **A sacrifice that heals by itself isn't one.** Now the best possible score stays five lower, and Gordon's is 85.
@@ -119,6 +111,9 @@
 - Ruta's grandmother wrote back: "You're not him, but sit down." That is the ending with the letter, in seven words.
 - The new Bett: decided. She is getting warmer, for real, because somebody asks her things. It isn't a trick. If the old one comes back there are two and one kitchen.
 - The Helpdesk is afraid of an answer: "If we were asking, then somebody was. We have never had to be somebody."
+- **Ninth stranger** (day 9, phone, prepared save, clocked out). Has the whole plan for tomorrow: choose nothing, ignore any Gordon who asks, "open", "key", the word. Remembered first: "Your floor", with the porter coming one row at a time. Would play on, "very much".
+  **Doesn't have the word, and can't tell if they missed it or will still get it.** Asked three people. Their save started on this day, so earlier hints may be missing, but the last day must not fail on that: the hints need a second chance on day 10.
+  Wrote to the box, and the machine still said "1, not written yet" about their own letter. Tapped the parrot because everybody points at the bird: nothing there. Didn't get why Gordon answered "what does he say when the toaster is on?" with "when?", or whose "some" Bett meant.
 
 **The passphrase is ARSEBASKET.** Bett made it up for the toaster. Hints, never the word: two halves, what one sits on and what one carries bread home in, rude, not in the dictionary, the parrot says it when the toast is late. The machine should take arse, ass, bum, butt,
 bottom, backside or rear, with "basket", with or without a space or a dash. Nobody in the game ever writes it down, and no model may ever get to know it (so it can't be in a prompt).
@@ -154,10 +149,8 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Does MARLOW remember a day the player undid? One line from it, once, would be enough. Tempting.
 - Quality score is visible, the other number isn't. How does a player ever suspect it exists?
 - Being fired must feel earned, never like a parser misread a mail. Warnings come first, always.
-- The passphrase has to be guessable from Bett's hints, also for a player whose Bett is replaced.
 - What does a player do who never writes to anyone? Monday has to work for them too.
 - If the cap runs out mid-day, backup lines must not read like a replaced person.
-
 
 ## Tech notes
 - `@hiper2d/ai-agents` 0.53.0 installs from the sandbox. Wants zod ^3.25 and Node 20+.
