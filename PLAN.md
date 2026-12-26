@@ -173,17 +173,33 @@ Reason: three ways out have been promised (the letter, the people, the machine),
 
 Still open: a warning before MARLOW wins (`known`, `nearlyKnown`). Check whether a player understands it.
 
-## Phase 9: day 9. Next
+## Phase 9: day 9, evening all day. Built 2026-12-26
 
-Reason: day 8 tells the player three times "tomorrow" or "on the day when the last set comes". Day 9 has to pay the first of these, and leave each way out open for day 10.
+Reason: day 8 told the player three times "tomorrow" or "on the day when the last set comes". Day 9 pays the first of these and leaves every way out open.
 
-1. **Answering the letter.** An action of its own on day 9: Perpetua sends a sheet, the player writes on it (a page, not a mail). What counts can't be a fixed word: written by the player, long enough, not what the sentence game would have
-   guessed (`habit`), and none of the company's lines. It is posted overnight. Whoever writes "later" is number eighteen.
-2. **The passphrase.** Three hints from three people, never the word itself: the parrot, the toaster, the dictionary. The word has to be guessable by somebody whose Bett is gone. Decide the word first, then check every hint against it.
-3. **The people.** Colm, Gordon or Ruta says that the last set comes tomorrow. Who is in: the kept one, Bett (`bettIn`), and whoever walks about in the machine (`choices.y08` "a"). If too few are in, somebody must be won over on day 9.
-4. **Drawn A at level 4.** Lights out: one person on the floor, the player (4b, 2b). The other two types need a level 4 as well. Pictures at level 4 again, but not the same trick: the lines are now things that the player has said.
-5. **Night.** Everything is late today: goodbyes, the light in the pictures, who still answers.
-6. Being promoted has to be possible and has to look like a gift.
+1. **Set 9.** Done. Old pictures in low light. It asks what the player said the first time (`recalls`).
+2. **Answering the letter.** Done. By mail to box1@marlow.corp, 80 characters or more, never judged, never written by a model (`scripted`). Signal `answeredLetter`, then a mail in the evening.
+3. **The word.** Decided, see `NOTEBOOK.md`. Hints from Bett (the best one), Pike, Gordon and Nobody.
+4. **The people.** The kept one says how it goes: take no line, stay, don't clock out. Bett is ready (`bettIn`) or waits to be asked, still possible today.
+5. **Level 4 of the drawn tasks.** Done. Lights out: one person on the floor, the player. Lost property: the book is old. Who is speaking: the player is on the line.
+6. **The white page** comes a third time for whoever hasn't found the word, and gives a hint after three wrong words.
+7. Voices, assistant, survey. Done.
+8. **A stranger plays day 9.** See `NOTEBOOK.md`.
+
+## Phase 10: day 10 and the endings. Next
+
+Reason: everything has been promised for "the last set". Every promise has to be kept, and a player who found nothing needs an ending, too.
+
+**The set.** One picture, everybody gets the same one. My idea: an empty frame, or the player's desk with nobody at it, and four lines. The portal doesn't offer anything else. Whatever is done here decides.
+
+1. **Taking a line: promoted.** Everything is level 1 again, easy and a bit silly, always 100%. Everybody writes and is pleased. The mail is answered before it is opened. Has to look like a gift.
+2. **The people.** Take no line and wait. No clock: waiting is measured in what the player refuses (a mail that asks nicely, in the voice of each friend, one after the other; Gordon said that he won't ask, Colm that he won't use exclamation marks, Ruta that she
+   says sorry). Works with the kept one and Bett (`bettIn`), and with whoever is in the machine (`y08` "a"). With too few, somebody gives in and takes a line.
+3. **The machine.** The white page, "open", "key", the word. It talks in between and guesses the ends of the player's lines, as in the sentence game: only what it got wrong before works against it (wrong picks on day 9, unguessed lines on day 8, `endings`). Needs `askedBackup` or `thekey`.
+4. **The letter.** If `answeredLetter`: it has read it, and answers. Short. It wants to know if it may stop. The player says yes in their own words, and it is the gentlest ending. Ruta's grandmother: "You're not him, but sit down."
+5. **After each ending** who comes back, ruder and full of typos, not grateful; what it cost. Bett and Bett in one kitchen. The old notice: "applying again".
+6. `stopped` exists as an ending in the engine and has no page yet. Three pages, one for each way. `promoted` and `fired` have one: read them again.
+7. Then the whole game from day 1 by a stranger, all ten days, and a table of which endings can be reached from which choices, with a test for each.
 
 Later, from the same ideas: the drawer in the player's desk (Martin, day 5; it is open in a picture on day 6). Lights out level 4 (4b, 2b).
 

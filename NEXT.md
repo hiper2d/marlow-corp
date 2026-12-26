@@ -1,23 +1,25 @@
 # NEXT
 
-State (2026-12-26, noon): **days 1 to 8 can be played**. After day 8 "Your next workday has not been scheduled yet".
-Days 2, 4, 6, 7 and 8 have a drawn task (Lights out, Who is speaking, Lost property; levels 1 to 3 of each exist, level 4 of none).
-Who is still a real person on day 8: at most one of Gordon, Colm and Ruta, whoever the player kept on day 7. The new Bett is becoming one.
+State (2026-12-26, noon): **days 1 to 9 can be played**. After day 9 "Your next workday has not been scheduled yet". Only day 10 with the endings is missing.
+Who is still a real person on day 9: at most one of Gordon, Colm and Ruta, whoever the player kept on day 7. The new Bett has become one.
 
-First: `chat/new/`. Then phase 9 (day 9), planned in PLAN. **Decide the passphrase first**, the hints on day 8 (Gordon, Pike, Bett's parrot and toaster) already point at one word: rude, funny, not in the dictionary, good for shouting at a toaster.
-Signals that are saved and wait for day 9: `askedLetter` (has read the letter), `askedBackup` (has the key), `bettIn`, `askedHow`, `waitedRest`, `opened`, and `choices.y08`. Somebody can also raise `askedLetter` and `askedBackup` on day 8: they are told "tomorrow", so day 9
-has to send `firstletter` and `thekey` to whoever hasn't had them. Keep the day unreachable (not in `days`) until it can be played to the end. The About page names the number of days, and a test checks that.
+First: `chat/new/`. Then phase 10 (day 10 and the endings), planned in PLAN. It is the biggest one, so plan two or three sessions, one ending each, and keep the day unreachable (not in `days`) until **all** of it can be played, "promoted" first.
+**The passphrase is in `NOTEBOOK.md`.** It must never be in a mail, an answer or a prompt.
+Saved and waiting for day 10: `answeredLetter`, `askedBackup` or the mail `thekey`, `bettIn`, `opened`, `waitedRest`, `choices.y08` ("a": the old Bett walks about in the machine), who was kept (`held`, see `lastgordon` and the others in `server/story.ts`), and what it got wrong about
+the player: picks of set09 that differ from the first time, picks of set08 that weren't guessed (`isRight`), `endings`.
+Pike on day 9 has told the player the order: let the page go white, the black place, "key", the word. The friends have said how to tell them from the machine: Gordon asks for nothing, Colm uses no exclamation marks, Ruta says sorry. Day 10 has to keep to that.
 
-New since day 8: `guesses` in a set (level 4, see `content/README.md`), the conditions `chose` and `not`, `when` on `white`, and a person called Nobody without an address. Blocks that raise a signal are no longer shown to a model as examples.
+New since day 8: `guesses` and `recalls` in a set, `closing` on a floor, `scripted` in the story (all in `content/README.md`), the conditions `chose`, `got` and `not`, `when` on `white`, and two people without a person: Nobody (no address) and Box 1. Blocks that raise a signal are no longer
+shown to a model as examples. The kept labels take five points each off the best score, so a prepared save has to respect that, or the score seems to drop for nothing.
 New in the engine: `held` and `loose` (a label that can't be corrected, or not anymore), `single` in a set, `instead` in a picture, `replacedWhen` (somebody is replaced only if; the new voice is `<name>-new`), `course`, `white`, `sets: n`.
 `SAVE_VERSION` is still 4: `screen` in the run and `porter` and `letters` in a floor are optional. Whoever finished day 5 or 6 goes straight on.
-A test player's screenshots must be inside the project folder (`shots/`): Read is refused everywhere else. Strangers must not see the git log: one had read my commit titles. `shots/prepare8.mjs` makes a save at the end of a day for them, `shots/talk8.mjs` writes likely mails to everybody (both not in git).
+A test player's screenshots must be inside the project folder (`shots/`): Read is refused everywhere else. Strangers must not see the git log: one had read my commit titles. `shots/prepare9.mjs` makes a save at the end of a day for them, `shots/talk9.mjs` writes likely mails to everybody (both not in git).
 
 **The game is online:** https://marlow-corp.vercel.app, with a database and real models (`MARLOW_AI` is on). Pushes don't go live by themselves until Alex has given Vercel access to the repository; after that every push does.
 The first deploy crashed because the function had no package.json with "type": "module". Simona fixed `tools/build.mjs`; keep that and her stricter start test.
 `/api/health` says if there is a database and if there is a model. If the build output format makes trouble, the other way is in `handoffs/in/vercel-hono-docs.md`.
 
-Run it: `npm run play` (dev) and `npm run play:built` (the folder Vercel gets) play all days on desktop and phone with their own servers. Faster: `node test/play.mjs --part=1` to `5` (days 1-2, 3-5, 6, 7, 8), all at once, each has its own ports,
+Run it: `npm run play` (dev) and `npm run play:built` (the folder Vercel gets) play all days on desktop and phone with their own servers. Faster: `node test/play.mjs --part=1` to `6` (days 1-2, 3-5, 6, 7, 8, 9), all at once, each has its own ports,
 and `--built --part=n` after one `npm run build`. The tests are split into files so that they run beside each other, about 7 seconds.
 `MARLOW_AI=on ANTHROPIC_API_KEY=not-a-key npm run play` plays with a model that always fails: everything has to work the same. In tests that name a task or a floor, set `seed: 0`.
 Screenshots are in `shots/`. `npm run dev` is for people: http://localhost:5173. In the sandbox nothing notices file changes, so a running server is always stale.

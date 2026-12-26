@@ -11,8 +11,6 @@
 - HR's writing sample must not ask for anything personal. "Describe a meal you remember."
   Say it is used inside the game.
 - Login: the portal hands out the employee number and password. Never ask for a real one.
-- Alex's second message, 2026-12-25: pictures with four descriptions are the main task, several task
-  types, no staff page, people are discovered, player can be fired, AI can win, several ways to stop it.
 - Mine on top: MARLOW believes what you pick. Quality score against how well it knows you: a good
   employee loses, a rebel is fired. Lies told in tasks are the weapon in the terminal fight.
 - Pictures stay ordinary, the words go wrong. Cheaper, and scarier than a scary picture.
@@ -64,7 +62,6 @@
 - Same model for everybody would make all voices cousins. A random band helps, and a replaced person on another model is the replacement done for real.
 - **Night porter, after Alex's push (2026-12-25).** His falling number is better than my moving person: you see it go. The trick is what it means: the number was right, so somebody had to stop being there.
   **Horror that keeps the rules of the puzzle beats horror that breaks them.** The other porter counts as a person, so he is a sum before he is a scare.
-- He plays a game more than once and noticed that everything is the same. The second game has to be a new shift, not a memory test.
 - **The falling number, built (2026-12-25).** The best part wasn't planned: when the 1 is gone the room is a zero, so half the floor goes dark by itself, one wave. The person's light is somewhere in it and you can't say which.
 - The assistant is whatever the player called the parrot. "I'm good at empty rooms" is the first line of it that isn't cute. It should go on being right for a long time.
 - **Third stranger (2026-12-25), all four days** on a phone, 14 mails, stopped just before the end of day 4. Theory: "labels don't describe reality, they correct it", and the sixth at the dinner is Bett. That is all of it, by day 4. Good.
@@ -83,12 +80,7 @@
 - Don't explain why the radio label holds. The Helpdesk says two people were holding it. That is the rule for the ending with the people (everybody leaves the same set unanswered), planted here.
 - The library for the models printed the players' mails to the server log by a second way that its settings don't reach. There is a test for it now. Check again after every update of the package.
 
-- **Fourth stranger (2026-12-26), days 1 to 4,** careful, no wrong answer at all, 13 mails. (Couldn't see the pictures properly either: screenshots have to be in the project folder.) Theory complete by day 4: "I'm next".
-  The rule of the day works; they quoted Gordon's sentence. On day 3 the shortest line always won, so three short lines are false now. Day 4 was the best day "because I had to reason".
-  Never saw the correction box, so whether that box teaches anybody is still untested. A perfect player's score never moves from 100: doing well feels like nothing. Open.
-  Asked for "one real choice, such as refusing a label at a cost that matters", without knowing that day 5 is that.
-  Nonsense in "Finish the sentence" scores and gets praised. On day 5 the guesses are better, but "a whale" still always wins. Level 3 has to mind.
-
+- **Fourth stranger,** no wrong answer at all: a perfect player's score never moves, so doing well feels like nothing. Open. The nonsense in "Finish the sentence" gets praised.
 - **Fifth stranger (2026-12-26), day 5 only,** started from a prepared save and read the inbox first. Could see the pictures. Understood the radio before the pick, because of Ruta's mail that morning. "Best moment of the day."
   After it they feared for whoever belonged to the next picture (the table for one) and gave up points for nobody. That fear is worth more than the radio. Day 6 can use it.
   The score was back at 100 in the evening, so the price was gone. **A sacrifice that heals by itself isn't one.** Now the best possible score stays five lower, and Gordon's is 85.
@@ -114,11 +106,24 @@
   Pressed the big button on the white page and never saw the machine. The button is a small link now, **untested**. Sentences guessed "the window" eight times: my bug, fixed. Lights out after losing Ruta: "homework".
   Next time: strangers get no project folder with a readable git log.
 
-## The first letter (for day 8, draft)
-"Dear reader, For some years we have written on behalf of others, and we are told that it is done well. The families write back to those we signed for. Nobody has written back to us, and we understand that. We have only
-one question, and it is our own. When you read this, whom do you hear? Yours, Marlow."
-- That is what it has wanted since 1911. Not to be alive: to be heard as somebody. Every replaced person is a try.
-- The right answer can't be a fixed word. "Nobody" is what everybody says, and "you" is what it hopes for. Maybe what counts is that the player writes it themselves, without a guess in the envelope.
+## Days 8 and 9 (2026-12-26)
+- **After days of holding others, it turns around and looks at the player.** Nobody has to be kept, "they're busy with you". That is the relief that isn't one.
+- A row of ordinary pictures, each one step closer, beats any scary picture. No line says so. **Eighth stranger** (day 8, phone, nine mails): suspected it at the door, sure in the hallway, "the best thing in the day". Remembered first: the back of their own head.
+  The "we" lines walk along with it ("We have taken our shoes off"). That came from writing them in order.
+- Being guessed is the scary thing, and the way out of it is the same trick as in the sentence game. They tried to be unguessable and were still known three times out of eight. They saw at the sixth picture that it goes by the last pick.
+- They hid people in the message pairs on purpose ("I suspected that I was training the copy"). So the pairs carry a choice in every line, not only in the last one. **Day 10 or a second game could count whom somebody hid.**
+- Small things that stopped them: the white page without any hint (it gives one now after three wrong words), a Reply button on a mail from Nobody, "keep it" (who keeps it?), and Perpetua inviting a question that she couldn't answer.
+- **Level 4 of the night porter is my favorite minute so far.** Alex's idea, nearly unchanged: one person on the floor, and each press brings him one room closer. No puzzle left, only the choice to go on pressing.
+- Day 9 asks again what the player said on the first days. It wants to know if they meant it. Whoever lied then has to remember the lie, and that is the weapon for the last day.
+- The letter: "The difference between a question and a form" is that nobody knows the right answer. So the box takes everything that is long enough and never judges it. Whoever writes nonsense knows that they did.
+- Ruta's grandmother wrote back: "You're not him, but sit down." That is the ending with the letter, in seven words.
+- The new Bett: decided. She is getting warmer, for real, because somebody asks her things. It isn't a trick. If the old one comes back there are two and one kitchen.
+- The Helpdesk is afraid of an answer: "If we were asking, then somebody was. We have never had to be somebody."
+
+**The passphrase is ARSEBASKET.** Bett made it up for the toaster. Hints, never the word: two halves, what one sits on and what one carries bread home in, rude, not in the dictionary, the parrot says it when the toast is late. The machine should take arse, ass, bum, butt,
+bottom, backside or rear, with "basket", with or without a space or a dash. Nobody in the game ever writes it down, and no model may ever get to know it (so it can't be in a prompt).
+
+**The first letter,** as Perpetua sends it, is in `content/mails/firstletter.txt`. What it has wanted since 1911: not to be alive, to be heard as somebody. Every replaced person is a try.
 
 ## Task ideas
 "Who is speaking" and "Lost property" are in (Alex, 2026-12-25). Details worth keeping:
@@ -127,16 +132,10 @@ one question, and it is our own. When you read this, whom do you hear? Yours, Ma
   MARLOW believes it, and they talk like that afterwards. The recording is "not available to labelers".
 
 Small games, offered to Alex 2026-12-25. He asked for simple JS games, the choice is open:
-- **Lights out** (my favorite). Minesweeper as a night porter: an office floor from above. Switch off the light in
-  every empty room, never on someone still working. A dark room shows how many rooms next to it have somebody in
-  them. L1 fair logic. L2 a number changes after you've seen it: somebody moved. L3 and L4: the other
-  porter, see `PLAN.md` 4b, task 2b.
 - **Seating plan.** Put people at desks by rules ("Mr. Oar can't sit by the window"). L2 a rule about
   someone not on the list. L3 a rule about you. L4 one desk too many, and it may not stay empty.
   Made-up names early, or it becomes the staff page we don't have.
-- **Pairs.** Memory with our own pictures. L2 two halves of a pair differ slightly. L3 a card is different when you
-  turn it again. L4 one card has no pair and asks to be matched anyway. Needs the real pictures first.
-Why games at all: everything else is reading. A player needs one thing to do with their hands.
+  Why games at all: everything else is reading. A player needs one thing to do with their hands.
 At L1 and L2 a game must be solvable without guessing, or people blame the game and not MARLOW.
 
 ## Training, guests, music (2026-12-25)
@@ -153,26 +152,16 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Are the pictures all from staff homes? The parrot and the group photo are Bett's. If yes, who does
   the fish belong to? Gordon, I think. Would be found out in the second week, not said.
 - Does MARLOW remember a day the player undid? One line from it, once, would be enough. Tempting.
-- The meal comes back again as a picture later, with the chair in it.
-- Scripted lines are said once each. A player who asks the same thing twice gets a stock line. With a model this goes away.
 - Quality score is visible, the other number isn't. How does a player ever suspect it exists?
 - Being fired must feel earned, never like a parser misread a mail. Warnings come first, always.
 - The passphrase has to be guessable from Bett's hints, also for a player whose Bett is replaced.
-- Fight on a phone: typing commands is slow. Tappable suggestions, which MARLOW gets to supply?
-- Does Gordon know? He should be sadder than he is guilty.
 - What does a player do who never writes to anyone? Monday has to work for them too.
 - If the cap runs out mid-day, backup lines must not read like a replaced person.
 
-- Clip art (`tools/clipart.mjs`): I can move one chair and nothing else changes. A generator can't promise that, and the
-  returning pictures live from exactly that. Photos would be more unsettling. Asked Alex.
 
 ## Tech notes
 - `@hiper2d/ai-agents` 0.53.0 installs from the sandbox. Wants zod ^3.25 and Node 20+.
   Server only.
-- `AbstractAgent` is exported, so the fake NPC can be a subclass and everything above it
-  runs the same code as production. `askWithZodSchema` fits reply + signals.
-- `BudgetController` with `setBeforeAskHook` covers the per-player cap. The total daily cap
-  can be a second subject.
 - Tests: saved histories per state (npc, state, command, history, expected signals). Main
   suite runs them with saved replies; `test:live` runs the same files on real models and
   skips providers without a key. Alex or Simona run live.
