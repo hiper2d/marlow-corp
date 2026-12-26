@@ -22,7 +22,7 @@ may reach a browser. `node content/check.mjs` checks the files.
   belongs to nobody, from level 2 on.
 - **The player's own words** in descriptions, guesses and messages: `{end:q08|you}` how they ended that sentence (or "you"), `{mails}` "The 3 mails that you wrote",
   `{mine|text}` the first sentence of their latest mail (or that text). Write the line so that it reads well with 60 characters of anything in it.
-- `stays` on a picture: wrong answers that can't be corrected. They cost points like the others, and the story can ask for them (`picked` in `server/story.ts`).
+- `stays` on a picture: wrong answers that can't be corrected. They cost points like the others, but for good: the best score there is goes down by five for each. The story can ask for them (`picked` in `server/story.ts`).
 - `sets/lost01.json` - "Lost property": `book` is what people asked for, `boxes` where a thing can go, `why` is said after a mistake. Things in `more` must be right with the same book.
 - `drafts/` - written, not loaded.
 

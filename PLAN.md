@@ -123,7 +123,7 @@ Reason: two strangers wanted a sign that disagreeing does something.
 2. **The player's own words** in pictures, sentences and pairs (level 3 and 2). Done. `{end:}`, `{mails}`, `{mine}`.
 3. **Colm** writes first and wants names. Done. `toldColm` (gave him Ruta) and `shutColm` (told him nothing) are saved and do nothing yet.
 4. Voices of day 5 for all six. Done, checked with about five likely mails each.
-5. **A stranger plays day 5.** Open. Ask: did they connect the radio with Ruta before or after?
+5. **A stranger plays day 5.** Done 2026-12-26, see `NOTEBOOK.md`. Since then the five points for a held label are never won back (`best` in the engine).
 
 ## Phase 6: day 6, Gordon doesn't write. Next
 

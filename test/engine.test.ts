@@ -731,6 +731,8 @@ test('day 5: whoever says that the radio plays pays for it and keeps her', () =>
     e.act(p, { type: 'sendMail', key: 'five-key-2', to: 'sandell.r', subject: 'Hi', body: 'Is it on?' })
     assert.equal(e.view('1', p).mail.at(-1)!.subject, keeps ? 'Re: Hi' : 'Not delivered')
     assert.equal(e.view('1', p).sent.at(-1)!.state, keeps ? 'Answered' : 'Not delivered')
+    p.run.quality = 94; pick('p39', 'b')
+    assert.equal(p.run.quality, keeps ? 95 : 96, 'the price stays')
     assert.ok(workDay(e, p, () => 'a'))
     assert.equal(e.view('1', p).mail.some((m) => m.subject === (keeps ? "It's on" : 'A name')), true)
   }

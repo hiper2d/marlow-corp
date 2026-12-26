@@ -69,7 +69,7 @@ function Rules() {
     <Sheet title="Rules">
       <ul>
         <li><b>Days.</b> No clock is running. A day ends when you have done what it needs and clock out.</li>
-        <li><b>Quality score.</b> It goes up with a right answer and down with a wrong one. After a bad day you get a notice. After two notices, the next bad day costs you the job.</li>
+        <li><b>Quality score.</b> It goes up with a right answer and down with a wrong one. Some wrong answers can't be made good again. After a bad day you get a notice. After two notices, the next bad day costs you the job.</li>
         <li><b>Going back.</b> Every morning is saved. After you clock out, or when you've lost the job, you can go back to the morning of any day you have worked. The days after it are lost then.</li>
         <li><b>Mail.</b> You can write to anybody in the company whose address you know, and you can guess one.</li>
         <li><b>Your slip.</b> Your employee number and password are the only way back into your game on another device. Write them down.</li>

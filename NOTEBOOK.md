@@ -37,11 +37,8 @@
 ## Phase 1, played by a stranger (2026-12-25, a subagent, about 5 minutes, before the fixes)
 - Worked: guessed that labels become the truth, and that the chair is kept for the player. Remembered Bett first ("then I
   was in one"), Wendy's chair second, and "nobody at this address" for their own number third. Would come back for Bett.
-- Broke it: Bett greeted them as a stranger right after her best line. Every curious player asks "which picture?" there.
-  **When a line makes the player ask something, write the answer to that question first.**
+- **When a line makes the player ask something, write the answer to that question first.**
 - Two questions in one mail got one answer, five times. Now both are answered. The limit of 15 mails came without warning.
-- Dull: pictures 1 to 4. "I look at the words, not at the picture", because the picture was words. Now drawn.
-- Nearly missed: the Write button at Bett's remark, the delivery details. Gordon's second mail now points at the remarks.
 - Not done: only two of the ten pictures have anything in them to find. Set 2 needs more to look at and less to laugh at.
 - Second stranger, impatient and rude, on a phone, after those fixes and with the drawings: counted five people and six
   plates without help and asked Gordon who is missing. Wants to come back. First questions get great answers, **the second
@@ -89,7 +86,6 @@
 - **The falling number, built (2026-12-25).** The best part wasn't planned: when the 1 is gone the room is a zero, so half the floor goes dark by itself, one wave. The person's light is somewhere in it and you can't say which.
 - The assistant is whatever the player called the parrot. "I'm good at empty rooms" is the first line of it that isn't cute. It should go on being right for a long time.
 - Its bubble covered an answer on phones when the lines were long. Only a test that played faster than before found it. On a phone it has a row of its own now.
-- (Switched off for now, 2026-12-25, so this has to wait.) Waiting for mail turns Bett's quick answers on day 4 into a clue without a word. Gordon's old line "They answer very quickly" about the Helpdesk is true at last.
 - **Third stranger (2026-12-25), all four days** on a phone, 14 mails, stopped just before the end of day 4. Theory: "labels don't describe reality, they correct it", and the sixth at the dinner is Bett. That is all of it, by day 4. Good.
   Remembered: the chair in the sample, "so that you are both right", the button, "It is only a cardigan". Kept the assistant, then distrusted it. "Don't pick it up" landed. Being stopped at clock-out by a mail: "lovely".
   - **Day 3's pictures are the problem, for the second player in a row.** Five wrong in a row, "just felt random". No sign why. On day 2 a remark by Bett made an unfair one feel deliberate; day 3 needs the same: somebody says how it wants to be answered.
@@ -111,6 +107,12 @@
   Never saw the correction box, so whether that box teaches anybody is still untested. A perfect player's score never moves from 100: doing well feels like nothing. Open.
   Asked for "one real choice, such as refusing a label at a cost that matters", without knowing that day 5 is that.
   Nonsense in "Finish the sentence" scores and gets praised. On day 5 the guesses are better, but "a whale" still always wins. Level 3 has to mind.
+
+- **Fifth stranger (2026-12-26), day 5 only,** started from a prepared save and read the inbox first. Could see the pictures. Understood the radio before the pick, because of Ruta's mail that morning. "Best moment of the day."
+  After it they feared for whoever belonged to the next picture (the table for one) and gave up points for nobody. That fear is worth more than the radio. Day 6 can use it.
+  The score was back at 100 in the evening, so the price was gone. **A sacrifice that heals by itself isn't one.** Now the best possible score stays five lower, and Gordon's is 85.
+  "The soup was too the wrong shoe" looks broken to a careful player: endings carried over from day 3 are nonsense if the player played nonsense. Pairs still too easy, "the warm, tidy one is always the machine".
+  A save prepared by a script makes a good test of one single day: four minutes instead of twelve.
 
 ## Task ideas
 "Who is speaking" and "Lost property" are in (Alex, 2026-12-25). Details worth keeping:

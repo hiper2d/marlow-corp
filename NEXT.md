@@ -7,7 +7,7 @@ Who answers: Gordon, Wendy, Bett (replaced from day 4), Helpdesk (from day 2), R
 New since the last session, all in PLAN (4b tasks 6c and 7, phase 5):
 - **A rule of the day** for the pictures from day 3 on, and the box that shows what a wrong label was changed to.
 - **A real model can write the mails, switched off.** No real model has ever answered yet. Alex switches it on with `MARLOW_AI=on` and a key, after `npm run test:live` has been read. Policies change by themselves.
-- **Day 5**, with the one label that can't be corrected.
+- **Day 5**, with the one label that can't be corrected. Played by a stranger from a prepared save (notes in NOTEBOOK).
 - **Lost property.** `test/play.mjs` plays level 1 after day 2, whatever was drawn.
 
 First: `chat/new/`. Then build phase 6 (day 6), it's planned in PLAN. Keep it unreachable (not in `days`) until it can be played to the end.

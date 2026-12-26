@@ -414,7 +414,9 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       return task ? [{ type: set.type, set: id, task }] : []
     })
   }
-  const score = (run: Run, change: number) => { run.quality = Math.max(0, Math.min(100, run.quality + change)) }
+  /** A label that can't be corrected is never made good again: each one takes its price off the best score there is. */
+  const best = (run: Run) => 100 + story.rules.wrong * run.picks.filter((p) => { const set = story.sets[p.set]; return set?.type === 'picture' && set.tasks.find((t) => t.picture === p.picture)?.stays?.includes(p.description) }).length
+  const score = (run: Run, change: number) => { run.quality = Math.max(0, Math.min(best(run), run.quality + change)) }
 
   function beginDay(p: Progress, day: number) {
     const { run } = p
