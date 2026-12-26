@@ -145,7 +145,7 @@ test('the client is told nothing about later or about the hidden number', () => 
   assert.doesNotMatch(JSON.stringify(view), /LATER/)
   const fresh = engine.view('1', engine.start())
   assert.deepEqual(Object.keys(fresh).sort(),
-    ['addresses', 'clockOutBlocked', 'clockedOut', 'courses', 'day', 'employee', 'ending', 'goodbye', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'quality', 'sent', 'training', 'work'])
+    ['addresses', 'clockOutBlocked', 'clockedOut', 'courses', 'day', 'employee', 'ending', 'goodbye', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'nextMail', 'quality', 'sent', 'training', 'work'])
   assert.deepEqual(Object.keys(fresh.mail[0]).sort(), ['address', 'body', 'from', 'id', 'read', 'subject'])
   const task = fresh.work[0].task!
   assert.ok(task.type === 'picture')
@@ -208,6 +208,38 @@ test('a repeated request sends one mail, a day has a limit, and the morning take
   assert.equal(engine.view('1', p).mailsLeft, 20)
   engine.act(p, { type: 'goBack', day: 1 })
   assert.deepEqual(engine.view('1', p).sent, [])
+})
+
+test('people take their time: finished work brings an answer, or the clock, or clocking out', () => {
+  let now = 1000
+  const e = createEngine(story, () => 0, () => now), p = e.start(), v = () => e.view('1', p)
+  const mail = (to: string, body: string) => e.act(p, { type: 'sendMail', key: `slow-${p.run.sent.length}-xx`, to, subject: 'Re: hm', body })
+  const states = () => v().sent.map((s) => s.state), from = () => v().mail.flatMap((m) => m.answers && !m.headers ? [m.from.split(' ')[0]] : [])
+  const pick = () => { const t = v().work[0].task; assert.ok(t?.type === 'picture'); e.act(p, { type: 'pick', picture: t.picture, description: 'a' }) }
+  for (const [i, option] of ['b', 'c', 'a'].entries()) e.act(p, { type: 'train', number: i + 1, option })
+  mail('teague.g', 'Who is Bett?'); mail('kowal.b', 'Whose parrot is it?'); mail('nobody.x', 'Hello?')
+  assert.deepEqual([states(), v().nextMail], [['Delivered', 'Delivered', 'Not delivered'], 40])
+  pick()
+  assert.deepEqual([from(), states()], [['Bett'], ['Delivered', 'Answered', 'Not delivered']])
+  mail('kowal.b', 'Whose parrot is it?')
+  assert.notEqual(p.run.waiting.at(-1)!.mail.said[0], (p.run.mail.at(-1) as { said: string[] }).said[0], 'knows what was said, also while it is on its way')
+  pick(); pick()
+  assert.equal(states()[0], 'Opened')
+  pick(); pick()
+  assert.deepEqual(from(), ['Bett', 'Bett', 'Gordon'])
+  mail('aldous.w', 'What is my file for?')
+  now += 79_000; e.act(p, { type: 'look' }); assert.equal(from().length, 3)
+  now += 1_000; assert.equal(v().nextMail, 0); e.act(p, { type: 'look' }); assert.equal(from().at(-1), 'Wendy')
+  assert.ok(p.run.signals.length === new Set(p.run.signals).size)
+  assert.ok(workDay(e, p, () => 'a')); assert.ok(p.run.clockedOut)
+  p.run.clockedOut = false
+  mail('teague.g', 'Are you an AI?')
+  e.act(p, { type: 'clockOut' }); assert.deepEqual([p.run.clockedOut, from().at(-1), p.run.waiting], [false, 'Gordon', []])
+  e.act(p, { type: 'clockOut' }); assert.equal(p.run.clockedOut, true)
+  // Later: only one of them answers at once.
+  for (const d of [2, 3]) { e.act(p, { type: 'clockIn' }); assert.equal(p.run.day, d); p.run.quality = 100; assert.ok(workDay(e, p, () => 'a')) }
+  e.act(p, { type: 'clockIn' })
+  mail('kowal.b', 'hello'); assert.deepEqual([states().at(-1), p.run.waiting], ['Answered', []])
 })
 
 test('Gordon and Wendy hold up against different players', () => {

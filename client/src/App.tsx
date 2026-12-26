@@ -45,6 +45,14 @@ export function App() {
     return send(a).then((v) => { setView(v); return true }, (e) => { fail(e); return false })
   }, [fail])
 
+  // An answer can come in while the player is doing nothing.
+  const due = view && !view.clockedOut && !view.ending ? view.nextMail : null
+  useEffect(() => {
+    if (due === null) return
+    const timer = setTimeout(() => { act({ type: 'look' }) }, due * 1000 + 300)
+    return () => clearTimeout(timer)
+  }, [view, due, act])
+
   if (loading) return <main className="center"><p className="panel pad">Connecting to the portal...</p></main>
   if (!view && hasToken()) {
     return (
@@ -117,8 +125,21 @@ function Login({ notice, onView }: { notice: string; onView: (v: View) => void }
 
 export type PageProps = { view: View; error: string; act: (a: Action) => Promise<boolean> }
 
+/** Who has just written, until the player looks into the inbox. The mails of a new morning are no news. */
+function useNews(view: View, inInbox: boolean): string | null {
+  const last = useRef({ day: view.day, count: view.mail.length }), [news, setNews] = useState<string | null>(null)
+  useEffect(() => {
+    const { day, count } = last.current
+    last.current = { day: view.day, count: view.mail.length }
+    if (inInbox || view.day !== day) setNews(null)
+    else if (view.mail.length > count) setNews(view.mail.at(-1)!.from)
+  }, [view, inInbox])
+  return news
+}
+
 function Portal({ view, error, act }: PageProps) {
   const [page, id] = useRoute()
+  const news = useNews(view, !['labeling', 'training', 'clock-out', 'write', 'sent'].includes(page))
   const unread = view.mail.filter((m) => !m.read).length
   const open = page === 'inbox' ? view.mail.find((m) => m.id === id) : undefined
   const sent = page === 'sent' ? view.sent.find((m) => m.id === id) : undefined
@@ -131,7 +152,9 @@ function Portal({ view, error, act }: PageProps) {
   ]
   return (
     <div className="portal">
-      <header className="panel"><TitleBar>Marlow Corp Employee Portal</TitleBar></header>
+      <header className="panel" role="status">
+        {news ? <a className="title news" href="#inbox"><Icon name="mail" size={16} />New mail from {news}</a> : <TitleBar>Marlow Corp Employee Portal</TitleBar>}
+      </header>
       <nav className="panel" aria-label="Portal">
         {items.map((i) => (
           <a key={i.to} href={`#${i.to}`} aria-current={current === i.to ? 'page' : undefined}>
@@ -143,7 +166,7 @@ function Portal({ view, error, act }: PageProps) {
       <main className="panel page">
         {error && <p className="error" role="alert">{error}</p>}
         {current === 'labeling' ? <Labeling view={view} act={act} number={id} /> : current === 'training' ? (view.training && !id ? <TrainingPage training={view.training} act={act} /> : <Trainings key={id} view={view} number={id} />)
-          : current === 'clock-out' ? <ClockOut view={view} act={act} />
+          : current === 'clock-out' ? <ClockOut view={view} act={act} news={news} />
           : page === 'write' ? <Write key={id} view={view} act={act} to={id} answer={view.mail.find((m) => m.id === id)} />
             : sent ? <SentPage mail={sent} /> : page === 'sent' ? <Sent mail={view.sent} />
               : open ? <MailPage key={open.id} mail={open} act={act} /> : <Inbox mail={view.mail} />}
@@ -272,11 +295,12 @@ function Picture({ id, alt }: { id: string; alt: string }) {
   return <img className="picture well" src={`${import.meta.env.BASE_URL}p/${id}.svg`} alt={alt} onError={() => setMissing(true)} />
 }
 
-function ClockOut({ view, act }: { view: View; act: PageProps['act'] }) {
+function ClockOut({ view, act, news }: { view: View; act: PageProps['act']; news: string | null }) {
   return (
     <>
       <h2>Clock out</h2>
       <p>{view.clockOutBlocked ?? 'Your work for today is done.'}</p>
+      {news && !view.clockOutBlocked && <p>A mail from {news} has just come in. You can <a href="#inbox">read it</a> or clock out.</p>}
       <button className="primary" disabled={!!view.clockOutBlocked} onClick={() => act({ type: 'clockOut' })}>
         Clock out
       </button>

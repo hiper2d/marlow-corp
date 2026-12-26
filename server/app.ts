@@ -35,7 +35,7 @@ export function parseAction(x: unknown): Action | null {
   const a = x as Record<string, unknown>
   const short = (v: unknown): v is string => typeof v === 'string' && v.length > 0 && v.length <= 20
   switch (a.type) {
-    case 'clockIn': case 'clockOut': return { type: a.type }
+    case 'clockIn': case 'clockOut': case 'look': return { type: a.type }
     case 'readMail': return short(a.id) ? { type: 'readMail', id: a.id } : null
     case 'sendMail': {
       const text = (v: unknown, max: number) => typeof v === 'string' && v.trim().length <= max ? v.replace(/\r/g, '').trim() : null

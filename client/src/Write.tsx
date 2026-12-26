@@ -79,7 +79,7 @@ export function Sent({ mail }: { mail: SentMail[] }) {
       <p><a className="button" href="#inbox">Back to inbox</a></p>
       <ul className="well list">
         {mail.length === 0 && <li className="none">You have not written to anyone.</li>}
-        {[...mail].reverse().map((m) => <li key={m.id}><a href={`#sent/${m.id}`}><span>{name(m.to)}</span><span>{m.subject}<small>{m.body}</small></span></a></li>)}
+        {[...mail].reverse().map((m) => <li key={m.id}><a href={`#sent/${m.id}`}><span>{name(m.to)}</span><span>{m.subject} ({m.state.toLowerCase()})<small>{m.body}</small></span></a></li>)}
       </ul>
     </>
   )
@@ -92,6 +92,7 @@ export function SentPage({ mail }: { mail: SentMail }) {
       <dl>
         <dt>To</dt><dd>{mail.to}</dd>
         <dt>Subject</dt><dd>{mail.subject}</dd>
+        <dt>Status</dt><dd>{mail.state}</dd>
       </dl>
       <div className="well body">{mail.body}</div>
     </>

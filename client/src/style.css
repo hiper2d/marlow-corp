@@ -14,6 +14,9 @@ p { margin: 0 0 12px; }
 .panel.pad, .pad { padding: 16px; }
 .well { background: #fff; box-shadow: var(--in); padding: 10px 12px; }
 .title { display: flex; align-items: center; gap: 8px; background: var(--title); color: #fff; padding: 6px 8px; }
+a.title { font-weight: bold; animation: news 1s steps(2) 3; }
+@keyframes news { 50% { background: var(--desk); } }
+@media (prefers-reduced-motion: reduce) { a.title { animation: none; } }
 .error { color: #a00000; font-weight: bold; }
 
 button, .button {

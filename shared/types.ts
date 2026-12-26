@@ -3,7 +3,7 @@ export type Slip = { employee: string; password: string }
 
 export type Mail = { id: string; from: string; address: string; subject: string; body: string; read: boolean; headers?: string; /** What the player had written. */ answers?: string }
 /** `to` is a whole address. */
-export type SentMail = { id: string; to: string; subject: string; body: string }
+export type SentMail = { id: string; to: string; subject: string; body: string; state: 'Not delivered' | 'Delivered' | 'Opened' | 'Answered' }
 
 export const DOMAIN = '@marlow.corp'
 export const ENDING_LIMIT = 60
@@ -104,6 +104,8 @@ export type View = {
   addresses: string[]
   /** How many more the player can write today. */
   mailsLeft: number
+  /** Seconds until an answer comes in by itself. Finished work can bring it sooner. null: none is on its way. */
+  nextMail: number | null
   /** Today's sets. None can be worked on while there is a training. */
   work: Work[]
   training: Training | null
@@ -128,6 +130,8 @@ export type Action =
   | { type: 'finish'; sentence: string; ending: string }
   /** Switch off the light in a room. */
   | { type: 'switch'; floor: string; room: number }
+  /** Changes nothing itself, but mail that is due comes in. */
+  | { type: 'look' }
   | { type: 'clockOut' }
   | { type: 'clockIn' }
   | { type: 'goBack'; day: number }

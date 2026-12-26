@@ -1,5 +1,5 @@
 // The state machine. The story is data (story.ts); this file only knows how to run it.
-import { DOMAIN, MAIL_LIMITS, type Action, type Floor, type Mail, type Opened, type View, type Work } from '../shared/types.ts'
+import { DOMAIN, MAIL_LIMITS, type Action, type Floor, type Mail, type Opened, type SentMail, type View, type Work } from '../shared/types.ts'
 import { count, darkRooms, dropNumber, isBusy, isDone, moveSomebody, type FloorMap } from '../shared/floor.ts'
 import { choose, join } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
@@ -51,6 +51,8 @@ export type Story = Content & {
   pool: TaskType[]
   /** Who answers mail, by day: person to a file in content/answers. The latest one speaks; from earlier ones a person still knows the answers to questions. The rest stay silent. */
   voices: Record<number, Record<string, string>>
+  /** How long somebody takes to answer, by day: person to a number of finished tasks. The latest one counts. Nobody named here answers at once. */
+  pace: Record<number, Record<string, number>>
   /** Person to the day somebody else took over the address. Nothing the first one would have said is said after that. */
   replaced: Record<string, number>
   rules: {
@@ -73,6 +75,8 @@ export type Story = Content & {
 export type SavedMail = { id: string; read: boolean } & SavedText
 /** `said` are the ids of the scripted answers in it. */
 type SavedText = { text: string } | { from: string; re: string; body: string; said: string[] } | { bounce: string }
+/** An answer that is chosen but not there yet. `step` and `since` (milliseconds) are when the player wrote. */
+export type Waiting = { mail: Extract<SavedText, { re: string }>; pace: number; step: number; since: number }
 export type SavedSent = { id: string; key: string; day: number; to: string; subject: string; body: string }
 /** `map` is there once somebody has changed rooms or is gone. `fell` is the room whose number fell. */
 export type SavedFloor = { off: number[]; busy: number[]; map?: FloorMap; fell?: number }
@@ -86,6 +90,9 @@ export type Run = {
   ending: Ending | null
   mail: SavedMail[]
   sent: SavedSent[]
+  waiting: Waiting[]
+  /** Work finished so far, to time the answers. */
+  steps: number
   /** Today's sets. */
   sets: string[]
   picks: Pick[]
@@ -120,7 +127,7 @@ export type Progress = {
 
 const ADDRESS = /[a-z.]+@marlow\.corp/g
 
-export function createEngine(story: Story, random: () => number = Math.random) {
+export function createEngine(story: Story, random: () => number = Math.random, clock: () => number = Date.now) {
   const stateOf = (run: Run): State => {
     const state = story.states[run.state]
     if (!state) throw new Error(`no state ${run.state}`)
@@ -160,7 +167,7 @@ export function createEngine(story: Story, random: () => number = Math.random) {
   /** What the player wrote in the mail that raised a signal. */
   function wrote(run: Run, name: string): string {
     const answers = Object.values(story.answers).flat()
-    const mail = run.mail.find((m) => 'said' in m && m.said.some((id) => answers.find((a) => a.id === id)?.signals.includes(name)))
+    const mail = [...run.mail, ...run.waiting.map((w) => w.mail)].find((m) => 'said' in m && m.said.some((id) => answers.find((a) => a.id === id)?.signals.includes(name)))
     const body = (mail && 're' in mail && run.sent.find((s) => s.id === mail.re)?.body) || ''
     return /[.!?"')]$/.test(body) ? body : `${body}.`
   }
@@ -187,6 +194,25 @@ export function createEngine(story: Story, random: () => number = Math.random) {
     return { id: m.id, read: m.read, from: name, address, subject, body, ...('re' in m && { answers: sent(m.re).body }) }
   }
 
+  // Without work left, an answer comes by itself after a while. The day never depends on it.
+  const patience = (w: Waiting) => 20_000 * (w.pace + 1)
+  /** How far an answer is, from 0 to 1. */
+  const progress = (run: Run, w: Waiting) => Math.max((run.steps - w.step) / w.pace, (clock() - w.since) / patience(w))
+  function arrive(run: Run, all = false) {
+    const due = run.waiting.filter((w) => all || progress(run, w) >= 1)
+    run.waiting = run.waiting.filter((w) => !due.includes(w))
+    for (const w of due) deliver(run, w.mail)
+  }
+  const latest = <T>(byDay: Record<number, Record<string, T>>, day: number, person: string): T | undefined =>
+    Object.keys(byDay).map(Number).filter((d) => d <= day && person in byDay[d]).sort((a, b) => b - a).map((d) => byDay[d][person])[0]
+  function sentState(run: Run, s: SavedSent): SentMail['state'] {
+    if (run.mail.some((m) => 'bounce' in m && m.bounce === s.id)) return 'Not delivered'
+    if (run.mail.some((m) => 're' in m && m.re === s.id)) return 'Answered'
+    const waiting = run.waiting.find((w) => w.mail.re === s.id), person = Object.keys(story.people).find((p) => story.people[p].address === s.to)!
+    // Somebody who answers mail but has nothing to say has still opened it.
+    return (waiting ? progress(run, waiting) >= 0.5 : latest(story.voices, s.day, person)) ? 'Opened' : 'Delivered'
+  }
+
   const sentToday = (run: Run) => run.sent.filter((s) => s.day === run.day)
 
   function send(run: Run, a: Extract<Action, { type: 'sendMail' }>) {
@@ -204,7 +230,7 @@ export function createEngine(story: Story, random: () => number = Math.random) {
     const files = Object.keys(story.voices).map(Number).filter((d) => d <= run.day && !(d < story.replaced[person] && story.replaced[person] <= run.day)).map((d) => story.voices[d][person]).filter(Boolean).reverse()
     if (!files.length) return
     const [now, ...older] = files.map((f) => story.answers[f]), today = sentToday(run).map((s) => s.id)
-    const said = run.mail.flatMap((m) => 'said' in m && m.from === person ? m.said.map((id) => ({ id, today: today.includes(m.re) })) : [])
+    const said = [...run.mail, ...run.waiting.map((w) => w.mail)].flatMap((m) => 'said' in m && m.from === person ? m.said.map((id) => ({ id, today: today.includes(m.re) })) : [])
     const facts = [
       ...run.signals, `day${run.day}`,
       ...(run.sent.some((s) => s.to === sent.to && s.day < run.day) ? ['met'] : []),
@@ -217,7 +243,10 @@ export function createEngine(story: Story, random: () => number = Math.random) {
     const over = [now, ...older].flat().filter((a) => a.signals.length > 0 && a.signals.every((s) => run.signals.includes(s)))
     const found = choose(now, text, [...said, ...over].map((s) => s.id), said.filter((s) => s.today).map((s) => s.id), facts, older.flat())
     if (!found.length) return
-    deliver(run, { from: person, re: sent.id, body: join(found), said: found.map((a) => a.id) })
+    const mail = { from: person, re: sent.id, body: join(found), said: found.map((a) => a.id) }, pace = latest(story.pace, run.day, person) ?? 0
+    // Chosen now, so the story never depends on when it arrives.
+    if (pace) run.waiting.push({ mail, pace, step: run.steps, since: clock() })
+    else deliver(run, mail)
     run.signals = [...new Set([...run.signals, ...found.flatMap((a) => a.signals)])]
   }
 
@@ -311,7 +340,7 @@ export function createEngine(story: Story, random: () => number = Math.random) {
 
   function start(): Progress {
     const run: Run = {
-      day: 1, state: '', clockedOut: false, ending: null, mail: [], sent: [], sets: [], picks: [], floors: {}, endings: {}, choices: {}, calls: {}, training: null, surveys: {}, signals: [],
+      day: 1, state: '', clockedOut: false, ending: null, mail: [], sent: [], waiting: [], steps: 0, sets: [], picks: [], floors: {}, endings: {}, choices: {}, calls: {}, training: null, surveys: {}, signals: [],
       addresses: [], quality: 100, closeness: 0, notices: 0, reported: false,
     }
     const p: Progress = { run, mornings: [], draw: {} }
@@ -321,6 +350,17 @@ export function createEngine(story: Story, random: () => number = Math.random) {
 
   /** Changes `p`. An action that makes no sense right now does nothing, so a retry is harmless. */
   function act(p: Progress, a: Action): void {
+    const before = worked(p.run)
+    change(p, a)
+    const { run } = p
+    if (a.type === 'goBack' || run.ending || run.clockedOut) return
+    if (a.type !== 'clockIn') run.steps += Math.max(0, worked(run) - before)
+    arrive(run)
+  }
+  /** What is finished today, for the answers. A floor takes as long as three pictures. */
+  const worked = (run: Run) => run.sets.reduce((n, id) => n + doneIn(run, story.sets[id]) * (story.sets[id].type === 'lights' ? 3 : 1), 0)
+
+  function change(p: Progress, a: Action): void {
     if (a.type === 'goBack') {
       const morning = p.mornings[a.day - 1]
       if (!morning) return
@@ -410,7 +450,10 @@ export function createEngine(story: Story, random: () => number = Math.random) {
       run.surveys[id] = a.answers
       remember(run, survey.feedback.flatMap((f) => f.from ? [story.people[f.from].address] : []))
     } else if (a.type === 'clockOut') {
-      if (canClockOut(run)) run.clockedOut = true
+      if (!canClockOut(run)) return
+      // Whatever is still on its way comes in now, and the player can read it or leave. So nothing is left for the morning.
+      if (run.waiting.length) arrive(run, true)
+      else run.clockedOut = true
       return
     }
     settle(p)
@@ -498,7 +541,8 @@ export function createEngine(story: Story, random: () => number = Math.random) {
       mornings: p.mornings.map((m) => m.day),
       clockOutBlocked: canClockOut(run) ? null : stateOf(run).blocked,
       mail: run.mail.map((m) => letter(run, employee, m)),
-      sent: run.sent.map(({ id, to, subject, body }) => ({ id, to, subject, body })),
+      sent: run.sent.map((s) => ({ id: s.id, to: s.to, subject: s.subject, body: s.body, state: sentState(run, s) })),
+      nextMail: run.waiting.length ? Math.max(0, Math.ceil(Math.min(...run.waiting.map((w) => w.since + patience(w) - clock())) / 1000)) : null,
       addresses: run.addresses,
       mailsLeft: MAIL_LIMITS.perDay - sentToday(run).length,
       training: training(run),

@@ -4,7 +4,7 @@ import { Counter } from './counter.ts'
 import type { Progress } from './engine.ts'
 
 /** Raise it when the save's shape changes, and teach parseSave the step from the version before. */
-export const SAVE_VERSION = 3
+export const SAVE_VERSION = 4
 
 export type Save = {
   version: number
@@ -31,6 +31,10 @@ export function parseSave(text: string): Save | null {
     }
     save.progress.draw = {}
     save.version = 3
+  }
+  if (save.version === 3) { // before answers took a while
+    for (const run of [save.progress.run, ...save.progress.mornings]) Object.assign(run, { waiting: [], steps: 0 })
+    save.version = 4
   }
   return save.version === SAVE_VERSION ? save : null
 }
