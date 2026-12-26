@@ -44,7 +44,7 @@ The player works from home for a data labeling company. The whole game is the co
 - The player can write to any address inside the company, 20 mails a day. Unknown addresses bounce. No page lists the people: one finds addresses in mails and remarks, or guesses the pattern.
 - Mails that the story sends are written by hand.
 - **Answers are written by a model.** The game looks for words in the player's mail and gives the model what the character might say, as notes. The model answers what the player really asked.
-- **What a character knows** is written down by person and day, in `content/knows/`. The model gets only what is true on that day of that game. Days 1 to 4 are written, later days still lean on the old answers.
+- **What a character knows** is written down by person and day, in `content/knows/`. The model gets only what is true on that day of that game.
 - **The game decides what happens, never the model.** If a mail moves the story, that happens when the player sends it. The model is told what has to come across. Words that the player will need, such as an address, have to be in the answer.
 - **If a model fails,** two others are asked. If they can't either, the mail stays "not opened yet", the inbox says that the mail is slow today, and it is tried again after one minute, then five, then every fifteen. An unanswered mail never blocks the day. It may be answered the next morning, by whoever has the address then.
 - All players together can cost 5 dollars a day. After that, mails wait for the next day.

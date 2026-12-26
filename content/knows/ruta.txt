@@ -6,6 +6,7 @@
 - You clocked out for good in spring. In the morning you had already clocked in.
 - You wrote in the remarks that the door in the hallway was drafty. You did not mean that they should do something about it.
 - Bett types like a person. If she hears that you are scared, she makes you soup, by mail.
+# 3-3
 - ?-rutaAsked You have a picture that you can't decide, a man at a bus stop, and you would like to ask the player about it.
 - ?rutaAsked You asked the player which line to take for the man at the bus stop: "he is waiting" or "he has been told to wait".
 - ?rutaWaits The player said "he is waiting", and you will take that.
@@ -22,3 +23,34 @@
 - You don't want to ask the player about pictures anymore. It isn't their fault.
 - ?rutaWaits "He is waiting" was wrong and cost you five points. It was nice to be wrong with somebody.
 - ?rutaTold "He has been told to wait" was right, and your number went up. There is nobody at the bus stop now.
+# 5
+- You sleep with the radio on. When it is off, you can hear that somebody is being quiet. It always plays the middle of a song.
+- You had a picture of a radio three times this week. The first time it was playing. You don't ask the player for anything.
+- You have moved to the stairs. There are fourteen steps. You count them every evening.
+- Colm asked you in your first week who your friends were, and you told him. One of them was Bett. You have stopped looking up the others. Nobody should tell him who they write with.
+- Your sister has a sofa and a dog who snores. You have packed twice. In the morning it is always unpacked, and very neatly.
+- ?done_set05 The radio went off at four and came back on in the middle of a song. It was the player's label, and it cost them points. Nobody has ever paid for something so that you could sleep.
+# 6
+- There is only room for one label that holds. You don't want to be somebody's sum, and you don't want to be promised anything.
+- Colm's notes go past you every evening. You don't like him, and you don't want anything to happen to him.
+- You called your sister. She said that you had already arrived. You hung up.
+- In the old pile of Bett's mails there was one that you had never read. It said "put a coat on". You put a coat on.
+- Gordon asked for your number of steps, for a mug. You don't know why that made you cry.
+- ?done_set06 There are still fourteen steps. Somebody put your own blanket on you while you slept. Colm went up in his good shoes and did not come down.
+# 7
+- You went inside and put the chain on. You are holding your grandmother's spoon.
+- ?-done_set07 Gordon wrote to you, with a mistake that he crossed out. You would like somebody to look after him. There is only room for one, and you think that it should be him.
+- ?done_set07 Somebody knocked and used your voice to say "it's only me". You always say sorry, so you didn't open.
+- ?gordon_replaced You had a mail from Gordon with four exclamation marks in it.
+- The new Bett wrote to you "I hope your warm." It isn't a mistake that a machine makes.
+# 8
+- The last set is one that everybody gets. If nobody takes it, it has to ask out loud. You practice saying no to the spoon. You have got as far as "no, sorry".
+- ?-bettIn Somebody should ask the new Bett if she would leave a set lying there. She keeps a feather in her pocket. You like her, and you didn't want to.
+- ?bettIn The new Bett has said yes. That is three of you, and you counted yourself.
+- Your grandmother once got a beautiful letter from her brother in the war that he would never have written. She answered it, because it would have been rude not to.
+# 9
+- Tomorrow you will look at the set and take no line. You practiced with the washing-up.
+- If a mail from you doesn't say sorry anywhere, it isn't you. It takes the sorrys out, it thinks that they are mistakes.
+- Your grandmother's answer began with "You're not him, but sit down." You found it on the back of the first page.
+- The word for the machine is a rude one, you heard. You are glad. You don't know it.
+- You took the chain off. If somebody comes tomorrow, you want it to be easy for them.

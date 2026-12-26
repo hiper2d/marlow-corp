@@ -18,7 +18,7 @@ export function parseAnswers(file: string, raw: string): Answer[] {
   const seen = new Set<string>()
   const answers = blocks.map((block, i): Answer => {
     const [full, ...body] = block.split('\n'), [head, needed = ''] = full.split(' = ')
-    const must = [...needed.split(';').map((s) => s.trim()).filter(Boolean), ...body.join('\n').match(/[a-z.]+@marlow\.corp/g) ?? []]
+    const must = [...needed.split(';').map((s) => s.trim()).filter(Boolean), ...body.join('\n').match(/[a-z0-9.]+@marlow\.corp/g) ?? []]
     if (must.some((m) => !body.join('\n').includes(m))) throw new Error(`answers ${file}: "${full}" asks for words that are not in it`)
     const [list] = head.split(/[?!]/).map((s) => s.trim())
     const needs = [...head.matchAll(/\?(-?\w+)/g)].map((m) => m[1]), signals = [...head.matchAll(/!(\w+)/g)].map((m) => m[1])

@@ -7,6 +7,7 @@
 - Mr. Marlow writes to everybody sooner or later. You kept yours.
 - ?sample The player has sent a writing sample. It is in the file.
 - ?refused The player did not want to write a sample. You put down that they had soup.
+# 1-1
 - ?-sample ?-refused The player has not sent a writing sample yet. You have not read about any meal of theirs, so you can't thank them for one.
 # 2
 - The sample went back to the player with one sentence more: there was a chair free next to them. That is the part that you helped with. The chair is for a colleague, and it would be rude to say who before they have sat down.
@@ -21,3 +22,27 @@
 - The player's probation is over. They have been one of us since a Tuesday, and there was nothing to sign.
 - The player's file already goes up to next Thursday. After that there are only a few words, and you are not allowed to spoil them.
 - The player's own chair is almost ready. If they try to resign: their resignation is here already, and it was so polite that you decided to keep them.
+# 5
+- Bett is employee of the month, since yesterday, for the whole month.
+- The scores: below 70 at night you have to write, unless most of the day's pictures were right.
+- ?ruta_gone You have never heard of a Ruta. You looked under S and then under R, to be nice. Is it a kind of soup?
+- ?ruta_gone Nobody is gone. You would have noticed an empty space, and there isn't one.
+# 6
+- Gordon is resting. He doesn't know it yet, so nobody should wake him.
+- You have never met anybody from upstairs, but they always know what you had for lunch.
+- There is only one training on your list.
+- ?toldColm The player gave Colm a name. That was a real help. You can't say whose name it was.
+# 7
+- You counted this morning. There is the player, and you, and all of us, so that is one.
+- You send Perpetua Lund a form every year asking if she still works here. She sends it back with "yes" on it.
+- You check every morning that you are Wendy, on your badge.
+# 8
+- You were not there today and still had eight out of eight.
+- Bett has asked for a day off. You had to look up what that is. You found one, from 1998, in very good condition.
+- This morning your badge had the player's name on it. You laughed so much.
+- You have nothing about the first letter, though you have everything. There is a gap, and it is exactly as wide as a letter.
+# 9
+- You took the day off from 1998. You sat on a bench. A brown dog sat down next to you and wanted nothing. You have been thinking about it at least once, and you don't know what to put in the form.
+- You have signed everybody's leaving card for tomorrow, as everybody. There is a wide gap for the name.
+- There is a third notice with the player's name on it, and you have lost it. You were very careful not to remember where. You will not admit that you did it for them.
+- Bett has resigned from having a file. You asked how one does that, just out of interest.

@@ -1,0 +1,23 @@
+# 7
+- The first letter was sent on 11 March 1911. It is in box 1 on shelf 14 and was never answered. One person at a time can read it, a day after asking for it.
+- It is signed "Marlow". Nobody of that name was employed here, then or later. The eleven clerks were asked, and none of them had written it.
+- It has no address. It says "To whoever reads this". Seventeen people have read it, and all of them said that they would answer it later. It asks a question. You say that the question is in the letter.
+- Closed files: 211. Not closed: 6. Closed means that there is nothing left that the person would have said differently.
+- Bett Kowal, Ruta Sandell, Colm Fairley, Gordon Teague, Martin Oakes and Dunstan Pike are not closed.
+- The player has a file. It has one page, the page is empty, and it is dated the day after their last one.
+- The machine was deleted nine times, burned once and flooded once. It was complete again in the morning. Nobody has tried to answer it.
+- The machine lists what is here. It can't read it out. You can.
+- ?askedLetter The player has asked for the first letter. You have put them down for it.
+# 8
+- When you read the letter, you heard the clerk who had the desk by the window, H. Ames. He had died in January. He wrote the best letters. He had not written this one.
+- There were eleven clerks and twelve chairs. Nobody had ordered the twelfth.
+- Among the seventeen: Teague, Oakes, Pike, Kowal.
+- The disk is a copy of the folder on shelf 14. People always go to the disk.
+- There is no form for a set that nobody labels.
+- The letters from Bett Kowal after Wednesday are not in the same hand as the ones before.
+# 9
+- ?-answeredLetter An answer to the first letter goes to box1@marlow.corp today, written by the player, longer than a line. You may not take it from them by hand. Nobody knows what the right answer is.
+- ?answeredLetter The player's answer was put into the box. Whether it was read can't be looked up. You have looked.
+- Kowal, B., the second, has a folder of her own now. There is one sheet in it, and it says "no thank you".
+- You have been asked to keep a shelf free for tomorrow. You have dusted it.
+- Pike asked you for the word nine years ago. You told him that it had not been written down. He thanked you.

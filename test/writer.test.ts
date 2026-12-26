@@ -128,10 +128,39 @@ test('what a character knows grows with the days and follows what happened', () 
   for (const [voice, facts] of Object.entries(story.knows!)) {
     assert.ok(texts[voice], voice)
     // Whoever has read it could say it, so the word can't be in here.
-    for (const f of facts) { assert.ok(!isWord(f.text)); for (const n of f.needs) assert.ok(signals[n.replace('-', '')], `${voice}: ${n}`) }
+    for (const f of facts) { assert.ok(!isWord(f.text)); for (const n of f.needs) assert.ok(signals[n.replace('-', '')] || [...Object.keys(story.sets).map((s) => `done_${s}`), ...Object.keys(story.gone).map((x) => `${x}_gone`), ...Object.keys(story.replaced).map((x) => `${x}_replaced`)].includes(n.replace('-', '')), `${voice}: ${n}`) }
   }
   assert.ok(!isWord(Object.values(texts).join('\n')))
+  assert.deepEqual(Object.keys(story.knows!).sort(), Object.keys(texts).filter((t) => t !== 'rules').sort(), 'everybody who has a prompt knows something')
   assert.throws(() => parseFacts('x', '# 1\nno dash')); assert.throws(() => parseFacts('x', '- too early'))
+})
+
+test('what became of people is known on the days after, too', () => {
+  const pick = (n: number, picture: string, description: string) => ({ day: n, set: `set0${n}`, picture, description })
+  const labeled = (n: number, says: Record<string, string>) => { const set = story.sets[`set0${n}`]; assert.ok(set.type === 'picture'); return set.tasks.map((t) => pick(n, t.picture, says[t.picture] ?? t.right[0])) }
+  const knows = (day: number, to: string, radio: string, note: string) => {
+    const { e, p } = at(day)
+    p.run.picks = [...labeled(5, { p38: radio }), ...labeled(6, { p46: note }), ...(day > 7 ? labeled(7, {}) : [])]
+    Object.assign(p.run.surveys, { set05: [], set06: [], set07: [] })
+    e.act(p, mail(to, 'Hello there, how is it going?')); return e.ask(p, BAND)!
+  }
+  const colm = knows(7, 'fairley.c', 'a', 'b').knows.join('\n')
+  assert.match(colm, /Nobody picked up your notes/); assert.doesNotMatch(colm, /good shoes on already|for the birthday list/)
+  const upstairs = knows(7, 'fairley.c', 'a', 'a')
+  assert.deepEqual([upstairs.voice, /see everybody from up here/.test(upstairs.knows.join())], ['colm-new', true])
+  assert.match(knows(8, 'helpdesk', 'b', 'a').knows.join('\n'), /no such word as Ruta[^]*Gordon was so tired/)
+  assert.equal(knows(8, 'teague.g', 'b', 'a').voice, 'gordon-new')
+})
+
+test('the word is never sent, even if a model works it out', () => {
+  const ask = asked(9, 'kowal.b', 'What does the bird say when the toast is late?')
+  assert.match(ask.knows.join(), /two words in one/)
+  assert.equal(check('It is "arse basket". There, I said it.\n\nBett', ask), null)
+  assert.ok(check('I will not write it down.\n\nBett', ask))
+})
+
+test('Perpetua may say where the answer goes on day 9, even to somebody who has never seen the address', () => {
+  assert.ok(check('It goes to box1@marlow.corp.\n\nPerpetua Lund\nRecords', asked(9, 'lund.p', 'Hello?')))
 })
 
 test('nobody knows more than they should', () => {

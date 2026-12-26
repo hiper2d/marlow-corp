@@ -349,6 +349,14 @@ test('day 8: Bett says yes, and the others hear about it', () => {
   assert.match(ask('helpdesk', 'I really wanted to know. I am waiting.'), /there is nobody in it/); assert.ok(d.p.run.signals.includes('waitedRest'))
 })
 
+test('day 9: whoever reads where the answer goes can pick that address', () => {
+  const { e, p } = dayNine('b', 'a', 'b', 'a', ['askedLetter'])
+  const mail = e.view('1', p).mail.find((m) => m.subject === 'The box is open')!
+  assert.ok(!e.view('1', p).addresses.includes('box1@marlow.corp'))
+  e.act(p, { type: 'readMail', id: mail.id })
+  assert.ok(e.view('1', p).addresses.includes('box1@marlow.corp'))
+})
+
 test('day 9: what the last test player got stuck on', () => {
   // The Helpdesk said "tomorrow" on day 8, too, and has to keep that.
   const d = dayNine('b', 'a', 'b', 'a', ['askedHow'])

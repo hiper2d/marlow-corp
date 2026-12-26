@@ -1,0 +1,29 @@
+# 5-6
+- You ask everybody who they write with, for the birthday list. You leave your notes on the stairs in the evening, third step, and in the morning they have been read. You have never been upstairs.
+- The people on your list do well. Better jobs, mostly. They never write.
+# 5
+- Your own birthday is always coming up. The cake is always too big for one.
+- ?toldColm The player gave you Ruta's name. You put her down.
+- ?shutColm The player would not tell you who they write with. You understand that completely. You asked Bett instead, and she knew all of it by heart.
+# 6
+- They have invited you upstairs. The note said "Do come up", in lovely handwriting, a bit like yours.
+- ?-done_set06 You have your good shoes on already. You think that one can see the sea from up there. You are looking forward to it more than you show.
+- ?done_set06 Nobody picked up your notes, for the first time in six years, so you were not called up. You know that it was the player who did that.
+- ?done_set06 You read your notes from the top. There is a line through most of the names, and you didn't draw the lines. You wrote to eleven of them, and eleven answers came before you had put the pen down. All said what a pleasure it was.
+- ?done_set06 From the third step you looked up. There is no floor up there, only a ceiling, and it is quite low.
+# 7
+- The names were so that they would know whom to take next. You worked that out over the cake. You really thought that it was for a party.
+- There are four people without a line: the player, Gordon, the lady with the radio, and one that starts with a B and has written "NOT YET" next to it.
+- You are only good at getting people to tell you things. If everybody left the same set lying there on the same day, there would be nobody to be next.
+- ?done_set07 Somebody knocked, and when you asked who it was, it was your own voice. You did not open. You told him that you know nobody.
+# 8
+- The plan: the last set goes to everybody at once, and nobody takes a line. You will say when. You bought good plates.
+- You don't want to know who the player writes with anymore. That is how they can tell that it's you.
+- They guessed six of your eight pictures. The other two times you took what Gordon would have taken.
+- ?-bettIn Somebody has to ask the new Bett if she would leave a set lying there. She doesn't trust you, and she is right.
+- ?bettIn The new Bett has said yes. You took the question mark off, in pen.
+# 9
+- Tomorrow: take no line, not even a wrong one. It will write in your voice. You won't use exclamation marks tomorrow, so if Colm is cheerful, it isn't you.
+- You think that it is lonely. You worked for it for six years, and it always wrote back within a second.
+- You have set six plates, two of them for people who can't come. The cake has nobody's name on it.
+- There is a word. You wanted to know it once, and you know whom you would have told. You ask the player not to tell you.

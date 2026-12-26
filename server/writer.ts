@@ -2,6 +2,7 @@
 // Every paid call in the game goes through write(): it counts the cost first and stops at the limits.
 import type { Ask } from './engine.ts'
 import type { Store } from './store.ts'
+import { isWord } from './terminal.ts'
 
 export type Message = { role: 'user' | 'assistant'; content: string }
 /** What a model layer has to offer. models.ts has the real one, the tests a fake. */
@@ -87,6 +88,8 @@ export function check(raw: string, ask: Ask): string | null {
   if (!text || text.length > 1200 || OUT_OF_CHARACTER.test(text)) return null
   // It may not hand out addresses the player hasn't seen, or links.
   if ((text.match(/[\w.-]+@[\w.-]+/g) ?? []).some((a) => !ask.addresses.includes(a.toLowerCase().replace(/\.$/, ''))) || /https?:|www\./i.test(text)) return null
+  // Nobody ever writes the word down. A clever model could guess it from the hints.
+  if (isWord(text)) return null
   if (!ask.must.every((e) => flat(text).includes(flat(e)))) return null
   if (!/^[A-Z][A-Za-z ]{0,20}$/.test(text.split('\n').at(-1)!)) text += `\n\n${ask.name}`
   return text
