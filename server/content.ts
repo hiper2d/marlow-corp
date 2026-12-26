@@ -27,8 +27,8 @@ export type SentenceSet = { id: string; type: 'sentence'; level: number; intro: 
 export type PairText = { id: string; options: Record<string, string>; right: string; pinned?: true }
 export type PersonSet = { id: string; type: 'person'; level: number; intro: string; tasks: PairText[]; more?: PairText[] }
 /** Lines with their speaker. 0 is a line that belongs to neither: any answer is accepted, and saved. */
-export type CallText = { id: string; title: string; lines: [0 | 1 | 2, string][] }
-export type CallSet = { id: string; type: 'speaking'; level: number; intro: string; tasks: CallText[] }
+export type CallText = { id: string; title: string; lines: [0 | 1 | 2, string][]; pinned?: true }
+export type CallSet = { id: string; type: 'speaking'; level: number; intro: string; tasks: CallText[]; more?: CallText[] }
 export type TaskSet = PictureSet | LightsSet | SentenceSet | PersonSet | CallSet
 export type TaskType = TaskSet['type']
 export type Survey = {

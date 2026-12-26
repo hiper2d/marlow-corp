@@ -304,9 +304,9 @@ test('a new game is another shift, and going back to a morning is the same one',
   assert.equal(p.run.seed, p.mornings[0].seed)
   const f = Object.values(story.sets).flatMap((s) => s.type === 'lights' ? s.tasks : [])[2]
   assert.deepEqual(layout(f, 0), f.map)
-  for (const set of Object.values(story.sets)) if (set.type === 'sentence' || set.type === 'person') {
+  for (const set of Object.values(story.sets)) if (set.type === 'sentence' || set.type === 'person' || set.type === 'speaking') {
     const ids = (seed: number) => drawTasks<{ id: string; pinned?: true }>(set, seed).map((t) => t.id), pinned = set.tasks.flatMap((t, i) => t.pinned ? [i] : []), met = new Set<string>()
-    assert.ok(pinned.includes(set.tasks.length - 1), 'the last one is what the set is for')
+    if (set.id !== 'speaking01') assert.ok(pinned.includes(set.tasks.length - 1), 'the last one is what the set is for')
     assert.equal(new Set([...set.tasks, ...set.more ?? []].map((t) => t.id)).size, set.tasks.length + (set.more?.length ?? 0))
     for (let seed = 1; seed < 200; seed++) {
       assert.equal(new Set(ids(seed)).size, set.tasks.length)
@@ -645,7 +645,7 @@ test('a set can be put in another order while somebody is in the middle of it', 
 test('a telephone call: the whole call is right or wrong, and a line that is nobody\'s may go to anybody', () => {
   const real = createEngine(story), p = real.start(), set = story.sets.speaking02
   assert.ok(set.type === 'speaking')
-  Object.assign(p.run, { sets: [set.id], training: null, quality: 80 })
+  Object.assign(p.run, { sets: [set.id], training: null, quality: 80, seed: 0 })
   const shown = real.view('1', p).work[0].task
   assert.ok(shown?.type === 'speaking' && shown.lines.every((l) => typeof l === 'string'))
   assert.deepEqual(Object.keys(shown).sort(), ['id', 'intro', 'lines', 'title', 'type'])

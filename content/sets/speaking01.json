@@ -56,7 +56,8 @@
      2,
      "Do you need it now, or when it's ready?"
     ]
-   ]
+   ],
+   "pinned": true
   },
   {
    "id": "c02",
@@ -147,6 +148,146 @@
     [
      2,
      "See you in spring, then."
+    ]
+   ]
+  }
+ ],
+ "more": [
+  {
+   "id": "c04",
+   "title": "A wake-up call",
+   "lines": [
+    [
+     1,
+     "Front desk, good evening."
+    ],
+    [
+     2,
+     "Could you wake me at seven?"
+    ],
+    [
+     1,
+     "Of course. Which room?"
+    ],
+    [
+     2,
+     "I'm not in a room yet. I'm at the airport."
+    ],
+    [
+     1,
+     "Then how would I wake you?"
+    ],
+    [
+     2,
+     "I thought you might ring."
+    ],
+    [
+     1,
+     "We only have a bell, sir."
+    ],
+    [
+     2,
+     "Is it loud?"
+    ],
+    [
+     1,
+     "It's loud for us."
+    ],
+    [
+     2,
+     "I'll leave the window open."
+    ]
+   ]
+  },
+  {
+   "id": "c05",
+   "title": "A cake",
+   "lines": [
+    [
+     1,
+     "Corner Bakery, hello?"
+    ],
+    [
+     2,
+     "I ordered a cake with writing on it."
+    ],
+    [
+     1,
+     "Yes, for Margaret."
+    ],
+    [
+     2,
+     "It says \"Happy birthday, Margret.\""
+    ],
+    [
+     1,
+     "Oh no. We forgot an A."
+    ],
+    [
+     2,
+     "She says she prefers it."
+    ],
+    [
+     1,
+     "Then what can I do for you?"
+    ],
+    [
+     2,
+     "Could you change it on the receipt, too?"
+    ],
+    [
+     1,
+     "I can do that."
+    ],
+    [
+     2,
+     "And on her name tag. She works for you."
+    ]
+   ]
+  },
+  {
+   "id": "c06",
+   "title": "A library book",
+   "lines": [
+    [
+     1,
+     "City library."
+    ],
+    [
+     2,
+     "I have a book here that's a bit late."
+    ],
+    [
+     1,
+     "How late?"
+    ],
+    [
+     2,
+     "The stamp says 1988."
+    ],
+    [
+     1,
+     "Did you like it?"
+    ],
+    [
+     2,
+     "I haven't finished it."
+    ],
+    [
+     1,
+     "You could still bring it back."
+    ],
+    [
+     2,
+     "I'm on page forty. It's getting good."
+    ],
+    [
+     1,
+     "Then take your time."
+    ],
+    [
+     2,
+     "I have been."
     ]
    ]
   }

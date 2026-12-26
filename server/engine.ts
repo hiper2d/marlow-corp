@@ -146,7 +146,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   /** A set as it is in this game. */
   const setOf = (run: Run, id: string): TaskSet => {
     const set = story.sets[id]
-    return set.type === 'sentence' ? { ...set, tasks: drawTasks(set, run.seed) } : set.type === 'person' ? { ...set, tasks: drawTasks(set, run.seed) } : set
+    return set.type === 'sentence' ? { ...set, tasks: drawTasks(set, run.seed) } : set.type === 'person' ? { ...set, tasks: drawTasks(set, run.seed) } : set.type === 'speaking' ? { ...set, tasks: drawTasks(set, run.seed) } : set
   }
   /** How many pictures or floors of a set are done. */
   function doneIn(run: Run, set: TaskSet): number {
