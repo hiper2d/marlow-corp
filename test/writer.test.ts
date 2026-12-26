@@ -10,7 +10,10 @@ import { HOLD, prompts, writerFor } from '../server/ai.ts'
 import { createApp } from '../server/app.ts'
 import { createEngine, type Ask, type Progress } from '../server/engine.ts'
 import { agentFor, band } from '../server/models.ts'
+import { parseFacts } from '../server/content.ts'
 import { FileStore } from '../server/store.ts'
+import { isWord } from '../server/terminal.ts'
+import { signals } from '../tools/meanings.ts'
 import { story } from '../server/story.ts'
 import { check, conversation, createWriter, instructions, SPENDING, Unpaid, type Models } from '../server/writer.ts'
 
@@ -111,6 +114,24 @@ test('every voice in the story has a prompt, and all mails and prompts are plain
   for (const by of Object.values(story.voices)) for (const who of Object.keys(by)) assert.ok(texts[who] || story.scripted?.includes(who), who)
   for (const who of Object.keys(story.replaced)) assert.ok(texts[`${who}-new`], who)
   for (const [f, t] of Object.entries(texts)) assert.match(t, /^[\x20-\x7e\n]+$/, f)
+})
+
+test('what a character knows grows with the days and follows what happened', () => {
+  const knows = (day: number, to: string, signals: string[] = []) => { const { e, p } = at(day); p.run.signals.push(...signals); e.act(p, mail(to, 'Hello there, how is it going?')); return e.ask(p, BAND)!.knows.join('\n') }
+  assert.doesNotMatch(knows(1, 'kowal.b'), /Martin|cardigan/); assert.match(knows(1, 'kowal.b'), /won't put his name/)
+  assert.match(knows(2, 'kowal.b'), /called Martin/); assert.doesNotMatch(knows(2, 'kowal.b'), /won't put his name/)
+  assert.match(knows(3, 'kowal.b'), /blue middle button/)
+  assert.doesNotMatch(knows(4, 'kowal.b'), /Mister|Your mother made it|frightens/, 'the new one gets nothing from the old one')
+  assert.match(knows(9, 'teague.g'), /called Martin/, 'nobody forgets')
+  assert.match(knows(1, 'aldous.w'), /has not sent a writing sample/); assert.match(knows(1, 'aldous.w', ['refused']), /had soup/)
+  assert.match(knows(4, 'sandell.r', ['rutaTold']), /your number went up/); assert.doesNotMatch(knows(4, 'sandell.r'), /your number went up/)
+  for (const [voice, facts] of Object.entries(story.knows!)) {
+    assert.ok(texts[voice], voice)
+    // Whoever has read it could say it, so the word can't be in here.
+    for (const f of facts) { assert.ok(!isWord(f.text)); for (const n of f.needs) assert.ok(signals[n.replace('-', '')], `${voice}: ${n}`) }
+  }
+  assert.ok(!isWord(Object.values(texts).join('\n')))
+  assert.throws(() => parseFacts('x', '# 1\nno dash')); assert.throws(() => parseFacts('x', '- too early'))
 })
 
 test('nobody knows more than they should', () => {

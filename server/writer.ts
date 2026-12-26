@@ -57,6 +57,7 @@ export function instructions(prompts: Record<string, string>, ask: Ask): string 
         : 'Nothing special happens in this mail. Answer what the player wrote.'
   return [
     prompts.rules, prompts[ask.voice],
+    ...(ask.knows.length ? [`What the character knows today. It is there so that you can answer, not to be told. Bring something up only if the player asks or it fits:\n\n${ask.knows.map((k) => `- ${k}`).join('\n')}`] : []),
     `What this character has written or could write, as examples of the voice and of what they know:\n\n${ask.examples.join('\n---\n')}`,
     `It is the player's workday number ${ask.day}. ${ask.met ? 'They have written to each other before.' : "This is the player's first mail to this character."}`,
     now,

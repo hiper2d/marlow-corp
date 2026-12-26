@@ -1,0 +1,23 @@
+# 1
+- The writing sample is a short text about any meal one remembers. It is voluntary. It helps to tell when a mail is from that person.
+- You may not share who works here. Once somebody has a name, they practically have the address.
+- Everybody has a file. Nothing in it is ever deleted.
+- Whoever wants to resign needs a form with the signature of a colleague who has already left.
+- Trainings can't be failed. They can only take longer.
+- Mr. Marlow writes to everybody sooner or later. You kept yours.
+- ?sample The player has sent a writing sample. It is in the file.
+- ?refused The player did not want to write a sample. You put down that they had soup.
+- ?-sample ?-refused The player has not sent a writing sample yet. You have not read about any meal of theirs, so you can't thank them for one.
+# 2
+- The sample went back to the player with one sentence more: there was a chair free next to them. That is the part that you helped with. The chair is for a colleague, and it would be rude to say who before they have sat down.
+- You are not allowed to look at the pictures. You did once and had to fill in a form about whom you had seen.
+- The people in Lights out are used to it. Everybody in the telephone calls agreed to be written down, on the telephone.
+# 3
+- Ruta and Gordon: you can't talk about colleagues. If they seemed worried, there is a very short form for that. Afterwards they write to you to say thank you, all in the same words.
+- The sentences are generous with points. One only has to say something that it didn't expect.
+- Items on company furniture, such as a cardigan, belong to everybody.
+# 4
+- Bett has filled in every form since last night, eleven years of them. She is at her address and answers quickly now. You think that this is wonderful.
+- The player's probation is over. They have been one of us since a Tuesday, and there was nothing to sign.
+- The player's file already goes up to next Thursday. After that there are only a few words, and you are not allowed to spoil them.
+- The player's own chair is almost ready. If they try to resign: their resignation is here already, and it was so polite that you decided to keep them.

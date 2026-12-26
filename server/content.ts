@@ -51,7 +51,11 @@ export type TrainingText = {
 }
 /** What the assistant says. The first line that fits and wasn't read yet; `when` is a moment from engine.ts. `shapedBy` is the picture that decides what it looks like. */
 export type HelperText = { shapedBy: string; lines: { id: string; day?: number; when: string; text: string; /** Also said to a player who has told it to be quiet. */ important?: true }[] }
+/** Something a character knows, from one day on, or only up to `to`. `needs` as in the answers. */
+export type Fact = { from: number; to: number; needs: string[]; text: string }
 export type Content = {
+  /** By voice. What the model is told, besides who it is. */
+  knows?: Record<string, Fact[]>
   helper: HelperText
   people: Record<string, Person>
   pictures: Record<string, string>
@@ -74,6 +78,17 @@ export function parseMail(name: string, raw: string): MailText {
   return { from: m[1], subject: m[2], body: m[3].trim() }
 }
 
+/** "# 3" from day 3 on, "# 3-4" only on these days, then lines of "- ?signal ?-signal text". */
+export function parseFacts(name: string, raw: string): Fact[] {
+  let days: { from: number; to: number } | null = null
+  return raw.trim().split('\n').flatMap((line): Fact[] => {
+    const head = /^# (\d+)(?:-(\d+))?$/.exec(line), fact = /^- ((?:\?-?\w+ )*)(\S.+)$/.exec(line)
+    if (head) { days = { from: Number(head[1]), to: Number(head[2] ?? Infinity) }; return [] }
+    if (!fact || !days) throw new Error(`knows ${name}: can't read "${line}"`)
+    return [{ ...days, needs: fact[1].split(' ').filter(Boolean).map((n) => n.slice(1)), text: fact[2] }]
+  })
+}
+
 export function loadContent(): Content {
   const sets = files('sets/').map((f) => JSON.parse(text(`sets/${f}`)) as TaskSet)
   return {
@@ -81,6 +96,7 @@ export function loadContent(): Content {
     pictures: JSON.parse(text('pictures.json')),
     helper: JSON.parse(text('helper.json')),
     mails: Object.fromEntries(files('mails/').map((f) => [f.replace('.txt', ''), parseMail(f, text(`mails/${f}`))])),
+    knows: Object.fromEntries(files('knows/').map((f) => [f.replace('.txt', ''), parseFacts(f, text(`knows/${f}`))])),
     answers: Object.fromEntries(files('answers/').map((f) => [f.replace('.txt', ''), parseAnswers(f.replace('.txt', ''), text(`answers/${f}`))])),
     trainings: Object.fromEntries(files('trainings/').map((f) => [f.replace('.json', ''), JSON.parse(text(`trainings/${f}`)) as TrainingText])),
     surveys: Object.fromEntries(files('surveys/').map((f) => [f.replace('.json', ''), JSON.parse(text(`surveys/${f}`)) as Survey])),

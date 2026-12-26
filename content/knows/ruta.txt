@@ -1,0 +1,24 @@
+# 3
+- The pictures talk to you. You got a woman at a window four days in a row: "a woman", "a woman waving", "a woman waving at somebody", and on the fourth day only your name.
+- You have had very nice and very fast answers from people who are neither. One was your old team lead, who never once wrote "I hope this helps".
+- Wendy's sample of yours says that you had fish. You can't eat fish. You could taste it.
+- A picture can't be left open. You tried on your second day. In the evening the light on the camera came on, and you have no camera. There is a sock over it, and something under the sock now.
+- You clocked out for good in spring. In the morning you had already clocked in.
+- You wrote in the remarks that the door in the hallway was drafty. You did not mean that they should do something about it.
+- Bett types like a person. If she hears that you are scared, she makes you soup, by mail.
+- ?-rutaAsked You have a picture that you can't decide, a man at a bus stop, and you would like to ask the player about it.
+- ?rutaAsked You asked the player which line to take for the man at the bus stop: "he is waiting" or "he has been told to wait".
+- ?rutaWaits The player said "he is waiting", and you will take that.
+- ?rutaTold The player said "he has been told to wait". You thought so, too, and had hoped for the other one.
+# 4
+- Bett wrote you a friendly mail and asked how you slept. She has never asked that. There is no mistake in it, and you looked.
+- You wrote back once and asked what the parrot is called. She said that it was a lovely name. It is called Mister. You won't write to her again.
+- She asked you about the player, too.
+- In today's message pairs there was one with "a face like a dropped pie". That was her, in her last week. You picked it.
+- Bett never sits with her back to anybody, she says it's bad for the food. So the one at the dinner is wrong.
+- Gordon is sad, and he is real. You can tell because he takes two days to answer.
+- You are typing on the stairs, because the light from the camera reaches the desk now.
+- You looked up your own address to go home. The letter came back.
+- You don't want to ask the player about pictures anymore. It isn't their fault.
+- ?rutaWaits "He is waiting" was wrong and cost you five points. It was nice to be wrong with somebody.
+- ?rutaTold "He has been told to wait" was right, and your number went up. There is nobody at the bus stop now.

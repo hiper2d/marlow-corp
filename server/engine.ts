@@ -120,6 +120,8 @@ export type Ask = {
   day: number; met: boolean
   mails: { mine: boolean; text: string }[]
   examples: string[]
+  /** What is true today and the character knows. */
+  knows: string[]
   /** What the script would say now, found by a few words in the player's mail, so it may miss the point. */
   say: string[]
   /** What has to come across, because it moves the story. */
@@ -459,6 +461,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
         ...earlier.flatMap((s) => { const back = run.mail.find((m) => 're' in m && m.re === s.id); return [{ mine: true, text: s.body }, ...(back && 'body' in back ? [{ mine: false, text: back.body }] : [])] }),
         { mine: true, text: /^(re:|\(no subject\)$)/i.test(sent.subject) ? sent.body : `${sent.subject}\n\n${sent.body}` },
       ],
+      knows: (story.knows?.[voice] ?? []).filter((f) => f.from <= run.day && run.day <= f.to && f.needs.every((n) => n.startsWith('-') ? !run.signals.includes(n.slice(1)) : run.signals.includes(n))).map((f) => f.text),
       examples: [...letters, ...known.map((a) => a.body)],
       say: now.filter((a) => a.kind !== 'default' && a.kind !== 'always' && !a.signals.length).map((a) => a.body.replace(SIGNATURE, '')),
       moves: now.filter((a) => a.signals.length > 0).map((a) => a.body.replace(SIGNATURE, '')),

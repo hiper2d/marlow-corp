@@ -44,6 +44,8 @@ may reach a browser. `node content/check.mjs` checks the files.
   `?word` after the list means only if that is true, `?-word` only if not: a signal, `met` (wrote to them on an earlier day), `day2`,
   `worked` (a set is finished today), `did_set01` (its pictures are done), `done_set01` (the survey, too). A later file (`bett-2`) comes first; questions it
   has no words for are answered from the earlier ones. So lines that only make sense on one day need `?day1`.
+- `knows/` - for the model: what a character knows, by voice (`bett-new` is whoever took over from Bett). `# 3` means from day 3 on, `# 3-4` only on these days, then one fact per line.
+  `- ?signal text` only if that has happened, `?-signal` only if not. Write to the character ("You have one chair"). Days 1 to 4 are done; people without a file only have their prompt and their old answers.
 - `prompts/` - for the day when a model writes the mails (`server/writer.ts`). `rules.txt` for everybody, one file per person, `-new` for whoever took over the address.
   The game still decides: blocks it finds in `answers/` are notes for the model, a block with a signal has to come across in other words, and
   all blocks up to that day are the examples of the voice. `= he is waiting; told to wait` at the end of a block's first line are words that the player will need: they have to be in the mail. Addresses in a block always are. So good blocks stay worth writing. `npm run test:live` lets real models answer.
