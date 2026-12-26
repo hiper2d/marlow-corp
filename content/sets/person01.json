@@ -15,7 +15,7 @@
     {
       "id": "w02",
       "options": {
-        "a": "Dear team, today is a day. Please continue to have it.",
+        "a": "Dear all, the lift is working again. There was nobody in it.",
         "b": "Dear all, the lift is stuck again. Terry is in it. He says he's fine."
       },
       "right": "b",
@@ -25,14 +25,14 @@
       "id": "w03",
       "options": {
         "a": "I can't come in tomorrow, my daughter has a thing with her ear.",
-        "b": "I will be sick tomorrow between nine and five. Then I will be well."
+        "b": "I can't come in tomorrow, my daughter is ill. She will be well on Thursday."
       },
       "right": "a"
     },
     {
       "id": "w04",
       "options": {
-        "a": "Happy birthday! You are now older than before. We are all very proud.",
+        "a": "Happy birthday from all of us! We hope you have many more, and that you have them here.",
         "b": "happy birthday!! theres cake in the small kitchen, be quick, Neil knows about it"
       },
       "right": "b"

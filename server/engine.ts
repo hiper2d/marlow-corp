@@ -186,6 +186,12 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const before = t.from && run.picks.find((p) => p.picture === t.from)?.description, echo = before && t.echo?.[before]
     return echo ? { ...t.descriptions, [t.right[0]]: echo } : t.descriptions
   }
+  /** From day 3 on a wrong label is put right in front of the player, so that they can learn what is wanted. */
+  function corrected(run: Run, set: TaskSet): string | null {
+    if (set.type !== 'picture' || !set.corrects) return null
+    const pick = run.picks.filter((p) => p.set === set.id).at(-1), task = set.tasks.find((t) => t.picture === pick?.picture)
+    return !pick || !task || task.right.includes(pick.description) ? null : texts(run, task)[task.right[0]]
+  }
   function picked(run: Run, picture: string): string {
     const pick = run.picks.find((p) => p.picture === picture), set = pick && story.sets[pick.set]
     return set?.type === 'picture' ? texts(run, set.tasks.find((t) => t.picture === picture)!)[pick!.description] : ''
@@ -546,6 +552,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
           const person = from ? story.people[from] : null
           return { from: person?.name ?? null, address: person?.address ?? null, text }
         }) : null,
+        corrected: corrected(run, set),
         lastFloor,
         opened: ended.at(-1) ?? null, surprises: ended.filter((e) => !e.same).length,
       }

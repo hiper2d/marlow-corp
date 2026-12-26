@@ -17,10 +17,12 @@
     { "id": "lights", "when": "lights", "text": "Are you stuck? Press \"Show me an empty room\" and I'll look for you. I'm good at empty rooms!" },
     { "id": "home2", "day": 2, "when": "canLeave", "text": "That was a lovely day! I liked the part where you worked." },
 
+    { "id": "wrong3", "day": 3, "when": "wrong", "text": "They corrected it for you! Isn't that kind? Take the plain one, the one that sees less. You see so much!" },
     { "id": "never3", "day": 3, "when": "neverWrote", "text": "You haven't written to anybody yet. That's fine! You have me." },
     { "id": "wrote3", "day": 3, "when": "wrote", "text": "Good morning! You've written {mails} so far. Nothing to me. That's fine!" },
     { "id": "sentence", "day": 3, "when": "sentence", "text": "I love this one! Somebody guesses how your sentence ends. If the guess is wrong, you win. Don't tell me the end." },
 
+    { "id": "wrong4", "day": 4, "when": "wrong", "text": "Corrected! Take the one where everything is fine. Everything is fine!" },
     { "id": "bett4", "day": 4, "when": "newBett", "text": "Bett's mails are so easy to read now! Did you help her?" },
     { "id": "fallen", "day": 4, "when": "fell", "text": "Don't pick it up. It's fine where it is." },
     { "id": "home4", "day": 4, "when": "canLeave", "text": "Are you leaving already? You can. I just like to ask." }

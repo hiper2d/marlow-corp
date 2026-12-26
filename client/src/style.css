@@ -107,6 +107,8 @@ dd { margin: 0; overflow-wrap: anywhere; }
 
 .question { display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr); gap: 12px 20px; max-width: 1000px; }
 .question h2 { margin: 0; }
+.corrected { margin: 0 0 4px; padding: 8px 12px; background: #ffffe1; border: 1px solid #000; }
+.question .corrected { grid-column: 1 / -1; margin: 0; }
 .progress { justify-self: end; display: flex; gap: 2px; padding: 3px; background: #fff; box-shadow: var(--in); }
 .progress span { width: 12px; height: 16px; }
 .progress .on { background: var(--title); }

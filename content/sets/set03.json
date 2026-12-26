@@ -3,6 +3,7 @@
   "type": "picture",
   "level": 2,
   "day": 3,
+  "corrects": true,
   "tasks": [
     {
       "picture": "p25",
@@ -23,11 +24,12 @@
       "descriptions": {
         "a": "The desk of somebody who will be right back.",
         "b": "The desk of somebody who said they would be right back.",
-        "c": "A desk at home. The rest of the house is being quiet for it.",
+        "c": "A desk with a computer.",
         "d": "Somebody works here. You said so on your first day."
       },
       "right": [
         "d",
+        "c",
         "a"
       ],
       "from": "p04",
@@ -83,7 +85,7 @@
       "descriptions": {
         "a": "A hallway with three closed doors.",
         "b": "A hallway with three closed doors. The knocking is not from these.",
-        "c": "A hallway. The draft has stopped.",
+        "c": "A hallway. The draft has stopped since you were last here.",
         "d": "A hallway where nobody can come out by mistake."
       },
       "right": [
@@ -118,8 +120,8 @@
         "d": "A table that has been set for tomorrow."
       },
       "right": [
-        "c",
-        "a"
+        "a",
+        "c"
       ],
       "note": "The same dinner, later. Answers Bett and the Helpdesk without a word about them."
     }

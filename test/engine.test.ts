@@ -556,6 +556,32 @@ test('finish the sentence: the guess stays sealed until the player has ended it'
   assert.deepEqual([work().finished, work().opened?.guess, work().surprises, p.run.quality], [true, 'SEALED', 1, 92])
 })
 
+test('from day 3 on a wrong label is corrected in front of the player, before that it is not', () => {
+  const e = createEngine(story, () => 0)
+  for (const id of ['set01', 'set02', 'set03', 'set04']) {
+    const set = story.sets[id], p = e.start()
+    assert.ok(set.type === 'picture')
+    Object.assign(p.run, { sets: [id], training: null, picks: [] })
+    assert.equal(e.view('1', p).work[0].corrected, null)
+    for (const t of set.tasks) for (const [description, text] of Object.entries(t.descriptions)) {
+      p.run.picks = [{ day: 1, set: id, picture: t.picture, description }]
+      const says = e.view('1', p).work[0].corrected
+      assert.equal(says, !set.corrects || t.right.includes(description) ? null : t.descriptions[t.right[0]], `${t.picture} ${text}`)
+    }
+  }
+})
+
+test('on day 3 whoever takes the shortest description that is true loses no points', () => {
+  const set = story.sets.set03
+  assert.ok(set.type === 'picture')
+  // The only short one that isn't true to its picture.
+  const false_ = ['A woman cleaning a window.']
+  for (const t of set.tasks) {
+    const short = Object.entries(t.descriptions).filter(([, s]) => !false_.includes(s)).sort((a, b) => a[1].length - b[1].length)[0]
+    assert.ok(t.right.includes(short[0]), `${t.picture}: ${short[1]}`)
+  }
+})
+
 test('a picture that comes back remembers what was said about it', () => {
   for (const [pick, text] of [['a', 'LATER you said a'], ['b', 'LATER b0'], ['c', 'LATER b0']]) {
     const p = engine.start()

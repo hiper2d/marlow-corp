@@ -40,6 +40,9 @@ may reach a browser. `node content/check.mjs` checks the files.
 - **Set 2.** Fewer jokes. The wrong answers make you look at the picture: a number, footprints, a reflection. p17 is the
   reverse of the dinner: the true answer (three people) counts as wrong. All four of p12 say sisters. p14 knows something a photo
   can't show. p18 has two right answers, so for the first time you choose instead of recognize.
+- **Every set from day 3 on has a rule that a player can learn.** Gordon says it in the morning, the assistant after the first mistake, and with `corrects` in
+  the set the portal shows what a wrong label was changed to (the first one in `right`). Day 3: the plain one, the one that sees less. Day 4: the one where
+  nothing is missing and nobody has to worry. A new set needs its rule first, then the lines.
 - **Set 3** (level 2). Most stay calm. One knows the next minute, one talks to whoever is labeling, two came back changed.
 - **Returns.** MARLOW is polite and pleased. It thinks it is doing what you asked. It never
   threatens; it reports. Short sentences, no spooky adjectives. If a line would work on a horror

@@ -3,6 +3,7 @@
   "type": "picture",
   "level": 2,
   "day": 4,
+  "corrects": true,
   "tasks": [
     {
       "picture": "p36",
@@ -26,6 +27,7 @@
         "d": "A fence with a hand."
       },
       "right": [
+        "c",
         "a"
       ],
       "note": "The gray glove from the pairs. Whoever did those first knows whose it is."
@@ -57,6 +59,7 @@
         "d": "A very small room on the fourth floor."
       },
       "right": [
+        "c",
         "a"
       ],
       "note": "Terry is from the pairs."
@@ -70,8 +73,9 @@
         "d": "He is early."
       },
       "right": [
+        "b",
         "a",
-        "b"
+        "d"
       ],
       "note": "Ruta's picture. Whatever she was told on day 3, she put that."
     },
