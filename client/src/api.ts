@@ -25,6 +25,8 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
 }
 
 export const hasToken = () => localStorage.getItem(KEY) !== null
+/** The number this device plays as. It is the first part of the token. */
+export const employee = () => localStorage.getItem(KEY)?.split('.')[0] ?? null
 export const logOut = () => localStorage.removeItem(KEY)
 export const hire = () => call<Slip>('hire', {})
 export const getView = () => call<View>('me/view')

@@ -5,6 +5,7 @@ import { Icon, type IconName } from './Icon.tsx'
 import { Lights } from './Lights.tsx'
 import { Music } from './Music.tsx'
 import { Call } from './Call.tsx'
+import { isOutside, Outside } from './Outside.tsx'
 import { Person } from './Person.tsx'
 import { Sentence } from './Sentence.tsx'
 import { Feedback, Survey } from './Survey.tsx'
@@ -24,6 +25,12 @@ function useRoute(): string[] {
 export const go = (to: string) => { location.hash = to }
 
 export function App() {
+  const [page] = useRoute()
+  // Leaving the portal keeps the day as it is.
+  return isOutside(page) ? <Outside key={page} page={page} /> : <Inside />
+}
+
+function Inside() {
   const [view, setView] = useState<View | null>(null)
   const [loading, setLoading] = useState(hasToken())
   const [error, setError] = useState('')
@@ -65,13 +72,20 @@ export function App() {
     )
   }
   if (!view) return <Login notice={error} onView={(v) => { setError(''); go('inbox'); setView(v) }} />
-  if (view.ending) return <Ended view={view} error={error} act={act} onLeave={() => { logOut(); setError(''); setView(null) }} />
+  if (view.ending) return <Ended view={view} error={error} act={act} onLeave={() => { logOut(); setError(''); setView(null); go('login') }} />
   if (view.clockedOut) return <ClockedOut view={view} error={error} act={act} />
   return <Portal view={view} error={error} act={act} />
 }
 
-function TitleBar({ children }: { children: string }) {
-  return <h1 className="title"><Icon name="computer" size={16} />{children}</h1>
+/** The one button that isn't part of the story. */
+function TitleBar({ news }: { news?: string | null }) {
+  return (
+    <div className="title">
+      {news ? <a className="news" href="#inbox"><Icon name="mail" size={16} />New mail from {news}</a>
+        : <h1><Icon name="computer" size={16} />Marlow Corp Employee Portal</h1>}
+      <a className="exit" href="#menu">Exit</a>
+    </div>
+  )
 }
 
 function Login({ notice, onView }: { notice: string; onView: (v: View) => void }) {
@@ -88,7 +102,7 @@ function Login({ notice, onView }: { notice: string; onView: (v: View) => void }
   return (
     <main className="center">
       <div className="panel login">
-        <TitleBar>Marlow Corp Employee Portal</TitleBar>
+        <TitleBar />
         <div className="pad">
           <p>Please log in to begin your workday.</p>
           <form onSubmit={submit}>
@@ -153,7 +167,7 @@ function Portal({ view, error, act }: PageProps) {
   return (
     <div className="portal">
       <header className="panel" role="status">
-        {news ? <a className="title news" href="#inbox"><Icon name="mail" size={16} />New mail from {news}</a> : <TitleBar>Marlow Corp Employee Portal</TitleBar>}
+        <TitleBar news={news} />
       </header>
       <nav className="panel" aria-label="Portal">
         {items.map((i) => (
@@ -312,7 +326,7 @@ function ClockedOut({ view, error, act }: PageProps) {
   return (
     <main className="center">
       <div className="panel login">
-        <TitleBar>Marlow Corp Employee Portal</TitleBar>
+        <TitleBar />
         <div className="pad">
           <p>You have clocked out of day {view.day}.</p>
           <p>{view.goodbye}</p>
@@ -337,7 +351,7 @@ function Ended({ view, error, act, onLeave }: PageProps & { onLeave: () => void 
   return (
     <main className="center">
       <div className="panel login">
-        <TitleBar>Marlow Corp Employee Portal</TitleBar>
+        <TitleBar />
         <div className="pad">
           {ENDINGS[view.ending!].map((line) => <p key={line}>{line}</p>)}
           {error && <p className="error" role="alert">{error}</p>}

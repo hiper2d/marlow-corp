@@ -13,10 +13,23 @@ p { margin: 0 0 12px; }
 .panel { background: var(--face); box-shadow: var(--out); padding: 3px; }
 .panel.pad, .pad { padding: 16px; }
 .well { background: #fff; box-shadow: var(--in); padding: 10px 12px; }
-.title { display: flex; align-items: center; gap: 8px; background: var(--title); color: #fff; padding: 6px 8px; }
-a.title { font-weight: bold; animation: news 1s steps(2) 3; }
+.title { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--title); color: #fff; }
+.title h1, .news { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 8px; color: #fff; }
+.exit { align-self: stretch; display: grid; place-items: center; min-width: 52px; min-height: 36px; margin: 3px; padding: 0 10px; background: var(--face); box-shadow: var(--out); color: #000; text-decoration: none; }
+.exit:active { box-shadow: var(--in); }
+.outside { max-width: 620px; margin: 0 auto; padding: max(32px, env(safe-area-inset-top)) 16px 32px; min-height: 100dvh; background: #fff; }
+.outside h1 { font-size: 28px; line-height: 1.2; margin-bottom: 14px; outline: none; }
+.outside h2 { margin: 20px 0 8px; }
+.outside ul { margin: 0 0 16px; padding-left: 22px; }
+.outside li { margin-bottom: 8px; }
+.outside .button { color: #000; }
+.outside .choices { margin: 20px 0; }
+.outside nav { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--shade); }
+.outside nav a { display: inline-block; padding: 10px 18px; font-size: inherit; flex: none; }
+.ask { margin: 20px 0; padding: 14px; background: #ffffe1; border: 1px dashed #000; }
+a.news { font-weight: bold; animation: news 1s steps(2) 3; }
 @keyframes news { 50% { background: var(--desk); } }
-@media (prefers-reduced-motion: reduce) { a.title { animation: none; } }
+@media (prefers-reduced-motion: reduce) { a.news { animation: none; } }
 .error { color: #a00000; font-weight: bold; }
 
 button, .button {
