@@ -83,6 +83,9 @@
   over three floors anyway. **Solvable isn't enough, the player has to believe it.** Level 1 now promises "You never have to guess", and startling costs 1, not 3.
   That promise is worth breaking: level 2 leaves it out, and on level 4 it comes back and isn't true.
 - Same model for everybody would make all voices cousins. A random band helps, and a replaced person on another model is the replacement done for real.
+- **Night porter, after Alex's push (2026-12-25).** His falling number is better than my moving person: you see it go. The trick is what it means: the number was right, so somebody had to stop being there.
+  **Horror that keeps the rules of the puzzle beats horror that breaks them.** The other porter counts as a person, so he is a sum before he is a scare.
+- He plays a game more than once and noticed that everything is the same. The second game has to be a new shift, not a memory test.
 ## Task ideas
 "Who is speaking" and "Lost property" are in (Alex, 2026-12-25). Details worth keeping:
 - Who is speaking: early, a man ordering a pizza, badly. Later some lines fit neither speaker, and the two
@@ -92,8 +95,8 @@
 Small games, offered to Alex 2026-12-25. He asked for simple JS games, the choice is open:
 - **Lights out** (my favorite). Minesweeper as a night porter: an office floor from above. Switch off the light in
   every empty room, never on someone still working. A dark room shows how many rooms next to it have somebody in
-  them. L1 fair logic. L2 a number changes after you've seen it: somebody moved. L3 one person is
-  always next to the room you opened last. L4 the whole floor is zeros except beside one room, and it is yours.
+  them. L1 fair logic. L2 a number changes after you've seen it: somebody moved. L3 and L4: the other
+  porter, see `PLAN.md` 4b, task 2b.
 - **Seating plan.** Put people at desks by rules ("Mr. Oar can't sit by the window"). L2 a rule about
   someone not on the list. L3 a rule about you. L4 one desk too many, and it may not stay empty.
   Made-up names early, or it becomes the staff page we don't have.

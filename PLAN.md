@@ -84,6 +84,16 @@ Reason: he played to the end of day 3 and was fired there without having underst
    Finish the sentence says on every page that you score when the guess is wrong.
 1. **Training in the menu.** Its own page: the open course, and finished ones to read again. Labeling says that a training is waiting and links there.
 2. **Volume** instead of on/off, remembered. iPhones ignore the volume of an audio element, so play it through Web Audio.
+2b. **The night porter gets company** (Alex, 2026-12-25: strange characters, words, a number that falls to the ground). Straight after the volume.
+   - Now, levels 1 and 2: whoever is startled says a line (data in the set, once each). Level 1 normal: "Do you mind?" Level 2, once: "There were two of you a minute ago."
+   - Now, level 2, Fourth floor (f12): a 1 comes loose, falls through the rooms below it and off the floor. The person next to it is gone: `P` becomes `.`, the number is 0,
+     `darkRooms` puts their light out by itself, the count of people drops by one. In the Basement (f13) that 1 lies tilted at the bottom, clearly not one of the numbers.
+     The move that f12 has now goes to f11, so each floor has one thing. Same check as `moveSomebody`: only if the rest can be solved, never a person already seen.
+     Respect reduced motion. The numbers are never wrong. It is the first "gone", a day early.
+   - Later, level 3: the other porter, visible, walks through dark rooms towards the last room pressed, one per press. Numbers count him. The solver has to know him.
+     Blank rooms show letters, one per press: the player's own last word from "Finish the sentence" (a fallback if it is long, rude or missing).
+   - Later, level 4: one person on the floor, the player. He comes one room closer with each press and switches off the light. No scare, no chase. This replaces "one person is always
+     next to the room you opened last" from the notebook.
 3. **Main menu and the outside pages.** Continue, start new, About, Rules, Policies, Profile. Plain and honest, out of character. "Exit" in the portal
    leads there and keeps the day as it is. Profile without accounts: this employee number, forget it on this device. Policies: a draft that
    says what is really saved; Alex has to read it before it counts.
@@ -97,12 +107,21 @@ Reason: he played to the end of day 3 and was fired there without having underst
      aren't always right. Reason: Alex (2026-12-25) thought he had to guess. He didn't, but the game never showed him the way to know.
 5. **Go through day 3's pictures** as somebody who wants to do it right. Two of eight want the odd line, the rest the plain one: is there a way to know?
 6. **More music:** two tracks more from `tools/music_box.py`, for the morning and for the evening after the work is done.
+6b. **Every game a bit different** (Alex, 2026-12-25: randomness, but keep what the story needs). One draw when somebody is hired, saved beside `draw`, kept when going back to a morning.
+   A new application draws again. Needs `SAVE_VERSION` 4: do it together with the model draw of task 7. Old saves keep today's fixed sets.
+   - First, cheap: order of the answers (saved picks stay by id), and floors from a file of checked ones made with `tools/floors.mjs`, plus mirroring. f12 and f13 need floors where the fall works.
+   - Pictures: story pictures are pinned (set 1: p01, p04, p07, p08, p09). Go through mails, answers, surveys and `from` before calling any other one free. The rest is drawn from a pile.
+   - Sentences, pairs, calls: a pile per level, the last one pinned (the chair, Bett's pair). Linked things are drawn together: Terry in the lift (w02) with the elevator (p34), the glove (w06, p35).
+   - Then filling the piles is the work for whenever something is blocked. A test plays many draws and looks for a story line about something that wasn't drawn.
 7. **A real model behind `answer()`,** with the counter and the limit, switched off. Tested with a fake.
    - **Models: a cheap band, like in Werewolf** (Alex, 2026-12-25). Each character gets a random model from the band when a game starts. The draw is
      saved beside `draw`, so going back to a morning keeps it. If a model leaves the band, draw again quietly.
    - Mine: when somebody is replaced, they get another model from the band. The voice changes for real.
    - The counter uses each model's own price. Every model in the band has to pass the same saved histories, or it stays out.
-   - Waits for: which models are in the band (asked), a yes on the limit, keys. Build it with the band as a list in one place.
+   - **The band: at most 0.3 cents per turn** (Alex, 2026-12-25). By the table in ai-agents 0.53.0, for 3,000 tokens in and 600 out: mistral-nano, mistral-flash, claude-haiku, gpt-mini,
+     qwen-flash, glm-flash, deepseek-flash, minimax, gemini-lite (0.05 to 0.18 cents). deepseek-pro is just over. Work it out from the price table, don't copy prices. Qwen is tagged slow.
+   - Limit: 2 cents per player and day, 1 dollar per day in all. He wrote "costs are fine"; I told him I take that as a yes. A model without a key isn't in the draw.
+   - Still waits for keys. Build it switched off.
 
 ## Phase 5: day 5, somebody is gone
 
@@ -117,7 +136,7 @@ Reason: after "replaced" comes "gone", and the first trace of a way to stop it. 
 **Waits for Alex: characters on a real model.** `answer()` in `server/engine.ts` is the only door: a model goes
 behind it, the scripted block stays as the backup. Through `@hiper2d/ai-agents`: system prompt, history, command,
 reply plus signals. The player's mail is saved first, the call is repeatable by id and stays outside `store.update`.
-One function counts the cost and stops at a limit per player and per day. Needs his yes on the model and the limit.
+One function counts the cost and stops at a limit per player and per day. Model band and limit: 4b, task 7.
 
 Saved histories are tests; `test:live` runs the same files on real models (Alex or Simona).
 

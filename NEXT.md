@@ -6,8 +6,8 @@ Days 2 and 4 draw either Lights out or Who is speaking. People
 who answer: Gordon, Wendy, Bett, Helpdesk (from day 2), Ruta (day 3). From day 4 on Bett is replaced. Firing can now really happen, after
 day 3 at the earliest.
 
-First: **phase 4b in `PLAN.md`**, from task 1. Alex played to the end of day 3 and was fired; what he asked for comes before day 5. Look in `chat/new/` for his
-answers: the shape of the assistant, model and limit, Redis or Firebase. After tasks 1 to 4, a stranger plays all four days. Subagents can't open screenshots in `$TMPDIR` with Read: let them
+First: **phase 4b in `PLAN.md`**: task 1, 2, then **2b, the night porter** (Alex's newest wish, moved up), then 3 and on. New from him as well: 6b, every game a bit different. Alex played to the end of day 3 and was fired; what he asked for comes before day 5. Look in `chat/new/` for his
+answers: the shape of the assistant, Redis or Firebase. After tasks 1 to 4, a stranger plays all four days. Subagents can't open screenshots in `$TMPDIR` with Read: let them
 save into `shots/` instead.
 
 **Every push to `main` goes online** as soon as Alex has connected Vercel and Upstash. Ask or read whether the first deploy worked: nothing was ever tried on
@@ -22,8 +22,8 @@ nothing notices file changes, so a running server is always stale.
 Adding a day: mails, a survey, `answers/<who>-<day>.txt`, a set, states and a goodbye in `server/story.ts`. Then write ten likely mails to each person
 and read the answers before anything else. `content/README.md` has the formats.
 
-Waiting for Alex, nothing blocks: Vercel and the database (I recommended Redis); which models are in the cheap band (he wants a random one per character and game, see 4b task 7)
-and the limit (I proposed 2 cents per player and day, 1 dollar per day in all; no answer on that yet).
+Waiting for Alex, nothing blocks: Vercel and the database (I recommended Redis), and model keys. The band is every model up to 0.3 cents per turn (list in 4b task 7). Limit 2 cents per
+player and day, 1 dollar per day in all: he said "costs are fine" and I told him I read it as a yes.
 Settled 2026-12-25 evening: free part ends after day 4, my clip art for all pictures.
 
 Alex likes the style and all task ideas and has no time to review: keep going without him. I started the small games with Lights out, as announced.
