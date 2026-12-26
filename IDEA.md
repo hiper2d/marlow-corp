@@ -90,6 +90,17 @@ No tasks that need listening (Alex, 2026-12-25). Background music is wanted, see
 
 Alex's ideas from 2026-12-25. Lines marked (M) are Marlow's way of doing them, not yet confirmed by him.
 
+**Agreed the same evening:**
+- Training is its own item in the menu, not a part of Labeling.
+- **An assistant** in the bottom right corner, like the paperclip in Word. It speaks to the player: first how the portal works, then
+  news (a new task, a training, a mail, the score). Overly positive at the start. It changes later with the state of the game.
+- **Outside the game:** a main menu, and pages like About, Policies, Profile, Rules. Plain, never mixed with the game. Logged in as an
+  employee you see only the game, and you exit to get back to the menu.
+- Music gets a volume control instead of on/off, and more tracks.
+- Pictures: Marlow's own clip art, for now for everything.
+- The free part ends after day 4.
+- Characters on a real model: a cheap one from `@hiper2d/ai-agents`. The model and the limit are not fixed yet.
+
 **Training.** A type of task. The first one is on day 1; later ones come from HR or management at
 irregular times. It can be replayed, and it gets weirder.
 - (M) Short: about five slides and three questions. It counts toward the three tasks a day.

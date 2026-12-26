@@ -6,7 +6,8 @@ Days 2 and 4 draw either Lights out or Who is speaking. People
 who answer: Gordon, Wendy, Bett, Helpdesk (from day 2), Ruta (day 3). From day 4 on Bett is replaced. Firing can now really happen, after
 day 3 at the earliest.
 
-First: **phase 4, task 6 in `PLAN.md`**, a stranger who plays day 4, before planning day 5. Subagents can't open screenshots in `$TMPDIR` with Read: let them
+First: **phase 4b in `PLAN.md`**, from task 1. Alex played to the end of day 3 and was fired; what he asked for comes before day 5. Look in `chat/new/` for his
+answers: the shape of the assistant, model and limit, Redis or Firebase. After tasks 1 to 4, a stranger plays all four days. Subagents can't open screenshots in `$TMPDIR` with Read: let them
 save into `shots/` instead.
 
 **Every push to `main` goes online** as soon as Alex has connected Vercel and Upstash. Ask or read whether the first deploy worked: nothing was ever tried on
@@ -21,13 +22,11 @@ nothing notices file changes, so a running server is always stale.
 Adding a day: mails, a survey, `answers/<who>-<day>.txt`, a set, states and a goodbye in `server/story.ts`. Then write ten likely mails to each person
 and read the answers before anything else. `content/README.md` has the formats.
 
-Waiting for Alex, nothing blocks: Vercel and the database; which model and what limit for real characters; clip art for good or real pictures; where free
-play ends (I proposed day 4). Lines marked (M) in `IDEA.md` are mine and he hasn't confirmed them.
+Waiting for Alex, nothing blocks: Vercel and the database (I recommended Redis); model and limit (I proposed Claude 5.5 Haiku or GPT-6 Luna, 2 cents per player and day, 1 dollar per day in all).
+Settled 2026-12-25 evening: free part ends after day 4, my clip art for all pictures.
 
 Alex likes the style and all task ideas and has no time to review: keep going without him. I started the small games with Lights out, as announced.
 
-Pictures: probably Midjourney for originals, Nano Banana for edits, not final. No generation until he
-says so. My guess is 60 to 80 pictures for the whole game.
 Checkpoints: his call, every day is one. My addition, easy to undo: any earlier morning can be chosen.
 
 Settled by Alex: pages, not windows. Workdays, but no clock: a day ends when the player does one of

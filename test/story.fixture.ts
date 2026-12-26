@@ -46,5 +46,5 @@ export const fixture = (): Story => ({
   goodbyes: { 1: 'Bye.', 2: 'LATER bye' },
   notices: ['n1', 'n2'],
   replaced: { quiet: 3 },
-  rules: { right: 2, wrong: -5, startled: -3, mail: 1, noticeBelow: 70, promotedAt: 40 },
+  rules: { right: 2, wrong: -5, startled: -3, mail: 1, noticeBelow: 70, goodDay: 0.7, promotedAt: 40 },
 })

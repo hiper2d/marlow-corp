@@ -79,6 +79,16 @@ test('one bad day and then good ones is one notice', () => {
   assert.equal(p.run.notices, 1)
 })
 
+test('a low score left over from yesterday brings no notice after a good day', () => {
+  const p = engine.start()
+  day(p, wrong); p.run.quality = 40
+  day(p, right)
+  assert.ok(p.run.quality < 70)
+  assert.equal(p.run.notices, 1)
+  day(p, wrong)
+  assert.equal(p.run.notices, 2)
+})
+
 test('a perfect employee is promoted', () => {
   const p = engine.start()
   for (let i = 0; i < 4; i++) day(p, right)
@@ -471,9 +481,9 @@ test('somebody changes rooms: a number changes, and the floor can still be solve
   assert.equal(moveSomebody(map, [], [4]), null, 'somebody the player has met stays')
 })
 
-test('real story: always picking the first answer gets you fired, and nothing sooner than the third night', () => {
+test('real story: always picking the last answer gets you fired, and nothing sooner than the third night', () => {
   const e = createEngine(story), p = e.start()
-  for (const d of [1, 2, 3]) { assert.deepEqual([p.run.day, p.run.ending], [d, null]); assert.ok(workDay(e, p, () => 'a')); p.run.quality = Math.min(p.run.quality, 60); e.act(p, { type: 'clockIn' }) }
+  for (const d of [1, 2, 3]) { assert.deepEqual([p.run.day, p.run.ending], [d, null]); assert.ok(workDay(e, p, () => 'd')); p.run.quality = Math.min(p.run.quality, 60); e.act(p, { type: 'clockIn' }) }
   assert.equal(p.run.ending, 'fired')
 })
 

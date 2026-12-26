@@ -72,9 +72,30 @@ Reason: the first real loss, and the promise from day 2 is kept: there are six a
 3. **Set 4,** level 2, with the office photo and the dinner. Done 2026-12-25.
 4. **Bett, replaced** (`bett-4`, `replaced` in the story). Done 2026-12-25. She remembers day 1 and can't say what the parrot is called.
 5. **Ruta comes back** with what she was told on day 3. Gordon, Wendy, Helpdesk. Done 2026-12-25. The drawn task may stay open that day.
-6. **A stranger plays day 4.** Open. First task of the next session.
+6. **A stranger plays day 4.** Open. After phase 4b, tasks 1 to 4, so that they also meet the assistant.
 7. **A second type for the pool.** "Who is speaking?", levels 1 and 2. Done 2026-12-25. Day 2 and day 4 now give either this or Lights out. When slot B
    comes in (day 6), the pool needs a third: Lost property or Seating plan.
+
+## Phase 4b: what Alex asked for after playing (2026-12-25, evening). Comes before day 5
+
+Reason: he played to the end of day 3 and was fired there without having understood why.
+
+0. **Fair notices, clear sentences.** Done 2026-12-25. No notice when 70% of the day's pictures were right, even if the score is still low.
+   Finish the sentence says on every page that you score when the guess is wrong.
+1. **Training in the menu.** Its own page: the open course, and finished ones to read again. Labeling says that a training is waiting and links there.
+2. **Volume** instead of on/off, remembered. iPhones ignore the volume of an audio element, so play it through Web Audio.
+3. **Main menu and the outside pages.** Continue, start new, About, Rules, Policies, Profile. Plain and honest, out of character. "Exit" in the portal
+   leads there and keeps the day as it is. Profile without accounts: this employee number, forget it on this device. Policies: a draft that
+   says what is really saved; Alex has to read it before it counts.
+4. **The assistant.** My way of doing it, told to Alex: it has no shape until picture 2 of day 1 (p07), then it looks like the description the player picked: the
+   parrot, the refrigerator in a green hat, two parrots in a refrigerator, or the lamp. Four small drawings and a blank one. The pick is in the save already.
+   - Lines are data in `content/`, by event (new mail, new task, training, score up, score down, notice, idle) and by day. Said once each. The server picks.
+   - Phone: a small face on the edge of the bottom menu, one bubble above it, a tap closes it. Never over a button. It can be sent away.
+   - Days 1 and 2 only help. Day 3: it knows one thing it shouldn't. Day 4: it asks where Bett's typos went, or doesn't notice at all. Decide by writing both.
+   - It also explains what Alex asked: how addresses get into the list.
+5. **Go through day 3's pictures** as somebody who wants to do it right. Two of eight want the odd line, the rest the plain one: is there a way to know?
+6. **More music:** two tracks more from `tools/music_box.py`, for the morning and for the evening after the work is done.
+7. **A real model behind `answer()`,** with the counter and the limit, switched off. Tested with a fake. Waits for his yes on model and limit, and for keys.
 
 ## Phase 5: day 5, somebody is gone
 

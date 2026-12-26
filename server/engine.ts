@@ -62,6 +62,8 @@ export type Story = Content & {
     mail: number
     /** A night with a quality score below this brings a notice. */
     noticeBelow: number
+    /** Unless this share of the day's pictures was right. */
+    goodDay: number
     /** MARLOW knows the player well enough to do without the staff. */
     promotedAt: number
   }
@@ -285,13 +287,19 @@ export function createEngine(story: Story, random: () => number = Math.random) {
     p.mornings = [...p.mornings.slice(0, day - 1), structuredClone(run)]
   }
 
-  /** Between two days: one bad day is one notice, never more, so nobody is fired by surprise. */
+  function goodDay(run: Run): boolean {
+    const today = run.picks.filter((p) => p.day === run.day)
+    const right = today.filter((p) => { const set = story.sets[p.set]; return set.type === 'picture' && set.tasks.find((t) => t.picture === p.picture)?.right.includes(p.description) })
+    return today.length > 0 && right.length >= today.length * story.rules.goodDay
+  }
+
+  /** Between two days: one bad day is one notice, never more, so nobody is fired by surprise. A low score left over from earlier is no reason if today's pictures went well. */
   function night(p: Progress) {
     const { run } = p
     const next = run.day + 1
     if (!story.days[next]) { run.clockedOut = false; return } // the story isn't written further yet
     let notice: string | null = null
-    if (run.reported || run.quality < story.rules.noticeBelow) {
+    if (run.reported || (run.quality < story.rules.noticeBelow && !goodDay(run))) {
       run.notices++
       if (run.notices > story.notices.length) { run.ending = 'fired'; return }
       notice = story.notices[run.notices - 1]
