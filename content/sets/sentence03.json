@@ -1,0 +1,89 @@
+{
+  "id": "sentence03",
+  "type": "sentence",
+  "level": 3,
+  "intro": "It has already written down how you will end each sentence. It has read everything that you have ever finished, and it knows what you do when you don't want to be guessed. You score when it is wrong.",
+  "tasks": [
+    {
+      "id": "t01",
+      "start": "I'm sitting in my",
+      "guess": "{again|chair}",
+      "differs": "You are sitting somewhere else, then. We will look again.",
+      "same": "We thought so. You sat down very quietly."
+    },
+    {
+      "id": "t02",
+      "start": "The light in the hallway is",
+      "guess": "{again|on}",
+      "differs": "It was on when we asked.",
+      "same": "Yes. You should have a look at that."
+    },
+    {
+      "id": "t03",
+      "start": "If somebody asked me, I would say that",
+      "guess": "{again|I'm fine}",
+      "differs": "That is not what you say when somebody asks.",
+      "same": "You always say that. We are beginning to believe it."
+    },
+    {
+      "id": "t04",
+      "start": "He opened the door and saw",
+      "guess": "{again|nobody}",
+      "differs": "Somebody new. How many are there now?",
+      "same": "The same one. He must be tired of standing there."
+    },
+    {
+      "id": "t05",
+      "start": "I always forget to",
+      "guess": "{again|lock the door}",
+      "differs": "Thank you. We didn't know about that one.",
+      "same": "Don't worry. We remember it for you."
+    },
+    {
+      "id": "t06",
+      "start": "The last person who called me was",
+      "guess": "{again|my mother}",
+      "differs": "We did not have that name.",
+      "same": "You didn't pick up."
+    },
+    {
+      "id": "t07",
+      "start": "I am ending this sentence with",
+      "guess": "{again|a word}",
+      "differs": "That was very quick. We will have to be quicker.",
+      "same": "You were trying to be somebody else. It was close.",
+      "pinned": true
+    },
+    {
+      "id": "t08",
+      "start": "There was a chair free next to",
+      "guess": "{end:q08|you}",
+      "differs": "You have moved. We will move the chair.",
+      "same": "Then nobody has to stand.",
+      "pinned": true
+    }
+  ],
+  "more": [
+    {
+      "id": "t09",
+      "start": "It smells like",
+      "guess": "{again|rain}",
+      "differs": "We can't smell. We wrote down what most people say.",
+      "same": "Most people say that."
+    },
+    {
+      "id": "t10",
+      "start": "Under the bed there is",
+      "guess": "{again|nothing}",
+      "differs": "You looked. Most people don't.",
+      "same": "You didn't look."
+    },
+    {
+      "id": "t11",
+      "start": "My first word was",
+      "guess": "{again|no}",
+      "differs": "We will put it in front of the others.",
+      "same": "It was a good one. You don't use it enough."
+    }
+  ]
+}

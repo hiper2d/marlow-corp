@@ -771,3 +771,15 @@ test('level 3 of the drawn tasks is ready for whatever was drawn, and no earlier
   const task = e.view('1', p).work[0].task
   assert.ok(task?.type === 'lost'); assert.equal(task.item, "The mails that you didn't write, tied up with string.")
 })
+
+test('finish the sentence, level 3: whoever always says the same thing is guessed, whoever thinks of something new is not', () => {
+  const { e, p } = dayFive(), play = (say: (i: number) => string) => {
+    p.run.sets = ['sentence03']; p.run.endings = { q01: 'soup.', q08: 'my aunt' }
+    const guesses: string[] = []
+    for (let i = 1; i <= 8; i++) { e.act(p, { type: 'finish', sentence: `t0${i}`, ending: say(i) }); guesses.push(e.view('1', p).work[0].opened!.guess) }
+    return { guesses, surprises: e.view('1', p).work[0].surprises }
+  }
+  assert.deepEqual(play(() => 'a whale').surprises, 3, 'twice, until it knows, and the chair')
+  assert.deepEqual(play((i) => `word ${i}`), { guesses: ['chair', 'on', "I'm fine", 'nobody', 'lock the door', 'my mother', 'a word', 'my aunt'], surprises: 8 })
+  for (const g of play((i) => i < 5 ? 'A whale!' : 'x' + i).guesses) assert.doesNotMatch(g, /[{}]/)
+})
