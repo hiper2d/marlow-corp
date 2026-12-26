@@ -64,6 +64,7 @@ for (const r of read('returns.json')) {
   if (!r.descriptions[r.expected]) bad(where, 'bad "expected"')
   echoFits(where, r)
 }
+for (const l of read('helper.json').lines) if (/[^\x20-\x7e]/.test(l.text) || l.text.length > 125) bad(`helper ${l.id}`, 'plain ASCII, 125 characters at most')
 for (const f of ['mails/', 'answers/', 'surveys/', 'trainings/'].flatMap((d) => readdirSync(new URL(d, import.meta.url)).map((f) => d + f))) {
   if (/[^\x20-\x7e\n]/.test(readFileSync(new URL(f, import.meta.url), 'utf8'))) bad(f, 'use plain ASCII: straight quotes, no em-dash')
 }

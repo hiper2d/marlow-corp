@@ -45,6 +45,7 @@ export const fixture = (): Story => ({
   answers: { boss1: parseAnswers('boss1', '# parrot*, bird !asked\nPolly.\n\n# default\nBusy.\n\n# always\nEnough.'), boss3: parseAnswers('boss3', '# always\nLATER.') },
   goodbyes: { 1: 'Bye.', 2: 'LATER bye' },
   notices: ['n1', 'n2'],
+  helper: { shapedBy: 'onep0', lines: [{ id: 'l1', day: 1, when: 'start', text: 'Hi.' }, { id: 'l2', when: 'shaped', text: 'Me.' }, { id: 'l3', day: 2, when: 'start', text: 'LATER' }] },
   pace: {},
   replaced: { quiet: 3 },
   rules: { right: 2, wrong: -5, startled: -3, mail: 1, noticeBelow: 70, goodDay: 0.7, promotedAt: 40 },

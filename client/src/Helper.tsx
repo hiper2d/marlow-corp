@@ -1,0 +1,46 @@
+import { useState } from 'react'
+import type { View } from '../../shared/types.ts'
+import type { PageProps } from './App.tsx'
+
+const AWAY = 'marlow-helper'
+
+/** The assistant in the corner. Its lines come from the server; it never covers the menu, and it can be sent away. */
+export function Helper({ helper, act }: { helper: View['helper']; act: PageProps['act'] }) {
+  const [away, setAway] = useState(localStorage.getItem(AWAY) === 'away'), [busy, setBusy] = useState(false)
+  const keep = (now: boolean) => { localStorage.setItem(AWAY, now ? 'away' : 'here'); setAway(now) }
+  const { line, shape } = helper
+  const heard = () => { if (line) { setBusy(true); act({ type: 'heard', line: line.id }).finally(() => setBusy(false)) } }
+  return (
+    <div className={`helper ${away ? 'away' : ''}`}>
+      <div role="status">
+        {line && !away && (
+          <div className="bubble">
+            <p>{line.text}</p>
+            <div className="row"><button disabled={busy} onClick={heard}>OK</button><button onClick={() => keep(true)}>Be quiet</button></div>
+          </div>
+        )}
+      </div>
+      <button className="face" aria-label={away ? 'Assistant: come back' : 'Assistant'} onClick={() => away ? keep(false) : line ? heard() : keep(true)}><Shape shape={shape} /></button>
+    </div>
+  )
+}
+
+const FRIDGE = <><path d="M12 12h24v32H12z" fill="#e8eef0" /><path d="M12 25h24M32 17v5M32 29v8" /></>
+const parrot = (x: number, y: number, s: number) => (
+  <g key={x} transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M14 40 L10 47 L20 41 Z" fill="#c03020" /><path d="M12 24 Q10 6 24 6 Q37 7 35 22 Q34 41 22 42 Q12 40 12 24 Z" fill="#30a040" />
+    <path d="M33 14 Q43 15 38 24 Q36 20 32 20 Z" fill="#f0b020" /><path d="M15 24 Q25 22 25 36 Q16 36 15 24 Z" fill="#207030" /><circle cx="28" cy="15" r="2" fill="#000" />
+  </g>
+)
+/** It looks the way the player described one picture. Before that, like nothing. */
+function Shape({ shape }: { shape: View['helper']['shape'] }) {
+  return (
+    <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" stroke="#000" strokeWidth="1.8" strokeLinejoin="round" fill="none">
+      {shape === 'a' ? <>{FRIDGE}<path d="M8 12h32M15 12V4h18v8" fill="#208030" /><circle cx="19" cy="18" r="1.6" fill="#000" /><circle cx="27" cy="18" r="1.6" fill="#000" /></>
+        : shape === 'b' ? parrot(0, 0, 1)
+          : shape === 'c' ? <><path d="M7 5h34v40H7z" fill="#f4f8f8" /><path d="M7 25h34" />{parrot(12, 4, .43)}{parrot(13, 25, .43)}</>
+            : shape === 'd' ? <><path d="M15 6h18l7 18H8z" fill="#d8c890" /><path d="M24 24v16M14 42h20" strokeWidth="3" /><circle cx="20" cy="16" r="1.6" fill="#000" /><circle cx="28" cy="16" r="1.6" fill="#000" /></>
+              : <><path d="M12 8h24v32H12z" strokeDasharray="3 4" stroke="#606060" /><circle cx="20" cy="21" r="1.6" fill="#000" stroke="none" /><circle cx="28" cy="21" r="1.6" fill="#000" stroke="none" /></>}
+    </svg>
+  )
+}

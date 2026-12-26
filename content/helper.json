@@ -1,0 +1,28 @@
+{
+  "shapedBy": "p07",
+  "lines": [
+    { "id": "hello", "day": 1, "when": "start", "text": "Hi! I'm your assistant! I don't look like anything yet, but I'm very glad that you're here. Shall we read the mail?" },
+    { "id": "training", "day": 1, "when": "training", "text": "There's a training waiting for you! It's in the menu, under Training. You're going to be so good at it!" },
+    { "id": "pictures", "day": 1, "when": "firstPicture", "text": "Pictures! Just say what's there. I can't wait to find out." },
+    { "id": "shape", "day": 1, "when": "shaped", "text": "Oh! So that's what I look like. Thank you! I'll keep it." },
+    { "id": "wrong", "day": 1, "when": "wrong", "text": "Your score went down a little. Don't worry! I liked your answer." },
+    { "id": "slow", "when": "waiting", "text": "Your mail is on its way! People need a little while to answer. Do some work, it goes faster then!" },
+    { "id": "bounce", "when": "bounced", "text": "Nobody lives at that address! It happens. I'd still have loved to read it." },
+    { "id": "remarks", "day": 1, "when": "setDone", "text": "People leave remarks under a set. If there's an address, you can write to them!" },
+    { "id": "addresses", "day": 1, "when": "addresses", "text": "Every address that you've read is on a list for you. Press \"Write a mail\" and you'll see them under \"To\"!" },
+    { "id": "home1", "day": 1, "when": "canLeave", "text": "All done! You can clock out now. I'll wait here." },
+
+    { "id": "notice", "when": "notice", "text": "It's only a notice! Get most of today's pictures right and there won't be another one." },
+    { "id": "morning2", "day": 2, "when": "start", "text": "Good morning! You came back! I told everybody that you would." },
+    { "id": "lights", "when": "lights", "text": "Are you stuck? Press \"Show me an empty room\" and I'll look for you. I'm good at empty rooms!" },
+    { "id": "home2", "day": 2, "when": "canLeave", "text": "That was a lovely day! I liked the part where you worked." },
+
+    { "id": "never3", "day": 3, "when": "neverWrote", "text": "You haven't written to anybody yet. That's fine! You have me." },
+    { "id": "wrote3", "day": 3, "when": "wrote", "text": "Good morning! You've written {mails} so far. None of them was to me. That's fine!" },
+    { "id": "sentence", "day": 3, "when": "sentence", "text": "I love this one! Somebody guesses how your sentence ends. If the guess is wrong, you win. Don't tell me the end." },
+
+    { "id": "bett4", "day": 4, "when": "newBett", "text": "Bett's mails are so easy to read now! Did you help her?" },
+    { "id": "fallen", "day": 4, "when": "fell", "text": "Don't pick it up. It's fine where it is." },
+    { "id": "home4", "day": 4, "when": "canLeave", "text": "Are you leaving already? You can. I just like to ask." }
+  ]
+}

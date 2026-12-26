@@ -60,9 +60,10 @@ export function Lights({ work, day, act }: { work: Work; day: number; act: PageP
     setBusy(room); setPressed(room); setBefore(found)
     act({ type: 'switch', floor: floor.id, room }).finally(() => setBusy(null))
   }
+  const ask = () => { setBefore(null); setMarking(false); act({ type: 'hint', floor: floor.id }) }
   const say = showLast ? `${floor.name} is dark. ${floor.people} people are still working.`
     : startled ? `${floor.said ? `"${floor.said}"` : 'Somebody was working there.'} The light is back on.`
-      : late ? '' : floor.fell !== null ? 'The number was correct.'
+      : late ? '' : floor.hint !== null ? 'This one is empty. I looked.' : floor.fell !== null ? 'The number was correct.'
       : floor.moved ? 'The numbers are correct.' : marking ? 'Tap a room to mark it. A marked room stays on.' : 'Tap a room to switch its light off.'
   return (
     <div className="lights">
@@ -73,9 +74,9 @@ export function Lights({ work, day, act }: { work: Work; day: number; act: PageP
         {floor.rooms.map((now, i) => {
           const r = late?.includes(i) ? 'lit' : now
           const marked = r === 'lit' && marks.includes(i)
-          const what = r === 'lit' ? (marked ? 'light on, marked' : 'light on') : r === 'busy' ? 'somebody is working' : `dark, ${r} around it`
+          const what = r === 'lit' ? (marked ? 'light on, marked' : 'light on') + (i === floor.hint ? ', the assistant says it is empty' : '') : r === 'busy' ? 'somebody is working' : `dark, ${r} around it`
           return (
-            <button key={i} className={`room ${r === 'lit' ? 'lit' : r === 'busy' ? 'lit seen' : 'dark'}`} aria-label={`Room ${i + 1}, ${what}`}
+            <button key={i} className={`room ${r === 'lit' ? 'lit' : r === 'busy' ? 'lit seen' : 'dark'} ${i === floor.hint ? 'hinted' : ''}`} aria-label={`Room ${i + 1}, ${what}`}
               disabled={!!showLast || r !== 'lit' || busy !== null || !!late} onClick={() => press(i)}>
               {r === 'busy' || marked || (showLast && r === 'lit') ? <Person faint={r !== 'busy' && !showLast} /> : typeof r === 'number' && r > 0 ? r : ''}
             </button>
@@ -99,6 +100,7 @@ export function Lights({ work, day, act }: { work: Work; day: number; act: PageP
         <div className="row">
           <button aria-pressed={!marking} className={marking ? '' : 'down'} onClick={() => setMarking(false)}>Switch off</button>
           <button aria-pressed={marking} className={marking ? 'down' : ''} onClick={() => setMarking(true)}>Mark: somebody is here</button>
+          <button onClick={ask}>Show me an empty room</button>
         </div>
       ) : task ? <button className="primary" onClick={() => { setLeft(floor.id); setMarking(false); setBefore(null) }}>Next floor</button>
         : <><p>Your round is finished. Good night to everybody.</p><p className="row"><a className="button" href="#labeling">Today's work</a><a className="button" href="#inbox">Go to inbox</a></p></>}

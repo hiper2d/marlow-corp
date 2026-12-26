@@ -1,6 +1,6 @@
 // The state machine. The story is data (story.ts); this file only knows how to run it.
 import { DOMAIN, MAIL_LIMITS, type Action, type Floor, type Mail, type Opened, type SentMail, type View, type Work } from '../shared/types.ts'
-import { count, darkRooms, dropNumber, isBusy, isDone, moveSomebody, type FloorMap } from '../shared/floor.ts'
+import { count, darkRooms, dropNumber, isBusy, isDone, moveSomebody, safeRoom, type FloorMap } from '../shared/floor.ts'
 import { choose, join } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
 import type { Content, CallText, FloorText, LightsSet, PairText, SentenceText, SetTask, TaskSet, TaskType } from './content.ts'
@@ -79,7 +79,7 @@ type SavedText = { text: string } | { from: string; re: string; body: string; sa
 export type Waiting = { mail: Extract<SavedText, { re: string }>; pace: number; step: number; since: number }
 export type SavedSent = { id: string; key: string; day: number; to: string; subject: string; body: string }
 /** `map` is there once somebody has changed rooms or is gone. `fell` is the room whose number fell. */
-export type SavedFloor = { off: number[]; busy: number[]; map?: FloorMap; fell?: number }
+export type SavedFloor = { off: number[]; busy: number[]; map?: FloorMap; fell?: number; hint?: number }
 export type Pick = { day: number; set: string; picture: string; description: string }
 
 /** Everything that happened to one player so far. A checkpoint is a copy of this. */
@@ -109,6 +109,8 @@ export type Run = {
   /** By telephone call: the speaker the player gave to each line. */
   calls: Record<string, (1 | 2)[]>
   signals: string[]
+  /** Lines of the assistant that the player has read. */
+  heard: string[]
   addresses: string[]
   quality: number
   /** How well MARLOW knows the player. Never leaves the server. */
@@ -340,7 +342,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
 
   function start(): Progress {
     const run: Run = {
-      day: 1, state: '', clockedOut: false, ending: null, mail: [], sent: [], waiting: [], steps: 0, sets: [], picks: [], floors: {}, endings: {}, choices: {}, calls: {}, training: null, surveys: {}, signals: [],
+      day: 1, state: '', clockedOut: false, ending: null, mail: [], sent: [], waiting: [], steps: 0, sets: [], picks: [], floors: {}, endings: {}, choices: {}, calls: {}, training: null, surveys: {}, signals: [], heard: [],
       addresses: [], quality: 100, closeness: 0, notices: 0, reported: false,
     }
     const p: Progress = { run, mornings: [], draw: {} }
@@ -420,10 +422,10 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       const { id, moves, falls } = current.task, saved = run.floors[id], { off, busy, map } = floorOf(run, current.task)
       if (a.room < 0 || a.room >= map.join('').length || busy.includes(a.room) || darkRooms(map, off).has(a.room)) return
       if (isBusy(map, a.room)) {
-        run.floors[id] = { ...saved, off, busy: [...busy, a.room] }
+        run.floors[id] = { ...saved, hint: undefined, off, busy: [...busy, a.room] }
         score(run, story.rules.startled)
       } else {
-        const now: SavedFloor = run.floors[id] = { ...saved, off: [...off, a.room], busy }
+        const now: SavedFloor = run.floors[id] = { ...saved, hint: undefined, off: [...off, a.room], busy }
         const dark = darkRooms(map, now.off)
         if (moves && !now.map && dark.size >= moves && !isDone(map, now.off)) {
           const moved = moveSomebody(map, now.off, busy)
@@ -435,6 +437,13 @@ export function createEngine(story: Story, random: () => number = Math.random, c
         }
         if (isDone(map, now.off)) { run.closeness++; score(run, story.rules.right) }
       }
+    } else if (a.type === 'hint') {
+      const current = currentTasks(run).find((t) => t.type === 'lights' && t.task.id === a.floor)
+      if (current?.type !== 'lights') return
+      const { off, busy, map } = floorOf(run, current.task), hint = safeRoom(map, off, busy)
+      if (hint !== null) run.floors[a.floor] = { ...run.floors[a.floor], off, busy, hint }
+    } else if (a.type === 'heard') {
+      if (story.helper.lines.some((l) => l.id === a.line) && !run.heard.includes(a.line)) run.heard.push(a.line)
     } else if (a.type === 'train') {
       if (!run.training || a.number !== run.training.right + 1) return
       const { questions } = story.trainings[run.training.id], q = questions[run.training.right]
@@ -493,6 +502,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       rooms: rooms.map((_, i) => dark.has(i) ? count(map, i) : busy.includes(i) ? 'busy' : 'lit'),
       fell: run.floors[id]?.fell ?? null,
       lying: last && above ? run.floors[above.id].fell! % above.map[0].length : null,
+      hint: run.floors[id]?.hint ?? null,
       said: busy.length ? set.startled?.[met - 1] ?? null : null,
     }
   }
@@ -527,6 +537,29 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     })
   }
 
+  /** The moments the assistant can speak at. */
+  function moments(run: Run): Record<string, boolean> {
+    const pick = run.picks.at(-1), set = pick && story.sets[pick.set], tasks = currentTasks(run)
+    const seen = (type: string) => tasks.some((t) => t.type === type && doneIn(run, story.sets[t.set]) === 0)
+    return {
+      // Until the player has done something today.
+      start: worked(run) === 0 && !run.mail.some((m) => m.read && run.day === 1),
+      training: !!run.training, firstPicture: !run.training && !run.picks.length, shaped: pick?.picture === story.helper.shapedBy,
+      wrong: !!pick && pick.day === run.day && set?.type === 'picture' && !set.tasks.find((t) => t.picture === pick.picture)?.right.includes(pick.description),
+      waiting: run.waiting.length > 0, bounced: run.mail.some((m) => 'bounce' in m), setDone: run.sets.some((id) => finished(run, id)), addresses: run.addresses.length >= 3,
+      canLeave: canClockOut(run), notice: run.notices > 0, lights: tasks.some((t) => t.type === 'lights' && !!run.floors[t.task.id]), sentence: seen('sentence'),
+      neverWrote: !run.sent.length, wrote: run.sent.length > 0, newBett: Object.entries(story.replaced).some(([p, d]) => d <= run.day && run.mail.some((m) => m.read && 'text' in m && story.mails[m.text].from === p)),
+      fell: tasks.some((t) => t.type === 'lights' && floor(run, story.sets[t.set] as LightsSet, t.task).lying !== null),
+    }
+  }
+  function helper(run: Run): View['helper'] {
+    const now = moments(run), line = story.helper.lines.find((l) => (l.day ?? run.day) === run.day && now[l.when] && !run.heard.includes(l.id)), n = run.sent.length
+    return {
+      shape: run.picks.find((p) => p.picture === story.helper.shapedBy)?.description ?? null,
+      line: line ? { id: line.id, text: line.text.replace('{mails}', n === 1 ? 'one mail' : `${n} mails`) } : null,
+    }
+  }
+
   /** Built field by field: nothing reaches the client unless it is named here. */
   function view(employee: string, p: Progress): View {
     const { run } = p
@@ -545,13 +578,14 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       nextMail: run.waiting.length ? Math.max(0, Math.ceil(Math.min(...run.waiting.map((w) => w.since + patience(w) - clock())) / 1000)) : null,
       addresses: run.addresses,
       mailsLeft: MAIL_LIMITS.perDay - sentToday(run).length,
+      helper: helper(run),
       training: training(run),
       courses: courses(run),
       work: work(run),
     }
   }
 
-  return { start, act, signal, view }
+  return { start, act, signal, view, moments }
 }
 export type Engine = ReturnType<typeof createEngine>
 

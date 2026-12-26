@@ -59,6 +59,8 @@ export function parseAction(x: unknown): Action | null {
     }
     case 'switch':
       return short(a.floor) && Number.isSafeInteger(a.room) ? { type: 'switch', floor: a.floor, room: a.room as number } : null
+    case 'hint': return short(a.floor) ? { type: 'hint', floor: a.floor } : null
+    case 'heard': return short(a.line) ? { type: 'heard', line: a.line } : null
     case 'goBack': return Number.isSafeInteger(a.day) ? { type: 'goBack', day: a.day as number } : null
     default: return null
   }

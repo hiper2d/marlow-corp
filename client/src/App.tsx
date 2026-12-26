@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Action, Mail, PictureTask, Slip, View, Work } from '../../shared/types.ts'
 import { getView, hasToken, hire, LoggedOut, logIn, logOut, send } from './api.ts'
 import { Icon, type IconName } from './Icon.tsx'
+import { Helper } from './Helper.tsx'
 import { Lights } from './Lights.tsx'
 import { Music } from './Music.tsx'
 import { Call } from './Call.tsx'
@@ -185,6 +186,7 @@ function Portal({ view, error, act }: PageProps) {
             : sent ? <SentPage mail={sent} /> : page === 'sent' ? <Sent mail={view.sent} />
               : open ? <MailPage key={open.id} mail={open} act={act} /> : <Inbox mail={view.mail} />}
       </main>
+      <Helper helper={view.helper} act={act} />
       <footer className="panel">
         <span className="well">Employee {view.employee}</span>
         <span className="well">Quality {view.quality}%</span>

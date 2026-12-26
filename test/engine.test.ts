@@ -4,7 +4,7 @@ import { createEngine, type Condition, type Progress, type Story } from '../serv
 import { choose, join, parseAnswers, shortId } from '../server/answers.ts'
 import { story } from '../server/story.ts'
 import { workDay } from './bot.ts'
-import { count, darkRooms, dropNumber, moveSomebody, solve } from '../shared/floor.ts'
+import { count, darkRooms, dropNumber, moveSomebody, safeRoom, solve } from '../shared/floor.ts'
 import { fixture } from './story.fixture.ts'
 
 const engine = createEngine(fixture())
@@ -145,7 +145,7 @@ test('the client is told nothing about later or about the hidden number', () => 
   assert.doesNotMatch(JSON.stringify(view), /LATER/)
   const fresh = engine.view('1', engine.start())
   assert.deepEqual(Object.keys(fresh).sort(),
-    ['addresses', 'clockOutBlocked', 'clockedOut', 'courses', 'day', 'employee', 'ending', 'goodbye', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'nextMail', 'quality', 'sent', 'training', 'work'])
+    ['addresses', 'clockOutBlocked', 'clockedOut', 'courses', 'day', 'employee', 'ending', 'goodbye', 'helper', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'nextMail', 'quality', 'sent', 'training', 'work'])
   assert.deepEqual(Object.keys(fresh.mail[0]).sort(), ['address', 'body', 'from', 'id', 'read', 'subject'])
   const task = fresh.work[0].task!
   assert.ok(task.type === 'picture')
@@ -240,6 +240,60 @@ test('people take their time: finished work brings an answer, or the clock, or c
   for (const d of [2, 3]) { e.act(p, { type: 'clockIn' }); assert.equal(p.run.day, d); p.run.quality = 100; assert.ok(workDay(e, p, () => 'a')) }
   e.act(p, { type: 'clockIn' })
   mail('kowal.b', 'hello'); assert.deepEqual([states().at(-1), p.run.waiting], ['Answered', []])
+})
+
+test('the assistant: looks like the player said, says a line until it is read, and never knows a moment that does not exist', () => {
+  const p = engine.start(), helper = () => engine.view('1', p).helper
+  assert.deepEqual(helper(), { shape: null, line: { id: 'l1', text: 'Hi.' } })
+  engine.act(p, { type: 'heard', line: 'nonsense' }); engine.act(p, { type: 'heard', line: 'l1' }); engine.act(p, { type: 'heard', line: 'l1' })
+  assert.deepEqual([helper().line, p.run.heard], [null, ['l1']])
+  engine.act(p, { type: 'pick', picture: 'onep0', description: 'a' })
+  assert.deepEqual(helper(), { shape: 'a', line: { id: 'l2', text: 'Me.' } })
+  const e = createEngine(story), real = e.start()
+  for (const l of story.helper.lines) assert.ok(l.when in e.moments(real.run), l.when)
+  assert.equal(new Set(story.helper.lines.map((l) => l.id)).size, story.helper.lines.length)
+  // One that only works should still meet somebody.
+  const heard: string[] = []
+  for (const d of [1, 2, 3, 4]) {
+    for (let i = 0; i < 90 && !real.run.clockedOut; i++) {
+      const v = e.view('1', real), line = v.helper.line
+      if (line) { heard.push(line.id); e.act(real, { type: 'heard', line: line.id }); continue }
+      const t = v.work.find((w) => w.task)?.task, unread = v.mail.find((m) => !m.read)
+      if (unread) e.act(real, { type: 'readMail', id: unread.id })
+      else if (v.training) for (const o of v.training.options) e.act(real, { type: 'train', number: v.training.number, option: o.id })
+      else if (t?.type === 'picture') e.act(real, { type: 'pick', picture: t.picture, description: 'a' })
+      else { const asked = v.work.find((w) => w.survey); if (!asked) break; e.act(real, { type: 'survey', work: asked.number, answers: asked.survey!.map((q) => q.options[0].id) }) }
+    }
+    assert.ok(workDay(e, real, () => 'a')); real.run.quality = 100; e.act(real, { type: 'clockIn' })
+    assert.ok(heard.length > d, `quiet on day ${d}`)
+  }
+  for (const id of ['hello', 'training', 'pictures', 'shape', 'wrong', 'remarks', 'morning2', 'never3', 'bett4']) assert.ok(heard.includes(id), `${id} was never said: ${heard}`)
+})
+
+test('the assistant finds an empty room at every step of every early floor, also after somebody moved or is gone', () => {
+  const real = createEngine(story)
+  for (const set of Object.values(story.sets)) if (set.type === 'lights' && set.level <= 2) for (let seed = 1; seed <= 10; seed++) {
+    const p = real.start()
+    Object.assign(p.run, { sets: [set.id], training: null })
+    for (let i = 0, r = seed; i < 300; i++) {
+      const t = real.view('1', p).work[0].task
+      if (t?.type !== 'lights') break
+      const { floor } = t, text: { map: string[] } = set.tasks.find((f) => f.id === floor.id)!, map: string = (p.run.floors[floor.id]?.map ?? text.map).join('')
+      const quality = p.run.quality
+      real.act(p, { type: 'hint', floor: floor.id })
+      const now = real.view('1', p).work[0].task
+      assert.ok(now?.type === 'lights' && now.floor.hint !== null, `${floor.id}: no idea`)
+      assert.deepEqual([map[now.floor.hint], now.floor.rooms[now.floor.hint], p.run.quality], ['.', 'lit', quality])
+      // Follow it sometimes, wander off sometimes, also into occupied rooms.
+      r = (r * 7919 + 13) % 104729
+      const lit = floor.rooms.flatMap((x, j) => x === 'lit' ? [j] : [])
+      real.act(p, { type: 'switch', floor: floor.id, room: r % 3 ? now.floor.hint : lit[r % lit.length] })
+      const after = real.view('1', p).work[0].task
+      if (after?.type === 'lights' && after.floor.id === floor.id) assert.equal(after.floor.hint, null)
+    }
+    assert.equal(real.view('1', p).work[0].finished, true)
+  }
+  assert.equal(safeRoom(['.P.', 'P..'], [], []), null)
 })
 
 test('Gordon and Wendy hold up against different players', () => {

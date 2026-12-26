@@ -57,6 +57,7 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await p.click('form .primary'); await has('Inbox (2)'); await p.shot(D+n+'2.png')
   await until('window.box && !box.paused && box.currentTime>0.2'); await p.click('.music'); await p.click('.volume .row button:first-child'); await has('Music off'); await until('box.paused'); await p.wait(200); await until('box.paused')
   await p.click('.volume .row button:first-child'); await has('Music 6'); await until('!box.paused'); await p.click('.volume input'); await has('Music 5'); await until('localStorage.getItem("marlow-music")==="5"'); await p.shot(D+n+'-volume.png'); await p.click('.volume .row button:last-child'); await until('!document.querySelector(".volume")'); say('music plays, stops, plays,', await p.eval('Math.round(box.duration)+" seconds"'))
+  await has('assistant!'); await p.click('.bubble button:first-child'); await has('There\'s a training waiting'); await p.click('.bubble button:last-child'); await until('!document.querySelector(".bubble")&&document.querySelector(".helper.away")')
   // Out to the menu and back in: the same day. Then the page as a visitor opens it.
   await p.click('.exit'); await has('Continue as employee '+a); await p.shot(D+n+'-menu2.png'); await p.click('.choices button'); await has('forgets that number'); await p.click('.ask button:last-child'); await p.click('.choices .primary'); await has('Inbox (2)')
   await p.eval('history.replaceState(null,"","/")'); await reload(); await p.click('.choices .primary'); await has('Inbox (2)')
@@ -79,6 +80,7 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   for (let i=1;i<=10;i++) {
     await has(`Picture ${i} of 10`); await until('document.querySelector("img.picture")?.naturalWidth>0')
     if (i===3) { await reload(); await has('Picture 3 of 10'); say('reload keeps login, page and progress') }
+    if (i===3) { await p.click('.face'); await has('that\'s what I look like'); await p.shot(D+n+'-helper.png'); say('bubble covers a button', await p.eval('(()=>{const b=document.querySelector(".bubble").getBoundingClientRect(); return [...document.querySelectorAll(".choices button")].some(e=>{const r=e.getBoundingClientRect(); return r.right>b.left&&r.left<b.right&&r.bottom>b.top&&r.top<b.bottom})})()')); await p.click('.bubble button:last-child') }
     if (i===5||i===7) { await p.shot(`${D}${n}-task${i}.png`); say('last button bottom', await p.eval('Math.round([...document.querySelectorAll(".choices button")].at(-1).getBoundingClientRect().bottom)+", page ends "+Math.round(document.querySelector(".page").getBoundingClientRect().bottom)')) }
     await p.click(`.choices button:nth-of-type(${'cbdcacbbad'.charCodeAt(i-1)-96})`)
   }
@@ -113,6 +115,7 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
     await has(f.name); const rooms=[...f.map.join('')], P=rooms.flatMap((c,j)=>c==='P'?[j]:[])
     const room=(j)=>p.click(`.floor button:nth-child(${j+1})`), idle=()=>until('![...document.querySelectorAll(".room.lit:not(.seen)")].length||document.querySelector(".room.lit:not(:disabled)")||document.body.innerText.includes("is dark.")')
     if (i===0) { await room(P[0]); await has('Do you mind?'); await p.click('.lights .row button:nth-child(2)'); await room(P[1]); await has('Marked or seen: 2'); await p.shot(D+n+'-lights2.png'); await p.click('.lights .row button:nth-child(1)') }
+    if (i===1) { await p.click('.lights .row button:nth-child(3)'); await has('I looked'); await until('document.querySelector(".hinted")'); await p.shot(D+n+'-hint.png') }
     if (i===2) { const w=await p.eval('Math.round(document.querySelector(".room").getBoundingClientRect().width)+" wide, buttons end at "+Math.round(document.querySelector(".lights .row").getBoundingClientRect().bottom)+", page ends "+Math.round(document.querySelector(".page").getBoundingClientRect().bottom)'); say('room',w); await p.shot(D+n+'-lights3.png') }
     for (const j of rooms.keys()) if (rooms[j]!=='P' && await p.eval(`document.querySelector(".floor button:nth-child(${j+1})").classList.contains("lit")&&!document.body.innerText.includes("is dark.")`)) { await room(j); await until(`document.querySelector(".floor button:nth-child(${j+1})").classList.contains("dark")`); await idle() }
     await has(`${f.name} is dark. ${P.length} people`); if (i===1) { await p.shot(D+n+'-lights4.png'); await reload(); await has('Fourth floor'); continue }

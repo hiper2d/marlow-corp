@@ -32,6 +32,8 @@ export type Floor = {
   fell: number | null
   /** The column where that number lies, on the lowest floor. */
   lying: number | null
+  /** A room the assistant says is empty. */
+  hint: number | null
   /** What the person said whom the player startled last. */
   said: string | null
 }
@@ -106,6 +108,8 @@ export type View = {
   mailsLeft: number
   /** Seconds until an answer comes in by itself. Finished work can bring it sooner. null: none is on its way. */
   nextMail: number | null
+  /** The assistant. `shape` is the description the player gave of one picture. */
+  helper: { shape: string | null; line: { id: string; text: string } | null }
   /** Today's sets. None can be worked on while there is a training. */
   work: Work[]
   training: Training | null
@@ -132,6 +136,10 @@ export type Action =
   | { type: 'switch'; floor: string; room: number }
   /** Changes nothing itself, but mail that is due comes in. */
   | { type: 'look' }
+  /** Ask for an empty room. */
+  | { type: 'hint'; floor: string }
+  /** The player has read what the assistant said. */
+  | { type: 'heard'; line: string }
   | { type: 'clockOut' }
   | { type: 'clockIn' }
   | { type: 'goBack'; day: number }

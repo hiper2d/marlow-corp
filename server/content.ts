@@ -40,7 +40,10 @@ export type TrainingText = {
   slides: { title: string; text: string }[]
   questions: { text: string; options: Record<string, string>; right: string; hint: string }[]
 }
+/** What the assistant says. The first line that fits and wasn't read yet; `when` is a moment from engine.ts. `shapedBy` is the picture that decides what it looks like. */
+export type HelperText = { shapedBy: string; lines: { id: string; day?: number; when: string; text: string }[] }
 export type Content = {
+  helper: HelperText
   people: Record<string, Person>
   pictures: Record<string, string>
   mails: Record<string, MailText>
@@ -67,6 +70,7 @@ export function loadContent(): Content {
   return {
     people: JSON.parse(text('people.json')),
     pictures: JSON.parse(text('pictures.json')),
+    helper: JSON.parse(text('helper.json')),
     mails: Object.fromEntries(files('mails/').map((f) => [f.replace('.txt', ''), parseMail(f, text(`mails/${f}`))])),
     answers: Object.fromEntries(files('answers/').map((f) => [f.replace('.txt', ''), parseAnswers(f.replace('.txt', ''), text(`answers/${f}`))])),
     trainings: Object.fromEntries(files('trainings/').map((f) => [f.replace('.json', ''), JSON.parse(text(`trainings/${f}`)) as TrainingText])),

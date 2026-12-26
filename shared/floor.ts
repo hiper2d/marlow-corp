@@ -28,6 +28,28 @@ export function darkRooms(map: FloorMap, off: number[]): Set<number> {
 
 export const isDone = (map: FloorMap, off: number[]) => darkRooms(map, off).size === [...map.join('')].filter((c) => c !== 'P').length
 
+/** What the dark rooms say: so many people in these lit rooms, without those we know. */
+const numbers = (map: FloorMap, dark: Set<number>, busy: Set<number>) => [...dark].map((r) => {
+  const open = around(map, r).filter((n) => !dark.has(n))
+  return { rooms: open.filter((n) => !busy.has(n)), n: count(map, r) - open.filter((n) => busy.has(n)).length }
+}).filter((r) => r.rooms.length)
+
+/** A room that must be empty, by what the player can see. Null if nothing on the floor proves one. */
+export function safeRoom(map: FloorMap, off: number[], seen: number[]): number | null {
+  const dark = darkRooms(map, off), busy = new Set(seen)
+  for (;;) {
+    const rules = numbers(map, dark, busy)
+    // The whole number first, then what is left after taking a smaller one out of it.
+    const parts = [...rules, ...rules.flatMap((a) => rules.filter((b) => a !== b && a.rooms.every((r) => b.rooms.includes(r)))
+      .map((b) => ({ rooms: b.rooms.filter((r) => !a.rooms.includes(r)), n: b.n - a.n })))].filter((r) => r.rooms.length)
+    const safe = parts.find((r) => r.n === 0)
+    if (safe) return safe.rooms[0]
+    const full = parts.find((r) => r.n === r.rooms.length)
+    if (!full) return null
+    full.rooms.forEach((r) => busy.add(r))
+  }
+}
+
 /**
  * Plays like a careful person: only switches off what must be empty. Null if that isn't enough.
  * Otherwise how often it had to compare two rooms, which is what makes a floor hard.
@@ -37,10 +59,7 @@ export function solve(map: FloorMap, start: number[] = []): number | null {
   let hard = 0
   while (!isDone(map, off)) {
     const dark = darkRooms(map, off)
-    const rules = [...dark].map((r) => {
-      const open = around(map, r).filter((n) => !dark.has(n))
-      return { rooms: open.filter((n) => !busy.has(n)), n: count(map, r) - open.filter((n) => busy.has(n)).length }
-    }).filter((r) => r.rooms.length)
+    const rules = numbers(map, dark, busy)
     const learn = (rooms: number[], n: number) => {
       if (rooms.length && n === 0) { off.push(...rooms); return true }
       if (rooms.length && n === rooms.length) { rooms.forEach((r) => busy.add(r)); return true }
