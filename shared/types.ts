@@ -39,6 +39,8 @@ export type Floor = {
   letters: { room: number; letter: string }[]
   /** A room the assistant says is empty. */
   hint: number | null
+  /** On the player's own floor: what the portal says instead of its usual line. */
+  note: string | null
   /** What the person said whom the player startled last. */
   said: string | null
 }

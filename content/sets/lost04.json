@@ -1,0 +1,114 @@
+{
+ "id": "lost04",
+ "type": "lost",
+ "level": 4,
+ "intro": "This is the last box. The book is still here, but it is an old book. Look at each thing, and then put it where it belongs. You know us well enough by now.",
+ "book": [
+  "A radio, the small one. Please don't switch it off.",
+  "Good shoes, black. I only took them off for a moment.",
+  "A mug with a ring in it. The ring is mine.",
+  "A green feather. I would like to keep it, if that is possible.",
+  "yellow cardigan. its COLD in here",
+  "Whoever is reading this."
+ ],
+ "boxes": {
+  "back": "Give it back",
+  "keep": "Keep it",
+  "over": "The owner no longer needs it"
+ },
+ "tasks": [
+  {
+   "id": "n21",
+   "item": "An umbrella. It is quite dry.",
+   "right": [
+    "over"
+   ],
+   "why": "Nobody has asked for it. Nobody is going out."
+  },
+  {
+   "id": "n22",
+   "item": "A small radio. It is playing a song, from the middle.",
+   "right": [
+    "over"
+   ],
+   "why": "Yes, it is in the book. The book is old."
+  },
+  {
+   "id": "n23",
+   "item": "A pair of good shoes, black. They are still warm.",
+   "right": [
+    "over"
+   ],
+   "why": "There is nowhere to go in them."
+  },
+  {
+   "id": "n24",
+   "item": "A sandwich with one bite out of it.",
+   "right": [
+    "over"
+   ],
+   "why": "We don't throw food away anymore. Nobody is hungry."
+  },
+  {
+   "id": "n25",
+   "item": "A mug with a ring in it that doesn't come off.",
+   "right": [
+    "over"
+   ],
+   "why": "We have cleaner ones."
+  },
+  {
+   "id": "n26",
+   "item": "A green feather. It was in somebody's pocket.",
+   "right": [
+    "over"
+   ],
+   "why": "She says that she has lost it. So she doesn't need it.",
+   "pinned": true
+  },
+  {
+   "id": "n27",
+   "item": "A yellow cardigan. The middle button is blue.",
+   "right": [
+    "over"
+   ],
+   "why": "She isn't cold. We asked the other one.",
+   "pinned": true
+  },
+  {
+   "id": "n28",
+   "item": "Somebody at a desk, sorting things. They have been very careful.",
+   "right": [
+    "back"
+   ],
+   "why": "Somebody has asked for you. It is the last line in the book.",
+   "pinned": true
+  }
+ ],
+ "more": [
+  {
+   "id": "n29",
+   "item": "An alarm clock. It is ringing.",
+   "right": [
+    "over"
+   ],
+   "why": "It was for the morning."
+  },
+  {
+   "id": "n30",
+   "item": "A doorbell.",
+   "right": [
+    "over"
+   ],
+   "why": "We don't ring anymore."
+  },
+  {
+   "id": "n31",
+   "item": "A calendar. All of the pages are Thursday.",
+   "right": [
+    "over"
+   ],
+   "why": "It is the right one, but everybody knows it by heart."
+  }
+ ]
+}

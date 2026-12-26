@@ -61,9 +61,10 @@ export function Lights({ work, day, act }: { work: Work; day: number; act: PageP
     act({ type: 'switch', floor: floor.id, room }).finally(() => setBusy(null))
   }
   const ask = () => { setBefore(null); setMarking(false); act({ type: 'hint', floor: floor.id }) }
-  const say = showLast ? `${floor.name} is dark. ${floor.people} people are still working.`
+  const say = showLast && floor.note ? floor.note : showLast ? `${floor.name} is dark. ${floor.people} people are still working.`
     : startled ? `${floor.said ? `"${floor.said}"` : 'Somebody was working there.'} The light is back on.`
       : late ? '' : floor.hint !== null ? 'This one is empty. I looked.' : floor.fell !== null ? 'The number was correct.'
+      : floor.note && !marking ? floor.note
       : floor.porter !== null && !marking ? 'The other porter is doing his round. The numbers count him, too.'
       : floor.moved ? 'The numbers are correct.' : marking ? 'Tap a room to mark it. A marked room stays on.' : 'Tap a room to switch its light off.'
   return (

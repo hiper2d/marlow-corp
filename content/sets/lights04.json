@@ -1,0 +1,76 @@
+{
+ "id": "lights04",
+ "type": "lights",
+ "level": 4,
+ "intro": "The last round. The other porter does it with you, and he already knows the way. Switch off every empty room, and leave the light on where somebody is still working.\n\nWhen you have finished the ground floor, please do the one that you are on.",
+ "startled": [
+  "I was just going. I've been just going for years.",
+  "Is it that late?",
+  "He said that you would try this one.",
+  "Leave it on for a minute. I want to see who it is.",
+  "That one is yours. You can leave it on."
+ ],
+ "tasks": [
+  {
+   "id": "f31",
+   "name": "The ground floor",
+   "map": [
+    "P...P.",
+    "..o...",
+    "......",
+    "...P..",
+    ".P..P.",
+    "..PPP."
+   ],
+   "porter": 6,
+   "more": [
+    [
+     "PPP.P.",
+     "......",
+     "....P.",
+     "P.....",
+     "..o.P.",
+     "P....."
+    ],
+    [
+     "P....P",
+     "..PP..",
+     "....P.",
+     ".o....",
+     "......",
+     "..P.PP"
+    ],
+    [
+     "PP....",
+     ".P....",
+     "P..P.o",
+     ".P....",
+     "......",
+     ".P..P."
+    ]
+   ]
+  },
+  {
+   "id": "f32",
+   "name": "Your floor",
+   "map": [
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "...P...",
+    "......."
+   ],
+   "closing": [
+    "There is one person on this floor. He has started at the other end.",
+    "He is quicker than you. He doesn't need to look.",
+    "These were empty. He checked.",
+    "You don't have to help him.",
+    "He has taken his shoes off.",
+    "Your floor is dark, except for one light. He says that you can leave it on. He'll wait."
+   ]
+  }
+ ]
+}

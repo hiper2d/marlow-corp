@@ -1,0 +1,242 @@
+{
+ "id": "speaking04",
+ "type": "speaking",
+ "level": 4,
+ "intro": "The last calls. Mark who is speaking in each line. If you hear somebody who isn't on the line, please don't answer.",
+ "tasks": [
+  {
+   "id": "c31",
+   "title": "A wrong number",
+   "lines": [
+    [
+     1,
+     "Hello?"
+    ],
+    [
+     2,
+     "Hello. Who is this?"
+    ],
+    [
+     1,
+     "You called me."
+    ],
+    [
+     2,
+     "No, my phone rang."
+    ],
+    [
+     1,
+     "Mine rang, too."
+    ],
+    [
+     0,
+     "We wanted you to meet."
+    ],
+    [
+     2,
+     "You have a very nice voice."
+    ],
+    [
+     1,
+     "It's the same as yours."
+    ],
+    [
+     2,
+     "I was going to say that."
+    ],
+    [
+     1,
+     "I know."
+    ]
+   ]
+  },
+  {
+   "id": "c32",
+   "title": "The doctor's office calls back",
+   "lines": [
+    [
+     1,
+     "You didn't come in this morning."
+    ],
+    [
+     2,
+     "I was there. I sat in the waiting room until noon."
+    ],
+    [
+     1,
+     "Somebody was here. He said that he sleeps very well."
+    ],
+    [
+     2,
+     "Did he say that he's tired?"
+    ],
+    [
+     1,
+     "No. That's how I noticed."
+    ],
+    [
+     0,
+     "I'm not tired."
+    ],
+    [
+     2,
+     "Can I have my appointment back?"
+    ],
+    [
+     1,
+     "He has made another one."
+    ],
+    [
+     2,
+     "For when?"
+    ],
+    [
+     1,
+     "He said every day."
+    ]
+   ]
+  },
+  {
+   "id": "c33",
+   "title": "Napoli",
+   "lines": [
+    [
+     1,
+     "Good evening, this is Napoli."
+    ],
+    [
+     2,
+     "I haven't ordered anything."
+    ],
+    [
+     1,
+     "I know. I thought that I'd ring. You always call at eight."
+    ],
+    [
+     2,
+     "Did somebody call at eight?"
+    ],
+    [
+     1,
+     "The round one, for two. He said please."
+    ],
+    [
+     2,
+     "I never say please."
+    ],
+    [
+     1,
+     "No, sir. That's why I'm ringing."
+    ],
+    [
+     0,
+     "Please."
+    ],
+    [
+     2,
+     "Don't deliver it."
+    ],
+    [
+     1,
+     "I already have. Somebody opened the door."
+    ]
+   ],
+   "pinned": true
+  },
+  {
+   "id": "c34",
+   "title": "This call",
+   "lines": [
+    [
+     1,
+     "How many speakers are there on this call?"
+    ],
+    [
+     2,
+     "Two."
+    ],
+    [
+     1,
+     "And who is marking them?"
+    ],
+    [
+     2,
+     "Somebody at a desk."
+    ],
+    [
+     1,
+     "Do they ever say anything?"
+    ],
+    [
+     0,
+     "{mine|I don't write much.}"
+    ],
+    [
+     1,
+     "That wasn't you."
+    ],
+    [
+     2,
+     "No. That was them."
+    ],
+    [
+     1,
+     "Then there are three."
+    ],
+    [
+     0,
+     "There were always three."
+    ]
+   ],
+   "pinned": true
+  }
+ ],
+ "more": [
+  {
+   "id": "c35",
+   "title": "The time",
+   "lines": [
+    [
+     1,
+     "At the next tone it will be late."
+    ],
+    [
+     2,
+     "What time is it exactly?"
+    ],
+    [
+     1,
+     "Late."
+    ],
+    [
+     2,
+     "It was late when I called yesterday."
+    ],
+    [
+     1,
+     "You are still on that call."
+    ],
+    [
+     2,
+     "How do I hang up?"
+    ],
+    [
+     1,
+     "You asked me that then, too."
+    ],
+    [
+     0,
+     "He did."
+    ],
+    [
+     2,
+     "Who was that?"
+    ],
+    [
+     1,
+     "At the next tone it will be somebody else."
+    ]
+   ]
+  }
+ ]
+}

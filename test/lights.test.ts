@@ -1,9 +1,11 @@
 // Lights out: floors that change while somebody plays them.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { count, darkRooms, dropNumber, moveSomebody, safeRoom, solve } from '../shared/floor.ts'
+import { apart, count, darkRooms, dropNumber, moveSomebody, safeRoom, solve } from '../shared/floor.ts'
 import { createEngine, layout } from '../server/engine.ts'
 import { story } from '../server/story.ts'
+import type { FloorText } from '../server/content.ts'
+import type { Floor } from '../shared/types.ts'
 
 test('somebody changes rooms: a number changes, and the floor can still be solved, whatever the order', () => {
   const real = createEngine(story)
@@ -105,4 +107,29 @@ test('the other porter: always one step in the dark, the numbers count him, and 
   assert.ok(steps > 200 && words > 40, `${steps} steps, ${words} times a word`)
   assert.ok(jumps < steps / 20, `he jumped ${jumps} times in ${steps} steps`)
   for (const f of set.tasks) for (const m of [f.map, ...f.more ?? []]) assert.notEqual(solve(m), null)
+})
+
+test('level 4: the last floor has one person on it, and the other porter comes one room closer with every press', () => {
+  const e = createEngine(story), set = story.sets.lights04
+  assert.ok(set.type === 'lights')
+  for (const f of set.tasks) if (!f.closing) for (const m of [f.map, ...f.more ?? []]) assert.notEqual(solve(m), null)
+  for (let seed = 1; seed <= 40; seed++) {
+    const p = e.start(), f: FloorText = set.tasks[1], notes: (string | null)[] = []
+    Object.assign(p.run, { sets: [set.id], training: null, seed, quality: 50 })
+    // The ground floor, by its map.
+    const ground = layout(set.tasks[0], seed); [...ground.join('')].forEach((c, room) => { if (c === '.') e.act(p, { type: 'switch', floor: 'f31', room }) })
+    const map = layout(f, seed), you = map.join('').indexOf('P'), view = (): Floor | null => { const t = e.view('1', p).work[0].task; return t?.type === 'lights' ? t.floor : null }
+    assert.equal(view()?.id, f.id); assert.equal(view()!.porter, null)
+    e.act(p, { type: 'switch', floor: f.id, room: you }); assert.equal(view()!.rooms[you], 'busy'); assert.equal(p.run.quality, 52, 'their own light costs nothing')
+    e.act(p, { type: 'hint', floor: f.id }); assert.equal(view()!.rooms[view()!.hint!], 'lit')
+    let far = 99
+    for (let i = 0, r = seed; view() && i < 60; i++) {
+      const lit = view()!.rooms.flatMap((x, j) => x === 'lit' ? [j] : []); r = (r * 7919 + 13) % 104729
+      e.act(p, { type: 'switch', floor: f.id, room: lit[r % lit.length] })
+      const now = view() ?? e.view('1', p).work[0].lastFloor!, d = apart(map, now.porter!, you)
+      assert.equal(typeof now.rooms[now.porter!], 'number'); assert.ok(d < far); if (far < 99) assert.equal(d, far - 1)
+      far = d; notes.push(now.note)
+    }
+    assert.equal(far, 1); assert.deepEqual(notes, f.closing); assert.equal(e.view('1', p).work[0].finished, true); assert.equal(p.run.quality, 54)
+  }
 })

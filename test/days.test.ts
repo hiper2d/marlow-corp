@@ -176,9 +176,9 @@ test('day 6: what Colm was told comes back, and a course is on the list that nob
   e.act(p, { type: 'goBack', day: 5 }); assert.equal(e.view('1', p).courses.length, 1)
 })
 
-test('level 3 of the drawn tasks is ready for whatever was drawn, and no earlier day reaches it', () => {
-  for (const type of story.pool) assert.deepEqual(Object.values(story.sets).filter((s) => s.type === type).map((s) => s.level).sort(), [1, 2, 3], type)
-  for (const s of Object.values(story.states)) for (const x of s.enter ?? []) if ('draw' in x && s.day < 7) assert.ok(x.level < 3)
+test('levels 3 and 4 of the drawn tasks are ready for whatever was drawn, and no earlier day reaches them', () => {
+  for (const type of story.pool) assert.deepEqual(Object.values(story.sets).filter((s) => s.type === type).map((s) => s.level).sort(), [1, 2, 3, 4], type)
+  for (const s of Object.values(story.states)) for (const x of s.enter ?? []) if ('draw' in x) assert.ok(x.level < (s.day < 7 ? 3 : s.day < 9 ? 4 : 5))
   const e = createEngine(story), p = e.start()
   Object.assign(p.run, { sets: ['lost03'], training: null, seed: 0, choices: Object.fromEntries(['n01', 'n02', 'n03', 'n04', 'n05', 'n06'].map((k) => [k, 'keep'])) })
   const task = e.view('1', p).work[0].task

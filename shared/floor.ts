@@ -28,6 +28,24 @@ export function darkRooms(map: FloorMap, off: number[]): Set<number> {
 
 export const isDone = (map: FloorMap, off: number[]) => darkRooms(map, off).size === [...map.join('')].filter((c) => c !== 'P').length
 
+/** How many steps two rooms are apart, corners included. */
+export const apart = (map: FloorMap, a: number, b: number) => {
+  const w = map[0].length
+  return Math.max(Math.abs(a % w - b % w), Math.abs(Math.floor(a / w) - Math.floor(b / w)))
+}
+
+/**
+ * The floor with only one person on it, the player: everything that is as far from them as the farthest light goes dark, and the room they pressed.
+ * The other porter comes one room closer. Nothing goes dark by itself here. `at` is null before he has come.
+ */
+export function closeIn(map: FloorMap, off: number[], room: number, at: number | null): { off: number[]; porter: number } {
+  const all = [...map.join('')].map((_, i) => i), you = all.find((r) => isBusy(map, r))!
+  const lit = all.filter((r) => r !== you && !off.includes(r)), far = Math.max(...lit.map((r) => apart(map, r, you)))
+  const dark = [...off, ...lit.filter((r) => r === room || apart(map, r, you) === far)]
+  const ways = (at === null ? dark.filter((r) => apart(map, r, you) === far) : [at, ...around(map, at)]).filter((r) => dark.includes(r))
+  return { off: dark, porter: ways.sort((a, b) => apart(map, a, you) - apart(map, b, you) || (at === null ? 0 : apart(map, a, at) - apart(map, b, at)) || a - b)[0] }
+}
+
 /** What the dark rooms say: so many people in these lit rooms, without those we know. */
 const numbers = (map: FloorMap, dark: Set<number>, busy: Set<number>, hidden?: number) => [...dark].filter((r) => r !== hidden).map((r) => {
   const open = around(map, r).filter((n) => !dark.has(n))
