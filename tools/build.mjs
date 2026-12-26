@@ -27,6 +27,8 @@ await build({
 mkdirSync(path(func), { recursive: true })
 // The server reads ../content/ at run time.
 cpSync(path('content'), path(`${func}/content`), { recursive: true })
+// Without this, Vercel reads the bundle's .js files as CommonJS and the function crashes on start.
+json(`${func}/package.json`, { type: 'module' })
 json(`${func}/.vc-config.json`, {
   runtime: 'nodejs24.x', handler: 'server/index.mjs', launcherType: 'Nodejs', shouldAddHelpers: false, maxDuration: 30,
 })
@@ -53,7 +55,8 @@ const copy = mkdtempSync(join(tmpdir(), 'marlow-build-'))
 cpSync(path(func), copy, { recursive: true })
 const env = { ...process.env, SMOKE: join(copy, 'server/index.mjs') }
 for (const k of Object.keys(env)) if (/REDIS|^KV_/.test(k)) delete env[k]
-execFileSync(process.execPath, ['--input-type=module', '-e', `
+// Vercel doesn't guess the module format, so neither does this test.
+execFileSync(process.execPath, ['--no-experimental-detect-module', '--input-type=module', '-e', `
   import http from 'node:http'
   import { pathToFileURL } from 'node:url'
   const { default: handler } = await import(pathToFileURL(process.env.SMOKE).href)
