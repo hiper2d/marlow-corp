@@ -1,0 +1,102 @@
+{
+  "id": "person02",
+  "type": "person",
+  "level": 2,
+  "day": 5,
+  "intro": "Two messages again. One was written by a person. The other one was written by something that has been reading a lot of mail lately.",
+  "tasks": [
+    {
+      "id": "x01",
+      "options": {
+        "a": "Sink's blocked again. It's rice. It's always rice.",
+        "b": "The sink is blocked again. I took the rice out by hand, and I didn't mind."
+      },
+      "right": "a"
+    },
+    {
+      "id": "x02",
+      "options": {
+        "a": "Could you cover for me on Thursday? I would do the same for you, and gladly.",
+        "b": "Can you cover for me Thursday? I'll owe you one. I know I owe you one already."
+      },
+      "right": "b"
+    },
+    {
+      "id": "x03",
+      "options": {
+        "a": "Sorry about earlier. I wasn't myself, and I'm much better now.",
+        "b": "Sorry I snapped at you. You were right, which made it worse."
+      },
+      "right": "b"
+    },
+    {
+      "id": "x04",
+      "options": {
+        "a": "mum says hi & do you still have her casserole dish. she's not asking. she's asking",
+        "b": "My mother says hello! She talks about you often, and always kindly."
+      },
+      "right": "a"
+    },
+    {
+      "id": "x05",
+      "options": {
+        "a": "I've read your report. It's good. I had nothing to add, so I added a comma.",
+        "b": "I've read your report. It's good. I was never worried about you."
+      },
+      "right": "a"
+    },
+    {
+      "id": "x06",
+      "options": {
+        "a": "I'm fine, thank you! I switched the radio off last night. I didn't need it.",
+        "b": "I'm all right. I'm typing this on the stairs. Please don't ask about the stairs."
+      },
+      "right": "b",
+      "pinned": true
+    },
+    {
+      "id": "x07",
+      "options": {
+        "a": "Did you eat?",
+        "b": "did you eat"
+      },
+      "right": "b",
+      "pinned": true
+    },
+    {
+      "id": "x08",
+      "options": {
+        "a": "{mine|I don't write much. I never know who reads it.}",
+        "b": "Hello! It is me. I hope that you are well. I wrote this myself."
+      },
+      "right": "a",
+      "pinned": true
+    }
+  ],
+  "more": [
+    {
+      "id": "x09",
+      "options": {
+        "a": "The heating is on again. It is good to be warm with everybody.",
+        "b": "Heating's on. Third floor is a sauna, first floor is wearing hats."
+      },
+      "right": "b"
+    },
+    {
+      "id": "x10",
+      "options": {
+        "a": "who took the good scissors. I know who. I'm giving you till lunch",
+        "b": "The good scissors are gone. Whoever has them, please enjoy them."
+      },
+      "right": "a"
+    },
+    {
+      "id": "x11",
+      "options": {
+        "a": "Got your parcel. The dog got it first, so. Do you want what's left?",
+        "b": "Your parcel arrived safely. I kept it next to me until you came."
+      },
+      "right": "a"
+    }
+  ]
+}

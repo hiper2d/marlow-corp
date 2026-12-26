@@ -1,13 +1,15 @@
 // What happens, day by day. Spoilers. Only the server reads this.
 import { loadContent } from './content.ts'
-import type { Story } from './engine.ts'
+import type { Condition, Story } from './engine.ts'
 
 /** How long people take to answer, in finished tasks. Whoever answers at once isn't a person, and nobody says so. Not in use, only tested. */
 export const SLOW_MAIL: Story['pace'] = { 1: { bett: 1, wendy: 3, gordon: 5 }, 3: { ruta: 1 }, 4: { bett: 0 } }
 
+const RADIO_OFF: Condition = { picked: 'p38', as: ['b', 'd'] }
+
 export const story: Story = {
   ...loadContent(),
-  days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4' },
+  days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5' },
   states: {
     day1: {
       day: 1,
@@ -77,12 +79,27 @@ export const story: Story = {
       ] }],
       blocked: 'You have unread mail.',
     },
+    // Who says that the radio plays keeps Ruta, for five points. Nobody explains it.
+    day5: {
+      day: 5,
+      enter: [{ mail: 'day5' }, { mail: 'colm' }, { mail: 'radio' }, { assign: 'set05' }, { assign: 'sentence02' }, { assign: 'person02' }],
+      next: [{ when: { all: [{ setDone: 'set05' }, { any: [{ setDone: 'sentence02' }, { setDone: 'person02' }] }] }, to: 'day5evening' }],
+      clockOut: [],
+      blocked: 'Your work for today is not finished.',
+    },
+    day5evening: {
+      day: 5,
+      enter: [{ oneOf: [{ when: RADIO_OFF, mail: 'nobody' }, { mail: 'stillon' }] }],
+      clockOut: [{ all: [{ read: 'day5' }, { read: 'colm' }, { read: 'radio' }, { any: [{ read: 'nobody' }, { read: 'stillon' }] }] }],
+      blocked: 'You have unread mail.',
+    },
   },
   goodbyes: {
     1: 'Thank you for your work.',
     2: 'Thank you for your work. We have left a light on for you.',
     3: 'Thank you for your work. Somebody is keeping your chair warm.',
     4: 'Thank you for your work. Thank you for your work.',
+    5: 'Thank you for your work. You were the only one here today.',
   },
   notices: ['warning1', 'warning2'],
   voices: {
@@ -90,10 +107,12 @@ export const story: Story = {
     2: { gordon: 'gordon-2', wendy: 'wendy-2', bett: 'bett-2', helpdesk: 'helpdesk-2' },
     3: { gordon: 'gordon-3', wendy: 'wendy-3', bett: 'bett-3', helpdesk: 'helpdesk-3', ruta: 'ruta-3' },
     4: { gordon: 'gordon-4', wendy: 'wendy-4', bett: 'bett-4', helpdesk: 'helpdesk-4', ruta: 'ruta-4' },
+    5: { gordon: 'gordon-5', wendy: 'wendy-5', bett: 'bett-5', helpdesk: 'helpdesk-5', ruta: 'ruta-5', colm: 'colm-5' },
   },
   // Off (Alex, 2026-12-25): a real model brings its own delay. SLOW_MAIL is ready for when we know how long that is.
   pace: {},
   replaced: { bett: 4 },
+  gone: { ruta: RADIO_OFF },
   // A perfect employee who writes a few mails a day gets to 140 in the second week.
   // Ten wrong answers in a row cost half the score, and one good set wins most of it back.
   rules: { right: 2, wrong: -5, mail: 1, startled: -1, noticeBelow: 70, goodDay: 0.7, promotedAt: 140 },

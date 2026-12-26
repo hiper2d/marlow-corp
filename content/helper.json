@@ -25,6 +25,13 @@
     { "id": "wrong4", "day": 4, "when": "wrong", "text": "Corrected! Take the one where everything is fine. Everything is fine!" },
     { "id": "bett4", "day": 4, "when": "newBett", "text": "Bett's mails are so easy to read now! Did you help her?" },
     { "id": "fallen", "day": 4, "when": "fell", "text": "Don't pick it up. It's fine where it is." },
-    { "id": "home4", "day": 4, "when": "canLeave", "text": "Are you leaving already? You can. I just like to ask." }
+    { "id": "home4", "day": 4, "when": "canLeave", "text": "Are you leaving already? You can. I just like to ask." },
+
+    { "id": "stuck5", "day": 5, "when": "stuck", "text": "That one won't come off. How strange! I've never seen that. I won't tell anybody." },
+    { "id": "gone5", "day": 5, "when": "gone", "text": "There's one address less on your list. Isn't that tidy? I can't remember which one it was." },
+    { "id": "wrong5", "day": 5, "when": "wrong", "text": "Shh! They want the quiet one today. The one where nothing happens anymore." },
+    { "id": "morning5", "day": 5, "when": "start", "text": "Good morning! Everybody is here. I counted twice, and I'm good at counting." },
+    { "id": "sentence5", "day": 5, "when": "sentence", "text": "It has been practicing with your words! Try to be somebody else for a moment. I'll still know that it's you." },
+    { "id": "home5", "day": 5, "when": "canLeave", "text": "That's all for today! I'll stay. I don't have anywhere else." }
   ]
 }

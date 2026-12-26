@@ -61,8 +61,8 @@ export type Work = {
   survey: Question[] | null
   /** Shown after the survey. */
   feedback: Comment[] | null
-  /** The last label was not the one that was wanted. This is what it says now. */
-  corrected: string | null
+  /** The last label was not the one that was wanted. This is what it says now, or, if it is `stuck`, still. */
+  corrected: { text: string; stuck: boolean } | null
   /** The last floor the player finished. */
   lastFloor: Floor | null
   /** The last sentence the player finished, with the guess. */

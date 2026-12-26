@@ -253,7 +253,7 @@ function Labeling({ view, act, number }: Pick<PageProps, 'view' | 'act'> & { num
   const more = view.work.length > 1
   const work = more ? view.work.find((w) => String(w.number) === number) : view.work[0]
   if (!work) return <WorkList work={view.work} />
-  if (work.survey) return <><Corrected text={work.corrected} /><Survey questions={work.survey} work={work.number} act={act} /></>
+  if (work.survey) return <><Corrected label={work.corrected} /><Survey questions={work.survey} work={work.number} act={act} /></>
   if (work.feedback) return <Feedback comments={work.feedback} more={more} />
   if (work.task?.type === 'picture') return <PictureQuestion key={work.task.picture} work={work} task={work.task} act={act} />
   if (work.task?.type === 'speaking') return <Call key={work.task.id} work={work} task={work.task} act={act} />
@@ -302,7 +302,7 @@ function PictureQuestion({ work, task, act }: { work: Work; task: PictureTask; a
     <div className="question">
       <h2 ref={top}>Picture {work.done + 1} of {work.total}</h2>
       <Progress work={work} />
-      <Corrected text={work.corrected} />
+      <Corrected label={work.corrected} />
       <Picture id={task.picture} alt={task.alt} />
       <div className="choices">
         <p>Which description fits?</p>
@@ -314,8 +314,8 @@ function PictureQuestion({ work, task, act }: { work: Work; task: PictureTask; a
   )
 }
 
-function Corrected({ text }: { text: string | null }) {
-  return text && <p className="corrected" role="status">Your last label has been corrected. It now says: <b>{text}</b></p>
+function Corrected({ label }: { label: Work['corrected'] }) {
+  return label && <p className="corrected" role="status">{label.stuck ? 'Your last label could not be corrected. It still says: ' : 'Your last label has been corrected. It now says: '}<b>{label.text}</b></p>
 }
 
 /** If a picture can't be loaded, the frame says what is in it. */

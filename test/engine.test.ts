@@ -37,6 +37,7 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
       if ('read' in c) assert.ok(s.mails[c.read], `mail ${c.read}`)
       if ('setDone' in c) assert.ok(s.sets[c.setDone], `set ${c.setDone}`)
       if ('wroteTo' in c) assert.ok(s.people[c.wroteTo])
+      if ('picked' in c) assert.ok(Object.values(s.sets).some((x) => x.type === 'picture' && x.tasks.some((t) => t.picture === c.picked && c.as.every((d) => d in t.descriptions))), c.picked)
       if ('all' in c) c.all.forEach(condition)
       if ('any' in c) c.any.forEach(condition)
     }
@@ -558,7 +559,7 @@ test('finish the sentence: the guess stays sealed until the player has ended it'
 
 test('from day 3 on a wrong label is corrected in front of the player, before that it is not', () => {
   const e = createEngine(story, () => 0)
-  for (const id of ['set01', 'set02', 'set03', 'set04']) {
+  for (const id of ['set01', 'set02', 'set03', 'set04']) { // set05 has its own test
     const set = story.sets[id], p = e.start()
     assert.ok(set.type === 'picture')
     Object.assign(p.run, { sets: [id], training: null, picks: [] })
@@ -566,7 +567,7 @@ test('from day 3 on a wrong label is corrected in front of the player, before th
     for (const t of set.tasks) for (const [description, text] of Object.entries(t.descriptions)) {
       p.run.picks = [{ day: 1, set: id, picture: t.picture, description }]
       const says = e.view('1', p).work[0].corrected
-      assert.equal(says, !set.corrects || t.right.includes(description) ? null : t.descriptions[t.right[0]], `${t.picture} ${text}`)
+      assert.equal(says?.text ?? null, !set.corrects || t.right.includes(description) ? null : t.descriptions[t.right[0]], `${t.picture} ${text}`)
     }
   }
 })
@@ -702,4 +703,61 @@ test('a telephone call: the whole call is right or wrong, and a line that is nob
   mark(1, (who, n) => who || (n % 2 ? 1 : 2)); assert.equal(p.run.quality, 84)
   mark(2, () => 2); assert.equal(p.run.quality, 79)
   assert.equal(real.view('1', p).work[0].finished, true)
+})
+
+/** The morning of day 5, with the endings of day 3. */
+const dayFive = (body = 'My grandmother kept bees. They never liked me.') => {
+  const e = createEngine(story, () => 0), p = e.start()
+  p.run.seed = 0
+  e.act(p, { type: 'sendMail', key: 'five-key-1', to: 'sandell.r', subject: 'Hi', body })
+  for (let d = 1; d < 5; d++) { assert.ok(workDay(e, p, () => 'a')); p.run.quality = 100; e.act(p, { type: 'clockIn' }) }
+  assert.equal(p.run.day, 5)
+  return { e, p, work: (n: number) => e.view('1', p).work[n], pick: (picture: string, description: string) => e.act(p, { type: 'pick', picture, description }) }
+}
+
+test('day 5: whoever says that the radio plays pays for it and keeps her', () => {
+  for (const says of ['a', 'b', 'c', 'd']) {
+    const { e, p, work, pick } = dayFive(), keeps = says === 'a' || says === 'c', set = story.sets.set05
+    assert.ok(set.type === 'picture')
+    p.run.mail.forEach((m) => { m.read = true })
+    const ruta = () => [e.view('1', p).addresses.includes('sandell.r@marlow.corp'), e.view('1', p).mail.some((m) => m.from === 'Ruta'  || m.from === 'Ruta Sandell')]
+    assert.deepEqual(ruta(), [true, true])
+    p.run.quality = 80
+    for (const t of set.tasks.slice(0, 4)) pick(t.picture, t.right[0])
+    pick('p38', says)
+    assert.equal(p.run.quality, keeps ? 83 : 90)
+    assert.deepEqual(work(0).corrected, keeps ? { text: set.tasks[4].descriptions[says], stuck: true } : null)
+    assert.deepEqual(ruta(), [keeps, keeps])
+    e.act(p, { type: 'sendMail', key: 'five-key-2', to: 'sandell.r', subject: 'Hi', body: 'Is it on?' })
+    assert.equal(e.view('1', p).mail.at(-1)!.subject, keeps ? 'Re: Hi' : 'Not delivered')
+    assert.equal(e.view('1', p).sent.at(-1)!.state, keeps ? 'Answered' : 'Not delivered')
+    assert.ok(workDay(e, p, () => 'a'))
+    assert.equal(e.view('1', p).mail.some((m) => m.subject === (keeps ? "It's on" : 'A name')), true)
+  }
+})
+
+test("day 5 uses the player's own words, and does without them", () => {
+  const { p, work, e } = dayFive()
+  p.run.endings.q08 = 'my {end:q07} $& aunt.'; p.run.endings.q07 = 'a goat'
+  const all = () => JSON.stringify(e.view('1', p).work)
+  const see = (picture: string) => { p.run.picks = p.run.picks.filter((x) => x.set !== 'set05'); const set = story.sets.set05; assert.ok(set.type === 'picture'); for (const t of set.tasks) { if (t.picture === picture) break; p.run.picks.push({ day: 5, set: 'set05', picture: t.picture, description: 'a' }) } const t = work(0).task; assert.ok(t?.type === 'picture'); return t.options.map((o) => o.text).join('|') }
+  assert.match(see('p39'), /there is a goat\./)
+  assert.ok(see('p40').includes('There is a chair free next to my {end:q07} $& aunt.'))
+  assert.match(see('p41'), /The one mail that you wrote, printed out/)
+  p.run.choices = Object.fromEntries(['x01', 'x02', 'x03', 'x04', 'x05', 'x06', 'x07'].map((k) => [k, 'a']))
+  assert.ok(all().includes('My grandmother kept bees.'))
+  p.run.sent = []; p.run.endings = {}
+  assert.match(see('p39'), /there is a wall\./); assert.match(see('p40'), /next to you\./); assert.match(see('p41'), /The mails that you didn't write, printed out/)
+  assert.ok(all().includes("I don't write much."))
+  assert.doesNotMatch(all(), /\{(end|mine|mails)/)
+})
+
+test('day 5: the envelope holds what the player said on day 3', () => {
+  const { e, p, work } = dayFive()
+  p.run.endings.q08 = 'nobody.'
+  const end = (sentence: string, ending: string) => e.act(p, { type: 'finish', sentence, ending })
+  for (const k of ['r01', 'r02', 'r03', 'r04', 'r05', 'r06', 'r07']) end(k, 'a whale')
+  assert.doesNotMatch(JSON.stringify(work(1).task), /nobody/)
+  end('r08', 'Nobody')
+  assert.deepEqual([work(1).opened?.same, work(1).opened?.guess, work(1).opened?.said], [true, 'nobody', 'It is still free.'])
 })

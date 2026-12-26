@@ -13,6 +13,8 @@ export type SetTask = {
   /** A picture that comes back changed. If the player's pick for `from` is in `echo`, that text replaces the right one. */
   from?: string
   echo?: Record<string, string>
+  /** Wrong ones that can't be corrected. They cost points like the others. */
+  stays?: string[]
 }
 /** `level` is how far the task has gone wrong, 1 to 4. */
 /** `corrects`: after a wrong answer the portal shows what it was changed to. */

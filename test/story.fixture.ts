@@ -48,5 +48,6 @@ export const fixture = (): Story => ({
   helper: { shapedBy: 'onep0', lines: [{ id: 'l1', day: 1, when: 'start', text: 'Hi.' }, { id: 'l2', when: 'shaped', text: 'Me.' }, { id: 'l3', day: 2, when: 'start', text: 'LATER' }] },
   pace: {},
   replaced: { quiet: 3 },
+  gone: {},
   rules: { right: 2, wrong: -5, startled: -3, mail: 1, noticeBelow: 70, goodDay: 0.7, promotedAt: 40 },
 })

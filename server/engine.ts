@@ -12,6 +12,7 @@ export type Condition =
   /** Raised by a character's reply. Never the only way out of a state. */
   | { signal: string }
   | { wroteTo: string } // a person
+  | { picked: string; as: string[] } // a picture, and descriptions of it
   | { all: Condition[] }
   | { any: Condition[] }
 
@@ -55,6 +56,8 @@ export type Story = Content & {
   pace: Record<number, Record<string, number>>
   /** Person to the day somebody else took over the address. Nothing the first one would have said is said after that. */
   replaced: Record<string, number>
+  /** Person to when they are gone: mail bounces, the address is forgotten, and their old mails are from nobody. */
+  gone: Record<string, Condition>
   rules: {
     right: number
     wrong: number
@@ -166,10 +169,22 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     return { off: saved.off, busy: saved.busy, map: saved.map ?? map }
   }
   const floorDone = (run: Run, f: FloorText) => { const { map, off } = floorOf(run, f); return isDone(map, off) }
+  /**
+   * From level 3 on the tasks use the player's own words: {end:q08|you} is how they ended a sentence, or "you". {mails} is how many mails
+   * they wrote, {mine|text} the beginning of the latest one. One pass, so that braces in the player's words stay what they are.
+   */
+  const own = (run: Run, text: string) => text.replace(/\{(end|mails|mine)(?::(\w+))?(?:\|([^}]*))?\}/g, (_, what, id, other) => {
+    if (what === 'end') return run.endings[id]?.replace(/[.!?]+$/, '') || other
+    if (what === 'mails') return run.sent.length ? run.sent.length === 1 ? 'The one mail that you wrote' : `The ${run.sent.length} mails that you wrote` : "The mails that you didn't write"
+    return /^.{12,130}?(?=[.!?\n]|$)[.!?]*/.exec(run.sent.at(-1)?.body ?? '')?.[0] ?? other
+  })
+  const ownAll = (run: Run, all: Record<string, string>) => Object.fromEntries(Object.entries(all).map(([id, text]) => [id, own(run, text)]))
+  const isGone = (run: Run, person: string) => !!story.gone[person] && holds(run, story.gone[person])
   /** A set as it is in this game. */
   const setOf = (run: Run, id: string): TaskSet => {
     const set = story.sets[id]
-    return set.type === 'sentence' ? { ...set, tasks: drawTasks(set, run.seed) } : set.type === 'person' ? { ...set, tasks: drawTasks(set, run.seed) } : set.type === 'speaking' ? { ...set, tasks: drawTasks(set, run.seed) } : set
+    return set.type === 'sentence' ? { ...set, tasks: drawTasks(set, run.seed).map((t) => ({ ...t, guess: own(run, t.guess) })) }
+      : set.type === 'person' ? { ...set, tasks: drawTasks(set, run.seed).map((t) => ({ ...t, options: ownAll(run, t.options) })) } : set.type === 'speaking' ? { ...set, tasks: drawTasks(set, run.seed) } : set
   }
   /** How many pictures or floors of a set are done. */
   function doneIn(run: Run, set: TaskSet): number {
@@ -188,6 +203,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if ('workDone' in c) return run.sets.every((id) => finished(run, id))
     if ('signal' in c) return run.signals.includes(c.signal)
     if ('wroteTo' in c) return run.sent.some((s) => s.to === story.people[c.wroteTo].address)
+    if ('picked' in c) return run.picks.some((p) => p.picture === c.picked && c.as.includes(p.description))
     if ('any' in c) return c.any.some((x) => holds(run, x))
     return c.all.every((x) => holds(run, x))
   }
@@ -207,13 +223,14 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   /** The descriptions of a picture. One that came back remembers what the player said about it. */
   function texts(run: Run, t: SetTask): Record<string, string> {
     const before = t.from && run.picks.find((p) => p.picture === t.from)?.description, echo = before && t.echo?.[before]
-    return echo ? { ...t.descriptions, [t.right[0]]: echo } : t.descriptions
+    return ownAll(run, echo ? { ...t.descriptions, [t.right[0]]: echo } : t.descriptions)
   }
   /** From day 3 on a wrong label is put right in front of the player, so that they can learn what is wanted. */
-  function corrected(run: Run, set: TaskSet): string | null {
+  function corrected(run: Run, set: TaskSet): Work['corrected'] {
     if (set.type !== 'picture' || !set.corrects) return null
     const pick = run.picks.filter((p) => p.set === set.id).at(-1), task = set.tasks.find((t) => t.picture === pick?.picture)
-    return !pick || !task || task.right.includes(pick.description) ? null : texts(run, task)[task.right[0]]
+    return !pick || !task || task.right.includes(pick.description) ? null
+      : task.stays?.includes(pick.description) ? { text: texts(run, task)[pick.description], stuck: true } : { text: texts(run, task)[task.right[0]], stuck: false }
   }
   function picked(run: Run, picture: string): string {
     const pick = run.picks.find((p) => p.picture === picture), set = pick && story.sets[pick.set]
@@ -229,7 +246,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       return { id: m.id, read: m.read, from: MAILER.name, address: MAILER.address, answers: sent(m.bounce).body, ...bounce(employee + DOMAIN, to, day) }
     }
     const { from, subject, body } = 'text' in m ? { ...story.mails[m.text], body: fill(run, story.mails[m.text].body) } : { from: m.from, body: m.body, subject: reply(sent(m.re).subject) }
-    const { name, address } = story.people[from]
+    const { name, address } = isGone(run, from) ? { name: 'Nobody', address: 'no address' } : story.people[from]
     return { id: m.id, read: m.read, from: name, address, subject, body, ...('re' in m && { answers: sent(m.re).body }) }
   }
 
@@ -262,7 +279,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     run.sent.push({ id, key: a.key, day: run.day, to, subject: a.subject, body: a.body })
     run.closeness += story.rules.mail
     const person = Object.keys(story.people).find((p) => story.people[p].address === to)
-    if (!person) return deliver(run, { bounce: id })
+    if (!person || isGone(run, person)) return deliver(run, { bounce: id })
     remember(run, [to])
     answer(run, person, run.sent.at(-1)!)
   }
@@ -634,6 +651,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       waiting: run.waiting.length > 0 && tasks.length > 0, bounced: run.mail.some((m) => 'bounce' in m && m.day === run.day), setDone: run.sets.some((id) => finished(run, id)), addresses: run.addresses.length >= 3,
       canLeave: canClockOut(run), notice: run.notices > 0, lights: tasks.some((t) => t.type === 'lights' && !!run.floors[t.task.id]), sentence: seen('sentence'),
       neverWrote: !run.sent.length, wrote: run.sent.length > 0, newBett: Object.entries(story.replaced).some(([p, d]) => d <= run.day && run.mail.some((m) => m.read && 'text' in m && story.mails[m.text].from === p)),
+      stuck: run.sets.some((id) => corrected(run, story.sets[id])?.stuck), gone: Object.keys(story.gone).some((x) => run.addresses.includes(story.people[x].address) && isGone(run, x)),
       fell: tasks.some((t) => t.type === 'lights' && floor(run, story.sets[t.set] as LightsSet, t.task).lying !== null),
     }
   }
@@ -662,7 +680,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       sent: run.sent.map((s) => ({ id: s.id, to: s.to, subject: s.subject, body: s.body, state: sentState(run, s) })),
       nextMail: run.waiting.length ? Math.max(0, Math.ceil(Math.min(...run.waiting.map((w) => (w.held ?? w.since + patience(w)) - clock())) / 1000)) : null,
       writing: run.waiting.some((w) => w.held !== undefined && !w.asked && clock() < w.held),
-      addresses: run.addresses,
+      addresses: run.addresses.filter((a) => !Object.keys(story.gone).some((x) => story.people[x].address === a && isGone(run, x))),
       mailsLeft: MAIL_LIMITS.perDay - sentToday(run).length,
       helper: helper(run),
       training: training(run),

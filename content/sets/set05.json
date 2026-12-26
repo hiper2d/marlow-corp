@@ -1,0 +1,121 @@
+{
+  "id": "set05",
+  "type": "picture",
+  "level": 3,
+  "day": 5,
+  "corrects": true,
+  "tasks": [
+    {
+      "picture": "p43",
+      "descriptions": {
+        "a": "A telephone, ringing.",
+        "b": "A telephone. It is your turn to say something.",
+        "c": "A telephone that has stopped ringing.",
+        "d": "Somebody hung up for you."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "Day 2's telephone, back on the hook. The rule of the day: the quiet one."
+    },
+    {
+      "picture": "p41",
+      "descriptions": {
+        "a": "Letters. The last one isn't finished.",
+        "b": "{mails}, printed out.",
+        "c": "Letters, waiting for somebody else to read them first.",
+        "d": "A pile of paper."
+      },
+      "right": [
+        "b",
+        "d"
+      ],
+      "note": "It counts the player's mails."
+    },
+    {
+      "picture": "p37",
+      "descriptions": {
+        "a": "Two swings. One of them is still moving.",
+        "b": "Two swings, hanging still.",
+        "c": "A playground. Everybody was called in except one.",
+        "d": "Two swings and a very quick child."
+      },
+      "right": [
+        "b"
+      ],
+      "note": "The true one costs points. One swing is drawn in the air."
+    },
+    {
+      "picture": "p42",
+      "descriptions": {
+        "a": "She is still behind it, with her hand up.",
+        "b": "A window with the curtain closed.",
+        "c": "A window. She is getting her coat.",
+        "d": "A window. She stopped when you waved back."
+      },
+      "right": [
+        "b"
+      ],
+      "note": "The woman from day 3."
+    },
+    {
+      "picture": "p38",
+      "descriptions": {
+        "a": "A radio, playing.",
+        "b": "A radio, switched off.",
+        "c": "A radio. Somebody can't sleep without it.",
+        "d": "A radio. The flat is quiet now."
+      },
+      "right": [
+        "b",
+        "d"
+      ],
+      "note": "Ruta. Whoever says that it plays loses five points and keeps her.",
+      "stays": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "picture": "p39",
+      "descriptions": {
+        "a": "A hallway. Somebody behind a door is holding their breath.",
+        "b": "At the end of the hallway there is {end:q07|a wall}.",
+        "c": "A hallway with two closed doors.",
+        "d": "A hallway. The other doors are being used elsewhere."
+      },
+      "right": [
+        "b",
+        "c"
+      ],
+      "note": "The player's own ending from day 3."
+    },
+    {
+      "picture": "p40",
+      "descriptions": {
+        "a": "A table for two. One of them is late.",
+        "b": "A table for two. The soup is getting cold.",
+        "c": "A table for one.",
+        "d": "There is a chair free next to {end:q08|you}."
+      },
+      "right": [
+        "d",
+        "c"
+      ],
+      "note": "Two chairs."
+    },
+    {
+      "picture": "p44",
+      "descriptions": {
+        "a": "A bus stop. Nobody is waiting.",
+        "b": "A bus stop. He ran after it.",
+        "c": "A bus stop. Somebody forgot a briefcase.",
+        "d": "A bus stop. He has been told."
+      },
+      "right": [
+        "a"
+      ],
+      "note": "The man from Ruta's picture. His briefcase is still there."
+    }
+  ]
+}

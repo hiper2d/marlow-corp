@@ -1,4 +1,4 @@
-// node tools/clipart.mjs: draws the pictures of sets 1 to 4 as clip art, into client/public/p/.
+// node tools/clipart.mjs: draws the pictures of sets 1 to 5 as clip art, into client/public/p/.
 // They stand in until there are real ones. File names are the picture ids and say nothing.
 import { mkdirSync, writeFileSync } from 'node:fs'
 const out = new URL('../client/public/p/', import.meta.url)
@@ -189,6 +189,31 @@ const scenes = {
   // The building from "Lights out". Five windows are lit.
   p36: () => rect(0, 0, 400, 300, '#101830', NONE) + oval(340, 48, 20, 20, '#f0f0d0', NONE) + [[30, 40], [70, 90], [50, 160], [370, 120], [320, 100], [350, 190]].map(([x, y]) => oval(x, y, 1.8, 1.8, '#fff', NONE)).join('') + rect(0, 270, 400, 30, '#202028', NONE) + rect(92, 30, 210, 242, '#48506c')
     + Array.from({ length: 30 }, (_, i) => rect(108 + (i % 5) * 37, 44 + Math.floor(i / 5) * 34, 26, 22, [3, 6, 14, 20, 23].includes(i) ? '#ffe870' : '#182038')).join('') + rect(182, 246, 30, 26, '#302820') + rect(172, 238, 50, 8, '#808898'),
+  // Set 5. One swing is up in the air, and nobody is on it.
+  p37: () => rect(0, 0, 400, 300, '#b8c8d8', NONE) + rect(0, 214, 400, 86, '#90a878', NONE) + oval(330, 120, 46, 50, '#587848') + rect(322, 160, 16, 56, '#705030')
+    + line('M70 246 L104 44 L138 246 M262 246 L296 44 L330 246 M104 44 H296', 'stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"') + line('M70 246 L104 44 L138 246 M262 246 L296 44 L330 246 M104 44 H296', 'stroke="#c04838" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"')
+    + line('M142 48 V196 M182 48 V196') + rect(134, 194, 56, 9, '#806040') + line('M216 48 L292 160 M252 48 L330 146') + shape('M286 164 L332 140 L337 148 L291 172 Z', '#806040') + oval(162, 236, 40, 7, '#a89068', NONE) + oval(236, 236, 40, 7, '#a89068', NONE) + line('M262 196 q18 -4 30 -14 M272 208 q20 -4 34 -16', 'stroke="#fff" stroke-width="3" stroke-linecap="round"'),
+  // The dial is lit, and it plays.
+  p38: () => rect(0, 0, 400, 300, '#303850', NONE) + rect(236, 26, 120, 100, '#101830') + line('M296 26 v100 M236 76 h120') + oval(328, 50, 11, 11, '#f0f0d0', NONE) + rect(0, 226, 170, 74, '#8890b0') + shape('M0 206 Q60 188 128 208 Q140 226 120 232 L0 236 Z', '#e8e8f0')
+    + rect(158, 206, 196, 14, '#806040') + rect(172, 220, 168, 80, '#906c48') + rect(188, 234, 136, 30, '#a07850') + oval(256, 249, 5, 5, '#e0c050') + oval(256, 160, 90, 62, '#ffe890', 'stroke="none" opacity=".18"')
+    + rect(182, 128, 150, 78, '#a85838') + rect(192, 138, 62, 58, '#e0c8a0') + line('M200 146 v42 M209 146 v42 M218 146 v42 M227 146 v42 M236 146 v42 M245 146 v42', 'stroke="#806040" stroke-width="3"') + rect(264, 140, 58, 22, '#ffe870') + line('M270 151 h46 M298 143 v16', 'stroke="#a03020" stroke-width="2.5"') + oval(276, 182, 9, 9, '#f0e0c0') + oval(310, 182, 9, 9, '#f0e0c0') + line('M320 128 L352 78', 'stroke="#000" stroke-width="4"')
+    + [[176, 92], [214, 66], [142, 122]].map(([x, y]) => oval(x, y, 7, 5, '#ffe890', NONE) + line(`M${x + 6} ${y} V${y - 26} q10 2 10 12`, 'stroke="#ffe890" stroke-width="3"')).join(''),
+  // The hallway once more. The door on the right is gone, too.
+  p39: () => scenes.p22().replace(shape('M378 62 L326 86 L326 256 L378 287 Z', '#a87040') + oval(336, 176, 4, 5, '#e8d050'), ''),
+  // One bowl, two chairs.
+  p40: () => rect(0, 0, 400, 300, '#d8c8a8', NONE) + rect(0, 200, 400, 100, '#a07850', NONE) + line('M0 200 H400') + rect(150, 26, 100, 74, '#f0e8d8') + line('M164 84 L188 54 L206 74 L220 60 L238 84 Z') + chairBack(84, 118, 1.25) + chairBack(316, 118, 1.25)
+    + oval(200, 190, 108, 26, '#fff') + shape('M92 190 Q92 216 108 236 Q200 262 292 236 Q308 216 308 190 Q290 216 200 216 Q110 216 92 190 Z', '#e4e4e4') + line('M200 250 V292 M168 294 H232', 'stroke="#000" stroke-width="10"') + shape('M112 184 Q114 204 136 204 Q158 204 160 184 Z', '#7098c0') + oval(136, 184, 24, 7, '#d87840') + line('M172 196 L186 180', 'stroke="#808890" stroke-width="4"') + oval(188, 178, 5, 4, '#c0c8d0')
+    + line('M128 172 q-6 -8 0 -16 q6 -8 0 -16 M144 172 q-6 -8 0 -16 q6 -8 0 -16', 'stroke="#fff" stroke-width="3" stroke-linecap="round"'),
+  p41: () => rect(0, 0, 400, 300, '#a89880', NONE) + rect(0, 150, 400, 150, '#885c38', NONE) + line('M0 150 H400') + rect(40, 40, 70, 92, '#c8b898') + line('M50 60 h50 M50 76 h50 M50 92 h34')
+    + Array.from({ length: 9 }, (_, i) => `<g transform="rotate(${[2, -3, 1, 4, -2, 3, -4, 1, -1][i]} 210 ${252 - i * 9})">${shape(`M112 ${262 - i * 9} L138 ${222 - i * 9} H292 L310 ${262 - i * 9} Z`, i % 3 === 1 ? '#f4ecd0' : '#fff')}</g>`).join('')
+    + line('M150 158 h112 M145 166 h116 M141 174 h72', 'stroke="#506080" stroke-width="2.5"') + line('M222 184 L300 132', 'stroke="#000" stroke-width="11" stroke-linecap="round"') + line('M222 184 L300 132', 'stroke="#304878" stroke-width="7" stroke-linecap="round"') + shape('M214 189 L225 178 L229 185 Z', '#e0c050'),
+  // The same window as p29. The curtain is closed.
+  p42: () => rect(0, 0, 400, 300, '#b06850', NONE) + line(Array.from({ length: 10 }, (_, r) => `M0 ${r * 30} H400 ` + Array.from({ length: 8 }, (_, c) => `M${c * 56 + (r % 2) * 28} ${r * 30} v30`).join(' ')).join(' '), 'stroke="#905040" stroke-width="2"') + rect(98, 30, 204, 206, '#f4f0e4') + rect(112, 44, 176, 178, '#e8dcc8')
+    + line('M200 44 V222', 'stroke="#000" stroke-width="3"') + line('M130 46 Q126 130 132 220 M150 46 Q154 130 148 220 M170 46 Q166 130 172 220 M188 46 Q190 130 186 220 M214 46 Q210 130 216 220 M232 46 Q236 130 230 220 M252 46 Q248 130 254 220 M270 46 Q274 130 268 220', 'stroke="#b8a888" stroke-width="3"') + rect(90, 234, 220, 14, '#f4f0e4'),
+  // The telephone from p18, hung up.
+  p43: () => scenes.p18().replace(/<path d="M250 172 q18.*$/s, '') + shape('M132 104 Q132 80 156 80 L244 80 Q268 80 268 104 L268 116 H236 V102 H164 V116 H132 Z', '#e0d4b0') + line('M146 170 q-26 4 -22 18 q6 12 -8 20', 'stroke="#000" stroke-width="5"'),
+  // The bus stop from p32. Only the briefcase is left.
+  p44: () => scenes.p32().replace(/<rect x="168" y="170".*?(?=<rect x="210" y="176")/s, '').replace(/(<rect x="210" y="176".*)$/s, '<g transform="translate(-40 16)">$1</g>'),
 }
 for (const [id, draw] of Object.entries(scenes)) {
   writeFileSync(new URL(`${id}.svg`, out), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">${draw()}</svg>\n`)

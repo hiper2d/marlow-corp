@@ -194,7 +194,22 @@ await Promise.all(PLAYERS.flatMap((x)=>[[...x,1],[x[0],x[1],x[2],`http://${x[0]}
   for (let i=1;i<=8;i++) { await has(`Picture ${i} of 8`); await until('document.querySelector("img.picture")?.naturalWidth>0'); if(i===7||i===8) await p.shot(`${D}${n}-day4-${i}.png`); await p.click(`.choices button[data-id=${'caaaaccc'[i-1]}]`) }
   await has('Set finished'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`); await p.click('.survey .primary'); await has('What a wonderful set'); await p.click('nav a:nth-child(1)'); await has('Inbox (2)')
   await p.click('.list li:first-child a'); await has('Please tell me that'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(2) a'); await has('Your probation is over')
-  await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 4'); await has('need your starting slip'); await p.shot(D+n+'-day4-end.png'); say('day 4 done')
+  await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 4'); await p.shot(D+n+'-day4-end.png'); say('day 4 done')
+  // Day 5: on the desktop somebody says that the radio plays, on the phone that it is off.
+  const keeps=size==='desk'
+  await p.click('.center .primary'); await has('Inbox (3)'); for (const [k,t] of [[1,'not for the music'],[2,'birthday list'],[3,'want it quiet today']]) { await p.click('nav a:nth-child(1)'); await p.click(`.list li:nth-child(${k}) a`); await has(t) }
+  await p.click('nav a:nth-child(2)'); await p.click('.work li:nth-child(3) a')
+  for (let i=1;i<=8;i++) { await has(`Pair ${i} of 8`); if(i===8) { await has('What is your parrot called?'); await p.shot(D+n+'-day5-pair.png') } await p.click(`.messages button[data-id=${'abbaabba'[i-1]}]`) }
+  await has("Today's work"); await p.click('.work li:nth-child(1) a')
+  for (let i=1;i<=8;i++) {
+    await has(`Picture ${i} of 8`); await until('document.querySelector("img.picture")?.naturalWidth>0')
+    if(i===2) { await has('mails that you wrote'); await p.shot(D+n+'-day5-mails.png') } if(i===5) await p.shot(D+n+'-day5-radio.png'); if(i===6) { await has('there is a whale'); if(keeps) { await has('could not be corrected. It still says: A radio, playing.'); await has('come off') } else await has('one address less'); await p.shot(D+n+'-day5-after.png') }
+    await p.click(`.choices button[data-id=${(keeps?'cbbbabda':'cbbbbbda')[i-1]}]`)
+  }
+  await has('Set finished'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`); await p.click('.survey .primary'); await has('only the middle part')
+  await p.click('nav a:nth-child(1)'); await p.shot(D+n+'-day5-inbox.png'); await p.click('.list li:first-child a'); await has(keeps?'I hadn\'t touched it':'Nobody of that name'); await p.shot(D+n+'-day5-evening.png')
+  await p.click('nav a:nth-child(1)'); await p.click('.row a'); await field('.to input','sandell.r'); await field('textarea','Is your radio on?'); await p.click('.write .primary'); await has('Sent mail'); await answered(keeps?'Ruta':'Mail Delivery')
+  await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 5'); await has('need your starting slip'); await p.shot(D+n+'-day5-end.png'); say('day 5 done')
   await p.click('.mornings button'); await has('will be lost'); await p.shot(D+n+'7.png'); await p.click('.mornings button'); await has('Inbox (2)')
   await training(); await has('Picture 1 of 10'); say(await p.eval('location.hash+" sideways overflow "+(document.documentElement.scrollWidth-innerWidth)'))
   // No player can be fired on day 1, so write that ending into the save and look at the screen.

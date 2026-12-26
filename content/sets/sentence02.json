@@ -1,0 +1,98 @@
+{
+  "id": "sentence02",
+  "type": "sentence",
+  "level": 2,
+  "day": 5,
+  "intro": "It has been practicing, mostly with you. Finish the sentence, then open the envelope. You score when it is wrong, so don't say what you would say.",
+  "tasks": [
+    {
+      "id": "r01",
+      "start": "The kettle is",
+      "guess": "on",
+      "differs": "We had it on. We will wait with you.",
+      "same": "We can hear it from here."
+    },
+    {
+      "id": "r02",
+      "start": "He opened the door and saw",
+      "guess": "{end:q02|somebody}",
+      "differs": "We thought it would be that again.",
+      "same": "It is always behind that door."
+    },
+    {
+      "id": "r03",
+      "start": "Don't worry, I'm",
+      "guess": "fine",
+      "differs": "Everybody else says fine.",
+      "same": "Everybody says that. We worry most about those."
+    },
+    {
+      "id": "r04",
+      "start": "At the end of the hallway there is",
+      "guess": "{end:q07|a wall}",
+      "differs": "You said something else last time. We have kept both.",
+      "same": "That is what you said last time. We had it ready.",
+      "pinned": true
+    },
+    {
+      "id": "r05",
+      "start": "When nobody is looking, I",
+      "guess": "eat standing up",
+      "differs": "We did not know that. Now we do.",
+      "same": "So did the one before you."
+    },
+    {
+      "id": "r06",
+      "start": "My favorite colleague is",
+      "guess": "Bett",
+      "differs": "Thank you. We will write that down.",
+      "same": "She will be so pleased.",
+      "pinned": true
+    },
+    {
+      "id": "r07",
+      "start": "I would never tell the company that",
+      "guess": "I'm tired",
+      "differs": "We won't tell it, either.",
+      "same": "You did, a little."
+    },
+    {
+      "id": "r08",
+      "start": "There was a chair free next to",
+      "guess": "{end:q08|you}",
+      "differs": "It was somebody else last time. We will need more chairs.",
+      "same": "It is still free.",
+      "pinned": true
+    }
+  ],
+  "more": [
+    {
+      "id": "r09",
+      "start": "The soup was too",
+      "guess": "{end:q01|hot}",
+      "differs": "You are hard to cook for.",
+      "same": "It was the same soup."
+    },
+    {
+      "id": "r10",
+      "start": "On Sundays I usually",
+      "guess": "sleep in",
+      "differs": "We don't have those here. It sounds nice.",
+      "same": "We don't have those here."
+    },
+    {
+      "id": "r11",
+      "start": "I can't find my",
+      "guess": "keys",
+      "differs": "We will look for it.",
+      "same": "They are where you put them."
+    },
+    {
+      "id": "r12",
+      "start": "The neighbors are very",
+      "guess": "loud",
+      "differs": "We asked them. They say the same of you.",
+      "same": "Only on one side."
+    }
+  ]
+}

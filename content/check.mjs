@@ -71,7 +71,7 @@ for (const f of ['mails/', 'answers/', 'surveys/', 'trainings/'].flatMap((d) => 
 }
 for (const id of Object.keys(pictures)) if (!used.has(id)) bad(id, 'in pictures.json but never used')
 // A set that players can reach should never fall back to words.
-for (const t of ['set01', 'set02', 'set03', 'set04'].flatMap((s) => read(`sets/${s}.json`).tasks)) {
+for (const t of ['set01', 'set02', 'set03', 'set04', 'set05'].flatMap((s) => read(`sets/${s}.json`).tasks)) {
   try { readFileSync(new URL(`../client/public/p/${t.picture}.svg`, import.meta.url)) } catch { bad(t.picture, 'has no drawing, see tools/clipart.mjs') }
 }
 console.log(problems.length ? problems.join('\n') : `ok, ${used.size} pictures`)

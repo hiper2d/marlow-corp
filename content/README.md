@@ -20,6 +20,9 @@ may reach a browser. `node content/check.mjs` checks the files.
   words still remember what this player said. `returns.json` holds those that are not in a set yet (`expected` is `right`).
 - `sets/person01.json` - two messages, `right` is the one from a person. `sets/speaking01.json` - telephone calls; speaker 0 is a line that
   belongs to nobody, from level 2 on.
+- **The player's own words** in descriptions, guesses and messages: `{end:q08|you}` how they ended that sentence (or "you"), `{mails}` "The 3 mails that you wrote",
+  `{mine|text}` the first sentence of their latest mail (or that text). Write the line so that it reads well with 60 characters of anything in it.
+- `stays` on a picture: wrong answers that can't be corrected. They cost points like the others, and the story can ask for them (`picked` in `server/story.ts`).
 - `drafts/` - written, not loaded.
 
 - `mails/` - mails the story sends. `{wrote:signal}` is what the player wrote when that signal was raised, `{pick:p01}` the
@@ -45,7 +48,7 @@ may reach a browser. `node content/check.mjs` checks the files.
   can't show. p18 has two right answers, so for the first time you choose instead of recognize.
 - **Every set from day 3 on has a rule that a player can learn.** Gordon says it in the morning, the assistant after the first mistake, and with `corrects` in
   the set the portal shows what a wrong label was changed to (the first one in `right`). Day 3: the plain one, the one that sees less. Day 4: the one where
-  nothing is missing and nobody has to worry. A new set needs its rule first, then the lines.
+  nothing is missing and nobody has to worry. Day 5: the quiet one, where nothing is going on. A new set needs its rule first, then the lines.
 - **Set 3** (level 2). Most stay calm. One knows the next minute, one talks to whoever is labeling, two came back changed.
 - **Returns.** MARLOW is polite and pleased. It thinks it is doing what you asked. It never
   threatens; it reports. Short sentences, no spooky adjectives. If a line would work on a horror
