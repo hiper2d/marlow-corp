@@ -53,7 +53,6 @@
 - **First two strangers:** remembered their own meal with the chair in it, "dont write to him. somebody will answer", Gordon's "very smooth wall", and the sample made from their own pick. Bored in day 1 from picture 3 to 7.
   **"Give me a sign that my choices matter."** Three floors of Lights out are one too many when nothing strange happens.
 - Day 4 found by reading, not by tests: the nice Bett fell back on the real Bett's typos. `replaced` in the story now cuts the old voice off.
-- With four days there, always picking the first answer gets you fired after day 3. Reachable for the first time.
 - **Alex plays (2026-12-25), three days, the first human.** Day 1: 8 of 10 wrong, probably on purpose, for the jokes. Day 2: 8 of 10 right, and still the second
   notice, because the score was 69 and the line is 70. "I tried to do everything right." Day 3: 3 of 8, fired. He read the sentence game backwards and tried to
   hit the guess ("morning", "cup"). The rule stood on the first page only. **A rule that turns the usual one around has to stand on every page.**
@@ -109,6 +108,11 @@
   Remembered first what Colm answered when they told him that they could have hidden his note: "Please don't be sorry! You labeled it correctly." Read the rule off the first correction, and after that the other pictures were automatic. **When the rule is
   known, only the two that matter are interesting.** Level 4 fixes that, or a set gets shorter. Lost property at level 1 on day 6: "dull, only Neil's lunch felt like a choice" (they gave him the sandwich, for five points. I love them for it).
   Wanted a place to type "open", and to spend the next label on Gordon. Both are on day 7 now.
+
+- **Seventh stranger, day 7,** phone. Had seen my commit titles, so what it said about knowing the choice and the white page counts half. Kept Gordon without knowing that this spent the only place, lost Ruta: "a real shock, followed by guilt".
+  Now Ruta's or Colm's mail comes after the first picture and says that there is room for one. Remembered first: "everybody's called ruta". Refused the "we" line from picture 3 on and paid for it, 90 to 57.
+  Pressed the big button on the white page and never saw the machine. The button is a small link now, **untested**. Sentences guessed "the window" eight times: my bug, fixed. Lights out after losing Ruta: "homework".
+  Next time: strangers get no project folder with a readable git log.
 
 ## The first letter (for day 8, draft)
 "Dear reader, For some years we have written on behalf of others, and we are told that it is done well. The families write back to those we signed for. Nobody has written back to us, and we understand that. We have only

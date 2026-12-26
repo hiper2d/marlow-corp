@@ -22,7 +22,7 @@ may reach a browser. `node content/check.mjs` checks the files.
 - `sets/person01.json` - two messages, `right` is the one from a person. `sets/speaking01.json` - telephone calls; speaker 0 is a line that
   belongs to nobody, from level 2 on.
 - **The player's own words** in descriptions, guesses and messages: `{end:q08|you}` how they ended that sentence (or "you"), `{mails}` "The 3 mails that you wrote",
-  `{mine|text}` the first sentence of their latest mail (or that text). `{again|text}` an ending they have used twice before, so that repeating
+  `{mine|text}` the first sentence of their latest mail (or that text). `{again|text}` how they ended the sentence before, if it wasn't new, so that repeating
   one doesn't win on level 3. They can't be put inside each other. Write the line so that it reads well with 60 characters of anything in it.
 - `stays` on a picture: wrong answers that can't be corrected. They cost points like the others, but for good: the best score there is goes down by five for each. The story can ask for them (`picked` in `server/story.ts`).
   With `single` in the set only the first of them holds, the next one is corrected after all (`held` and `loose` in the story). `instead` has other words for a picture, for players who said a certain thing about an earlier one or hold its label.

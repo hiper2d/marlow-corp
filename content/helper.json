@@ -44,7 +44,7 @@
     { "id": "gone6", "day": 6, "when": "gone", "text": "Your list of addresses is getting so easy to read!" },
     { "id": "home6", "day": 6, "when": "canLeave", "text": "You can go home now! You are home. I always forget." },
 
-    { "id": "morning7", "day": 7, "when": "start", "text": "No mail today! Isn't it quiet? You could write to somebody. I made a list of who is left. It's a short list!" },
+    { "id": "morning7", "day": 7, "when": "start", "text": "No mail today! Isn't it quiet? There's room for one label again, if you'd like to keep somebody." },
     { "id": "full7", "day": 7, "when": "full", "text": "There was only room for one. You always try, though. We like that." },
     { "id": "stuck7", "day": 7, "when": "stuck", "text": "It won't come off! You're getting good at this. We're getting better at it, too." },
     { "id": "wrong7", "day": 7, "when": "wrong", "text": "Corrected! They want the one with us in it. You, and me, and everybody." },

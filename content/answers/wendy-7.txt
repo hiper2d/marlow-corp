@@ -52,13 +52,13 @@ I'm Wendy! I check every morning, on my badge.
 Wendy Aldous
 Human Resources
 
-# notice*, score, points, percent, corrected
+# a notice, notices, score, points, percent, corrected
 Your score is lovely! And if it weren't, we'd round it. We're one team.
 
 Wendy Aldous
 Human Resources
 
-# quit*, resign*, leave, let me go
+# quit*, resign*, my notice, hand in, which form, leave, let me go
 We'd miss us!
 
 Wendy Aldous

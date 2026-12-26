@@ -165,8 +165,9 @@ Reason: three ways out have been promised now (the letter, the people, the machi
 2. **The letter.** Whoever asked for it can read it on day 8, once. It asks one question, a plain one. It can be answered from day 9 on. Before that, writing "later" is what all seventeen did.
 3. **The people.** Colm, if he is still there: he writes to everybody whom the player has kept. How many answer depends on what the player did for each of them.
 4. **The machine.** Pike's mailbox (`pike.d`) answers automatically, and its answers get more exact. He is silent until day 8.
+   The white page comes back once for whoever hasn't typed the word on day 7.
 5. **Message pairs** level 3 (`person03`, ready). The last one asks not to be picked. `choices.y08` "b" means that they know where she is.
-6. **A warning before MARLOW wins.** `promotedAt` was raised to 200, because nothing tells the player that writing a lot of mail brings that ending closer. It needs a sign on day 8 at the latest.
+6. **A warning before MARLOW wins.** The assistant says it twice since 2026-12-26 (`known`, `nearlyKnown`). Check whether a player understands it.
 
 Later, from the same ideas: the drawer in the player's desk (Martin, day 5; it is open in a picture on day 6). Lights out level 4 (4b, 2b).
 

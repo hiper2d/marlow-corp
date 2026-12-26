@@ -268,3 +268,10 @@ test('whoever writes so much that MARLOW knows them is told so twice before it i
   p.run.heard = story.helper.lines.filter((l) => l.day).map((l) => l.id)
   for (const [closeness, id] of [[limit * .5, false], [limit * .55, 'known1'], [limit * .8, 'known2']] as const) { p.run.closeness = closeness; assert.equal(line()?.startsWith('known') ? line() : false, id) }
 })
+
+test('finish the sentence, level 3: something said twice a week ago is not guessed forever', () => {
+  const { e, p } = dayFive()
+  Object.assign(p.run, { sets: ['sentence03'], endings: { q01: 'the window', r01: 'the window' } })
+  const guesses = [1, 2, 3].map((i) => { e.act(p, { type: 'finish', sentence: `t0${i}`, ending: `new ${i}` }); return e.view('1', p).work[0].opened!.guess })
+  assert.deepEqual(guesses, ['the window', 'on', "I'm fine"])
+})

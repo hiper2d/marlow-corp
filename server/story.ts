@@ -124,7 +124,8 @@ export const story: Story = {
     day7: {
       day: 7,
       enter: [{ assign: 'set07' }, { assign: 'sentence03' }, { draw: 'A', level: 3 }],
-      next: [{ when: { sets: 1 }, to: 'day7noon' }],
+      // Early, because it is about the choice that comes later in the set.
+      next: [{ when: { any: [{ sets: 1 }, { picked: 'p53', as: ['a', 'b', 'c', 'd'] }] }, to: 'day7noon' }],
       clockOut: [],
       blocked: 'Your work for today is not finished.',
     },

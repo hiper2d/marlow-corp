@@ -208,7 +208,7 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .screen.white { background: #fff; color: #303030; }
 .screen.white input { border-bottom: 1px solid #d8d8d8; }
 .screen.white form button { opacity: .5; }
-.screen.white .again { margin-top: 24px; }
+.screen.white .again { margin-top: 40vh; background: none; border: 0; box-shadow: none; color: #707070; text-decoration: underline; padding: 12px 0; }
 .screen.black { background: #000; color: #80ff90; font-family: "Courier New", monospace; }
 .screen.black button { background: #000; color: #80ff90; border: 1px solid #80ff90; box-shadow: none; font: inherit; }
 .screen .keys { display: flex; gap: 8px; }
