@@ -186,7 +186,27 @@ Reason: day 8 told the player three times "tomorrow" or "on the day when the las
 7. Voices, assistant, survey. Done.
 8. **A stranger plays day 9.** See `NOTEBOOK.md`.
 
-## Phase 10: day 10 and the endings. Next
+## Phase 11: what stands around the game. Now, before phase 10 (Alex, 2026-12-26 afternoon)
+
+Reason: Alex told me to slow down and to work on improvements and the delayed items: "auth, user metrics capturing, translations, stripe, and so on". That is his go for accounts, too.
+Day 10 waits. One session a day, one item at a time, each finished before the next. No new story, characters or task types.
+
+1. **Improvements first.** What the ninth stranger got stuck on (day 9): Gordon on the two words and the toaster, Bett's "some", Perpetua on the first Bett's last letter (five letters, the machine lists eight),
+   "1, not written yet" after the player has answered the box. Then a wider hunt: read each day as a player who writes little, and one who asks two things per mail.
+2. **Numbers about players.** Counts only: day started, day finished, task finished, fired, promoted, went back, mails per day, scripted or model answer. No text, no employee number, no address, no outside service.
+   Counted in our own store, one hash per UTC day. Test saves must not count. Policies says so before it is switched on. How Alex reads them is his answer to give; until then a script, nothing public.
+3. **Accounts.** Playing without one stays possible. An account keeps the save and opens it on another device; the slip goes on working. **The real sign-in must never look like the portal:** the game has a made-up
+   login and asks strange questions, so this page is plain, outside the story, and says so. Never a password of our own. Keep as little as possible (the provider's id), with delete and export. Token in a header stays. Old saves can be attached to an account.
+   Built against a fake provider, switched off without settings. Which provider: asked Alex.
+4. **Limits per account,** the AI limit too, next to the 5 dollars for everybody. Several accounts by one person: only what counting per visitor can do, no fingerprinting.
+5. **Paid part (Stripe).** The free part ends after day 4. Built and tested against a fake Stripe, switched off. The server decides who has paid, by a signed webhook, never the browser. Price and one payment or subscription: asked Alex.
+   My advice to him: don't take money before day 10 exists.
+6. **Languages.** First the ground: all interface texts out of the components into one file per language, English as the fallback, a check for missing ones. Then the hard part, about 50,000 words of content:
+   - Scripted answers find a mail by its English words. Each language needs its own word lists, not translated ones.
+   - The passphrase is an English pun, and "open", "key", the letters on the floors and Bett's typos are English, too. Each language needs its own.
+   - So: one language first, day 1 only, read by somebody who speaks it. Then decide about the rest. Which one: asked Alex.
+
+## Phase 10: day 10 and the endings. Waits behind phase 11
 
 Reason: everything has been promised for "the last set". Every promise has to be kept, and a player who found nothing needs an ending, too.
 
@@ -227,8 +247,7 @@ scripted. Sign-in like Werewolf's is with Alex and Simona. Order and free limit 
 
 Writing cost: each task type needs sets at four levels. Core tasks first, then the pool one by one.
 
-**Accounts** (Alex, 2026-12-26): a big feature of its own, for later. Login, spotting people who make several accounts, limits per user, and
-the paid tier. Don't start before he says so in the channel. Until then the 5 dollars a day for everybody are the only protection for AI costs.
+**Accounts and the paid tier:** he said go on 2026-12-26, see phase 11.
 
 Online since 2026-12-26: https://marlow-corp.vercel.app, with Upstash Redis and real models. Pushes don't go live by themselves until Alex
 has given Vercel access to the repository.

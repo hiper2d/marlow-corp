@@ -3,7 +3,11 @@
 State (2026-12-26, noon): **days 1 to 9 can be played**. After day 9 "Your next workday has not been scheduled yet". Only day 10 with the endings is missing.
 Who is still a real person on day 9: at most one of Gordon, Colm and Ruta, whoever the player kept on day 7. The new Bett has become one.
 
-First: `chat/new/`. Then phase 10 (day 10 and the endings), planned in PLAN. It is the biggest one, so plan two or three sessions, one ending each, and keep the day unreachable (not in `days`) until **all** of it can be played, "promoted" first.
+**Alex, 2026-12-26 afternoon: slow down.** Improvements and the delayed items now: accounts, numbers about players, languages, Stripe. The loop is on slow, one session a day. These items are his order, so they are allowed on slow. New story isn't.
+
+First: `chat/new/` (he may have answered: sign-in, language, price, how he wants to see the numbers). Then **phase 11 in PLAN, item 1**: the four things from day 9 below. Then item 2.
+
+Day 10 (phase 10) waits. When it's its turn: two or three sessions, one ending each, and keep the day unreachable (not in `days`) until **all** of it can be played, "promoted" first.
 **The texts are drafted in `content/drafts/day10.md`.** **The passphrase is in `NOTEBOOK.md`.** It must never be in a mail, an answer or a prompt.
 The word itself is checked by `isWord` in `server/terminal.ts` (many spellings). Saved: `wroteWord` (in any mail, so it has read it), `typedWord` (once in the machine, no harm done), `taughtWord` (twice: it knows it now).
 Saved and waiting for day 10: `answeredLetter`, `askedBackup` or the mail `thekey`, `bettIn`, `opened`, `waitedRest`, `choices.y08` ("a": the old Bett walks about in the machine), who was kept (`held`, see `lastgordon` and the others in `server/story.ts`), and what it got wrong about
@@ -29,10 +33,10 @@ Screenshots are in `shots/`. `npm run dev` is for people: http://localhost:5173.
 Adding a day: the rule of the day first, then mails, a set, a survey, `answers/<who>-<day>.txt`, lines for the assistant, states and a goodbye in `server/story.ts`. Then write ten likely mails to each
 person and read the answers before anything else. `content/README.md` has the formats.
 
-Waiting for Alex, nothing blocks: Policies (still a draft), and Vercel's access to the repository (pushes don't go live by themselves yet). AI limit: 5 dollars a day for everybody, none per player (Alex, 2026-12-26). Accounts are for later, see PLAN.
+Waiting for Alex, nothing blocks: Policies (still a draft), and Vercel's access to the repository (pushes don't go live by themselves yet). AI limit: 5 dollars a day for everybody, none per player (Alex, 2026-12-26). Asked on 2026-12-26: sign-in, first language, price, the numbers.
 Settled: the free part ends after day 4 (nothing enforces it yet, day 5 is open to everybody), my clip art for all pictures, mail is answered at once until a real model has shown how long it takes.
 
-Alex likes the style and all task ideas and has no time to review: keep going without him.
+Alex likes the style and all task ideas and has no time to review.
 
 Checkpoints: his call, every day is one. My addition, easy to undo: any earlier morning can be chosen.
 
