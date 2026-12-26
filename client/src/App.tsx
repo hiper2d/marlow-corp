@@ -203,8 +203,9 @@ function Inbox({ mail }: { mail: Mail[] }) {
       <h2>Inbox</h2>
       <p className="row"><a className="button" href="#write">Write a mail</a><a className="button" href="#sent">Sent mail</a></p>
       <ul className="well list">
-        {[...mail].reverse().map((m) => (
+        {[...mail].reverse().map((m, i, all) => (
           <li key={m.id}>
+            {m.day && m.day !== all[i - 1]?.day && <h3>Day {m.day}</h3>}
             <a href={`#inbox/${m.id}`} className={m.read ? '' : 'unread'}>
               <span>{m.from}</span><span>{m.subject}{m.answers && <small>You wrote: {m.answers}</small>}</span>
             </a>

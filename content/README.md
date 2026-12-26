@@ -10,6 +10,9 @@ may reach a browser. `node content/check.mjs` checks the files.
   Every set has a `type` and a `level` (1 to 4, how wrong the task has become).
 - `sets/lights01.json` - floors for "Lights out": `P` somebody, `.` empty, `o` empty and dark from the start. Make new ones
   with `node tools/floors.mjs width height people hard`; the tests refuse a floor of level 1 or 2 that needs a guess.
+  `more` are other floors of the same size with as many people, one is drawn per game. `startled` is what people say when their light goes out.
+  `moves`: somebody changes rooms once so many rooms are dark. `falls`: a 1 falls, and somebody is gone.
+- `helper.json` - the assistant. The first line that fits `day` and `when` (see `moments` in `server/engine.ts`) and wasn't read yet.
 - `sets/sentence01.json` - "Finish the sentence": the `guess` is opened after the player has typed an ending. `differs` must fit
   any ending.
 - A picture that comes back has `from` (the first picture) and `echo`, keyed by a wrong pick from the first time: its text

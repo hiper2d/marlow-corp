@@ -1,7 +1,7 @@
 // Everything the client is ever told. Nothing about later days belongs here.
 export type Slip = { employee: string; password: string }
 
-export type Mail = { id: string; from: string; address: string; subject: string; body: string; read: boolean; headers?: string; /** What the player had written. */ answers?: string }
+export type Mail = { id: string; from: string; address: string; subject: string; body: string; read: boolean; /** When it came in. Older saves don't know. */ day?: number; headers?: string; /** What the player had written. */ answers?: string }
 /** `to` is a whole address. */
 export type SentMail = { id: string; to: string; subject: string; body: string; state: 'Not delivered' | 'Delivered' | 'Opened' | 'Answered' }
 

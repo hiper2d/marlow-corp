@@ -82,45 +82,23 @@ Reason: he played to the end of day 3 and was fired there without having underst
 
 0. **Fair notices, clear sentences.** Done 2026-12-25. No notice when 70% of the day's pictures were right, even if the score is still low.
    Finish the sentence says on every page that you score when the guess is wrong.
-1. **Training in the menu.** Its own page: the open course, and finished ones to read again. Labeling says that a training is waiting and links there.
-2. **Volume** instead of on/off, remembered. iPhones ignore the volume of an audio element, so play it through Web Audio.
-2b. **The night porter gets company** (Alex, 2026-12-25: strange characters, words, a number that falls to the ground). Straight after the volume.
-   - Now, levels 1 and 2: whoever is startled says a line (data in the set, once each). Level 1 normal: "Do you mind?" Level 2, once: "There were two of you a minute ago."
-   - Now, level 2, Fourth floor (f12): a 1 comes loose, falls through the rooms below it and off the floor. The person next to it is gone: `P` becomes `.`, the number is 0,
-     `darkRooms` puts their light out by itself, the count of people drops by one. In the Basement (f13) that 1 lies tilted at the bottom, clearly not one of the numbers.
-     The move that f12 has now goes to f11, so each floor has one thing. Same check as `moveSomebody`: only if the rest can be solved, never a person already seen.
-     Respect reduced motion. The numbers are never wrong. It is the first "gone", a day early.
+1. **Training in the menu.** Done 2026-12-25. Finished courses can be read again. Which ones are finished comes from the story (`train` in the morning states).
+2. **Volume.** Done 2026-12-25, through Web Audio because iPhones ignore an audio element's volume. Never heard on a real iPhone.
+2b. **The night porter gets company** (Alex, 2026-12-25). Levels 1 and 2 done the same day: people answer (`startled` in the set), and on day 4 a 1 falls (`falls`, `dropNumber` in `shared/floor.ts`),
+   the person it counted is gone, and it lies in the basement. The move is on the floor before. Still open:
    - Later, level 3: the other porter, visible, walks through dark rooms towards the last room pressed, one per press. Numbers count him. The solver has to know him.
      Blank rooms show letters, one per press: the player's own last word from "Finish the sentence" (a fallback if it is long, rude or missing).
    - Later, level 4: one person on the floor, the player. He comes one room closer with each press and switches off the light. No scare, no chase. This replaces "one person is always
      next to the room you opened last" from the notebook.
-2c. **Replies take a while** (Alex, 2026-12-25: nobody should answer at once, except an autoreply. He asked for ideas; this is my proposal, he may still change it). After the night porter.
-   - A reply is due after some finished tasks (a picture, a floor, a call), or after a real minute or two, whichever comes first. The time is only there so that nobody gets stuck when
-     the work is done. It never moves the day. Pace per person and day, as data beside `voices`: Bett 1 task, Ruta 1, Wendy 3, Gordon 5. Bounces and autoreplies at once.
-   - Clocking out brings in whatever is still on its way: "A mail has just come in", read it or leave. So nothing is pending in a morning, and the old Bett can't answer on day 4.
-   - The answer is chosen and its signals are raised when the player sends. Only the delivery waits, so the story never depends on timing (day 2's ticket, Ruta on day 3).
-     `wrote()` and `said` have to look at waiting mails as well. A model can be called at the same moment: the wait hides how slow it is.
-   - Sent mail shows a state: Delivered, Opened, Answered. New mail is announced where the player is, not only in the inbox. Later the assistant says it.
-   - The client asks again when something is due. The server never acts by itself; it needs a clock passed in, like `random`, for the tests. `SAVE_VERSION` 4 with a step in `parseSave`.
-   - Read all answers for lines that only work if the reply is immediate.
-   - What it is for: **whoever answers at once isn't a person.** Helpdesk always does. From day 4 on Bett does. Nobody says so. Later a mail to somebody who is gone says "Opened",
-     and near the end a reply arrives before the mail was sent.
-3. **Main menu and the outside pages.** Continue, start new, About, Rules, Policies, Profile. Plain and honest, out of character. "Exit" in the portal
-   leads there and keeps the day as it is. Profile without accounts: this employee number, forget it on this device. Policies: a draft that
-   says what is really saved; Alex has to read it before it counts.
-4. **The assistant.** My way of doing it, told to Alex: it has no shape until picture 2 of day 1 (p07), then it looks like the description the player picked: the
-   parrot, the refrigerator in a green hat, two parrots in a refrigerator, or the lamp. Four small drawings and a blank one. The pick is in the save already.
-   - Lines are data in `content/`, by event (new mail, new task, training, score up, score down, notice, idle) and by day. Said once each. The server picks.
-   - Phone: a small face on the edge of the bottom menu, one bubble above it, a tap closes it. Never over a button. It can be sent away.
-   - Days 1 and 2 only help. Day 3: it knows one thing it shouldn't. Day 4: it asks where Bett's typos went, or doesn't notice at all. Decide by writing both.
-   - It also explains what Alex asked: how addresses get into the list.
-   - In Lights out it can point at a room that must be empty (`solve` in `shared/floor.ts` knows one). Honest on levels 1 and 2, free or 1 point. From level 3 on its tips
-     aren't always right. Reason: Alex (2026-12-25) thought he had to guess. He didn't, but the game never showed him the way to know.
-5. **Go through day 3's pictures** as somebody who wants to do it right. Two of eight want the odd line, the rest the plain one: is there a way to know?
-6. **More music:** two tracks more from `tools/music_box.py`, for the morning and for the evening after the work is done.
-6b. **Every game a bit different** (Alex, 2026-12-25: randomness, but keep what the story needs). One draw when somebody is hired, saved beside `draw`, kept when going back to a morning.
-   A new application draws again. Needs `SAVE_VERSION` 4: do it together with the model draw of task 7. Old saves keep today's fixed sets.
-   - First, cheap: order of the answers (saved picks stay by id), and floors from a file of checked ones made with `tools/floors.mjs`, plus mirroring. f12 and f13 need floors where the fall works.
+2c. **Replies take a while.** Done 2026-12-25. `pace` in the story, `waiting` and `steps` in the run. The answer is chosen when the player writes, only the delivery waits. Clocking out
+   brings in whatever is on its way. Without work an answer needs 20 seconds times (pace + 1). Sent mail says Delivered, Opened, Answered. **Whoever answers at once isn't a person:**
+   Helpdesk always, Bett from day 4 on. Later: a mail to somebody who is gone says "Opened", and near the end a reply arrives before the mail was sent.
+3. **Main menu and the outside pages.** Done 2026-12-25 (`Outside.tsx`). **Policies is a draft: Alex has to read it.** It says that no AI gets the player's text; change it before task 7 is switched on.
+4. **The assistant.** Done 2026-12-25 (`content/helper.json`, `moments` in the engine, `Helper.tsx`). It looks like the pick for p07. Friendly on days 1 and 2, on day 3 it knows how many mails the player
+   wrote, on day 4 it asks about Bett. It finds an empty room in Lights out, honest and free on levels 1 and 2. From level 3 on its tips aren't always right. Days 5 and later need lines.
+5. **Day 3's pictures.** Done 2026-12-25. The plain description always counts there now; the desk was the one where it didn't. On day 4 the line that knows too much is wanted: that is the step up.
+6. **More music.** Done 2026-12-25. `morning`, the old one, `evening`. A tune is never cut off, the next one starts when it has wound down.
+6b. **Every game a bit different** (Alex, 2026-12-25). `seed` in the run. Done: order of the answers, 20 versions of every floor (`more` in the sets, and mirroring). Still open:
    - Pictures: story pictures are pinned (set 1: p01, p04, p07, p08, p09). Go through mails, answers, surveys and `from` before calling any other one free. The rest is drawn from a pile.
    - Sentences, pairs, calls: a pile per level, the last one pinned (the chair, Bett's pair). Linked things are drawn together: Terry in the lift (w02) with the elevator (p34), the glove (w06, p35).
    - Then filling the piles is the work for whenever something is blocked. A test plays many draws and looks for a story line about something that wasn't drawn.

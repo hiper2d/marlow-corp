@@ -146,7 +146,7 @@ test('the client is told nothing about later or about the hidden number', () => 
   const fresh = engine.view('1', engine.start())
   assert.deepEqual(Object.keys(fresh).sort(),
     ['addresses', 'clockOutBlocked', 'clockedOut', 'courses', 'day', 'employee', 'ending', 'goodbye', 'helper', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'nextMail', 'quality', 'sent', 'training', 'work'])
-  assert.deepEqual(Object.keys(fresh.mail[0]).sort(), ['address', 'body', 'from', 'id', 'read', 'subject'])
+  assert.deepEqual(Object.keys(fresh.mail[0]).sort(), ['address', 'body', 'day', 'from', 'id', 'read', 'subject'])
   const task = fresh.work[0].task!
   assert.ok(task.type === 'picture')
   assert.deepEqual(Object.keys(task).sort(), ['alt', 'options', 'picture', 'type'])

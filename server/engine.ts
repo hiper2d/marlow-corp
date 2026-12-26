@@ -72,7 +72,7 @@ export type Story = Content & {
 }
 
 /** A text from content/mails, an answer to the sent mail `re`, or the bounce of a sent mail. */
-export type SavedMail = { id: string; read: boolean } & SavedText
+export type SavedMail = { id: string; read: boolean; day?: number } & SavedText
 /** `said` are the ids of the scripted answers in it. */
 type SavedText = { text: string } | { from: string; re: string; body: string; said: string[] } | { bounce: string }
 /** An answer that is chosen but not there yet. `step` and `since` (milliseconds) are when the player wrote. */
@@ -166,7 +166,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
 
   function deliver(run: Run, mail: SavedText) {
     // The file name would give things away, so the client sees a number.
-    run.mail.push({ id: `m${run.mail.length + 1}`, read: false, ...mail })
+    run.mail.push({ id: `m${run.mail.length + 1}`, read: false, day: run.day, ...mail })
   }
 
   /** What the player wrote in the mail that raised a signal. */
@@ -577,7 +577,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       quality: run.quality,
       mornings: p.mornings.map((m) => m.day),
       clockOutBlocked: canClockOut(run) ? null : stateOf(run).blocked,
-      mail: run.mail.map((m) => letter(run, employee, m)),
+      mail: run.mail.map((m) => ({ ...letter(run, employee, m), day: m.day })),
       sent: run.sent.map((s) => ({ id: s.id, to: s.to, subject: s.subject, body: s.body, state: sentState(run, s) })),
       nextMail: run.waiting.length ? Math.max(0, Math.ceil(Math.min(...run.waiting.map((w) => w.since + patience(w) - clock())) / 1000)) : null,
       addresses: run.addresses,
