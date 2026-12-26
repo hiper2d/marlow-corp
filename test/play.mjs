@@ -76,6 +76,7 @@ await Promise.all(PLAYERS.flatMap((x)=>[[...x,1],[x[0],x[1],x[2],`http://${x[0]}
   const edit=(change)=>{const file=join(DATA_DIR,a+'.json'), entry=redis?.data.get('marlow:save:'+a), save=JSON.parse(entry?entry.value:readFileSync(file,'utf8')); change(save.progress); if(entry)entry.value=JSON.stringify(save); else writeFileSync(file,JSON.stringify(save))}
   const peek=()=>JSON.parse(redis?redis.data.get('marlow:save:'+a).value:readFileSync(join(DATA_DIR,a+'.json'),'utf8')).progress; let fell=false
   const field=async(sel,t)=>{await p.click(sel); await p.type(t)}
+  const quiet=async()=>{if(size==='desk') return p.click('.bubble button:last-child'); await p.click('.bubble button:first-child'); await until('!document.querySelector(".bubble")'); await p.click('.face')}
   // Tabs hide each other, and music is silent in a hidden one.
   await p.cmd('Emulation.setFocusEmulationEnabled',{enabled:true})
   await p.cmd('Page.addScriptToEvaluateOnNewDocument',{source:'{const play=Audio.prototype.play; Audio.prototype.play=function(){window.box=this; return play.call(this)}; const get=window.fetch; window.asking=0; window.fetch=(...a)=>{window.asking++; return get(...a).finally(()=>{window.asking--})}}'})
@@ -91,7 +92,7 @@ await Promise.all(PLAYERS.flatMap((x)=>[[...x,1],[x[0],x[1],x[2],`http://${x[0]}
   await p.click('form .primary'); await has('Inbox (2)'); await p.shot(D+n+'2.png')
   await until('window.box && !box.paused && box.currentTime>0.2'); await p.click('.music'); await p.click('.volume .row button:first-child'); await has('Music off'); await until('box.paused'); await p.wait(200); await until('box.paused')
   await p.click('.volume .row button:first-child'); await has('Music 6'); await until('!box.paused'); await p.click('.volume input'); await has('Music 5'); await until('localStorage.getItem("marlow-music")==="5"'); await p.shot(D+n+'-volume.png'); await p.click('.volume .row button:last-child'); await until('!document.querySelector(".volume")'); say('music plays, stops, plays,', await p.eval('Math.round(box.duration)+" seconds"'))
-  await has('assistant!'); await p.click('.bubble button:first-child'); await has('There\'s a training waiting'); await p.click('.bubble button:last-child'); await until('!document.querySelector(".bubble")&&document.querySelector(".helper.away")')
+  await has('assistant!'); await p.click('.bubble button:first-child'); await has('There\'s a training waiting'); await quiet(); await until('!document.querySelector(".bubble")&&document.querySelector(".helper.away")')
   // Out to the menu and back in: the same day. Then the page as a visitor opens it.
   await p.click('.exit'); await has('Continue as employee '+a); await p.shot(D+n+'-menu2.png'); await p.click('.choices button'); await has('forgets that number'); await p.click('.ask button:last-child'); await p.click('.choices .primary'); await has('Inbox (2)')
   await p.eval('history.replaceState(null,"","/")'); await reload(); await p.click('.choices .primary'); await has('Inbox (2)')
@@ -105,7 +106,7 @@ await Promise.all(PLAYERS.flatMap((x)=>[[...x,1],[x[0],x[1],x[2],`http://${x[0]}
     // The tune is never cut off: it ends by itself, and the next one fits the hour.
     if (i===2) { await until('/morning/.test(box.src)&&box.duration>0'); await p.eval('box.currentTime=box.duration-.1,0'); await until('/box/.test(box.src)&&!box.paused') }
     if (i===3) { await reload(); await has('Picture 3 of 10'); say('reload keeps login, page and progress') }
-    if (i===3) { await p.click('.face'); await has('that\'s what I look like'); await p.shot(D+n+'-helper.png'); if (await p.eval('(()=>{const b=document.querySelector(".bubble").getBoundingClientRect(); return [...document.querySelectorAll(".choices button")].some(e=>{const r=e.getBoundingClientRect(); return r.right>b.left&&r.left<b.right&&r.bottom>b.top&&r.top<b.bottom})})()')) throw new Error(n+' the bubble covers a button'); await p.click('.bubble button:last-child') }
+    if (i===3) { await p.click('.face'); await has('that\'s what I look like'); await p.shot(D+n+'-helper.png'); if (await p.eval('(()=>{const b=document.querySelector(".bubble").getBoundingClientRect(); return [...document.querySelectorAll(".choices button")].some(e=>{const r=e.getBoundingClientRect(); return r.right>b.left&&r.left<b.right&&r.bottom>b.top&&r.top<b.bottom})})()')) throw new Error(n+' the bubble covers a button'); await quiet() }
     if (i===5||i===7) { await p.shot(`${D}${n}-task${i}.png`); say('last button bottom', await p.eval('Math.round([...document.querySelectorAll(".choices button")].at(-1).getBoundingClientRect().bottom)+", page ends "+Math.round(document.querySelector(".page").getBoundingClientRect().bottom)')) }
     await p.click(`.choices button[data-id=${'cbdcacbbad'[i-1]}]`)
   }

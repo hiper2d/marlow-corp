@@ -69,7 +69,7 @@ export function Lights({ work, day, act }: { work: Work; day: number; act: PageP
     <div className="lights">
       <div className="head"><h2>{floor.name}</h2><Progress work={work} /></div>
       {task && !showLast && work.done === 0 && <p className="intro">{task.intro}</p>}
-      <p>People on this floor: <b>{floor.people + (late ? 1 : 0)}</b>. Marked or seen: <b>{marks.filter((r) => floor.rooms[r] === 'lit').length + found}</b></p>
+      <p>People on this floor: <b>{floor.people + (late ? 1 : 0)}</b>.{!showLast && <> Marked or seen: <b>{marks.filter((r) => floor.rooms[r] === 'lit').length + found}</b></>}</p>
       <div className="floor well" style={{ gridTemplateColumns: `repeat(${floor.width}, 1fr)`, maxWidth: floor.width * 58 }}>
         {floor.rooms.map((now, i) => {
           const r = late?.includes(i) ? 'lit' : now

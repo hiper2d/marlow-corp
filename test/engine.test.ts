@@ -249,6 +249,8 @@ test('the assistant: looks like the player said, says a line until it is read, a
   assert.deepEqual([helper().line, p.run.heard], [null, ['l1']])
   engine.act(p, { type: 'pick', picture: 'onep0', description: 'a' })
   assert.deepEqual(helper(), { shape: 'a', line: { id: 'l2', text: 'Me.' } })
+  engine.act(p, { type: 'pick', picture: 'onep1', description: 'b' })
+  assert.ok(p.run.heard.includes('l2'), 'a line is over once the player has gone on working')
   const e = createEngine(story), real = e.start()
   for (const l of story.helper.lines) assert.ok(l.when in e.moments(real.run), l.when)
   assert.equal(new Set(story.helper.lines.map((l) => l.id)).size, story.helper.lines.length)
@@ -505,6 +507,13 @@ test('day 2 holds up against different players, and remembers day 1', () => {
     ['helpdesk', 'ok', 'helpdesk-2:default1', []],
   ]
   assert.deepEqual(cases.map(([who, text, , facts]) => [who, text, said(who, text, ...facts), facts]), cases)
+})
+
+test('what a stranger wrote gets an answer that fits', () => {
+  const said = (files: string[], text: string, ...facts: string[]) => choose(story.answers[files[0]], text, [], [], ['met', ...facts], files.slice(1).flatMap((f) => story.answers[f])).map(shortId)
+  assert.deepEqual(said(['ruta-4', 'ruta-3'], 'Ruta, somebody is writing mails as Bett. The spelling is suddenly perfect, and it asked me to report you. Do not trust it. Write me something only you would write.', 'day4'), ['as bett'])
+  assert.ok(said(['bett-2', 'bett-1'], 'There is somebody in the attic window! Did you see them too? And you did not say: did you know whoever had my job before me?', 'day2').includes('polite'))
+  assert.ok(said(['gordon-2', 'gordon-1'], 'I said somebody is still listening on that telephone. Who is listening? Also Wendy added a sentence to my writing sample that I never wrote. Is that normal here?', 'day2').includes('phone'))
 })
 
 test('day 2 opens with the writing sample, whatever the player did about it', () => {

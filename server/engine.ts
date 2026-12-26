@@ -361,11 +361,15 @@ export function createEngine(story: Story, random: () => number = Math.random, c
 
   /** Changes `p`. An action that makes no sense right now does nothing, so a retry is harmless. */
   function act(p: Progress, a: Action): void {
-    const before = worked(p.run)
+    const before = worked(p.run), line = p.run.ending ? null : helper(p.run).line
     change(p, a)
     const { run } = p
     if (a.type === 'goBack' || run.ending || run.clockedOut) return
-    if (a.type !== 'clockIn') run.steps += Math.max(0, worked(run) - before)
+    if (a.type !== 'clockIn' && worked(run) > before) {
+      run.steps += worked(run) - before
+      // Whoever goes on working has seen what the assistant said. It doesn't stay there for days.
+      if (line && !run.heard.includes(line.id)) run.heard.push(line.id)
+    }
     arrive(run)
   }
   /** What is finished today, for the answers. A floor takes as long as three pictures. */
@@ -555,7 +559,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       start: worked(run) === 0 && !run.mail.some((m) => m.read && run.day === 1),
       training: !!run.training, firstPicture: !run.training && !run.picks.length, shaped: pick?.picture === story.helper.shapedBy,
       wrong: !!pick && pick.day === run.day && set?.type === 'picture' && !set.tasks.find((t) => t.picture === pick.picture)?.right.includes(pick.description),
-      waiting: run.waiting.length > 0, bounced: run.mail.some((m) => 'bounce' in m), setDone: run.sets.some((id) => finished(run, id)), addresses: run.addresses.length >= 3,
+      waiting: run.waiting.length > 0 && tasks.length > 0, bounced: run.mail.some((m) => 'bounce' in m && m.day === run.day), setDone: run.sets.some((id) => finished(run, id)), addresses: run.addresses.length >= 3,
       canLeave: canClockOut(run), notice: run.notices > 0, lights: tasks.some((t) => t.type === 'lights' && !!run.floors[t.task.id]), sentence: seen('sentence'),
       neverWrote: !run.sent.length, wrote: run.sent.length > 0, newBett: Object.entries(story.replaced).some(([p, d]) => d <= run.day && run.mail.some((m) => m.read && 'text' in m && story.mails[m.text].from === p)),
       fell: tasks.some((t) => t.type === 'lights' && floor(run, story.sets[t.set] as LightsSet, t.task).lying !== null),

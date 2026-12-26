@@ -9,7 +9,7 @@ day 3 at the earliest.
 **Phase 4b is done except task 7** (a real model, switched off) and the picture piles of 6b. New since the last session: Training page, volume, night porter (a number falls on day 4), answers that take
 a while, main menu and plain pages, the assistant, three tunes, `seed` in the save (floors, order of answers, sentences, pairs and calls differ per game; seed 0 is the game as written).
 
-First: what the third stranger said (NOTEBOOK, if it's there), then `chat/new/`. Alex has to read the Policies page. Then plan day 5 properly (phase 5), with 4b task 7 beside it.
+First: `chat/new/`, then **4b task 6c: day 3's pictures feel random**, the third stranger's main complaint (see NOTEBOOK), and Alex's before. Alex has to read the Policies page. Then plan day 5 properly (phase 5), with 4b task 7 beside it.
 
 **Every push to `main` goes online** as soon as Alex has connected Vercel and Upstash. Ask or read whether the first deploy worked: nothing was ever tried on
 the real services. `/api/health` says if the database is there. If the build output format makes trouble, the other way is the entry file Vercel

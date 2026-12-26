@@ -72,7 +72,7 @@ Reason: the first real loss, and the promise from day 2 is kept: there are six a
 3. **Set 4,** level 2, with the office photo and the dinner. Done 2026-12-25.
 4. **Bett, replaced** (`bett-4`, `replaced` in the story). Done 2026-12-25. She remembers day 1 and can't say what the parrot is called.
 5. **Ruta comes back** with what she was told on day 3. Gordon, Wendy, Helpdesk. Done 2026-12-25. The drawn task may stay open that day.
-6. **A stranger plays day 4.** Open. After phase 4b, tasks 1 to 4, so that they also meet the assistant.
+6. **A stranger plays day 4.** Done 2026-12-25, all but the clocking out. See `NOTEBOOK.md`.
 7. **A second type for the pool.** "Who is speaking?", levels 1 and 2. Done 2026-12-25. Day 2 and day 4 now give either this or Lights out. When slot B
    comes in (day 6), the pool needs a third: Lost property or Seating plan.
 
@@ -102,6 +102,8 @@ Reason: he played to the end of day 3 and was fired there without having underst
    - Pictures: story pictures are pinned (set 1: p01, p04, p07, p08, p09). Go through mails, answers, surveys and `from` before calling any other one free. The rest is drawn from a pile.
    - Sentences and pairs: done, `more` in the set is the pile, `pinned` ones always come (the chair, Bett's pair, Terry for p34, the glove for p35). Calls too: the pizza man always comes.
    - Then filling the piles is the work for whenever something is blocked. A test plays many draws and looks for a story line about something that wasn't drawn.
+6c. **Day 3 again, first thing next** (Alex and the third stranger both lost it there). A player who is wrong must be able to learn why: a remark, Bett or Gordon says how the pictures want to be answered now, before the score is gone.
+   Also: something harder or odder in the first half of day 1, and less obvious pairs at the start of day 4.
 7. **A real model behind `answer()`,** with the counter and the limit, switched off. Tested with a fake.
    - **Models: a cheap band, like in Werewolf** (Alex, 2026-12-25). Each character gets a random model from the band when a game starts. The draw is
      saved beside `draw`, so going back to a morning keeps it. If a model leaves the band, draw again quietly.
