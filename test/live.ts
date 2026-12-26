@@ -1,4 +1,4 @@
-// npm run test:live - real models answer the same mails, to be read by a person. Costs money (a few cents at most) and needs keys:
+// npm run test:live - real models answer the same mails, to be read by a person. Costs money (about a cent or two per model, by estimate) and needs keys:
 //   OPENAI_API_KEY=... ANTHROPIC_API_KEY=... npm run test:live            every model of the band that has a key
 //   npm run test:live claude-haiku gpt-mini                             only these
 import { performance } from 'node:perf_hooks'
