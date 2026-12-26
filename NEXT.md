@@ -2,7 +2,7 @@
 
 State (2026-12-26, early morning): **days 1 to 5 can be played**, all scripted, no AI calls. After day 5 "Your next workday has not been scheduled yet". Tasks: pictures (5 sets), Lights out (1, 2),
 finish the sentence (1, 2), sounds like a person (1, 2), who is speaking (1, 2), lost property (1, 2). Days 2 and 4 draw one of Lights out, Who is speaking, Lost property.
-Who answers: Gordon, Wendy, Bett (replaced from day 4), Helpdesk (from day 2), Ruta (from day 3, may be gone on day 5), Colm (day 5).
+Who answers: Gordon, Wendy, Bett (replaced from day 4), Helpdesk (from day 2), Ruta (from day 3, may be gone on day 5), Colm and Martin (day 5).
 
 New since the last session, all in PLAN (4b tasks 6c and 7, phase 5):
 - **A rule of the day** for the pictures from day 3 on, and the box that shows what a wrong label was changed to.
@@ -10,7 +10,7 @@ New since the last session, all in PLAN (4b tasks 6c and 7, phase 5):
 - **Day 5**, with the one label that can't be corrected.
 - **Lost property.** `test/play.mjs` plays level 1 after day 2, whatever was drawn.
 
-First: `chat/new/`. Then **a stranger plays day 5** (nobody has), then plan phase 6 properly before building.
+First: `chat/new/`. Then build phase 6 (day 6), it's planned in PLAN. Keep it unreachable (not in `days`) until it can be played to the end.
 A test player's screenshots must be inside the project folder (`shots/`): Read is refused everywhere else.
 
 `SAVE_VERSION` is still 4. `models` beside `draw` and `held`/`asked` in a waiting answer are optional, so nothing had to be raised. Whoever finished day 4 can go on to day 5.

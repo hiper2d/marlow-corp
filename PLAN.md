@@ -125,15 +125,26 @@ Reason: two strangers wanted a sign that disagreeing does something.
 4. Voices of day 5 for all six. Done, checked with about five likely mails each.
 5. **A stranger plays day 5.** Open. Ask: did they connect the radio with Ruta before or after?
 
-## Phase 6: day 6, one innocent thing. Next, plan before building
+## Phase 6: day 6, Gordon doesn't write. Next
 
-Reason: after day 5 the player knows that a label can hold somebody. Now it has to cost something, and there has to be a first way out.
-- **What Colm did.** `toldColm`: Ruta kept by the radio is now asked about by name. `shutColm`: he asks Bett's address instead, and it tells him everything. He should lose somebody himself.
-- **Drawn B arrives at level 1.** The pool has three types since 2026-12-26: Lost property, levels 1 and 2, is built. Level 3: the things are the player's. One of them is a radio, if Ruta is gone.
-- **The unsigned remark** on day 5 is the real Bett. On day 6 there is a second one with something to do: where the remarks are kept. First piece of the machine (the help article about a portal that doesn't load).
-- Martin's address answers since 2026-12-26 (`martin-5`): Gordon names him if asked who was there before. He says how he was lost: a whole week of right answers. The drawer of the player's desk is open for later.
-- Drawn A at level 3: the other porter (4b, 2b).
-- Rule of the day: not from Gordon this time. Let the player work it out from the corrections, they know how by now.
+Reason: after day 5 the player knows that a label can hold somebody. Now the rule isn't handed to them anymore, holding somebody costs something, and there is a first trace of a way out.
+
+1. **The morning.** For the first time there is no mail from Gordon. The Helpdesk has "written it for him, so that he can rest": his mail from day 1, with one sentence changed. Gordon himself answers if asked, short,
+   and doesn't know that he has already written today. Nobody says the rule of the day.
+2. **Pictures, level 3, `set06`.** The rule has to be found through the correction box: every line that is wanted has the player in it ("You took this one."). Eight pictures, two of them returning.
+   - **Two labels can't be corrected this time, but only one of them holds.** A stair with Colm's notes on it (unread or read), and Ruta's flat or, if she is gone, her empty stairs (fourteen steps, somebody on
+     them or not). Whoever holds the first one with a true line finds the second one corrected as usual. The portal says so in its calm voice: "Only one at a time, please."
+   - Notes unread: Colm's report never arrives, he gets no answer from upstairs, and he writes his first mail without a question in it. Notes read: he is promoted, and his address answers like Martin's.
+   - Ruta held on day 5 and not on day 6: she's gone after all. Ruta gone on day 5: whoever puts somebody on the stairs gets one mail from "Nobody".
+3. **What Colm knew.** `toldColm`: Wendy thanks the player for the name. `shutColm`: he has asked Bett, and she has told him everything the player ever wrote to the real one.
+4. **The old help article.** In Training there is suddenly a finished course that nobody gave out, "When the portal does not load", from before the portal. Slides only: a black screen, a word to type, a machine called
+   `bureau`, which is the second host in the bounce headers. No comment from anybody. The assistant doesn't see it ("There's nothing new in Training! I checked."). First piece of the machine. Works on phones.
+5. **The second unsigned remark.** It wrote on day 5 that the portal wouldn't let them change a label. Now: "if the page goes white dont ring them. its in with the trainings, right at the bottom. mind the date". It types like the real Bett.
+6. **Drawn B, level 1.** The pool has three types (Lost property since 2026-12-26). A plain, pleasant task between two bad things. Slot B must also work for the test that plays every draw.
+7. Voices of day 6, lines for the assistant, the goodbye, a survey. Then likely mails, then a stranger.
+
+Later, from the same ideas: drawn A at level 3 with the other porter (4b, 2b). Lost property level 3, where the things are the player's. The drawer in the player's desk, which Martin mentions on day 5 (`martin-5`,
+his whole name comes from Gordon). "Finish the sentence" level 3 has to mind nonsense: "a whale" beats every guess, and that would win the fight at the end too cheaply.
 
 ## Rules that keep later doors open
 
