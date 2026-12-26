@@ -5,6 +5,7 @@ Who is still a real person on day 9: at most one of Gordon, Colm and Ruta, whoev
 
 First: `chat/new/`. Then phase 10 (day 10 and the endings), planned in PLAN. It is the biggest one, so plan two or three sessions, one ending each, and keep the day unreachable (not in `days`) until **all** of it can be played, "promoted" first.
 **The passphrase is in `NOTEBOOK.md`.** It must never be in a mail, an answer or a prompt.
+The word itself is checked by `isWord` in `server/terminal.ts` (many spellings). Saved: `wroteWord` (in any mail, so it has read it), `typedWord` (once in the machine, no harm done), `taughtWord` (twice: it knows it now).
 Saved and waiting for day 10: `answeredLetter`, `askedBackup` or the mail `thekey`, `bettIn`, `opened`, `waitedRest`, `choices.y08` ("a": the old Bett walks about in the machine), who was kept (`held`, see `lastgordon` and the others in `server/story.ts`), and what it got wrong about
 the player: picks of set09 that differ from the first time, picks of set08 that weren't guessed (`isRight`), `endings`.
 Pike on day 9 has told the player the order: let the page go white, the black place, "key", the word. The friends have said how to tell them from the machine: Gordon asks for nothing, Colm uses no exclamation marks, Ruta says sorry. Day 10 has to keep to that.

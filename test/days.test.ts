@@ -3,7 +3,9 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { choose, shortId } from '../server/answers.ts'
 import { createEngine } from '../server/engine.ts'
+import { prompts } from '../server/ai.ts'
 import { story } from '../server/story.ts'
+import { isWord } from '../server/terminal.ts'
 import { workDay } from './bot.ts'
 
 /** The morning of day 5, with the endings of day 3. */
@@ -391,4 +393,17 @@ test('day 9: the box takes a real answer once, never from a model, and the day s
   assert.ok(workDay(d.e, d.p, () => 'a')); assert.deepEqual(d.subjects().filter((s) => /Collected|practiced|will do/.test(s)), ['I have practiced', 'What you will do tomorrow', 'Collected'])
   const slow = createEngine(story, () => 0, () => 0, 1000), q = structuredClone(dayNine('b', 'a', 'b', 'a', ['askedLetter']).p)
   slow.act(q, { type: 'sendMail', key: 'to-the-box', to: 'box1', subject: 'x', body: answer }); assert.equal(q.run.waiting.length, 0); assert.ok(q.run.signals.includes('answeredLetter'))
+})
+
+test('the word: many spellings count, the machine learns it from the second time, and nobody in the game writes it down', () => {
+  for (const x of ['arsebasket', 'Arse basket!', 'ass-basket', 'BUMBASKET', 'is it "butt basket"?']) assert.ok(isWord(x), x)
+  for (const x of ['basket', 'a bread basket', 'grass basket', 'class basketball', 'arse']) assert.ok(!isWord(x), x)
+  const written = JSON.stringify([story.mails, story.sets, story.surveys, story.trainings, story.helper, Object.values(story.answers).flat().map((a) => a.body), Object.values(prompts())])
+  assert.ok(!isWord(written))
+  const { e, p } = dayNine('b', 'a', 'b', 'a'), type = (line: string) => { p.run.screen ??= { open: true, lines: [] }; e.act(p, { type: 'type', line }); return e.view('1', p).screen!.lines.at(-1)! }
+  assert.match(type('key'), /still writing/)
+  assert.match(type('arsebasket'), /do not know that word/); assert.ok(!p.run.signals.includes('taughtWord'))
+  assert.match(type('arse basket'), /have it now/); assert.ok(p.run.signals.includes('taughtWord'))
+  delete p.run.screen; e.act(p, { type: 'sendMail', key: 'the-word-1', to: 'kowal.b', subject: 'Is it', body: 'arsebasket?' }); assert.ok(p.run.signals.includes('wroteWord'))
+  assert.match(e.view('1', p).mail.at(-1)!.body, /hand over that line/)
 })

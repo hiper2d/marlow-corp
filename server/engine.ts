@@ -3,7 +3,7 @@ import { DOMAIN, MAIL_LIMITS, type Action, type Floor, type Mail, type Opened, t
 import { count, darkRooms, dropNumber, isBusy, isDone, moveSomebody, safeRoom, stepPorter, around, apart, closeIn, type FloorMap } from '../shared/floor.ts'
 import { choose, join, SIGNATURE } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
-import { answer as machine } from './terminal.ts'
+import { answer as machine, isWord } from './terminal.ts'
 import type { Content, CallText, FloorText, LightsSet, LostText, PairText, PictureSet, SentenceText, SetTask, TaskSet, TaskType } from './content.ts'
 
 export type Condition =
@@ -369,6 +369,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const to = a.to + DOMAIN, id = `s${run.sent.length + 1}`
     run.sent.push({ id, key: a.key, day: run.day, to, subject: a.subject, body: a.body })
     run.closeness += story.rules.mail
+    // It reads every mail. The last day has to know that it has seen the word.
+    if (isWord(`${a.subject} ${a.body}`)) run.signals = [...new Set([...run.signals, 'wroteWord'])]
     const person = Object.keys(story.people).find((p) => story.people[p].address === to)
     if (!person || isGone(run, person)) return deliver(run, { bounce: id })
     remember(run, [to])
@@ -578,6 +580,12 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if (!screen) return
     // On the white page nothing answers, whatever is typed, except for one word.
     if (!screen.open) { if (/^\W*open\W*$/i.test(line)) { run.screen = { open: true, lines: ['bureau', 'Everything is where it was.', 'list, count, close'] }; signal(p, 'opened') } else { const tries = (screen.tries ?? 0) + 1; run.screen = { open: false, lines: tries < 3 ? [] : ['There is a page about this in Training, at the bottom of the list.'], tries } } return }
+    // It learns from the second time, as Pike says.
+    if (isWord(line)) {
+      const again = run.signals.includes('typedWord')
+      run.screen = { open: true, lines: [...screen.lines, `> ${line}`, again ? 'Thank you. We have it now.' : 'We do not know that word. Could you write it again, please?'].slice(-40) }
+      return signal(p, again ? 'taughtWord' : 'typedWord')
+    }
     const said = machine({ employee: 'YOU', kept: kept(run) }, line)
     if (said) run.screen = { open: true, lines: [...screen.lines, `> ${line}`, ...said].slice(-40) }
     else delete run.screen
