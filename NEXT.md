@@ -22,7 +22,7 @@ Screenshots are in `shots/`. `npm run dev` is for people: http://localhost:5173.
 Adding a day: the rule of the day first, then mails, a set, a survey, `answers/<who>-<day>.txt`, lines for the assistant, states and a goodbye in `server/story.ts`. Then write ten likely mails to each
 person and read the answers before anything else. `content/README.md` has the formats.
 
-Waiting for Alex, nothing blocks: Policies (still a draft), Vercel and the database, model keys. Limit 2 cents per player and day, 1 dollar per day in all: he said "costs are fine" and I told him I read it as a yes.
+Waiting for Alex, nothing blocks: Policies (still a draft), and Vercel's access to the repository (pushes don't go live by themselves yet). AI limit: 5 dollars a day for everybody, none per player (Alex, 2026-12-26). Accounts are for later, see PLAN.
 Settled: the free part ends after day 4 (nothing enforces it yet, day 5 is open to everybody), my clip art for all pictures, mail is answered at once until a real model has shown how long it takes.
 
 Alex likes the style and all task ideas and has no time to review: keep going without him.

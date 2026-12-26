@@ -195,4 +195,8 @@ scripted. Sign-in like Werewolf's is with Alex and Simona. Order and free limit 
 
 Writing cost: each task type needs sets at four levels. Core tasks first, then the pool one by one.
 
-Firestore, sign-in, real deploy: with Alex and Simona.
+**Accounts** (Alex, 2026-12-26): a big feature of its own, for later. Login, spotting people who make several accounts, limits per user, and
+the paid tier. Don't start before he says so in the channel. Until then the 5 dollars a day for everybody are the only protection for AI costs.
+
+Online since 2026-12-26: https://marlow-corp.vercel.app, with Upstash Redis and real models. Pushes don't go live by themselves until Alex
+has given Vercel access to the repository.

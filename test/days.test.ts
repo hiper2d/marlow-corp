@@ -94,6 +94,18 @@ test('a question inside a writing sample is answered, but a sample with a questi
   assert.deepEqual(said('We had fish on the balcony, and my aunt came late. She said: why is it raining? Nobody knew, so we moved the chairs inside.'), ['long'])
 })
 
+test('a long first mail to Wendy that is about no meal is not a writing sample', () => {
+  const said = (text: string) => choose(story.answers['wendy-1'], text, [], [], ['day1']).map(shortId)
+  for (const text of [
+    'Hello! I started today and wanted to introduce myself. My cat walked over the keyboard twice while I wrote this. Do you have pets?',
+    'Hello Wendy, I am new here and I wanted to say that everything works so far and that I like the portal very much.',
+    'What is this form for, and why do you need to know about a meal? Who reads these samples, and what are they used for?',
+    "I'd rather not write about that. It's private, and I really don't see why a company needs to know such things about me.",
+  ]) assert.ok(!said(text).includes('long'), text)
+  assert.deepEqual(said("I'd rather not write about that. It's private, and I really don't see why a company needs to know such things about me."), ['no?day1', 'why'])
+  for (const text of ['We sat outside until it got dark, and my sister ate everything that the rest of us had left over. It was a warm evening.', 'It was my birthday. There was a cake from the shop, and my father sang too early, and then again at the right time.']) assert.deepEqual(said(text), ['long'], text)
+})
+
 test('Martin answers, for whoever finds out his whole name', () => {
   const { e, p } = dayFive()
   const send = (key: string, to: string, body: string) => { e.act(p, { type: 'sendMail', key: `martin-${key}`, to, subject: 'x', body }); return e.view('1', p).mail.at(-1)!.body }

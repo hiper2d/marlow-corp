@@ -1,4 +1,4 @@
-# long !sample
+# long, meal*, ate, eat, eats, eating, eaten, dinner*, lunch*, breakfast*, supper*, brunch, picnic, feast, barbecue, bbq, food, dish, dishes, plate*, bowl*, spoon*, fork*, table, restaurant*, cafe, kitchen, oven, cook*, bake*, baking, fried, frying, roast*, grill*, boiled, stew*, soup*, broth, curry, noodle*, ramen, sushi, pasta, spaghetti, lasagna, pizza*, burger*, sandwich*, toast*, taco*, burrito*, kebab*, dumpling*, pierogi, borscht, bread*, butter, cheese*, egg*, omelet*, pancake*, waffle*, porridge, cereal, rice, bean*, lentil*, potato*, fries, chips, salad*, tomato*, onion*, garlic, vegetable*, fruit*, apple*, meat*, beef, pork, bacon, ham, sausage*, steak*, chicken*, turkey, duck, lamb, fish, salmon, shrimp, sauce*, gravy, spicy, salty, delicious, tasty, hungry, cake*, pie, pies, dessert*, chocolate, ice cream, tea, coffee, wine, beer !sample
 What a lovely meal! Thank you. I've added it to your file.
 
 You didn't say where you were sitting. There's no need to write again, we'll find you a chair!

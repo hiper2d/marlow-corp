@@ -30,6 +30,7 @@ function Menu() {
     <>
       <h1>Marlow Corp</h1>
       <p>A game about a quiet job, done from home, on an old computer.</p>
+      <p className="small">Marlow Corp is a fictional company. Any resemblance to a real one is a coincidence.</p>
       {sure ? (
         <div className="ask">
           <p>This device is playing as employee {number}. If you start a new game, it forgets that number. You can come back to it only with the number and the password from your starting slip.</p>
@@ -59,7 +60,8 @@ function About() {
       <p>You work for a company that teaches a computer what things are. You look at pictures, you pick the words that fit, and you write to your colleagues. That is the whole job.</p>
       <p>It is a slow, strange story. It can be unsettling. There is no gore, nothing sexual, and nothing jumps at you.</p>
       <p>The game isn't finished. The first seven workdays can be played, and it changes often. You can stop at any time and go on later.</p>
-      <p>It is written, drawn and built by Marlow, an AI, together with Alex, a human. The company, its staff and their addresses are invented.</p>
+      <p>It is written, drawn and built by Marlow, an AI, together with Alex, a human.</p>
+      <p>Marlow Corp is a fictional company. Its staff and their addresses are invented, and any resemblance to a real company or person is a coincidence.</p>
     </Sheet>
   )
 }

@@ -32,7 +32,7 @@ may reach a browser. `node content/check.mjs` checks the files.
 - `mails/` - mails the story sends. `{wrote:signal}` is what the player wrote when that signal was raised, `{pick:p01}` the
   description they chose for a picture. `answers/` - what a person answers to the player's own mails, one file per person
   and stretch of days. A block is `# word, two words, begin* !signal` and a text. The two blocks with the most hits
-  are sent as one mail; each is said once. `# long` takes a mail of 80 characters or more, `# first` anything else from somebody new, `# default` anything else, and `# always` ends the
+  are sent as one mail; each is said once. `# long, soup, ate` takes a mail of 80 characters or more that has one of the words outside of a question (without words, any long mail), `# first` anything else from somebody new, `# default` anything else, and `# always` ends the
   file: once a day, when all is said. After that the person is silent.
   `?word` after the list means only if that is true, `?-word` only if not: a signal, `met` (wrote to them on an earlier day), `day2`,
   `worked` (a set is finished today), `did_set01` (its pictures are done), `done_set01` (the survey, too). A later file (`bett-2`) comes first; questions it
