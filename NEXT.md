@@ -9,7 +9,7 @@ played to the end. The About page names the number of days, and a test checks th
 
 New in the engine: `held` and `loose` (a label that can't be corrected, or not anymore), `single` in a set, `instead` in a picture, `replacedWhen` (somebody is replaced only if; the new voice is `<name>-new`), `course`, `white`, `sets: n`.
 `SAVE_VERSION` is still 4: `screen` in the run and `porter` and `letters` in a floor are optional. Whoever finished day 5 or 6 goes straight on.
-A test player's screenshots must be inside the project folder (`shots/`): Read is refused everywhere else. `shots/prepare.mjs` makes a save at the end of a day for them, `shots/talk7.mjs` writes likely mails to everybody (both not in git).
+A test player's screenshots must be inside the project folder (`shots/`): Read is refused everywhere else. Strangers must not see the git log: one had read my commit titles. `shots/prepare.mjs` makes a save at the end of a day for them, `shots/talk7.mjs` writes likely mails to everybody (both not in git).
 
 **Every push to `main` goes online** as soon as Alex has connected Vercel and Upstash. Ask or read whether the first deploy worked: nothing was ever tried on the real services.
 `/api/health` says if there is a database and if there is a model. If the build output format makes trouble, the other way is in `handoffs/in/vercel-hono-docs.md`.
