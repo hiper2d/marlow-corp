@@ -784,3 +784,12 @@ test('lost property: a mistake is explained, food is never given back, and nothi
     assert.equal(new Set([...set.tasks, ...set.more ?? []].map((t) => t.item)).size, set.tasks.length + (set.more?.length ?? 0))
   }
 })
+
+test('Martin answers, for whoever finds out his whole name', () => {
+  const { e, p } = dayFive()
+  const send = (key: string, to: string, body: string) => { e.act(p, { type: 'sendMail', key: `martin-${key}`, to, subject: 'x', body }); return e.view('1', p).mail.at(-1)!.body }
+  assert.match(send('one-1', 'teague.g', 'Who had this job before me?'), /Martin Oakes/)
+  assert.match(send('two-2', 'oakes.m', 'I have your desk now.'), /left drawer/)
+  assert.match(send('three', 'oakes.m', 'What is in the drawer?'), /short sentences/)
+  assert.match(send('four-4', 'oakes.m', 'Let me talk to him. Where is he?'), /^no\n/)
+})

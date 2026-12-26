@@ -107,7 +107,7 @@ export const story: Story = {
     2: { gordon: 'gordon-2', wendy: 'wendy-2', bett: 'bett-2', helpdesk: 'helpdesk-2' },
     3: { gordon: 'gordon-3', wendy: 'wendy-3', bett: 'bett-3', helpdesk: 'helpdesk-3', ruta: 'ruta-3' },
     4: { gordon: 'gordon-4', wendy: 'wendy-4', bett: 'bett-4', helpdesk: 'helpdesk-4', ruta: 'ruta-4' },
-    5: { gordon: 'gordon-5', wendy: 'wendy-5', bett: 'bett-5', helpdesk: 'helpdesk-5', ruta: 'ruta-5', colm: 'colm-5' },
+    5: { gordon: 'gordon-5', wendy: 'wendy-5', bett: 'bett-5', helpdesk: 'helpdesk-5', ruta: 'ruta-5', colm: 'colm-5', martin: 'martin-5' },
   },
   // Off (Alex, 2026-12-25): a real model brings its own delay. SLOW_MAIL is ready for when we know how long that is.
   pace: {},

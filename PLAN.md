@@ -131,7 +131,7 @@ Reason: after day 5 the player knows that a label can hold somebody. Now it has 
 - **What Colm did.** `toldColm`: Ruta kept by the radio is now asked about by name. `shutColm`: he asks Bett's address instead, and it tells him everything. He should lose somebody himself.
 - **Drawn B arrives at level 1.** The pool has three types since 2026-12-26: Lost property, levels 1 and 2, is built. Level 3: the things are the player's. One of them is a radio, if Ruta is gone.
 - **The unsigned remark** on day 5 is the real Bett. On day 6 there is a second one with something to do: where the remarks are kept. First piece of the machine (the help article about a portal that doesn't load).
-- Martin's address answers. His surname has to be findable: on the bottom of a mug, from Gordon.
+- Martin's address answers since 2026-12-26 (`martin-5`): Gordon names him if asked who was there before. He says how he was lost: a whole week of right answers. The drawer of the player's desk is open for later.
 - Drawn A at level 3: the other porter (4b, 2b).
 - Rule of the day: not from Gordon this time. Let the player work it out from the corrections, they know how by now.
 
