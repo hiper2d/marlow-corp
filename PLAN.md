@@ -100,7 +100,7 @@ Reason: he played to the end of day 3 and was fired there without having underst
 6. **More music.** Done 2026-12-25. `morning`, the old one, `evening`. A tune is never cut off, the next one starts when it has wound down.
 6b. **Every game a bit different** (Alex, 2026-12-25). `seed` in the run. Done: order of the answers, 20 versions of every floor (`more` in the sets, and mirroring). Still open:
    - Pictures: story pictures are pinned (set 1: p01, p04, p07, p08, p09). Go through mails, answers, surveys and `from` before calling any other one free. The rest is drawn from a pile.
-   - Sentences, pairs, calls: a pile per level, the last one pinned (the chair, Bett's pair). Linked things are drawn together: Terry in the lift (w02) with the elevator (p34), the glove (w06, p35).
+   - Sentences and pairs: done, `more` in the set is the pile, `pinned` ones always come (the chair, Bett's pair, Terry for p34, the glove for p35). Calls have no pile yet.
    - Then filling the piles is the work for whenever something is blocked. A test plays many draws and looks for a story line about something that wasn't drawn.
 7. **A real model behind `answer()`,** with the counter and the limit, switched off. Tested with a fake.
    - **Models: a cheap band, like in Werewolf** (Alex, 2026-12-25). Each character gets a random model from the band when a game starts. The draw is

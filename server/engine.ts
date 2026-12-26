@@ -143,6 +143,11 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     return { off: saved.off, busy: saved.busy, map: saved.map ?? map }
   }
   const floorDone = (run: Run, f: FloorText) => { const { map, off } = floorOf(run, f); return isDone(map, off) }
+  /** A set as it is in this game. */
+  const setOf = (run: Run, id: string): TaskSet => {
+    const set = story.sets[id]
+    return set.type === 'sentence' ? { ...set, tasks: drawTasks(set, run.seed) } : set.type === 'person' ? { ...set, tasks: drawTasks(set, run.seed) } : set
+  }
   /** How many pictures or floors of a set are done. */
   function doneIn(run: Run, set: TaskSet): number {
     if (set.type === 'picture') return run.picks.filter((p) => p.set === set.id).length
@@ -151,7 +156,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if (set.type === 'speaking') return set.tasks.filter((t) => Object.hasOwn(run.calls, t.id)).length
     return set.tasks.filter((f) => floorDone(run, f)).length
   }
-  const labeled = (run: Run, id: string) => doneIn(run, story.sets[id]) >= story.sets[id].tasks.length
+  const labeled = (run: Run, id: string) => doneIn(run, setOf(run, id)) >= story.sets[id].tasks.length
   const finished = (run: Run, id: string) => labeled(run, id) && (!story.surveys[id] || !!run.surveys[id])
 
   function holds(run: Run, c: Condition): boolean {
@@ -302,7 +307,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   function currentTasks(run: Run): Current[] {
     if (run.training) return []
     return run.sets.flatMap((id): Current[] => {
-      const set = story.sets[id]
+      const set = setOf(run, id)
       if (set.type === 'picture') { const task = set.tasks.find((t) => !run.picks.some((p) => p.set === id && p.picture === t.picture)); return task ? [{ type: set.type, set: id, task }] : [] }
       if (set.type === 'sentence') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
       if (set.type === 'person') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
@@ -364,7 +369,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     arrive(run)
   }
   /** What is finished today, for the answers. A floor takes as long as three pictures. */
-  const worked = (run: Run) => run.sets.reduce((n, id) => n + doneIn(run, story.sets[id]) * (story.sets[id].type === 'lights' ? 3 : 1), 0)
+  const worked = (run: Run) => run.sets.reduce((n, id) => n + doneIn(run, setOf(run, id)) * (story.sets[id].type === 'lights' ? 3 : 1), 0)
 
   function change(p: Progress, a: Action): void {
     if (a.type === 'goBack') {
@@ -514,7 +519,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   function work(run: Run, employee: string): Work[] {
     const tasks = currentTasks(run)
     return run.sets.map((id, i): Work => {
-      const set = story.sets[id], now = tasks.find((t) => t.set === id), done = doneIn(run, set)
+      const set = setOf(run, id), now = tasks.find((t) => t.set === id), done = doneIn(run, set)
       const survey = labeled(run, id) ? story.surveys[id] : undefined, asked = survey && !run.surveys[id]
       const last = set.type === 'lights' ? set.tasks.filter((f) => floorDone(run, f)).at(-1) : undefined, lastFloor = set.type === 'lights' && last ? floor(run, set, last) : null
       const ended: Opened[] = set.type !== 'sentence' ? [] : set.tasks.filter((t) => Object.hasOwn(run.endings, t.id)).map((t) => {
@@ -544,7 +549,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   /** The moments the assistant can speak at. */
   function moments(run: Run): Record<string, boolean> {
     const pick = run.picks.at(-1), set = pick && story.sets[pick.set], tasks = currentTasks(run)
-    const seen = (type: string) => tasks.some((t) => t.type === type && doneIn(run, story.sets[t.set]) === 0)
+    const seen = (type: string) => tasks.some((t) => t.type === type && doneIn(run, setOf(run, t.set)) === 0)
     return {
       // Until the player has done something today.
       start: worked(run) === 0 && !run.mail.some((m) => m.read && run.day === 1),
@@ -600,6 +605,13 @@ export function layout(f: FloorText, seed: number): FloorMap {
   const all = [f.map, ...f.more ?? []], map = all[(seed >>> 2) % all.length]
   const wide = seed & 1 ? map.map((row) => [...row].reverse().join('')) : map
   return seed & 2 ? [...wide].reverse() : wide
+}
+
+/** As many tasks as the set has, some of them from its pile. Seed 0 is the set as it is written. */
+export function drawTasks<T extends { id: string; pinned?: true }>({ tasks, more = [] }: { tasks: T[]; more?: T[] }, seed: number): T[] {
+  if (!seed || !more.length) return tasks
+  const free = shuffled(String(seed), [...tasks.filter((t) => !t.pinned), ...more].map((t): [string, T] => [t.id, t]))
+  return tasks.map((t) => t.pinned ? t : free.shift()![1])
 }
 
 /** The order of the answers: another one in every game, and always the same in one game. */

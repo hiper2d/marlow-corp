@@ -19,12 +19,13 @@ export type PictureSet = { id: string; type: 'picture'; level: number; tasks: Se
 /** `moves`: once this many rooms are dark, somebody changes rooms. `falls`: once this many are dark, a 1 falls down and the person it counted is gone. `more`: other floors that may be drawn in its place. */
 export type FloorText = { id: string; name: string; map: FloorMap; moves?: number; falls?: number; more?: FloorMap[] }
 export type LightsSet = { id: string; type: 'lights'; level: number; intro: string; /** What people say when their light goes out, one after the other. */ startled?: string[]; tasks: FloorText[] }
+/** In these sets each game draws from `tasks` and `more`. A `pinned` one is always there, in its place: the story needs it. */
 /** `differs` is said when the player surprised it, `same` when the guess was right. */
-export type SentenceText = { id: string; start: string; guess: string; differs: string; same: string }
-export type SentenceSet = { id: string; type: 'sentence'; level: number; intro: string; tasks: SentenceText[] }
+export type SentenceText = { id: string; start: string; guess: string; differs: string; same: string; pinned?: true }
+export type SentenceSet = { id: string; type: 'sentence'; level: number; intro: string; tasks: SentenceText[]; more?: SentenceText[] }
 /** Two messages, in the order they are shown. `right` is the one from a person. */
-export type PairText = { id: string; options: Record<string, string>; right: string }
-export type PersonSet = { id: string; type: 'person'; level: number; intro: string; tasks: PairText[] }
+export type PairText = { id: string; options: Record<string, string>; right: string; pinned?: true }
+export type PersonSet = { id: string; type: 'person'; level: number; intro: string; tasks: PairText[]; more?: PairText[] }
 /** Lines with their speaker. 0 is a line that belongs to neither: any answer is accepted, and saved. */
 export type CallText = { id: string; title: string; lines: [0 | 1 | 2, string][] }
 export type CallSet = { id: string; type: 'speaking'; level: number; intro: string; tasks: CallText[] }

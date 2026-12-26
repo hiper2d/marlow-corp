@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { createEngine, layout, type Condition, type Progress, type Story } from '../server/engine.ts'
+import { createEngine, drawTasks, layout, type Condition, type Progress, type Story } from '../server/engine.ts'
 import { choose, join, parseAnswers, shortId } from '../server/answers.ts'
 import { story } from '../server/story.ts'
 import { workDay } from './bot.ts'
@@ -304,6 +304,18 @@ test('a new game is another shift, and going back to a morning is the same one',
   assert.equal(p.run.seed, p.mornings[0].seed)
   const f = Object.values(story.sets).flatMap((s) => s.type === 'lights' ? s.tasks : [])[2]
   assert.deepEqual(layout(f, 0), f.map)
+  for (const set of Object.values(story.sets)) if (set.type === 'sentence' || set.type === 'person') {
+    const ids = (seed: number) => drawTasks<{ id: string; pinned?: true }>(set, seed).map((t) => t.id), pinned = set.tasks.flatMap((t, i) => t.pinned ? [i] : []), met = new Set<string>()
+    assert.ok(pinned.includes(set.tasks.length - 1), 'the last one is what the set is for')
+    assert.equal(new Set([...set.tasks, ...set.more ?? []].map((t) => t.id)).size, set.tasks.length + (set.more?.length ?? 0))
+    for (let seed = 1; seed < 200; seed++) {
+      assert.equal(new Set(ids(seed)).size, set.tasks.length)
+      for (const i of pinned) assert.equal(ids(seed)[i], set.tasks[i].id)
+      ids(seed).forEach((id) => met.add(id))
+    }
+    assert.equal(met.size, set.tasks.length + (set.more?.length ?? 0), 'everything can be drawn')
+    assert.deepEqual(ids(0), set.tasks.map((t) => t.id))
+  }
   assert.ok(new Set(Array.from({ length: 20 }, (_, seed) => layout(f, seed).join())).size >= 16)
   for (const p of [e.start()]) { p.run.training = null; const order = (who: string) => { const t = e.view(who, p).work[0].task; return t?.type === 'picture' ? t.options.map((o) => o.id).join('') : '' }
     assert.equal(order('123456'), order('123456')); assert.ok(new Set(Array.from({ length: 30 }, (_, i) => order(String(200000 + i)))).size > 8) }
@@ -537,7 +549,7 @@ test('a picture that comes back remembers what was said about it', () => {
 
 test('two messages: taking the machine for a person costs, and teaches it', () => {
   const real = createEngine(story), p = real.start()
-  Object.assign(p.run, { sets: ['person01'], training: null, quality: 90 })
+  Object.assign(p.run, { sets: ['person01'], training: null, quality: 90, seed: 0 })
   const task = () => real.view('1', p).work[0].task, choose = (pair: string, option: string) => real.act(p, { type: 'choose', pair, option })
   assert.doesNotMatch(JSON.stringify(task()), /right/)
   choose('w02', 'a'); choose('w01', 'c'); choose('w01', 'a'); choose('w01', 'b')

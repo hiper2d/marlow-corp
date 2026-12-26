@@ -52,14 +52,60 @@
       "start": "At the end of the hallway there is",
       "guess": "a hallway",
       "differs": "Yours ends. We did not think of that.",
-      "same": "We agree about the hallway."
+      "same": "We agree about the hallway.",
+      "pinned": true
     },
     {
       "id": "q08",
       "start": "There was a chair free next to",
       "guess": "you",
       "differs": "We would have said you.",
-      "same": "Yes."
+      "same": "Yes.",
+      "pinned": true
+    }
+  ],
+  "more": [
+    {
+      "id": "q09",
+      "start": "My grandmother always said that",
+      "guess": "grandmother",
+      "differs": "She said more than ours did.",
+      "same": "She must have liked the word."
+    },
+    {
+      "id": "q10",
+      "start": "They painted the kitchen",
+      "guess": "a kitchen",
+      "differs": "We painted it a kitchen. We see the problem.",
+      "same": "It is very much a kitchen now."
+    },
+    {
+      "id": "q11",
+      "start": "The train stops in",
+      "guess": "a train",
+      "differs": "We had not heard of that one.",
+      "same": "It will be full."
+    },
+    {
+      "id": "q12",
+      "start": "Under the bed he found",
+      "guess": "under",
+      "differs": "We did not look far enough.",
+      "same": "It was under. We agree."
+    },
+    {
+      "id": "q13",
+      "start": "The letter began with",
+      "guess": "the letter",
+      "differs": "We would have read on.",
+      "same": "And it ended with it, too."
+    },
+    {
+      "id": "q14",
+      "start": "When it rains, the children",
+      "guess": "rain",
+      "differs": "We thought they would join in.",
+      "same": "They must be very wet."
     }
   ]
 }

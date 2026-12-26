@@ -18,7 +18,8 @@
         "a": "Dear team, today is a day. Please continue to have it.",
         "b": "Dear all, the lift is stuck again. Terry is in it. He says he's fine."
       },
-      "right": "b"
+      "right": "b",
+      "pinned": true
     },
     {
       "id": "w03",
@@ -50,7 +51,8 @@
         "a": "If anyone finds a gray glove, the left one, I have the right one and it's no use to me.",
         "b": "I have lost a glove. I still have hands. Please do not worry about the hands."
       },
-      "right": "a"
+      "right": "a",
+      "pinned": true
     },
     {
       "id": "w07",
@@ -66,7 +68,50 @@
         "a": "Good morning! I hope that you slept well. It is a lovely, quiet day for a new set, isn't it?",
         "b": "morning. bird kept me up, I have a face like a dropped pie. dont talk to me till ten"
       },
+      "right": "b",
+      "pinned": true
+    }
+  ],
+  "more": [
+    {
+      "id": "w09",
+      "options": {
+        "a": "Can whoever has the big stapler bring it back. I'm not angry. I was angry on Monday.",
+        "b": "The stapler is missing. I miss it, too. We can miss it together."
+      },
+      "right": "a"
+    },
+    {
+      "id": "w10",
+      "options": {
+        "a": "I have finished the report. The report has finished as well.",
+        "b": "Report's done. Page 4 is upside down, don't ask."
+      },
       "right": "b"
+    },
+    {
+      "id": "w11",
+      "options": {
+        "a": "whoever parked on the grass, the grass man is here and he is upset",
+        "b": "A car is on the grass. The grass is under it. This is the wrong order."
+      },
+      "right": "a"
+    },
+    {
+      "id": "w12",
+      "options": {
+        "a": "Lunch at twelve? I have eaten lunch before, and it went well.",
+        "b": "Lunch? Not the fish place. You know why."
+      },
+      "right": "b"
+    },
+    {
+      "id": "w13",
+      "options": {
+        "a": "My chair makes a noise when I breathe. Facilities says it's me.",
+        "b": "I am sitting in my chair. It is holding me. We are both working."
+      },
+      "right": "a"
     }
   ]
 }
