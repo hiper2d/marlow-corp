@@ -86,7 +86,7 @@ Reason: he played to the end of day 3 and was fired there without having underst
 2. **Volume.** Done 2026-12-25, through Web Audio because iPhones ignore an audio element's volume. Never heard on a real iPhone.
 2b. **The night porter gets company** (Alex, 2026-12-25). Levels 1 to 3 done: people answer (`startled` in the set), and on day 4 a 1 falls (`falls`, `dropNumber` in `shared/floor.ts`),
    the person it counted is gone, and it lies in the basement. The move is on the floor before. Still open:
-   - Level 3, built 2026-12-26, for day 7: the other porter walks through dark rooms towards the last room pressed, one per press. Numbers count him. He never stops on a number that the player needs (`stepPorter`).
+   - Level 3, built 2026-12-26: the other porter walks through dark rooms towards the last room pressed, one per press. Numbers count him. He never stops on a number that the player needs (`stepPorter`).
      Blank rooms show the player's own last word from "Finish the sentence", one letter per press (STAY if it is too long or missing).
    - Later, level 4: one person on the floor, the player. He comes one room closer with each press and switches off the light. No scare, no chase. This replaces "one person is always
      next to the room you opened last" from the notebook.
@@ -142,22 +142,31 @@ Reason: after day 5 the player knows that a label can hold somebody. Now the rul
 7. **Voices, assistant, survey, goodbye.** Done, about eight likely mails each.
 8. **A stranger plays day 6.** See `NOTEBOOK.md`.
 
-## Phase 7: day 7, Quiet. Next
+## Phase 7: day 7, Quiet. Built 2026-12-26
 
 Reason: the old help article makes a promise, and somebody has to be able to keep it. And holding somebody should be something you do again every day, not a thing that you have done.
 
-Ready, and not reachable yet (2026-12-26): level 3 of everything but the pictures. `lights03` (the other porter, and letters that spell the player's own last word), `speaking03` (the third speaker), `lost03` (things from the
-player's own flat), `sentence03` (whoever repeats an ending is guessed), `person03` (the last pair asks not to be picked: `choices.y08` is saved, "b" means that they know where she is).
+1. **The morning.** Done. No mail. After the first finished task whoever was held yesterday writes, or the Helpdesk says that there is no mail.
+2. **Set 7.** Done. From "you" to "we". One label holds: Gordon's kettle, or the door of whoever was held on day 6. Gordon not held: `gordon-new`, rested, with exclamation marks, and the names on the mugs are washed off.
+   The one held on day 6 is lost if not held again.
+3. **Finish the sentence** level 3 and drawn A at level 3. Done. Two of the three tasks are enough. The third needs no help from the player to be missed.
+4. **The portal doesn't load.** Done (`white`, `screen` in the run, `server/terminal.ts`). After the set, a white page. "open" opens the machine; "Load the portal again" always works. It lists who is kept, and one letter by the
+   player that isn't written yet. The signal `opened` is saved.
+5. **Records.** Done. Perpetua answers exact questions. Whoever asks for the first letter is put down for tomorrow (`askedLetter`). Her address comes from Gordon, or from the machine and the address pattern.
+6. **Bett.** The new one keeps a feather, has lied once, and is a bit cold. She is "not closed", like everybody the player can still write to.
+7. **A stranger plays day 7.** See `NOTEBOOK.md`.
 
-1. **The morning.** No mail at all. The first quiet inbox. The assistant: "No mail! It's so quiet. You could write to somebody." Whoever was held yesterday writes at noon, after the first finished task.
-2. **Pictures, level 3, `set07`.** From "you" to "we": the wanted line is the one that says "we". Places from the player's own mails (`{mine}`), the dinner from the outside. One label can hold again: Gordon's kettle, or
-   whoever was held on day 6. So a player who kept somebody has to choose again, and whoever kept nobody can keep Gordon.
-3. **Sentences or pairs,** and drawn A at level 3. Two of three are enough.
-4. **The portal doesn't load.** Once, after the set: a white page with one line on it. Not a bug, so the page has to look deliberate, and a reload brings the portal back. Whoever types "open" gets the black
-   screen. On a phone there's a field and a button. For now it can do three things: list the letters, by name; show how many; close. The player is on the list, with one letter that they haven't written.
-   - The test: a player who never read the article must get through the day without noticing that there was a door.
-5. **Records.** The article is "checked by P. Lund" in its last line from today on. Perpetua answers exact questions exactly, and says nothing to all others. She has been there since the date on the page and nobody has told her.
-6. Voices of day 7. Bett keeps a feather in her pocket since day 6. Don't explain it. It is the first thing the new one wants for herself.
+## Phase 8: day 8. Next
+
+Reason: three ways out have been promised now (the letter, the people, the machine), and on day 8 the player has to be able to start on one of them. Until now they have only kept things from getting worse.
+
+1. **Pictures, level 4: nothing fits.** The player has to pick anyway. What is wanted: the line that this player would have picked, worked out from their own picks (always the quiet one, the funny one, the one that holds?). Say it in
+   the correction: "We thought that you would say this." The first day on which the machine's opinion of the player can be seen.
+2. **The letter.** Whoever asked for it can read it on day 8, once. It asks one question, a plain one. It can be answered from day 9 on. Before that, writing "later" is what all seventeen did.
+3. **The people.** Colm, if he is still there: he writes to everybody whom the player has kept. How many answer depends on what the player did for each of them.
+4. **The machine.** Pike's mailbox (`pike.d`) answers automatically, and its answers get more exact. He is silent until day 8.
+5. **Message pairs** level 3 (`person03`, ready). The last one asks not to be picked. `choices.y08` "b" means that they know where she is.
+6. **A warning before MARLOW wins.** `promotedAt` was raised to 200, because nothing tells the player that writing a lot of mail brings that ending closer. It needs a sign on day 8 at the latest.
 
 Later, from the same ideas: the drawer in the player's desk (Martin, day 5; it is open in a picture on day 6). Lights out level 4 (4b, 2b).
 

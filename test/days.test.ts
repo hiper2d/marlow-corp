@@ -251,3 +251,14 @@ test('day 7: the wanted line is the only one that says "we", and two of three ta
   for (let i = 1; i <= 8; i++) { const t = e.view('1', p).work[1].task; assert.ok(t?.type === 'sentence'); e.act(p, { type: 'finish', sentence: t.id, ending: `x${i}` }) }
   assert.equal(e.view('1', p).clockOutBlocked, null)
 })
+
+test('day 7: Records and the servers answer the right question, and the story remembers that it was asked', () => {
+  const { e, p } = daySeven('b', 'a', 'b', 'a'), ask = (key: string, to: string, body: string) => { e.act(p, { type: 'sendMail', key: `ask-key-${key}`, to, subject: 'x', body }); return e.view('1', p).mail.at(-1)!.body }
+  e.act(p, { type: 'reload' })
+  assert.match(ask('1', 'lund.p', 'Tell me everything!'), /one question at a time/)
+  assert.deepEqual(p.run.signals.filter((s) => s.startsWith('asked')), [])
+  assert.match(ask('2', 'lund.p', 'Where is the first letter?'), /shelf 14/)
+  assert.match(ask('3', 'pike.d', 'What would you have asked?'), /where the backup goes/)
+  assert.match(ask('4', 'pike.d', 'Where does the backup go?'), /next post/)
+  for (const s of ['askedLetter', 'askedBackup']) assert.ok(p.run.signals.includes(s), s)
+})
