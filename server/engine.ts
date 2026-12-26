@@ -1,6 +1,6 @@
 // The state machine. The story is data (story.ts); this file only knows how to run it.
 import { DOMAIN, MAIL_LIMITS, type Action, type Floor, type Mail, type Opened, type SentMail, type View, type Work } from '../shared/types.ts'
-import { count, darkRooms, dropNumber, isBusy, isDone, moveSomebody, safeRoom, type FloorMap } from '../shared/floor.ts'
+import { count, darkRooms, dropNumber, isBusy, isDone, moveSomebody, safeRoom, stepPorter, around, type FloorMap } from '../shared/floor.ts'
 import { choose, join, SIGNATURE } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
 import type { Content, CallText, FloorText, LightsSet, LostText, PairText, SentenceText, SetTask, TaskSet, TaskType } from './content.ts'
@@ -108,7 +108,7 @@ export type Ask = {
 }
 export type SavedSent = { id: string; key: string; day: number; to: string; subject: string; body: string }
 /** `map` is there once somebody has changed rooms or is gone. `fell` is the room whose number fell. */
-export type SavedFloor = { off: number[]; busy: number[]; map?: FloorMap; fell?: number; hint?: number }
+export type SavedFloor = { off: number[]; busy: number[]; map?: FloorMap; fell?: number; hint?: number; porter?: number; /** Where the letters go, and how many are there. */ letters?: { rooms: number[]; shown: number } }
 export type Pick = { day: number; set: string; picture: string; description: string }
 
 /** Everything that happened to one player so far. A checkpoint is a copy of this. */
@@ -173,6 +173,20 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const saved: SavedFloor = run.floors[id] ?? { off: [], busy: [] }
     return { off: saved.off, busy: saved.busy, map: saved.map ?? map }
   }
+  /** The last word the player ended a sentence with. Short enough for a floor, or another one. */
+  function lastWord(run: Run): string {
+    const word = Object.values(run.endings).at(-1)?.match(/[a-z]+(?=[^a-z]*$)/i)?.[0].toUpperCase() ?? ''
+    return word.length >= 3 && word.length <= 8 ? word : 'STAY'
+  }
+  /** After every press: the other porter takes a step, and one more letter is there. */
+  function follow(run: Run, f: FloorText, room: number) {
+    const { off, busy, map } = floorOf(run, f), saved = run.floors[f.id], dark = darkRooms(map, off)
+    if (f.porter && dark.size >= f.porter) saved.porter = stepPorter(map, off, busy, saved.porter ?? null, room)
+    if (!f.letters) return
+    const blank = [...dark].filter((r) => count(map, r) === 0).sort((a, b) => a - b), word = lastWord(run)
+    if (saved.letters) saved.letters = { ...saved.letters, shown: Math.min(saved.letters.shown + 1, saved.letters.rooms.length) }
+    else if (blank.length >= word.length) saved.letters = { rooms: blank.slice(0, word.length), shown: 1 }
+  }
   const floorDone = (run: Run, f: FloorText) => { const { map, off } = floorOf(run, f); return isDone(map, off) }
   /**
    * From level 3 on the tasks use the player's own words: {end:q08|you} is how they ended a sentence, or "you". {mails} is how many mails
@@ -190,7 +204,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   const setOf = (run: Run, id: string): TaskSet => {
     const set = story.sets[id]
     return set.type === 'sentence' ? { ...set, tasks: drawTasks(set, run.seed).map((t) => ({ ...t, guess: own(run, t.guess) })) }
-      : set.type === 'person' ? { ...set, tasks: drawTasks(set, run.seed).map((t) => ({ ...t, options: ownAll(run, t.options) })) } : set.type === 'lost' ? { ...set, tasks: drawTasks(set, run.seed) } : set.type === 'speaking' ? { ...set, tasks: drawTasks(set, run.seed) } : set
+      : set.type === 'person' ? { ...set, tasks: drawTasks(set, run.seed).map((t) => ({ ...t, options: ownAll(run, t.options) })) } : set.type === 'lost' ? { ...set, tasks: drawTasks(set, run.seed).map((t) => ({ ...t, item: own(run, t.item) })) } : set.type === 'speaking' ? { ...set, tasks: drawTasks(set, run.seed) } : set
   }
   /** How many pictures or floors of a set are done. */
   function doneIn(run: Run, set: TaskSet): number {
@@ -566,6 +580,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       if (a.room < 0 || a.room >= map.join('').length || busy.includes(a.room) || darkRooms(map, off).has(a.room)) return
       if (isBusy(map, a.room)) {
         run.floors[id] = { ...saved, hint: undefined, off, busy: [...busy, a.room] }
+        follow(run, current.task, a.room)
         score(run, story.rules.startled)
       } else {
         const now: SavedFloor = run.floors[id] = { ...saved, hint: undefined, off: [...off, a.room], busy }
@@ -578,6 +593,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
           const fallen = dropNumber(map, now.off, busy)
           if (fallen) Object.assign(now, { map: fallen.map, off: [...dark], fell: fallen.room })
         }
+        follow(run, current.task, a.room)
         if (isDone(map, now.off)) { run.closeness++; score(run, story.rules.right) }
       }
     } else if (a.type === 'hint') {
@@ -639,12 +655,15 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     // Everybody met in this set so far. Each line is said once.
     const met = set.tasks.slice(0, at + 1).reduce((n, t) => n + (run.floors[t.id]?.busy.length ?? 0), 0)
     const above = set.tasks.slice(0, at).find((t) => run.floors[t.id]?.fell !== undefined)
-    const { off, busy, map } = floorOf(run, f), dark = darkRooms(map, off), rooms = [...map.join('')]
+    const { off, busy, map } = floorOf(run, f), dark = darkRooms(map, off), rooms = [...map.join('')], saved = run.floors[id]
+    // He has gone on ahead once a floor is done.
+    const porter = isDone(map, off) ? null : saved?.porter ?? null, close = porter === null ? [] : around(map, porter)
     return {
       id, name, moved: !!run.floors[id]?.map && run.floors[id].fell === undefined, width: map[0].length, people: rooms.filter((r) => r === 'P').length,
-      rooms: rooms.map((_, i) => dark.has(i) ? count(map, i) : busy.includes(i) ? 'busy' : 'lit'),
+      rooms: rooms.map((_, i) => dark.has(i) ? count(map, i) + (close.includes(i) ? 1 : 0) : busy.includes(i) ? 'busy' : 'lit'),
       fell: run.floors[id]?.fell ?? null,
       lying: last && above ? run.floors[above.id].fell! % above.map[0].length : null,
+      porter, letters: saved?.letters ? saved.letters.rooms.slice(0, saved.letters.shown).map((room, i) => ({ room, letter: lastWord(run)[i] ?? '' })) : [],
       hint: run.floors[id]?.hint ?? null,
       said: busy.length ? set.startled?.[met - 1] ?? null : null,
     }

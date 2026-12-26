@@ -1,0 +1,49 @@
+{
+  "id": "lights03",
+  "type": "lights",
+  "level": 3,
+  "intro": "There are two porters tonight, so that you don't have to be alone. Switch off every empty room, and leave the light on where somebody is still working.\n\nThe other porter only walks where it's dark. He goes where you have just been. The numbers count him like anybody else, so take him out before you add up.",
+  "startled": [
+    "Two of you. All right.",
+    "Is he with you?",
+    "He was here already. He didn't ask.",
+    "Please don't let him do my light.",
+    "He knocks. You could knock."
+  ],
+  "tasks": [
+    {
+      "id": "f21",
+      "name": "Third floor",
+      "map": ["..P...", "PP..P.", ".P....", "....o.", ".P....", "P....."],
+      "porter": 8,
+      "more": [
+        ["P.....", "....PP", "......", "P.P...", "....P.", "o...P."],
+        [".o...P", "...P.P", "...P..", "......", "..P...", "...P.P"],
+        ["......", "P.P...", "P....P", ".P...P", "......", ".P...o"]
+      ]
+    },
+    {
+      "id": "f22",
+      "name": "Fifth floor",
+      "map": ["P.....", ".PPP..", "...PP.", "P.....", "..o...", "......", ".P..P."],
+      "porter": 6,
+      "more": [
+        [".P....", "..PP..", "o.P...", "......", ".....P", "..P...", "..P.PP"],
+        ["..o...", "......", "......", "P..PP.", "...PP.", "PP..PP", "......"],
+        ["P..P..", "......", "...PP.", ".P....", "P.....", "P...P.", "..o.P."]
+      ]
+    },
+    {
+      "id": "f23",
+      "name": "The floor between",
+      "map": ["......", "P..P.P", ".P....", "P.P...", "....P.", "......", ".o...."],
+      "porter": 6,
+      "letters": true,
+      "more": [
+        [".P....", "......", "....o.", "P.P...", "PP....", "..P.P.", "......"],
+        ["..P.o.", "P.....", ".P...P", ".....P", "......", "....P.", "...P.."],
+        ["....o.", "P.....", ".P....", ".PP.P.", "......", ".P....", ".P...."]
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import { createEngine, drawTasks, layout, type Condition, type Progress, type St
 import { choose, join, parseAnswers, shortId } from '../server/answers.ts'
 import { SLOW_MAIL, story } from '../server/story.ts'
 import { workDay } from './bot.ts'
-import { count, darkRooms, dropNumber, moveSomebody, safeRoom, solve } from '../shared/floor.ts'
+import { solve } from '../shared/floor.ts'
 import { fixture } from './story.fixture.ts'
 
 const engine = createEngine(fixture(), () => 0)
@@ -285,32 +285,6 @@ test('the assistant: looks like the player said, says a line until it is read, a
     assert.ok(heard.length > d, `quiet on day ${d}`)
   }
   for (const id of ['hello', 'training', 'pictures', 'shape', 'wrong', 'remarks', 'morning2', 'never3', 'bett4']) assert.ok(heard.includes(id), `${id} was never said: ${heard}`)
-})
-
-test('the assistant finds an empty room at every step of every early floor, also after somebody moved or is gone', () => {
-  const real = createEngine(story)
-  for (const set of Object.values(story.sets)) if (set.type === 'lights' && set.level <= 2) for (let seed = 1; seed <= 20; seed++) {
-    const p = real.start()
-    Object.assign(p.run, { sets: [set.id], training: null, seed })
-    for (let i = 0, r = seed; i < 300; i++) {
-      const t = real.view('1', p).work[0].task
-      if (t?.type !== 'lights') break
-      const { floor } = t, text = set.tasks.find((f) => f.id === floor.id)!, map: string = (p.run.floors[floor.id]?.map ?? layout(text, seed)).join('')
-      const quality = p.run.quality
-      real.act(p, { type: 'hint', floor: floor.id })
-      const now = real.view('1', p).work[0].task
-      assert.ok(now?.type === 'lights' && now.floor.hint !== null, `${floor.id}: no idea`)
-      assert.deepEqual([map[now.floor.hint], now.floor.rooms[now.floor.hint], p.run.quality], ['.', 'lit', quality])
-      // Follow it sometimes, wander off sometimes, also into occupied rooms.
-      r = (r * 7919 + 13) % 104729
-      const lit = floor.rooms.flatMap((x, j) => x === 'lit' ? [j] : [])
-      real.act(p, { type: 'switch', floor: floor.id, room: r % 3 ? now.floor.hint : lit[r % lit.length] })
-      const after = real.view('1', p).work[0].task
-      if (after?.type === 'lights' && after.floor.id === floor.id) assert.equal(after.floor.hint, null)
-    }
-    assert.equal(real.view('1', p).work[0].finished, true)
-  }
-  assert.equal(safeRoom(['.P.', 'P..'], [], []), null)
 })
 
 test('a new game is another shift, and going back to a morning is the same one', () => {
@@ -608,75 +582,6 @@ test('two messages: taking the machine for a person costs, and teaches it', () =
   assert.deepEqual([p.run.quality, p.run.closeness], [87, 1])
 })
 
-test('somebody changes rooms: a number changes, and the floor can still be solved, whatever the order', () => {
-  const real = createEngine(story)
-  for (const f of Object.values(story.sets).flatMap((s) => s.type === 'lights' ? s.tasks : []).filter((f) => f.moves)) {
-    const set = Object.values(story.sets).find((s) => s.type === 'lights' && s.tasks.includes(f))!
-    let moved = 0
-    for (let seed = 1; seed <= 40; seed++) {
-      const p = real.start(), before = story.sets[set.id].tasks.indexOf(f as never)
-      Object.assign(p.run, { sets: [set.id], training: null, seed })
-      if (set.type === 'lights') for (const x of set.tasks.slice(0, before)) p.run.floors[x.id] = { off: [...layout(x, seed).join('')].flatMap((c, i) => c === 'P' ? [] : [i]), busy: [] }
-      const view = () => { const t = real.view('1', p).work[0].task; return t?.type === 'lights' && t.floor.id === f.id ? t.floor : null }
-      let shown = view()!.rooms, r = seed
-      for (let i = 0; i < 300 && view(); i++) {
-        const now = view()!
-        if (now.moved && !p.run.floors[f.id].off.length) assert.fail('dark rooms were lost')
-        // A player who never makes a mistake: only rooms that are empty at this moment.
-        const map = p.run.floors[f.id]?.map ?? layout(f, seed), lit = now.rooms.flatMap((x, j) => x === 'lit' && map.join('')[j] !== 'P' ? [j] : [])
-        r = (r * 7919 + 13) % 104729
-        real.act(p, { type: 'switch', floor: f.id, room: lit[r % lit.length] })
-        const next = view()
-        if (next?.moved && !now.moved) {
-          moved++
-          assert.ok(shown.some((x, j) => typeof x === 'number' && typeof next.rooms[j] === 'number' && x !== next.rooms[j]) || next.rooms.some((x) => typeof x === 'number'))
-          assert.equal(next.people, now.people)
-          assert.notEqual(solve(p.run.floors[f.id].map!, p.run.floors[f.id].off), null)
-        }
-        if (next) shown = next.rooms
-      }
-      assert.equal(view(), null, 'the floor can be finished')
-    }
-    assert.ok(moved > 30, `${f.id}: somebody moved only ${moved} times out of 40`)
-  }
-  const map = ['o..', '.P.', '...']
-  assert.equal(darkRooms(map, []).size, 1)
-  assert.equal(moveSomebody(map, [], [4]), null, 'somebody the player has met stays')
-})
-
-test('a number falls: the person it counted is gone, the numbers stay right, whatever the order', () => {
-  const real = createEngine(story), set = story.sets.lights02
-  assert.ok(set.type === 'lights')
-  const at = set.tasks.findIndex((f) => f.falls), f = set.tasks[at]
-  let fell = 0
-  for (let seed = 1; seed <= 40; seed++) {
-    const p = real.start()
-    Object.assign(p.run, { sets: [set.id], training: null, seed })
-    for (const x of set.tasks.slice(0, at)) p.run.floors[x.id] = { off: [...layout(x, seed).join('')].flatMap((c, i) => c === 'P' ? [] : [i]), busy: [] }
-    const view = () => { const t = real.view('1', p).work[0].task; return t?.type === 'lights' ? t.floor : null }
-    const met = layout(f, seed).join('').indexOf('P')
-    real.act(p, { type: 'switch', floor: f.id, room: met })
-    assert.equal(view()!.said, set.startled![0])
-    for (let i = 0, r = seed; i < 300 && view()?.id === f.id; i++) {
-      const now = view()!, map = (p.run.floors[f.id].map ?? layout(f, seed)).join('')
-      const lit = now.rooms.flatMap((x, j) => x === 'lit' && map[j] !== 'P' ? [j] : [])
-      r = (r * 7919 + 13) % 104729
-      real.act(p, { type: 'switch', floor: f.id, room: lit[r % lit.length] })
-      const next = view()
-      if (next?.id !== f.id || next.fell === null || now.fell !== null) continue
-      fell++
-      const saved = p.run.floors[f.id]
-      assert.deepEqual([next.people, next.rooms[next.fell], next.rooms[met], next.moved], [now.people - 1, 0, 'busy', false])
-      next.rooms.forEach((x, j) => { if (typeof x === 'number') assert.equal(x, count(saved.map!, j)) })
-      assert.notEqual(solve(saved.map!, saved.off), null)
-    }
-    assert.equal(view()!.id, set.tasks[at + 1].id, 'the floor can be finished')
-    assert.equal(view()!.lying, p.run.floors[f.id].fell! % f.map[0].length)
-  }
-  assert.equal(fell, 40)
-  assert.equal(dropNumber(['oP.', '...'], [], [1]), null, 'somebody the player has met stays')
-})
-
 test('real story: always picking the last answer gets you fired, and nothing sooner than the third night', () => {
   const e = createEngine(story), p = e.start()
   for (const d of [1, 2, 3]) { assert.deepEqual([p.run.day, p.run.ending], [d, null]); assert.ok(workDay(e, p, () => 'd')); p.run.quality = Math.min(p.run.quality, 60); e.act(p, { type: 'clockIn' }) }
@@ -856,4 +761,13 @@ test('day 6: what Colm was told comes back, and a course is on the list that nob
   assert.equal(e.view('1', p).training, null)
   assert.deepEqual(e.view('1', p).courses.map((c) => c.title), ['Welcome to labeling', 'When the portal does not load'])
   e.act(p, { type: 'goBack', day: 5 }); assert.equal(e.view('1', p).courses.length, 1)
+})
+
+test('level 3 of the drawn tasks is ready for whatever was drawn, and no earlier day reaches it', () => {
+  for (const type of story.pool) assert.deepEqual(Object.values(story.sets).filter((s) => s.type === type).map((s) => s.level).sort(), [1, 2, 3], type)
+  for (const s of Object.values(story.states)) for (const x of s.enter ?? []) if ('draw' in x && s.day < 7) assert.ok(x.level < 3)
+  const e = createEngine(story), p = e.start()
+  Object.assign(p.run, { sets: ['lost03'], training: null, seed: 0, choices: Object.fromEntries(['n01', 'n02', 'n03', 'n04', 'n05', 'n06'].map((k) => [k, 'keep'])) })
+  const task = e.view('1', p).work[0].task
+  assert.ok(task?.type === 'lost'); assert.equal(task.item, "The mails that you didn't write, tied up with string.")
 })

@@ -21,8 +21,8 @@ export type SetTask = {
 /** `level` is how far the task has gone wrong, 1 to 4. */
 /** `corrects`: after a wrong answer the portal shows what it was changed to. */
 export type PictureSet = { id: string; type: 'picture'; level: number; corrects?: true; /** Only the first label that can't be corrected holds. */ single?: true; tasks: SetTask[] }
-/** `moves`: once this many rooms are dark, somebody changes rooms. `falls`: once this many are dark, a 1 falls down and the person it counted is gone. `more`: other floors that may be drawn in its place. */
-export type FloorText = { id: string; name: string; map: FloorMap; moves?: number; falls?: number; more?: FloorMap[] }
+/** `moves`: once this many rooms are dark, somebody changes rooms. `falls`: once this many are dark, a 1 falls down and the person it counted is gone. `porter`: once this many are dark, the other porter comes, and the numbers count him. `letters`: rooms with nothing to say spell a word the player wrote. `more`: other floors that may be drawn in its place. */
+export type FloorText = { id: string; name: string; map: FloorMap; moves?: number; falls?: number; porter?: number; letters?: true; more?: FloorMap[] }
 export type LightsSet = { id: string; type: 'lights'; level: number; intro: string; /** What people say when their light goes out, one after the other. */ startled?: string[]; tasks: FloorText[] }
 /** In these sets each game draws from `tasks` and `more`. A `pinned` one is always there, in its place: the story needs it. */
 /** `differs` is said when the player surprised it, `same` when the guess was right. */

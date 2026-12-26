@@ -11,7 +11,8 @@ may reach a browser. `node content/check.mjs` checks the files.
 - `sets/lights01.json` - floors for "Lights out": `P` somebody, `.` empty, `o` empty and dark from the start. Make new ones
   with `node tools/floors.mjs width height people hard`; the tests refuse a floor of level 1 or 2 that needs a guess.
   `more` are other floors of the same size with as many people, one is drawn per game. `startled` is what people say when their light goes out.
-  `moves`: somebody changes rooms once so many rooms are dark. `falls`: a 1 falls, and somebody is gone.
+  `moves`: somebody changes rooms once so many rooms are dark. `falls`: a 1 falls, and somebody is gone. `porter`: once so many are dark, the other porter comes and the numbers
+  count him. `letters`: blank rooms spell the last word the player ended a sentence with.
 - `helper.json` - the assistant. The first line that fits `day` and `when` (see `moments` in `server/engine.ts`) and wasn't read yet.
 - `sets/sentence01.json` - "Finish the sentence": the `guess` is opened after the player has typed an ending. `differs` must fit
   any ending.

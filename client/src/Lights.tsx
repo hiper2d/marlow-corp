@@ -64,21 +64,23 @@ export function Lights({ work, day, act }: { work: Work; day: number; act: PageP
   const say = showLast ? `${floor.name} is dark. ${floor.people} people are still working.`
     : startled ? `${floor.said ? `"${floor.said}"` : 'Somebody was working there.'} The light is back on.`
       : late ? '' : floor.hint !== null ? 'This one is empty. I looked.' : floor.fell !== null ? 'The number was correct.'
+      : floor.porter !== null && !marking ? 'The other porter is doing his round. The numbers count him, too.'
       : floor.moved ? 'The numbers are correct.' : marking ? 'Tap a room to mark it. A marked room stays on.' : 'Tap a room to switch its light off.'
   return (
     <div className="lights">
       <div className="head"><h2>{floor.name}</h2><Progress work={work} /></div>
       {task && !showLast && work.done === 0 && <p className="intro">{task.intro}</p>}
-      <p>People on this floor: <b>{floor.people + (late ? 1 : 0)}</b>.{!showLast && <> Marked or seen: <b>{marks.filter((r) => floor.rooms[r] === 'lit').length + found}</b></>}</p>
+      <p>People on this floor: <b>{floor.people + (late ? 1 : 0)}</b>{floor.porter !== null && ', and the other porter'}.{!showLast && <> Marked or seen: <b>{marks.filter((r) => floor.rooms[r] === 'lit').length + found}</b></>}</p>
       <div className="floor well" style={{ gridTemplateColumns: `repeat(${floor.width}, 1fr)`, maxWidth: floor.width * 58 }}>
         {floor.rooms.map((now, i) => {
           const r = late?.includes(i) ? 'lit' : now
           const marked = r === 'lit' && marks.includes(i)
-          const what = r === 'lit' ? (marked ? 'light on, marked' : 'light on') + (i === floor.hint ? ', the assistant says it is empty' : '') : r === 'busy' ? 'somebody is working' : `dark, ${r} around it`
+          const porter = i === floor.porter && !late, letter = r === 0 && !porter ? floor.letters.find((l) => l.room === i)?.letter : undefined
+          const what = porter ? 'dark, the other porter is here' : letter ? `dark, the letter ${letter}` : r === 'lit' ? (marked ? 'light on, marked' : 'light on') + (i === floor.hint ? ', the assistant says it is empty' : '') : r === 'busy' ? 'somebody is working' : `dark, ${r} around it`
           return (
             <button key={i} className={`room ${r === 'lit' ? 'lit' : r === 'busy' ? 'lit seen' : 'dark'} ${i === floor.hint ? 'hinted' : ''}`} aria-label={`Room ${i + 1}, ${what}`}
               disabled={!!showLast || r !== 'lit' || busy !== null || !!late} onClick={() => press(i)}>
-              {r === 'busy' || marked || (showLast && r === 'lit') ? <Person faint={r !== 'busy' && !showLast} /> : typeof r === 'number' && r > 0 ? r : ''}
+              {r === 'busy' || marked || (showLast && r === 'lit') ? <Person faint={r !== 'busy' && !showLast} /> : porter ? <Person porter /> : letter ? <span className="spelled">{letter}</span> : typeof r === 'number' && r > 0 ? r : ''}
             </button>
           )
         })}
@@ -108,9 +110,9 @@ export function Lights({ work, day, act }: { work: Work; day: number; act: PageP
   )
 }
 
-function Person({ faint }: { faint: boolean }) {
+function Person({ faint, porter }: { faint?: boolean; porter?: boolean }) {
   return (
-    <svg viewBox="0 0 16 16" width="24" height="24" aria-hidden="true" fill={faint ? '#b0a030' : '#000080'} shapeRendering="crispEdges">
+    <svg viewBox="0 0 16 16" width="24" height="24" aria-hidden="true" fill={porter ? '#ffffff' : faint ? '#b0a030' : '#000080'} shapeRendering="crispEdges">
       <path d="M6 2h4v1h1v4h-1v1H6V7H5V3h1zM4 9h8v1h1v5H3v-5h1z" />
     </svg>
   )

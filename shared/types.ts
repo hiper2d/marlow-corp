@@ -32,6 +32,10 @@ export type Floor = {
   fell: number | null
   /** The column where that number lies, on the lowest floor. */
   lying: number | null
+  /** The dark room where the other porter is. Its number can't be read, and the ones around it count him. */
+  porter: number | null
+  /** Letters in rooms that have nothing else to say. */
+  letters: { room: number; letter: string }[]
   /** A room the assistant says is empty. */
   hint: number | null
   /** What the person said whom the player startled last. */

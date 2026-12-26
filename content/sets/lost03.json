@@ -1,0 +1,115 @@
+{
+  "id": "lost03",
+  "type": "lost",
+  "level": 3,
+  "intro": "These things were found at your address. The book says who has asked for them. Give back what somebody is asking for, keep what nobody has asked for, and throw away food. If the book says that the owner no longer needs it, use the fourth box. It doesn't matter if you think that it's yours.",
+  "book": [
+    "A cup, still warm. I put it down for a moment.",
+    "Reading lamp. I need it back before it gets dark, please.",
+    "The spare key. Whoever lives there no longer needs it.",
+    "One slipper, the left one. I'm standing on one leg.",
+    "A toothbrush, blue. He won't need it, he's coming to us.",
+    "A voice. Not very loud. I had it this morning."
+  ],
+  "boxes": {
+    "back": "Give it back",
+    "keep": "Keep it",
+    "away": "Throw it away",
+    "over": "The owner no longer needs it"
+  },
+  "tasks": [
+    {
+      "id": "n01",
+      "item": "A slipper for the left foot. It was next to a bed, and so was the right one.",
+      "right": [
+        "back"
+      ],
+      "why": "Somebody is standing on one leg."
+    },
+    {
+      "id": "n02",
+      "item": "A half-eaten apple. It is still white where the bite is.",
+      "right": [
+        "away"
+      ],
+      "why": "Food is always thrown away."
+    },
+    {
+      "id": "n03",
+      "item": "A pair of glasses. Everything looks the same through them.",
+      "right": [
+        "keep"
+      ],
+      "why": "Nobody has asked for them."
+    },
+    {
+      "id": "n04",
+      "item": "A reading lamp. It was on when we took it.",
+      "right": [
+        "back"
+      ],
+      "why": "Somebody needs it before it gets dark."
+    },
+    {
+      "id": "n05",
+      "item": "A spare key. It was under the mat, like all of them.",
+      "right": [
+        "over"
+      ],
+      "why": "The book says that whoever lives there no longer needs it."
+    },
+    {
+      "id": "n06",
+      "item": "A cup of tea, still warm. You had put it down for a moment.",
+      "right": [
+        "back"
+      ],
+      "why": "It isn't the tea that they want. The book only asks for the cup.",
+      "pinned": true
+    },
+    {
+      "id": "n07",
+      "item": "{mails}, tied up with string.",
+      "right": [
+        "keep"
+      ],
+      "why": "Nobody has asked for them. We asked everybody.",
+      "pinned": true
+    },
+    {
+      "id": "n08",
+      "item": "A blue toothbrush. It's still wet.",
+      "right": [
+        "over"
+      ],
+      "why": "The book says that he won't need it.",
+      "pinned": true
+    }
+  ],
+  "more": [
+    {
+      "id": "n09",
+      "item": "A window. It was open.",
+      "right": [
+        "keep"
+      ],
+      "why": "Nobody has asked for it."
+    },
+    {
+      "id": "n10",
+      "item": "A bowl of soup for one. There were two spoons in it.",
+      "right": [
+        "away"
+      ],
+      "why": "Food is always thrown away."
+    },
+    {
+      "id": "n11",
+      "item": "An alarm clock. It is set for a time that you have never got up at.",
+      "right": [
+        "keep"
+      ],
+      "why": "Nobody has asked for it yet."
+    }
+  ]
+}

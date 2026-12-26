@@ -161,6 +161,7 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 @keyframes gone { to { opacity: 0; } }
 .ground { position: relative; height: 34px; background: #202020; box-shadow: inset 0 2px #000; }
 .ground span { position: absolute; bottom: 0; translate: -50% 1px; rotate: 78deg; font-size: 20px; font-weight: bold; line-height: 1; color: #8090b0; }
+.room .spelled { color: #7c90c8; font-weight: normal; }
 .room.hinted { box-shadow: inset 0 0 0 4px #208030; }
 .helper { position: fixed; right: 14px; bottom: 58px; z-index: 1; display: flex; align-items: flex-end; gap: 8px; pointer-events: none; }
 .helper button, .bubble { pointer-events: auto; }

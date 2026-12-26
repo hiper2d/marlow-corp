@@ -29,16 +29,16 @@ export function darkRooms(map: FloorMap, off: number[]): Set<number> {
 export const isDone = (map: FloorMap, off: number[]) => darkRooms(map, off).size === [...map.join('')].filter((c) => c !== 'P').length
 
 /** What the dark rooms say: so many people in these lit rooms, without those we know. */
-const numbers = (map: FloorMap, dark: Set<number>, busy: Set<number>) => [...dark].map((r) => {
+const numbers = (map: FloorMap, dark: Set<number>, busy: Set<number>, hidden?: number) => [...dark].filter((r) => r !== hidden).map((r) => {
   const open = around(map, r).filter((n) => !dark.has(n))
   return { rooms: open.filter((n) => !busy.has(n)), n: count(map, r) - open.filter((n) => busy.has(n)).length }
 }).filter((r) => r.rooms.length)
 
-/** A room that must be empty, by what the player can see. Null if nothing on the floor proves one. */
-export function safeRoom(map: FloorMap, off: number[], seen: number[]): number | null {
+/** A room that must be empty, by what the player can see. Null if nothing on the floor proves one. `hidden` is a dark room whose number can't be read. */
+export function safeRoom(map: FloorMap, off: number[], seen: number[], hidden?: number): number | null {
   const dark = darkRooms(map, off), busy = new Set(seen)
   for (;;) {
-    const rules = numbers(map, dark, busy)
+    const rules = numbers(map, dark, busy, hidden)
     // The whole number first, then what is left after taking a smaller one out of it.
     const parts = [...rules, ...rules.flatMap((a) => rules.filter((b) => a !== b && a.rooms.every((r) => b.rooms.includes(r)))
       .map((b) => ({ rooms: b.rooms.filter((r) => !a.rooms.includes(r)), n: b.n - a.n })))].filter((r) => r.rooms.length)
@@ -109,4 +109,17 @@ export function dropNumber(map: FloorMap, off: number[], seen: number[]): { map:
     if (!isDone(next, [...dark]) && solve(next, [...dark]) !== null) return { map: next, room }
   }
   return null
+}
+
+/**
+ * The other porter takes one step through the dark rooms, towards the room `to`. He stands on a number, so he never stops where that one is needed:
+ * the player can always work out an empty room from the others. `at` is null before he has come. Then he comes in as far away as he can.
+ */
+export function stepPorter(map: FloorMap, off: number[], seen: number[], at: number | null, to: number): number {
+  const dark = darkRooms(map, off), w = map[0].length
+  const far = (r: number) => Math.max(Math.abs(r % w - to % w), Math.abs(Math.floor(r / w) - Math.floor(to / w)))
+  const fits = (r: number) => isDone(map, off) || safeRoom(map, off, seen, r) !== null
+  const near = (rooms: number[]) => rooms.filter((r) => dark.has(r)).sort((a, b) => far(a) - far(b) || a - b)
+  const ways = at === null ? near([...dark]).reverse() : near([...around(map, at), at])
+  return ways.find(fits) ?? near([...dark]).find(fits) ?? at ?? ways[0]
 }

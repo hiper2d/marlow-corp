@@ -1,0 +1,312 @@
+{
+ "id": "speaking03",
+ "type": "speaking",
+ "level": 3,
+ "intro": "Three speakers were detected on these calls. There are only two boxes, because there are only two people. Mark who is speaking in each line.",
+ "tasks": [
+  {
+   "id": "c21",
+   "title": "A lost umbrella",
+   "lines": [
+    [
+     1,
+     "Lost property, good afternoon."
+    ],
+    [
+     2,
+     "I've lost an umbrella."
+    ],
+    [
+     1,
+     "What does it look like?"
+    ],
+    [
+     2,
+     "Black. It has a wooden handle."
+    ],
+    [
+     1,
+     "I have eleven of those."
+    ],
+    [
+     2,
+     "Mine's the one that's mine."
+    ],
+    [
+     1,
+     "They all say that."
+    ],
+    [
+     0,
+     "It's raining where he is."
+    ],
+    [
+     2,
+     "Could you hold them up, one by one?"
+    ],
+    [
+     1,
+     "Sir, this is a telephone."
+    ],
+    [
+     2,
+     "I'd know it if I heard it."
+    ]
+   ]
+  },
+  {
+   "id": "c22",
+   "title": "The doctor's office",
+   "lines": [
+    [
+     1,
+     "Doctor's office, hello."
+    ],
+    [
+     2,
+     "I'd like to come in this week."
+    ],
+    [
+     1,
+     "What's the matter?"
+    ],
+    [
+     2,
+     "I sleep very well."
+    ],
+    [
+     1,
+     "That's good to hear."
+    ],
+    [
+     2,
+     "I sleep very well, and I'm tired."
+    ],
+    [
+     0,
+     "He leaves the light on."
+    ],
+    [
+     1,
+     "Do you leave a light on?"
+    ],
+    [
+     2,
+     "How did you know that?"
+    ],
+    [
+     1,
+     "I didn't say anything."
+    ],
+    [
+     2,
+     "Then I'd like to come in today."
+    ]
+   ]
+  },
+  {
+   "id": "c23",
+   "title": "The pizza, for the last time",
+   "lines": [
+    [
+     1,
+     "Good evening, Napoli."
+    ],
+    [
+     2,
+     "Good evening. It's me."
+    ],
+    [
+     1,
+     "The usual? The round one, for two?"
+    ],
+    [
+     2,
+     "For one. I've always been one."
+    ],
+    [
+     1,
+     "You said two, last time."
+    ],
+    [
+     0,
+     "I said two."
+    ],
+    [
+     2,
+     "I didn't say that."
+    ],
+    [
+     1,
+     "No. That wasn't your voice, was it?"
+    ],
+    [
+     0,
+     "It was close."
+    ],
+    [
+     2,
+     "Is somebody else on the line?"
+    ],
+    [
+     1,
+     "I thought that he was with you."
+    ],
+    [
+     2,
+     "I live alone."
+    ],
+    [
+     0,
+     "He does. We're very quiet."
+    ]
+   ],
+   "pinned": true
+  },
+  {
+   "id": "c24",
+   "title": "A colleague",
+   "lines": [
+    [
+     1,
+     "Hello, this is the Helpdesk."
+    ],
+    [
+     2,
+     "Hello. I think that somebody is using my name."
+    ],
+    [
+     1,
+     "Which name is that?"
+    ],
+    [
+     2,
+     "I'd rather not say it."
+    ],
+    [
+     1,
+     "That's very wise."
+    ],
+    [
+     0,
+     "It's only a short one."
+    ],
+    [
+     2,
+     "Who was that?"
+    ],
+    [
+     1,
+     "That was you. We've been practicing."
+    ],
+    [
+     2,
+     "I didn't move my lips."
+    ],
+    [
+     0,
+     "I didn't move my lips."
+    ],
+    [
+     1,
+     "You see? It's nearly there."
+    ]
+   ],
+   "pinned": true
+  }
+ ],
+ "more": [
+  {
+   "id": "c25",
+   "title": "A piano tuner",
+   "lines": [
+    [
+     1,
+     "I'm calling about your piano."
+    ],
+    [
+     2,
+     "I don't have a piano."
+    ],
+    [
+     1,
+     "It says here that it's out of tune."
+    ],
+    [
+     2,
+     "That's my neighbor's. I hear it through the wall."
+    ],
+    [
+     1,
+     "Then he's the one who is out of tune."
+    ],
+    [
+     2,
+     "He's been dead since the spring."
+    ],
+    [
+     1,
+     "That explains the low notes."
+    ],
+    [
+     2,
+     "Can you come on Monday?"
+    ],
+    [
+     1,
+     "To you, or to him?"
+    ],
+    [
+     2,
+     "To the wall."
+    ]
+   ]
+  },
+  {
+   "id": "c26",
+   "title": "Directory service",
+   "lines": [
+    [
+     1,
+     "Directory service, which name?"
+    ],
+    [
+     2,
+     "I'm looking for a Mr. Oar."
+    ],
+    [
+     1,
+     "There are two."
+    ],
+    [
+     2,
+     "The older one."
+    ],
+    [
+     1,
+     "They were born on the same day."
+    ],
+    [
+     2,
+     "Then the one who picks up."
+    ],
+    [
+     0,
+     "Neither of them picks up."
+    ],
+    [
+     1,
+     "I'm putting you through."
+    ],
+    [
+     2,
+     "Thank you. Which one is it?"
+    ],
+    [
+     1,
+     "I didn't ask."
+    ]
+   ]
+  }
+ ]
+}
