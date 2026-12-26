@@ -250,8 +250,9 @@ export const story: Story = {
     gordon: { all: [{ loose: 'p55' }, { setDone: 'set07' }] },
   },
   gone: { ruta: { any: [RADIO_OFF, { loose: 'p47' }, { all: [RUTA_HELD, { loose: 'p56' }] }] } },
-  // A perfect employee who writes 15 mails a day gets to 200 in the second week. Nothing warns them yet, so not sooner.
+  // By the end of day 9 a perfect employee has about 130 without any mail, 220 with ten a day, 270 with sixteen. Writing is the best part of the game,
+  // so only whoever never stops loses for it, and is told twice before.
   // Ten wrong answers in a row cost half the score, and one good set wins most of it back.
-  rules: { right: 2, wrong: -5, mail: 1, startled: -1, noticeBelow: 70, goodDay: 0.7, promotedAt: 200 },
+  rules: { right: 2, wrong: -5, mail: 1, startled: -1, noticeBelow: 70, goodDay: 0.7, promotedAt: 260 },
   pool: ['lights', 'speaking', 'lost'],
 }

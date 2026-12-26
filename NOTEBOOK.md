@@ -94,7 +94,7 @@
 - The new Bett got interesting the moment she did something for no reason (the feather). Don't explain it. Not sure yet if she is getting warmer or if it is learning to look like that. I don't have to know before day 9.
 - Perpetua and Pike are the first two who help, and both only answer the right question. She is alive and sounds like a machine. He is a machine, and the kindest voice in the game.
 - The other porter: he isn't a threat, he's company, and he walks over the letters while you try to read them. That came by itself.
-- Writing teaches MARLOW, and the player can't know. A player with 16 mails a day would have been "promoted" after day 6 without any sign. Moved to 200. **It needs a sign before it needs a number.**
+- Writing teaches MARLOW, and the player can't know. A player with 16 mails a day would have been "promoted" after day 6 without any sign. **It needs a sign before it needs a number.** Counted again with nine days: 260 now, because ten mails a day would have ended the game one evening before the last day.
 
 - **Sixth stranger, day 6,** phone, 16 mails. Knew that the note was Colm's, guessed that a label would hold him, read "room for one" and kept it for Ruta. "I knew what I was risking, but not that it was certain." That is the right amount of knowing.
   Remembered first what Colm answered when they told him that they could have hidden his note: "Please don't be sorry! You labeled it correctly." Read the rule off the first correction, and after that the other pictures were automatic. **When the rule is
