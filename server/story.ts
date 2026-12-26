@@ -112,7 +112,7 @@ export const story: Story = {
       day: 6,
       enter: [
         { mail: 'day6' }, { mail: 'thankname', when: { signal: 'toldColm' } },
-        { oneOf: [{ when: { signal: 'shutColm' }, mail: 'colmasked' }, { mail: 'colmstairs' }] },
+        { oneOf: [{ when: { all: [{ signal: 'shutColm' }, { not: { signal: 'toldColm' } }] }, mail: 'colmasked' }, { mail: 'colmstairs' }] },
         { mail: 'fourteen', when: RADIO_ON }, { course: 'noportal' },
         { assign: 'set06' }, { draw: 'B', level: 1 },
       ],

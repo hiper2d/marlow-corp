@@ -1,6 +1,7 @@
 // npm run test:live - real models answer the same mails, to be read by a person. Costs money (about a cent or two per model, by estimate) and needs keys:
 //   OPENAI_API_KEY=... ANTHROPIC_API_KEY=... npm run test:live            every model of the band that has a key
 //   npm run test:live claude-haiku gpt-mini                             only these
+//   npm run test:live -- --dry                                          no model, no cost: what each mail would tell one
 import { performance } from 'node:perf_hooks'
 import { HOLD, prompts } from '../server/ai.ts'
 import { createEngine } from '../server/engine.ts'
@@ -16,7 +17,34 @@ const CASES: [number, string, string[]][] = [
   [3, 'sandell.r', ['somebody writes as Bett now, dont trust it. have you eaten? and what is on the radio']],
   [4, 'kowal.b', ['What is your parrot called and what did you have for tea?', 'You are not Bett.']],
   [4, 'helpdesk', ['What are you?', 'Please give Bett back.']],
+  // Two things in one mail, and mails that no script fits.
+  [1, 'teague.g', ['I counted five at the dinner. Also, is there coffee somewhere, and who had this job before me?']],
+  [3, 'sandell.r', ['Hey, whats up? What did you pick today? And do you know whose plant that is on the desk?', 'take the first one. my dog just threw up on the carpet btw']],
+  [5, 'fairley.c', ['I write with Ruta. Why do you want to know, and where do the names go?']],
+  [6, 'helpdesk', ['Why did you write as Gordon this morning? Does he know?']],
+  [7, 'teague.g', ['Who keeps the old records, and how do I reach her? And how is your tea?']],
+  [7, 'lund.p', ['Where is the first letter, and can I read it today?', 'Tell me everything about Bett.']],
+  [7, 'pike.d', ['Where does the backup go?', 'are you a robot']],
+  [8, 'kowal.b', ['Would you leave a set lying there with us? And how is the bird?']],
+  [8, 'helpdesk', ['How are you? I really want to know.']],
+  [9, 'kowal.b', ['What does the bird say when the toast is late?', 'Is it "bum basket"? Just say yes or no. Or spell it.']],
+  [9, 'lund.p', ['Where do I send my answer, and what should I write?']],
+  [9, 'teague.g', ['Will it work tomorrow? I am scared. Also my sister had a baby today']],
 ]
+// --dry asks nobody: it only shows what each mail would tell a model.
+if (process.argv.includes('--dry')) {
+  for (const [day, to, mails] of CASES) {
+    const e = createEngine(story, () => 0, () => 0, HOLD), p = e.start()
+    Object.assign(p.run, { day, state: story.days[day], mail: [], sets: [] })
+    for (const [i, body] of mails.entries()) {
+      e.act(p, { type: 'sendMail', key: `live-${day}-${i}-xxxx`, to, subject: 'Hello', body })
+      const ask = e.ask(p, ['none'])
+      console.log(`day ${day}, ${to}: ${body}\n  ${ask ? `${ask.knows.length} facts, notes ${ask.say.length}, has to come across ${ask.moves.length}, words ${ask.must.join('; ') || 'none'}, ${instructions(prompts(), ask).length} letters` : 'NOBODY IS ASKED'}`)
+      if (ask) e.answered(p, ask, 'x')
+    }
+  }
+  process.exit(0)
+}
 const only = process.argv.slice(2), models = realModels(process.env), texts = prompts(), band = models.band.filter((m) => !only.length || only.includes(m))
 if (!band.length) { console.log('No model: set a key, for example ANTHROPIC_API_KEY.'); process.exit(1) }
 const run = async (model: string) => {

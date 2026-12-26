@@ -9,7 +9,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
 | Feature | What it is for | Kind | Priority | State |
 |---|---|---|---|---|
 | Docs and the map of the states | See what the game does, and notice when something can't be reached | technical | high (Alex) | **done** 2026-12-26, no feedback yet |
-| Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | **in work**, step 1 |
+| Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | **in work**, step 1, more than half done |
 | Day 10 and the endings | The story has no end. Everything has been promised for this day | story | high | waiting: six days without feedback, see below |
 | Numbers about players | Where people stop. Without them every change is a guess | technical | high | waiting. Asked Alex how he wants to read them |
 | Accounts | Keep a game, open it on another device. Limits per player and payment need it | technical | medium | waiting. Asked Alex which sign-in |
@@ -33,33 +33,40 @@ Six story days without feedback: no new story feature until that changes. Techni
 
 His order, in short: every reply to a player's mail is written by a model. Mails that characters send first stay mine. The game decides what happens, never the model. If no model answers, the mail stays unanswered, the portal shows it, and it is answered later. Nobody gets stuck. Tests use a fake model that lives in `test/`. Build it so that mood, trust and memory fit in later.
 
-How I build it:
+**Done 2026-12-26**
 
-1. **Notes instead of blocks.** Every block in `content/answers/` becomes a short note: when it applies, facts, what the person wants to get across, and the signal. No finished text. The old texts that sound best move into the prompts as samples of the voice.
-2. **The code still decides.** It matches the player's words with the notes, as now, but a match is only a fact for the model. The model reads everything that the person knows today and answers the question that was asked.
-   A signal is raised by the match, as before, never by what the model writes.
-   Passages that the player needs exactly (an address, a word to type) are the only thing that has to be in the mail: a few words, not a paragraph.
-3. **Several models.** If one fails, the next one of the band is asked. If none can, the mail waits: "Delivered, not opened yet". It is tried again when the player comes back or does something, with a pause in between.
-4. **Nobody gets stuck.** Signals are raised when the mail is sent, so the story never waits for a reply. Check each place where the player needs to *read* something: Records, the key, Martin's name, Ruta's question.
-5. **Box 1** isn't a conversation. My proposal: it stays a fixed receipt. Ask Alex.
-6. **Fake model** in `test/`, for the tests and the browser runs. Strangers in test plays: ask Alex or Simona, a fake one can't have a conversation.
-7. **Policies and About** have to say that a model always answers. Without a key the portal says so instead of falling back.
-8. Order: the engine and the writer first, behind the switch, with the scripted answers still there. Then the notes, person by person. The scripts go last, in one commit.
+- Live, only a model answers. If one fails, two others are asked. Then the mail is "not opened yet", the inbox says that the mail is slow, and it is tried again after 1, 5, 15 minutes. A scripted answer never fills in.
+- Nobody gets stuck: two whole games are played in the tests in which no model ever answers, and the story goes the same way.
+- `content/knows/`: what each character knows, by day and by what happened in that game. All voices, all nine days.
+- The model answers the player's question first. What the script found is only notes. What moves the story has to come across, in other words. Only words that the player needs are checked (`= he is waiting; ...`, and addresses).
+- A mail with the passphrase in it is never sent, even if a model works it out.
+- Fake writer for the browser runs: `node test/play.mjs --ai`, and `node test/late.mjs` for the slow mail.
 
-**To check with real models (Simona):** see the list at the end of this section when it is ready.
+**Next, in this order**
+
+1. **Read what real models write.** Simona runs `npm run test:live` (28 mails over all days, `-- --dry` shows them without cost). To look at: do they answer both questions in a mail? Does Ruta ask about the bus stop in a natural way? Does Bett keep the word to herself on day 9? Is the new Bett still nice and empty on day 4 and a bit cold on day 7? How many mails are thrown away, and why?
+2. **Short notes in place of finished text** in `content/answers/`, person by person: words, conditions, signal, and one line on what the person wants to get across. The best old texts, about ten per voice, become samples in `content/prompts/`.
+3. **The scripted answers go,** and with them `join`, `always`, `default` and "said once". What the model needs instead: a rule for when somebody has had enough for today.
+4. **Without a key** the portal says that it isn't open, except in tests. `npm run dev` without keys says so, too.
+5. Tests that read scripted texts become tests of notes and facts. `play.mjs` always uses the fake writer.
+6. Policies and About once more, then review, docs, done.
+
+Don't do 3 before 1 has happened: until then the scripts are the only answers that somebody has read.
+
+**Open questions to Alex:** Box 1 keeps its fixed receipt (my proposal). Test plays: strangers here can't write to a real model. Either Simona runs those rounds, or they play with the fake one and only judge the rest.
 
 ## Remarks, open
 
 For the improvement round over days 1 to 9:
 
-- Day 9, from the stranger: Gordon on the two words and the toaster, Bett's "some", Perpetua on the first Bett's last letter (five letters, the machine lists eight), "1, not written yet" after the player has answered the box. The first three are replies, so they belong into the notes above.
-- **Found with the map:** whoever asks the Helpdesk on day 8 or 9 how it is, is told "until tomorrow", and nothing ever comes. The mail exists only for those who asked on day 7.
 - Found with the map: six things are saved about Bett on day 1 and nothing reads most of them. Either something remembers them, or they don't need to be saved.
 - A warning before MARLOW wins (`known`, `nearlyKnown`): does a player understand it?
 - The assistant: creepy or only annoying? Does anybody take it for a bug?
 - Read each day as a player who writes little, and as one who asks two things per mail.
 - Two strangers per round play all nine days, not one day from a prepared save.
 - **Branches that strangers have played:** day 5 radio on, day 6 Ruta kept, day 6 Colm not kept, day 7 Gordon kept, message on day 8 hidden. The rest only by the scripted runs (all of them, `tools/walk.ts`).
+
+Fixed 2026-12-26: the four things from day 9 (Gordon on the toaster, Bett's "some", Perpetua's count, the letter in the machine). The Helpdesk keeps its "tomorrow" on day 9, too (noticed while making the map). Box 1 lands among the known addresses. Giving Colm a name and asking why no longer counts as refusing.
 
 ## Tech debt
 

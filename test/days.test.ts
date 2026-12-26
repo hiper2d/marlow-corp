@@ -108,6 +108,14 @@ test('a long first mail to Wendy that is about no meal is not a writing sample',
   for (const text of ['We sat outside until it got dark, and my sister ate everything that the rest of us had left over. It was a warm evening.', 'It was my birthday. There was a cake from the shop, and my father sang too early, and then again at the right time.']) assert.deepEqual(said(text), ['long'], text)
 })
 
+test('giving Colm a name and asking why is not a refusal, and a name given later ends one', () => {
+  const said = (text: string) => choose(story.answers['colm-5'], text, [], [], ['day5']).flatMap((a) => a.signals)
+  assert.deepEqual(said('I write with Ruta. Why do you want to know, and where do the names go?'), ['toldColm'])
+  assert.deepEqual(said("I'm not telling you. Why do you ask?"), ['shutColm'])
+  assert.deepEqual(said('Why do you want to know?'), [])
+  assert.ok(!daySix('a', 'b', 'b', ['shutColm', 'toldColm']).mails().some((m) => /So I asked Bett/.test(m.body)))
+})
+
 test('Martin answers, for whoever finds out his whole name', () => {
   const { e, p } = dayFive()
   const send = (key: string, to: string, body: string) => { e.act(p, { type: 'sendMail', key: `martin-${key}`, to, subject: 'x', body }); return e.view('1', p).mail.at(-1)!.body }

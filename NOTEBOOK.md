@@ -51,9 +51,6 @@
   notice, because the score was 69 and the line is 70. "I tried to do everything right." Day 3: 3 of 8, fired. He read the sentence game backwards and tried to
   hit the guess ("morning", "cup"). The rule stood on the first page only. **A rule that turns the usual one around has to stand on every page.**
 - He took the wrong answers on day 3 that sound like the game talking. A player who looks for the story picks those, and pays for it. That is the squeeze, but on day 3 it is too early to pay that much.
-- Lights out felt like guessing to him. I replayed the newest save, probably his: at every press there was a room that had to be empty, 5 people startled
-  over three floors anyway. **Solvable isn't enough, the player has to believe it.** Level 1 now promises "You never have to guess", and startling costs 1, not 3.
-  That promise is worth breaking: level 2 leaves it out, and on level 4 it comes back and isn't true.
 - Same model for everybody would make all voices cousins. A random band helps, and a replaced person on another model is the replacement done for real.
 - **Night porter, after Alex's push (2026-12-25).** His falling number is better than my moving person: you see it go. The trick is what it means: the number was right, so somebody had to stop being there.
   **Horror that keeps the rules of the puzzle beats horror that breaks them.** The other porter counts as a person, so he is a sum before he is a scare.
@@ -71,7 +68,6 @@
 - "Nobody" as a sender in the old mails is colder than a mail that says she's gone. The list does it, not the text.
 - The player's own mail as one of two messages: they have to pick it to prove that they are a person. Later, on level 4, it loses.
 - Don't explain why the radio label holds. The Helpdesk says two people were holding it. That is the rule for the ending with the people (everybody leaves the same set unanswered), planted here.
-- The library for the models printed the players' mails to the server log by a second way that its settings don't reach. There is a test for it now. Check again after every update of the package.
 
 - **Fifth stranger (2026-12-26), day 5 only,** started from a prepared save and read the inbox first. Could see the pictures. Understood the radio before the pick, because of Ruta's mail that morning. "Best moment of the day."
   After it they feared for whoever belonged to the next picture (the table for one) and gave up points for nobody. That fear is worth more than the radio. Day 6 can use it.
@@ -124,6 +120,13 @@ bottom, backside or rear, with "basket", with or without a space or a dash. Nobo
 - His idea, and a good one: a mute button that works, except when it matters. Early days: hardly ever. The later, the more often. That is the whole joke, so no line explains it.
 - Idea, not built: it knows how often it was told to be quiet, and mentions it once, late. "You've asked me to be quiet four times. I counted. I was quiet the whole time."
 
+## The map, and real models (2026-12-26)
+- While making the map I noticed a broken promise: the Helpdesk says "until tomorrow" on day 8, and nothing came. **Every "tomorrow" somebody says is an arrow.** Look for them.
+- Seen from above, the story is a straight line with one real branch: who is left. Everything else changes words, not ways. I think that is right for nine days, but day 10 has to pay for it with endings that differ a lot.
+- Writing down what each person knows, day by day, was the best reading of the story so far. Wendy has the quietest story: she takes a day off from 1998, sits next to a dog, and loses the third notice on purpose.
+- The safety net hid its own holes. As long as a script stepped in, nobody saw that a model could never have given out an address.
+- An unanswered mail may be answered the next morning, by whoever has the address then. A mail to Bett on day 3, answered on day 4 by somebody else. I didn't plan that. Keep it.
+
 ## Task ideas
 "Who is speaking" and "Lost property" are in (Alex, 2026-12-25). Details worth keeping:
 - Who is speaking: early, a man ordering a pizza, badly. Later some lines fit neither speaker, and the two
@@ -157,19 +160,10 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - If the cap runs out mid-day, backup lines must not read like a replaced person.
 
 ## Tech notes
-- `@hiper2d/ai-agents` 0.53.0 installs from the sandbox. Wants zod ^3.25 and Node 20+.
-  Server only.
-- Tests: saved histories per state (npc, state, command, history, expected signals). Main
-  suite runs them with saved replies; `test:live` runs the same files on real models and
-  skips providers without a key. Alex or Simona run live.
-- Model calls can be slow and phones drop requests: save the player's mail first, make the
-  call repeatable by id, let the client ask again.
 - The sandbox blocks file watchers and tsx's socket, so the server is plain `node server/main.ts`
   (Node 22.18+ runs TypeScript as is: no enums, imports need the .ts ending). Restart after server edits.
 - `test/play.mjs` plays desktop and phone at once, on localhost and 127.0.0.1 so saves don't mix.
 - A mail is a text file in `content/mails/` (From, Subject, empty line, body). The browser gets a number, not the file name.
-- A signal from a character is `engine.signal(progress, name)`, inside `store.update`. The model call goes before
-  it, outside the update, because updates wait for each other.
 - `SAVE_VERSION` in `server/store.ts`: raise it when the save's shape changes, and add the step to `parseSave`. Mornings
   are saved runs too, so change them as well. Players online keep their saves.
 - Online: `npm run play:built` plays the exact folder Vercel gets, with a fake Upstash. `play` and `play:built` can run

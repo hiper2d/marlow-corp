@@ -48,7 +48,7 @@ may reach a browser. `node content/check.mjs` checks the files.
   `- ?signal text` only if that has happened, `?-signal` only if not. The same with `done_set07` (finished, today or earlier), `ruta_gone`, `gordon_replaced`, `colm_replaced`. Write to the character ("You have one chair").
 - `prompts/` - for the day when a model writes the mails (`server/writer.ts`). `rules.txt` for everybody, one file per person, `-new` for whoever took over the address.
   The game still decides: blocks it finds in `answers/` are notes for the model, a block with a signal has to come across in other words, and
-  all blocks up to that day are the examples of the voice. `= he is waiting; told to wait` at the end of a block's first line are words that the player will need: they have to be in the mail. Addresses in a block always are. So good blocks stay worth writing. `npm run test:live` lets real models answer.
+  about ten blocks of the latest day are the examples of the voice. `= he is waiting; told to wait` at the end of a block's first line are words that the player will need: they have to be in the mail. Addresses in a block always are. So good blocks stay worth writing. `npm run test:live` lets real models answer.
 - `surveys/` - by set: the questions asked after it, and what others wrote about it. No `from` means nobody signed.
 - `trainings/` - slides, then questions. One that is only on the list of finished ones (`course` in the story) needs no questions. A wrong answer gets the `hint` and another try.
 

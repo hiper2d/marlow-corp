@@ -190,8 +190,8 @@ export type Progress = {
 }
 
 const ADDRESS = /[a-z0-9.]+@marlow\.corp/g
-/** How many models are tried in a row, and how long the mail then waits for the next try (milliseconds). The last one is repeated. */
-const TRIES = 3, PAUSES = [60_000, 5 * 60_000, 15 * 60_000]
+/** How many old answers a model sees, how many models are tried in a row, and how long the mail then waits for the next try (milliseconds). The last one is repeated. */
+const EXAMPLES = 10, TRIES = 3, PAUSES = [60_000, 5 * 60_000, 15 * 60_000]
 
 export function createEngine(story: Story, random: () => number = Math.random, clock: () => number = Date.now, /** How long one try of a model may take, in milliseconds. 0: there is no model, and the script answers. */ hold = 0) {
   const stateOf = (run: Run): State => {
@@ -447,14 +447,13 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       const fresh = band.filter((m) => !failed.includes(m)), able = fresh.length ? fresh : band, others = able.filter((m) => !isNew || m !== p.models![person]), left = others.length ? others : able
       p.models[voice] = left[Math.floor(random() * left.length)]
     }
-    // For what the character knows: signals, finished sets, and what became of people.
-    const facts = [...run.signals, ...Object.keys(story.sets).filter((id) => finished(run, id)).map((id) => `done_${id}`), ...Object.keys(story.people).filter((x) => fate(run, x) !== 'here').map((x) => `${x}_${fate(run, x)}`)]
-    const knows = (story.knows?.[voice] ?? []).filter((f) => f.from <= run.day && run.day <= f.to && f.needs.every((n) => n.startsWith('-') ? !facts.includes(n.slice(1)) : facts.includes(n))).map((f) => f.text)
-    const files = voices(run, person).slice(-2)
     // A block that moves the story is no example: a model that likes it would say it when nothing has happened.
-    const known = files.flatMap((f) => story.answers[f]).filter((a) => a.kind !== 'always' && !a.signals.length), all = Object.values(story.answers).flat().filter((a) => w.mail.said.includes(a.id))
+    const known = voices(run, person).slice(-1).flatMap((f) => story.answers[f]).filter((a) => a.kind !== 'always' && !a.signals.length), all = Object.values(story.answers).flat().filter((a) => w.mail.said.includes(a.id))
     // The mail was for somebody else, who didn't get to answer it.
     const now = isNew && sent.day < story.replaced[person] ? [] : all
+    // For what the character knows: signals, finished sets, and what became of people. What this mail sets off hasn't happened yet for them.
+    const facts = [...run.signals.filter((x) => !now.some((a) => a.signals.includes(x))), ...Object.keys(story.sets).filter((id) => finished(run, id)).map((id) => `done_${id}`), ...Object.keys(story.people).filter((x) => fate(run, x) !== 'here').map((x) => `${x}_${fate(run, x)}`)]
+    const knows = (story.knows?.[voice] ?? []).filter((f) => f.from <= run.day && run.day <= f.to && f.needs.every((n) => n.startsWith('-') ? !facts.includes(n.slice(1)) : facts.includes(n))).map((f) => f.text)
     const earlier = run.sent.filter((s) => s.to === sent.to && s.id !== re && Number(s.id.slice(1)) < Number(re.slice(1))).slice(-8)
     // Mails the story sent count as said, too.
     const letters = run.mail.filter((m) => 'text' in m && story.mails[m.text].from === person && !(isNew && (story.replacedWhen?.[person] || m.day! < story.replaced[person]))).slice(-2).map((m) => fill(run, story.mails[(m as { text: string }).text].body))
@@ -465,7 +464,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
         { mine: true, text: /^(re:|\(no subject\)$)/i.test(sent.subject) ? sent.body : `${sent.subject}\n\n${sent.body}` },
       ],
       knows,
-      examples: [...letters, ...known.map((a) => a.body)],
+      // Only for the voice, so a few from all over the list are enough.
+      examples: [...letters, ...known.filter((_, i) => i % Math.ceil(known.length / EXAMPLES) === 0).map((a) => a.body)],
       say: now.filter((a) => a.kind !== 'default' && a.kind !== 'always' && !a.signals.length).map((a) => a.body.replace(SIGNATURE, '')),
       moves: now.filter((a) => a.signals.length > 0).map((a) => a.body.replace(SIGNATURE, '')),
       must: now.flatMap((a) => a.must),

@@ -189,6 +189,7 @@ test('what moves the story has to come across, and words that the player needs h
   assert.match(instructions(texts, five), /has to make the following clear[^]*FINALLY somebody/)
   assert.ok(check('yes well. five\n\nBett', five))
   const ruta = asked(3, 'sandell.r', 'What did you pick?')
+  assert.match(ruta.knows.join(), /would like to ask the player about it/); assert.doesNotMatch(ruta.knows.join(), /You asked the player/, 'she is only asking now')
   assert.match(instructions(texts, ruta), /exactly like this: "he is waiting", "he has been told to wait"/)
   assert.equal(check('There is a man at a bus stop.\n\nRuta', ruta), null)
   assert.ok(check("A man at a bus stop. Is it \u201che is waiting\u201d, or 'He has been told to wait'?\n\nRuta", ruta))
