@@ -41,16 +41,18 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   const [a,b]=await p.eval('[...document.querySelectorAll(".slip b")].map(x=>x.textContent)')
   if(size==='phone') await p.click('.slip button'); else { await p.click('input'); await p.type(a); await p.click('label+label input'); await p.type(b) }
   await p.click('form .primary'); await has('Inbox (2)'); await p.shot(D+n+'2.png')
-  await until('window.box && !box.paused && box.currentTime>0.2'); await p.click('.music'); await has('Music off'); await until('box.paused'); await p.wait(200); await until('box.paused')
-  await p.click('.music'); await has('Music on'); await until('!box.paused'); say('music plays, stops, plays,', await p.eval('Math.round(box.duration)+" seconds"'))
-  await p.click('nav a:nth-child(3)'); await has('set is not finished'); say('blocked', await p.eval('document.querySelector(".page button").disabled'))
+  await until('window.box && !box.paused && box.currentTime>0.2'); await p.click('.music'); await p.click('.volume .row button:first-child'); await has('Music off'); await until('box.paused'); await p.wait(200); await until('box.paused')
+  await p.click('.volume .row button:first-child'); await has('Music 6'); await until('!box.paused'); await p.click('.volume input'); await has('Music 5'); await until('localStorage.getItem("marlow-music")==="5"'); await p.shot(D+n+'-volume.png'); await p.click('.volume .row button:last-child'); await until('!document.querySelector(".volume")'); say('music plays, stops, plays,', await p.eval('Math.round(box.duration)+" seconds"'))
+  await p.click('nav a:nth-child(4)'); await has('set is not finished'); say('blocked', await p.eval('document.querySelector(".page button").disabled'))
   await p.click('nav a:nth-child(1)'); await until('document.querySelector(".list a")'); await p.click('.list a'); await has('Labeling'); await until('!document.body.innerText.includes("Inbox (2)")'); await p.shot(D+n+'3.png')
   const training=async(shots)=>{
-    await p.click('nav a:nth-child(2)'); await has('What you do'); if(shots) await p.shot(D+n+'-slide.png')
+    await p.click('nav a:nth-child(2)'); await has('training to finish'); await p.click('.page .button'); await has('What you do'); if(shots) await p.shot(D+n+'-slide.png')
     for (let i=0;i<5;i++) await p.click('.training .primary')
     await has('Question 1 of 3'); await p.click('.choices button:nth-of-type(1)'); await has('Not quite'); await p.click('.choices button:nth-of-type(2)')
     await has('Question 2 of 3'); await p.click('.choices button:nth-of-type(1)'); await has('good thought'); if(shots) await p.shot(D+n+'-question.png'); await p.click('.choices button:nth-of-type(3)')
-    await has('Question 3 of 3'); await p.click('.choices button:nth-of-type(1)')
+    await has('Question 3 of 3'); await p.click('.choices button:nth-of-type(1)'); await has('finished every training')
+    if(shots) { await p.click('.work a'); await has('What you do'); await p.click('.training .row button:nth-child(2)'); await has('An example'); await p.click('.training .row a'); await has('Read it again'); await p.shot(D+n+'-trainings.png') }
+    await p.click('.page > .button')
   }
   await training(true)
   // The second task is drawn. This plays the lights; the engine's tests play every draw.
@@ -67,7 +69,7 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await p.click('.survey .primary'); await has('set is finished'); await p.shot(D+n+'-feedback.png')
   await p.click('.comment a'); await until('document.querySelector(".to input")?.value==="kowal.b"'); await p.click('textarea'); await p.type('I counted five too.'); await p.click('.write .primary'); await has('Sent mail')
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('FINALLY'); await p.shot(D+n+'-bett.png'); await has('Inbox (2)'); say(await p.eval('document.querySelector("footer").innerText'))
-  await p.click('nav a:nth-child(3)'); await has('unread mail')
+  await p.click('nav a:nth-child(4)'); await has('unread mail')
   await p.click('nav a:nth-child(1)'); await until('document.querySelectorAll(".list a").length===4'); await p.click('.list li:nth-child(2) a'); await has('first set in'); await p.shot(D+n+'5.png')
   // Mail: to somebody known, then to nobody. The draft survives a look at the inbox.
   const field=async(sel,t)=>{await p.click(sel); await p.type(t)}
@@ -81,7 +83,7 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await p.click('a[href="#write"]'); await field('.to input','smith.j@example.com'); await field('textarea','Hello?'); await p.click('.write .primary'); await has('inside the company only')
   await p.eval('document.querySelector(".to input").select()'); await p.type('smith.j'); await p.click('.write .primary'); await has('Sent mail'); await p.click('nav a:nth-child(1)'); await has('Not delivered'); await p.shot(D+n+'-inbox.png')
   await p.click('.list li:first-child a'); await p.click('summary'); await has('X-Kept'); await p.shot(D+n+'-bounce.png')
-  await p.click('nav a:nth-child(3)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 1'); await until('box.paused'); await p.shot(D+n+'6.png')
+  await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 1'); await until('box.paused'); await p.shot(D+n+'6.png')
   // Day 2: the sample came back, two kinds of work, in the order the player likes.
   await p.click('.center .primary'); await has('Inbox (2)'); await p.click('.list li:nth-child(2) a'); await has('burned the bread. My uncle came late and nobody asked him why. There was a chair free next to you.'); await p.shot(D+n+'-day2-sample.png')
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('You came back')
@@ -99,9 +101,9 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await has('Your round is finished'); await p.shot(D+n+'-lights5.png'); await p.click('.lights a'); await has('Finished'); await p.click('.work li:first-child a')
   for (let i=1;i<=10;i++) { await has(`Picture ${i} of 10`); await until('document.querySelector("img.picture")?.naturalWidth>0'); if(i===4) await p.shot(D+n+'-house.png'); await p.click(`.choices button:nth-of-type(${'cadbcadabb'.charCodeAt(i-1)-96})`) }
   await has('Set finished'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`)
-  await p.click('.survey .primary'); await has('upstairs window'); await p.click('nav a:nth-child(3)'); await has('unread mail')
+  await p.click('.survey .primary'); await has('upstairs window'); await p.click('nav a:nth-child(4)'); await has('unread mail')
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('five people and six plates'); await p.shot(D+n+'-ticket.png')
-  await p.click('nav a:nth-child(3)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 2'); await p.shot(D+n+'-day2-end.png'); say('day 2 done')
+  await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 2'); await p.shot(D+n+'-day2-end.png'); say('day 2 done')
   // Day 3: the sentences, the desk that came back, and somebody new.
   await p.click('.center .primary'); await has('Inbox (1)'); await p.click('.list li:first-child a'); await has('Three days'); await p.click('nav a:nth-child(2)'); await has("Today's work"); await p.click('.work li:nth-child(2) a')
   const SENTENCES=JSON.parse(readFileSync(new URL('../content/sets/sentence01.json',import.meta.url),'utf8')).tasks
@@ -114,7 +116,7 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await has('Set finished'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`); await p.click('.survey .primary'); await has('ones that talk to you')
   await p.click('.comment a'); await until('document.querySelector(".to input")?.value==="sandell.r"'); await field('textarea','Yes, me too. The woman at the window.'); await p.click('.write .primary'); await has('Sent mail')
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('only mine'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(2) a'); await has('looking at the button now'); await p.shot(D+n+'-cardigan.png')
-  await p.click('nav a:nth-child(3)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 3'); await p.shot(D+n+'-day3-end.png'); say('day 3 done')
+  await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 3'); await p.shot(D+n+'-day3-end.png'); say('day 3 done')
   // Day 4: somebody writes very nicely. The drawn task may stay open.
   await p.click('.center .primary'); await has('Inbox (2)'); await p.click('.list li:first-child a'); await has('It is only a cardigan'); await p.shot(D+n+'-morning4.png'); await p.click('a[href^="#write/"]'); await field('textarea','What is your parrot called?'); await p.click('.write .primary'); await has('Sent mail')
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('It has a lovely name!'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(3) a'); await has('I had six out of eight')
@@ -124,7 +126,7 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   for (let i=1;i<=8;i++) { await has(`Picture ${i} of 8`); await until('document.querySelector("img.picture")?.naturalWidth>0'); if(i===7||i===8) await p.shot(`${D}${n}-day4-${i}.png`); await p.click(`.choices button:nth-of-type(${'caaaaccc'.charCodeAt(i-1)-96})`) }
   await has('Set finished'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`); await p.click('.survey .primary'); await has('What a wonderful set'); await p.click('nav a:nth-child(1)'); await has('Inbox (2)')
   await p.click('.list li:first-child a'); await has('Please tell me that'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(2) a'); await has('Your probation is over')
-  await p.click('nav a:nth-child(3)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 4'); await has('need your starting slip'); await p.shot(D+n+'-day4-end.png'); say('day 4 done')
+  await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 4'); await has('need your starting slip'); await p.shot(D+n+'-day4-end.png'); say('day 4 done')
   await p.click('.mornings button'); await has('will be lost'); await p.shot(D+n+'7.png'); await p.click('.mornings button'); await has('Inbox (2)')
   await training(); await has('Picture 1 of 10'); say(await p.eval('location.hash+" sideways overflow "+(document.documentElement.scrollWidth-innerWidth)'))
   // No player can be fired on day 1, so write that ending into the save and look at the screen.

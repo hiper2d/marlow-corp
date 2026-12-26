@@ -77,6 +77,9 @@ export type Training = {
   hint: string | null
 }
 
+/** A finished training, to read again. */
+export type Course = { title: string; slides: Training['slides'] }
+
 export type View = {
   employee: string
   day: number
@@ -98,6 +101,8 @@ export type View = {
   /** Today's sets. None can be worked on while there is a training. */
   work: Work[]
   training: Training | null
+  /** Trainings the player has finished. */
+  courses: Course[]
   /** null when the player may clock out, otherwise what the portal says is missing. */
   clockOutBlocked: string | null
 }

@@ -1,21 +1,47 @@
 import { useEffect, useState } from 'react'
 import box from './music/box.mp3'
 
-const KEY = 'marlow-music'
+const KEY = 'marlow-music', LOUDEST = 10, USUAL = 6
 const player = new Audio()
 player.loop = true
 player.preload = 'none'
 
+/** 0 is off. Before there was a volume, the browser remembered "on" or "off". */
+function saved(): number {
+  const text = localStorage.getItem(KEY)
+  if (text === 'off') return 0
+  const n = Number(text ?? NaN)
+  return Number.isInteger(n) && n >= 0 && n <= LOUDEST ? n : USUAL
+}
+
+// An iPhone ignores the volume of an audio element, so the sound goes through Web Audio.
+let audio: { context: AudioContext; gain: GainNode } | null = null
+function setVolume(volume: number) {
+  if (audio) audio.gain.gain.value = (volume / LOUDEST) ** 2 // ears don't hear in straight lines
+}
+function wire() {
+  if (!audio) {
+    const context = new AudioContext(), gain = context.createGain()
+    context.createMediaElementSource(player).connect(gain).connect(context.destination)
+    audio = { context, gain }
+    setVolume(saved())
+  }
+  if (audio.context.state !== 'running') audio.context.resume().catch(() => {})
+}
+
 /** The music box plays during the workday: while this button is on the screen. */
 export function Music() {
-  const [on, setOn] = useState(localStorage.getItem(KEY) !== 'off')
+  const [volume, setLevel] = useState(saved)
+  const [open, setOpen] = useState(false)
+  const on = volume > 0
 
   useEffect(() => {
     if (!on) return
     // A browser may refuse sound until the player touches the page, so every touch tries again.
     const play = () => {
-      // The click that turns it off gets here too.
-      if (document.hidden || !player.paused || localStorage.getItem(KEY) === 'off') return
+      if (document.hidden || saved() === 0) return
+      wire()
+      if (!player.paused) return
       if (!player.src) player.src = box
       player.play().catch(() => {})
     }
@@ -30,6 +56,21 @@ export function Music() {
     }
   }, [on])
 
-  const toggle = () => { localStorage.setItem(KEY, on ? 'off' : 'on'); setOn(!on) }
-  return <button className="music" aria-pressed={on} onClick={toggle}>Music {on ? 'on' : 'off'}</button>
+  const change = (v: number) => { localStorage.setItem(KEY, String(v)); setVolume(v); setLevel(v) }
+  return (
+    <div className="sound">
+      <button className="music" aria-expanded={open} onClick={() => setOpen(!open)}>Music {on ? volume : 'off'}</button>
+      {open && (
+        <div className="panel volume">
+          <label>Music volume
+            <input type="range" min={0} max={LOUDEST} step={1} value={volume} onChange={(e) => change(Number(e.target.value))} />
+          </label>
+          <div className="row">
+            <button onClick={() => change(on ? 0 : USUAL)}>{on ? 'Turn off' : 'Turn on'}</button>
+            <button onClick={() => setOpen(false)}>Close</button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
 }

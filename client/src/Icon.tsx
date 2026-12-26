@@ -21,6 +21,23 @@ kkkkkkkkkkkkkkkk
 .ggggggggggggggg
 ................
 ................`,
+  book: `
+................
+................
+.kkkkkk..kkkkkk.
+kbwwwwwkkwwwwwbk
+kbwwwwwwgwwwwwbk
+kbwgggwwgwgggwbk
+kbwwwwwwgwwwwwbk
+kbwgggwwgwgggwbk
+kbwwwwwwgwwwwwbk
+kbwgggwwgwgggwbk
+kbwwwwwwgwwwwwbk
+kbwwwwwwgwwwwwbk
+kbbbbbbwgwbbbbbk
+.kkkkkkbbbbkkkk.
+.......kkkk.....
+................`,
   picture: `
 ................
 kkkkkkkkkkkkkkkk

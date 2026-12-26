@@ -145,7 +145,7 @@ test('the client is told nothing about later or about the hidden number', () => 
   assert.doesNotMatch(JSON.stringify(view), /LATER/)
   const fresh = engine.view('1', engine.start())
   assert.deepEqual(Object.keys(fresh).sort(),
-    ['addresses', 'clockOutBlocked', 'clockedOut', 'day', 'employee', 'ending', 'goodbye', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'quality', 'sent', 'training', 'work'])
+    ['addresses', 'clockOutBlocked', 'clockedOut', 'courses', 'day', 'employee', 'ending', 'goodbye', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'quality', 'sent', 'training', 'work'])
   assert.deepEqual(Object.keys(fresh.mail[0]).sort(), ['address', 'body', 'from', 'id', 'read', 'subject'])
   const task = fresh.work[0].task!
   assert.ok(task.type === 'picture')
@@ -278,6 +278,7 @@ test('a training comes before the set, and only right answers finish it', () => 
   const p = engine.start(), view = () => engine.view('1', p), train = (number: number, option: string) => engine.act(p, { type: 'train', number, option })
   day(p, right)
   assert.equal(view().work[0].task, null)
+  assert.deepEqual(view().courses, [])
   engine.act(p, { type: 'pick', picture: 'twop0', description: 'b' })
   assert.equal(p.run.picks.some((x) => x.set === 'two'), false)
   train(1, 'a')
@@ -287,6 +288,7 @@ test('a training comes before the set, and only right answers finish it', () => 
   assert.deepEqual([view().training?.number, view().training?.hint], [2, null])
   train(2, 'constructor'); train(2, 'b'); train(3, 'b')
   assert.equal(view().training, null)
+  assert.deepEqual(view().courses.map((c) => [c.title, Object.keys(c)]), [['LATER how', ['title', 'slides']]])
   assert.equal(view().work[0].done, 0)
 })
 

@@ -23,7 +23,7 @@ button, .button {
 }
 button:active:not(:disabled), .button:active { box-shadow: var(--in); }
 button:disabled { color: var(--shade); text-shadow: 1px 1px #fff; cursor: default; }
-button.primary { font-weight: bold; }
+button.primary, .button.primary { font-weight: bold; }
 :focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
 
 input { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 10px; border: 0; border-radius: 0; background: #fff; box-shadow: var(--in); font: inherit; }
@@ -45,7 +45,10 @@ label { display: block; margin-bottom: 12px; }
 .portal footer { grid-area: foot; display: flex; justify-content: space-between; }
 .portal footer .well { background: var(--face); padding: 6px 12px; box-shadow: inset 1px 1px var(--shade), inset -1px -1px var(--light); }
 .music { min-height: 0; padding: 6px 12px; line-height: inherit; }
-.music[aria-pressed=true] { box-shadow: var(--in); }
+.music[aria-expanded=true] { box-shadow: var(--in); }
+.sound { position: relative; display: grid; }
+.volume { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 2; width: 260px; padding: 14px; }
+.volume input { min-height: 44px; padding: 0; background: none; box-shadow: none; accent-color: var(--title); }
 .page { grid-area: page; padding: 20px; overflow-y: auto; }
 nav a { display: flex; align-items: center; gap: 12px; padding: 10px; color: #000; text-decoration: none; }
 nav a[aria-current] { box-shadow: var(--in); background: #dcdcdc; }
@@ -55,6 +58,7 @@ nav a[aria-current] { box-shadow: var(--in); background: #dcdcdc; }
 .list a > span { min-width: 0; }
 .list small { display: block; font-size: 14px; font-weight: normal; color: #505050; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .list a:active small, .list a:focus-visible small { color: #fff; }
+ul.work { margin-bottom: 12px; }
 .none { padding: 12px; }
 .list a.unread { font-weight: bold; }
 .list a:active, .list a:focus-visible { background: var(--title); color: #fff; }
@@ -135,6 +139,7 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
   .portal footer .well, .music { padding: 6px 8px; font-size: 14px; }
   .portal footer .well { display: grid; align-content: center; }
   .music { min-height: 44px; }
+  .volume { top: calc(100% + 4px); bottom: auto; }
   .page { padding: 14px; }
   .list a { grid-template-columns: 1fr; }
   .question { grid-template-columns: 1fr auto; }

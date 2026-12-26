@@ -428,6 +428,12 @@ export function createEngine(story: Story, random: () => number = Math.random) {
     }
   }
 
+  /** Trainings are given in the morning, so every one up to today that isn't open is finished. */
+  function courses(run: Run): View['courses'] {
+    const given = Object.keys(story.days).map(Number).filter((d) => d <= run.day).flatMap((d) => (story.states[story.days[d]].enter ?? []).flatMap((e) => 'train' in e ? [e.train] : []))
+    return given.filter((id) => id !== run.training?.id).map((id) => ({ title: story.trainings[id].title, slides: story.trainings[id].slides }))
+  }
+
   /** Where people sit stays on the server, except where the player has been. */
   function floor(run: Run, f: FloorText): Floor {
     const { id, name } = f, { off, busy, map } = floorOf(run, f), dark = darkRooms(map, off), rooms = [...map.join('')]
@@ -485,6 +491,7 @@ export function createEngine(story: Story, random: () => number = Math.random) {
       addresses: run.addresses,
       mailsLeft: MAIL_LIMITS.perDay - sentToday(run).length,
       training: training(run),
+      courses: courses(run),
       work: work(run),
     }
   }

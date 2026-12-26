@@ -8,7 +8,7 @@ import { Call } from './Call.tsx'
 import { Person } from './Person.tsx'
 import { Sentence } from './Sentence.tsx'
 import { Feedback, Survey } from './Survey.tsx'
-import { TrainingPage } from './Training.tsx'
+import { Trainings, TrainingPage } from './Training.tsx'
 import { Sent, SentPage, Write } from './Write.tsx'
 
 /** The page lives in the address (#inbox, #inbox/m1), so the phone's back button works. */
@@ -122,10 +122,11 @@ function Portal({ view, error, act }: PageProps) {
   const unread = view.mail.filter((m) => !m.read).length
   const open = page === 'inbox' ? view.mail.find((m) => m.id === id) : undefined
   const sent = page === 'sent' ? view.sent.find((m) => m.id === id) : undefined
-  const current = ['labeling', 'clock-out'].includes(page) ? page : 'inbox'
+  const current = ['labeling', 'training', 'clock-out'].includes(page) ? page : 'inbox'
   const items: { to: string; icon: IconName; label: string; badge?: number }[] = [
     { to: 'inbox', icon: 'mail', label: 'Inbox', badge: unread },
     { to: 'labeling', icon: 'picture', label: 'Labeling' },
+    { to: 'training', icon: 'book', label: 'Training', badge: view.training ? 1 : 0 },
     { to: 'clock-out', icon: 'door', label: 'Clock out' },
   ]
   return (
@@ -141,7 +142,8 @@ function Portal({ view, error, act }: PageProps) {
       </nav>
       <main className="panel page">
         {error && <p className="error" role="alert">{error}</p>}
-        {current === 'labeling' ? <Labeling view={view} act={act} number={id} /> : current === 'clock-out' ? <ClockOut view={view} act={act} />
+        {current === 'labeling' ? <Labeling view={view} act={act} number={id} /> : current === 'training' ? (view.training && !id ? <TrainingPage training={view.training} act={act} /> : <Trainings key={id} view={view} number={id} />)
+          : current === 'clock-out' ? <ClockOut view={view} act={act} />
           : page === 'write' ? <Write key={id} view={view} act={act} to={id} answer={view.mail.find((m) => m.id === id)} />
             : sent ? <SentPage mail={sent} /> : page === 'sent' ? <Sent mail={view.sent} />
               : open ? <MailPage key={open.id} mail={open} act={act} /> : <Inbox mail={view.mail} />}
@@ -191,7 +193,15 @@ function MailPage({ mail, act }: { mail: Mail; act: PageProps['act'] }) {
 }
 
 function Labeling({ view, act, number }: Pick<PageProps, 'view' | 'act'> & { number?: string }) {
-  if (view.training) return <TrainingPage training={view.training} act={act} />
+  if (view.training) {
+    return (
+      <>
+        <h2>Labeling</h2>
+        <p>You have a training to finish before you can label: <b>{view.training.title}</b>.</p>
+        <a className="button primary" href="#training">Go to training</a>
+      </>
+    )
+  }
   const more = view.work.length > 1
   const work = more ? view.work.find((w) => String(w.number) === number) : view.work[0]
   if (!work) return <WorkList work={view.work} />

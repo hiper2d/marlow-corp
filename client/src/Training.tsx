@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Training } from '../../shared/types.ts'
+import type { Training, View } from '../../shared/types.ts'
 import type { PageProps } from './App.tsx'
 
 /** Slides, then questions. Which question is next comes from the server; the slides can be read again. */
@@ -33,5 +33,37 @@ export function TrainingPage({ training: t, act }: { training: Training; act: Pa
       <p className="hint" role="status">{t.hint}</p>
       <button onClick={() => setSlide(0)}>Read the slides again</button>
     </div>
+  )
+}
+
+/** What is finished, and its slides to read again. No questions: those are only asked once. */
+export function Trainings({ view, number }: { view: View; number?: string }) {
+  const [slide, setSlide] = useState(0)
+  const course = view.courses[Number(number) - 1], now = course?.slides[slide]
+  if (now) {
+    return (
+      <div className="training">
+        <h2>Training: {course.title}</h2>
+        <div className="well slide"><h3>{now.title}</h3><p>{now.text}</p></div>
+        <div className="row">
+          <button disabled={slide === 0} onClick={() => setSlide(slide - 1)}>Back</button>
+          <button disabled={slide === course.slides.length - 1} onClick={() => setSlide(slide + 1)}>Next</button>
+          <span>{slide + 1} of {course.slides.length}</span>
+          <a className="button" href="#training">Close</a>
+        </div>
+      </div>
+    )
+  }
+  return (
+    <>
+      <h2>Training</h2>
+      <p>{view.training ? 'One training is waiting for you.' : 'You have finished every training there is today.'}</p>
+      {view.training && <p><a className="button primary" href="#training">Go to training</a></p>}
+      <ul className="well list work">
+        {view.courses.map((c, i) => <li key={i}><a href={`#training/${i + 1}`}><span>{c.title}</span><span>Finished. Read it again</span></a></li>)}
+        {view.courses.length === 0 && <li className="none">Nothing finished yet.</li>}
+      </ul>
+      {!view.training && <a className="button" href="#labeling">Go to labeling</a>}
+    </>
   )
 }
