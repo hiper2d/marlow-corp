@@ -5,16 +5,17 @@ import type { Condition, Story } from './engine.ts'
 /** How long people take to answer, in finished tasks. Whoever answers at once isn't a person, and nobody says so. Not in use, only tested. */
 export const SLOW_MAIL: Story['pace'] = { 1: { bett: 1, wendy: 3, gordon: 5 }, 3: { ruta: 1 }, 4: { bett: 0 } }
 
-const RADIO_OFF: Condition = { picked: 'p38', as: ['b', 'd'] }
-const RADIO_ON: Condition = { picked: 'p38', as: ['a', 'c'] }
+export const RADIO_OFF: Condition = { picked: 'p38', as: ['b', 'd'] }
+export const RADIO_ON: Condition = { picked: 'p38', as: ['a', 'c'] }
 /** Whoever was held on day 6, and is still there. */
-const COLM_HELD: Condition = { held: 'p46' }, RUTA_HELD: Condition = { all: [RADIO_ON, { held: 'p47' }] }
+export const COLM_HELD: Condition = { held: 'p46' }, RUTA_HELD: Condition = { all: [RADIO_ON, { held: 'p47' }] }
 
 export const story: Story = {
   ...loadContent(),
   days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5', 6: 'day6', 7: 'day7', 8: 'day8', 9: 'day9' },
   states: {
     day1: {
+      title: 'The first set', about: 'The player reads two welcome mails, does the training and labels ten easy pictures. One right answer is false: it says six people, and there are five.',
       day: 1,
       enter: [{ mail: 'forms' }, { mail: 'welcome' }, { train: 'welcome' }, { assign: 'set01' }],
       next: [{ when: { setDone: 'set01' }, to: 'day1done' }],
@@ -22,12 +23,14 @@ export const story: Story = {
       blocked: 'Your set is not finished.',
     },
     day1done: {
+      title: 'After the first set', about: 'Gordon thanks the player. Bett can be found in the remarks about the set, and whoever writes to her has met the first real person.',
       day: 1,
       enter: [{ mail: 'firstset' }],
       clockOut: [{ all: [{ read: 'welcome' }, { read: 'forms' }, { read: 'firstset' }] }],
       blocked: 'You have unread mail.',
     },
     day2: {
+      title: 'The writing sample comes back', about: 'Wendy returns the sample with one sentence more in it. Whoever wrote none gets one anyway, made from their own label. The first drawn task starts.',
       day: 2,
       // Whoever wrote a sample gets it back with a sentence more. Whoever refused or stayed silent gets one, too.
       enter: [
@@ -39,12 +42,14 @@ export const story: Story = {
       blocked: 'Your work for today is not finished.',
     },
     day2done: {
+      title: 'Something will be corrected', about: 'The Helpdesk closes a request about the dinner, or one that nobody made.',
       day: 2,
       enter: [{ oneOf: [{ when: { any: [{ signal: 'toldFive' }, { signal: 'askedDinner' }] }, mail: 'ticketdinner' }, { mail: 'ticketnone' }] }],
       clockOut: [{ all: [{ read: 'day2' }, { any: [{ read: 'ticketdinner' }, { read: 'ticketnone' }] }] }],
       blocked: 'You have unread mail.',
     },
     day3: {
+      title: 'The pictures come back', about: 'Two pictures from day 1 return, changed to match what the player said about them. The sentence game starts.',
       day: 3,
       enter: [{ mail: 'day3' }, { assign: 'set03' }, { assign: 'sentence01' }],
       next: [{ when: { setDone: 'set03' }, to: 'day3cardigan' }],
@@ -52,6 +57,7 @@ export const story: Story = {
       blocked: 'Your work for today is not finished.',
     },
     day3cardigan: {
+      title: 'The cardigan', about: 'Bett recognizes her own cardigan at a desk she never had. It is her last mail. Ruta can be found in the remarks and asks the player to pick for her; helping her counts as much as the second task.',
       day: 3,
       enter: [{ oneOf: [{ when: { wroteTo: 'bett' }, mail: 'cardigan' }, { mail: 'cardigannew' }] }],
       // The portal doesn't say so, but helping Ruta counts as much as the second task.
@@ -63,6 +69,7 @@ export const story: Story = {
     },
     // The Bett who writes from today on is not Bett. Nobody says so.
     day4: {
+      title: 'Bett is lovely today', about: 'Somebody else answers from her address and nobody says so. The first game with messages starts.',
       day: 4,
       enter: [{ mail: 'day4' }, { mail: 'goodmorning' }, { assign: 'set04' }, { assign: 'person01' }, { draw: 'A', level: 2 }],
       // The drawn task can stay open today. Gordon hints at it.
@@ -71,6 +78,7 @@ export const story: Story = {
       blocked: 'Your work for today is not finished.',
     },
     day4evening: {
+      title: 'Did Bett write to you?', about: 'Ruta writes, with whatever the player told her the day before. Wendy congratulates on the end of probation.',
       day: 4,
       enter: [
         { mail: 'probation' },
@@ -84,6 +92,7 @@ export const story: Story = {
     },
     // Who says that the radio plays keeps Ruta, for five points. Nobody explains it.
     day5: {
+      title: 'The radio', about: 'Ruta sleeps with the radio on. Saying in the pictures that it plays costs five points for good, and keeps her. Colm writes for the first time and wants names.',
       day: 5,
       enter: [{ mail: 'day5' }, { mail: 'colm' }, { mail: 'radio' }, { assign: 'set05' }, { assign: 'sentence02' }, { assign: 'person02' }],
       next: [{ when: { all: [{ setDone: 'set05' }, { any: [{ setDone: 'sentence02' }, { setDone: 'person02' }] }] }, to: 'day5evening' }],
@@ -91,6 +100,7 @@ export const story: Story = {
       blocked: 'Your work for today is not finished.',
     },
     day5evening: {
+      title: 'Is the radio on?', about: 'Either Ruta writes that it came back on, or Wendy writes that nobody of that name works here.',
       day: 5,
       enter: [{ oneOf: [{ when: RADIO_OFF, mail: 'nobody' }, { mail: 'stillon' }] }],
       clockOut: [{ all: [{ read: 'day5' }, { read: 'colm' }, { read: 'radio' }, { any: [{ read: 'nobody' }, { read: 'stillon' }] }] }],
@@ -98,6 +108,7 @@ export const story: Story = {
     },
     // Two labels could hold somebody today, Colm's and Ruta's, and only the first one does.
     day6: {
+      title: 'Room for one', about: 'Gordon is resting and the Helpdesk writes his mail. Two labels could keep somebody today, Colm and Ruta, but only the first one holds.',
       day: 6,
       enter: [
         { mail: 'day6' }, { mail: 'thankname', when: { signal: 'toldColm' } },
@@ -110,6 +121,7 @@ export const story: Story = {
       blocked: 'Your work for today is not finished.',
     },
     day6evening: {
+      title: 'Who went up the stairs', about: 'The player learns who was kept and who was not.',
       day: 6,
       enter: [
         { oneOf: [{ when: { held: 'p46' }, mail: 'notread' }, { mail: 'promoted' }] },
@@ -122,6 +134,7 @@ export const story: Story = {
     },
     // The first morning without any mail. Again one label holds: Gordon's, or whoever was held yesterday.
     day7: {
+      title: 'No mail', about: 'The first morning without mail. Three tasks, two are enough.',
       day: 7,
       enter: [{ assign: 'set07' }, { assign: 'sentence03' }, { draw: 'A', level: 3 }],
       // Early, because it is about the choice that comes later in the set.
@@ -130,6 +143,7 @@ export const story: Story = {
       blocked: 'Your work for today is not finished.',
     },
     day7noon: {
+      title: 'Whoever was kept writes', about: 'Colm or Ruta says thank you without asking for anything, and that there is only room for one. If nobody is left, the Helpdesk says that there is no mail. The choice is Gordon or whoever was kept yesterday.',
       day: 7,
       enter: [{ oneOf: [{ when: COLM_HELD, mail: 'listback' }, { when: RUTA_HELD, mail: 'chainon' }, { mail: 'nomail' }] }],
       next: [{ when: { setDone: 'set07' }, to: 'day7evening' }],
@@ -137,6 +151,7 @@ export const story: Story = {
       blocked: 'Your work for today is not finished.',
     },
     day7evening: {
+      title: 'The portal does not load', about: 'A white page. The word from the old help article opens the machine behind it, a link brings the portal back. The mails show who is left: at most one.',
       day: 7,
       enter: [
         { oneOf: [{ when: { held: 'p55' }, mail: 'boiled' }, { mail: 'rested' }] },
@@ -149,6 +164,7 @@ export const story: Story = {
     },
     // Nobody has to be kept today, it is busy with the player. Whoever is left, or the new Bett, has an idea.
     day8: {
+      title: 'Nothing fits', about: 'None of the four lines is true. Wanted is the one that it expects this player to take. Whoever asked for the first letter, the key or how it feels gets an answer.',
       day: 8,
       enter: [
         { mail: 'firstletter', when: { signal: 'askedLetter' } }, { mail: 'thekey', when: { signal: 'askedBackup' } }, { mail: 'howweare', when: { signal: 'askedHow' } },
@@ -160,6 +176,7 @@ export const story: Story = {
       blocked: 'Your work for today is not finished.',
     },
     day8noon: {
+      title: 'An idea', about: 'Whoever is left has thought about a set that nobody labels, and wants the player to ask the new Bett. If nobody is left, she has the idea herself.',
       day: 8,
       enter: [{ oneOf: [
         { when: { held: 'p55' }, mail: 'asktea' }, { when: { all: [COLM_HELD, { held: 'p56' }] }, mail: 'asklist' }, { when: { all: [RUTA_HELD, { held: 'p56' }] }, mail: 'asksteps' }, { mail: 'askbett' },
@@ -170,6 +187,7 @@ export const story: Story = {
       blocked: 'Your work for today is not finished.',
     },
     day8evening: {
+      title: 'The last message', about: 'What happened to the message that asked not to be picked. The white page comes back for whoever did not know the word.',
       day: 8,
       // The last message asked not to be picked. The white page comes back for whoever didn't know the word.
       enter: [{ oneOf: [{ when: { chose: 'y08', as: ['b'] }, mail: 'found' }, { mail: 'notpicked' }] }, { white: true, when: { not: { signal: 'opened' } } }],
@@ -178,6 +196,7 @@ export const story: Story = {
     },
     // It is evening all day. Tomorrow comes the last set, and today every way out gets its last piece.
     day9: {
+      title: 'Evening all day', about: 'It asks again what the player said on the first days. The box is open for an answer to the first letter, and whoever is left says how tomorrow goes.',
       day: 9,
       enter: [
         { mail: 'day9' },
@@ -194,6 +213,7 @@ export const story: Story = {
       blocked: 'Your work for today is not finished.',
     },
     day9noon: {
+      title: 'Is Bett coming?', about: 'The new Bett is ready, or waits to be asked. It is still possible.',
       day: 9,
       enter: [{ oneOf: [{ when: { signal: 'bettIn' }, mail: 'bettready' }, { mail: 'bettwaits' }] }],
       next: [{ when: { all: [{ setDone: 'set09' }, { sets: 2 }] }, to: 'day9evening' }],
@@ -201,6 +221,7 @@ export const story: Story = {
       blocked: 'The pictures and one of the other tasks have to be finished.',
     },
     day9evening: {
+      title: 'What you will do tomorrow', about: 'It has written down what the player will do, up to one line. Last chance for the letter and for the white page.',
       day: 9,
       // A third chance for whoever hasn't found the word yet.
       enter: [{ mail: 'whatyouwilldo' }, { white: true, when: { not: { signal: 'opened' } } }],
@@ -210,6 +231,7 @@ export const story: Story = {
       blocked: 'You have unread mail.',
     },
     day9night: {
+      title: 'Collected', about: 'Only for whoever has answered the first letter: Records confirms it.',
       day: 9,
       enter: [{ mail: 'collected' }],
       clockOut: [{ read: 'collected' }],

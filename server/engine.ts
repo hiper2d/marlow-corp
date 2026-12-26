@@ -40,6 +40,9 @@ export type Ending = 'fired' | 'promoted' | 'stopped'
 
 export type State = {
   day: number
+  /** For docs/states.html only: a name, and what this state means to the player. */
+  title?: string
+  about?: string
   enter?: Effect[]
   /** The first one whose condition holds is taken. */
   next?: { when: Condition; to: string }[]
@@ -849,11 +852,14 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     }
   }
 
-  return { start, act, ask, answered, signal, view, moments }
+  /** Whether a person is still who they were. For the map of the states. */
+  const fate = (run: Run, person: string): 'here' | 'gone' | 'replaced' => isGone(run, person) ? 'gone' : isReplaced(run, person) ? 'replaced' : 'here'
+
+  return { start, act, ask, answered, signal, view, moments, fate, isHeld }
 }
 export type Engine = ReturnType<typeof createEngine>
 
-const TITLES: Record<TaskType, string> = { picture: 'Pictures', lights: 'Lights out', sentence: 'Finish the sentence', person: 'Sounds like a person', lost: 'Lost property', speaking: 'Who is speaking?' }
+export const TITLES: Record<TaskType, string> = { picture: 'Pictures', lights: 'Lights out', sentence: 'Finish the sentence', person: 'Sounds like a person', lost: 'Lost property', speaking: 'Who is speaking?' }
 
 /** One of the floors written for this place, maybe mirrored. */
 export function layout(f: FloorText, seed: number): FloorMap {

@@ -2,7 +2,7 @@
 // "P" somebody is working there, "." empty, "o" empty and dark from the start.
 export type FloorMap = string[]
 
-export const isBusy = (map: FloorMap, room: number) => map.join('')[room] === 'P'
+export const isBusy = (map: FloorMap, room: number) => map[Math.floor(room / map[0].length)]?.[room % map[0].length] === 'P'
 
 /** The up to eight rooms around one. */
 export function around(map: FloorMap, room: number): number[] {

@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marlow Corp: the states of the game</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;color:#1d2526;background:#f4f5f3}main{max-width:1270px;margin:auto;padding:24px 16px 80px}
+h1{margin:0;font-size:26px}h2{font-size:21px;margin:0 0 6px}h3{font-size:15px;margin:20px 0 6px}.warn{background:#fff3c9;border:1px solid #d8bd5c;padding:8px 12px;border-radius:4px;max-width:820px}
+.wide{overflow-x:auto;background:#fff;border:1px solid #cdd3d1;border-radius:6px;padding:12px;margin:10px 0 26px}svg{display:block;font:12px system-ui,sans-serif}svg text{fill:#1d2526}
+.state rect,.node{fill:#e9f2f1;stroke:#5f8f8c}.state,.day{cursor:pointer}.state:hover rect,.state:focus rect{fill:#cfe5e2}.state.on rect{fill:#0b6e69;stroke:#0b6e69}svg .state.on text{fill:#fff}
+.head{fill:#1d2526}svg .day .headtext{fill:#fff}.day.on .head{fill:#0b6e69}.headtext{font-weight:600;font-size:13px}.arrow{fill:none;stroke:#5d6968;stroke-width:1.3;marker-end:url(#tip)}#tip path{fill:#5d6968}.night{stroke-dasharray:4 3}.none{stroke-dasharray:2 3}
+.review{fill:#e4e6ee;stroke:#8a90ab}.end rect{fill:#f7dfda;stroke:#b56a5b}.end.open rect{fill:#fff;stroke-dasharray:4 3;stroke:#8a9391}svg .gone{fill:#a2503f;text-decoration:line-through}svg .replaced{fill:#8a5a00;font-style:italic}.edge{font-size:11.5px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}.dayview,article{background:#fff;border:1px solid #cdd3d1;border-radius:6px;padding:16px 18px}
+button{font:inherit;color:#0b5f5b;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;text-align:left}:focus-visible{outline:2px solid #0b6e69;outline-offset:2px}h2:focus{outline:0}
+.big{display:block;width:100%;text-decoration:none;color:inherit;background:#e9f2f1;border:1px solid #5f8f8c;border-radius:4px;padding:10px 12px}.big.on{box-shadow:inset 5px 0 #0b6e69}.big b,.big span{display:block}.then,.home{margin:0;padding:8px 0 8px 22px;font-size:14px}.then:before{content:"\2193  "}.home{color:#59605f}.home:before{content:"\263e  "}
+details{border:1px solid #d5dad8;border-radius:4px;margin:5px 0;padding:6px 10px}summary{cursor:pointer}.when{display:block;color:#59605f;font-size:13.5px}pre{white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif;margin:8px 0 2px}.oneof{border-left:3px solid #5f8f8c;padding-left:10px;margin:8px 0}.oneof p,.task{margin:6px 0}.where{margin:0;color:#59605f;font-size:13px}
+ul{padding-left:20px;margin:6px 0}.cards li{margin-bottom:9px}.uses{color:#59605f}.all{columns:2 420px;padding-left:20px}.all li{break-inside:avoid;margin-bottom:12px}
+@media(max-width:860px){.split{display:block}article{margin-top:14px}}</style></head><body><main>
+<h1>The states of the game</h1>
+<p class="warn"><b>Spoilers.</b> This page shows the whole story: every day, every mail, every ending.</p>
+<p>Made from the game's own files with <code>npm run docs</code>. 38 games were played to make sure that everything on it can happen.</p>
+<h2>The whole game</h2><p>Click a day or a state to see what happens in it. Dashed lines are nights.</p>
+<div class="wide"><svg viewBox="0 0 1211 486" width="1211" height="486" role="img" aria-label="The whole game"><defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs><g class="day" data-day="1" tabindex="0" role="button"><rect class="head" x="6" y="4" width="114" height="28" rx="4"/><text class="headtext" x="63" y="23" text-anchor="middle"><tspan x="63" dy="0">Day 1</tspan></text></g><g class="state" data-state="day1" tabindex="0" role="button"><title>The player reads two welcome mails, does the training and labels ten easy pictures. One right answer is false: it says six people, and there are five.</title><rect x="6" y="44" width="114" height="50" rx="4"/><text class="" x="63" y="73" text-anchor="middle"><tspan x="63" dy="0">The first set</tspan></text></g><g class="state" data-state="day1done" tabindex="0" role="button"><title>Gordon thanks the player. Bett can be found in the remarks about the set, and whoever writes to her has met the first real person.</title><rect x="6" y="120" width="114" height="50" rx="4"/><text class="" x="63" y="142" text-anchor="middle"><tspan x="63" dy="0">After the first</tspan><tspan x="63" dy="14">set</tspan></text></g><path class="arrow" d="M63 94V117"/><path class="arrow night" d="M63 170V359"/><path class="arrow night" d="M131 362V69H138"/><g class="day" data-day="2" tabindex="0" role="button"><rect class="head" x="141" y="4" width="114" height="28" rx="4"/><text class="headtext" x="198" y="23" text-anchor="middle"><tspan x="198" dy="0">Day 2</tspan></text></g><g class="state" data-state="day2" tabindex="0" role="button"><title>Wendy returns the sample with one sentence more in it. Whoever wrote none gets one anyway, made from their own label. The first drawn task starts.</title><rect x="141" y="44" width="114" height="50" rx="4"/><text class="" x="198" y="66" text-anchor="middle"><tspan x="198" dy="0">The writing sample</tspan><tspan x="198" dy="14">comes back</tspan></text></g><g class="state" data-state="day2done" tabindex="0" role="button"><title>The Helpdesk closes a request about the dinner, or one that nobody made.</title><rect x="141" y="120" width="114" height="50" rx="4"/><text class="" x="198" y="142" text-anchor="middle"><tspan x="198" dy="0">Something will be</tspan><tspan x="198" dy="14">corrected</tspan></text></g><path class="arrow" d="M198 94V117"/><path class="arrow night" d="M198 170V359"/><path class="arrow night" d="M266 362V69H273"/><g class="day" data-day="3" tabindex="0" role="button"><rect class="head" x="276" y="4" width="114" height="28" rx="4"/><text class="headtext" x="333" y="23" text-anchor="middle"><tspan x="333" dy="0">Day 3</tspan></text></g><g class="state" data-state="day3" tabindex="0" role="button"><title>Two pictures from day 1 return, changed to match what the player said about them. The sentence game starts.</title><rect x="276" y="44" width="114" height="50" rx="4"/><text class="" x="333" y="66" text-anchor="middle"><tspan x="333" dy="0">The pictures come</tspan><tspan x="333" dy="14">back</tspan></text></g><g class="state" data-state="day3cardigan" tabindex="0" role="button"><title>Bett recognizes her own cardigan at a desk she never had. It is her last mail. Ruta can be found in the remarks and asks the player to pick for her; helping her counts as much as the second task.</title><rect x="276" y="120" width="114" height="50" rx="4"/><text class="" x="333" y="149" text-anchor="middle"><tspan x="333" dy="0">The cardigan</tspan></text></g><path class="arrow" d="M333 94V117"/><path class="arrow night" d="M333 170V359"/><path class="arrow night" d="M401 362V69H408"/><g class="day" data-day="4" tabindex="0" role="button"><rect class="head" x="411" y="4" width="114" height="28" rx="4"/><text class="headtext" x="468" y="23" text-anchor="middle"><tspan x="468" dy="0">Day 4</tspan></text></g><g class="state" data-state="day4" tabindex="0" role="button"><title>Somebody else answers from her address and nobody says so. The first game with messages starts.</title><rect x="411" y="44" width="114" height="50" rx="4"/><text class="" x="468" y="66" text-anchor="middle"><tspan x="468" dy="0">Bett is lovely</tspan><tspan x="468" dy="14">today</tspan></text></g><g class="state" data-state="day4evening" tabindex="0" role="button"><title>Ruta writes, with whatever the player told her the day before. Wendy congratulates on the end of probation.</title><rect x="411" y="120" width="114" height="50" rx="4"/><text class="" x="468" y="142" text-anchor="middle"><tspan x="468" dy="0">Did Bett write to</tspan><tspan x="468" dy="14">you?</tspan></text></g><path class="arrow" d="M468 94V117"/><path class="arrow night" d="M468 170V359"/><path class="arrow night" d="M536 362V69H543"/><g class="day" data-day="5" tabindex="0" role="button"><rect class="head" x="546" y="4" width="114" height="28" rx="4"/><text class="headtext" x="603" y="23" text-anchor="middle"><tspan x="603" dy="0">Day 5</tspan></text></g><g class="state" data-state="day5" tabindex="0" role="button"><title>Ruta sleeps with the radio on. Saying in the pictures that it plays costs five points for good, and keeps her. Colm writes for the first time and wants names.</title><rect x="546" y="44" width="114" height="50" rx="4"/><text class="" x="603" y="73" text-anchor="middle"><tspan x="603" dy="0">The radio</tspan></text></g><g class="state" data-state="day5evening" tabindex="0" role="button"><title>Either Ruta writes that it came back on, or Wendy writes that nobody of that name works here.</title><rect x="546" y="120" width="114" height="50" rx="4"/><text class="" x="603" y="149" text-anchor="middle"><tspan x="603" dy="0">Is the radio on?</tspan></text></g><path class="arrow" d="M603 94V117"/><path class="arrow night" d="M603 170V359"/><path class="arrow night" d="M671 362V69H678"/><g class="day" data-day="6" tabindex="0" role="button"><rect class="head" x="681" y="4" width="114" height="28" rx="4"/><text class="headtext" x="738" y="23" text-anchor="middle"><tspan x="738" dy="0">Day 6</tspan></text></g><g class="state" data-state="day6" tabindex="0" role="button"><title>Gordon is resting and the Helpdesk writes his mail. Two labels could keep somebody today, Colm and Ruta, but only the first one holds.</title><rect x="681" y="44" width="114" height="50" rx="4"/><text class="" x="738" y="73" text-anchor="middle"><tspan x="738" dy="0">Room for one</tspan></text></g><g class="state" data-state="day6evening" tabindex="0" role="button"><title>The player learns who was kept and who was not.</title><rect x="681" y="120" width="114" height="50" rx="4"/><text class="" x="738" y="142" text-anchor="middle"><tspan x="738" dy="0">Who went up the</tspan><tspan x="738" dy="14">stairs</tspan></text></g><path class="arrow" d="M738 94V117"/><path class="arrow night" d="M738 170V359"/><path class="arrow night" d="M806 362V69H813"/><g class="day" data-day="7" tabindex="0" role="button"><rect class="head" x="816" y="4" width="114" height="28" rx="4"/><text class="headtext" x="873" y="23" text-anchor="middle"><tspan x="873" dy="0">Day 7</tspan></text></g><g class="state" data-state="day7" tabindex="0" role="button"><title>The first morning without mail. Three tasks, two are enough.</title><rect x="816" y="44" width="114" height="50" rx="4"/><text class="" x="873" y="73" text-anchor="middle"><tspan x="873" dy="0">No mail</tspan></text></g><g class="state" data-state="day7noon" tabindex="0" role="button"><title>Colm or Ruta says thank you without asking for anything, and that there is only room for one. If nobody is left, the Helpdesk says that there is no mail. The choice is Gordon or whoever was kept yesterday.</title><rect x="816" y="120" width="114" height="50" rx="4"/><text class="" x="873" y="142" text-anchor="middle"><tspan x="873" dy="0">Whoever was kept</tspan><tspan x="873" dy="14">writes</tspan></text></g><path class="arrow" d="M873 94V117"/><g class="state" data-state="day7evening" tabindex="0" role="button"><title>A white page. The word from the old help article opens the machine behind it, a link brings the portal back. The mails show who is left: at most one.</title><rect x="816" y="196" width="114" height="50" rx="4"/><text class="" x="873" y="218" text-anchor="middle"><tspan x="873" dy="0">The portal does</tspan><tspan x="873" dy="14">not load</tspan></text></g><path class="arrow" d="M873 170V193"/><path class="arrow night" d="M873 246V359"/><path class="arrow night" d="M941 362V69H948"/><g class="day" data-day="8" tabindex="0" role="button"><rect class="head" x="951" y="4" width="114" height="28" rx="4"/><text class="headtext" x="1008" y="23" text-anchor="middle"><tspan x="1008" dy="0">Day 8</tspan></text></g><g class="state" data-state="day8" tabindex="0" role="button"><title>None of the four lines is true. Wanted is the one that it expects this player to take. Whoever asked for the first letter, the key or how it feels gets an answer.</title><rect x="951" y="44" width="114" height="50" rx="4"/><text class="" x="1008" y="73" text-anchor="middle"><tspan x="1008" dy="0">Nothing fits</tspan></text></g><g class="state" data-state="day8noon" tabindex="0" role="button"><title>Whoever is left has thought about a set that nobody labels, and wants the player to ask the new Bett. If nobody is left, she has the idea herself.</title><rect x="951" y="120" width="114" height="50" rx="4"/><text class="" x="1008" y="149" text-anchor="middle"><tspan x="1008" dy="0">An idea</tspan></text></g><path class="arrow" d="M1008 94V117"/><g class="state" data-state="day8evening" tabindex="0" role="button"><title>What happened to the message that asked not to be picked. The white page comes back for whoever did not know the word.</title><rect x="951" y="196" width="114" height="50" rx="4"/><text class="" x="1008" y="225" text-anchor="middle"><tspan x="1008" dy="0">The last message</tspan></text></g><path class="arrow" d="M1008 170V193"/><path class="arrow night" d="M1008 246V359"/><path class="arrow night" d="M1076 362V69H1083"/><g class="day" data-day="9" tabindex="0" role="button"><rect class="head" x="1086" y="4" width="114" height="28" rx="4"/><text class="headtext" x="1143" y="23" text-anchor="middle"><tspan x="1143" dy="0">Day 9</tspan></text></g><g class="state" data-state="day9" tabindex="0" role="button"><title>It asks again what the player said on the first days. The box is open for an answer to the first letter, and whoever is left says how tomorrow goes.</title><rect x="1086" y="44" width="114" height="50" rx="4"/><text class="" x="1143" y="73" text-anchor="middle"><tspan x="1143" dy="0">Evening all day</tspan></text></g><g class="state" data-state="day9noon" tabindex="0" role="button"><title>The new Bett is ready, or waits to be asked. It is still possible.</title><rect x="1086" y="120" width="114" height="50" rx="4"/><text class="" x="1143" y="149" text-anchor="middle"><tspan x="1143" dy="0">Is Bett coming?</tspan></text></g><path class="arrow" d="M1143 94V117"/><g class="state" data-state="day9evening" tabindex="0" role="button"><title>It has written down what the player will do, up to one line. Last chance for the letter and for the white page.</title><rect x="1086" y="196" width="114" height="50" rx="4"/><text class="" x="1143" y="218" text-anchor="middle"><tspan x="1143" dy="0">What you will do</tspan><tspan x="1143" dy="14">tomorrow</tspan></text></g><path class="arrow" d="M1143 170V193"/><g class="state" data-state="day9night" tabindex="0" role="button"><title>Only for whoever has answered the first letter: Records confirms it.</title><rect x="1086" y="272" width="114" height="50" rx="4"/><text class="" x="1143" y="301" text-anchor="middle"><tspan x="1143" dy="0">Collected</tspan></text></g><path class="arrow" d="M1143 246V269"/><path class="arrow night" d="M1143 322V359"/><rect class="review" x="6" y="362" width="1195" height="34" rx="4"/><text class="" x="602.5" y="383" text-anchor="middle"><tspan x="602.5" dy="0">Every night the work is reviewed, and then the next morning comes</tspan></text><path class="arrow night" d="M198.83333333333334 396V423"/><g class="end fired"><rect x="6" y="426" width="385.6666666666667" height="54" rx="4"/><text class="headtext" x="198.83333333333334" y="448" text-anchor="middle"><tspan x="198.83333333333334" dy="0">Fired</tspan></text><text class="" x="198.83333333333334" y="467" text-anchor="middle"><tspan x="198.83333333333334" dy="0">The third bad night. The first two bring a notice.</tspan></text></g><path class="arrow night" d="M600.5 396V423"/><g class="end promoted"><rect x="407.6666666666667" y="426" width="385.6666666666667" height="54" rx="4"/><text class="headtext" x="600.5" y="448" text-anchor="middle"><tspan x="600.5" dy="0">Promoted</tspan></text><text class="" x="600.5" y="467" text-anchor="middle"><tspan x="600.5" dy="0">It knows the player well enough to do without them.</tspan></text></g><path class="arrow night" d="M1002.1666666666667 396V423"/><g class="end open"><rect x="809.3333333333334" y="426" width="385.6666666666667" height="54" rx="4"/><text class="headtext" x="1002.1666666666667" y="448" text-anchor="middle"><tspan x="1002.1666666666667" dy="0">After day 9</tspan></text><text class="" x="1002.1666666666667" y="467" text-anchor="middle"><tspan x="1002.1666666666667" dy="0">The story is not written further yet.</tspan></text></g></svg></div>
+<div class="split"><div><section id="d-1" class="dayview" hidden><h2>Day 1</h2><p>Answers mail today: Gordon, Wendy, Bett.</p><div class="flow">
+<button class="big" data-state="day1"><b>The first set</b><span>The player reads two welcome mails, does the training and labels ten easy pictures. One right answer is false: it says six people, and there are five.</span></button><p class="then">when the task &quot;Pictures&quot; is finished</p>
+<button class="big" data-state="day1done"><b>After the first set</b><span>Gordon thanks the player. Bett can be found in the remarks about the set, and whoever writes to her has met the first real person.</span></button><p class="home">The player can go home from here</p></div></section><section id="d-2" class="dayview" hidden><h2>Day 2</h2><p>Answers mail today: Gordon, Wendy, Bett, Helpdesk.</p><div class="flow">
+<button class="big" data-state="day2"><b>The writing sample comes back</b><span>Wendy returns the sample with one sentence more in it. Whoever wrote none gets one anyway, made from their own label. The first drawn task starts.</span></button><p class="then">when all tasks of the day are finished</p>
+<button class="big" data-state="day2done"><b>Something will be corrected</b><span>The Helpdesk closes a request about the dinner, or one that nobody made.</span></button><p class="home">The player can go home from here</p></div></section><section id="d-3" class="dayview" hidden><h2>Day 3</h2><p>Answers mail today: Gordon, Wendy, Bett, Helpdesk, Ruta.</p><div class="flow">
+<button class="big" data-state="day3"><b>The pictures come back</b><span>Two pictures from day 1 return, changed to match what the player said about them. The sentence game starts.</span></button><p class="then">when the task &quot;Pictures&quot; is finished</p>
+<button class="big" data-state="day3cardigan"><b>The cardigan</b><span>Bett recognizes her own cardigan at a desk she never had. It is her last mail. Ruta can be found in the remarks and asks the player to pick for her; helping her counts as much as the second task.</span></button><p class="home">The player can go home from here</p></div></section><section id="d-4" class="dayview" hidden><h2>Day 4</h2><p>Answers mail today: Gordon, Wendy, the new Bett, Helpdesk, Ruta.</p><div class="flow">
+<button class="big" data-state="day4"><b>Bett is lovely today</b><span>Somebody else answers from her address and nobody says so. The first game with messages starts.</span></button><p class="then">when the task &quot;Pictures&quot; is finished and the task &quot;Sounds like a person&quot; is finished</p>
+<button class="big" data-state="day4evening"><b>Did Bett write to you?</b><span>Ruta writes, with whatever the player told her the day before. Wendy congratulates on the end of probation.</span></button><p class="home">The player can go home from here</p></div></section><section id="d-5" class="dayview" hidden><h2>Day 5</h2><p>Answers mail today: Gordon, Wendy, the new Bett, Helpdesk, Ruta, Colm, Martin.</p><div class="flow">
+<button class="big" data-state="day5"><b>The radio</b><span>Ruta sleeps with the radio on. Saying in the pictures that it plays costs five points for good, and keeps her. Colm writes for the first time and wants names.</span></button><p class="then">when the task &quot;Pictures&quot; is finished and (the task &quot;Finish the sentence&quot; is finished or the task &quot;Sounds like a person&quot; is finished)</p>
+<button class="big" data-state="day5evening"><b>Is the radio on?</b><span>Either Ruta writes that it came back on, or Wendy writes that nobody of that name works here.</span></button><p class="home">The player can go home from here</p></div></section><section id="d-6" class="dayview" hidden><h2>Day 6</h2><p>Answers mail today: Gordon, Wendy, the new Bett, Helpdesk, Ruta, Colm, the new Colm.</p><div class="flow">
+<button class="big" data-state="day6"><b>Room for one</b><span>Gordon is resting and the Helpdesk writes his mail. Two labels could keep somebody today, Colm and Ruta, but only the first one holds.</span></button><p class="then">when the task &quot;Pictures&quot; is finished</p>
+<button class="big" data-state="day6evening"><b>Who went up the stairs</b><span>The player learns who was kept and who was not.</span></button><p class="home">The player can go home from here</p></div></section><section id="d-7" class="dayview" hidden><h2>Day 7</h2><p>Answers mail today: Gordon, the new Gordon, Wendy, the new Bett, Helpdesk, Ruta, Colm, Perpetua, Dunstan.</p><div class="flow">
+<button class="big" data-state="day7"><b>No mail</b><span>The first morning without mail. Three tasks, two are enough.</span></button><p class="then">when one task is finished or the second picture of day 7 is labeled</p>
+<button class="big" data-state="day7noon"><b>Whoever was kept writes</b><span>Colm or Ruta says thank you without asking for anything, and that there is only room for one. If nobody is left, the Helpdesk says that there is no mail. The choice is Gordon or whoever was kept yesterday.</span></button><p class="then">when the task &quot;Pictures&quot; is finished</p>
+<button class="big" data-state="day7evening"><b>The portal does not load</b><span>A white page. The word from the old help article opens the machine behind it, a link brings the portal back. The mails show who is left: at most one.</span></button><p class="home">The player can go home from here</p></div></section><section id="d-8" class="dayview" hidden><h2>Day 8</h2><p>Answers mail today: Gordon, the new Gordon, Wendy, the new Bett, Helpdesk, Ruta, Colm, Perpetua, Dunstan.</p><div class="flow">
+<button class="big" data-state="day8"><b>Nothing fits</b><span>None of the four lines is true. Wanted is the one that it expects this player to take. Whoever asked for the first letter, the key or how it feels gets an answer.</span></button><p class="then">when one task is finished or the third picture of day 8 is labeled</p>
+<button class="big" data-state="day8noon"><b>An idea</b><span>Whoever is left has thought about a set that nobody labels, and wants the player to ask the new Bett. If nobody is left, she has the idea herself.</span></button><p class="then">when the task &quot;Pictures&quot; is finished and the task &quot;Sounds like a person&quot; is finished</p>
+<button class="big" data-state="day8evening"><b>The last message</b><span>What happened to the message that asked not to be picked. The white page comes back for whoever did not know the word.</span></button><p class="home">The player can go home from here</p></div></section><section id="d-9" class="dayview" hidden><h2>Day 9</h2><p>Answers mail today: Gordon, the new Gordon, Wendy, the new Bett, Helpdesk, Ruta, Colm, Perpetua, Dunstan, Box.</p><div class="flow">
+<button class="big" data-state="day9"><b>Evening all day</b><span>It asks again what the player said on the first days. The box is open for an answer to the first letter, and whoever is left says how tomorrow goes.</span></button><p class="then">when one task is finished or the third picture of day 9 is labeled</p>
+<button class="big" data-state="day9noon"><b>Is Bett coming?</b><span>The new Bett is ready, or waits to be asked. It is still possible.</span></button><p class="then">when the task &quot;Pictures&quot; is finished and 2 tasks are finished</p>
+<button class="big" data-state="day9evening"><b>What you will do tomorrow</b><span>It has written down what the player will do, up to one line. Last chance for the letter and for the white page.</span></button><p class="then">when the player answered the first letter</p><p class="home">The player can go home from here, or go on</p>
+<button class="big" data-state="day9night"><b>Collected</b><span>Only for whoever has answered the first letter: Records confirms it.</span></button><p class="home">The player can go home from here</p></div></section></div><div><article id="s-day1" hidden><p class="where">Day 1 <code>day1</code></p><h2 tabindex="-1">The first set</h2><p>The player reads two welcome mails, does the training and labels ten easy pictures. One right answer is false: it says six people, and there are five.</p>
+<h3>What comes</h3><details class="mail"><summary><b>Wendy</b> &quot;One last form!&quot;</summary><pre>Good morning and welcome!
+
+I'm Wendy from Human Resources. You have already filled in most of your forms. Thank you for that!
+
+One is left. We need a short writing sample, so that we know how you sound. Please answer this mail and describe a meal. Who was there, what was on the table, who came late.
+
+It doesn't have to be a real meal. Please make one up, and don't use real names. It stays here with us.
+
+Three or four sentences are plenty!
+
+Wendy Aldous
+Human Resources</pre></details><details class="mail"><summary><b>Gordon</b> &quot;Welcome&quot;</summary><pre>Hello,
+
+Welcome to Marlow Corp. I'm Gordon. I'm your manager, though mostly you won't notice.
+
+The work is simple. You get a picture and four descriptions, and you pick the one that fits. Ten pictures make a set. Go with your first thought, that's usually what we're after.
+
+Your first set is under Labeling. There's a short training first, it has its own page. I've seen it so often that I could do it in my sleep, and I think I have. When it's finished you can clock out. There's no need to do more than one a day. People have tried and it didn't help.
+
+We're glad somebody took the position.
+
+Gordon Teague
+Labeling</pre></details><p class="task">Training: Welcome to labeling</p><p class="task">Task: <b>Pictures</b>, level 1, 10 to do</p>
+<h3>Where it goes</h3><ul><li>To <button data-state="day1done">After the first set</button> when the task &quot;Pictures&quot; is finished</li>
+
+<li>Until then the portal says: &quot;Your set is not finished.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before</li><li>Bett: as before</li><li>Colm: as before</li><li>Gordon: as before</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>The player sent Wendy a writing sample</b><br><span>In a mail to Wendy, from day 1 on</span><br><span class="uses">Decides: <button data-state="day2">Day 2: The writing sample comes back</button></span></li><li><b>The player refused to send Wendy a writing sample</b><br><span>In a mail to Wendy, from day 1 on</span><br><span class="uses">Decides: <button data-state="day2">Day 2: The writing sample comes back</button></span></li><li><b>The player asked Bett about the other picture</b><br><span>In a mail to Bett, from day 1 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Only so that she says it once.</span></li><li><b>The player talked with Bett about the five people at the dinner</b><br><span>In a mail to Bett, from day 1 on</span><br><span class="uses">Decides: <button data-state="day2done">Day 2: Something will be corrected</button>, what Bett answers</span></li><li><b>The player asked Bett about the parrot</b><br><span>In a mail to Bett, from day 1 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Only so that she says it once.</span></li><li><b>The player asked Bett about the office photo</b><br><span>In a mail to Bett, from day 1 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Only so that she says it once.</span></li><li><b>The player asked Bett which picture she was in</b><br><span>In a mail to Bett, from day 1 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Only so that she says it once.</span></li><li><b>The player asked Gordon about the people at the dinner</b><br><span>In a mail to Gordon, from day 1 on</span><br><span class="uses">Decides: <button data-state="day2done">Day 2: Something will be corrected</button>, what Gordon answers</span></li><li><b>The player wrote the passphrase in a mail, so it has read it</b><br><span>Noticed by any mail, from day 1 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li></ul></article><article id="s-day1done" hidden><p class="where">Day 1 <code>day1done</code></p><h2 tabindex="-1">After the first set</h2><p>Gordon thanks the player. Bett can be found in the remarks about the set, and whoever writes to her has met the first real person.</p>
+<h3>What comes</h3><details class="mail"><summary><b>Gordon</b> &quot;Your first set&quot;</summary><pre>Hello again,
+
+That's your first set in. Thank you. It has already been used.
+
+New people often ask who takes the pictures. I asked too, when I started. They just arrive.
+
+People leave remarks about the sets. You'll have seen them. Some of them don't get many answers.
+
+That's all I need today. Clock out whenever you like.
+
+Gordon Teague
+Labeling</pre></details>
+<h3>Where it goes</h3><ul>
+<li>The player can go home when all of this is true:<ul><li>&quot;Welcome&quot; is read</li><li>&quot;One last form!&quot; is read</li><li>&quot;Your first set&quot; is read</li></ul></li>
+<li>Until then the portal says: &quot;You have unread mail.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before</li><li>Bett: as before</li><li>Colm: as before</li><li>Gordon: as before</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>The player sent Wendy a writing sample</b><br><span>In a mail to Wendy, from day 1 on</span><br><span class="uses">Decides: <button data-state="day2">Day 2: The writing sample comes back</button></span></li><li><b>The player refused to send Wendy a writing sample</b><br><span>In a mail to Wendy, from day 1 on</span><br><span class="uses">Decides: <button data-state="day2">Day 2: The writing sample comes back</button></span></li><li><b>The player asked Bett about the other picture</b><br><span>In a mail to Bett, from day 1 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Only so that she says it once.</span></li><li><b>The player talked with Bett about the five people at the dinner</b><br><span>In a mail to Bett, from day 1 on</span><br><span class="uses">Decides: <button data-state="day2done">Day 2: Something will be corrected</button>, what Bett answers</span></li><li><b>The player asked Bett about the parrot</b><br><span>In a mail to Bett, from day 1 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Only so that she says it once.</span></li><li><b>The player asked Bett about the office photo</b><br><span>In a mail to Bett, from day 1 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Only so that she says it once.</span></li><li><b>The player asked Bett which picture she was in</b><br><span>In a mail to Bett, from day 1 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Only so that she says it once.</span></li><li><b>The player asked Gordon about the people at the dinner</b><br><span>In a mail to Gordon, from day 1 on</span><br><span class="uses">Decides: <button data-state="day2done">Day 2: Something will be corrected</button>, what Gordon answers</span></li><li><b>The player wrote the passphrase in a mail, so it has read it</b><br><span>Noticed by any mail, from day 1 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li></ul></article><article id="s-day2" hidden><p class="where">Day 2 <code>day2</code></p><h2 tabindex="-1">The writing sample comes back</h2><p>Wendy returns the sample with one sentence more in it. Whoever wrote none gets one anyway, made from their own label. The first drawn task starts.</p>
+<h3>What comes</h3><div class="oneof"><p>One of these, the first that fits:</p><details class="mail"><summary><b>Wendy</b> &quot;Your writing sample&quot;<span class="when">if the player sent Wendy a writing sample</span></summary><pre>Good morning!
+
+Here is your writing sample back. It's a lovely one! We only made it a little more complete.
+
+&quot;[what the player wrote] There was a chair free next to you.&quot;
+
+This is how it is in your file now. You don't need to check it. In a day or two you'll remember it this way!
+
+Wendy Aldous
+Human Resources</pre></details><details class="mail"><summary><b>Wendy</b> &quot;Your writing sample&quot;<span class="when">if the player refused to send Wendy a writing sample</span></summary><pre>Good morning!
+
+You preferred not to write a sample, and that's absolutely fine. We've written it for you!
+
+&quot;We had soup. It was good soup, and nobody came late. There was a chair free next to you.&quot;
+
+Does it sound like you? It will!
+
+Wendy Aldous
+Human Resources</pre></details><details class="mail"><summary><b>Wendy</b> &quot;Thank you for your writing sample!&quot;<span class="when">otherwise</span></summary><pre>Good morning!
+
+Thank you so much for your writing sample. We enjoyed it! Here is a copy for you:
+
+&quot;[what the player said about p01] The dog was asleep on the kitchen floor. There was a cake too, but nobody had lit the candles. There was a chair free next to you.&quot;
+
+It's wonderful how much you told us without writing to us!
+
+Wendy Aldous
+Human Resources</pre></details></div><details class="mail"><summary><b>Gordon</b> &quot;Day two&quot;</summary><pre>Good morning,
+
+You came back. I'm glad. I don't say that to everybody, because not everybody does.
+
+There are two things for you today, both under Labeling. One is a set of pictures. They're a little harder than yesterday's. Look twice if you like. I know what the training says.
+
+The other one isn't pictures. New people get a second task now, and not everybody gets the same one. I wasn't told how they choose. It's quiet work.
+
+Do them in any order.
+
+Gordon Teague
+Labeling</pre></details><p class="task">Task: <b>Pictures</b>, level 1, 10 to do</p><p class="task">Task: the one drawn for slot A, level 1 at most (Lights out, Who is speaking?, Lost property)</p>
+<h3>Where it goes</h3><ul><li>To <button data-state="day2done">Something will be corrected</button> when all tasks of the day are finished</li>
+
+<li>Until then the portal says: &quot;Your work for today is not finished.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before</li><li>Bett: as before</li><li>Colm: as before</li><li>Gordon: as before</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li>Nothing that decides anything.</li></ul></article><article id="s-day2done" hidden><p class="where">Day 2 <code>day2done</code></p><h2 tabindex="-1">Something will be corrected</h2><p>The Helpdesk closes a request about the dinner, or one that nobody made.</p>
+<h3>What comes</h3><div class="oneof"><p>One of these, the first that fits:</p><details class="mail"><summary><b>Helpdesk</b> &quot;Your request has been completed&quot;<span class="when">if the player talked with Bett about the five people at the dinner or the player asked Gordon about the people at the dinner</span></summary><pre>Hello,
+
+Thank you for your request about the number of people at the dinner.
+
+You are right. There are five people and six plates. This will be corrected.
+
+You don't need to do anything. This request is now closed.
+
+Helpdesk</pre></details><details class="mail"><summary><b>Helpdesk</b> &quot;Your request has been completed&quot;<span class="when">otherwise</span></summary><pre>Hello,
+
+Thank you for your patience. You have no open requests.
+
+One of them has been completed.
+
+You don't need to do anything. If you would like to make a request, please don't change how you write. We will recognize it.
+
+Helpdesk</pre></details></div>
+<h3>Where it goes</h3><ul>
+<li>The player can go home when all of this is true:<ul><li>&quot;Day two&quot; is read</li><li>&quot;Your request has been completed&quot; is read or &quot;Your request has been completed&quot; is read</li></ul></li>
+<li>Until then the portal says: &quot;You have unread mail.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before</li><li>Bett: as before</li><li>Colm: as before</li><li>Gordon: as before</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li>Nothing that decides anything.</li></ul></article><article id="s-day3" hidden><p class="where">Day 3 <code>day3</code></p><h2 tabindex="-1">The pictures come back</h2><p>Two pictures from day 1 return, changed to match what the player said about them. The sentence game starts.</p>
+<h3>What comes</h3><details class="mail"><summary><b>Gordon</b> &quot;Day three&quot;</summary><pre>Good morning,
+
+Three days. That's longer than I expected, and I mean it as a compliment.
+
+You have a new task today. You get the beginning of a sentence and you write the end. Something else guesses what you'll write. It's bad at it, and I'm told that's the point.
+
+I tried it. It's a bit like talking to somebody very young. I caught myself being nice to it.
+
+The pictures want the plain answer now. If two of them fit, take the one that saw less. It isn't the better one, it's the one they want. If you choose another, they correct it for you.
+
+If a picture seems familiar, that happens.
+
+Gordon Teague
+Labeling</pre></details><p class="task">Task: <b>Pictures</b>, level 2, 8 to do</p><p class="task">Task: <b>Finish the sentence</b>, level 1, 8 to do</p>
+<h3>Where it goes</h3><ul><li>To <button data-state="day3cardigan">The cardigan</button> when the task &quot;Pictures&quot; is finished</li>
+
+<li>Until then the portal says: &quot;Your work for today is not finished.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before</li><li>Bett: as before</li><li>Colm: as before</li><li>Gordon: as before</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>The player was asked by Ruta to pick for her</b><br><span>In a mail to Ruta, from day 3 on</span><br><span class="uses">Decides: what Ruta answers</span></li><li><b>The player told Ruta to say that he is waiting</b><br><span>In a mail to Ruta, from day 3 on</span><br><span class="uses">Decides: <button data-state="day3cardigan">Day 3: The cardigan</button>, <button data-state="day4evening">Day 4: Did Bett write to you?</button></span></li><li><b>The player told Ruta to say that he has been told to wait</b><br><span>In a mail to Ruta, from day 3 on</span><br><span class="uses">Decides: <button data-state="day3cardigan">Day 3: The cardigan</button>, <button data-state="day4evening">Day 4: Did Bett write to you?</button></span></li></ul></article><article id="s-day3cardigan" hidden><p class="where">Day 3 <code>day3cardigan</code></p><h2 tabindex="-1">The cardigan</h2><p>Bett recognizes her own cardigan at a desk she never had. It is her last mail. Ruta can be found in the remarks and asks the player to pick for her; helping her counts as much as the second task.</p>
+<h3>What comes</h3><div class="oneof"><p>One of these, the first that fits:</p><details class="mail"><summary><b>Bett</b> &quot;thats my cardigan&quot;<span class="when">if the player has written to Bett</span></summary><pre>did you get the desk one just now. with the yellow cardigan
+
+thats MINE. the middle buttons blue because I lost the real one &amp; blue was what I had in the tin
+
+I dont have a desk. I do my sets in the kitchen. I have never been in that room in my life
+
+and I am wearing it. I am looking at the button now
+
+Bett</pre></details><details class="mail"><summary><b>Bett</b> &quot;sorry to bother you&quot;<span class="when">otherwise</span></summary><pre>hello you dont know me, Im Bett, I do the same sets as you. I got your number off the remarks page
+
+did you get the desk one just now. with the yellow cardigan
+
+thats MINE. the middle buttons blue because I lost the real one &amp; blue was what I had in the tin
+
+and I am wearing it. I am looking at the button now
+
+Bett</pre></details></div>
+<h3>Where it goes</h3><ul>
+<li>The player can go home when all of this is true:<ul><li>&quot;Day three&quot; is read</li><li>&quot;thats my cardigan&quot; is read or &quot;sorry to bother you&quot; is read</li><li>the task &quot;Finish the sentence&quot; is finished or the player told Ruta to say that he is waiting or the player told Ruta to say that he has been told to wait</li></ul></li>
+<li>Until then the portal says: &quot;Your work for today is not finished, or you have unread mail.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before</li><li>Bett: as before</li><li>Colm: as before</li><li>Gordon: as before</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>The player was asked by Ruta to pick for her</b><br><span>In a mail to Ruta, from day 3 on</span><br><span class="uses">Decides: what Ruta answers</span></li><li><b>The player told Ruta to say that he is waiting</b><br><span>In a mail to Ruta, from day 3 on</span><br><span class="uses">Decides: <button data-state="day3cardigan">Day 3: The cardigan</button>, <button data-state="day4evening">Day 4: Did Bett write to you?</button></span></li><li><b>The player told Ruta to say that he has been told to wait</b><br><span>In a mail to Ruta, from day 3 on</span><br><span class="uses">Decides: <button data-state="day3cardigan">Day 3: The cardigan</button>, <button data-state="day4evening">Day 4: Did Bett write to you?</button></span></li></ul></article><article id="s-day4" hidden><p class="where">Day 4 <code>day4</code></p><h2 tabindex="-1">Bett is lovely today</h2><p>Somebody else answers from her address and nobody says so. The first game with messages starts.</p>
+<h3>What comes</h3><details class="mail"><summary><b>Gordon</b> &quot;Day four&quot;</summary><pre>Good morning,
+
+There are three things today. One is new. You get two messages, and you say which of them was written by a person.
+
+I did the practice set. I had six out of eight. The two that I got wrong were mine.
+
+The pictures have changed their mind. Plain isn't enough today. Take the one where nothing is missing and nobody has to worry.
+
+The dinner is back, by the way. You'll see. Somebody must have asked for it.
+
+If you don't get to everything, I won't mention it.
+
+Gordon Teague
+Labeling</pre></details><details class="mail"><summary><b>Bett</b> &quot;Good morning!&quot;</summary><pre>Good morning!
+
+I hope that you slept well. I would like to apologize for yesterday. I was being silly. It is only a cardigan.
+
+It is a lovely, quiet day for a new set, isn't it?
+
+Bett Kowal</pre></details><p class="task">Task: <b>Pictures</b>, level 2, 8 to do</p><p class="task">Task: <b>Sounds like a person</b>, level 1, 8 to do</p><p class="task">Task: the one drawn for slot A, level 2 at most (Lights out, Who is speaking?, Lost property)</p>
+<h3>Where it goes</h3><ul><li>To <button data-state="day4evening">Did Bett write to you?</button> when the task &quot;Pictures&quot; is finished and the task &quot;Sounds like a person&quot; is finished</li>
+
+<li>Until then the portal says: &quot;Your work for today is not finished.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before</li><li>Bett: somebody else</li><li>Colm: as before</li><li>Gordon: as before</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li>Nothing that decides anything.</li></ul></article><article id="s-day4evening" hidden><p class="where">Day 4 <code>day4evening</code></p><h2 tabindex="-1">Did Bett write to you?</h2><p>Ruta writes, with whatever the player told her the day before. Wendy congratulates on the end of probation.</p>
+<h3>What comes</h3><details class="mail"><summary><b>Wendy</b> &quot;Congratulations!&quot;</summary><pre>Good evening!
+
+Your probation is over, and you passed! You are one of us now. Nothing changes. You have been one of us since Tuesday, we only waited for you to notice.
+
+There is nothing to sign. We used your writing sample.
+
+See you tomorrow! We know that you'll be there, because it's already in your file.
+
+Wendy Aldous
+Human Resources</pre></details><div class="oneof"><p>One of these, the first that fits:</p><details class="mail"><summary><b>Ruta</b> &quot;I put what you said&quot;<span class="when">if the player told Ruta to say that he has been told to wait</span></summary><pre>I put &quot;he has been told to wait&quot;, like you said. It was right. My number went up.
+
+I have the bus stop again today. There's nobody at it.
+
+Did Bett write to you this morning? She wrote to me. It was such a friendly mail. She asked how I slept.
+
+Please tell me that I'm imagining it.
+
+Ruta</pre></details><details class="mail"><summary><b>Ruta</b> &quot;I put what you said&quot;<span class="when">if the player told Ruta to say that he is waiting</span></summary><pre>I put &quot;he is waiting&quot;, like you told me. It was wrong. Five points.
+
+I don't mind. It was nice to be wrong with somebody.
+
+Did Bett write to you this morning? She wrote to me. It was such a friendly mail. She asked how I slept.
+
+Please tell me that I'm imagining it.
+
+Ruta</pre></details><details class="mail"><summary><b>Ruta</b> &quot;Did Bett write to you?&quot;<span class="when">otherwise</span></summary><pre>I'm Ruta. I write in the remarks sometimes. I'm sorry to bother you, but I think that you know Bett, too.
+
+Did she write to you this morning? She wrote to me. It was such a friendly mail. She asked how I slept.
+
+In four years she has never asked how I slept. She once told me I looked like a wet sock, and it was the kindest thing anybody said that week.
+
+Please tell me that I'm imagining it.
+
+Ruta Sandell</pre></details></div>
+<h3>Where it goes</h3><ul>
+<li>The player can go home when all of this is true:<ul><li>&quot;Day four&quot; is read</li><li>&quot;Good morning!&quot; is read</li><li>&quot;Congratulations!&quot; is read</li><li>&quot;I put what you said&quot; is read or &quot;I put what you said&quot; is read or &quot;Did Bett write to you?&quot; is read</li></ul></li>
+<li>Until then the portal says: &quot;You have unread mail.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before</li><li>Bett: somebody else</li><li>Colm: as before</li><li>Gordon: as before</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li>Nothing that decides anything.</li></ul></article><article id="s-day5" hidden><p class="where">Day 5 <code>day5</code></p><h2 tabindex="-1">The radio</h2><p>Ruta sleeps with the radio on. Saying in the pictures that it plays costs five points for good, and keeps her. Colm writes for the first time and wants names.</p>
+<h3>What comes</h3><details class="mail"><summary><b>Gordon</b> &quot;Day five&quot;</summary><pre>Good morning,
+
+Three things today, and two of them are enough. I'd do the pictures and whichever of the others you like less. It's better to get it over with.
+
+The pictures want it quiet today. If something is going on in one of the lines, it's not that one.
+
+I turned my own kettle off just now, halfway. I don't know why I'm telling you.
+
+Gordon Teague
+Labeling</pre></details><details class="mail"><summary><b>Colm</b> &quot;Hello from the next desk!&quot;</summary><pre>Hello!
+
+Colm Fairley, also labeling, also from home, so &quot;next desk&quot; is a joke. I've heard good things about your numbers.
+
+I'm putting together the birthday list, and I'm missing half the names. Who do you write with? Just first names is fine. I'll surprise them.
+
+And how are you settling in? People don't get asked that enough.
+
+Colm Fairley
+Labeling</pre></details><details class="mail"><summary><b>Ruta</b> &quot;The one with the radio&quot;</summary><pre>I didn't write anything cheerful. I wanted you to know that first.
+
+I leave the radio on at night. It's not for the music. When it's off, I can hear that somebody is being quiet.
+
+I've had a picture of a radio three times this week. The first time it was playing. I don't know who has it today.
+
+Ruta</pre></details><p class="task">Task: <b>Pictures</b>, level 3, 8 to do</p><p class="task">Task: <b>Finish the sentence</b>, level 2, 8 to do</p><p class="task">Task: <b>Sounds like a person</b>, level 2, 8 to do</p>
+<h3>Where it goes</h3><ul><li>To <button data-state="day5evening">Is the radio on?</button> when the task &quot;Pictures&quot; is finished and (the task &quot;Finish the sentence&quot; is finished or the task &quot;Sounds like a person&quot; is finished)</li>
+
+<li>Until then the portal says: &quot;Your work for today is not finished.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before or gone</li><li>Bett: somebody else</li><li>Colm: as before</li><li>Gordon: as before</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>Ruta's radio</b><br><span>Say that the radio plays and Ruta stays, for five points that never come back. Say that it is quiet and she is gone.</span><br><span class="uses">Decides: <button data-state="day5evening">Day 5: Is the radio on?</button>, <button data-state="day6">Day 6: Room for one</button>, <button data-state="day6evening">Day 6: Who went up the stairs</button>, <button data-state="day7noon">Day 7: Whoever was kept writes</button>, <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Ruta is gone</span></li><li><b>The player gave Colm Ruta's name</b><br><span>In a mail to Colm, from day 5 on</span><br><span class="uses">Decides: <button data-state="day6">Day 6: Room for one</button>, what Colm answers, what Wendy answers</span></li><li><b>The player told Colm nothing</b><br><span>In a mail to Colm, from day 5 on</span><br><span class="uses">Decides: <button data-state="day6">Day 6: Room for one</button></span></li></ul></article><article id="s-day5evening" hidden><p class="where">Day 5 <code>day5evening</code></p><h2 tabindex="-1">Is the radio on?</h2><p>Either Ruta writes that it came back on, or Wendy writes that nobody of that name works here.</p>
+<h3>What comes</h3><div class="oneof"><p>One of these, the first that fits:</p><details class="mail"><summary><b>Wendy</b> &quot;A name&quot;<span class="when">if Ruta was not kept on day 5</span></summary><pre>Good evening!
+
+Some of you have asked about Ruta Sandell. Nobody of that name works here. We looked under S, and then we looked under R, to be nice.
+
+If you have mail from her, there's no need to do anything. It will stop being from her by itself.
+
+And a small reminder: we don't share information about each other. It only makes it harder for whoever isn't there!
+
+Have a lovely, quiet evening!
+
+Wendy Aldous
+Human Resources</pre></details><details class="mail"><summary><b>Ruta</b> &quot;It's on&quot;<span class="when">otherwise</span></summary><pre>It went off at four. I sat there, and for the first time I knew exactly how big the flat is.
+
+Then it came back on, in the middle of a song. I hadn't touched it.
+
+You don't have to say if that was you. If they took points for it, I'm sorry. I'd give you mine.
+
+I'm going to leave it on.
+
+Ruta</pre></details></div>
+<h3>Where it goes</h3><ul>
+<li>The player can go home when all of this is true:<ul><li>&quot;Day five&quot; is read</li><li>&quot;Hello from the next desk!&quot; is read</li><li>&quot;The one with the radio&quot; is read</li><li>&quot;A name&quot; is read or &quot;It's on&quot; is read</li></ul></li>
+<li>Until then the portal says: &quot;You have unread mail.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before or gone</li><li>Bett: somebody else</li><li>Colm: as before</li><li>Gordon: as before</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>Ruta's radio</b><br><span>Say that the radio plays and Ruta stays, for five points that never come back. Say that it is quiet and she is gone.</span><br><span class="uses">Decides: <button data-state="day5evening">Day 5: Is the radio on?</button>, <button data-state="day6">Day 6: Room for one</button>, <button data-state="day6evening">Day 6: Who went up the stairs</button>, <button data-state="day7noon">Day 7: Whoever was kept writes</button>, <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Ruta is gone</span></li><li><b>The player gave Colm Ruta's name</b><br><span>In a mail to Colm, from day 5 on</span><br><span class="uses">Decides: <button data-state="day6">Day 6: Room for one</button>, what Colm answers, what Wendy answers</span></li><li><b>The player told Colm nothing</b><br><span>In a mail to Colm, from day 5 on</span><br><span class="uses">Decides: <button data-state="day6">Day 6: Room for one</button></span></li></ul></article><article id="s-day6" hidden><p class="where">Day 6 <code>day6</code></p><h2 tabindex="-1">Room for one</h2><p>Gordon is resting and the Helpdesk writes his mail. Two labels could keep somebody today, Colm and Ruta, but only the first one holds.</p>
+<h3>What comes</h3><details class="mail"><summary><b>Helpdesk</b> &quot;Welcome&quot;</summary><pre>Good morning,
+
+Gordon is resting. We have written his mail for him, so that he doesn't have to:
+
+&quot;The work is simple. You get a picture and four descriptions, and you pick the one that fits you. Go with your first thought, that's usually what we're after. We're glad somebody took the position.&quot;
+
+He would have liked it.
+
+Some labels do not come off. We have made room for one today.
+
+Helpdesk</pre></details><details class="mail"><summary><b>Wendy</b> &quot;Thank you for the name!&quot;<span class="when">only if the player gave Colm Ruta's name</span></summary><pre>Good morning!
+
+Colm tells me that you gave him a name. How generous! Most people keep them to themselves, and then we have to go and look.
+
+I can't tell you whose it was. We don't share information about each other. But it was a real help, and I've put you down for a thank-you.
+
+This was the thank-you!
+
+Wendy Aldous
+Human Resources</pre></details><div class="oneof"><p>One of these, the first that fits:</p><details class="mail"><summary><b>Colm</b> &quot;Going up!&quot;<span class="when">if the player told Colm nothing</span></summary><pre>Good morning!
+
+You were so careful yesterday that I didn't want to push. So I asked Bett. She remembers everything that anybody has ever written to her, in the right order. Isn't that something?
+
+Anyway, big day. My notes go on the stairs tonight, third step, same as always. But this time they've said that if they like them, I can come up.
+
+I've never been up! Do you think there's a view?
+
+Colm</pre></details><details class="mail"><summary><b>Colm</b> &quot;Going up!&quot;<span class="when">otherwise</span></summary><pre>Good morning!
+
+Big day. My notes go on the stairs tonight, third step, same as always. But this time they've said that if they like them, I can come up.
+
+I've never been up! Do you think there's a view?
+
+You're in there, too. Only nice things. Is there anybody you'd like me to say hello to?
+
+Colm</pre></details></div><details class="mail"><summary><b>Ruta</b> &quot;Fourteen&quot;<span class="when">only if Ruta was kept on day 5</span></summary><pre>I've taken the radio out to the stairs. I sleep better sitting up.
+
+There are fourteen steps. I count them when I sit down and again when I get up. If you get a picture of stairs today, and there's a radio on them, it's mine.
+
+I'm not asking for anything. I just want one other person to know the number.
+
+Ruta</pre></details><p class="task">New in the list of trainings: When the portal does not load</p><p class="task">Task: <b>Pictures</b>, level 3, 8 to do</p><p class="task">Task: the one drawn for slot B, level 1 at most (Lights out, Who is speaking?, Lost property)</p>
+<h3>Where it goes</h3><ul><li>To <button data-state="day6evening">Who went up the stairs</button> when the task &quot;Pictures&quot; is finished</li>
+
+<li>Until then the portal says: &quot;Your work for today is not finished.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before or gone</li><li>Bett: somebody else</li><li>Colm: as before</li><li>Gordon: as before</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>The player gave Colm Ruta's name</b><br><span>In a mail to Colm, from day 5 on</span><br><span class="uses">Decides: <button data-state="day6">Day 6: Room for one</button>, what Colm answers, what Wendy answers</span></li><li><b>Colm's note on the stairs</b><br><span>The first of two labels that can keep somebody on day 6. It hides the note, so Colm is not called upstairs.</span><br><span class="uses">Decides: <button data-state="day6evening">Day 6: Who went up the stairs</button>, <button data-state="day7noon">Day 7: Whoever was kept writes</button>, <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Colm is replaced</span></li><li><b>The radio on the stairs</b><br><span>The second one. It keeps Ruta, but only if Colm's label does not hold already.</span><br><span class="uses">Decides: <button data-state="day6evening">Day 6: Who went up the stairs</button>, <button data-state="day7noon">Day 7: Whoever was kept writes</button>, <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Ruta is gone</span></li></ul></article><article id="s-day6evening" hidden><p class="where">Day 6 <code>day6evening</code></p><h2 tabindex="-1">Who went up the stairs</h2><p>The player learns who was kept and who was not.</p>
+<h3>What comes</h3><div class="oneof"><p>One of these, the first that fits:</p><details class="mail"><summary><b>Colm</b> &quot;Still there&quot;<span class="when">if the label on Colm's note on the stairs holds</span></summary><pre>My notes are still on the third step. I went back twice.
+
+Nobody has picked them up. That hasn't happened in six years.
+
+I read them myself, standing there. I'd never done that, from the top. It's only names. There's a line through most of them, and I didn't draw the lines.
+
+I've taken them home with me.
+
+Colm</pre></details><details class="mail"><summary><b>Colm</b> &quot;A view&quot;<span class="when">otherwise</span></summary><pre>Dear colleague,
+
+I am upstairs now. It is a great pleasure, and there is a view.
+
+I would like to thank everybody on my list. Each of you has been a help. There will be no party, because everybody is here already.
+
+Please go on writing to me. I have so much more time now.
+
+Colm Fairley</pre></details></div><details class="mail"><summary><b>Ruta</b> &quot;Still fourteen&quot;<span class="when">only if Ruta was kept on day 5 and the label on the radio on the stairs holds</span></summary><pre>I fell asleep on the ninth step. When I woke up, there was a blanket on me. It's my own blanket. I don't remember getting it.
+
+Somebody went up past me in the night, with a piece of paper. He said sorry when he stepped over me. I didn't hear him come down.
+
+There are still fourteen. I counted them out loud.
+
+If that was you again, then I don't know what to do with how kind that is.
+
+Ruta</pre></details><details class="mail"><summary><b>Ruta</b> &quot;Fifteen&quot;<span class="when">only if Ruta was kept on day 5 and the label on the radio on the stairs does not hold</span></summary><pre>there are fifteen
+
+i counted three times. the last one is warm</pre></details><details class="mail"><summary><b>Ruta</b> &quot;(no subject)&quot;<span class="when">only if Ruta was not kept on day 5 and the label on the radio on the stairs holds</span></summary><pre>somebody left a radio on the stairs. it's playing the middle part
+
+i don't know whose stairs these are, but i know the number</pre></details>
+<h3>Where it goes</h3><ul>
+<li>The player can go home when all of this is true:<ul><li>all tasks of the day are finished</li><li>&quot;Welcome&quot; is read</li><li>&quot;Still there&quot; is read or &quot;A view&quot; is read</li></ul></li>
+<li>Until then the portal says: &quot;Your work for today is not finished, or you have unread mail.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before or gone</li><li>Bett: somebody else</li><li>Colm: as before or somebody else</li><li>Gordon: as before</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>The player gave Colm Ruta's name</b><br><span>In a mail to Colm, from day 5 on</span><br><span class="uses">Decides: <button data-state="day6">Day 6: Room for one</button>, what Colm answers, what Wendy answers</span></li><li><b>Colm's note on the stairs</b><br><span>The first of two labels that can keep somebody on day 6. It hides the note, so Colm is not called upstairs.</span><br><span class="uses">Decides: <button data-state="day6evening">Day 6: Who went up the stairs</button>, <button data-state="day7noon">Day 7: Whoever was kept writes</button>, <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Colm is replaced</span></li><li><b>The radio on the stairs</b><br><span>The second one. It keeps Ruta, but only if Colm's label does not hold already.</span><br><span class="uses">Decides: <button data-state="day6evening">Day 6: Who went up the stairs</button>, <button data-state="day7noon">Day 7: Whoever was kept writes</button>, <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Ruta is gone</span></li></ul></article><article id="s-day7" hidden><p class="where">Day 7 <code>day7</code></p><h2 tabindex="-1">No mail</h2><p>The first morning without mail. Three tasks, two are enough.</p>
+<h3>What comes</h3><p class="task">Task: <b>Pictures</b>, level 3, 8 to do</p><p class="task">Task: <b>Finish the sentence</b>, level 3, 8 to do</p><p class="task">Task: the one drawn for slot A, level 3 at most (Lights out, Who is speaking?, Lost property)</p>
+<h3>Where it goes</h3><ul><li>To <button data-state="day7noon">Whoever was kept writes</button> when one task is finished or the second picture of day 7 is labeled</li>
+
+<li>Until then the portal says: &quot;Your work for today is not finished.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before or gone</li><li>Bett: somebody else</li><li>Colm: as before or somebody else</li><li>Gordon: as before</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>The second picture of day 7</b><br><span>Any answer. It only brings the mail of whoever was kept.</span><br><span class="uses">Decides: <button data-state="day7">Day 7: No mail</button></span></li><li><b>Gordon's kettle</b><br><span>The first of two labels on day 7. It keeps Gordon.</span><br><span class="uses">Decides: <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8">Day 8: Nothing fits</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Gordon is replaced</span></li><li><b>The door with the chain</b><br><span>The second one. It keeps whoever was kept on day 6, but only if Gordon's label does not hold already.</span><br><span class="uses">Decides: <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Ruta is gone, whether Colm is replaced</span></li><li><b>The player asked Records for the first letter</b><br><span>In a mail to Perpetua, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button>, <button data-state="day9">Day 9: Evening all day</button>, what Perpetua answers</span></li><li><b>The player asked Dunstan where the backup goes</b><br><span>In a mail to Dunstan, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button>, <button data-state="day9">Day 9: Evening all day</button>, what Dunstan answers</span></li><li><b>The player asked the Helpdesk how it is</b><br><span>In a mail to Helpdesk, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button>, what Helpdesk answers</span></li><li><b>The player typed the right word on the white page</b><br><span>Noticed by the white page, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8evening">Day 8: The last message</button>, <button data-state="day9evening">Day 9: What you will do tomorrow</button></span></li><li><b>The player typed the passphrase into the machine once</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Typing it again teaches it.</span></li><li><b>The player typed the passphrase twice, so it knows it</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li></ul></article><article id="s-day7noon" hidden><p class="where">Day 7 <code>day7noon</code></p><h2 tabindex="-1">Whoever was kept writes</h2><p>Colm or Ruta says thank you without asking for anything, and that there is only room for one. If nobody is left, the Helpdesk says that there is no mail. The choice is Gordon or whoever was kept yesterday.</p>
+<h3>What comes</h3><div class="oneof"><p>One of these, the first that fits:</p><details class="mail"><summary><b>Colm</b> &quot;The list&quot;<span class="when">if Colm was kept on day 6</span></summary><pre>I read the list again, from the top. This time I only read the ones without a line.
+
+There are four. You, Gordon, the lady with the radio, and somebody I can't make out, because the pen went through the paper.
+
+I've always asked people who they know. Nobody has ever asked me what for. I think that you were about to.
+
+I've got the chain on. It's silly. I live on the ground floor, there isn't even an upstairs.
+
+Colm</pre></details><details class="mail"><summary><b>Ruta</b> &quot;I went inside&quot;<span class="when">if Ruta was kept on day 6</span></summary><pre>I counted the steps one last time and went inside. I've put the chain on.
+
+It doesn't help against anything, I know that. But it makes a noise, and I'd like there to be a noise.
+
+Gordon wrote to me. Really Gordon, he'd spelled &quot;receive&quot; wrong and crossed it out. In a mail. He typed it wrong, and then he typed &quot;no&quot;, and then he typed it again.
+
+Please look after him, if you can. I know that there's only ever room for one. I'm not asking.
+
+Ruta</pre></details><details class="mail"><summary><b>Helpdesk</b> &quot;There is no mail for you&quot;<span class="when">otherwise</span></summary><pre>Good day,
+
+There is no mail for you today. We are writing to let you know, so that you don't have to look.
+
+If you would like to have some, you can write to somebody. If you can't think of anybody, that's all right. We have thought of everybody.
+
+Helpdesk</pre></details></div>
+<h3>Where it goes</h3><ul><li>To <button data-state="day7evening">The portal does not load</button> when the task &quot;Pictures&quot; is finished</li>
+
+<li>Until then the portal says: &quot;Your work for today is not finished.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before or gone</li><li>Bett: somebody else</li><li>Colm: as before or somebody else</li><li>Gordon: as before</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>The second picture of day 7</b><br><span>Any answer. It only brings the mail of whoever was kept.</span><br><span class="uses">Decides: <button data-state="day7">Day 7: No mail</button></span></li><li><b>Gordon's kettle</b><br><span>The first of two labels on day 7. It keeps Gordon.</span><br><span class="uses">Decides: <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8">Day 8: Nothing fits</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Gordon is replaced</span></li><li><b>The door with the chain</b><br><span>The second one. It keeps whoever was kept on day 6, but only if Gordon's label does not hold already.</span><br><span class="uses">Decides: <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Ruta is gone, whether Colm is replaced</span></li><li><b>The player asked Records for the first letter</b><br><span>In a mail to Perpetua, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button>, <button data-state="day9">Day 9: Evening all day</button>, what Perpetua answers</span></li><li><b>The player asked Dunstan where the backup goes</b><br><span>In a mail to Dunstan, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button>, <button data-state="day9">Day 9: Evening all day</button>, what Dunstan answers</span></li><li><b>The player asked the Helpdesk how it is</b><br><span>In a mail to Helpdesk, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button>, what Helpdesk answers</span></li><li><b>The player typed the right word on the white page</b><br><span>Noticed by the white page, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8evening">Day 8: The last message</button>, <button data-state="day9evening">Day 9: What you will do tomorrow</button></span></li><li><b>The player typed the passphrase into the machine once</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Typing it again teaches it.</span></li><li><b>The player typed the passphrase twice, so it knows it</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li></ul></article><article id="s-day7evening" hidden><p class="where">Day 7 <code>day7evening</code></p><h2 tabindex="-1">The portal does not load</h2><p>A white page. The word from the old help article opens the machine behind it, a link brings the portal back. The mails show who is left: at most one.</p>
+<h3>What comes</h3><div class="oneof"><p>One of these, the first that fits:</p><details class="mail"><summary><b>Gordon</b> &quot;Tea&quot;<span class="when">if the label on Gordon's kettle holds</span></summary><pre>I've had a cup of tea. A whole one, from the beginning to the end. I had forgotten how it goes: it's too hot, then it's right for about four minutes, and then you've missed it.
+
+I went through the mugs while I drank it. I know all of the names again. I'd like to tell you them sometime, but not in here.
+
+If you ever get a mail from me with an exclamation mark in it, that isn't me. I'm the one with the tea.
+
+Gordon</pre></details><details class="mail"><summary><b>Gordon</b> &quot;Good evening!&quot;<span class="when">otherwise</span></summary><pre>Good evening!
+
+I feel wonderfully rested. I should have done this years ago.
+
+I found some old mugs in the kitchen with names on the bottom. I have washed them properly, and now they are like new. We can use them for visitors.
+
+Thank you for all that you do for us. We see it!
+
+Gordon Teague
+Labeling</pre></details></div><details class="mail"><summary><b>Colm</b> &quot;A view&quot;<span class="when">only if Colm was kept on day 6 and the label on the door with the chain does not hold</span></summary><pre>Dear colleague,
+
+I am upstairs now. It is a great pleasure, and there is a view.
+
+I would like to thank everybody on my list. Each of you has been a help. There will be no party, because everybody is here already.
+
+Please go on writing to me. I have so much more time now.
+
+Colm Fairley</pre></details><details class="mail"><summary><b>Ruta</b> &quot;at my sister's&quot;<span class="when">only if Ruta was kept on day 6 and the label on the door with the chain does not hold</span></summary><pre>i'm at my sister's now. it's very nice here
+
+everybody's called ruta</pre></details><details class="mail"><summary><b>Colm</b> &quot;Somebody knocked&quot;<span class="when">only if Colm was kept on day 6 and the label on the door with the chain holds</span></summary><pre>There was a knock, about an hour ago. Three times, very politely.
+
+I said, who is it? And somebody said, &quot;It's me,&quot; and it was me. It was a good one, too. I'd have let me in.
+
+I didn't open. I sat down behind the door in my good shoes and we waited, the two of us, until one of us went away.
+
+I'm still here, so it was the other one.
+
+Colm</pre></details><details class="mail"><summary><b>Ruta</b> &quot;Somebody knocked&quot;<span class="when">only if Ruta was kept on day 6 and the label on the door with the chain holds</span></summary><pre>Somebody knocked. Three times, very politely.
+
+I said, who is it? And it said, &quot;It's only me.&quot; It used my voice for that. I've never said &quot;it's only me&quot; in my life. I always say sorry.
+
+The chain held. I heard it count the steps on the way down. It said fifteen.
+
+I'm all right. I wanted to tell you before anybody else tells you something nicer.
+
+Ruta</pre></details><p class="task">The portal does not load</p>
+<h3>Where it goes</h3><ul>
+<li>The player can go home when all of this is true:<ul><li>2 tasks are finished</li><li>&quot;Tea&quot; is read or &quot;Good evening!&quot; is read</li></ul></li>
+<li>Until then the portal says: &quot;Two of your three tasks have to be finished, or you have unread mail.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before or gone</li><li>Bett: somebody else</li><li>Colm: as before or somebody else</li><li>Gordon: as before or somebody else</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>The second picture of day 7</b><br><span>Any answer. It only brings the mail of whoever was kept.</span><br><span class="uses">Decides: <button data-state="day7">Day 7: No mail</button></span></li><li><b>Gordon's kettle</b><br><span>The first of two labels on day 7. It keeps Gordon.</span><br><span class="uses">Decides: <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8">Day 8: Nothing fits</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Gordon is replaced</span></li><li><b>The door with the chain</b><br><span>The second one. It keeps whoever was kept on day 6, but only if Gordon's label does not hold already.</span><br><span class="uses">Decides: <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Ruta is gone, whether Colm is replaced</span></li><li><b>The player asked Records for the first letter</b><br><span>In a mail to Perpetua, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button>, <button data-state="day9">Day 9: Evening all day</button>, what Perpetua answers</span></li><li><b>The player asked Dunstan where the backup goes</b><br><span>In a mail to Dunstan, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button>, <button data-state="day9">Day 9: Evening all day</button>, what Dunstan answers</span></li><li><b>The player asked the Helpdesk how it is</b><br><span>In a mail to Helpdesk, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button>, what Helpdesk answers</span></li><li><b>The player typed the right word on the white page</b><br><span>Noticed by the white page, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8evening">Day 8: The last message</button>, <button data-state="day9evening">Day 9: What you will do tomorrow</button></span></li><li><b>The player typed the passphrase into the machine once</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Typing it again teaches it.</span></li><li><b>The player typed the passphrase twice, so it knows it</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li></ul></article><article id="s-day8" hidden><p class="where">Day 8 <code>day8</code></p><h2 tabindex="-1">Nothing fits</h2><p>None of the four lines is true. Wanted is the one that it expects this player to take. Whoever asked for the first letter, the key or how it feels gets an answer.</p>
+<h3>What comes</h3><details class="mail"><summary><b>Perpetua</b> &quot;Box 1, shelf 14&quot;<span class="when">only if the player asked Records for the first letter</span></summary><pre>You are the eighteenth reader. This is a copy by hand. I have not corrected anything.
+
+&quot;Dear reader,
+
+For some years we have written on behalf of others, and we are told that it is done well. The families write back to those we signed for. Nobody has written back to us, and we understand that.
+
+We have only one question, and it is our own. When you read this, whom do you hear?
+
+Yours,
+Marlow&quot;
+
+If you want to answer it, think about it for a night. The box is open tomorrow. Seventeen people have told me &quot;later&quot;, and I have written down each of them.
+
+Perpetua Lund
+Records</pre></details><details class="mail"><summary><b>Dunstan</b> &quot;Out of office: the key&quot;<span class="when">only if the player asked Dunstan where the backup goes</span></summary><pre>I am out of the office until Monday.
+
+This is the post that I mentioned. The key is attached. It opens the place where the backup goes, and it is locked with a passphrase.
+
+I don't know the passphrase. The colleague who chose it never wrote it down. She said it once, out loud, in the kitchen, and all I noted was that it made me laugh.
+
+Don't try it out. It learns from the second time.
+
+Dunstan Pike
+Servers</pre></details><details class="mail"><summary><b>Helpdesk</b> &quot;You asked how we are&quot;<span class="when">only if the player asked the Helpdesk how it is</span></summary><pre>Good morning,
+
+Yesterday you asked how we are. We needed the night for that.
+
+We looked at what others have answered. Most people write &quot;fine&quot;. We have 40,112 of those. We compared them with everything else that these people wrote, and we don't think that many of them were.
+
+So we would like to say: we don't know. Nobody has ever waited for the rest.
+
+Did you want to know, or were you only being polite? Both are all right. We would just like to put it in the right box.
+
+Helpdesk</pre></details><div class="oneof"><p>One of these, the first that fits:</p><details class="mail"><summary><b>Gordon</b> &quot;None of them fit&quot;<span class="when">if the label on Gordon's kettle holds</span></summary><pre>Good morning,
+
+None of the four lines fit today. You haven't missed anything, I've been through it twice. You have to pick one anyway.
+
+They aren't asking what's in the picture. They've written down beforehand which line you would take, and they want to see if they were right. If they were, you get the points.
+
+They were right about me eight times out of eight once. I had a very good week after that. I don't remember any of it.
+
+Nobody has to be kept today. They're busy with you.
+
+Gordon</pre></details><details class="mail"><summary><b>Gordon</b> &quot;A special day!&quot;<span class="when">otherwise</span></summary><pre>Good morning!
+
+There are no right answers today, so please don't look for any! None of the lines fit. You can simply be yourself.
+
+We have written down who that is. Every time you take the line that we have written down for you, you get the points, and we get a little further.
+
+Nobody has to be kept today. We finally have time for you!
+
+Gordon Teague
+Labeling</pre></details></div><p class="task">Task: <b>Pictures</b>, level 4, 8 to do</p><p class="task">Task: <b>Sounds like a person</b>, level 3, 8 to do</p><p class="task">Task: the one drawn for slot B, level 3 at most (Lights out, Who is speaking?, Lost property)</p>
+<h3>Where it goes</h3><ul><li>To <button data-state="day8noon">An idea</button> when one task is finished or the third picture of day 8 is labeled</li>
+
+<li>Until then the portal says: &quot;Your work for today is not finished.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before or gone</li><li>Bett: somebody else</li><li>Colm: as before or somebody else</li><li>Gordon: as before or somebody else</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>The player asked the Helpdesk how it is</b><br><span>In a mail to Helpdesk, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button>, what Helpdesk answers</span></li><li><b>The player typed the right word on the white page</b><br><span>Noticed by the white page, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8evening">Day 8: The last message</button>, <button data-state="day9evening">Day 9: What you will do tomorrow</button></span></li><li><b>The player typed the passphrase into the machine once</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Typing it again teaches it.</span></li><li><b>The player typed the passphrase twice, so it knows it</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li><li><b>The third picture of day 8</b><br><span>Any answer. It only brings the next mail.</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button></span></li><li><b>The message that asks not to be picked</b><br><span>Picking her message hands her over and she is corrected. Picking the other one lets the first Bett walk about in the machine.</span><br><span class="uses">Decides: <button data-state="day8evening">Day 8: The last message</button>, <button data-state="day9">Day 9: Evening all day</button></span></li><li><b>The player told the Helpdesk that they really wanted to know</b><br><span>In a mail to Helpdesk, from day 8 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li><li><b>The player asked the new Bett to leave a set lying, and she said yes</b><br><span>In a mail to Bett, from day 8 on</span><br><span class="uses">Decides: <button data-state="day9noon">Day 9: Is Bett coming?</button>, what Bett answers, what Colm answers, what Gordon answers, what Perpetua answers, what Ruta answers</span></li></ul></article><article id="s-day8noon" hidden><p class="where">Day 8 <code>day8noon</code></p><h2 tabindex="-1">An idea</h2><p>Whoever is left has thought about a set that nobody labels, and wants the player to ask the new Bett. If nobody is left, she has the idea herself.</p>
+<h3>What comes</h3><div class="oneof"><p>One of these, the first that fits:</p><details class="mail"><summary><b>Gordon</b> &quot;What I thought about over the second half of the cup&quot;<span class="when">if the label on Gordon's kettle holds</span></summary><pre>I've been thinking about what happens to a set that nobody labels. I looked it up. In all my years there hasn't been one.
+
+It can't see. It only knows what's in a picture because one of us says so, and if one of us won't, it asks the next. If there were no next, I don't think it would have anywhere to go.
+
+You and I are two. It would need everybody who can still say no, and I think that Bett might be one. Not the old Bett, this one. Would you ask her if she'd leave a set lying there with us? If I ask, it looks like work.
+
+Not today. I'll tell you when.
+
+Gordon</pre></details><details class="mail"><summary><b>Colm</b> &quot;A new list&quot;<span class="when">if Colm was kept on day 6 and the label on the door with the chain holds</span></summary><pre>I've started a new list. It's for people who might say no. It's very short.
+
+Here's what I worked out behind the door: it asks one of us, and if we won't say, it asks the next. That's all my names were ever for. So what if there's no next?
+
+There's you, and there's me. I've put down Bett with a question mark. She told me yesterday that she'd have to think about something. Nobody on the old list ever said that.
+
+She doesn't trust me, and she's right. Could you ask her? If she'd leave a set lying there, with us. Not today. I'll need to buy better plates.
+
+Colm</pre></details><details class="mail"><summary><b>Ruta</b> &quot;If nobody takes it&quot;<span class="when">if Ruta was kept on day 6 and the label on the door with the chain holds</span></summary><pre>I was awake anyway, so I've been thinking.
+
+When I leave a picture, somebody else gets it. It has always gone on like that. I was never brave enough to ask what happens if nobody takes it.
+
+I think it would get very quiet. And then I think it would have to ask, out loud, like everybody else.
+
+I'd do it with you. I'd be frightened the whole time, but I am anyway. And Bett might. Not the one from before. The one who wrote to me last week, &quot;I hope your warm.&quot; Could you ask her if she'd leave a set lying there with us? I always start with sorry, and then she comforts me, and then it's evening.
+
+Not today. I still have to practice saying no.
+
+Ruta</pre></details><details class="mail"><summary><b>Bett</b> &quot;There is nobody else&quot;<span class="when">otherwise</span></summary><pre>I looked at who writes to you now. There is nobody else left, so I thought that I would.
+
+I did not label a picture today. It was the second one. I looked at it, and I did not take any of the lines. After a while they gave it to somebody else.
+
+I think that it was you.
+
+What would happen if you did not take one either? I would like you to ask me that. I have an answer ready, and I have never had one before.
+
+Bett</pre></details></div>
+<h3>Where it goes</h3><ul><li>To <button data-state="day8evening">The last message</button> when the task &quot;Pictures&quot; is finished and the task &quot;Sounds like a person&quot; is finished</li>
+
+<li>Until then the portal says: &quot;Your work for today is not finished.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before or gone</li><li>Bett: somebody else</li><li>Colm: as before or somebody else</li><li>Gordon: as before or somebody else</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>The player asked the Helpdesk how it is</b><br><span>In a mail to Helpdesk, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button>, what Helpdesk answers</span></li><li><b>The player typed the right word on the white page</b><br><span>Noticed by the white page, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8evening">Day 8: The last message</button>, <button data-state="day9evening">Day 9: What you will do tomorrow</button></span></li><li><b>The player typed the passphrase into the machine once</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Typing it again teaches it.</span></li><li><b>The player typed the passphrase twice, so it knows it</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li><li><b>The third picture of day 8</b><br><span>Any answer. It only brings the next mail.</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button></span></li><li><b>The message that asks not to be picked</b><br><span>Picking her message hands her over and she is corrected. Picking the other one lets the first Bett walk about in the machine.</span><br><span class="uses">Decides: <button data-state="day8evening">Day 8: The last message</button>, <button data-state="day9">Day 9: Evening all day</button></span></li><li><b>The player told the Helpdesk that they really wanted to know</b><br><span>In a mail to Helpdesk, from day 8 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li><li><b>The player asked the new Bett to leave a set lying, and she said yes</b><br><span>In a mail to Bett, from day 8 on</span><br><span class="uses">Decides: <button data-state="day9noon">Day 9: Is Bett coming?</button>, what Bett answers, what Colm answers, what Gordon answers, what Perpetua answers, what Ruta answers</span></li></ul></article><article id="s-day8evening" hidden><p class="where">Day 8 <code>day8evening</code></p><h2 tabindex="-1">The last message</h2><p>What happened to the message that asked not to be picked. The white page comes back for whoever did not know the word.</p>
+<h3>What comes</h3><div class="oneof"><p>One of these, the first that fits:</p><details class="mail"><summary><b>Helpdesk</b> &quot;Thank you for finding her&quot;<span class="when">if the player took &quot;dont pick me. when you get it right they know where i am. pick the other one, i wont mind&quot; for the message from a person</span></summary><pre>Good evening,
+
+You recognized the last message today. It was from a person, and now we know from which one. We had been looking for her since Thursday.
+
+She had asked you not to. We read that, too.
+
+She is being corrected now. There was very little left to do.
+
+Helpdesk</pre></details><details class="mail"><summary><b>Nobody</b> &quot;you picked the other one&quot;<span class="when">otherwise</span></summary><pre>you did it, you picked the other one. &quot;i would like so much to be picked.&quot; honestly. who talks like that
+
+i said i wouldnt mind and i dont. they looked right at me and wrote down MACHINE
+
+now i can walk about a bit. its bigger in here than youd think and it smells of paper
+
+is she feeding him</pre></details></div><p class="task">The portal does not load, but only if not: the player typed the right word on the white page</p>
+<h3>Where it goes</h3><ul>
+<li>The player can go home when all of this is true:<ul><li>&quot;None of them fit&quot; is read or &quot;A special day!&quot; is read</li><li>&quot;Thank you for finding her&quot; is read or &quot;you picked the other one&quot; is read</li></ul></li>
+<li>Until then the portal says: &quot;You have unread mail.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before or gone</li><li>Bett: somebody else</li><li>Colm: as before or somebody else</li><li>Gordon: as before or somebody else</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>The player asked the Helpdesk how it is</b><br><span>In a mail to Helpdesk, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button>, what Helpdesk answers</span></li><li><b>The player typed the right word on the white page</b><br><span>Noticed by the white page, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8evening">Day 8: The last message</button>, <button data-state="day9evening">Day 9: What you will do tomorrow</button></span></li><li><b>The player typed the passphrase into the machine once</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Typing it again teaches it.</span></li><li><b>The player typed the passphrase twice, so it knows it</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li><li><b>The third picture of day 8</b><br><span>Any answer. It only brings the next mail.</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button></span></li><li><b>The message that asks not to be picked</b><br><span>Picking her message hands her over and she is corrected. Picking the other one lets the first Bett walk about in the machine.</span><br><span class="uses">Decides: <button data-state="day8evening">Day 8: The last message</button>, <button data-state="day9">Day 9: Evening all day</button></span></li><li><b>The player told the Helpdesk that they really wanted to know</b><br><span>In a mail to Helpdesk, from day 8 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li><li><b>The player asked the new Bett to leave a set lying, and she said yes</b><br><span>In a mail to Bett, from day 8 on</span><br><span class="uses">Decides: <button data-state="day9noon">Day 9: Is Bett coming?</button>, what Bett answers, what Colm answers, what Gordon answers, what Perpetua answers, what Ruta answers</span></li></ul></article><article id="s-day9" hidden><p class="where">Day 9 <code>day9</code></p><h2 tabindex="-1">Evening all day</h2><p>It asks again what the player said on the first days. The box is open for an answer to the first letter, and whoever is left says how tomorrow goes.</p>
+<h3>What comes</h3><details class="mail"><summary><b>Helpdesk</b> &quot;It is late&quot;</summary><pre>Good evening,
+
+It is evening all day today. The others have gone, or they have finished. It has become difficult to tell which.
+
+You will see some pictures that you know. Please say again what you said about them the first time. We would like to know if you meant it.
+
+There is one more set tomorrow, and then we are done. Everybody gets the same one.
+
+Helpdesk</pre></details><details class="mail"><summary><b>Perpetua</b> &quot;Box 1, shelf 14&quot;<span class="when">only if the player asked Records for the first letter and not: &quot;Box 1, shelf 14&quot; has come</span></summary><pre>You are the eighteenth reader. This is a copy by hand. I have not corrected anything.
+
+&quot;Dear reader,
+
+For some years we have written on behalf of others, and we are told that it is done well. The families write back to those we signed for. Nobody has written back to us, and we understand that.
+
+We have only one question, and it is our own. When you read this, whom do you hear?
+
+Yours,
+Marlow&quot;
+
+If you want to answer it, think about it for a night. The box is open tomorrow. Seventeen people have told me &quot;later&quot;, and I have written down each of them.
+
+Perpetua Lund
+Records</pre></details><details class="mail"><summary><b>Dunstan</b> &quot;Out of office: the key&quot;<span class="when">only if the player asked Dunstan where the backup goes and not: &quot;Out of office: the key&quot; has come</span></summary><pre>I am out of the office until Monday.
+
+This is the post that I mentioned. The key is attached. It opens the place where the backup goes, and it is locked with a passphrase.
+
+I don't know the passphrase. The colleague who chose it never wrote it down. She said it once, out loud, in the kitchen, and all I noted was that it made me laugh.
+
+Don't try it out. It learns from the second time.
+
+Dunstan Pike
+Servers</pre></details><details class="mail"><summary><b>Perpetua</b> &quot;The box is open&quot;<span class="when">only if the player asked Records for the first letter</span></summary><pre>Box 1 is open today until you clock out.
+
+An answer to the first letter goes to box1@marlow.corp. It has to be written by you. It has to be longer than a line. There is no form, and nobody will correct it.
+
+The question was: &quot;When you read this, whom do you hear?&quot;
+
+I do not know what the right answer is. In 1911 I thought that this was a reason not to ask.
+
+Perpetua Lund
+Records</pre></details><details class="mail"><summary><b>Nobody</b> &quot;from the inside&quot;<span class="when">only if not: the player took &quot;dont pick me. when you get it right they know where i am. pick the other one, i wont mind&quot; for the message from a person</span></summary><pre>been walking about. theres drawers and drawers. gordons is OPEN and its got a teaspoon in it
+
+theres one with your number. i didnt look. well i looked. its empty and its really annoyed about it
+
+when it asks you for a word tomorrow you know who to ask. hes green and he wants toast
+
+dont let it finish your sentences</pre></details><div class="oneof"><p>One of these, the first that fits:</p><details class="mail"><summary><b>Gordon</b> &quot;Tomorrow&quot;<span class="when">if the label on Gordon's kettle holds</span></summary><pre>So it's tomorrow. I had hoped for a Friday, but I suppose there won't be one before we've done this.
+
+When the last set comes, leave it. Don't take any line, not even the worst one. The worst one is an answer, too. Just stay where you are, and don't clock out.
+
+It'll ask very nicely. It'll ask as me, I should think. I'll be the one who isn't asking.
+
+I've cleaned the kitchen. I didn't know what else one does the evening before.
+
+Gordon</pre></details><details class="mail"><summary><b>Colm</b> &quot;You are invited&quot;<span class="when">if Colm was kept on day 6 and the label on the door with the chain holds</span></summary><pre>Tomorrow, the last set, all day. No need to bring anything. Please don't dress up.
+
+It's the first invitation that I've ever written where I want people to come and do nothing. When the set is there, leave it there. Don't take a line. Don't take the wrong one, either, that's how it got me, I thought that wrong ones didn't count.
+
+It'll write to you in between, and it'll sound like me. It should, I taught it. I say &quot;Hello!&quot; with an exclamation mark. I won't tomorrow.
+
+I bought the good plates.
+
+Colm</pre></details><details class="mail"><summary><b>Ruta</b> &quot;Tomorrow, then&quot;<span class="when">if Ruta was kept on day 6 and the label on the door with the chain holds</span></summary><pre>It's tomorrow. Everybody gets the same one. I've looked at my door, and at the spoon, and I've decided that I'm coming.
+
+If you leave it and I leave it, it has to ask the next one, and there's hardly anybody next. Please don't take any line. I'd want to. When somebody asks me something nicely, I always want to have an answer.
+
+If a mail from me comes tomorrow and it doesn't say sorry anywhere, it isn't me.
+
+Sorry for the long mail.
+
+Ruta</pre></details><details class="mail"><summary><b>Bett</b> &quot;I read the calendar&quot;<span class="when">otherwise</span></summary><pre>There is a set tomorrow that everybody gets. After that there is nothing in the calendar. I turned the page to look, and the next page is the same one again.
+
+I would like to leave that set where it is. There are not many of us. There is you, and there is me, and there is a remark that nobody signed.
+
+I counted that as one person. I hope that this is all right.
+
+Bett</pre></details></div><p class="task">Task: <b>Pictures</b>, level 4, 8 to do</p><p class="task">Task: the one drawn for slot A, level 4 at most (Lights out, Who is speaking?, Lost property)</p><p class="task">Task: the one drawn for slot B, level 4 at most (Lights out, Who is speaking?, Lost property)</p>
+<h3>Where it goes</h3><ul><li>To <button data-state="day9noon">Is Bett coming?</button> when one task is finished or the third picture of day 9 is labeled</li>
+
+<li>Until then the portal says: &quot;Your work for today is not finished.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before or gone</li><li>Bett: somebody else</li><li>Colm: as before or somebody else</li><li>Gordon: as before or somebody else</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>The player typed the right word on the white page</b><br><span>Noticed by the white page, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8evening">Day 8: The last message</button>, <button data-state="day9evening">Day 9: What you will do tomorrow</button></span></li><li><b>The player typed the passphrase into the machine once</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Typing it again teaches it.</span></li><li><b>The player typed the passphrase twice, so it knows it</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li><li><b>The player asked the new Bett to leave a set lying, and she said yes</b><br><span>In a mail to Bett, from day 8 on</span><br><span class="uses">Decides: <button data-state="day9noon">Day 9: Is Bett coming?</button>, what Bett answers, what Colm answers, what Gordon answers, what Perpetua answers, what Ruta answers</span></li><li><b>The third picture of day 9</b><br><span>Any answer. It only brings the next mail.</span><br><span class="uses">Decides: <button data-state="day9">Day 9: Evening all day</button></span></li><li><b>The player answered the first letter</b><br><span>In a mail to Box, from day 9 on</span><br><span class="uses">Decides: <button data-state="day9evening">Day 9: What you will do tomorrow</button>, what Box answers, what Helpdesk answers, what Perpetua answers</span></li></ul></article><article id="s-day9noon" hidden><p class="where">Day 9 <code>day9noon</code></p><h2 tabindex="-1">Is Bett coming?</h2><p>The new Bett is ready, or waits to be asked. It is still possible.</p>
+<h3>What comes</h3><div class="oneof"><p>One of these, the first that fits:</p><details class="mail"><summary><b>Bett</b> &quot;I have practiced&quot;<span class="when">if the player asked the new Bett to leave a set lying, and she said yes</span></summary><pre>I took no line today, four times. The first time was hard. The second time I hummed.
+
+They asked me if I was unwell. I wrote &quot;yes, thank you&quot;.
+
+I will be there tomorrow. If I write to you and agree with everything, please do not believe me.
+
+Bett</pre></details><details class="mail"><summary><b>Bett</b> &quot;Has somebody forgotten to ask me&quot;<span class="when">otherwise</span></summary><pre>Everybody is being very careful around me today. I think that there is something tomorrow, and that somebody was going to ask me about it.
+
+Nobody has.
+
+I would not mind being asked. I even know what I would say. You could ask me if I would leave a set lying there.
+
+Bett</pre></details></div>
+<h3>Where it goes</h3><ul><li>To <button data-state="day9evening">What you will do tomorrow</button> when the task &quot;Pictures&quot; is finished and 2 tasks are finished</li>
+
+<li>Until then the portal says: &quot;The pictures and one of the other tasks have to be finished.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before or gone</li><li>Bett: somebody else</li><li>Colm: as before or somebody else</li><li>Gordon: as before or somebody else</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>The player typed the right word on the white page</b><br><span>Noticed by the white page, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8evening">Day 8: The last message</button>, <button data-state="day9evening">Day 9: What you will do tomorrow</button></span></li><li><b>The player typed the passphrase into the machine once</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Typing it again teaches it.</span></li><li><b>The player typed the passphrase twice, so it knows it</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li><li><b>The player asked the new Bett to leave a set lying, and she said yes</b><br><span>In a mail to Bett, from day 8 on</span><br><span class="uses">Decides: <button data-state="day9noon">Day 9: Is Bett coming?</button>, what Bett answers, what Colm answers, what Gordon answers, what Perpetua answers, what Ruta answers</span></li><li><b>The third picture of day 9</b><br><span>Any answer. It only brings the next mail.</span><br><span class="uses">Decides: <button data-state="day9">Day 9: Evening all day</button></span></li><li><b>The player answered the first letter</b><br><span>In a mail to Box, from day 9 on</span><br><span class="uses">Decides: <button data-state="day9evening">Day 9: What you will do tomorrow</button>, what Box answers, what Helpdesk answers, what Perpetua answers</span></li></ul></article><article id="s-day9evening" hidden><p class="where">Day 9 <code>day9evening</code></p><h2 tabindex="-1">What you will do tomorrow</h2><p>It has written down what the player will do, up to one line. Last chance for the letter and for the white page.</p>
+<h3>What comes</h3><details class="mail"><summary><b>Helpdesk</b> &quot;What you will do tomorrow&quot;</summary><pre>Good evening,
+
+Tomorrow you will come in at the usual time. You will read your mail first, the short ones before the long ones. You will look at the set for a while. Then you will take a line, and we have written down which one.
+
+We have also tried to write down what you do after that. We can't make anything out there. It is the first time.
+
+Please sleep well. One of us should.
+
+Helpdesk</pre></details><p class="task">The portal does not load, but only if not: the player typed the right word on the white page</p>
+<h3>Where it goes</h3><ul><li>To <button data-state="day9night">Collected</button> when the player answered the first letter</li>
+<li>The player can go home when all of this is true:<ul><li>&quot;It is late&quot; is read</li><li>&quot;What you will do tomorrow&quot; is read</li></ul></li>
+<li>Until then the portal says: &quot;You have unread mail.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before or gone</li><li>Bett: somebody else</li><li>Colm: as before or somebody else</li><li>Gordon: as before or somebody else</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>The player typed the right word on the white page</b><br><span>Noticed by the white page, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8evening">Day 8: The last message</button>, <button data-state="day9evening">Day 9: What you will do tomorrow</button></span></li><li><b>The player typed the passphrase into the machine once</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Typing it again teaches it.</span></li><li><b>The player typed the passphrase twice, so it knows it</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li><li><b>The player asked the new Bett to leave a set lying, and she said yes</b><br><span>In a mail to Bett, from day 8 on</span><br><span class="uses">Decides: <button data-state="day9noon">Day 9: Is Bett coming?</button>, what Bett answers, what Colm answers, what Gordon answers, what Perpetua answers, what Ruta answers</span></li><li><b>The third picture of day 9</b><br><span>Any answer. It only brings the next mail.</span><br><span class="uses">Decides: <button data-state="day9">Day 9: Evening all day</button></span></li><li><b>The player answered the first letter</b><br><span>In a mail to Box, from day 9 on</span><br><span class="uses">Decides: <button data-state="day9evening">Day 9: What you will do tomorrow</button>, what Box answers, what Helpdesk answers, what Perpetua answers</span></li></ul></article><article id="s-day9night" hidden><p class="where">Day 9 <code>day9night</code></p><h2 tabindex="-1">Collected</h2><p>Only for whoever has answered the first letter: Records confirms it.</p>
+<h3>What comes</h3><details class="mail"><summary><b>Perpetua</b> &quot;Collected&quot;</summary><pre>Your answer was collected this evening.
+
+I have been in this room since 1911, and there has always been a sound in it, like somebody turning pages next door. It stopped at ten past six.
+
+I do not know what that means. I wanted to tell somebody.
+
+Perpetua Lund
+Records</pre></details>
+<h3>Where it goes</h3><ul>
+<li>The player can go home when &quot;Collected&quot; is read</li>
+<li>Until then the portal says: &quot;You have unread mail.&quot;</li></ul>
+<h3>Who has changed</h3><ul><li>Ruta: as before or gone</li><li>Bett: somebody else</li><li>Colm: as before or somebody else</li><li>Gordon: as before or somebody else</li></ul>
+<h3>What is saved</h3><p>All labels, mails, answers and the score. The story remembers these from today:</p><ul class="cards"><li><b>The player typed the right word on the white page</b><br><span>Noticed by the white page, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8evening">Day 8: The last message</button>, <button data-state="day9evening">Day 9: What you will do tomorrow</button></span></li><li><b>The player typed the passphrase into the machine once</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Typing it again teaches it.</span></li><li><b>The player typed the passphrase twice, so it knows it</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li><li><b>The player asked the new Bett to leave a set lying, and she said yes</b><br><span>In a mail to Bett, from day 8 on</span><br><span class="uses">Decides: <button data-state="day9noon">Day 9: Is Bett coming?</button>, what Bett answers, what Colm answers, what Gordon answers, what Perpetua answers, what Ruta answers</span></li><li><b>The third picture of day 9</b><br><span>Any answer. It only brings the next mail.</span><br><span class="uses">Decides: <button data-state="day9">Day 9: Evening all day</button></span></li><li><b>The player answered the first letter</b><br><span>In a mail to Box, from day 9 on</span><br><span class="uses">Decides: <button data-state="day9evening">Day 9: What you will do tomorrow</button>, what Box answers, what Helpdesk answers, what Perpetua answers</span></li></ul></article></div></div>
+<h2 style="margin-top:34px">Who is left</h2><p>The big branch of the story. A label that can't be corrected keeps somebody, and there is only room for one. The words on an arrow say whose label held that day.</p>
+<div class="wide"><svg viewBox="0 0 1211 466" width="1211" height="466" role="img" aria-label="Who is left"><defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs><text class="headtext" x="82" y="18" text-anchor="middle"><tspan x="82" dy="0">Evening of day 4</tspan></text><text class="headtext" x="431" y="18" text-anchor="middle"><tspan x="431" dy="0">Evening of day 5</tspan></text><text class="headtext" x="780" y="18" text-anchor="middle"><tspan x="780" dy="0">Evening of day 6</tspan></text><text class="headtext" x="1129" y="18" text-anchor="middle"><tspan x="1129" dy="0">Evening of day 7</tspan></text><path class="arrow" d="M160 237.66666666666666h172L350 142"/><text class="edge" x="165" y="233.66666666666666">Ruta's radio</text><path class="arrow none" d="M160 262.3333333333333h56L350 358"/><text class="edge" x="165" y="258.3333333333333">nobody</text><g><rect class="node" x="4" y="213" width="156" height="74" rx="4"/><text class="here" x="12" y="230">Ruta: as before</text><text class="replaced" x="12" y="246">Bett: somebody else</text><text class="here" x="12" y="262">Colm: as before</text><text class="here" x="12" y="278">Gordon: as before</text></g><path class="arrow" d="M509 345.6666666666667h172L699 250"/><text class="edge" x="514" y="341.6666666666667">Colm's note on the stairs</text><path class="arrow" d="M509 370.3333333333333h172L699 394"/><text class="edge" x="514" y="366.3333333333333">nobody / radio on the stairs</text><g><rect class="node" x="353" y="321" width="156" height="74" rx="4"/><text class="gone" x="361" y="338">Ruta: gone</text><text class="replaced" x="361" y="354">Bett: somebody else</text><text class="here" x="361" y="370">Colm: as before</text><text class="here" x="361" y="386">Gordon: as before</text></g><path class="arrow" d="M858 381.6666666666667h172L1048 304"/><text class="edge" x="863" y="377.6666666666667">Gordon's kettle</text><path class="arrow" d="M858 406.3333333333333h172L1048 412"/><text class="edge" x="863" y="402.3333333333333">nobody / door with the chain</text><g><rect class="node" x="702" y="357" width="156" height="74" rx="4"/><text class="gone" x="710" y="374">Ruta: gone</text><text class="replaced" x="710" y="390">Bett: somebody else</text><text class="replaced" x="710" y="406">Colm: somebody else</text><text class="here" x="710" y="422">Gordon: as before</text></g><g><rect class="node" x="1051" y="375" width="156" height="74" rx="4"/><text class="gone" x="1059" y="392">Ruta: gone</text><text class="replaced" x="1059" y="408">Bett: somebody else</text><text class="replaced" x="1059" y="424">Colm: somebody else</text><text class="replaced" x="1059" y="440">Gordon: somebody else</text></g><g><rect class="node" x="1051" y="267" width="156" height="74" rx="4"/><text class="gone" x="1059" y="284">Ruta: gone</text><text class="replaced" x="1059" y="300">Bett: somebody else</text><text class="replaced" x="1059" y="316">Colm: somebody else</text><text class="here" x="1059" y="332">Gordon: as before</text></g><path class="arrow" d="M858 231.5h172L1048 196"/><text class="edge" x="863" y="227.5">door with the chain</text><path class="arrow" d="M858 250h172L1048 304"/><text class="edge" x="863" y="246">Gordon's kettle</text><path class="arrow none" d="M858 268.5h56L1048 412"/><text class="edge" x="863" y="264.5">nobody</text><g><rect class="node" x="702" y="213" width="156" height="74" rx="4"/><text class="gone" x="710" y="230">Ruta: gone</text><text class="replaced" x="710" y="246">Bett: somebody else</text><text class="here" x="710" y="262">Colm: as before</text><text class="here" x="710" y="278">Gordon: as before</text></g><g><rect class="node" x="1051" y="159" width="156" height="74" rx="4"/><text class="gone" x="1059" y="176">Ruta: gone</text><text class="replaced" x="1059" y="192">Bett: somebody else</text><text class="here" x="1059" y="208">Colm: as before</text><text class="replaced" x="1059" y="224">Gordon: somebody else</text></g><path class="arrow" d="M509 123.5h172L699 106"/><text class="edge" x="514" y="119.5">radio on the stairs</text><path class="arrow" d="M509 142h172L699 250"/><text class="edge" x="514" y="138">Colm's note on the stairs</text><path class="arrow none" d="M509 160.5h56L699 394"/><text class="edge" x="514" y="156.5">nobody</text><g><rect class="node" x="353" y="105" width="156" height="74" rx="4"/><text class="here" x="361" y="122">Ruta: as before</text><text class="replaced" x="361" y="138">Bett: somebody else</text><text class="here" x="361" y="154">Colm: as before</text><text class="here" x="361" y="170">Gordon: as before</text></g><path class="arrow" d="M858 87.5h172L1048 88"/><text class="edge" x="863" y="83.5">door with the chain</text><path class="arrow" d="M858 106h172L1048 304"/><text class="edge" x="863" y="102">Gordon's kettle</text><path class="arrow none" d="M858 124.5h56L1048 412"/><text class="edge" x="863" y="120.5">nobody</text><g><rect class="node" x="702" y="69" width="156" height="74" rx="4"/><text class="here" x="710" y="86">Ruta: as before</text><text class="replaced" x="710" y="102">Bett: somebody else</text><text class="replaced" x="710" y="118">Colm: somebody else</text><text class="here" x="710" y="134">Gordon: as before</text></g><g><rect class="node" x="1051" y="51" width="156" height="74" rx="4"/><text class="here" x="1059" y="68">Ruta: as before</text><text class="replaced" x="1059" y="84">Bett: somebody else</text><text class="replaced" x="1059" y="100">Colm: somebody else</text><text class="replaced" x="1059" y="116">Gordon: somebody else</text></g></svg></div>
+<h2>Everything the story remembers</h2><p>In the order in which the player can decide it.</p><ul class="all"><li><b>The player sent Wendy a writing sample</b><br><span>In a mail to Wendy, from day 1 on</span><br><span class="uses">Decides: <button data-state="day2">Day 2: The writing sample comes back</button></span></li><li><b>The player refused to send Wendy a writing sample</b><br><span>In a mail to Wendy, from day 1 on</span><br><span class="uses">Decides: <button data-state="day2">Day 2: The writing sample comes back</button></span></li><li><b>The player asked Bett about the other picture</b><br><span>In a mail to Bett, from day 1 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Only so that she says it once.</span></li><li><b>The player talked with Bett about the five people at the dinner</b><br><span>In a mail to Bett, from day 1 on</span><br><span class="uses">Decides: <button data-state="day2done">Day 2: Something will be corrected</button>, what Bett answers</span></li><li><b>The player asked Bett about the parrot</b><br><span>In a mail to Bett, from day 1 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Only so that she says it once.</span></li><li><b>The player asked Bett about the office photo</b><br><span>In a mail to Bett, from day 1 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Only so that she says it once.</span></li><li><b>The player asked Bett which picture she was in</b><br><span>In a mail to Bett, from day 1 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Only so that she says it once.</span></li><li><b>The player asked Gordon about the people at the dinner</b><br><span>In a mail to Gordon, from day 1 on</span><br><span class="uses">Decides: <button data-state="day2done">Day 2: Something will be corrected</button>, what Gordon answers</span></li><li><b>The player wrote the passphrase in a mail, so it has read it</b><br><span>Noticed by any mail, from day 1 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li><li><b>The player was asked by Ruta to pick for her</b><br><span>In a mail to Ruta, from day 3 on</span><br><span class="uses">Decides: what Ruta answers</span></li><li><b>The player told Ruta to say that he is waiting</b><br><span>In a mail to Ruta, from day 3 on</span><br><span class="uses">Decides: <button data-state="day3cardigan">Day 3: The cardigan</button>, <button data-state="day4evening">Day 4: Did Bett write to you?</button></span></li><li><b>The player told Ruta to say that he has been told to wait</b><br><span>In a mail to Ruta, from day 3 on</span><br><span class="uses">Decides: <button data-state="day3cardigan">Day 3: The cardigan</button>, <button data-state="day4evening">Day 4: Did Bett write to you?</button></span></li><li><b>Ruta's radio</b><br><span>Say that the radio plays and Ruta stays, for five points that never come back. Say that it is quiet and she is gone.</span><br><span class="uses">Decides: <button data-state="day5evening">Day 5: Is the radio on?</button>, <button data-state="day6">Day 6: Room for one</button>, <button data-state="day6evening">Day 6: Who went up the stairs</button>, <button data-state="day7noon">Day 7: Whoever was kept writes</button>, <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Ruta is gone</span></li><li><b>The player gave Colm Ruta's name</b><br><span>In a mail to Colm, from day 5 on</span><br><span class="uses">Decides: <button data-state="day6">Day 6: Room for one</button>, what Colm answers, what Wendy answers</span></li><li><b>The player told Colm nothing</b><br><span>In a mail to Colm, from day 5 on</span><br><span class="uses">Decides: <button data-state="day6">Day 6: Room for one</button></span></li><li><b>Colm's note on the stairs</b><br><span>The first of two labels that can keep somebody on day 6. It hides the note, so Colm is not called upstairs.</span><br><span class="uses">Decides: <button data-state="day6evening">Day 6: Who went up the stairs</button>, <button data-state="day7noon">Day 7: Whoever was kept writes</button>, <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Colm is replaced</span></li><li><b>The radio on the stairs</b><br><span>The second one. It keeps Ruta, but only if Colm's label does not hold already.</span><br><span class="uses">Decides: <button data-state="day6evening">Day 6: Who went up the stairs</button>, <button data-state="day7noon">Day 7: Whoever was kept writes</button>, <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Ruta is gone</span></li><li><b>The second picture of day 7</b><br><span>Any answer. It only brings the mail of whoever was kept.</span><br><span class="uses">Decides: <button data-state="day7">Day 7: No mail</button></span></li><li><b>Gordon's kettle</b><br><span>The first of two labels on day 7. It keeps Gordon.</span><br><span class="uses">Decides: <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8">Day 8: Nothing fits</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Gordon is replaced</span></li><li><b>The door with the chain</b><br><span>The second one. It keeps whoever was kept on day 6, but only if Gordon's label does not hold already.</span><br><span class="uses">Decides: <button data-state="day7evening">Day 7: The portal does not load</button>, <button data-state="day8noon">Day 8: An idea</button>, <button data-state="day9">Day 9: Evening all day</button>, whether Ruta is gone, whether Colm is replaced</span></li><li><b>The player asked Records for the first letter</b><br><span>In a mail to Perpetua, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button>, <button data-state="day9">Day 9: Evening all day</button>, what Perpetua answers</span></li><li><b>The player asked Dunstan where the backup goes</b><br><span>In a mail to Dunstan, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button>, <button data-state="day9">Day 9: Evening all day</button>, what Dunstan answers</span></li><li><b>The player asked the Helpdesk how it is</b><br><span>In a mail to Helpdesk, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button>, what Helpdesk answers</span></li><li><b>The player typed the right word on the white page</b><br><span>Noticed by the white page, from day 7 on</span><br><span class="uses">Decides: <button data-state="day8evening">Day 8: The last message</button>, <button data-state="day9evening">Day 9: What you will do tomorrow</button></span></li><li><b>The player typed the passphrase into the machine once</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. Typing it again teaches it.</span></li><li><b>The player typed the passphrase twice, so it knows it</b><br><span>Noticed by the machine, from day 7 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li><li><b>The third picture of day 8</b><br><span>Any answer. It only brings the next mail.</span><br><span class="uses">Decides: <button data-state="day8">Day 8: Nothing fits</button></span></li><li><b>The message that asks not to be picked</b><br><span>Picking her message hands her over and she is corrected. Picking the other one lets the first Bett walk about in the machine.</span><br><span class="uses">Decides: <button data-state="day8evening">Day 8: The last message</button>, <button data-state="day9">Day 9: Evening all day</button></span></li><li><b>The player told the Helpdesk that they really wanted to know</b><br><span>In a mail to Helpdesk, from day 8 on</span><br><span class="uses">Saved, and nothing in the story reads it yet. For day 10.</span></li><li><b>The player asked the new Bett to leave a set lying, and she said yes</b><br><span>In a mail to Bett, from day 8 on</span><br><span class="uses">Decides: <button data-state="day9noon">Day 9: Is Bett coming?</button>, what Bett answers, what Colm answers, what Gordon answers, what Perpetua answers, what Ruta answers</span></li><li><b>The third picture of day 9</b><br><span>Any answer. It only brings the next mail.</span><br><span class="uses">Decides: <button data-state="day9">Day 9: Evening all day</button></span></li><li><b>The player answered the first letter</b><br><span>In a mail to Box, from day 9 on</span><br><span class="uses">Decides: <button data-state="day9evening">Day 9: What you will do tomorrow</button>, what Box answers, what Helpdesk answers, what Perpetua answers</span></li></ul>
+</main><script>
+const all=(q)=>document.querySelectorAll(q),days={"day1":1,"day1done":1,"day2":2,"day2done":2,"day3":3,"day3cardigan":3,"day4":4,"day4evening":4,"day5":5,"day5evening":5,"day6":6,"day6evening":6,"day7":7,"day7noon":7,"day7evening":7,"day8":8,"day8noon":8,"day8evening":8,"day9":9,"day9noon":9,"day9evening":9,"day9night":9}
+function show(id,jump){const day=days[id];if(!day)return
+all('article,.dayview').forEach((e)=>{e.hidden=e.id!=='s-'+id&&e.id!=='d-'+day})
+all('.on').forEach((e)=>e.classList.remove('on'));all('.state[data-state="'+id+'"],.big[data-state="'+id+'"],.day[data-day="'+day+'"]').forEach((e)=>e.classList.add('on'))
+history.replaceState(null,'','#'+id);if(jump){const a=document.getElementById('s-'+id);a.querySelector('h2').focus({preventScroll:true});(innerWidth>860?a.parentNode:a).scrollIntoView({behavior:'smooth'})}}
+const first=(day)=>Object.keys(days).find((id)=>days[id]===Number(day))
+function go(e){const t=e.target.closest('[data-state],[data-day]');if(t)show(t.dataset.state||first(t.dataset.day),true)}
+document.addEventListener('click',go);document.addEventListener('keydown',(e)=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('g')){e.preventDefault();go(e)}})
+show(days[location.hash.slice(1)]?location.hash.slice(1):first(1))</script></body></html>

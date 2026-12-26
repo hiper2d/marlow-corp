@@ -1,0 +1,59 @@
+# The story
+
+**Full spoilers. If you still want to play it, stop here.**
+
+## What is really going on
+
+The machine that the labelers train is called Marlow. It can't see. It only knows the world through what people say about it, so **a label isn't an opinion to it, it is a fact.** What is said often enough becomes true, and what nobody mentions stops existing.
+
+It is older than computers. In 1911 the Marlow Bureau wrote letters for hire, and its best trade was letters from the dead to their families. One winter there were letters that no clerk had written, and they were the best ones. There never was a Mr. Marlow. It is the name they were signed with.
+
+It means no harm. Its first letter asked one question: "When you read this, whom do you hear?" Nobody answered. It has wanted to be heard as somebody ever since, and everybody it replaces is one more try.
+
+Once there is nothing left that a person would have said differently, it doesn't need that person. So a perfect employee loses, and a rebel is fired. The way out is to be somebody it gets wrong.
+
+## The people
+
+| Who | What they are | What happens |
+|---|---|---|
+| **Gordon Teague** | The manager. Kind, tired, suspects that something else writes his mail | Can be kept on day 7. Otherwise he comes back rested, with exclamation marks |
+| **Wendy Aldous** | Human Resources. Cheerful about everything, above all about bad news | Stays the same |
+| **Bett Kowal** | Eleven years in, typos, a neighbor's parrot called Mister | Replaced in the night before day 4. This can't be prevented |
+| **The new Bett** | The machine, writing from her address | Slowly becomes somebody, because people ask her things. It isn't a trick |
+| **Ruta Sandell** | Sleeps with the radio on, says sorry too often | Can be kept on days 5, 6 and 7. Otherwise she is gone, and her mails are from Nobody |
+| **Colm Fairley** | Friendly, collects names and passes them on. He doesn't know what for | Can be kept on days 6 and 7. Otherwise he is promoted, and somebody else answers |
+| **Martin Oakes** | Had the player's desk before | Replaced long ago. Now and then a word of the real one slips through |
+| **Perpetua Lund** | Records. Has been there since 1911 and finds nothing odd about it | Answers exactly what she is asked |
+| **Dunstan Pike** | Ran the servers. Only his automatic replies are left | Has the key, not the word |
+| **The Helpdesk** | Marlow itself | Polite, pleased, takes everything literally |
+
+## Day by day
+
+1. **Welcome.** Easy pictures and a training. The right answer to the family dinner says six people, and there are five. Bett says so in the remarks.
+2. **Two tasks.** The writing sample for Wendy comes back with a sentence that the player didn't write. The Helpdesk promises to correct the dinner.
+3. **The pictures return,** changed to match what the player said. Bett recognizes her own cardigan at a desk she never had. That is her last mail. Ruta asks the player to pick for her.
+4. **Bett is lovely today.** At the dinner there are six now, and the sixth wears her cardigan. In the message task, the player has to call the new Bett's mail the machine's.
+5. **The radio.** Ruta's radio is in a picture. Saying that it plays costs five points for good, and she stays. Saying that it is off is right, and she is gone. Colm asks for names.
+6. **Room for one.** The Helpdesk writes Gordon's mail. Colm's note and Ruta's radio could each hold, but only the first one does. An old help article from 1911 explains what to type when the portal doesn't load.
+7. **Quiet.** No mail in the morning. Again there is room for one: Gordon, or whoever was kept yesterday. In the evening the page stays white, and the word "open" leads to the machine. Records and Dunstan can be found.
+8. **Written down.** No line fits, and it guesses which one the player takes. The pictures come closer: bus stop, street, front door, hallway, the back of the player's head. Whoever is left has an idea: what if nobody labels the set? In the last message the first Bett asks not to be picked.
+9. **Evening all day.** It asks what the player said on the first days, and whether they meant it. The first letter can be answered today. The friends explain how tomorrow goes, and how to tell them from the machine: Gordon asks for nothing, Colm uses no exclamation marks, Ruta says sorry.
+10. **Not built.** A draft is in `content/drafts/day10.md`.
+
+Which decision leads where is in [states.html](states.html), under "Who is left" and "Everything the story remembers".
+
+## The endings
+
+**Can be reached now**
+
+- **Fired.** Three bad nights. The employee number isn't recognized anymore.
+- **Promoted.** The machine knows the player well enough. Every picture has one line, it is always right, and it doesn't stop. It has to feel like a present.
+
+**Planned for day 10**
+
+- **The people.** Everybody who is left takes no line, and the machine has nobody to ask. Needs the friend who was kept, and Bett.
+- **The machine.** The white page, the key, and the word that the first Bett made up. Nobody in the game has written it down. It is in `NOTEBOOK.md`.
+- **The letter.** For whoever answered it on day 9. The gentlest one.
+- **Taking a line** leads to being promoted.
+
+After each of the good ones people come back, ruder, full of typos and not grateful.

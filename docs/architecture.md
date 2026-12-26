@@ -1,0 +1,67 @@
+# How the code is built
+
+No spoilers here. The files it names are full of them.
+
+React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 22.18 or newer runs the server's TypeScript as it is.
+
+## The parts
+
+| Where | What |
+|---|---|
+| `client/src/` | The portal. It draws what the server sends and keeps no game state. `App.tsx` holds the pages, one file per task |
+| `shared/types.ts` | What client and server say to each other: `View` and `Action` |
+| `shared/floor.ts` | The rules of Lights out |
+| `server/app.ts` | The API: login, limits, checking what comes in |
+| `server/engine.ts` | The state machine. Runs any story, knows none |
+| `server/story.ts` | The story as data: states, conditions, who answers when |
+| `server/content.ts`, `content/` | The handwritten files and the code that loads them |
+| `server/answers.ts` | Picks the handwritten answer to a mail |
+| `server/writer.ts`, `ai.ts`, `models.ts` | The AI. Every paid call goes through `writer.ts`, which counts the cost and stops at the limit |
+| `server/store.ts`, `redis.ts` | Saves: files on a computer, Upstash Redis online |
+| `server/main.ts`, `vercel.ts` | Starting it locally, starting it on Vercel |
+| `tools/` | Building, drawing pictures, making floors and music, `docs.ts` for the map of the states |
+
+## What happens when the player clicks
+
+1. The client sends an `Action` to `POST /api/me/action`, with a token in a header.
+2. `parseAction` keeps only known fields. Anything else is refused.
+3. `store.update` loads the save, and `engine.act` changes it. An action that makes no sense does nothing, so a repeated request is harmless.
+4. The engine checks whether the state leads on. Entering a state sends its mails and hands out its tasks.
+5. `engine.view` builds the answer field by field. Nothing reaches the browser unless it is named there.
+
+**A mail, with AI switched on:** the action saves the mail and chooses the handwritten answer, which waits. The client then calls `POST /api/me/answer`. The server hands the mail out once, asks the model outside of the save, and stores the result. If the connection breaks, the handwritten answer arrives by itself.
+
+## A save
+
+`Progress` in `server/engine.ts`: the current run, a copy of it for every morning, the drawn tasks, and which model writes for whom. When its shape changes, raise `SAVE_VERSION` in `server/store.ts` and add the step to `parseSave`.
+
+## Running it
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | The game on http://localhost:5173. AI is on if this Mac has the file with keys, see `tools/local.mjs` |
+| `npm run check` | Types, content, all tests, and whether the map is up to date. Vercel runs it before every build |
+| `npm run docs` | Writes `docs/states.html` |
+| `npm run play` | Plays all days in a real browser, on desktop and phone. `node test/play.mjs --part=1` to `6` plays a part |
+| `npm run play:built` | The same with the finished build |
+| `npm run build` | Writes `.vercel/output` |
+| `npm run test:live` | Lets real models answer. Needs keys and costs money |
+
+`npm run play` needs the headless Chrome that `browser.mjs` talks to.
+
+## The map of the states
+
+`tools/docs.ts` reads the story and draws it. `tools/walk.ts` plays 38 whole games through the real engine and decides something else each time. The check fails when a state, a mail or an ending was never reached, when a state has no description, or when it leads nowhere.
+
+After a change in the story: give a new state a `title` and an `about` in `server/story.ts`, name new signals in `tools/meanings.ts`, run `npm run docs`.
+
+## Settings
+
+| Name | For |
+|---|---|
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | The database. Without them saves are files in `data/`, and on Vercel the portal stays closed |
+| `MARLOW_AI=on` and a provider's key | Real models |
+| `CLIENT_ORIGIN` | Other sites that may use the API |
+| `PORT`, `DATA_DIR` | Local server |
+
+`GET /api/health` says whether there is a database and a model.
