@@ -6,17 +6,18 @@ Days 2 and 4 draw either Lights out or Who is speaking. People
 who answer: Gordon, Wendy, Bett, Helpdesk (from day 2), Ruta (day 3). From day 4 on Bett is replaced. Firing can now really happen, after
 day 3 at the earliest.
 
-First: **phase 4b in `PLAN.md`**: task 1, 2, then **2b, the night porter** (Alex's newest wish, moved up), then **2c, replies that take a while** (his newest; I proposed how, read `chat/new/` for his reaction), then 3 and on. New from him as well: 6b, every game a bit different. Alex played to the end of day 3 and was fired; what he asked for comes before day 5. Look in `chat/new/` for his
-answers: the shape of the assistant, Redis or Firebase. After tasks 1 to 4, a stranger plays all four days. Subagents can't open screenshots in `$TMPDIR` with Read: let them
-save into `shots/` instead.
+**Phase 4b is done except task 7** (a real model, switched off) and the picture piles of 6b. New since the last session: Training page, volume, night porter (a number falls on day 4), answers that take
+a while, main menu and plain pages, the assistant, three tunes, `seed` in the save (floors, order of answers, sentences, pairs and calls differ per game; seed 0 is the game as written).
+
+First: what the third stranger said (NOTEBOOK, if it's there), then `chat/new/`. Alex has to read the Policies page. Then plan day 5 properly (phase 5), with 4b task 7 beside it.
 
 **Every push to `main` goes online** as soon as Alex has connected Vercel and Upstash. Ask or read whether the first deploy worked: nothing was ever tried on
 the real services. `/api/health` says if the database is there. If the build output format makes trouble, the other way is the entry file Vercel
-describes in `handoffs/in/vercel-hono-docs.md`. `SAVE_VERSION` is 3 since this session: **from now on any change to the save's shape needs version 4** and a step in
+describes in `handoffs/in/vercel-hono-docs.md`. `SAVE_VERSION` is 4 and goes online with this session's push: **the next change to the save's shape needs version 5** and a step in
 `parseSave`.
 
 Run it: `npm run play` (dev) and `npm run play:built` (the folder Vercel gets) play all four days on desktop and phone with their own servers; run both and
-`npm run check` at once, that takes under a minute. Screenshots are in `shots/`. `npm run dev` is for people: http://localhost:5173. In the sandbox
+`npm run check` at once, that takes about 20 seconds. Each plays days 1 to 2 and days 3 to 4 at the same time. In tests that name a task or a floor, set `seed: 0`. Screenshots are in `shots/`. `npm run dev` is for people: http://localhost:5173. In the sandbox
 nothing notices file changes, so a running server is always stale.
 
 Adding a day: mails, a survey, `answers/<who>-<day>.txt`, a set, states and a goodbye in `server/story.ts`. Then write ten likely mails to each person
