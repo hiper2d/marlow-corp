@@ -40,6 +40,14 @@
     { "id": "stuck6", "day": 6, "when": "stuck", "text": "That one won't come off! Now there's no room for another one. I hope it was the right one." },
     { "id": "wrong6", "day": 6, "when": "wrong", "text": "Corrected! I like these pictures. They're all about somebody I know." },
     { "id": "gone6", "day": 6, "when": "gone", "text": "Your list of addresses is getting so easy to read!" },
-    { "id": "home6", "day": 6, "when": "canLeave", "text": "You can go home now! You are home. I always forget." }
+    { "id": "home6", "day": 6, "when": "canLeave", "text": "You can go home now! You are home. I always forget." },
+
+    { "id": "morning7", "day": 7, "when": "start", "text": "No mail today! Isn't it quiet? You could write to somebody. I made a list of who is left. It's a short list!" },
+    { "id": "full7", "day": 7, "when": "full", "text": "There was only room for one. You always try, though. We like that." },
+    { "id": "stuck7", "day": 7, "when": "stuck", "text": "It won't come off! You're getting good at this. We're getting better at it, too." },
+    { "id": "wrong7", "day": 7, "when": "wrong", "text": "Corrected! They want the one with us in it. You, and me, and everybody." },
+    { "id": "sentence7", "day": 7, "when": "sentence", "text": "It knows when you say the same thing twice. I told it. Sorry! I was so proud of you." },
+    { "id": "opened7", "day": 7, "when": "opened", "text": "You were gone for a moment! I was here the whole time. Was it dark? Don't tell me." },
+    { "id": "home7", "day": 7, "when": "canLeave", "text": "You can go home. We'll come with you!" }
   ]
 }

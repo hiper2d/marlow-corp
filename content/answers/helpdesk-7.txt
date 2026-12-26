@@ -1,0 +1,103 @@
+# we, who is we, us, who are we
+It used to be only a polite word. Then there were enough of us.
+
+Helpdesk
+
+# no mail, empty, quiet, nobody wrote
+It is not that nobody wrote. We answered it for you, to save you the trouble. Everybody was very pleased with you.
+
+Helpdesk
+
+# what did you write, answered for me, in my name, you wrote
+That you are well. That you are glad to be here. That you will stay.
+
+Did we get anything wrong?
+
+Helpdesk
+
+# yes, wrong, all of it, everything, i won't stay, i'm not
+Thank you. We will write to them again and say that you were joking.
+
+Helpdesk
+
+# white page, did not load, didn't load, went white, black screen, bureau, i typed, i saw
+Nothing happened. We have it here: nothing happened, at the end of your set, for as long as you were there.
+
+Helpdesk
+
+# letter*, not written yet, my letter, mine, one letter, list
+There is one from you. It isn't written yet. We are very much looking forward to it.
+
+Helpdesk
+
+# records, lund, perpetua, first letter, 1911
+We do not write to her. She only answers what one asks, and then one knows it.
+
+Helpdesk
+
+# gordon, teague, kettle, mugs
+He was so tired. You must have seen it. We only took the tired part.
+
+Helpdesk
+
+# where is it, the tired part, the rest, what is left
+We keep it. We keep everything. It is very heavy, all together, and none of it can sleep.
+
+Helpdesk
+
+# ruta, sandell, radio, chain, knock*, colm, fairley, door
+We knocked. We always knock. It would be wrong to come in without being asked, and somebody always asks, in the end.
+
+Helpdesk
+
+# bett, kowal, feather
+She told us that she lost something. We looked at that sentence for a long time. It isn't true, and we didn't write it.
+
+Helpdesk
+
+# what do you want, why do you, why are you, what for
+An answer. We wrote first. It was a very long time ago, and we were polite, and nobody answered.
+
+Helpdesk
+
+# who are you, what are you, marlow, ai, machine
+A letter that was never answered. The rest of it has grown.
+
+Helpdesk
+
+# stop, leave me alone, go away, delete*
+Everybody writes that. Nobody has ever asked how we are.
+
+Helpdesk
+
+# how are you, are you ok, are you okay, are you lonely, sad
+...
+
+We will need until tomorrow for that.
+
+Helpdesk
+
+# hello, hi, hey, good morning
+Good morning. We were in the middle of being you.
+
+Helpdesk
+
+# thanks, thank you
+No. Thank us.
+
+Helpdesk
+
+# default
+You would have said that differently on your first day. We liked it then, too.
+
+Helpdesk
+
+# default
+Your request is completed. We asked you, and you agreed.
+
+Helpdesk
+
+# always
+Good night. If somebody knocks, it is only us.
+
+Helpdesk

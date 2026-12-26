@@ -10,6 +10,7 @@ export type Condition =
   | { read: string } // a mail from content/mails, by file name
   | { setDone: string } // the survey included, if the set has one
   | { workDone: true } // all of today's sets
+  | { sets: number } // so many of today's sets
   /** Raised by a character's reply. Never the only way out of a state. */
   | { signal: string }
   | { wroteTo: string } // a person
@@ -234,6 +235,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if ('read' in c) return run.mail.some((m) => 'text' in m && m.text === c.read && m.read)
     if ('setDone' in c) return finished(run, c.setDone)
     if ('workDone' in c) return run.sets.every((id) => finished(run, id))
+    if ('sets' in c) return run.sets.filter((id) => finished(run, id)).length >= c.sets
     if ('signal' in c) return run.signals.includes(c.signal)
     if ('wroteTo' in c) return run.sent.some((s) => s.to === story.people[c.wroteTo].address)
     if ('picked' in c) return run.picks.some((p) => p.picture === c.picked && c.as.includes(p.description))
@@ -747,7 +749,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       waiting: run.waiting.length > 0 && tasks.length > 0, bounced: run.mail.some((m) => 'bounce' in m && m.day === run.day), setDone: run.sets.some((id) => finished(run, id)), addresses: run.addresses.length >= 3,
       canLeave: canClockOut(run), notice: run.notices > 0, lights: tasks.some((t) => t.type === 'lights' && !!run.floors[t.task.id]), sentence: seen('sentence'),
       wroteToIt: run.sent.some((s) => /^(assistant|helper|parrot)@/.test(s.to)), neverWrote: !run.sent.length, wrote: run.sent.length > 0, newBett: Object.keys(story.replaced).some((p) => isReplaced(run, p) && run.mail.some((m) => m.read && 'text' in m && story.mails[m.text].from === p)),
-      stuck: run.sets.some((id) => corrected(run, story.sets[id])?.stuck), full: run.sets.some((id) => corrected(run, story.sets[id])?.full), gone: Object.keys(story.gone).some((x) => run.addresses.includes(story.people[x].address) && isGone(run, x)),
+      stuck: run.sets.some((id) => corrected(run, story.sets[id])?.stuck), full: run.sets.some((id) => corrected(run, story.sets[id])?.full), opened: run.signals.includes('opened') && !run.screen, gone: Object.keys(story.gone).some((x) => run.addresses.includes(story.people[x].address) && isGone(run, x)),
       fell: tasks.some((t) => t.type === 'lights' && floor(run, story.sets[t.set] as LightsSet, t.task).lying !== null),
     }
   }

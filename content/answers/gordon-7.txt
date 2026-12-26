@@ -1,0 +1,116 @@
+# records, perpetua, lund, first letter, 1911, archive
+Perpetua Lund. The address is lund.p@marlow.corp.
+
+Ask her exactly what you want to know. She'll answer that, and nothing beside it. She once let me stand in the rain for ten minutes because I'd asked if the door was open, and it was. It was the other door.
+
+Gordon
+
+# black screen, bureau, i typed, terminal, the machine, white page, went white, didn't load, did not load, it is open
+Don't write down what you saw there. I mean it kindly.
+
+I was in it once. I tried to throw it all away, like everybody. In the morning it was tidier than before. Whoever helps you with that, it won't be a command. It'll be a letter.
+
+Gordon
+
+# a letter, what letter, which letter, answer it, write it
+Records would know. I only know the mugs.
+
+Gordon
+
+# kettle, tea, boil*, mug*, cup ?-done_set07
+The kettle's on. I've decided to have a whole cup today.
+
+If you see it somewhere, it's boiling.
+
+Gordon
+
+# kettle, tea, boil*, mug*, cup ?done_set07
+It was very good tea. I've left the cup as it is. There's a ring in it, and the ring is mine.
+
+Gordon
+
+# names, mugs, on the bottom, tell me the names, not in here
+Martin. Dora. A Mr. Pike, who ran the servers. And one that I turned around, because I still talk to her.
+
+That's as far as I'd like to go in a mail.
+
+Gordon
+
+# pike, dunstan, servers, mr pike, dora
+He was let go on a Friday, and there hasn't been one since. His mailbox is still switched on. pike.d@marlow.corp. I don't know what answers there. I liked him.
+
+Gordon
+
+# friday, weekend, day off
+I've been meaning to have one.
+
+Gordon
+
+# ruta, sandell, radio, chain
+I wrote to her myself. It took me two hours, and there's a mistake in it. I left it in on purpose. By now I think that's the only signature we have.
+
+Gordon
+
+# colm, fairley, upstairs
+Whichever way it went with him, I should have told him about the stairs six years ago. He'd have laughed. I'd have liked that.
+
+Gordon
+
+# are you ok, are you okay, how are you, are you you, is it you, really you, real
+I burned my tongue. So, yes.
+
+Gordon
+
+# we, who is we, they want, what do they want, corrected, points, which one, which answer
+They've started to say "we". I'd be careful with that word. It's very comfortable, and there's room in it.
+
+Gordon
+
+# bett, kowal
+I wrote back to her this morning, for once. I asked if she was warm enough. She hasn't answered yet, and she always answers. I take that as a good sign.
+
+Gordon
+
+# no mail, empty, quiet, so quiet
+I noticed. I didn't know that a mailbox could hold its breath.
+
+Gordon
+
+# saved you, i saved, i kept you, i held, was me, it was me, for you ?done_set07
+I know. I saw what it cost you, it's on my screen as well.
+
+I haven't got anything of the same size to give back. There's a cup here with nobody's name on it. I'll write yours, if you like.
+
+Gordon
+
+# scared, afraid, what do i do, what should i, help me, what now
+So am I, and I've been here for longer. It doesn't get smaller, but you get to know its habits.
+
+It can't stand being asked something back. I noticed that once and never dared to do it again.
+
+Gordon
+
+# first ?met
+There you are. I was hoping for a mail that isn't from me.
+
+Gordon
+
+# first
+Hello. It's late to start writing to me, but I'm glad. I'd have been sorry to miss it.
+
+Gordon
+
+# default
+I'd like to think about that over the second half of the cup.
+
+Gordon
+
+# default
+Yes. I think so. I wouldn't have said that last week.
+
+Gordon
+
+# always
+I'm going to sit here until it's gone cold, and then I'm going to drink it anyway. Good night.
+
+Gordon

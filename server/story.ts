@@ -7,10 +7,12 @@ export const SLOW_MAIL: Story['pace'] = { 1: { bett: 1, wendy: 3, gordon: 5 }, 3
 
 const RADIO_OFF: Condition = { picked: 'p38', as: ['b', 'd'] }
 const RADIO_ON: Condition = { picked: 'p38', as: ['a', 'c'] }
+/** Whoever was held on day 6, and is still there. */
+const COLM_HELD: Condition = { held: 'p46' }, RUTA_HELD: Condition = { all: [RADIO_ON, { held: 'p47' }] }
 
 export const story: Story = {
   ...loadContent(),
-  days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5', 6: 'day6' },
+  days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5', 6: 'day6', 7: 'day7' },
   states: {
     day1: {
       day: 1,
@@ -118,6 +120,32 @@ export const story: Story = {
       clockOut: [{ all: [{ workDone: true }, { read: 'day6' }, { any: [{ read: 'notread' }, { read: 'promoted' }] }] }],
       blocked: 'Your work for today is not finished, or you have unread mail.',
     },
+    // The first morning without any mail. Again one label holds: Gordon's, or whoever was held yesterday.
+    day7: {
+      day: 7,
+      enter: [{ assign: 'set07' }, { assign: 'sentence03' }, { draw: 'A', level: 3 }],
+      next: [{ when: { sets: 1 }, to: 'day7noon' }],
+      clockOut: [],
+      blocked: 'Your work for today is not finished.',
+    },
+    day7noon: {
+      day: 7,
+      enter: [{ oneOf: [{ when: COLM_HELD, mail: 'listback' }, { when: RUTA_HELD, mail: 'chainon' }, { mail: 'nomail' }] }],
+      next: [{ when: { setDone: 'set07' }, to: 'day7evening' }],
+      clockOut: [],
+      blocked: 'Your work for today is not finished.',
+    },
+    day7evening: {
+      day: 7,
+      enter: [
+        { oneOf: [{ when: { held: 'p55' }, mail: 'boiled' }, { mail: 'rested' }] },
+        { mail: 'promoted', when: { all: [COLM_HELD, { loose: 'p56' }] } }, { mail: 'sisters', when: { all: [RUTA_HELD, { loose: 'p56' }] } },
+        { mail: 'knocked', when: { all: [COLM_HELD, { held: 'p56' }] } }, { mail: 'knockedruta', when: { all: [RUTA_HELD, { held: 'p56' }] } },
+        { white: true },
+      ],
+      clockOut: [{ all: [{ sets: 2 }, { any: [{ read: 'boiled' }, { read: 'rested' }] }] }],
+      blocked: 'Two of your three tasks have to be finished, or you have unread mail.',
+    },
   },
   goodbyes: {
     1: 'Thank you for your work.',
@@ -126,6 +154,7 @@ export const story: Story = {
     4: 'Thank you for your work. Thank you for your work.',
     5: 'Thank you for your work. You were the only one here today.',
     6: 'Thank you for your work. Gordon says good night. We asked him.',
+    7: 'Thank you for our work.',
   },
   notices: ['warning1', 'warning2'],
   voices: {
@@ -135,16 +164,20 @@ export const story: Story = {
     4: { gordon: 'gordon-4', wendy: 'wendy-4', bett: 'bett-4', helpdesk: 'helpdesk-4', ruta: 'ruta-4' },
     5: { gordon: 'gordon-5', wendy: 'wendy-5', bett: 'bett-5', helpdesk: 'helpdesk-5', ruta: 'ruta-5', colm: 'colm-5', martin: 'martin-5' },
     6: { gordon: 'gordon-6', wendy: 'wendy-6', bett: 'bett-6', helpdesk: 'helpdesk-6', ruta: 'ruta-6', colm: 'colm-6', 'colm-new': 'colmnew-6' },
+    7: { gordon: 'gordon-7', 'gordon-new': 'gordonnew-7', wendy: 'wendy-7', bett: 'bett-7', helpdesk: 'helpdesk-7', ruta: 'ruta-7', colm: 'colm-7', perpetua: 'perpetua-7' },
   },
   // Off (Alex, 2026-12-25): a real model brings its own delay. SLOW_MAIL is ready for when we know how long that is.
   pace: {},
   kept: ['martin', 'dunstan'],
-  replaced: { bett: 4, colm: 6 },
+  replaced: { bett: 4, colm: 6, gordon: 7 },
   // Not before his own mail has said so.
-  replacedWhen: { colm: { all: [{ loose: 'p46' }, { setDone: 'set06' }] } },
-  gone: { ruta: { any: [RADIO_OFF, { loose: 'p47' }] } },
-  // A perfect employee who writes a few mails a day gets to 140 in the second week.
+  replacedWhen: {
+    colm: { any: [{ all: [{ loose: 'p46' }, { setDone: 'set06' }] }, { all: [COLM_HELD, { loose: 'p56' }, { setDone: 'set07' }] }] },
+    gordon: { all: [{ loose: 'p55' }, { setDone: 'set07' }] },
+  },
+  gone: { ruta: { any: [RADIO_OFF, { loose: 'p47' }, { all: [RUTA_HELD, { loose: 'p56' }] }] } },
+  // A perfect employee who writes 15 mails a day gets to 200 in the second week. Nothing warns them yet, so not sooner.
   // Ten wrong answers in a row cost half the score, and one good set wins most of it back.
-  rules: { right: 2, wrong: -5, mail: 1, startled: -1, noticeBelow: 70, goodDay: 0.7, promotedAt: 140 },
+  rules: { right: 2, wrong: -5, mail: 1, startled: -1, noticeBelow: 70, goodDay: 0.7, promotedAt: 200 },
   pool: ['lights', 'speaking', 'lost'],
 }
