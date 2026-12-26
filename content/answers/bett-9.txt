@@ -10,7 +10,7 @@ I will not take a line. If they ask me why, I will say that I am having my tea. 
 
 Bett
 
-# word, passphrase, password, key, pike, dunstan, kitchen, which word, what word, what does he say, tell me the word
+# word, passphrase, password, key, pike, dunstan, kitchen, which word, what word, what does he say, tell me the word, toaster, two words, call the, used to call, what did you call, make him laugh, made him laugh
 I can't write it. Everything that is written down is read. But I can tell you about it.
 
 It is two words in one. The first is what one sits on, the way she says it when nobody from the office is there. The second is what one carries bread home in.
@@ -19,7 +19,14 @@ He says it when the toast is late.
 
 Bett
 
-# sit*, bread, two words, *basket, is it
+# first half, second half, two halves, sits on, sit on, bread, handle, don't understand, i don't get it, give me a hint, hint, rude
+The second half has a handle, and there is a cloth in it so that the rolls stay warm. The first half is the rude one, and it is short.
+
+If you say both together, and loudly, you feel much better about the toast.
+
+Bett
+
+# *basket, i know the word, i have it, i've got it, i got it
 Please do not write it to me! I have put my hand over that line.
 
 He is looking at me. I think that you are right, he looks proud.
