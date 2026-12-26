@@ -2,6 +2,9 @@
 import { loadContent } from './content.ts'
 import type { Story } from './engine.ts'
 
+/** How long people take to answer, in finished tasks. Whoever answers at once isn't a person, and nobody says so. Not in use, only tested. */
+export const SLOW_MAIL: Story['pace'] = { 1: { bett: 1, wendy: 3, gordon: 5 }, 3: { ruta: 1 }, 4: { bett: 0 } }
+
 export const story: Story = {
   ...loadContent(),
   days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4' },
@@ -88,8 +91,8 @@ export const story: Story = {
     3: { gordon: 'gordon-3', wendy: 'wendy-3', bett: 'bett-3', helpdesk: 'helpdesk-3', ruta: 'ruta-3' },
     4: { gordon: 'gordon-4', wendy: 'wendy-4', bett: 'bett-4', helpdesk: 'helpdesk-4', ruta: 'ruta-4' },
   },
-  // Whoever answers at once isn't a person. Nobody says so.
-  pace: { 1: { bett: 1, wendy: 3, gordon: 5 }, 3: { ruta: 1 }, 4: { bett: 0 } },
+  // Off (Alex, 2026-12-25): a real model brings its own delay. SLOW_MAIL is ready for when we know how long that is.
+  pace: {},
   replaced: { bett: 4 },
   // A perfect employee who writes a few mails a day gets to 140 in the second week.
   // Ten wrong answers in a row cost half the score, and one good set wins most of it back.

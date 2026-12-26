@@ -51,7 +51,7 @@ export type Story = Content & {
   pool: TaskType[]
   /** Who answers mail, by day: person to a file in content/answers. The latest one speaks; from earlier ones a person still knows the answers to questions. The rest stay silent. */
   voices: Record<number, Record<string, string>>
-  /** How long somebody takes to answer, by day: person to a number of finished tasks. The latest one counts. Nobody named here answers at once. */
+  /** How long somebody takes to answer, by day: person to a number of finished tasks. The latest one counts. Whoever isn't named answers at once; empty means that nobody waits. */
   pace: Record<number, Record<string, number>>
   /** Person to the day somebody else took over the address. Nothing the first one would have said is said after that. */
   replaced: Record<string, number>
@@ -205,9 +205,11 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   }
 
   // Without work left, an answer comes by itself after a while. The day never depends on it.
-  const patience = (w: Waiting) => 20_000 * (w.pace + 1)
+  // With no pace in the story, mail that is still on its way in an older save comes in right away.
+  const slow = Object.keys(story.pace).length > 0
+  const patience = (w: Waiting) => slow ? 20_000 * (w.pace + 1) : 0
   /** How far an answer is, from 0 to 1. */
-  const progress = (run: Run, w: Waiting) => Math.max((run.steps - w.step) / w.pace, (clock() - w.since) / patience(w))
+  const progress = (run: Run, w: Waiting) => slow ? Math.max((run.steps - w.step) / w.pace, (clock() - w.since) / patience(w)) : 1
   function arrive(run: Run, all = false) {
     const due = run.waiting.filter((w) => all || progress(run, w) >= 1)
     run.waiting = run.waiting.filter((w) => !due.includes(w))

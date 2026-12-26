@@ -89,7 +89,7 @@
 - **The falling number, built (2026-12-25).** The best part wasn't planned: when the 1 is gone the room is a zero, so half the floor goes dark by itself, one wave. The person's light is somewhere in it and you can't say which.
 - The assistant is whatever the player called the parrot. "I'm good at empty rooms" is the first line of it that isn't cute. It should go on being right for a long time.
 - Its bubble covered an answer on phones when the lines were long. Only a test that played faster than before found it. On a phone it has a row of its own now.
-- Waiting for mail turns Bett's quick answers on day 4 into a clue without a word. Gordon's old line "They answer very quickly" about the Helpdesk is true at last.
+- (Switched off for now, 2026-12-25, so this has to wait.) Waiting for mail turns Bett's quick answers on day 4 into a clue without a word. Gordon's old line "They answer very quickly" about the Helpdesk is true at last.
 - **Third stranger (2026-12-25), all four days** on a phone, 14 mails, stopped just before the end of day 4. Theory: "labels don't describe reality, they correct it", and the sixth at the dinner is Bett. That is all of it, by day 4. Good.
   Remembered: the chair in the sample, "so that you are both right", the button, "It is only a cardigan". Kept the assistant, then distrusted it. "Don't pick it up" landed. Being stopped at clock-out by a mail: "lovely".
   - **Day 3's pictures are the problem, for the second player in a row.** Five wrong in a row, "just felt random". No sign why. On day 2 a remark by Bett made an unfair one feel deliberate; day 3 needs the same: somebody says how it wants to be answered.

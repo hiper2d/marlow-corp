@@ -90,7 +90,8 @@ Reason: he played to the end of day 3 and was fired there without having underst
      Blank rooms show letters, one per press: the player's own last word from "Finish the sentence" (a fallback if it is long, rude or missing).
    - Later, level 4: one person on the floor, the player. He comes one room closer with each press and switches off the light. No scare, no chase. This replaces "one person is always
      next to the room you opened last" from the notebook.
-2c. **Replies take a while.** Done 2026-12-25. `pace` in the story, `waiting` and `steps` in the run. The answer is chosen when the player writes, only the delivery waits. Clocking out
+2c. **Replies take a while: built, then switched off** (Alex, 2026-12-25: a real model brings its own delay, decide after task 7). `pace` in the story is empty, `SLOW_MAIL` beside it has the numbers
+   and is still tested. Everybody answers at once until then, so the clue below doesn't work yet. How it works when on: `pace` in the story, `waiting` and `steps` in the run. The answer is chosen when the player writes, only the delivery waits. Clocking out
    brings in whatever is on its way. Without work an answer needs 20 seconds times (pace + 1). Sent mail says Delivered, Opened, Answered. **Whoever answers at once isn't a person:**
    Helpdesk always, Bett from day 4 on. Later: a mail to somebody who is gone says "Opened", and near the end a reply arrives before the mail was sent.
 3. **Main menu and the outside pages.** Done 2026-12-25 (`Outside.tsx`). **Policies is a draft: Alex has to read it.** It says that no AI gets the player's text; change it before task 7 is switched on.
@@ -105,6 +106,7 @@ Reason: he played to the end of day 3 and was fired there without having underst
 6c. **Day 3 again, first thing next** (Alex and the third stranger both lost it there). A player who is wrong must be able to learn why: a remark, Bett or Gordon says how the pictures want to be answered now, before the score is gone.
    Also: something harder or odder in the first half of day 1, and less obvious pairs at the start of day 4.
 7. **A real model behind `answer()`,** with the counter and the limit, switched off. Tested with a fake.
+   - Afterwards: measure how long the models take, and ask Alex about the delay again (2c).
    - **Models: a cheap band, like in Werewolf** (Alex, 2026-12-25). Each character gets a random model from the band when a game starts. The draw is
      saved beside `draw`, so going back to a morning keeps it. If a model leaves the band, draw again quietly.
    - Mine: when somebody is replaced, they get another model from the band. The voice changes for real.

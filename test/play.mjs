@@ -61,8 +61,7 @@ await Promise.all(PLAYERS.flatMap((x)=>[[...x,1],[x[0],x[1],x[2],`http://${x[0]}
     for (const type of ['mousePressed','mouseReleased']) await p.cmd('Input.dispatchMouseEvent',{type,x,y,button:'left',clickCount:1})
     await p.eval('new Promise(ok=>{const end=Date.now()+3000,look=()=>window.asking&&Date.now()<end?setTimeout(look,5):setTimeout(ok,20); setTimeout(look,20)})')
   }
-  // Answers take a while. This makes the wait longer ago, then the page asks by itself.
-  const answered=async(who)=>{edit((progress)=>{if(!progress.run.waiting.length) throw new Error(n+' nobody is answering'); for(const w of progress.run.waiting) w.since-=1e6}); await reload(); await has('New mail from '+who)}
+  const answered=(who)=>has('New mail from '+who)
   let a, b
   const training=async(shots)=>{
     await p.click('nav a:nth-child(2)'); await has('training to finish'); await p.click('.page .button'); await has('What you do'); if(shots) await p.shot(D+n+'-slide.png')
@@ -113,7 +112,7 @@ await Promise.all(PLAYERS.flatMap((x)=>[[...x,1],[x[0],x[1],x[2],`http://${x[0]}
   await has('Set finished'); await p.shot(D+n+'-survey.png')
   for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(${i})`)
   await p.click('.survey .primary'); await has('set is finished'); await p.shot(D+n+'-feedback.png')
-  await p.click('.comment a'); await until('document.querySelector(".to input")?.value==="kowal.b"'); await p.click('textarea'); await p.type('I counted five too.'); await p.click('.write .primary'); await has('Your remark (delivered)'); await p.shot(D+n+'-sent.png'); await answered('Bett'); await p.shot(D+n+'-news.png'); await has('(answered)')
+  await p.click('.comment a'); await until('document.querySelector(".to input")?.value==="kowal.b"'); await p.click('textarea'); await p.type('I counted five too.'); await p.click('.write .primary'); await has('Your remark (answered)'); await p.shot(D+n+'-sent.png'); await answered('Bett'); await p.shot(D+n+'-news.png'); await has('(answered)')
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('FINALLY'); await p.shot(D+n+'-bett.png'); await has('Inbox (2)'); say(await p.eval('document.querySelector("footer").innerText'))
   await p.click('nav a:nth-child(4)'); await has('unread mail')
   await p.click('nav a:nth-child(1)'); await until('document.querySelectorAll(".list a").length===4'); await p.click('.list li:nth-child(2) a'); await has('first set in'); await p.shot(D+n+'5.png')
@@ -124,6 +123,8 @@ await Promise.all(PLAYERS.flatMap((x)=>[[...x,1],[x[0],x[1],x[2],`http://${x[0]}
   await p.click('.list li:first-child a'); await has('count them again'); await p.shot(D+n+'-gordon.png')
   // Wendy's form, answered with the Reply button.
   await p.click('nav a:nth-child(1)'); await p.click('.list li:last-child a'); await has('writing sample'); await p.click('a[href^="#write/"]'); await field('textarea','There was potato soup and somebody had burned the bread. My uncle came late and nobody asked him why.'); await p.click('.write .primary'); await has('Sent mail'); await answered('Wendy')
+  // A tune is never cut off, so the evening one starts on a fresh page, with the next click.
+  await reload()
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('find you a chair'); await has('You wrote:'); await p.shot(D+n+'-wendy.png'); await p.click('nav a:nth-child(1)')
   await p.click('a[href="#write"]'); await field('.to input','smith.j@example.com'); await field('textarea','Hello?'); await p.click('.write .primary'); await has('inside the company only')
   await p.eval('document.querySelector(".to input").select()'); await p.type('smith.j'); await p.click('.write .primary'); await has('Sent mail'); await p.click('nav a:nth-child(1)'); await has('Not delivered'); await p.shot(D+n+'-inbox.png')

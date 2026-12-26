@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createEngine, drawTasks, layout, type Condition, type Progress, type Story } from '../server/engine.ts'
 import { choose, join, parseAnswers, shortId } from '../server/answers.ts'
-import { story } from '../server/story.ts'
+import { SLOW_MAIL, story } from '../server/story.ts'
 import { workDay } from './bot.ts'
 import { count, darkRooms, dropNumber, moveSomebody, safeRoom, solve } from '../shared/floor.ts'
 import { fixture } from './story.fixture.ts'
@@ -212,7 +212,7 @@ test('a repeated request sends one mail, a day has a limit, and the morning take
 
 test('people take their time: finished work brings an answer, or the clock, or clocking out', () => {
   let now = 1000
-  const e = createEngine(story, () => 0, () => now), p = e.start(), v = () => e.view('1', p)
+  const e = createEngine({ ...story, pace: SLOW_MAIL }, () => 0, () => now), p = e.start(), v = () => e.view('1', p)
   const mail = (to: string, body: string) => e.act(p, { type: 'sendMail', key: `slow-${p.run.sent.length}-xx`, to, subject: 'Re: hm', body })
   const states = () => v().sent.map((s) => s.state), from = () => v().mail.flatMap((m) => m.answers && !m.headers ? [m.from.split(' ')[0]] : [])
   const pick = () => { const t = v().work[0].task; assert.ok(t?.type === 'picture'); e.act(p, { type: 'pick', picture: t.picture, description: 'a' }) }
@@ -240,6 +240,17 @@ test('people take their time: finished work brings an answer, or the clock, or c
   for (const d of [2, 3]) { e.act(p, { type: 'clockIn' }); assert.equal(p.run.day, d); p.run.quality = 100; assert.ok(workDay(e, p, () => 'a')) }
   e.act(p, { type: 'clockIn' })
   mail('kowal.b', 'hello'); assert.deepEqual([states().at(-1), p.run.waiting], ['Answered', []])
+})
+
+test('mail is answered at once, and an answer that was on its way in an older save comes in', () => {
+  const slow = createEngine({ ...story, pace: SLOW_MAIL }), e = createEngine(story), p = slow.start()
+  const mail = (to: string, body: string) => ({ type: 'sendMail', key: `now-${p.run.sent.length}-xxxx`, to, subject: 'Re: hm', body }) as const
+  slow.act(p, mail('teague.g', 'Who is Bett?')); assert.equal(p.run.waiting.length, 1)
+  assert.equal(e.view('1', p).nextMail, 0, 'the page asks right away')
+  e.act(p, { type: 'look' })
+  assert.deepEqual([p.run.waiting, e.view('1', p).sent.map((s) => s.state)], [[], ['Answered']])
+  e.act(p, mail('kowal.b', 'Whose parrot is it?'))
+  assert.deepEqual([p.run.waiting, e.view('1', p).sent.map((s) => s.state), e.view('1', p).nextMail], [[], ['Answered', 'Answered'], null])
 })
 
 test('the assistant: looks like the player said, says a line until it is read, and never knows a moment that does not exist', () => {
