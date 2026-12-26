@@ -154,6 +154,11 @@ await Promise.all(PLAYERS.flatMap((x)=>[[...x,1],[x[0],x[1],x[2],`http://${x[0]}
   await p.click('.survey .primary'); await has('upstairs window'); await p.click('nav a:nth-child(4)'); await has('unread mail')
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('five people and six plates'); await p.shot(D+n+'-ticket.png')
   await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 2'); await p.shot(D+n+'-day2-end.png'); say('day 2 done')
+    // Lost property, the other task that could have been drawn. One mistake on purpose.
+    const LOST=JSON.parse(readFileSync(new URL('../content/sets/lost01.json',import.meta.url),'utf8')).tasks
+    edit((progress)=>Object.assign(progress.run,{clockedOut:false,sets:['lost01','sentence01'],seed:0})); await reload(); await p.click('nav a:nth-child(2)'); await p.click('.work li:nth-child(1) a')
+    for (const [i,t] of LOST.entries()) { await has(t.item); if(i===2) { await has(LOST[1].why); await p.shot(D+n+'-lost.png') } if(i===3) await until('!document.querySelector(".corrected")'); await p.click(`.boxes button[data-id=${i===1?'away':t.right[0]}]`) }
+    await has('Finished'); say('lost property done')
     return finish()
   }
   await p.click('.choices .primary'); await p.click('.first-day button'); await has('Starting slip'); a=await p.eval('document.querySelector(".slip b").textContent')
