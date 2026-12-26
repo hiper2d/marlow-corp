@@ -108,7 +108,7 @@ Reason: he played to the end of day 3 and was fired there without having underst
 7. **A real model, switched off.** Done 2026-12-26. `server/writer.ts` (the only door: counts the money, checks the mail), `server/models.ts` (the package), `server/ai.ts` (the switch), `content/prompts/`.
    - The script still decides what happens. Its block is what the model has to get across; a block with a signal has to be in the mail word for word. So no signals from the model, simpler than planned.
    - The player's mail is saved at once, then the client asks for the answer (`api/me/answer`). If anything fails, the scripted answer comes, after 45 seconds at the latest.
-   - Limits: 2 cents per player and day, 1 dollar per day in all, UTC days. The most a call can cost is taken off first. The band is worked out from the price table.
+   - Limit: 5 dollars per day for everybody together, none per player (Alex, 2026-12-26), UTC days. The most a call can cost is taken off first. The band is worked out from the price table.
    - Each voice draws a model, kept outside the day like the draw. Whoever replaces somebody gets another one.
    - **To switch it on (Alex):** `MARLOW_AI=on` and at least one key (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `MISTRAL_API_KEY`, ...). The Policies page changes by itself.
    - Before that: he or Simona runs `npm run test:live` and we read what the models write. **No real model has ever answered yet.** Models that fall out of character leave the band.

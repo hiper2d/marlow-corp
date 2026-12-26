@@ -15,15 +15,15 @@ export type Models = {
 }
 export class Unpaid extends Error {}
 
-/** Dollars. Agreed with Alex, 2026-12-25. */
-export const SPENDING = { perPlayer: 0.02, perDay: 1 }
+/** Dollars, for everybody together. No limit per player: without accounts, a new game is a new player. Alex, 2026-12-26. */
+export const SPENDING = { perDay: 5 }
 /** Thinking is billed as output, so this has to hold both. */
 export const MAX_TOKENS = 4000
 const DAY = 24 * 60 * 60, MILLION = 1_000_000
 
 export type Writer = { band: string[]; write: (employee: string, ask: Ask) => Promise<string | null> }
 
-export function createWriter(models: Models, store: Store, prompts: Record<string, string>, now: () => number = Date.now): Writer {
+export function createWriter(models: Models, store: Store, prompts: Record<string, string>, now: () => number = Date.now, perDay = SPENDING.perDay): Writer {
   /** Null means: use the scripted answer. */
   async function write(employee: string, ask: Ask): Promise<string | null> {
     const system = instructions(prompts, ask), messages = conversation(ask)
@@ -32,10 +32,7 @@ export function createWriter(models: Models, store: Store, prompts: Record<strin
     const most = Math.ceil(models.price(ask.model, Math.ceil(letters / 3), MAX_TOKENS) * MILLION)
     if (!(most > 0)) return null // a model without a price can't be counted
     const day = new Date(now()).toISOString().slice(0, 10)
-    const take = async (n: number) => [
-      await store.count(`spent:${day}:${employee}`, 2 * DAY, n) <= SPENDING.perPlayer * MILLION,
-      await store.count(`spent:${day}`, 2 * DAY, n) <= SPENDING.perDay * MILLION,
-    ].every(Boolean)
+    const take = async (n: number) => await store.count(`spent:${day}`, 2 * DAY, n) <= perDay * MILLION
     try {
       if (!await take(most)) { await take(-most); return null }
       const { text, cost } = await models.call(ask.model, ask.name, system, messages, MAX_TOKENS)

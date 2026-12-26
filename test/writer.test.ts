@@ -107,28 +107,29 @@ test('the conversation takes turns and ends with the player', () => {
   assert.match(all.at(-1)!.content, /three$/)
 })
 
-test('the money: a player stops at the limit, everybody together too, and failed calls count unless nothing was billed', async () => {
+test('the money: everybody together stops at the limit, and failed calls count unless nothing was billed', async () => {
   const ask = asked(1, 'teague.g', 'How is the weather over there?'), today = () => Date.UTC(2026, 11, 26)
   const spend = async (models: Models & { calls: number }, players: number, tries: number, store = new FileStore(dir), now = today) => {
-    const w = createWriter(models, store, texts, now)
+    const w = createWriter(models, store, texts, now, LIMIT)
     for (let i = 0; i < players; i++) for (let k = 0; k < tries; k++) await w.write(`p${i}`, ask)
     return models.calls
   }
+  const LIMIT = 0.02
   await quietly(async () => {
     // A call can cost 0.3 cents and does cost 0.1: the last one starts when 0.3 are still left.
     assert.equal(await spend(fake('Fine.', 0.001), 1, 60), 18)
-    assert.equal(await spend(fake('Fine.', null), 1, 60), Math.floor(SPENDING.perPlayer / 0.003), 'unknown costs count in full')
+    assert.equal(await spend(fake('Fine.', null), 1, 60), Math.floor(LIMIT / 0.003), 'unknown costs count in full')
     assert.equal(await spend(fake(() => { throw new Error('timeout') }), 1, 60), 6)
     assert.equal(await spend(fake(() => { throw new Unpaid('busy') }), 1, 30), 30)
-    const all = await spend(fake('Fine.', 0.003), 100, 6)
-    assert.ok(all * 0.003 <= SPENDING.perDay && all > 300, String(all))
+    assert.equal(await spend(fake('Fine.', 0.003), 10, 3), 6, 'new players share the same money')
+    assert.deepEqual(SPENDING, { perDay: 5 })
     const store = new FileStore(dir)
     await spend(fake('Fine.', 0.003), 1, 10, store)
     assert.ok(await spend(fake('Fine.', 0.003), 1, 1, store, () => today() + 86400000), 'tomorrow is another day')
     const free = { ...fake('Fine.'), price: () => 0 }
     assert.equal(await createWriter(free, new FileStore(dir), texts).write('p', ask), null, 'no price, no call')
     // At the same time.
-    const many = fake('Fine.', 0.003), w = createWriter(many, new FileStore(dir), texts, today)
+    const many = fake('Fine.', 0.003), w = createWriter(many, new FileStore(dir), texts, today, LIMIT)
     await Promise.all(Array.from({ length: 30 }, () => w.write('p', ask)))
     assert.ok(many.calls <= 6)
   })
