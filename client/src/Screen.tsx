@@ -9,7 +9,7 @@ export function Screen({ screen, act }: { screen: NonNullable<View['screen']>; a
   const submit = (e: FormEvent) => { e.preventDefault(); if (line.trim()) act({ type: 'type', line }).then((ok) => { if (ok) setLine('') }) }
   return (
     <main className={screen.open ? 'screen black' : 'screen white'}>
-      {!screen.open && <p>The portal did not load.</p>}
+      {!screen.open && <><p>The portal did not load.</p>{screen.lines.map((l) => <p key={l} role="status">{l}</p>)}</>}
       {screen.open && <div role="log">{screen.lines.map((l, i) => <p key={i}>{l}</p>)}</div>}
       <form onSubmit={submit}>
         {screen.open && <span aria-hidden="true">&gt;</span>}

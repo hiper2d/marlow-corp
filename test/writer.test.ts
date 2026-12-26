@@ -59,7 +59,7 @@ test('without the model the scripted answer comes: after a while, at the end of 
 })
 
 test('every voice in the story has a prompt, and all mails and prompts are plain', () => {
-  for (const by of Object.values(story.voices)) for (const who of Object.keys(by)) assert.ok(texts[who], who)
+  for (const by of Object.values(story.voices)) for (const who of Object.keys(by)) assert.ok(texts[who] || story.scripted?.includes(who), who)
   for (const who of Object.keys(story.replaced)) assert.ok(texts[`${who}-new`], who)
   for (const [f, t] of Object.entries(texts)) assert.match(t, /^[\x20-\x7e\n]+$/, f)
 })

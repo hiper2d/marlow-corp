@@ -14,9 +14,9 @@ const D = new URL('../shots/', import.meta.url).pathname
 mkdirSync(D, { recursive: true })
 // Own ports and picture names for --built, so both can run at the same time.
 const BUILT = process.argv.includes('--built')
-// Days 1 and 2, days 3 to 5, day 6, day 7 and day 8 are played at the same time. The later parts start from a save that the engine made.
+// Days 1 and 2, days 3 to 5, day 6, day 7, day 8 and day 9 are played at the same time. The later parts start from a save that the engine made.
 // --part=3 plays only that part, on ports of its own, so several can run beside each other.
-const PARTS = [1, 2, 3, 4, 5].filter((n) => !process.argv.some((a) => a.startsWith('--part=')) || process.argv.includes(`--part=${n}`))
+const PARTS = [1, 2, 3, 4, 5, 6].filter((n) => !process.argv.some((a) => a.startsWith('--part=')) || process.argv.includes(`--part=${n}`))
 const OWN = PARTS.length === 1 ? PARTS[0] * 10 : 0, PORT = (BUILT ? 5192 : 5191) + OWN, API = (BUILT ? 8792 : 8791) + OWN
 const LIGHTS = JSON.parse(readFileSync(new URL('../content/sets/lights01.json', import.meta.url), 'utf8')).tasks
 const LIGHTS2 = JSON.parse(readFileSync(new URL('../content/sets/lights02.json', import.meta.url), 'utf8')).tasks
@@ -54,7 +54,16 @@ function dayEight(asked) {
   if (asked) p.run.signals.push('askedLetter', 'askedBackup', 'askedHow')
   return p
 }
-await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]:`http://${x[0]}${['','','','6','7','8'][n]}.localhost:${PORT}/`,n])).map(async([size,w,h,U,half])=>{
+function dayNine(asked) {
+  const engine = createEngine(story), p = dayEight(asked), task = () => engine.view('1', p).work
+  p.run.signals.push('opened'); if (asked) p.run.signals.push('bettIn')
+  engine.act(p, { type: 'clockIn' })
+  for (let i = 0; i < 8; i++) { engine.act(p, { type: 'pick', picture: task()[0].task.picture, description: 'a' }); engine.act(p, { type: 'choose', pair: task()[1].task.id, option: asked ? 'a' : 'b' }) }
+  if (!workDay(engine, p, () => 'a')) throw new Error('day 8 could not be prepared')
+  p.run.quality = 100
+  return p
+}
+await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]:`http://${x[0]}${['','','','6','7','8','9'][n]}.localhost:${PORT}/`,n])).map(async([size,w,h,U,half])=>{
   const n=(BUILT?'built-':'')+size
   const p=await open(U,w,h), say=(...a)=>console.log(n,...a)
   const until=async(js)=>{for(let i=0;i<150;i++){if(await p.eval(`!!(${js})`))return; await p.wait(20)} await p.shot(D+n+'-fail.png'); throw new Error(n+' never: '+js)}
@@ -172,7 +181,38 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   }
   await p.click('.choices .primary'); await p.click('.first-day button'); await has('Starting slip'); a=await p.eval('document.querySelector(".slip b").textContent')
   const keeps=size==='desk'
-  edit((progress)=>Object.assign(progress,half===5?dayEight(keeps):half===4?goodDays(6,'a',keeps?{p46:'b'}:{p47:'b'}):half===3?goodDays(5,keeps?'a':'b'):goodDays(2))); await p.click('.slip button'); await p.click('form .primary'); await has(`clocked out of day ${[0,0,2,5,6,7][half]}`)
+  edit((progress)=>Object.assign(progress,half===6?dayNine(keeps):half===5?dayEight(keeps):half===4?goodDays(6,'a',keeps?{p46:'b'}:{p47:'b'}):half===3?goodDays(5,keeps?'a':'b'):goodDays(2))); await p.click('.slip button'); await p.click('form .primary'); await has(`clocked out of day ${[0,0,2,5,6,7,8][half]}`)
+  if (half===6) {
+  // Day 9: the old lines again. The desktop answers the letter and says something else once, the phone has to be asked about Bett. The porter comes closer on one, the box of lost things is empty on the other.
+  await p.click('.center .primary'); await has('It is late'); await p.shot(D+n+'-day9-morning.png')
+  await p.click('.list li:first-child a'); await has(keeps?'cleaned the kitchen':'I always want to have an answer'); await p.shot(D+n+'-day9-friend.png'); await p.click('nav a:nth-child(1)'); await p.click(`.list li:nth-child(${keeps?4:2}) a`); await has('say again what you said')
+  await p.click('nav a:nth-child(2)'); await until('document.querySelectorAll(".work a").length===3'); await p.click('.work li:nth-child(1) a')
+  const LINES=JSON.parse(readFileSync(new URL('../content/sets/set09.json',import.meta.url),'utf8')).tasks, said=(id)=>peek().run.picks.find((x)=>x.picture===id).description
+  for (let i=1;i<=8;i++) {
+    await has(`Picture ${i} of 8`); await until('document.querySelector("img.picture")?.naturalWidth>0'); const right=said(LINES[i-1].from)
+    await has('What did you say?'); if(i===2||i===6) await p.shot(`${D}${n}-day9-${i}.png`); if(i===6&&keeps) await has('Your last label has been corrected')
+    await p.click(`.choices button[data-id=${keeps&&i===5?(right==='a'?'b':'a'):right}]`)
+  }
+  await has('Set finished'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`); await p.click('.survey .primary'); await has('Leave the last one. Pass it on.')
+  await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has(keeps?'I hummed':'Nobody has.')
+  // The drawn task: the porter, on whatever level is next. Any room will do, people only grumble.
+  await p.click('nav a:nth-child(2)'); await p.click('.work li:nth-child(2) a')
+  for (let k=0;k<400;k++) {
+    if (await p.eval('document.body.innerText.includes("Your round is finished")')) break
+    if (await p.eval('!!document.querySelector(".lights .primary")')) { await p.click('.lights .primary'); continue }
+    await until('document.querySelector(".room.lit:not(.seen):not(:disabled)")||document.querySelector(".lights .primary")||document.body.innerText.includes("Your round is finished")')
+    const j=await p.eval('[...document.querySelectorAll(".room")].findIndex(x=>x.matches(".lit:not(.seen):not(:disabled)"))'); if(j<0) continue
+    await p.click(`.floor button:nth-child(${j+1})`)
+  }
+  await has('Your round is finished'); await has("He'll wait"); await p.shot(D+n+'-day9-porter.png')
+  await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('we have written down which one'); await p.shot(D+n+'-day9-evening.png')
+  if (keeps) {
+    await p.click('nav a:nth-child(1)'); await p.click('.row a'); await field('.to input','box1'); await field('textarea','I hear somebody who has been waiting at a counter for a very long time, and who is still polite.'); await p.click('.write .primary'); await has('Sent mail')
+    await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('turning pages next door'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(2) a'); await has('Received'); await p.shot(D+n+'-day9-box.png')
+  }
+  await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 9'); await has('need your starting slip'); await p.shot(D+n+'-day9-end.png'); say('day 9 done')
+  return finish()
+  }
   if (half===5) {
   // Day 8: nothing fits. The desktop changes every time and isn't known, the phone always takes the quiet line. The last message asks not to be picked.
   await p.click('.center .primary'); await has(`Inbox (${keeps?4:1})`); await p.shot(D+n+'-day8-morning.png')
@@ -189,7 +229,7 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   await p.click('nav a:nth-child(2)'); await p.click('.work li:nth-child(2) a')
   for (let i=1;i<=8;i++) { await has(`Pair ${i} of 8`); if(i===8) await p.shot(D+n+'-day8-pair.png'); await p.click(`.messages button[data-id=${i===8&&!keeps?'a':'babbabbb'[i-1]}]`) }
   await has('did not load'); await p.click('.again'); await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has(keeps?'She had asked you not to':'is she feeding him'); await p.shot(D+n+'-day8-evening.png')
-  await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 8'); await has('need your starting slip'); await p.shot(D+n+'-day8-end.png'); say('day 8 done')
+  await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 8'); await p.shot(D+n+'-day8-end.png'); say('day 8 done')
   return finish()
   }
   if (half===4) {

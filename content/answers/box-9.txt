@@ -1,0 +1,30 @@
+# long !answeredLetter
+Received.
+
+This box is closed now. It will be emptied this evening. Nobody will correct what you wrote.
+
+Records
+
+# later, tomorrow, another time, not now, no time, busy ?-answeredLetter
+"Later" has been received seventeen times. This would be the eighteenth.
+
+The box is open until you clock out.
+
+Records
+
+# default ?-answeredLetter
+There is something on this sheet, but it is very short. It could have been anybody.
+
+The question was: "When you read this, whom do you hear?" Please take more than a line.
+
+Records
+
+# default ?-answeredLetter
+Still very short. The box is patient.
+
+Records
+
+# always
+This box is closed.
+
+Records

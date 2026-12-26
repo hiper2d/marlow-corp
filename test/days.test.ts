@@ -201,7 +201,8 @@ test('the portal does not load: one word opens the machine, anything else only w
   const { e, p } = daySix('a', 'a', 'a'), type = (line: string) => { e.act(p, { type: 'type', line }); return e.view('1', p).screen }
   assert.equal(type('open'), null, 'not while the portal is there')
   p.run.screen = { open: false, lines: [] }
-  for (const x of ['hello', 'close', 'open the door', 'reopen']) assert.deepEqual(type(x), { open: false, lines: [] })
+  for (const x of ['hello', 'close']) assert.deepEqual(type(x), { open: false, lines: [] })
+  assert.match(type('open the door')!.lines[0], /in Training/, 'a hint after three wrong words'); assert.equal(type('reopen')!.open, false)
   e.act(p, { type: 'reload' }); assert.equal(e.view('1', p).screen, null)
   p.run.screen = { open: false, lines: [] }
   assert.equal(type(' Open.')!.lines[0], 'bureau'); assert.ok(p.run.signals.includes('opened'))
@@ -344,4 +345,50 @@ test('day 8: Bett says yes, and the others hear about it', () => {
   assert.match(ask('kowal.b', 'Would you leave a set lying there with us?'), /I would leave it there, if you do/); assert.ok(d.p.run.signals.includes('bettIn'))
   assert.match(ask('teague.g', 'I asked her, and Bett said yes'), /Three, then/)
   assert.match(ask('helpdesk', 'I really wanted to know. I am waiting.'), /there is nobody in it/); assert.ok(d.p.run.signals.includes('waitedRest'))
+})
+
+/** Day 9 in the evening light. `signals` are what was asked for before. */
+const dayNine = (note: string, steps: string, kettle: string, door: string, signals: string[] = [], last = 'a') => {
+  const d = dayEight(note, steps, kettle, door, signals), { e, p } = d
+  d.pictures((i) => 'abcd'[i % 4]); e.act(p, { type: 'survey', work: 1, answers: ['a', 'a', 'a'] }); d.pairs(last)
+  p.run.quality = 90; delete p.run.screen; p.run.clockedOut = true; e.act(p, { type: 'clockIn' })
+  assert.equal(p.run.day, 9)
+  let n = 0
+  return { e, p, work: () => e.view('1', p).work[0], subjects: () => e.view('1', p).mail.filter((m) => m.day === 9).map((m) => m.subject),
+    send: (to: string, body: string) => { e.act(p, { type: 'sendMail', key: `nine-key-${n++}`, to, subject: 'x', body }); return e.view('1', p).mail.filter((m) => m.answers).at(-1)!.body } }
+}
+
+test('day 9: it shows the old lines again, and wants what the player said then', () => {
+  const { e, p, work } = dayNine('b', 'a', 'b', 'a'), set = story.sets.set09
+  assert.ok(set.type === 'picture'); p.run.quality = 50
+  for (const [i, t] of set.tasks.entries()) {
+    const said = p.run.picks.find((x) => x.picture === t.from)!.description, now = work().task
+    assert.ok(now?.type === 'picture' && now.picture === t.picture)
+    const pick = i === 3 ? (said === 'a' ? 'b' : 'a') : said, text = now.options.find((o) => o.id === said)!.text
+    e.act(p, { type: 'pick', picture: t.picture, description: pick })
+    assert.deepEqual(work().corrected, i === 3 ? { text, stuck: false, full: false } : null, t.picture)
+  }
+  assert.equal(p.run.quality, 50 + 7 * 2 - 5)
+})
+
+test('day 9: everybody gets the mail that fits, also with things that were only asked for on day 8', () => {
+  for (const [note, steps, kettle, door, last, subject] of [['b', 'a', 'b', 'a', 'a', 'Tomorrow'], ['b', 'a', 'a', 'b', 'b', 'You are invited'], ['a', 'b', 'a', 'b', 'b', 'Tomorrow, then'], ['a', 'a', 'a', 'a', 'a', 'I read the calendar']] as const) {
+    const d = dayNine(note, steps, kettle, door, [], last)
+    assert.deepEqual(d.subjects(), ['It is late', ...last === 'a' ? ['from the inside'] : [], subject])
+    assert.ok(workDay(d.e, d.p, () => 'a'), subject); assert.ok(d.subjects().includes('Has somebody forgotten to ask me')); assert.equal(d.subjects().at(-1), 'What you will do tomorrow')
+  }
+  assert.deepEqual(dayNine('b', 'a', 'b', 'a', ['askedLetter', 'askedBackup', 'bettIn'], 'b').subjects(), ['It is late', 'The box is open', 'Tomorrow'], 'nothing comes twice')
+  const late = dayEight('b', 'a', 'b', 'a'); late.pictures(() => 'a'); late.e.act(late.p, { type: 'survey', work: 1, answers: ['a', 'a', 'a'] }); late.pairs('b'); late.p.run.signals.push('askedLetter', 'askedBackup')
+  late.p.run.quality = 90; delete late.p.run.screen; late.p.run.clockedOut = true; late.e.act(late.p, { type: 'clockIn' })
+  assert.deepEqual(late.e.view('1', late.p).mail.filter((m) => m.day === 9).map((m) => m.subject), ['It is late', 'Box 1, shelf 14', 'Out of office: the key', 'The box is open', 'Tomorrow'])
+})
+
+test('day 9: the box takes a real answer once, never from a model, and the day still ends without one', () => {
+  const d = dayNine('b', 'a', 'b', 'a', ['askedLetter', 'bettIn']), answer = 'I hear somebody who has written so many letters for others that they no longer know what they sound like themselves.'
+  assert.match(d.send('box1', 'I hear you.'), /very short/); assert.match(d.send('box1', 'I will do it later.'), /seventeen times/); assert.ok(!d.p.run.signals.includes('answeredLetter'))
+  assert.match(d.send('box1', answer), /^Received/); assert.ok(d.p.run.signals.includes('answeredLetter')); assert.match(d.send('box1', answer + ' And more.'), /closed/)
+  assert.match(d.send('lund.p', 'Did it read my answer?'), /I have looked/)
+  assert.ok(workDay(d.e, d.p, () => 'a')); assert.deepEqual(d.subjects().filter((s) => /Collected|practiced|will do/.test(s)), ['I have practiced', 'What you will do tomorrow', 'Collected'])
+  const slow = createEngine(story, () => 0, () => 0, 1000), q = structuredClone(dayNine('b', 'a', 'b', 'a', ['askedLetter']).p)
+  slow.act(q, { type: 'sendMail', key: 'to-the-box', to: 'box1', subject: 'x', body: answer }); assert.equal(q.run.waiting.length, 0); assert.ok(q.run.signals.includes('answeredLetter'))
 })

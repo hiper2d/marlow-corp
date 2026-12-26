@@ -15,6 +15,7 @@ export type Condition =
   | { signal: string }
   | { wroteTo: string } // a person
   | { picked: string; as: string[] } // a picture, and descriptions of it
+  | { got: string } // a mail from content/mails, read or not
   | { chose: string; as: string[] } // a pair of messages, and which one the player took for a person's
   | { held: string } // a picture whose label could not be corrected
   | { loose: string } // a picture that has its label, and nothing holds it
@@ -58,6 +59,8 @@ export type Story = Content & {
   notices: [string, string]
   /** People whose letters are in the machine from the beginning. */
   kept?: string[]
+  /** Whoever is never written by a model: what they answer is a rule of the game. */
+  scripted?: string[]
   /** Task types that can be drawn. */
   pool: TaskType[]
   /** Who answers mail, by day: person to a file in content/answers. The latest one speaks; from earlier ones a person still knows the answers to questions. The rest stay silent. */
@@ -151,7 +154,7 @@ export type Run = {
   heard: string[]
   addresses: string[]
   /** While the portal isn't there: what is on the screen instead. */
-  screen?: { open: boolean; lines: string[] }
+  screen?: { open: boolean; lines: string[]; /** Wrong words on the white page. */ tries?: number }
   quality: number
   /** How well MARLOW knows the player. Never leaves the server. */
   closeness: number
@@ -238,6 +241,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
 
   function holds(run: Run, c: Condition): boolean {
     if ('read' in c) return run.mail.some((m) => 'text' in m && m.text === c.read && m.read)
+    if ('got' in c) return run.mail.some((m) => 'text' in m && m.text === c.got)
     if ('setDone' in c) return finished(run, c.setDone)
     if ('workDone' in c) return run.sets.every((id) => finished(run, id))
     if ('sets' in c) return run.sets.filter((id) => finished(run, id)).length >= c.sets
@@ -273,6 +277,9 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   }
   /** The descriptions of a picture. One that came back remembers what the player said about it. */
   function texts(run: Run, t: SetTask): Record<string, string> {
+    // Asked again: the lines as they were the first time.
+    const old = t.from && !t.echo && Object.values(story.sets).flatMap((s) => s.type === 'picture' ? s.tasks : []).find((o) => o.picture === t.from)
+    if (old) return texts(run, old)
     const before = t.from && run.picks.find((p) => p.picture === t.from)?.description, echo = before && t.echo?.[before]
     const other = t.instead?.find((x) => holds(run, 'held' in x ? { held: x.held } : { picked: x.picked, as: x.as }))
     return ownAll(run, other ? other.descriptions : echo ? { ...t.descriptions, [t.right[0]]: echo } : t.descriptions)
@@ -287,7 +294,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     today.forEach((p, i) => { weight[p.description] = (weight[p.description] ?? 0) + (i === today.length - 1 ? 1.6 : 1) })
     return Object.keys(weight).sort((a, b) => weight[b] - weight[a])[0]
   }
-  const wanted = (run: Run, set: PictureSet, t: SetTask): string[] => set.guesses ? [habitOf(run, set, t.picture)] : t.right
+  const wanted = (run: Run, set: PictureSet, t: SetTask): string[] => set.guesses ? [habitOf(run, set, t.picture)] : set.recalls ? [run.picks.find((p) => p.picture === t.from)?.description ?? 'a'] : t.right
   function isRight(run: Run, p: Pick): boolean {
     const set = story.sets[p.set], task = set?.type === 'picture' && set.tasks.find((t) => t.picture === p.picture)
     return !!task && wanted(run, set as PictureSet, task).includes(p.description)
@@ -304,7 +311,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if (set.type !== 'picture' || !set.corrects) return null
     const pick = run.picks.filter((p) => p.set === set.id).at(-1), task = set.tasks.find((t) => t.picture === pick?.picture)
     return !pick || !task || isRight(run, pick) ? null
-      : isHeld(run, pick.picture) ? { text: texts(run, task)[pick.description], stuck: true, full: false } : { text: texts(run, task)[task.right[0]], stuck: false, full: !!task.stays?.includes(pick.description) }
+      : isHeld(run, pick.picture) ? { text: texts(run, task)[pick.description], stuck: true, full: false } : { text: texts(run, task)[wanted(run, set, task)[0]], stuck: false, full: !!task.stays?.includes(pick.description) }
   }
   function result(run: Run, set: TaskSet): Work['result'] {
     if (set.type !== 'person' || !labeled(run, set.id)) return null
@@ -391,7 +398,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if (!found.length) return
     const mail = { from: person, re: sent.id, body: join(found), said: found.map((a) => a.id) }, pace = latest(story.pace, run.day, person) ?? 0
     // Chosen now, so the story never depends on when it arrives.
-    if (hold) run.waiting.push({ mail, pace: 0, step: run.steps, since: clock(), held: clock() + hold })
+    if (hold && !story.scripted?.includes(person)) run.waiting.push({ mail, pace: 0, step: run.steps, since: clock(), held: clock() + hold })
     else if (pace) run.waiting.push({ mail, pace, step: run.steps, since: clock() })
     else deliver(run, mail)
     run.signals = [...new Set([...run.signals, ...found.flatMap((a) => a.signals)])]
@@ -568,7 +575,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const { run } = p, screen = run.screen
     if (!screen) return
     // On the white page nothing answers, whatever is typed, except for one word.
-    if (!screen.open) { if (/^\W*open\W*$/i.test(line)) { run.screen = { open: true, lines: ['bureau', 'Everything is where it was.', 'list, count, close'] }; signal(p, 'opened') } return }
+    if (!screen.open) { if (/^\W*open\W*$/i.test(line)) { run.screen = { open: true, lines: ['bureau', 'Everything is where it was.', 'list, count, close'] }; signal(p, 'opened') } else { const tries = (screen.tries ?? 0) + 1; run.screen = { open: false, lines: tries < 3 ? [] : ['There is a page about this in Training, at the bottom of the list.'], tries } } return }
     const said = machine({ employee: 'YOU', kept: kept(run) }, line)
     if (said) run.screen = { open: true, lines: [...screen.lines, `> ${line}`, ...said].slice(-40) }
     else delete run.screen
@@ -757,7 +764,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       return {
         number: i + 1, title: TITLES[set.type], done, total: set.tasks.length, finished: finished(run, id),
         task: now?.type === 'picture' ? {
-          type: 'picture', picture: now.task.picture, alt: story.pictures[now.task.picture],
+          type: 'picture', picture: now.task.picture, again: set.type === 'picture' && !!set.recalls, alt: story.pictures[now.task.picture],
           options: shuffled(employee + now.task.picture, Object.entries(texts(run, now.task))).map(([id, text]) => ({ id, text })),
         } : now?.type === 'lights' && set.type === 'lights' ? { type: 'lights', intro: set.intro, floor: floor(run, set, now.task) }
           : now?.type === 'sentence' && set.type === 'sentence' ? { type: 'sentence', id: now.task.id, intro: set.intro, start: now.task.start }
@@ -822,7 +829,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       addresses: run.addresses.filter((a) => !Object.keys(story.gone).some((x) => story.people[x].address === a && isGone(run, x))),
       mailsLeft: MAIL_LIMITS.perDay - sentToday(run).length,
       helper: helper(run),
-      screen: run.screen ?? null,
+      screen: run.screen ? { open: run.screen.open, lines: run.screen.lines } : null,
       training: training(run),
       courses: courses(run),
       work: work(run, employee),

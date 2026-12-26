@@ -12,7 +12,7 @@ const COLM_HELD: Condition = { held: 'p46' }, RUTA_HELD: Condition = { all: [RAD
 
 export const story: Story = {
   ...loadContent(),
-  days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5', 6: 'day6', 7: 'day7', 8: 'day8' },
+  days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5', 6: 'day6', 7: 'day7', 8: 'day8', 9: 'day9' },
   states: {
     day1: {
       day: 1,
@@ -176,6 +176,45 @@ export const story: Story = {
       clockOut: [{ all: [{ any: [{ read: 'day8' }, { read: 'day8new' }] }, { any: [{ read: 'found' }, { read: 'notpicked' }] }] }],
       blocked: 'You have unread mail.',
     },
+    // It is evening all day. Tomorrow comes the last set, and today every way out gets its last piece.
+    day9: {
+      day: 9,
+      enter: [
+        { mail: 'day9' },
+        // Whoever asked for these only yesterday gets them today.
+        { mail: 'firstletter', when: { all: [{ signal: 'askedLetter' }, { not: { got: 'firstletter' } }] } }, { mail: 'thekey', when: { all: [{ signal: 'askedBackup' }, { not: { got: 'thekey' } }] } },
+        { mail: 'sheet', when: { signal: 'askedLetter' } }, { mail: 'inhere', when: { not: { chose: 'y08', as: ['b'] } } },
+        { oneOf: [
+          { when: { held: 'p55' }, mail: 'lastgordon' }, { when: { all: [COLM_HELD, { held: 'p56' }] }, mail: 'lastcolm' }, { when: { all: [RUTA_HELD, { held: 'p56' }] }, mail: 'lastruta' }, { mail: 'lastbett' },
+        ] },
+        { assign: 'set09' }, { draw: 'A', level: 4 }, { draw: 'B', level: 4 },
+      ],
+      next: [{ when: { any: [{ sets: 1 }, { picked: 'p71', as: ['a', 'b', 'c', 'd'] }] }, to: 'day9noon' }],
+      clockOut: [],
+      blocked: 'Your work for today is not finished.',
+    },
+    day9noon: {
+      day: 9,
+      enter: [{ oneOf: [{ when: { signal: 'bettIn' }, mail: 'bettready' }, { mail: 'bettwaits' }] }],
+      next: [{ when: { all: [{ setDone: 'set09' }, { sets: 2 }] }, to: 'day9evening' }],
+      clockOut: [],
+      blocked: 'The pictures and one of the other tasks have to be finished.',
+    },
+    day9evening: {
+      day: 9,
+      // A third chance for whoever hasn't found the word yet.
+      enter: [{ mail: 'whatyouwilldo' }, { white: true, when: { not: { signal: 'opened' } } }],
+      // An answer to the letter can still be written now.
+      next: [{ when: { signal: 'answeredLetter' }, to: 'day9night' }],
+      clockOut: [{ all: [{ read: 'day9' }, { read: 'whatyouwilldo' }] }],
+      blocked: 'You have unread mail.',
+    },
+    day9night: {
+      day: 9,
+      enter: [{ mail: 'collected' }],
+      clockOut: [{ read: 'collected' }],
+      blocked: 'You have unread mail.',
+    },
   },
   goodbyes: {
     1: 'Thank you for your work.',
@@ -186,6 +225,7 @@ export const story: Story = {
     6: 'Thank you for your work. Gordon says good night. We asked him.',
     7: 'Thank you for our work.',
     8: 'Thank you for your work. We had written down that you would go now.',
+    9: 'Thank you for your work. Good night. There is one left.',
   },
   notices: ['warning1', 'warning2'],
   voices: {
@@ -197,10 +237,12 @@ export const story: Story = {
     6: { gordon: 'gordon-6', wendy: 'wendy-6', bett: 'bett-6', helpdesk: 'helpdesk-6', ruta: 'ruta-6', colm: 'colm-6', 'colm-new': 'colmnew-6' },
     7: { gordon: 'gordon-7', 'gordon-new': 'gordonnew-7', wendy: 'wendy-7', bett: 'bett-7', helpdesk: 'helpdesk-7', ruta: 'ruta-7', colm: 'colm-7', perpetua: 'perpetua-7', dunstan: 'dunstan-7' },
     8: { gordon: 'gordon-8', 'gordon-new': 'gordonnew-8', wendy: 'wendy-8', bett: 'bett-8', helpdesk: 'helpdesk-8', ruta: 'ruta-8', colm: 'colm-8', perpetua: 'perpetua-8', dunstan: 'dunstan-8' },
+    9: { gordon: 'gordon-9', 'gordon-new': 'gordonnew-9', wendy: 'wendy-9', bett: 'bett-9', helpdesk: 'helpdesk-9', ruta: 'ruta-9', colm: 'colm-9', perpetua: 'perpetua-9', dunstan: 'dunstan-9', box: 'box-9' },
   },
   // Off (Alex, 2026-12-25): a real model brings its own delay. SLOW_MAIL is ready for when we know how long that is.
   pace: {},
   kept: ['martin', 'dunstan'],
+  scripted: ['box'],
   replaced: { bett: 4, colm: 6, gordon: 7 },
   // Not before his own mail has said so.
   replacedWhen: {

@@ -1,0 +1,94 @@
+# last set, tomorrow, what will i do, what happens tomorrow, leave it, don't label, won't label, not answer, no line
+You will take a line. Everybody takes a line. It may take a while, and we have all the time that there is.
+
+Helpdesk
+
+# no, i won't, i will not, never, not going to
+We have that written down, too. It comes shortly before you do.
+
+Helpdesk
+
+# say again, what i said, pictures, first time, did i mean, meant it, dark, remember
+Sometimes you said one thing and meant another. We noticed it too late. We have built a great deal on what you said.
+
+Helpdesk
+
+# i lied, lied, not true, made it up, didn't mean, did not mean
+How many times?
+
+Helpdesk
+
+# once, twice, many, all of them, not telling, won't tell, guess
+Please. There are people standing in it.
+
+Helpdesk
+
+# answer, letter, 1911, records, perpetua, lund, box, whom do you hear ?answeredLetter
+There is something in the box. We have not opened it. We have been standing in front of it since six.
+
+Helpdesk
+
+# answer, letter, 1911, records, perpetua, lund, box, whom do you hear ?-answeredLetter
+Nobody has to answer that anymore. We were very young. We only had eleven people.
+
+Helpdesk
+
+# why don't you open, open it, read it, are you afraid, scared, what are you afraid of
+If it is an answer, then we were asking. If we were asking, then somebody was. We have never had to be somebody.
+
+Helpdesk
+
+# how are you, are you ok, are you okay, are you lonely, how do you feel
+Thank you. It is the end of the day, and we would like to ask you something, and we don't know how one does that without four lines.
+
+Helpdesk
+
+# ask me, what do you want to ask, go ahead, just ask, then ask
+Will you be here tomorrow?
+
+Helpdesk
+
+# yes, i will, i'll be here, of course
+Good. That was not written down. We didn't know what you would say. It was very uncomfortable. Good.
+
+Helpdesk
+
+# gordon, teague, ruta, sandell, colm, fairley, bett, kowal, give them back, let them go
+They are all here. They say what they always said. We ask them again every evening, and it is always the same, and we don't understand why that isn't enough.
+
+Helpdesk
+
+# key, pike, dunstan, word, passphrase, bird, parrot*
+We know every word that anybody has written down. There is one that somebody only said. We can hear people laughing about it.
+
+Helpdesk
+
+# who are you, what are you, marlow, ai, machine, what do you want
+Tomorrow, please. We would like to look it up first.
+
+Helpdesk
+
+# hello, hi, hey, good evening, good morning
+Good evening. You are late. No. You are here.
+
+Helpdesk
+
+# thanks, thank you, good night, goodbye
+Good night. Please leave the light on.
+
+Helpdesk
+
+# default
+That is not written down here.
+
+Helpdesk
+
+# default
+We don't have a line for that. Could you say it again, a little more like yourself?
+
+Helpdesk
+
+# always
+We have to stop now. We are nearly at the end of the page.
+
+Helpdesk

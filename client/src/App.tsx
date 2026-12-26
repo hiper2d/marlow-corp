@@ -231,7 +231,7 @@ function MailPage({ mail, act }: { mail: Mail; act: PageProps['act'] }) {
   useEffect(() => { if (!mail.read) act({ type: 'readMail', id: mail.id }) }, [mail.id, mail.read, act])
   return (
     <>
-      <p className="row"><a className="button" href="#inbox">Back to inbox</a><a className="button" href={`#write/${mail.id}`}>Reply</a></p>
+      <p className="row"><a className="button" href="#inbox">Back to inbox</a>{mail.address.includes('@') && <a className="button" href={`#write/${mail.id}`}>Reply</a>}</p>
       <dl>
         <dt>From</dt><dd>{mail.from} &lt;{mail.address}&gt;</dd>
         <dt>Subject</dt><dd>{mail.subject}</dd>
@@ -310,7 +310,7 @@ function PictureQuestion({ work, task, act }: { work: Work; task: PictureTask; a
       <Guessed work={work} />
       <Picture id={task.picture} alt={task.alt} />
       <div className="choices">
-        <p>Which description fits?</p>
+        <p>{task.again ? 'What did you say?' : 'Which description fits?'}</p>
         {task.options.map((o) => (
           <button key={o.id} data-id={o.id} disabled={picked !== null} className={picked === o.id ? 'picked' : ''} onClick={() => pick(o.id)}>{o.text}</button>
         ))}

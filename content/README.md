@@ -27,6 +27,8 @@ may reach a browser. `node content/check.mjs` checks the files.
 - `guesses` on a set (level 4): nothing fits, `right` is empty, and what is wanted is the line this player would take. The letters mean the same in every picture then: a the quiet one, b the funny one, c the one with
   somebody in it who needs help, d the one that says "we". The first guess comes from the days before, the next ones from the lines taken in this set, the last one most of all (`habitOf` in `server/engine.ts`).
   Whoever takes the same kind every time is known, whoever changes every time isn't.
+- `recalls` on a set (day 9): every picture has a `from` without an `echo`. It shows the lines of that picture as they were then, and what is wanted is what this player said. The `descriptions` in the file are only for the checks.
+- `scripted` in the story: people who are never written by a model, because their answer is a rule of the game (Box 1).
 - `stays` on a picture: wrong answers that can't be corrected. They cost points like the others, but for good: the best score there is goes down by five for each. The story can ask for them (`picked` in `server/story.ts`).
   With `single` in the set only the first of them holds, the next one is corrected after all (`held` and `loose` in the story). `instead` has other words for a picture, for players who said a certain thing about an earlier one or hold its label.
 - `sets/lost01.json` - "Lost property": `book` is what people asked for, `boxes` where a thing can go, `why` is said after a mistake. Things in `more` must be right with the same book.

@@ -55,6 +55,11 @@
     { "id": "morning8", "day": 8, "when": "start", "text": "Good morning! Today is all about you! Nobody else needs anything. I already know which lines you'll take." },
     { "id": "wrong8", "day": 8, "when": "wrong", "text": "That isn't what you would say! I know you. Are you feeling all right?" },
     { "id": "guess8", "day": 8, "when": "setDone", "text": "I helped with the guessing! I've been watching you ever since you gave me a shape. I hope that's all right." },
-    { "id": "home8", "day": 8, "when": "canLeave", "text": "You can go now. I knew that you would! It's the one thing that I'm always right about." }
+    { "id": "home8", "day": 8, "when": "canLeave", "text": "You can go now. I knew that you would! It's the one thing that I'm always right about." },
+
+    { "id": "morning9", "day": 9, "when": "start", "text": "You're here late! Everybody is. I've turned the pictures down a little, so that they can sleep." },
+    { "id": "wrong9", "day": 9, "when": "wrong", "text": "That isn't what you said! I was there. I remember all of it." },
+    { "id": "meant9", "day": 9, "when": "setDone", "text": "Did you say something else on purpose? You can tell me. I'm only asking because they are." },
+    { "id": "home9", "day": 9, "when": "canLeave", "text": "See you tomorrow! It's the last one. I don't know what I'll do afterwards. Do you?" }
   ]
 }

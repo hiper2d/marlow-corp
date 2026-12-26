@@ -1,0 +1,98 @@
+{
+  "id": "set09",
+  "type": "picture",
+  "level": 4,
+  "day": 9,
+  "corrects": true,
+  "recalls": true,
+  "tasks": [
+    {
+      "picture": "p69",
+      "from": "p02",
+      "descriptions": {
+        "a": "A loaf of bread on a kitchen floor.",
+        "b": "A brown dog pretending to be asleep.",
+        "c": "A brown dog asleep on a kitchen floor.",
+        "d": "A kitchen being painted by professionals."
+      },
+      "right": []
+    },
+    {
+      "picture": "p70",
+      "from": "p07",
+      "descriptions": {
+        "a": "A refrigerator in a green hat.",
+        "b": "A parrot on top of a refrigerator.",
+        "c": "Two parrots inside a refrigerator.",
+        "d": "A lamp that needs a new bulb."
+      },
+      "right": []
+    },
+    {
+      "picture": "p71",
+      "from": "p17",
+      "descriptions": {
+        "a": "A couple returning a house.",
+        "b": "A couple with the keys to a house.",
+        "c": "A couple without a house.",
+        "d": "Three people and a house."
+      },
+      "right": []
+    },
+    {
+      "picture": "p72",
+      "from": "p20",
+      "descriptions": {
+        "a": "A window at night, seen from outside.",
+        "b": "A window at night. The room is reflected in it.",
+        "c": "A window at noon.",
+        "d": "A window at night. Whoever took the picture is reflected in it."
+      },
+      "right": []
+    },
+    {
+      "picture": "p73",
+      "from": "p33",
+      "descriptions": {
+        "a": "A birdcage with its door open.",
+        "b": "A birdcage that is too small.",
+        "c": "A birdcage. It is much quieter now.",
+        "d": "A birdcage, waiting for its bird."
+      },
+      "right": []
+    },
+    {
+      "picture": "p74",
+      "from": "p38",
+      "descriptions": {
+        "a": "A radio, playing.",
+        "b": "A radio, switched off.",
+        "c": "A radio. Somebody can't sleep without it.",
+        "d": "A radio. The flat is quiet now."
+      },
+      "right": []
+    },
+    {
+      "picture": "p75",
+      "from": "p46",
+      "descriptions": {
+        "a": "A note on the stairs. You know what it says.",
+        "b": "A note on the stairs. Nobody has picked it up.",
+        "c": "A note on the stairs. It has been read.",
+        "d": "A note that fell out of somebody's pocket."
+      },
+      "right": []
+    },
+    {
+      "picture": "p76",
+      "from": "p55",
+      "descriptions": {
+        "a": "A kettle. We have turned it off for him.",
+        "b": "A kettle that boils. He is choosing a mug.",
+        "c": "A kettle that nobody has filled.",
+        "d": "A cold kettle."
+      },
+      "right": []
+    }
+  ]
+}

@@ -11,6 +11,8 @@ export const LINE_LIMIT = 40
 export const MAIL_LIMITS = { address: 40, subject: 80, body: 1500, perDay: 20 }
 
 export type PictureTask = {
+  /** It wants to hear again what the player said the first time. */
+  again: boolean
   type: 'picture'
   picture: string
   /** What is honestly in the picture. Shown until there is a real one. */

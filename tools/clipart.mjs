@@ -1,4 +1,4 @@
-// node tools/clipart.mjs: draws the pictures of sets 1 to 8 as clip art, into client/public/p/.
+// node tools/clipart.mjs: draws the pictures of sets 1 to 9 as clip art, into client/public/p/.
 // They stand in until there are real ones. File names are the picture ids and say nothing.
 import { mkdirSync, writeFileSync } from 'node:fs'
 const out = new URL('../client/public/p/', import.meta.url)
@@ -29,6 +29,8 @@ const small = (x, y, s, o) => at(x, y, s, bust(o))
 const stairs = () => rect(0, 0, 400, 300, '#b8b098', NONE) + rect(150, 20, 100, 60, '#302c28')
   + Array.from({ length: 14 }, (_, i) => { const y = 286 - i * 16, w = 150 - i * 7; return rect(200 - w, y - 16, w * 2, 16, i % 2 ? '#a88860' : '#b89870') }).reverse().join('')
   + line('M40 288 V190 L142 6 M360 288 V190 L258 6', 'stroke="#000" stroke-width="9"') + line('M40 288 V190 L142 6 M360 288 V190 L258 6', 'stroke="#806040" stroke-width="5"')
+const late = (picture) => picture + rect(0, 0, 400, 300, '#081030', 'stroke="none" opacity=".6"')
+
 const scenes = {
   // The dinner. Five people, and the chair in front is empty.
   p01: () => rect(0, 0, 400, 300, '#e8d9b0', NONE) + rect(0, 190, 400, 110, '#b98b5a', NONE)
@@ -254,6 +256,15 @@ const scenes = {
     + shape('M118 300 Q120 214 178 202 L222 202 Q280 214 282 300 Z', '#606870') + rect(186, 180, 28, 28, '#c8a080') + oval(200, 152, 34, 38, '#483428') + shape('M130 300 V250 Q130 238 144 238 H256 Q270 238 270 250 V300 Z', '#303840'),
   p68: () => rect(0, 0, 400, 300, '#008080', NONE) + rect(30, 12, 340, 288, '#c0c0c0') + rect(36, 18, 328, 20, '#000080', NONE) + rect(342, 21, 16, 14, '#c0c0c0', 'stroke="#000" stroke-width="1.5"') + rect(118, 48, 164, 116, '#38343c') + at(118, 45, .41, scenes.p67()) + rect(118, 45, 164, 123, 'none')
     + [178, 207, 236, 265].map((y, i) => rect(66, y, 268, 23, '#d0d0d0', 'stroke="#404040" stroke-width="2"') + line(`M80 ${y + 12} h${[52, 130, 176, 96][i]}`, 'stroke="#202020" stroke-width="4"')).join(''),
+  // Set 9. Pictures from the days before, late in the evening.
+  p69: () => late(scenes.p02()),
+  p70: () => late(scenes.p07()),
+  p71: () => late(scenes.p17()),
+  p72: () => late(scenes.p20()),
+  p73: () => late(scenes.p33()),
+  p74: () => late(scenes.p38()),
+  p75: () => late(scenes.p46()),
+  p76: () => late(scenes.p55()),
   p60: () => scenes.p04().replace(rect(160, 58, 84, 64, '#103850') + line('M168 72 h34 M168 84 h52 M168 96 h22', 'stroke="#80d0a0" stroke-width="3"'), rect(160, 58, 84, 64, '#000') + line('M168 72 h10', 'stroke="#80ff90" stroke-width="4"')),
 }
 for (const [id, draw] of Object.entries(scenes)) {

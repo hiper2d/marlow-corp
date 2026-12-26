@@ -7,6 +7,7 @@
   "perpetua": { "name": "Perpetua Lund", "address": "lund.p@marlow.corp" },
   "dunstan": { "name": "Dunstan Pike", "address": "pike.d@marlow.corp" },
   "martin": { "name": "Martin Oakes", "address": "oakes.m@marlow.corp" },
+  "box": { "name": "Box 1", "address": "box1@marlow.corp" },
   "nobody": { "name": "Nobody", "address": "no address" },
   "helpdesk": { "name": "Helpdesk", "address": "helpdesk@marlow.corp" }
 }

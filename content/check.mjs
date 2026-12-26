@@ -59,7 +59,7 @@ for (const f of readdirSync(new URL('sets/', import.meta.url)).sort()) {
   if (set.guesses && Object.keys(set.guesses).join('') !== 'abcd') bad(f, 'needs a guess for a, b, c, d')
   for (const t of set.tasks) {
     task(`${set.id} ${t.picture}`, t)
-    if (!set.guesses && !t.right?.length || t.right.some((k) => !t.descriptions[k])) bad(`${set.id} ${t.picture}`, 'bad "right"')
+    if (!set.guesses && !set.recalls && !t.right?.length || t.right.some((k) => !t.descriptions[k])) bad(`${set.id} ${t.picture}`, 'bad "right"')
     first.set(t.picture, t)
   }
 }
@@ -70,7 +70,7 @@ const echoFits = (where, r) => {
   if (Object.keys(r.echo).join('') !== wrong) bad(where, `echo needs exactly the wrong picks of ${r.from}: ${wrong}`)
   for (const [k, s] of Object.entries(r.echo)) text(`${where} echo ${k}`, s)
 }
-for (const t of first.values()) if (t.from) echoFits(t.picture, t)
+for (const t of first.values()) if (t.from && t.echo) echoFits(t.picture, t)
 for (const r of read('returns.json')) {
   const where = `returns ${r.picture}`
   task(where, r)
@@ -83,7 +83,7 @@ for (const f of ['mails/', 'answers/', 'surveys/', 'trainings/'].flatMap((d) => 
 }
 for (const id of Object.keys(pictures)) if (!used.has(id)) bad(id, 'in pictures.json but never used')
 // A set that players can reach should never fall back to words.
-for (const t of ['set01', 'set02', 'set03', 'set04', 'set05', 'set06', 'set07', 'set08'].flatMap((s) => read(`sets/${s}.json`).tasks)) {
+for (const t of ['set01', 'set02', 'set03', 'set04', 'set05', 'set06', 'set07', 'set08', 'set09'].flatMap((s) => read(`sets/${s}.json`).tasks)) {
   try { readFileSync(new URL(`../client/public/p/${t.picture}.svg`, import.meta.url)) } catch { bad(t.picture, 'has no drawing, see tools/clipart.mjs') }
 }
 console.log(problems.length ? problems.join('\n') : `ok, ${used.size} pictures`)
