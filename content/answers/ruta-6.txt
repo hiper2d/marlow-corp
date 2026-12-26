@@ -1,7 +1,14 @@
-# fourteen, steps, stairs, count*, radio ?-did_set06
+# fourteen, steps, stairs, count*, radio ?-done_set06
 Fourteen. You wrote it down, didn't you? Thank you. That's all that I wanted.
 
 It's quite warm out here. The radio does that.
+
+Ruta
+
+# hear somebody, do you hear, hear anybody, hear anything, anybody there, somebody there, third step, footsteps, who is on ?-done_set06
+Only going up. It's always the same shoes until about the third step. After that it isn't shoes anymore, it's just up.
+
+I don't look. I look at the radio.
 
 Ruta
 
@@ -12,7 +19,7 @@ Please don't work out who you like better. I'd hate to be somebody's sum.
 
 Ruta
 
-# colm, fairley, his notes, note, upstairs ?-did_set06
+# colm, fairley, his notes, note, upstairs ?-done_set06
 His notes go past me every evening. He always says hello to the radio.
 
 I don't like him. I don't want anything to happen to him, either. It's very tiring.
@@ -26,26 +33,26 @@ Thank you. I'm going to pretend that I didn't read it, and I'm going to read it 
 
 Ruta
 
-# fourteen, fifteen, steps, stairs, count*, blanket, radio ?did_set06
+# fourteen, fifteen, steps, stairs, count*, blanket, radio ?done_set06
 Still fourteen. I checked while I was reading your mail.
 
-I've put the blanket in the wash. It smelled of paper.
+I've still got the blanket round me. It smells of paper.
 
 Ruta
 
-# was me, it was me, i held, i picked, i chose, you're welcome, that was me ?did_set06
+# was me, it was me, i held, i picked, i chose, you're welcome, that was me ?done_set06
 I knew it. I thanked you out loud, on the stairs, and somebody upstairs said "you're welcome".
 
 That wasn't you, was it?
 
 Ruta
 
-# wasn't me, was not me, not me, no, who said, somebody upstairs ?did_set06
+# wasn't me, was not me, not me, no, who said, somebody upstairs ?done_set06
 No. I didn't think so. I've turned the radio up.
 
 Ruta
 
-# colm, fairley, paper, went up, didn't come down, didnt come down ?did_set06
+# colm, fairley, paper, went up, didn't come down, didnt come down ?done_set06
 He had his good shoes on. I noticed that. I thought, nobody has told him that nobody comes down.
 
 I didn't tell him either.

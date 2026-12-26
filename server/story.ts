@@ -103,7 +103,7 @@ export const story: Story = {
         { mail: 'fourteen', when: RADIO_ON }, { course: 'noportal' },
         { assign: 'set06' }, { draw: 'B', level: 1 },
       ],
-      next: [{ when: { workDone: true }, to: 'day6evening' }],
+      next: [{ when: { setDone: 'set06' }, to: 'day6evening' }],
       clockOut: [],
       blocked: 'Your work for today is not finished.',
     },
@@ -115,8 +115,8 @@ export const story: Story = {
         { mail: 'stillfourteen', when: { all: [RADIO_ON, { held: 'p47' }] } }, { mail: 'fifteen', when: { all: [RADIO_ON, { loose: 'p47' }] } },
         { mail: 'middlepart', when: { all: [RADIO_OFF, { held: 'p47' }] } },
       ],
-      clockOut: [{ all: [{ read: 'day6' }, { any: [{ read: 'notread' }, { read: 'promoted' }] }] }],
-      blocked: 'You have unread mail.',
+      clockOut: [{ all: [{ workDone: true }, { read: 'day6' }, { any: [{ read: 'notread' }, { read: 'promoted' }] }] }],
+      blocked: 'Your work for today is not finished, or you have unread mail.',
     },
   },
   goodbyes: {
@@ -138,8 +138,10 @@ export const story: Story = {
   },
   // Off (Alex, 2026-12-25): a real model brings its own delay. SLOW_MAIL is ready for when we know how long that is.
   pace: {},
+  kept: ['martin', 'dunstan'],
   replaced: { bett: 4, colm: 6 },
-  replacedWhen: { colm: { loose: 'p46' } },
+  // Not before his own mail has said so.
+  replacedWhen: { colm: { all: [{ loose: 'p46' }, { setDone: 'set06' }] } },
   gone: { ruta: { any: [RADIO_OFF, { loose: 'p47' }] } },
   // A perfect employee who writes a few mails a day gets to 140 in the second week.
   // Ten wrong answers in a row cost half the score, and one good set wins most of it back.

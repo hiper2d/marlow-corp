@@ -1,18 +1,18 @@
-# ruta, sandell ?-toldColm ?-did_set06 !toldColm
+# ruta, sandell ?-toldColm ?-done_set06 !toldColm
 Ruta! On the stairs with the radio? I didn't know that she had a name. I'll put her in before I go.
 
 You've made my day.
 
 Colm
 
-# don't, dont, stay, don't go, not go, stay down, careful, warn*, danger*, trap ?-did_set06
+# don't, dont, stay, don't go, not go, stay down, careful, warn*, danger*, trap ?-done_set06
 You're worried about me! Nobody's ever worried about me.
 
 It's only one floor. I'll tell you all about it.
 
 Colm
 
-# notes, what is in, what did you write, about me, me in there, what about ?-did_set06
+# notes, what is in, what did you write, about me, me in there, what about ?-done_set06
 That you're careful. That you look at things for a long time before you say what they are. That you'd be missed.
 
 I wasn't sure about the last one, so I put a question mark.
@@ -24,7 +24,7 @@ By me, for a start! I don't get many answers, you know.
 
 Colm
 
-# view, upstairs, up there, who is up, been up ?-did_set06
+# view, upstairs, up there, who is up, been up ?-done_set06
 I think you can see the sea. Nobody's told me that. I've just always thought it.
 
 Colm
@@ -39,33 +39,33 @@ Oh, people are busy! It's fine. I put the candles on, I light them, I count to t
 
 Colm
 
-# who picked, was me, it was me, i held, i kept, i picked, couldn't be corrected ?did_set06
+# who picked, was me, it was me, i held, i kept, i picked, couldn't be corrected ?done_set06
 That was you.
 
 I was so looking forward to it. I think I ought to say thank you, and I'll have to think about why.
 
 Colm
 
-# why, thank you, what for, glad, you're welcome, sorry ?did_set06
+# why, thank you, what for, glad, you're welcome, sorry ?done_set06
 I looked for some of the names with a line through them. I wrote to eleven people tonight.
 
 I had eleven answers before I'd put the pen down.
 
 Colm
 
-# eleven, answers, names, line, lines, list, notes, who are they ?did_set06
+# eleven, answers, names, line, lines, list, notes, who are they ?done_set06
 They all said what a pleasure it was. All eleven.
 
 I used to think that was good news.
 
 Colm
 
-# ruta, sandell ?did_set06
+# ruta, sandell ?done_set06
 I had her down as the lady with the radio. I've crossed it out, so that nobody can read it. With my own pen this time.
 
 Colm
 
-# upstairs, stairs, go up, view ?did_set06
+# upstairs, stairs, go up, view ?done_set06
 I stood on the third step and looked up. There isn't a floor up there. There's a ceiling, and it's quite low.
 
 Colm
@@ -80,22 +80,22 @@ Lovely people. I don't put them in. They were in there before I started.
 
 Colm
 
-# good luck, luck, congratulations, happy for you, proud ?-did_set06
+# good luck, luck, congratulations, happy for you, proud ?-done_set06
 Thank you! I've got my good shoes on already.
 
 Colm
 
-# who asked, who invited, invited you, why now, who told you ?-did_set06
+# who asked, who invited, invited you, why now, who told you ?-done_set06
 There was a note on my notes. "Do come up." Lovely handwriting. It's a bit like mine.
 
 Colm
 
-# are you ok, are you okay, are you alright, how are you, all right ?did_set06
+# are you ok, are you okay, are you alright, how are you, all right ?done_set06
 I'm sitting on the edge of the bath with my good shoes on. So, yes. I think that this is what all right is.
 
 Colm
 
-# what will you do, what now, what do we do, stop it, stop them, help us, help me, join, together ?did_set06
+# what will you do, what now, what do we do, stop it, stop them, help us, help me, join, together ?done_set06
 I've only ever been good at one thing, and that's getting people to tell me who they know.
 
 It might be some use the other way round. Let me sleep on it.
@@ -117,7 +117,7 @@ A mail from you! I didn't think that you liked me. That's all right, by the way.
 
 Colm
 
-# default ?-did_set06
+# default ?-done_set06
 That's a good one. May I put it in? I'll say it was me, if you like.
 
 Colm

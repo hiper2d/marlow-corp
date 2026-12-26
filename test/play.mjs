@@ -181,6 +181,9 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   }
   await has('Set finished'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`); await p.click('.survey .primary'); await has('mind the date'); await p.shot(D+n+'-day6-remarks.png')
   await p.click('nav a:nth-child(1)'); await has('Inbox (2)'); await has('Nobody'); await p.shot(D+n+'-day6-inbox.png'); await p.click('.list li:first-child a'); await has(keeps?'there are fifteen':'the middle part'); await p.shot(D+n+'-day6-nobody.png'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(2) a'); await has(keeps?'on the third step':'there is a view')
+  // The portal that doesn't load. No day has it yet, so it is written into the save.
+  edit((progress)=>{progress.run.screen={open:false,lines:[]}}); await reload(); await has('did not load'); await p.shot(D+n+'-white.png'); await field('.screen input','hello'); await p.click('form button'); await has('did not load'); await p.click('.again'); await has('Labeling')
+  edit((progress)=>{progress.run.screen={open:false,lines:[]}}); await reload(); await field('.screen input','Open'); await p.click('form button'); await has('Everything is where it was'); await p.click('.keys button:first-child'); await has('not written yet'); await field('.screen input','read kowal'); await p.click('form button'); await has('Ask P. Lund'); await p.shot(D+n+'-black.png'); await p.click('.keys button:last-child'); await has('Labeling')
   await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 6'); await has('need your starting slip'); await p.shot(D+n+'-day6-end.png'); say('day 6 done')
   return finish()
   }

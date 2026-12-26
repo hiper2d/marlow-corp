@@ -9,6 +9,7 @@ import { Music } from './Music.tsx'
 import { Call } from './Call.tsx'
 import { isOutside, Outside } from './Outside.tsx'
 import { Person, Result } from './Person.tsx'
+import { Screen } from './Screen.tsx'
 import { Sentence } from './Sentence.tsx'
 import { Feedback, Survey } from './Survey.tsx'
 import { Trainings, TrainingPage } from './Training.tsx'
@@ -84,6 +85,7 @@ function Inside() {
   if (!view) return <Login notice={error} onView={(v) => { setError(''); go('inbox'); setView(v) }} />
   if (view.ending) return <Ended view={view} error={error} act={act} onLeave={() => { logOut(); setError(''); setView(null); go('login') }} />
   if (view.clockedOut) return <ClockedOut view={view} error={error} act={act} />
+  if (view.screen) return <Screen screen={view.screen} act={act} />
   return <Portal view={view} error={error} act={act} />
 }
 

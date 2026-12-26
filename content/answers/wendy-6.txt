@@ -28,7 +28,7 @@ He's resting! He doesn't know it yet, so please don't wake him.
 Wendy Aldous
 Human Resources
 
-# fits you, you in, corrected, points, score, notice*, which answer, which one
+# fits you, you in, corrected, points, score, a notice, notices, which answer, which one
 You're doing so well at being in the pictures! Below 70 at night I'd have to write to you, unless most of the day went right.
 
 Wendy Aldous
@@ -52,7 +52,7 @@ Happy birthday! It's in your file. It's in it several times.
 Wendy Aldous
 Human Resources
 
-# quit*, resign*, leave, let me go
+# quit*, resign*, my notice, hand in, leave, let me go
 Of course! Which one of you?
 
 Wendy Aldous

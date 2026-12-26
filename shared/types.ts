@@ -7,6 +7,7 @@ export type SentMail = { id: string; to: string; subject: string; body: string; 
 
 export const DOMAIN = '@marlow.corp'
 export const ENDING_LIMIT = 60
+export const LINE_LIMIT = 40
 export const MAIL_LIMITS = { address: 40, subject: 80, body: 1500, perDay: 20 }
 
 export type PictureTask = {
@@ -126,6 +127,8 @@ export type View = {
   helper: { shape: string | null; line: { id: string; text: string } | null }
   /** Today's sets. None can be worked on while there is a training. */
   work: Work[]
+  /** The portal hasn't loaded. White until the player has typed the right word, then what the machine behind it says. */
+  screen: { open: boolean; lines: string[] } | null
   training: Training | null
   /** Trainings the player has finished. */
   courses: Course[]
@@ -156,6 +159,10 @@ export type Action =
   | { type: 'hint'; floor: string }
   /** The player has read what the assistant said. */
   | { type: 'heard'; line: string }
+  /** Something typed while the portal isn't there. */
+  | { type: 'type'; line: string }
+  /** Bring the portal back. */
+  | { type: 'reload' }
   | { type: 'clockOut' }
   | { type: 'clockIn' }
   | { type: 'goBack'; day: number }

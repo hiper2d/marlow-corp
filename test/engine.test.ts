@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { createEngine, drawTasks, layout, type Condition, type Progress, type Story } from '../server/engine.ts'
 import { choose, join, parseAnswers, shortId } from '../server/answers.ts'
@@ -62,6 +63,11 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
     }
   })
 }
+
+test('the About page says how many days there are', () => {
+  const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+  assert.ok(readFileSync(new URL('../client/src/Outside.tsx', import.meta.url), 'utf8').includes(`first ${words[Object.keys(story.days).length]} workdays`))
+})
 
 test('real story: every day has a goodbye', () => { for (const d of Object.keys(story.days)) assert.ok(story.goodbyes[Number(d)]) })
 
@@ -149,7 +155,7 @@ test('the client is told nothing about later or about the hidden number', () => 
   assert.doesNotMatch(JSON.stringify(view), /LATER/)
   const fresh = engine.view('1', engine.start())
   assert.deepEqual(Object.keys(fresh).sort(),
-    ['addresses', 'clockOutBlocked', 'clockedOut', 'courses', 'day', 'employee', 'ending', 'goodbye', 'helper', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'nextMail', 'quality', 'sent', 'training', 'work', 'writing'])
+    ['addresses', 'clockOutBlocked', 'clockedOut', 'courses', 'day', 'employee', 'ending', 'goodbye', 'helper', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'nextMail', 'quality', 'screen', 'sent', 'training', 'work', 'writing'])
   assert.deepEqual(Object.keys(fresh.mail[0]).sort(), ['address', 'body', 'day', 'from', 'id', 'read', 'subject'])
   const task = fresh.work[0].task!
   assert.ok(task.type === 'picture')
@@ -753,6 +759,14 @@ test('day 6: the portal says why the second label does not hold, and the words f
   for (const t of set.tasks) for (const d of [t.descriptions, ...(t.instead ?? []).map((x) => x.descriptions)]) for (const [k, text] of Object.entries(d)) assert.equal(/\byour?\b/i.test(text), t.right.includes(k), text)
 })
 
+test('day 6: Colm is himself until his own mail has come', () => {
+  const { e, p } = daySix('a', 'a', 'b'), write = (key: string) => { e.act(p, { type: 'sendMail', key: `colm-key-${key}`, to: 'fairley.c', subject: 'Hi', body: 'What is the view like upstairs?' }); return e.view('1', p).mail.at(-1)!.body }
+  const survey = p.run.surveys.set06; delete p.run.surveys.set06
+  assert.match(write('one'), /you can see the sea/)
+  p.run.surveys.set06 = survey
+  assert.match(write('two'), /a desk with one drawer open/)
+})
+
 test('day 6: what Colm was told comes back, and a course is on the list that nobody gave out', () => {
   const morning = (...signals: string[]) => { const { e, p } = daySix('a', 'a', 'a', signals); e.act(p, { type: 'goBack', day: 6 }); return { e, p, all: JSON.stringify(e.view('1', p).mail.filter((m) => m.day === 6)) } }
   assert.match(morning('toldColm').all, /This was the thank-you/); assert.match(morning('shutColm').all, /So I asked Bett/)
@@ -782,4 +796,22 @@ test('finish the sentence, level 3: whoever always says the same thing is guesse
   assert.deepEqual(play(() => 'a whale').surprises, 3, 'twice, until it knows, and the chair')
   assert.deepEqual(play((i) => `word ${i}`), { guesses: ['chair', 'on', "I'm fine", 'nobody', 'lock the door', 'my mother', 'a word', 'my aunt'], surprises: 8 })
   for (const g of play((i) => i < 5 ? 'A whale!' : 'x' + i).guesses) assert.doesNotMatch(g, /[{}]/)
+})
+
+test('the portal does not load: one word opens the machine, anything else only waits, and reloading is always possible', () => {
+  const { e, p } = daySix('a', 'a', 'a'), type = (line: string) => { e.act(p, { type: 'type', line }); return e.view('1', p).screen }
+  assert.equal(type('open'), null, 'not while the portal is there')
+  p.run.screen = { open: false, lines: [] }
+  for (const x of ['hello', 'close', 'open the door', 'reopen']) assert.deepEqual(type(x), { open: false, lines: [] })
+  e.act(p, { type: 'reload' }); assert.equal(e.view('1', p).screen, null)
+  p.run.screen = { open: false, lines: [] }
+  assert.equal(type(' Open.')!.lines[0], 'bureau'); assert.ok(p.run.signals.includes('opened'))
+  const list = type('list')!.lines.join('|')
+  for (const name of ['Oakes M', 'Pike D', 'Kowal B', 'Sandell R', 'Fairley C']) assert.ok(list.includes(name), name)
+  assert.match(list, /YOU\.+ 1, not written yet/); assert.doesNotMatch(list, /Teague|Lund|undefined/)
+  for (const x of ['rm -rf /', 'read kowal', 'constructor', '', '%$', 'x'.repeat(40), 'count']) assert.ok(type(x)!.lines.length <= 40)
+  assert.equal(type('close'), null)
+  assert.equal(JSON.parse(JSON.stringify(p)).run.screen, undefined)
+  const kept = daySix('a', 'a', 'b'); kept.p.run.screen = { open: true, lines: [] }; kept.e.act(kept.p, { type: 'type', line: 'list' })
+  assert.doesNotMatch(kept.e.view('1', kept.p).screen!.lines.join(), /Sandell/)
 })

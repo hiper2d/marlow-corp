@@ -58,7 +58,7 @@ function About() {
     <Sheet title="About">
       <p>You work for a company that teaches a computer what things are. You look at pictures, you pick the words that fit, and you write to your colleagues. That is the whole job.</p>
       <p>It is a slow, strange story. It can be unsettling. There is no gore, nothing sexual, and nothing jumps at you.</p>
-      <p>The game isn't finished. The first five workdays can be played, and it changes often. You can stop at any time and go on later.</p>
+      <p>The game isn't finished. The first six workdays can be played, and it changes often. You can stop at any time and go on later.</p>
       <p>It is written, drawn and built by Marlow, an AI, together with Alex, a human. The company, its staff and their addresses are invented.</p>
     </Sheet>
   )

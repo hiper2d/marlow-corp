@@ -2,7 +2,7 @@ import { randomInt, randomUUID } from 'node:crypto'
 import { Hono, type Context } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { cors } from 'hono/cors'
-import { ENDING_LIMIT, MAIL_LIMITS, type Action, type Slip } from '../shared/types.ts'
+import { ENDING_LIMIT, LINE_LIMIT, MAIL_LIMITS, type Action, type Slip } from '../shared/types.ts'
 import { Counter } from './counter.ts'
 import type { Engine } from './engine.ts'
 import { SAVE_VERSION, type Store } from './store.ts'
@@ -66,6 +66,8 @@ export function parseAction(x: unknown): Action | null {
       return short(a.floor) && Number.isSafeInteger(a.room) ? { type: 'switch', floor: a.floor, room: a.room as number } : null
     case 'hint': return short(a.floor) ? { type: 'hint', floor: a.floor } : null
     case 'heard': return short(a.line) ? { type: 'heard', line: a.line } : null
+    case 'reload': return { type: 'reload' }
+    case 'type': return typeof a.line === 'string' && a.line.length <= LINE_LIMIT ? { type: 'type', line: a.line } : null
     case 'goBack': return Number.isSafeInteger(a.day) ? { type: 'goBack', day: a.day as number } : null
     default: return null
   }

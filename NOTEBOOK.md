@@ -34,20 +34,10 @@
 - No mail may comment on the picture with the wrong count. I had Gordon say "if one seemed off, that's
   normal" and cut it: it told the player where to look. Bett is the one who brings it up.
 
-## Phase 1, played by a stranger (2026-12-25, a subagent, about 5 minutes, before the fixes)
-- Worked: guessed that labels become the truth, and that the chair is kept for the player. Remembered Bett first ("then I
-  was in one"), Wendy's chair second, and "nobody at this address" for their own number third. Would come back for Bett.
-- **When a line makes the player ask something, write the answer to that question first.**
-- Two questions in one mail got one answer, five times. Now both are answered. The limit of 15 mails came without warning.
-- Not done: only two of the ten pictures have anything in them to find. Set 2 needs more to look at and less to laugh at.
-- Second stranger, impatient and rude, on a phone, after those fixes and with the drawings: counted five people and six
-  plates without help and asked Gordon who is missing. Wants to come back. First questions get great answers, **the second
-  follow-up still got filler** ("are they dead?", "what is the other picture?"). Those have answers now, untested by a player.
-- Scripts can't win that race: each good line makes two new questions. That is the case for a real model, with these lines
-  as its samples. Until then: at most one open hook per character and day, with two follow-ups written.
-- Guessed Bett's address from the training slide, before the set. Good, but she talks about a picture nobody has seen yet.
-- Bett says she remembers the office photo being taken, "its the other one I dont", and that she knows what she looks like
-  from the back. That is the dinner on day 4. Keep that promise.
+## Phase 1, played by strangers (2026-12-25), what still holds
+- They guessed that labels become the truth, and would come back for Bett, not for the pictures.
+- **When a line makes the player ask something, write the answer to that question first.** Two follow-ups for each open hook. After that it's filler, and scripts can't win that race.
+- Bett says that she knows what she looks like from the back. That was the dinner on day 4.
 
 ## Phases 2 and 3 (2026-12-25)
 - Set 2 works the other way round from set 1: the wrong answers make you look. "The footprints of whoever built it" sends you to the snow, and
@@ -60,15 +50,8 @@
 - Talking to every character with ten likely mails (`talk.mjs`, thrown away) found more in a minute than tests do. Worse than any missing
   answer: "hello" in a question got a greeting back.
 - What a person says today beats what the same person said yesterday on the same subject. Without that Bett answered herself.
-- **First stranger, two days, 14 mails** (a subagent; it could only see the screenshots as gray text art, so nothing it said about pictures
-  counts). Remembered: their own meal with the chair in it, then Bett's "I have ONE chair"; "dont write to him. somebody will answer"; "corrected so that you
-  are both right". Would come back for Bett and the mails, **not for the pictures**. Bored in day 1 from picture 3 to 7. Lights out: fair, good length.
-  Worst miss: asked Bett for the man's name on day 1 and got a stock line. Fixed. The day ended flat, so the portal now says something different each evening.
-  Wants to write to Martin. Somebody will answer. That is a scene, and it's free.
-- **Second stranger,** rude and impatient, three days: day 3 is the best one. Remembered Gordon's "very smooth wall", the cardigan, and the sample made from their own pick. Skips
-  the slides of the training. Three floors of Lights out are one too many when nothing strange happens. The inbox is a long flat list by day 3.
-  **"Give me a sign that my choices matter."** Didn't know if a wrong answer was a punishment or a mistake. The bus stop on day 4 is a first answer; day 5 needs
-  a bigger one. It also ended the chair sentence with "me", and the guess was "you".
+- **First two strangers:** remembered their own meal with the chair in it, "dont write to him. somebody will answer", Gordon's "very smooth wall", and the sample made from their own pick. Bored in day 1 from picture 3 to 7.
+  **"Give me a sign that my choices matter."** Three floors of Lights out are one too many when nothing strange happens.
 - Day 4 found by reading, not by tests: the nice Bett fell back on the real Bett's typos. `replaced` in the story now cuts the old voice off.
 - With four days there, always picking the first answer gets you fired after day 3. Reachable for the first time.
 - **Alex plays (2026-12-25), three days, the first human.** Day 1: 8 of 10 wrong, probably on purpose, for the jokes. Day 2: 8 of 10 right, and still the second

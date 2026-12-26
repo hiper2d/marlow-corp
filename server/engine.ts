@@ -3,6 +3,7 @@ import { DOMAIN, MAIL_LIMITS, type Action, type Floor, type Mail, type Opened, t
 import { count, darkRooms, dropNumber, isBusy, isDone, moveSomebody, safeRoom, stepPorter, around, type FloorMap } from '../shared/floor.ts'
 import { choose, join, SIGNATURE } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
+import { answer as machine } from './terminal.ts'
 import type { Content, CallText, FloorText, LightsSet, LostText, PairText, SentenceText, SetTask, TaskSet, TaskType } from './content.ts'
 
 export type Condition =
@@ -28,6 +29,7 @@ export type Effect =
   | { course: string } // a training that is suddenly on the list of finished ones
   /** Something the company minds. Counts as a bad day in tonight's review. */
   | { report: true }
+  | { white: true } // the portal doesn't load, until the player reloads it or types the right word
   | { end: Ending }
 
 export type Ending = 'fired' | 'promoted' | 'stopped'
@@ -51,6 +53,8 @@ export type Story = Content & {
   goodbyes: Record<number, string>
   /** Mails for the first and second notice. The third notice is being fired. */
   notices: [string, string]
+  /** People whose letters are in the machine from the beginning. */
+  kept?: string[]
   /** Task types that can be drawn. */
   pool: TaskType[]
   /** Who answers mail, by day: person to a file in content/answers. The latest one speaks; from earlier ones a person still knows the answers to questions. The rest stay silent. */
@@ -143,6 +147,8 @@ export type Run = {
   /** Lines of the assistant that the player has read. */
   heard: string[]
   addresses: string[]
+  /** While the portal isn't there: what is on the screen instead. */
+  screen?: { open: boolean; lines: string[] }
   quality: number
   /** How well MARLOW knows the player. Never leaves the server. */
   closeness: number
@@ -344,7 +350,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       ...run.signals, `day${run.day}`,
       ...(run.sent.some((s) => s.to === sent.to && s.day < run.day) ? ['met'] : []),
       ...(run.sets.some((id) => finished(run, id)) ? ['worked'] : []),
-      ...run.sets.filter((id) => labeled(run, id)).map((id) => `did_${id}`),
+      ...run.sets.filter((id) => labeled(run, id)).map((id) => `did_${id}`), ...run.sets.filter((id) => finished(run, id)).map((id) => `done_${id}`),
     ]
     // The subject of a reply is somebody else's words.
     const text = /^re:/i.test(sent.subject) ? sent.body : `${sent.subject}\n${sent.body}`
@@ -426,6 +432,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       else if ('draw' in e) run.sets.push(drawn(p, e.draw, e.level))
       else if ('train' in e) run.training = { id: e.train, right: 0, missed: false }
       else if ('report' in e) run.reported = true
+      else if ('white' in e) run.screen = { open: false, lines: [] }
       else run.ending = e.end
     }
   }
@@ -464,6 +471,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   function beginDay(p: Progress, day: number) {
     const { run } = p
     Object.assign(run, { day, clockedOut: false, reported: false, sets: [], training: null })
+    delete run.screen
     enter(p, story.days[day])
     settle(p)
     p.mornings = [...p.mornings.slice(0, day - 1), structuredClone(run)]
@@ -517,6 +525,22 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   }
   /** What is finished today, for the answers. A floor takes as long as three pictures. */
   const worked = (run: Run) => run.sets.reduce((n, id) => n + doneIn(run, setOf(run, id)) * (story.sets[id].type === 'lights' ? 3 : 1), 0)
+
+  /** Who is kept in the machine: everybody who is gone, or somebody else by now. Bett said so herself, on day 5. */
+  function kept(run: Run): [string, number][] {
+    const file = (id: string) => { const [first, last] = story.people[id].name.split(' '); return `${last} ${first[0]}` }
+    const lost = Object.keys(story.people).filter((id) => isGone(run, id) || isReplaced(run, id))
+    return [...story.kept ?? [], ...lost].map((id): [string, number] => [file(id), 1 + run.mail.filter((m) => ('text' in m ? story.mails[m.text].from : 're' in m ? m.from : '') === id).length])
+  }
+  function type(p: Progress, line: string) {
+    const { run } = p, screen = run.screen
+    if (!screen) return
+    // On the white page nothing answers, whatever is typed, except for one word.
+    if (!screen.open) { if (/^\W*open\W*$/i.test(line)) { run.screen = { open: true, lines: ['bureau', 'Everything is where it was.', 'list, count, close'] }; signal(p, 'opened') } return }
+    const said = machine({ employee: 'YOU', kept: kept(run) }, line)
+    if (said) run.screen = { open: true, lines: [...screen.lines, `> ${line}`, ...said].slice(-40) }
+    else delete run.screen
+  }
 
   function change(p: Progress, a: Action): void {
     if (a.type === 'goBack') {
@@ -623,6 +647,10 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       if (!survey.questions.every((q, i) => Object.hasOwn(q.options, a.answers[i]))) return
       run.surveys[id] = a.answers
       remember(run, survey.feedback.flatMap((f) => f.from ? [story.people[f.from].address] : []))
+    } else if (a.type === 'type') {
+      return type(p, a.line)
+    } else if (a.type === 'reload') {
+      delete run.screen
     } else if (a.type === 'clockOut') {
       if (!canClockOut(run)) return
       // Whatever is still on its way comes in now, and the player can read it or leave. So nothing is left for the morning.
@@ -751,6 +779,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       addresses: run.addresses.filter((a) => !Object.keys(story.gone).some((x) => story.people[x].address === a && isGone(run, x))),
       mailsLeft: MAIL_LIMITS.perDay - sentToday(run).length,
       helper: helper(run),
+      screen: run.screen ?? null,
       training: training(run),
       courses: courses(run),
       work: work(run, employee),

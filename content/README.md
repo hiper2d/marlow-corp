@@ -35,7 +35,7 @@ may reach a browser. `node content/check.mjs` checks the files.
   are sent as one mail; each is said once. `# long` takes a mail of 80 characters or more, `# first` anything else from somebody new, `# default` anything else, and `# always` ends the
   file: once a day, when all is said. After that the person is silent.
   `?word` after the list means only if that is true, `?-word` only if not: a signal, `met` (wrote to them on an earlier day), `day2`,
-  `worked` (a set is finished today), `did_set01` (its pictures are done). A later file (`bett-2`) comes first; questions it
+  `worked` (a set is finished today), `did_set01` (its pictures are done), `done_set01` (the survey, too). A later file (`bett-2`) comes first; questions it
   has no words for are answered from the earlier ones. So lines that only make sense on one day need `?day1`.
 - `prompts/` - for the day when a model writes the mails (`server/writer.ts`). `rules.txt` for everybody, one file per person, `-new` for whoever took over the address.
   The script still decides: the block it finds in `answers/` is what the model has to get across, a block with a signal has to be in the mail word for word, and
