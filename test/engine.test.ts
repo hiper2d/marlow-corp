@@ -37,11 +37,13 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
       if ('read' in c) assert.ok(s.mails[c.read], `mail ${c.read}`)
       if ('setDone' in c) assert.ok(s.sets[c.setDone], `set ${c.setDone}`)
       if ('wroteTo' in c) assert.ok(s.people[c.wroteTo])
+      for (const id of 'held' in c ? [c.held] : 'loose' in c ? [c.loose] : []) assert.ok(Object.values(s.sets).some((x) => x.type === 'picture' && x.tasks.some((t) => t.picture === id && t.stays?.length)), id)
       if ('picked' in c) assert.ok(Object.values(s.sets).some((x) => x.type === 'picture' && x.tasks.some((t) => t.picture === c.picked && c.as.every((d) => d in t.descriptions))), c.picked)
       if ('all' in c) c.all.forEach(condition)
       if ('any' in c) c.any.forEach(condition)
     }
-    for (const v of Object.values(s.voices)) for (const [who, file] of Object.entries(v)) assert.ok(s.people[who] && s.answers[file], `voice ${who}`)
+    for (const c of [...Object.values(s.gone), ...Object.values(s.replacedWhen ?? {})]) condition(c)
+    for (const v of Object.values(s.voices)) for (const [who, file] of Object.entries(v)) assert.ok(s.people[who.replace('-new', '')] && s.answers[file], `voice ${who}`)
     for (const [id, v] of Object.entries(s.surveys)) { assert.ok(s.sets[id]); for (const f of v.feedback) assert.ok(!f.from || s.people[f.from], `feedback ${id}`) }
     for (const who of Object.keys(s.replaced)) assert.ok(s.people[who])
     for (const n of s.notices) assert.ok(s.mails[n], `notice ${n}`)
@@ -51,7 +53,8 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
       state.clockOut.forEach(condition)
       for (const n of state.next ?? []) { condition(n.when); assert.equal(s.states[n.to]?.day, state.day, `${id} to ${n.to}`) }
       for (const x of state.enter ?? []) {
-        if ('mail' in x) assert.ok(s.mails[x.mail], `${id}: mail ${x.mail}`)
+        if ('mail' in x) { assert.ok(s.mails[x.mail], `${id}: mail ${x.mail}`); if (x.when) condition(x.when) }
+        if ('course' in x) assert.ok(s.trainings[x.course], `${id}: course ${x.course}`)
         if ('oneOf' in x) { assert.ok(!x.oneOf.at(-1)!.when, `${id}: one of them must always fit`); for (const o of x.oneOf) { assert.ok(s.mails[o.mail], `${id}: mail ${o.mail}`); if (o.when) condition(o.when) } }
         if ('assign' in x) assert.ok(s.sets[x.assign], `${id}: set ${x.assign}`)
         if ('train' in x) assert.ok(s.trainings[x.train]?.questions.every((q) => q.options[q.right]), `${id}: training ${x.train}`)
@@ -726,7 +729,7 @@ test('day 5: whoever says that the radio plays pays for it and keeps her', () =>
     for (const t of set.tasks.slice(0, 4)) pick(t.picture, t.right[0])
     pick('p38', says)
     assert.equal(p.run.quality, keeps ? 83 : 90)
-    assert.deepEqual(work(0).corrected, keeps ? { text: set.tasks[4].descriptions[says], stuck: true } : null)
+    assert.deepEqual(work(0).corrected, keeps ? { text: set.tasks[4].descriptions[says], stuck: true, full: false } : null)
     assert.deepEqual(ruta(), [keeps, keeps])
     e.act(p, { type: 'sendMail', key: 'five-key-2', to: 'sandell.r', subject: 'Hi', body: 'Is it on?' })
     assert.equal(e.view('1', p).mail.at(-1)!.subject, keeps ? 'Re: Hi' : 'Not delivered')
@@ -800,4 +803,57 @@ test('Martin answers, for whoever finds out his whole name', () => {
   assert.match(send('two-2', 'oakes.m', 'I have your desk now.'), /left drawer/)
   assert.match(send('three', 'oakes.m', 'What is in the drawer?'), /short sentences/)
   assert.match(send('four-4', 'oakes.m', 'Let me talk to him. Where is he?'), /^no\n/)
+})
+
+/** Day 6 with everything labeled as wanted, except for the radio on day 5, the note and the stairs. */
+const daySix = (radio: string, note: string, steps: string, signals: string[] = []) => {
+  const { e, p } = dayFive()
+  for (const d of [5, 6]) {
+    assert.ok(workDay({ ...e, act: (p, a) => { if (a.type !== 'clockOut') e.act(p, a.type === 'pick' ? { ...a, description: { p38: radio, p46: note, p47: steps }[a.picture] ?? (story.sets[`set0${d}`] as { tasks: { picture: string; right: string[] }[] }).tasks.find((t) => t.picture === a.picture)!.right[0] } : a); else p.run.clockedOut = true } }, p, () => 'a'))
+    if (d === 5) { p.run.signals.push(...signals); p.run.quality = 100; e.act(p, { type: 'clockIn' }); assert.equal(p.run.day, 6) }
+  }
+  p.run.clockedOut = false
+  return { e, p, mails: () => e.view('1', p).mail.filter((m) => m.day === 6), knows: (who: string) => e.view('1', p).addresses.includes(`${who}@marlow.corp`) }
+}
+
+test('day 6: only the first label holds, and somebody is lost each time', () => {
+  const held = { radio: 'a', off: 'b' }
+  for (const [radio, note, steps, evening, ruta, best] of [
+    [held.radio, 'b', 'b', ['Fifteen', 'Still there'], false, 90], [held.radio, 'b', 'a', ['Fifteen', 'Still there'], false, 90],
+    [held.radio, 'a', 'b', ['A view', 'Still fourteen'], true, 90], [held.radio, 'a', 'a', ['A view', 'Fifteen'], false, 95],
+    [held.off, 'b', 'b', ['Still there'], false, 95], [held.off, 'a', 'b', ['(no subject)', 'A view'], false, 95], [held.off, 'a', 'c', ['A view'], false, 100],
+  ] as const) {
+    const { e, p, mails, knows } = daySix(radio, note, steps), where = radio + note + steps
+    const subjects = mails().map((m) => m.subject)
+    assert.deepEqual(subjects.slice(radio === 'a' ? 3 : 2).sort(), [...evening].sort(), where)
+    assert.deepEqual([knows('sandell.r'), knows('fairley.c')], [ruta, true], where)
+    for (const m of mails()) if (['Fifteen', '(no subject)'].includes(m.subject)) assert.deepEqual([m.from, m.address], ['Nobody', 'no address'])
+    p.run.quality = 200
+    e.act(p, { type: 'sendMail', key: `six-key-${where}`, to: 'fairley.c', subject: 'Hi', body: 'Are you ok?' })
+    assert.match(mails().at(-1)!.body, note === 'b' ? /edge of the bath/ : /no need to come down/, where)
+    p.run.picks.pop(); e.act(p, { type: 'pick', picture: 'p51', description: 'd' })
+    assert.equal(p.run.quality, best, where)
+  }
+})
+
+test('day 6: the portal says why the second label does not hold, and the words fit whoever is left', () => {
+  const { e, p } = daySix('a', 'b', 'b'), set = story.sets.set06
+  assert.ok(set.type === 'picture')
+  const after = (picture: string) => { const all = p.run.picks; p.run.picks = all.slice(0, all.findIndex((x) => x.picture === picture) + 1); const c = e.view('1', p).work[0].corrected; p.run.picks = all; return c }
+  assert.deepEqual(after('p46'), { text: set.tasks[2].descriptions.b, stuck: true, full: false })
+  assert.deepEqual(after('p47'), { text: set.tasks[5].descriptions.a, stuck: false, full: true })
+  const words = (radio: string) => { const { e, p } = daySix(radio, 'a', 'c'); p.run.picks = p.run.picks.filter((x) => x.set !== 'set06' || ['p50', 'p48', 'p46', 'p49', 'p45'].includes(x.picture)); return JSON.stringify(e.view('1', p).work[0].task) }
+  assert.match(words('a'), /She has only gone in/); assert.doesNotMatch(words('b'), /She has only gone in/); assert.match(words('b'), /Somebody is still sitting/)
+  // The rule nobody says: the wanted line is the only one with the player in it.
+  for (const t of set.tasks) for (const d of [t.descriptions, t.instead?.descriptions ?? t.descriptions]) for (const [k, text] of Object.entries(d)) assert.equal(/\byour?\b/i.test(text), t.right.includes(k), text)
+})
+
+test('day 6: what Colm was told comes back, and a course is on the list that nobody gave out', () => {
+  const morning = (...signals: string[]) => { const { e, p } = daySix('a', 'a', 'a', signals); e.act(p, { type: 'goBack', day: 6 }); return { e, p, all: JSON.stringify(e.view('1', p).mail.filter((m) => m.day === 6)) } }
+  assert.match(morning('toldColm').all, /This was the thank-you/); assert.match(morning('shutColm').all, /So I asked Bett/)
+  const { e, p, all } = morning()
+  assert.doesNotMatch(all, /thank-you|asked Bett/)
+  assert.equal(e.view('1', p).training, null)
+  assert.deepEqual(e.view('1', p).courses.map((c) => c.title), ['Welcome to labeling', 'When the portal does not load'])
+  e.act(p, { type: 'goBack', day: 5 }); assert.equal(e.view('1', p).courses.length, 1)
 })

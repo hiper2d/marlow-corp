@@ -317,7 +317,7 @@ function PictureQuestion({ work, task, act }: { work: Work; task: PictureTask; a
 }
 
 function Corrected({ label }: { label: Work['corrected'] }) {
-  return label && <p className="corrected" role="status">{label.stuck ? 'Your last label could not be corrected. It still says: ' : 'Your last label has been corrected. It now says: '}<b>{label.text}</b></p>
+  return label && <p className="corrected" role="status">{label.stuck ? 'Your last label could not be corrected. It still says: ' : 'Your last label has been corrected. It now says: '}<b>{label.text}</b>{label.full && ' Only one at a time, please.'}</p>
 }
 
 /** If a picture can't be loaded, the frame says what is in it. */

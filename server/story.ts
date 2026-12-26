@@ -6,10 +6,11 @@ import type { Condition, Story } from './engine.ts'
 export const SLOW_MAIL: Story['pace'] = { 1: { bett: 1, wendy: 3, gordon: 5 }, 3: { ruta: 1 }, 4: { bett: 0 } }
 
 const RADIO_OFF: Condition = { picked: 'p38', as: ['b', 'd'] }
+const RADIO_ON: Condition = { picked: 'p38', as: ['a', 'c'] }
 
 export const story: Story = {
   ...loadContent(),
-  days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5' },
+  days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5', 6: 'day6' },
   states: {
     day1: {
       day: 1,
@@ -93,6 +94,30 @@ export const story: Story = {
       clockOut: [{ all: [{ read: 'day5' }, { read: 'colm' }, { read: 'radio' }, { any: [{ read: 'nobody' }, { read: 'stillon' }] }] }],
       blocked: 'You have unread mail.',
     },
+    // Two labels could hold somebody today, Colm's and Ruta's, and only the first one does.
+    day6: {
+      day: 6,
+      enter: [
+        { mail: 'day6' }, { mail: 'thankname', when: { signal: 'toldColm' } },
+        { oneOf: [{ when: { signal: 'shutColm' }, mail: 'colmasked' }, { mail: 'colmstairs' }] },
+        { mail: 'fourteen', when: RADIO_ON }, { course: 'noportal' },
+        { assign: 'set06' }, { draw: 'B', level: 1 },
+      ],
+      next: [{ when: { workDone: true }, to: 'day6evening' }],
+      clockOut: [],
+      blocked: 'Your work for today is not finished.',
+    },
+    day6evening: {
+      day: 6,
+      enter: [
+        { oneOf: [{ when: { held: 'p46' }, mail: 'notread' }, { mail: 'promoted' }] },
+        // Those from Ruta come from nobody if she is gone.
+        { mail: 'stillfourteen', when: { all: [RADIO_ON, { held: 'p47' }] } }, { mail: 'fifteen', when: { all: [RADIO_ON, { loose: 'p47' }] } },
+        { mail: 'middlepart', when: { all: [RADIO_OFF, { held: 'p47' }] } },
+      ],
+      clockOut: [{ all: [{ read: 'day6' }, { any: [{ read: 'notread' }, { read: 'promoted' }] }] }],
+      blocked: 'You have unread mail.',
+    },
   },
   goodbyes: {
     1: 'Thank you for your work.',
@@ -100,6 +125,7 @@ export const story: Story = {
     3: 'Thank you for your work. Somebody is keeping your chair warm.',
     4: 'Thank you for your work. Thank you for your work.',
     5: 'Thank you for your work. You were the only one here today.',
+    6: 'Thank you for your work. Gordon says good night. We asked him.',
   },
   notices: ['warning1', 'warning2'],
   voices: {
@@ -108,11 +134,13 @@ export const story: Story = {
     3: { gordon: 'gordon-3', wendy: 'wendy-3', bett: 'bett-3', helpdesk: 'helpdesk-3', ruta: 'ruta-3' },
     4: { gordon: 'gordon-4', wendy: 'wendy-4', bett: 'bett-4', helpdesk: 'helpdesk-4', ruta: 'ruta-4' },
     5: { gordon: 'gordon-5', wendy: 'wendy-5', bett: 'bett-5', helpdesk: 'helpdesk-5', ruta: 'ruta-5', colm: 'colm-5', martin: 'martin-5' },
+    6: { gordon: 'gordon-6', wendy: 'wendy-6', bett: 'bett-6', helpdesk: 'helpdesk-6', ruta: 'ruta-6', colm: 'colm-6', 'colm-new': 'colmnew-6' },
   },
   // Off (Alex, 2026-12-25): a real model brings its own delay. SLOW_MAIL is ready for when we know how long that is.
   pace: {},
-  replaced: { bett: 4 },
-  gone: { ruta: RADIO_OFF },
+  replaced: { bett: 4, colm: 6 },
+  replacedWhen: { colm: { loose: 'p46' } },
+  gone: { ruta: { any: [RADIO_OFF, { loose: 'p47' }] } },
   // A perfect employee who writes a few mails a day gets to 140 in the second week.
   // Ten wrong answers in a row cost half the score, and one good set wins most of it back.
   rules: { right: 2, wrong: -5, mail: 1, startled: -1, noticeBelow: 70, goodDay: 0.7, promotedAt: 140 },

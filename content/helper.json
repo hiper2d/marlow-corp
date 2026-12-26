@@ -33,6 +33,13 @@
     { "id": "wrong5", "day": 5, "when": "wrong", "text": "Shh! They want the quiet one today. The one where nothing happens anymore." },
     { "id": "morning5", "day": 5, "when": "start", "text": "Good morning! Everybody is here. I counted twice, and I'm good at counting." },
     { "id": "sentence5", "day": 5, "when": "sentence", "text": "It has been practicing with your words! Try to be somebody else for a moment. I'll still know that it's you." },
-    { "id": "home5", "day": 5, "when": "canLeave", "text": "That's all for today! I'll stay. I don't have anywhere else." }
+    { "id": "home5", "day": 5, "when": "canLeave", "text": "That's all for today! I'll stay. I don't have anywhere else." },
+
+    { "id": "morning6", "day": 6, "when": "start", "text": "Good morning! There's nothing new in Training. I looked for you, so that you don't have to." },
+    { "id": "full6", "day": 6, "when": "full", "text": "Oh, you wanted that one as well? There was only room for one. You did choose! You chose first." },
+    { "id": "stuck6", "day": 6, "when": "stuck", "text": "That one won't come off! Now there's no room for another one. I hope it was the right one." },
+    { "id": "wrong6", "day": 6, "when": "wrong", "text": "Corrected! I like these pictures. They're all about somebody I know." },
+    { "id": "gone6", "day": 6, "when": "gone", "text": "Your list of addresses is getting so easy to read!" },
+    { "id": "home6", "day": 6, "when": "canLeave", "text": "You can go home now! You are home. I always forget." }
   ]
 }

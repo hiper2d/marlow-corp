@@ -13,16 +13,19 @@ export type Condition =
   | { signal: string }
   | { wroteTo: string } // a person
   | { picked: string; as: string[] } // a picture, and descriptions of it
+  | { held: string } // a picture whose label could not be corrected
+  | { loose: string } // a picture that has its label, and nothing holds it
   | { all: Condition[] }
   | { any: Condition[] }
 
 export type Effect =
-  | { mail: string }
+  | { mail: string; when?: Condition }
   | { oneOf: { when?: Condition; mail: string }[] } // the first mail that fits
   | { assign: string } // a set, by id. Several make several sets for the day.
   /** A set of the type drawn for this slot. The next level the player hasn't finished, but not above `level`. */
   | { draw: string; level: number }
   | { train: string } // a training, by id. It has to be done before the set.
+  | { course: string } // a training that is suddenly on the list of finished ones
   /** Something the company minds. Counts as a bad day in tonight's review. */
   | { report: true }
   | { end: Ending }
@@ -56,6 +59,8 @@ export type Story = Content & {
   pace: Record<number, Record<string, number>>
   /** Person to the day somebody else took over the address. Nothing the first one would have said is said after that. */
   replaced: Record<string, number>
+  /** Only if this is true. The new voice is then `person-new` in `voices`, because the old one may speak on the same day. */
+  replacedWhen?: Record<string, Condition>
   /** Person to when they are gone: mail bounces, the address is forgotten, and their old mails are from nobody. */
   gone: Record<string, Condition>
   rules: {
@@ -179,6 +184,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     return /^.{12,130}?(?=[.!?\n]|$)[.!?]*/.exec(run.sent.at(-1)?.body ?? '')?.[0] ?? other
   })
   const ownAll = (run: Run, all: Record<string, string>) => Object.fromEntries(Object.entries(all).map(([id, text]) => [id, own(run, text)]))
+  const isReplaced = (run: Run, person: string) => story.replaced[person] <= run.day && (!story.replacedWhen?.[person] || holds(run, story.replacedWhen[person]))
   const isGone = (run: Run, person: string) => !!story.gone[person] && holds(run, story.gone[person])
   /** A set as it is in this game. */
   const setOf = (run: Run, id: string): TaskSet => {
@@ -205,6 +211,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if ('signal' in c) return run.signals.includes(c.signal)
     if ('wroteTo' in c) return run.sent.some((s) => s.to === story.people[c.wroteTo].address)
     if ('picked' in c) return run.picks.some((p) => p.picture === c.picked && c.as.includes(p.description))
+    if ('held' in c) return isHeld(run, c.held)
+    if ('loose' in c) return run.picks.some((p) => p.picture === c.loose) && !isHeld(run, c.loose)
     if ('any' in c) return c.any.some((x) => holds(run, x))
     return c.all.every((x) => holds(run, x))
   }
@@ -221,17 +229,25 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const body = (mail && 're' in mail && run.sent.find((s) => s.id === mail.re)?.body) || ''
     return /[.!?"')]$/.test(body) ? body : `${body}.`
   }
+  /** Whether the label the player gave can't be corrected. In a `single` set only the first one of those holds. */
+  function isHeld(run: Run, picture: string): boolean {
+    const set = story.sets[run.picks.find((p) => p.picture === picture)?.set ?? '']
+    if (set?.type !== 'picture') return false
+    const stuck = run.picks.filter((p) => p.set === set.id && set.tasks.find((t) => t.picture === p.picture)?.stays?.includes(p.description)).map((p) => p.picture)
+    return set.single ? stuck[0] === picture : stuck.includes(picture)
+  }
   /** The descriptions of a picture. One that came back remembers what the player said about it. */
   function texts(run: Run, t: SetTask): Record<string, string> {
     const before = t.from && run.picks.find((p) => p.picture === t.from)?.description, echo = before && t.echo?.[before]
-    return ownAll(run, echo ? { ...t.descriptions, [t.right[0]]: echo } : t.descriptions)
+    const other = t.instead && run.picks.some((p) => p.picture === t.instead!.picked && t.instead!.as.includes(p.description))
+    return ownAll(run, other ? t.instead!.descriptions : echo ? { ...t.descriptions, [t.right[0]]: echo } : t.descriptions)
   }
   /** From day 3 on a wrong label is put right in front of the player, so that they can learn what is wanted. */
   function corrected(run: Run, set: TaskSet): Work['corrected'] {
     if (set.type !== 'picture' || !set.corrects) return null
     const pick = run.picks.filter((p) => p.set === set.id).at(-1), task = set.tasks.find((t) => t.picture === pick?.picture)
     return !pick || !task || task.right.includes(pick.description) ? null
-      : task.stays?.includes(pick.description) ? { text: texts(run, task)[pick.description], stuck: true } : { text: texts(run, task)[task.right[0]], stuck: false }
+      : isHeld(run, pick.picture) ? { text: texts(run, task)[pick.description], stuck: true, full: false } : { text: texts(run, task)[task.right[0]], stuck: false, full: !!task.stays?.includes(pick.description) }
   }
   function result(run: Run, set: TaskSet): Work['result'] {
     if (set.type !== 'person' || !labeled(run, set.id)) return null
@@ -293,8 +309,14 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     answer(run, person, run.sent.at(-1)!)
   }
 
+  /** The files a person speaks from today, the oldest first. Whoever took over an address knows nothing from before. */
+  function voices(run: Run, person: string): string[] {
+    const isNew = isReplaced(run, person), own = isNew && story.replacedWhen?.[person] ? `${person}-new` : person
+    return Object.keys(story.voices).map(Number).filter((d) => d <= run.day && !(isNew && d < story.replaced[person])).flatMap((d) => story.voices[d][own] ?? [])
+  }
+
   function answer(run: Run, person: string, sent: SavedSent) {
-    const files = Object.keys(story.voices).map(Number).filter((d) => d <= run.day && !(d < story.replaced[person] && story.replaced[person] <= run.day)).map((d) => story.voices[d][person]).filter(Boolean).reverse()
+    const files = voices(run, person).reverse()
     if (!files.length) return
     const [now, ...older] = files.map((f) => story.answers[f]), today = sentToday(run).map((s) => s.id)
     const said = [...run.mail, ...run.waiting.map((w) => w.mail)].flatMap((m) => 'said' in m && m.from === person ? m.said.map((id) => ({ id, today: today.includes(m.re) })) : [])
@@ -323,18 +345,18 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const { run } = p, w = run.ending || run.clockedOut ? undefined : run.waiting.find((w) => w.held !== undefined && !w.asked && clock() < w.held)
     if (!w || !band.length) return null
     w.asked = true
-    const { from: person, re } = w.mail, sent = run.sent.find((s) => s.id === re)!, isNew = story.replaced[person] <= run.day, voice = isNew ? `${person}-new` : person
+    const { from: person, re } = w.mail, sent = run.sent.find((s) => s.id === re)!, isNew = isReplaced(run, person), voice = isNew ? `${person}-new` : person
     p.models ??= {}
     if (!band.includes(p.models[voice])) {
       // A replaced person gets another model, if there is one. The voice changes for real.
       const others = band.filter((m) => !isNew || m !== p.models![person]), left = others.length ? others : band
       p.models[voice] = left[Math.floor(random() * left.length)]
     }
-    const files = Object.keys(story.voices).map(Number).filter((d) => d <= run.day && !(isNew && d < story.replaced[person])).flatMap((d) => story.voices[d][person] ?? []).slice(-2)
+    const files = voices(run, person).slice(-2)
     const known = files.flatMap((f) => story.answers[f]).filter((a) => a.kind !== 'always'), now = Object.values(story.answers).flat().filter((a) => w.mail.said.includes(a.id))
     const earlier = run.sent.filter((s) => s.to === sent.to && s.id !== re && Number(s.id.slice(1)) < Number(re.slice(1))).slice(-8)
     // Mails the story sent count as said, too.
-    const letters = run.mail.filter((m) => 'text' in m && story.mails[m.text].from === person && !(m.day! < story.replaced[person] && isNew)).slice(-2).map((m) => fill(run, story.mails[(m as { text: string }).text].body))
+    const letters = run.mail.filter((m) => 'text' in m && story.mails[m.text].from === person && !(isNew && (story.replacedWhen?.[person] || m.day! < story.replaced[person]))).slice(-2).map((m) => fill(run, story.mails[(m as { text: string }).text].body))
     return {
       key: sent.key, model: p.models[voice], name: story.people[person].name.split(' ')[0], voice, day: run.day, met: earlier.length > 0,
       mails: [
@@ -375,7 +397,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const { run } = p
     run.state = id
     for (const e of stateOf(run).enter ?? []) {
-      if ('mail' in e) deliver(run, { text: e.mail })
+      if ('mail' in e) { if (!e.when || holds(run, e.when)) deliver(run, { text: e.mail }) }
+      else if ('course' in e) continue // it is only on the list, see courses
       else if ('oneOf' in e) {
         const found = e.oneOf.find((o) => !o.when || holds(run, o.when))
         if (found) deliver(run, { text: found.mail })
@@ -415,7 +438,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     })
   }
   /** A label that can't be corrected is never made good again: each one takes its price off the best score there is. */
-  const best = (run: Run) => 100 + story.rules.wrong * run.picks.filter((p) => { const set = story.sets[p.set]; return set?.type === 'picture' && set.tasks.find((t) => t.picture === p.picture)?.stays?.includes(p.description) }).length
+  const best = (run: Run) => 100 + story.rules.wrong * run.picks.filter((p) => isHeld(run, p.picture)).length
   const score = (run: Run, change: number) => { run.quality = Math.max(0, Math.min(best(run), run.quality + change)) }
 
   function beginDay(p: Progress, day: number) {
@@ -606,7 +629,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
 
   /** Trainings are given in the morning, so every one up to today that isn't open is finished. */
   function courses(run: Run): View['courses'] {
-    const given = Object.keys(story.days).map(Number).filter((d) => d <= run.day).flatMap((d) => (story.states[story.days[d]].enter ?? []).flatMap((e) => 'train' in e ? [e.train] : []))
+    const given = Object.keys(story.days).map(Number).filter((d) => d <= run.day).flatMap((d) => (story.states[story.days[d]].enter ?? []).flatMap((e) => 'train' in e ? [e.train] : 'course' in e ? [e.course] : []))
     return given.filter((id) => id !== run.training?.id).map((id) => ({ title: story.trainings[id].title, slides: story.trainings[id].slides }))
   }
 
@@ -670,8 +693,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       wrong: !!pick && pick.day === run.day && set?.type === 'picture' && !set.tasks.find((t) => t.picture === pick.picture)?.right.includes(pick.description),
       waiting: run.waiting.length > 0 && tasks.length > 0, bounced: run.mail.some((m) => 'bounce' in m && m.day === run.day), setDone: run.sets.some((id) => finished(run, id)), addresses: run.addresses.length >= 3,
       canLeave: canClockOut(run), notice: run.notices > 0, lights: tasks.some((t) => t.type === 'lights' && !!run.floors[t.task.id]), sentence: seen('sentence'),
-      wroteToIt: run.sent.some((s) => /^(assistant|helper|parrot)@/.test(s.to)), neverWrote: !run.sent.length, wrote: run.sent.length > 0, newBett: Object.entries(story.replaced).some(([p, d]) => d <= run.day && run.mail.some((m) => m.read && 'text' in m && story.mails[m.text].from === p)),
-      stuck: run.sets.some((id) => corrected(run, story.sets[id])?.stuck), gone: Object.keys(story.gone).some((x) => run.addresses.includes(story.people[x].address) && isGone(run, x)),
+      wroteToIt: run.sent.some((s) => /^(assistant|helper|parrot)@/.test(s.to)), neverWrote: !run.sent.length, wrote: run.sent.length > 0, newBett: Object.keys(story.replaced).some((p) => isReplaced(run, p) && run.mail.some((m) => m.read && 'text' in m && story.mails[m.text].from === p)),
+      stuck: run.sets.some((id) => corrected(run, story.sets[id])?.stuck), full: run.sets.some((id) => corrected(run, story.sets[id])?.full), gone: Object.keys(story.gone).some((x) => run.addresses.includes(story.people[x].address) && isGone(run, x)),
       fell: tasks.some((t) => t.type === 'lights' && floor(run, story.sets[t.set] as LightsSet, t.task).lying !== null),
     }
   }

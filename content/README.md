@@ -23,6 +23,7 @@ may reach a browser. `node content/check.mjs` checks the files.
 - **The player's own words** in descriptions, guesses and messages: `{end:q08|you}` how they ended that sentence (or "you"), `{mails}` "The 3 mails that you wrote",
   `{mine|text}` the first sentence of their latest mail (or that text). Write the line so that it reads well with 60 characters of anything in it.
 - `stays` on a picture: wrong answers that can't be corrected. They cost points like the others, but for good: the best score there is goes down by five for each. The story can ask for them (`picked` in `server/story.ts`).
+  With `single` in the set only the first of them holds, the next one is corrected after all (`held` and `loose` in the story). `instead` has other words for a picture, for players who said a certain thing about an earlier one.
 - `sets/lost01.json` - "Lost property": `book` is what people asked for, `boxes` where a thing can go, `why` is said after a mistake. Things in `more` must be right with the same book.
 - `drafts/` - written, not loaded.
 
@@ -38,7 +39,7 @@ may reach a browser. `node content/check.mjs` checks the files.
   The script still decides: the block it finds in `answers/` is what the model has to get across, a block with a signal has to be in the mail word for word, and
   all blocks up to that day are the examples of the voice. So good blocks stay worth writing. `npm run test:live` lets real models answer.
 - `surveys/` - by set: the questions asked after it, and what others wrote about it. No `from` means nobody signed.
-- `trainings/` - slides, then questions. A wrong answer gets the `hint` and another try.
+- `trainings/` - slides, then questions. One that is only on the list of finished ones (`course` in the story) needs no questions. A wrong answer gets the `hint` and another try.
 
 ## How the words change
 
@@ -49,7 +50,7 @@ may reach a browser. `node content/check.mjs` checks the files.
   can't show. p18 has two right answers, so for the first time you choose instead of recognize.
 - **Every set from day 3 on has a rule that a player can learn.** Gordon says it in the morning, the assistant after the first mistake, and with `corrects` in
   the set the portal shows what a wrong label was changed to (the first one in `right`). Day 3: the plain one, the one that sees less. Day 4: the one where
-  nothing is missing and nobody has to worry. Day 5: the quiet one, where nothing is going on. A new set needs its rule first, then the lines.
+  nothing is missing and nobody has to worry. Day 5: the quiet one, where nothing is going on. Day 6: the one with the player in it, and nobody says so. A new set needs its rule first, then the lines.
 - **Set 3** (level 2). Most stay calm. One knows the next minute, one talks to whoever is labeling, two came back changed.
 - **Returns.** MARLOW is polite and pleased. It thinks it is doing what you asked. It never
   threatens; it reports. Short sentences, no spooky adjectives. If a line would work on a horror

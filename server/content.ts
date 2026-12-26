@@ -15,10 +15,12 @@ export type SetTask = {
   echo?: Record<string, string>
   /** Wrong ones that can't be corrected. They cost points like the others. */
   stays?: string[]
+  /** Other words for the same picture if the player said this about an earlier one. The same letters are right, and the same ones stay. */
+  instead?: { picked: string; as: string[]; descriptions: Record<string, string> }
 }
 /** `level` is how far the task has gone wrong, 1 to 4. */
 /** `corrects`: after a wrong answer the portal shows what it was changed to. */
-export type PictureSet = { id: string; type: 'picture'; level: number; corrects?: true; tasks: SetTask[] }
+export type PictureSet = { id: string; type: 'picture'; level: number; corrects?: true; /** Only the first label that can't be corrected holds. */ single?: true; tasks: SetTask[] }
 /** `moves`: once this many rooms are dark, somebody changes rooms. `falls`: once this many are dark, a 1 falls down and the person it counted is gone. `more`: other floors that may be drawn in its place. */
 export type FloorText = { id: string; name: string; map: FloorMap; moves?: number; falls?: number; more?: FloorMap[] }
 export type LightsSet = { id: string; type: 'lights'; level: number; intro: string; /** What people say when their light goes out, one after the other. */ startled?: string[]; tasks: FloorText[] }

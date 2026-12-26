@@ -1,4 +1,4 @@
-// node tools/clipart.mjs: draws the pictures of sets 1 to 5 as clip art, into client/public/p/.
+// node tools/clipart.mjs: draws the pictures of sets 1 to 6 as clip art, into client/public/p/.
 // They stand in until there are real ones. File names are the picture ids and say nothing.
 import { mkdirSync, writeFileSync } from 'node:fs'
 const out = new URL('../client/public/p/', import.meta.url)
@@ -25,6 +25,10 @@ function bust({ skin = '#f2c9a0', hair = '#6b4020', style = 'short', top = '#306
 const chairBack = (x, y, s = 1) => at(x, y, s, rect(-32, 0, 64, 12, '#8a5a2b') + rect(-32, 0, 9, 90, '#8a5a2b') + rect(23, 0, 9, 90, '#8a5a2b') + rect(-14, 12, 7, 60, '#a06a35') + rect(7, 12, 7, 60, '#a06a35'))
 
 const small = (x, y, s, o) => at(x, y, s, bust(o))
+/** Fourteen steps going up, seen from below. */
+const stairs = () => rect(0, 0, 400, 300, '#b8b098', NONE) + rect(150, 20, 100, 60, '#302c28')
+  + Array.from({ length: 14 }, (_, i) => { const y = 286 - i * 16, w = 150 - i * 7; return rect(200 - w, y - 16, w * 2, 16, i % 2 ? '#a88860' : '#b89870') }).reverse().join('')
+  + line('M40 288 V190 L142 6 M360 288 V190 L258 6', 'stroke="#000" stroke-width="9"') + line('M40 288 V190 L142 6 M360 288 V190 L258 6', 'stroke="#806040" stroke-width="5"')
 const scenes = {
   // The dinner. Five people, and the chair in front is empty.
   p01: () => rect(0, 0, 400, 300, '#e8d9b0', NONE) + rect(0, 190, 400, 110, '#b98b5a', NONE)
@@ -214,6 +218,16 @@ const scenes = {
   p43: () => scenes.p18().replace(/<path d="M250 172 q18.*$/s, '') + shape('M132 104 Q132 80 156 80 L244 80 Q268 80 268 104 L268 116 H236 V102 H164 V116 H132 Z', '#e0d4b0') + line('M146 170 q-26 4 -22 18 q6 12 -8 20', 'stroke="#000" stroke-width="5"'),
   // The bus stop from p32. Only the briefcase is left.
   p44: () => scenes.p32().replace(/<rect x="168" y="170".*?(?=<rect x="210" y="176")/s, '').replace(/(<rect x="210" y="176".*)$/s, '<g transform="translate(-40 16)">$1</g>'),
+  // Set 6. The window from p29 with nobody in it, the snowman after the thaw, the desk with one drawer open.
+  p45: () => scenes.p10().replace(/<g transform="translate\(290 156\).*?<\/g><\/g>/s, '').replace(/<path d="M258 226.*?(?=<rect x="218" y="186")/s, '').replace(/<text.*$/s, ''),
+  p46: () => stairs() + shape('M212 238 L238 232 L243 244 L216 250 Z', '#fff') + line('M218 240 L236 236 M220 245 L238 241', 'stroke="#506080" stroke-width="1.5"'),
+  p47: () => stairs() + oval(204, 150, 62, 42, '#ffe890', 'stroke="none" opacity=".3"') + rect(176, 138, 54, 30, '#a85838') + rect(180, 142, 24, 22, '#e0c8a0') + line('M185 145 v16 M190 145 v16 M195 145 v16 M200 145 v16', 'stroke="#806040" stroke-width="2"') + rect(208, 143, 18, 8, '#ffe870', 'stroke="#000" stroke-width="1.5"') + oval(212, 159, 3.5, 3.5, '#f0e0c0', 'stroke="#000" stroke-width="1.5"') + oval(222, 159, 3.5, 3.5, '#f0e0c0', 'stroke="#000" stroke-width="1.5"') + line('M224 138 L238 114'),
+  p48: () => scenes.p29().replace(/<g transform="translate\(196 142\).*?(?=<rect x="86" y="234")/s, ''),
+  p49: () => scenes.p19().replace(/<ellipse cx="158" cy="238".*$/s, '').replace(/#a8bcd0/, '#a8d8f0').replace(shape('M0 178 Q200 164 400 180 L400 300 L0 300 Z', '#f8f8ff'), shape('M0 178 Q200 164 400 180 L400 300 L0 300 Z', '#88b870'))
+    + oval(172, 246, 112, 26, '#a0c8e8') + oval(172, 246, 70, 13, '#c0e0f4', NONE) + shape('M92 236 Q130 222 176 240 Q214 254 244 238 L248 252 Q214 268 172 254 Q130 238 96 250 Z', '#c03030') + shape('M228 214 L262 222 L230 226 Z', '#e88030') + [[132, 262], [150, 266], [196, 230], [214, 264], [120, 226]].map(([x, y]) => oval(x, y, 4, 3.5, '#000')).join('') + line('M60 268 L104 278 M84 273 L92 262 M270 262 L306 246 M290 253 L300 262', 'stroke="#604020" stroke-width="5"') + [[40, 200, 26], [330, 206, 34], [366, 270, 28]].map(([x, y, r]) => oval(x, y, r, 7, '#f8f8ff', NONE)).join(''),
+  p50: () => scenes.p34().replace('>4</text>', '>6</text>').replace(rect(190, 246, 18, 11, '#fff'), ''),
+  p51: () => scenes.p04().replace(rect(48, 178, 72, 98, '#a07038') + line('M48 210 H120 M48 242 H120 M80 194 h10 M80 226 h10'), rect(48, 178, 72, 98, '#a07038') + line('M48 242 H120 M80 226 h10') + rect(48, 178, 72, 32, '#201810') + shape('M42 190 H126 V220 H42 Z', '#b08048') + line('M78 205 h12')),
+  p52: () => scenes.p05() + [118, 146, 180, 214, 242].map((x, i) => shape(`M${x} ${100 + (i % 2) * 7} q9 13 0 18 q-9 -5 0 -18 Z`, '#ffd040')).join(''),
 }
 for (const [id, draw] of Object.entries(scenes)) {
   writeFileSync(new URL(`${id}.svg`, out), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">${draw()}</svg>\n`)
