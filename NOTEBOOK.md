@@ -86,6 +86,10 @@
 - **Night porter, after Alex's push (2026-12-25).** His falling number is better than my moving person: you see it go. The trick is what it means: the number was right, so somebody had to stop being there.
   **Horror that keeps the rules of the puzzle beats horror that breaks them.** The other porter counts as a person, so he is a sum before he is a scare.
 - He plays a game more than once and noticed that everything is the same. The second game has to be a new shift, not a memory test.
+- **The falling number, built (2026-12-25).** The best part wasn't planned: when the 1 is gone the room is a zero, so half the floor goes dark by itself, one wave. The person's light is somewhere in it and you can't say which.
+- The assistant is whatever the player called the parrot. "I'm good at empty rooms" is the first line of it that isn't cute. It should go on being right for a long time.
+- Its bubble covered an answer on phones when the lines were long. Only a test that played faster than before found it. On a phone it has a row of its own now.
+- Waiting for mail turns Bett's quick answers on day 4 into a clue without a word. Gordon's old line "They answer very quickly" about the Helpdesk is true at last.
 ## Task ideas
 "Who is speaking" and "Lost property" are in (Alex, 2026-12-25). Details worth keeping:
 - Who is speaking: early, a man ordering a pizza, badly. Later some lines fit neither speaker, and the two
