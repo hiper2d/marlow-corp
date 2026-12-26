@@ -4,7 +4,7 @@ import { createEngine, type Condition, type Progress, type Story } from '../serv
 import { choose, join, parseAnswers, shortId } from '../server/answers.ts'
 import { story } from '../server/story.ts'
 import { workDay } from './bot.ts'
-import { darkRooms, moveSomebody, solve } from '../shared/floor.ts'
+import { count, darkRooms, dropNumber, moveSomebody, solve } from '../shared/floor.ts'
 import { fixture } from './story.fixture.ts'
 
 const engine = createEngine(fixture())
@@ -481,6 +481,39 @@ test('somebody changes rooms: a number changes, and the floor can still be solve
   const map = ['o..', '.P.', '...']
   assert.equal(darkRooms(map, []).size, 1)
   assert.equal(moveSomebody(map, [], [4]), null, 'somebody the player has met stays')
+})
+
+test('a number falls: the person it counted is gone, the numbers stay right, whatever the order', () => {
+  const real = createEngine(story), set = story.sets.lights02
+  assert.ok(set.type === 'lights')
+  const at = set.tasks.findIndex((f) => f.falls), f = set.tasks[at]
+  let fell = 0
+  for (let seed = 1; seed <= 40; seed++) {
+    const p = real.start()
+    Object.assign(p.run, { sets: [set.id], training: null })
+    for (const x of set.tasks.slice(0, at)) p.run.floors[x.id] = { off: [...x.map.join('')].flatMap((c, i) => c === 'P' ? [] : [i]), busy: [] }
+    const view = () => { const t = real.view('1', p).work[0].task; return t?.type === 'lights' ? t.floor : null }
+    const met = f.map.join('').indexOf('P')
+    real.act(p, { type: 'switch', floor: f.id, room: met })
+    assert.equal(view()!.said, set.startled![0])
+    for (let i = 0, r = seed; i < 300 && view()?.id === f.id; i++) {
+      const now = view()!, map = (p.run.floors[f.id].map ?? f.map).join('')
+      const lit = now.rooms.flatMap((x, j) => x === 'lit' && map[j] !== 'P' ? [j] : [])
+      r = (r * 7919 + 13) % 104729
+      real.act(p, { type: 'switch', floor: f.id, room: lit[r % lit.length] })
+      const next = view()
+      if (next?.id !== f.id || next.fell === null || now.fell !== null) continue
+      fell++
+      const saved = p.run.floors[f.id]
+      assert.deepEqual([next.people, next.rooms[next.fell], next.rooms[met], next.moved], [now.people - 1, 0, 'busy', false])
+      next.rooms.forEach((x, j) => { if (typeof x === 'number') assert.equal(x, count(saved.map!, j)) })
+      assert.notEqual(solve(saved.map!, saved.off), null)
+    }
+    assert.equal(view()!.id, set.tasks[at + 1].id, 'the floor can be finished')
+    assert.equal(view()!.lying, p.run.floors[f.id].fell! % f.map[0].length)
+  }
+  assert.equal(fell, 40)
+  assert.equal(dropNumber(['oP.', '...'], [], [1]), null, 'somebody the player has met stays')
 })
 
 test('real story: always picking the last answer gets you fired, and nothing sooner than the third night', () => {

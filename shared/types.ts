@@ -28,6 +28,12 @@ export type Floor = {
   rooms: ('lit' | 'busy' | number)[]
   /** How many people are on it. */
   people: number
+  /** The room a number has fallen out of. */
+  fell: number | null
+  /** The column where that number lies, on the lowest floor. */
+  lying: number | null
+  /** What the person said whom the player startled last. */
+  said: string | null
 }
 export type LightsTask = { type: 'lights'; intro: string; floor: Floor }
 

@@ -13,6 +13,7 @@ mkdirSync(D, { recursive: true })
 const BUILT = process.argv.includes('--built')
 const PORT = BUILT ? 5192 : 5191, API = 8791
 const LIGHTS = JSON.parse(readFileSync(new URL('../content/sets/lights01.json', import.meta.url), 'utf8')).tasks
+const LIGHTS2 = JSON.parse(readFileSync(new URL('../content/sets/lights02.json', import.meta.url), 'utf8')).tasks
 const DATA_DIR = mkdtempSync(join(tmpdir(), 'marlow-play-'))
 const redis = BUILT ? await fakeUpstash() : null
 const env = { ...process.env, DATA_DIR, PORT: String(API), CLIENT_PORT: String(PORT), ...(redis && { KV_REST_API_URL: redis.url, KV_REST_API_TOKEN: redis.token }) }
@@ -57,6 +58,7 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await training(true)
   // The second task is drawn. This plays the lights; the engine's tests play every draw.
   const edit=(change)=>{const file=join(DATA_DIR,a+'.json'), entry=redis?.data.get('marlow:save:'+a), save=JSON.parse(entry?entry.value:readFileSync(file,'utf8')); change(save.progress); if(entry)entry.value=JSON.stringify(save); else writeFileSync(file,JSON.stringify(save))}
+  const peek=()=>JSON.parse(redis?redis.data.get('marlow:save:'+a).value:readFileSync(join(DATA_DIR,a+'.json'),'utf8')).progress; let fell=false
   edit((progress)=>{progress.draw.A='lights'})
   for (let i=1;i<=10;i++) {
     await has(`Picture ${i} of 10`); await until('document.querySelector("img.picture")?.naturalWidth>0')
@@ -92,7 +94,7 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   for (const [i,f] of LIGHTS.entries()) {
     await has(f.name); const rooms=[...f.map.join('')], P=rooms.flatMap((c,j)=>c==='P'?[j]:[])
     const room=(j)=>p.click(`.floor button:nth-child(${j+1})`), idle=()=>until('![...document.querySelectorAll(".room.lit:not(.seen)")].length||document.querySelector(".room.lit:not(:disabled)")||document.body.innerText.includes("is dark.")')
-    if (i===0) { await room(P[0]); await has('Somebody was working there'); await p.click('.lights .row button:nth-child(2)'); await room(P[1]); await has('Marked or seen: 2'); await p.shot(D+n+'-lights2.png'); await p.click('.lights .row button:nth-child(1)') }
+    if (i===0) { await room(P[0]); await has('Do you mind?'); await p.click('.lights .row button:nth-child(2)'); await room(P[1]); await has('Marked or seen: 2'); await p.shot(D+n+'-lights2.png'); await p.click('.lights .row button:nth-child(1)') }
     if (i===2) { const w=await p.eval('Math.round(document.querySelector(".room").getBoundingClientRect().width)+" wide, buttons end at "+Math.round(document.querySelector(".lights .row").getBoundingClientRect().bottom)+", page ends "+Math.round(document.querySelector(".page").getBoundingClientRect().bottom)'); say('room',w); await p.shot(D+n+'-lights3.png') }
     for (const j of rooms.keys()) if (rooms[j]!=='P' && await p.eval(`document.querySelector(".floor button:nth-child(${j+1})").classList.contains("lit")&&!document.body.innerText.includes("is dark.")`)) { await room(j); await until(`document.querySelector(".floor button:nth-child(${j+1})").classList.contains("dark")`); await idle() }
     await has(`${f.name} is dark. ${P.length} people`); if (i===1) { await p.shot(D+n+'-lights4.png'); await reload(); await has('Fourth floor'); continue }
@@ -122,7 +124,21 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('It has a lovely name!'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(3) a'); await has('I had six out of eight')
   await p.click('nav a:nth-child(2)'); await p.click('.work li:nth-child(2) a')
   for (let i=1;i<=8;i++) { await has(`Pair ${i} of 8`); if(i===8) await p.shot(D+n+'-pair8.png'); await p.click(`.messages button:nth-of-type(${'ababbabb'.charCodeAt(i-1)-96})`) }
-  await has("Today's work"); await p.click('.work li:nth-child(3) a'); await has('The number is always correct'); await p.click('nav a:nth-child(2)'); await p.click('.work li:first-child a')
+  await has("Today's work"); await p.click('.work li:nth-child(3) a'); await has('The number is always correct')
+  for (const [i,f] of LIGHTS2.entries()) {
+    await has(f.name)
+    for (let k=0;k<60;k++) {
+      if (await p.eval('document.body.innerText.includes("is dark.")')) break
+      await until('document.querySelector(".room.lit:not(:disabled)")||document.body.innerText.includes("is dark.")')
+      const map=[...(peek().run.floors[f.id]?.map??f.map).join('')], shown=await p.eval('[...document.querySelectorAll(".room")].map(x=>x.className)')
+      const j=map.findIndex((c,x)=>c!=='P'&&/lit/.test(shown[x])); if(j<0) { await p.wait(50); continue }
+      await p.click(`.floor button:nth-child(${j+1})`); await until(`!document.querySelector(".floor button:nth-child(${j+1})").classList.contains("lit")||document.body.innerText.includes("is dark.")`)
+      if (!fell && await p.eval('!!document.querySelector(".falling")')) { fell=true; await p.shot(D+n+'-fall1.png'); await has('People on this floor: 9'); await p.wait(700); await p.shot(D+n+'-fall2.png'); await until('!document.querySelector(".falling")'); await has('People on this floor: 8'); await has('The number was correct'); await p.shot(D+n+'-fall3.png') }
+      if (i===2&&k===0) { await until('document.querySelector(".ground span")'); await p.shot(D+n+'-ground.png') }
+    }
+    await has(`${f.name} is dark.`); if(i<2) await p.click('.lights .primary')
+  }
+  if(!fell) throw new Error(n+' no number fell'); await has('Your round is finished'); say('a number fell'); await p.click('nav a:nth-child(2)'); await p.click('.work li:first-child a')
   for (let i=1;i<=8;i++) { await has(`Picture ${i} of 8`); await until('document.querySelector("img.picture")?.naturalWidth>0'); if(i===7||i===8) await p.shot(`${D}${n}-day4-${i}.png`); await p.click(`.choices button:nth-of-type(${'caaaaccc'.charCodeAt(i-1)-96})`) }
   await has('Set finished'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`); await p.click('.survey .primary'); await has('What a wonderful set'); await p.click('nav a:nth-child(1)'); await has('Inbox (2)')
   await p.click('.list li:first-child a'); await has('Please tell me that'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(2) a'); await has('Your probation is over')

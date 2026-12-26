@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Floor, Work } from '../../shared/types.ts'
 import { Progress, type PageProps } from './App.tsx'
 
@@ -18,6 +18,26 @@ function useMarks(key: string) {
   return [marks.key === key ? marks.rooms : [], toggle] as const
 }
 
+const LOOSE = 900, STEP = 260 // milliseconds: hanging by a corner, then one row down at a time
+
+/** While a number falls, the rooms that go dark because of it stay lit, and the count waits. */
+function useFall(floor: Floor, pressed: number | null) {
+  const last = useRef(floor), [late, setLate] = useState<number[] | null>(null)
+  useLayoutEffect(() => {
+    const was = last.current
+    last.current = floor
+    if (floor.fell === null || was.id !== floor.id || was.fell !== null || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    setLate(floor.rooms.flatMap((r, i) => typeof r === 'number' && was.rooms[i] === 'lit' && i !== pressed ? [i] : []))
+  }, [floor, pressed])
+  const rows = floor.fell === null ? 0 : floor.rooms.length / floor.width - Math.floor(floor.fell / floor.width)
+  useEffect(() => {
+    if (!late) return
+    const timer = setTimeout(() => setLate(null), LOOSE + rows * STEP + 500)
+    return () => clearTimeout(timer)
+  }, [late, rows])
+  return { late, rows }
+}
+
 export function Lights({ work, day, act }: { work: Work; day: number; act: PageProps['act'] }) {
   const { lastFloor } = work, task = work.task?.type === 'lights' ? work.task : null
   // A floor that was just finished stays on the screen until the player moves on.
@@ -27,6 +47,8 @@ export function Lights({ work, day, act }: { work: Work; day: number; act: PageP
   const [marking, setMarking] = useState(false)
   const [marks, toggle] = useMarks(`marlow-marks:${day}:${floor.id}`)
   const [busy, setBusy] = useState<number | null>(null)
+  const [pressed, setPressed] = useState<number | null>(null)
+  const { late, rows } = useFall(floor, pressed)
   /** How many people were seen before the last press. More now means that one was startled. */
   const [before, setBefore] = useState<number | null>(null)
   const found = floor.rooms.filter((r) => r === 'busy').length
@@ -35,29 +57,43 @@ export function Lights({ work, day, act }: { work: Work; day: number; act: PageP
   const press = (room: number) => {
     if (marking) return toggle(room)
     if (marks.includes(room)) return
-    setBusy(room); setBefore(found)
+    setBusy(room); setPressed(room); setBefore(found)
     act({ type: 'switch', floor: floor.id, room }).finally(() => setBusy(null))
   }
   const say = showLast ? `${floor.name} is dark. ${floor.people} people are still working.`
-    : startled ? 'Somebody was working there. The light is back on.'
+    : startled ? `${floor.said ? `"${floor.said}"` : 'Somebody was working there.'} The light is back on.`
+      : late ? '' : floor.fell !== null ? 'The number was correct.'
       : floor.moved ? 'The numbers are correct.' : marking ? 'Tap a room to mark it. A marked room stays on.' : 'Tap a room to switch its light off.'
   return (
     <div className="lights">
       <div className="head"><h2>{floor.name}</h2><Progress work={work} /></div>
       {task && !showLast && work.done === 0 && <p className="intro">{task.intro}</p>}
-      <p>People on this floor: <b>{floor.people}</b>. Marked or seen: <b>{marks.filter((r) => floor.rooms[r] === 'lit').length + found}</b></p>
+      <p>People on this floor: <b>{floor.people + (late ? 1 : 0)}</b>. Marked or seen: <b>{marks.filter((r) => floor.rooms[r] === 'lit').length + found}</b></p>
       <div className="floor well" style={{ gridTemplateColumns: `repeat(${floor.width}, 1fr)`, maxWidth: floor.width * 58 }}>
-        {floor.rooms.map((r, i) => {
+        {floor.rooms.map((now, i) => {
+          const r = late?.includes(i) ? 'lit' : now
           const marked = r === 'lit' && marks.includes(i)
           const what = r === 'lit' ? (marked ? 'light on, marked' : 'light on') : r === 'busy' ? 'somebody is working' : `dark, ${r} around it`
           return (
             <button key={i} className={`room ${r === 'lit' ? 'lit' : r === 'busy' ? 'lit seen' : 'dark'}`} aria-label={`Room ${i + 1}, ${what}`}
-              disabled={!!showLast || r !== 'lit' || busy !== null} onClick={() => press(i)}>
+              disabled={!!showLast || r !== 'lit' || busy !== null || !!late} onClick={() => press(i)}>
               {r === 'busy' || marked || (showLast && r === 'lit') ? <Person faint={r !== 'busy' && !showLast} /> : typeof r === 'number' && r > 0 ? r : ''}
             </button>
           )
         })}
+        {late && floor.fell !== null && (
+          <span className="falling" aria-hidden="true" style={{
+            width: `${100 / floor.width}%`, left: `${floor.fell % floor.width * 100 / floor.width}%`, height: `${100 / (floor.rooms.length / floor.width)}%`,
+            '--from': `${Math.floor(floor.fell / floor.width) * 100 / (floor.rooms.length / floor.width)}%`,
+            animation: `loose ${LOOSE}ms both, fall ${rows * STEP}ms steps(${rows}) ${LOOSE}ms both, gone 200ms ${LOOSE + rows * STEP + 200}ms both`,
+          } as CSSProperties}>1</span>
+        )}
       </div>
+      {floor.lying !== null && (
+        <div className="ground" aria-hidden="true" style={{ maxWidth: floor.width * 58 }}>
+          <span style={{ left: `${(floor.lying + .5) * 100 / floor.width}%` }}>1</span>
+        </div>
+      )}
       <p className="hint" role="status">{say}</p>
       {!showLast ? (
         <div className="row">

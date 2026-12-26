@@ -73,3 +73,21 @@ export function moveSomebody(map: FloorMap, off: number[], seen: number[]): Floo
   }
   return null
 }
+
+/**
+ * A 1 falls out of its dark room, because the person it counted is gone. Their light goes out by itself.
+ * Never somebody the player has met. Null if no 1 can fall and leave a floor that can be solved without guessing.
+ */
+export function dropNumber(map: FloorMap, off: number[], seen: number[]): { map: FloorMap; room: number } | null {
+  const dark = darkRooms(map, off), w = map[0].length
+  const changed = (person: number) => around(map, person).filter((r) => dark.has(r)).length
+  const ones = [...dark].filter((r) => count(map, r) === 1).map((room) => ({ room, person: around(map, room).find((r) => isBusy(map, r))! }))
+    .filter((o) => !seen.includes(o.person))
+    // The fewer other numbers change, the clearer it is. Then the longest way down.
+    .sort((a, b) => changed(a.person) - changed(b.person) || a.room - b.room)
+  for (const { room, person } of ones) {
+    const next = map.map((row, y) => y === Math.floor(person / w) ? row.slice(0, person % w) + '.' + row.slice(person % w + 1) : row)
+    if (!isDone(next, [...dark]) && solve(next, [...dark]) !== null) return { map: next, room }
+  }
+  return null
+}

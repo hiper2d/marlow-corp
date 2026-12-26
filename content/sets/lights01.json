@@ -3,6 +3,14 @@
   "type": "lights",
   "level": 1,
   "intro": "It's late, and the building would like to sleep. Switch off the light in every empty room. Leave it on where somebody is still working.\n\nA dark room tells you how many of the rooms around it have somebody in them, corners included. No number means nobody.\n\nYou never have to guess. There is always a room that must be empty. If one number doesn't show it, compare it with the number next to it.",
+  "startled": [
+    "Do you mind?",
+    "Five more minutes.",
+    "I'm still here. I'm always still here.",
+    "Oh! I thought you'd gone home.",
+    "It's fine. I type in the dark sometimes.",
+    "Is it that late?"
+  ],
   "tasks": [
     {
       "id": "f01",

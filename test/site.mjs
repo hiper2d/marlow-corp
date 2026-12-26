@@ -8,6 +8,8 @@ const { routes } = JSON.parse(readFileSync(new URL('config.json', out), 'utf8'))
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg' }
 
 createServer((req, res) => {
+  // Vercel fills this in. The two players use two addresses, so they are two visitors for the limits.
+  req.headers['x-real-ip'] = req.headers.host; req.rawHeaders.push('X-Real-IP', req.headers.host)
   const path = new URL(req.url, 'http://x').pathname
   for (const r of routes) {
     if (r.handle === 'filesystem') {

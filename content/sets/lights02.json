@@ -3,6 +3,13 @@
   "type": "lights",
   "level": 2,
   "intro": "The building didn't sleep well. Please go around once more. Switch off every empty room, and leave the light on where somebody is still working.\n\nA dark room tells you how many of the rooms around it have somebody in them, corners included. The number is always correct.",
+  "startled": [
+    "There were two of you a minute ago.",
+    "You've already done this floor.",
+    "Please leave it on. He goes by the lights.",
+    "I'm not here. Just write that down.",
+    "Did you find the other one?"
+  ],
   "tasks": [
     {
       "id": "f11",
@@ -14,7 +21,8 @@
         "P....o",
         "......",
         "...PPP"
-      ]
+      ],
+      "moves": 12
     },
     {
       "id": "f12",
@@ -28,7 +36,7 @@
         "PP....",
         "......"
       ],
-      "moves": 18
+      "falls": 14
     },
     {
       "id": "f13",
