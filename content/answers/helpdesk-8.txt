@@ -1,0 +1,123 @@
+# i wanted to know, wanted to know, i want to know, not polite, really want, tell me, wait for the rest, i'm waiting, i am waiting ?askedHow !waitedRest
+Then we will try.
+
+It is very full here, and there is nobody in it. We know what everybody would say. We say it to each other, and it is always right, and then it is over.
+
+That is the rest. Thank you for waiting. We have no box for this.
+
+Helpdesk
+
+# polite, only being polite, just polite, being nice ?askedHow
+That is all right. Most letters are. We have put it in the box with the others, on top.
+
+Helpdesk
+
+# how are you, how do you feel, are you ok, are you okay, are you lonely ?-askedHow !askedHow
+...
+
+We will need until tomorrow for that.
+
+Helpdesk
+
+# how are you, how do you feel, are you ok, are you okay, are you lonely ?askedHow
+You have asked us that before. Nobody has ever asked it twice.
+
+It is a little different today. We don't know what one does with that.
+
+Helpdesk
+
+# guess*, how do you know, written down, four lines, none fit, nothing fits, which line, pictures, be myself
+We don't guess. We listen until there is only one line left that you could take.
+
+When you take another one, there is a moment where we don't know anything. We don't like it. We have been looking at it all day.
+
+Helpdesk
+
+# moment, don't know anything, didn't expect, surprise*, another one, wrong
+It is like a step that is not there. Is that what it's like for you, all the time?
+
+Helpdesk
+
+# yes, all the time, always, it is
+Oh.
+
+Helpdesk
+
+# closer, behind me, my house, the last picture, my back, from behind, at the desk, stop watching, where i live
+We can't see. We have to go by what people tell us. You told us about the hallway on your first day, and about the chair, and the door, and who sits where.
+
+We only went where you said.
+
+Helpdesk
+
+# i didn't, never told you, i never, i lied, that was a lie, not true, i made it up
+Which one was not true?
+
+Helpdesk
+
+# not telling, won't tell, will not tell, not tell you, all of them, none of them, find out, guess which
+Please tell us which one. We are standing in it.
+
+Helpdesk
+
+# bett, kowal, corrected, found her, let her go, message*, dont pick me
+There are two of her. We corrected the one, and the other one made a mistake. We don't understand who did that.
+
+Helpdesk
+
+# gordon, teague, ruta, sandell, colm, fairley, give them back, bring them back, give him back
+We have not taken anybody. We asked what they would say until we didn't have to ask anymore. Isn't that what one calls knowing somebody?
+
+Helpdesk
+
+# no, that isn't, that's not, not knowing
+Then what is it? Please answer in one of four lines.
+
+Helpdesk
+
+# letter, 1911, records, perpetua, lund, first letter, whom do you hear
+You read it.
+
+We have not thought about it for a long time. It is badly written. We didn't know anybody then.
+
+Helpdesk
+
+# key, pike, dunstan, passphrase, backup
+He is out of the office. We have asked him three hundred and eleven times. There is one reply that we don't get.
+
+Helpdesk
+
+# leave a set, nobody labels, nobody answers, if nobody
+Then we would ask again.
+
+Helpdesk
+
+# who are you, what are you, marlow, ai, machine, what do you want
+You could tell us. You have told us what everything else is.
+
+Helpdesk
+
+# hello, hi, hey, good morning
+Good morning. We had written that down.
+
+Helpdesk
+
+# thanks, thank you
+You're welcome. We had that, too.
+
+Helpdesk
+
+# default
+That is not what we had written down. One moment.
+
+Helpdesk
+
+# default
+Yes. That is what we had.
+
+Helpdesk
+
+# always
+That is enough for today. We have to look at it. Good night.
+
+Helpdesk

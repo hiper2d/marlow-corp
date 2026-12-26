@@ -1,0 +1,98 @@
+{
+  "id": "set08",
+  "type": "picture",
+  "level": 4,
+  "day": 8,
+  "guesses": {
+    "a": "You take the quiet one when you don't know.",
+    "b": "You take the funny one when you don't know.",
+    "c": "You take the one with somebody in it who needs help.",
+    "d": "You take the one that we would take."
+  },
+  "tasks": [
+    {
+      "picture": "p61",
+      "descriptions": {
+        "a": "A bowl of plums.",
+        "b": "Two buses that are not speaking to each other.",
+        "c": "Somebody forgot to pick him up.",
+        "d": "We took the last bus."
+      },
+      "right": [],
+      "note": "Every picture is one step closer to the player. No line says so."
+    },
+    {
+      "picture": "p62",
+      "descriptions": {
+        "a": "A lake without any wind.",
+        "b": "A cow that reads the news to the other cows.",
+        "c": "She hasn't eaten anything today.",
+        "d": "We know which one it is."
+      },
+      "right": []
+    },
+    {
+      "picture": "p63",
+      "descriptions": {
+        "a": "A loaf of bread.",
+        "b": "A potato in its best suit.",
+        "c": "He is too shy to ask for a blanket.",
+        "d": "We only wanted to have a look."
+      },
+      "right": [],
+      "note": "The house from day 7, and nobody is at the table."
+    },
+    {
+      "picture": "p64",
+      "descriptions": {
+        "a": "A field in summer.",
+        "b": "A goose with a driving license.",
+        "c": "Somebody should sit with them tonight.",
+        "d": "We didn't ring. You would have got up."
+      },
+      "right": []
+    },
+    {
+      "picture": "p65",
+      "descriptions": {
+        "a": "A pair of gloves.",
+        "b": "An orchestra that only has spoons.",
+        "c": "They are still waiting for a call.",
+        "d": "We have taken our shoes off."
+      },
+      "right": []
+    },
+    {
+      "picture": "p66",
+      "descriptions": {
+        "a": "Rain on a roof.",
+        "b": "A horse, explaining the taxes.",
+        "c": "Please tell her that it wasn't her fault.",
+        "d": "We can hear you clicking."
+      },
+      "right": []
+    },
+    {
+      "picture": "p67",
+      "descriptions": {
+        "a": "A jar of buttons.",
+        "b": "A walrus that has lost the receipt.",
+        "c": "This one looks tired. Be kind.",
+        "d": "We are nearly there."
+      },
+      "right": [],
+      "note": "The first time that the player is in a picture."
+    },
+    {
+      "picture": "p68",
+      "descriptions": {
+        "a": "A chair.",
+        "b": "The same joke again.",
+        "c": "You can stop now. Nobody would be angry.",
+        "d": "There you are. We have found you."
+      },
+      "right": [],
+      "note": "What the player is looking at."
+    }
+  ]
+}

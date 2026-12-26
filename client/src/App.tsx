@@ -256,7 +256,7 @@ function Labeling({ view, act, number }: Pick<PageProps, 'view' | 'act'> & { num
   const more = view.work.length > 1
   const work = more ? view.work.find((w) => String(w.number) === number) : view.work[0]
   if (!work) return <WorkList work={view.work} />
-  if (work.survey) return <><Corrected label={work.corrected} /><Survey questions={work.survey} work={work.number} act={act} /></>
+  if (work.survey) return <><Corrected label={work.corrected} /><Guessed work={work} /><Survey questions={work.survey} work={work.number} act={act} /></>
   if (work.feedback) return <Feedback comments={work.feedback} more={more} />
   if (work.task?.type === 'picture') return <PictureQuestion key={work.task.picture} work={work} task={work.task} act={act} />
   if (work.task?.type === 'lost') return <Lost key={work.task.id} work={work} task={work.task} act={act} />
@@ -307,6 +307,7 @@ function PictureQuestion({ work, task, act }: { work: Work; task: PictureTask; a
       <h2 ref={top}>Picture {work.done + 1} of {work.total}</h2>
       <Progress work={work} />
       <Corrected label={work.corrected} />
+      <Guessed work={work} />
       <Picture id={task.picture} alt={task.alt} />
       <div className="choices">
         <p>Which description fits?</p>
@@ -320,6 +321,12 @@ function PictureQuestion({ work, task, act }: { work: Work; task: PictureTask; a
 
 function Corrected({ label }: { label: Work['corrected'] }) {
   return label && <p className="corrected" role="status">{label.stuck ? 'Your last label could not be corrected. It still says: ' : 'Your last label has been corrected. It now says: '}<b>{label.text}</b>{label.full && ' Only one at a time, please.'}</p>
+}
+
+/** Nothing fits anymore, so what counts is whether it knew the player. */
+function Guessed({ work }: { work: Work }) {
+  const g = work.guessed
+  return g && <p className="corrected" role="status">{g.same ? 'We had written down the same line. ' : <>We had written down: <b>{g.text}</b> We have left it like that. </>}{g.why}{work.done === work.total && (g.known ? ` We knew you ${g.known} ${g.known === 1 ? 'time' : 'times'} out of ${work.total}.` : ' We did not know you at all today.')}</p>
 }
 
 /** If a picture can't be loaded, the frame says what is in it. */

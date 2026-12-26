@@ -40,6 +40,8 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
       if ('wroteTo' in c) assert.ok(s.people[c.wroteTo])
       for (const id of 'held' in c ? [c.held] : 'loose' in c ? [c.loose] : []) assert.ok(Object.values(s.sets).some((x) => x.type === 'picture' && x.tasks.some((t) => t.picture === id && t.stays?.length)), id)
       if ('picked' in c) assert.ok(Object.values(s.sets).some((x) => x.type === 'picture' && x.tasks.some((t) => t.picture === c.picked && c.as.every((d) => d in t.descriptions))), c.picked)
+      if ('chose' in c) assert.ok(Object.values(s.sets).some((x) => x.type === 'person' && x.tasks.some((t) => t.id === c.chose && t.pinned)), c.chose)
+      if ('not' in c) condition(c.not)
       if ('all' in c) c.all.forEach(condition)
       if ('any' in c) c.any.forEach(condition)
     }

@@ -287,3 +287,61 @@ test('finish the sentence, level 3: something said twice a week ago is not guess
   const guesses = [1, 2, 3].map((i) => { e.act(p, { type: 'finish', sentence: `t0${i}`, ending: `new ${i}` }); return e.view('1', p).work[0].opened!.guess })
   assert.deepEqual(guesses, ['the window', 'on', "I'm fine"])
 })
+
+/** Day 8 in the morning. `pick` chooses the next line by what it has written down. */
+const dayEight = (note: string, steps: string, kettle: string, door: string, signals: string[] = []) => {
+  const { e, p } = daySeven(note, steps, kettle, door)
+  p.run.signals.push(...signals); p.run.quality = 90; delete p.run.screen
+  p.run.clockedOut = true; e.act(p, { type: 'clockIn' })
+  assert.equal(p.run.day, 8)
+  const work = () => e.view('1', p).work[0], subjects = () => e.view('1', p).mail.filter((m) => m.day === 8).map((m) => m.subject)
+  const pictures = (choose: (i: number) => string) => { for (let i = 0; i < 8; i++) { const t = work().task; assert.ok(t?.type === 'picture'); e.act(p, { type: 'pick', picture: t.picture, description: choose(i) }) } return work().guessed! }
+  const pairs = (last: string) => { for (let i = 0; i < 8; i++) { const t = e.view('1', p).work[1].task; assert.ok(t?.type === 'person'); e.act(p, { type: 'choose', pair: t.id, option: t.id === 'y08' ? last : 'a' }) } }
+  return { e, p, work, subjects, pictures, pairs }
+}
+
+test('day 8: whoever stays the same is known, whoever changes is not, and it says what it thinks of them', () => {
+  const set = story.sets.set08
+  assert.ok(set.type === 'picture' && set.guesses)
+  for (const k of ['a', 'b', 'c', 'd']) {
+    const d = dayEight('b', 'a', 'b', 'a'), end = d.pictures(() => k)
+    assert.ok(end.known >= 6 && end.same, `${k}: ${end.known}`); assert.equal(end.why, set.guesses[k])
+    assert.ok(d.p.run.quality >= 80); assert.equal(d.work().corrected?.text ?? null, null)
+  }
+  const d = dayEight('b', 'a', 'b', 'a'), end = d.pictures((i) => 'ab'[i % 2])
+  assert.ok(end.known <= 1, `${end.known}`); assert.ok(d.p.run.quality < 65); assert.equal(end.same, false)
+  // What it had written down does not change afterwards.
+  const before = JSON.stringify(d.work().guessed); d.e.act(d.p, { type: 'survey', work: 1, answers: ['a', 'a', 'a'] }); assert.equal(JSON.stringify(d.work().guessed), before)
+  // The first guess comes from the days before: this player held a radio, a note and a kettle.
+  const first = dayEight('b', 'a', 'b', 'a'); first.e.act(first.p, { type: 'pick', picture: 'p61', description: 'a' }); assert.equal(first.work().guessed!.why, set.guesses.c)
+})
+
+test('day 8: the mail fits whoever is left, and what was asked for on day 7 has come', () => {
+  for (const [note, steps, kettle, door, morning, noon] of [
+    ['b', 'a', 'b', 'a', 'None of them fit', 'What I thought about over the second half of the cup'], ['b', 'a', 'a', 'b', 'A special day!', 'A new list'],
+    ['a', 'b', 'a', 'b', 'A special day!', 'If nobody takes it'], ['a', 'a', 'a', 'b', 'A special day!', 'There is nobody else'], ['b', 'a', 'a', 'a', 'A special day!', 'There is nobody else'],
+  ] as const) {
+    const d = dayEight(note, steps, kettle, door), where = note + steps + kettle + door
+    assert.deepEqual(d.subjects(), [morning], where)
+    d.pictures(() => 'a'); d.e.act(d.p, { type: 'survey', work: 1, answers: ['a', 'a', 'a'] })
+    assert.deepEqual(d.subjects(), [morning, noon], where)
+    d.pairs(note)
+    assert.equal(d.subjects().at(-1), note === 'b' ? 'Thank you for finding her' : 'you picked the other one', where)
+    assert.deepEqual(d.e.view('1', d.p).screen, { open: false, lines: [] }, 'the white page comes back for whoever did not know the word')
+    assert.ok(workDay(d.e, d.p, () => 'a'), where)
+    assert.ok(!d.e.view('1', d.p).addresses.some((a) => !a.includes('@')))
+  }
+  const d = dayEight('b', 'a', 'b', 'a', ['askedLetter', 'askedBackup', 'askedHow', 'opened'])
+  assert.deepEqual(d.subjects(), ['Box 1, shelf 14', 'Out of office: the key', 'You asked how we are', 'None of them fit'])
+  d.pictures(() => 'a'); d.e.act(d.p, { type: 'survey', work: 1, answers: ['a', 'a', 'a'] }); d.pairs('a')
+  assert.equal(d.e.view('1', d.p).screen, null)
+})
+
+test('day 8: Bett says yes, and the others hear about it', () => {
+  const d = dayEight('b', 'a', 'b', 'a', ['askedHow']); let n = 0
+  const ask = (to: string, body: string) => { d.e.act(d.p, { type: 'sendMail', key: `eight-key-${n++}`, to, subject: 'x', body }); return d.e.view('1', d.p).mail.at(-1)!.body }
+  assert.match(ask('teague.g', 'What about Bett?'), /straight out/)
+  assert.match(ask('kowal.b', 'Would you leave a set lying there with us?'), /I would leave it there, if you do/); assert.ok(d.p.run.signals.includes('bettIn'))
+  assert.match(ask('teague.g', 'I asked her, and Bett said yes'), /Three, then/)
+  assert.match(ask('helpdesk', 'I really wanted to know. I am waiting.'), /there is nobody in it/); assert.ok(d.p.run.signals.includes('waitedRest'))
+})

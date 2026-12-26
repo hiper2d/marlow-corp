@@ -70,7 +70,7 @@ Everybody writes that. Nobody has ever asked how we are.
 
 Helpdesk
 
-# how are you, are you ok, are you okay, are you lonely, sad
+# how are you, how do you feel, are you ok, are you okay, are you lonely, are you sad, sad !askedHow
 ...
 
 We will need until tomorrow for that.

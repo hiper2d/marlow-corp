@@ -1,4 +1,4 @@
-// node tools/clipart.mjs: draws the pictures of sets 1 to 7 as clip art, into client/public/p/.
+// node tools/clipart.mjs: draws the pictures of sets 1 to 8 as clip art, into client/public/p/.
 // They stand in until there are real ones. File names are the picture ids and say nothing.
 import { mkdirSync, writeFileSync } from 'node:fs'
 const out = new URL('../client/public/p/', import.meta.url)
@@ -241,6 +241,19 @@ const scenes = {
   p57: () => scenes.p20().replace(rect(118, 82, 44, 118, '#806048') + oval(152, 144, 3, 3, '#e8d050'), rect(118, 82, 44, 118, '#fff4c0') + shape('M118 82 L100 90 V208 L118 200 Z', '#806048')),
   p58: () => scenes.p15().replace(rect(84, 130, 200, 8, '#b08048'), rect(84, 130, 200, 8, '#b08048') + line([0, 1, 2].flatMap((n) => { const x = 100 + n * 60, k = n < 2 ? 5 : 4; return [...Array(k)].map((_, i) => `M${x + i * 9} 62 v40`) }).join(' '), 'stroke="#fff" stroke-width="3" stroke-linecap="round"')),
   p59: () => scenes.p08(true, [234]),
+  // Set 8. Every picture is one step closer to whoever is looking at it.
+  p61: () => scenes.p44().replace(/<g transform="translate\(-40 16\)">.*$/s, ''),
+  p62: () => rect(0, 0, 400, 300, '#384868', NONE) + rect(0, 60, 400, 100, '#586088', NONE) + rect(0, 130, 400, 50, '#8c7088', NONE) + rect(0, 214, 400, 86, '#484c50', NONE) + rect(0, 206, 400, 12, '#808078') + line('M20 262 H80 M130 262 H190 M240 262 H300 M350 262 H400', 'stroke="#c8c8a0" stroke-width="5"')
+    + [[6, '#786058'], [84, '#687868'], [162, '#706880'], [240, '#806858'], [318, '#607080']].map(([x, c], i) => rect(x, 132, 72, 74, c) + shape(`M${x - 5} 134 L${x + 36} 94 L${x + 77} 134 Z`, '#403038') + rect(x + 44, 162, 18, 44, '#302420') + rect(x + 12, 152, 22, 24, i === 3 ? '#ffe070' : '#283040') + line(`M${x + 23} 152 v24`, 'stroke="#000" stroke-width="1.5"')).join('') + oval(56, 40, 15, 15, '#f0f0d8', NONE),
+  p63: () => { const [night, rest] = scenes.p54().split(/(?=<ellipse cx="118" cy="126")/), after = rest.slice(rest.indexOf('<path d="M200 62 v16"')); return night + rect(100, 154, 200, 34, '#604020', NONE) + after },
+  p64: () => rect(0, 0, 400, 300, '#504858', NONE) + line(Array.from({ length: 9 }, (_, r) => `M0 ${r * 30} H400 ` + Array.from({ length: 8 }, (_, c) => `M${c * 56 + (r % 2) * 28} ${r * 30} v30`).join(' ')).join(' '), 'stroke="#403848" stroke-width="2"') + rect(0, 266, 400, 34, '#383840') + rect(108, 252, 184, 24, '#888078') + rect(120, 20, 160, 234, '#c8c0b0') + rect(134, 34, 132, 220, '#305848')
+    + rect(150, 52, 100, 46, '#ffe8a0') + line('M200 52 v46') + rect(150, 152, 100, 82, '#3c6858') + rect(172, 128, 56, 10, '#d0b050') + oval(252, 146, 6, 6, '#e0c050') + `<text x="200" y="121" font-family="Verdana, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#e0c050">14</text>` + shape('M306 60 h26 l6 34 h-38 Z', '#ffe070') + line('M319 60 v-14 h-12') + shape('M136 262 H264 L276 274 H124 Z', '#785040'),
+  p65: () => scenes.p39() + rect(0, 0, 400, 300, '#080818', 'stroke="none" opacity=".68"') + shape('M22 287 L74 256 L90 262 L40 300 L4 300 Z', '#ffe890', 'stroke="none" opacity=".75"'),
+  p66: () => rect(0, 0, 400, 300, '#282430', NONE) + rect(0, 262, 400, 38, '#1c1820', NONE) + rect(112, 14, 176, 250, '#484050') + rect(126, 28, 148, 236, '#ffe890') + shape('M126 28 L238 40 V276 L126 264 Z', '#584858') + shape('M142 50 L222 58 V136 L142 132 Z', '#645464') + shape('M142 156 L222 160 V250 L142 240 Z', '#645464') + oval(228, 152, 6, 7, '#e0c050') + shape('M239 276 L274 264 L352 300 H246 Z', '#ffe890', 'stroke="none" opacity=".5"'),
+  p67: () => rect(0, 0, 400, 300, '#38343c', NONE) + rect(118, 36, 164, 132, '#e8e0c0') + rect(134, 50, 132, 98, '#d8e0d0') + rect(150, 58, 100, 48, '#80a0b0') + [112, 121, 130, 139].map((y) => rect(150, y, 100, 6, '#c0c0c0', 'stroke="#404040" stroke-width="1"')).join('') + rect(30, 176, 340, 16, '#a07038') + rect(44, 192, 16, 108, '#805828') + rect(340, 192, 16, 108, '#805828') + rect(316, 150, 22, 26, '#c04040')
+    + shape('M118 300 Q120 214 178 202 L222 202 Q280 214 282 300 Z', '#606870') + rect(186, 180, 28, 28, '#c8a080') + oval(200, 152, 34, 38, '#483428') + shape('M130 300 V250 Q130 238 144 238 H256 Q270 238 270 250 V300 Z', '#303840'),
+  p68: () => rect(0, 0, 400, 300, '#008080', NONE) + rect(30, 12, 340, 288, '#c0c0c0') + rect(36, 18, 328, 20, '#000080', NONE) + rect(342, 21, 16, 14, '#c0c0c0', 'stroke="#000" stroke-width="1.5"') + rect(118, 48, 164, 116, '#38343c') + at(118, 45, .41, scenes.p67()) + rect(118, 45, 164, 123, 'none')
+    + [178, 207, 236, 265].map((y, i) => rect(66, y, 268, 23, '#d0d0d0', 'stroke="#404040" stroke-width="2"') + line(`M80 ${y + 12} h${[52, 130, 176, 96][i]}`, 'stroke="#202020" stroke-width="4"')).join(''),
   p60: () => scenes.p04().replace(rect(160, 58, 84, 64, '#103850') + line('M168 72 h34 M168 84 h52 M168 96 h22', 'stroke="#80d0a0" stroke-width="3"'), rect(160, 58, 84, 64, '#000') + line('M168 72 h10', 'stroke="#80ff90" stroke-width="4"')),
 }
 for (const [id, draw] of Object.entries(scenes)) {

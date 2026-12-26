@@ -4,7 +4,7 @@ import { count, darkRooms, dropNumber, isBusy, isDone, moveSomebody, safeRoom, s
 import { choose, join, SIGNATURE } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
 import { answer as machine } from './terminal.ts'
-import type { Content, CallText, FloorText, LightsSet, LostText, PairText, SentenceText, SetTask, TaskSet, TaskType } from './content.ts'
+import type { Content, CallText, FloorText, LightsSet, LostText, PairText, PictureSet, SentenceText, SetTask, TaskSet, TaskType } from './content.ts'
 
 export type Condition =
   | { read: string } // a mail from content/mails, by file name
@@ -15,8 +15,10 @@ export type Condition =
   | { signal: string }
   | { wroteTo: string } // a person
   | { picked: string; as: string[] } // a picture, and descriptions of it
+  | { chose: string; as: string[] } // a pair of messages, and which one the player took for a person's
   | { held: string } // a picture whose label could not be corrected
   | { loose: string } // a picture that has its label, and nothing holds it
+  | { not: Condition }
   | { all: Condition[] }
   | { any: Condition[] }
 
@@ -30,7 +32,7 @@ export type Effect =
   | { course: string } // a training that is suddenly on the list of finished ones
   /** Something the company minds. Counts as a bad day in tonight's review. */
   | { report: true }
-  | { white: true } // the portal doesn't load, until the player reloads it or types the right word
+  | { white: true; when?: Condition } // the portal doesn't load, until the player reloads it or types the right word
   | { end: Ending }
 
 export type Ending = 'fired' | 'promoted' | 'stopped'
@@ -240,8 +242,10 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if ('signal' in c) return run.signals.includes(c.signal)
     if ('wroteTo' in c) return run.sent.some((s) => s.to === story.people[c.wroteTo].address)
     if ('picked' in c) return run.picks.some((p) => p.picture === c.picked && c.as.includes(p.description))
+    if ('chose' in c) return c.as.includes(run.choices[c.chose])
     if ('held' in c) return isHeld(run, c.held)
     if ('loose' in c) return run.picks.some((p) => p.picture === c.loose) && !isHeld(run, c.loose)
+    if ('not' in c) return !holds(run, c.not)
     if ('any' in c) return c.any.some((x) => holds(run, x))
     return c.all.every((x) => holds(run, x))
   }
@@ -271,11 +275,33 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const other = t.instead?.find((x) => holds(run, 'held' in x ? { held: x.held } : { picked: x.picked, as: x.as }))
     return ownAll(run, other ? other.descriptions : echo ? { ...t.descriptions, [t.right[0]]: echo } : t.descriptions)
   }
+  /** Which line the player would take, by what they have taken so far. Whoever stays the same is known after two pictures, whoever changes every time is not. */
+  function habitOf(run: Run, set: PictureSet, picture: string): string {
+    const old = run.picks.filter((p) => p.set !== set.id), good = (from: number, to: number) => old.filter((p) => p.day >= from && p.day <= to).map((p) => isRight(run, p))
+    const share = (all: boolean[]) => all.filter(Boolean).length / (all.length || 1)
+    const first = old.filter((p) => isHeld(run, p.picture)).length > 1 ? 'c' : share(good(5, 7)) >= .8 ? 'd' : share(good(1, 2)) < .8 ? 'b' : 'a'
+    const at = run.picks.findIndex((p) => p.set === set.id && p.picture === picture), today = (at < 0 ? run.picks : run.picks.slice(0, at)).filter((p) => p.set === set.id)
+    const weight: Record<string, number> = { [first]: 1.5 }
+    today.forEach((p, i) => { weight[p.description] = (weight[p.description] ?? 0) + (i === today.length - 1 ? 1.6 : 1) })
+    return Object.keys(weight).sort((a, b) => weight[b] - weight[a])[0]
+  }
+  const wanted = (run: Run, set: PictureSet, t: SetTask): string[] => set.guesses ? [habitOf(run, set, t.picture)] : t.right
+  function isRight(run: Run, p: Pick): boolean {
+    const set = story.sets[p.set], task = set?.type === 'picture' && set.tasks.find((t) => t.picture === p.picture)
+    return !!task && wanted(run, set as PictureSet, task).includes(p.description)
+  }
+  /** What it had written down about the last picture, on level 4. */
+  function guessed(run: Run, set: TaskSet): Work['guessed'] {
+    const picks = run.picks.filter((p) => p.set === set.id), last = picks.at(-1)
+    if (set.type !== 'picture' || !set.guesses || !last) return null
+    const task = set.tasks.find((t) => t.picture === last.picture)!, id = habitOf(run, set, last.picture)
+    return { text: texts(run, task)[id], same: id === last.description, why: set.guesses[id], known: picks.filter((p) => isRight(run, p)).length }
+  }
   /** From day 3 on a wrong label is put right in front of the player, so that they can learn what is wanted. */
   function corrected(run: Run, set: TaskSet): Work['corrected'] {
     if (set.type !== 'picture' || !set.corrects) return null
     const pick = run.picks.filter((p) => p.set === set.id).at(-1), task = set.tasks.find((t) => t.picture === pick?.picture)
-    return !pick || !task || task.right.includes(pick.description) ? null
+    return !pick || !task || isRight(run, pick) ? null
       : isHeld(run, pick.picture) ? { text: texts(run, task)[pick.description], stuck: true, full: false } : { text: texts(run, task)[task.right[0]], stuck: false, full: !!task.stays?.includes(pick.description) }
   }
   function result(run: Run, set: TaskSet): Work['result'] {
@@ -435,7 +461,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       else if ('draw' in e) run.sets.push(drawn(p, e.draw, e.level))
       else if ('train' in e) run.training = { id: e.train, right: 0, missed: false }
       else if ('report' in e) run.reported = true
-      else if ('white' in e) run.screen = { open: false, lines: [] }
+      else if ('white' in e) { if (!e.when || holds(run, e.when)) run.screen = { open: false, lines: [] } }
       else run.ending = e.end
     }
   }
@@ -482,7 +508,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
 
   function goodDay(run: Run): boolean {
     const today = run.picks.filter((p) => p.day === run.day)
-    const right = today.filter((p) => { const set = story.sets[p.set]; return set.type === 'picture' && set.tasks.find((t) => t.picture === p.picture)?.right.includes(p.description) })
+    const right = today.filter((p) => isRight(run, p))
     return today.length > 0 && right.length >= today.length * story.rules.goodDay
   }
 
@@ -568,15 +594,17 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       // A bounce names an address that doesn't work, so it teaches none.
       if (!('bounce' in mail)) {
         const { from, body } = 'text' in mail ? story.mails[mail.text] : mail
-        remember(run, [story.people[from].address, ...(body.match(ADDRESS) ?? [])])
+        // Nobody has no address.
+        remember(run, [story.people[from].address, ...(body.match(ADDRESS) ?? [])].filter((x) => x.includes('@')))
       }
     } else if (a.type === 'sendMail') {
       send(run, a)
     } else if (a.type === 'pick') {
       const current = currentTasks(run).find((t) => t.type === 'picture' && t.task.picture === a.picture)
       if (current?.type !== 'picture' || !Object.hasOwn(current.task.descriptions, a.description)) return
-      run.picks.push({ day: run.day, set: current.set, picture: a.picture, description: a.description })
-      const right = current.task.right.includes(a.description)
+      const pick: Pick = { day: run.day, set: current.set, picture: a.picture, description: a.description }
+      run.picks.push(pick)
+      const right = isRight(run, pick)
       if (right) run.closeness++
       score(run, right ? story.rules.right : story.rules.wrong)
     } else if (a.type === 'mark') {
@@ -731,7 +759,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
           const person = from ? story.people[from] : null
           return { from: person?.name ?? null, address: person?.address ?? null, text }
         }) : null,
-        corrected: corrected(run, set), result: result(run, set), why: why(run, set),
+        corrected: corrected(run, set), guessed: guessed(run, set), result: result(run, set), why: why(run, set),
         lastFloor,
         opened: ended.at(-1) ?? null, surprises: ended.filter((e) => !e.same).length,
       }
@@ -746,7 +774,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       // Until the player has done something today.
       start: worked(run) === 0 && !run.mail.some((m) => m.read && run.day === 1),
       training: !!run.training, firstPicture: !run.training && !run.picks.length, shaped: pick?.picture === story.helper.shapedBy,
-      wrong: !!pick && pick.day === run.day && set?.type === 'picture' && !set.tasks.find((t) => t.picture === pick.picture)?.right.includes(pick.description),
+      wrong: !!pick && pick.day === run.day && set?.type === 'picture' && !isRight(run, pick),
       waiting: run.waiting.length > 0 && tasks.length > 0, bounced: run.mail.some((m) => 'bounce' in m && m.day === run.day), setDone: run.sets.some((id) => finished(run, id)), addresses: run.addresses.length >= 3,
       canLeave: canClockOut(run), notice: run.notices > 0, lights: tasks.some((t) => t.type === 'lights' && !!run.floors[t.task.id]), sentence: seen('sentence'),
       wroteToIt: run.sent.some((s) => /^(assistant|helper|parrot)@/.test(s.to)), neverWrote: !run.sent.length, wrote: run.sent.length > 0, newBett: Object.keys(story.replaced).some((p) => isReplaced(run, p) && run.mail.some((m) => m.read && 'text' in m && story.mails[m.text].from === p)),

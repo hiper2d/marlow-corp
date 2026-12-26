@@ -12,7 +12,7 @@ const COLM_HELD: Condition = { held: 'p46' }, RUTA_HELD: Condition = { all: [RAD
 
 export const story: Story = {
   ...loadContent(),
-  days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5', 6: 'day6', 7: 'day7' },
+  days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5', 6: 'day6', 7: 'day7', 8: 'day8' },
   states: {
     day1: {
       day: 1,
@@ -147,6 +147,35 @@ export const story: Story = {
       clockOut: [{ all: [{ sets: 2 }, { any: [{ read: 'boiled' }, { read: 'rested' }] }] }],
       blocked: 'Two of your three tasks have to be finished, or you have unread mail.',
     },
+    // Nobody has to be kept today, it is busy with the player. Whoever is left, or the new Bett, has an idea.
+    day8: {
+      day: 8,
+      enter: [
+        { mail: 'firstletter', when: { signal: 'askedLetter' } }, { mail: 'thekey', when: { signal: 'askedBackup' } }, { mail: 'howweare', when: { signal: 'askedHow' } },
+        { oneOf: [{ when: { held: 'p55' }, mail: 'day8' }, { mail: 'day8new' }] },
+        { assign: 'set08' }, { assign: 'person03' }, { draw: 'B', level: 3 },
+      ],
+      next: [{ when: { any: [{ sets: 1 }, { picked: 'p63', as: ['a', 'b', 'c', 'd'] }] }, to: 'day8noon' }],
+      clockOut: [],
+      blocked: 'Your work for today is not finished.',
+    },
+    day8noon: {
+      day: 8,
+      enter: [{ oneOf: [
+        { when: { held: 'p55' }, mail: 'asktea' }, { when: { all: [COLM_HELD, { held: 'p56' }] }, mail: 'asklist' }, { when: { all: [RUTA_HELD, { held: 'p56' }] }, mail: 'asksteps' }, { mail: 'askbett' },
+      ] }],
+      // The drawn task can stay open.
+      next: [{ when: { all: [{ setDone: 'set08' }, { setDone: 'person03' }] }, to: 'day8evening' }],
+      clockOut: [],
+      blocked: 'Your work for today is not finished.',
+    },
+    day8evening: {
+      day: 8,
+      // The last message asked not to be picked. The white page comes back for whoever didn't know the word.
+      enter: [{ oneOf: [{ when: { chose: 'y08', as: ['b'] }, mail: 'found' }, { mail: 'notpicked' }] }, { white: true, when: { not: { signal: 'opened' } } }],
+      clockOut: [{ all: [{ any: [{ read: 'day8' }, { read: 'day8new' }] }, { any: [{ read: 'found' }, { read: 'notpicked' }] }] }],
+      blocked: 'You have unread mail.',
+    },
   },
   goodbyes: {
     1: 'Thank you for your work.',
@@ -156,6 +185,7 @@ export const story: Story = {
     5: 'Thank you for your work. You were the only one here today.',
     6: 'Thank you for your work. Gordon says good night. We asked him.',
     7: 'Thank you for our work.',
+    8: 'Thank you for your work. We had written down that you would go now.',
   },
   notices: ['warning1', 'warning2'],
   voices: {
@@ -166,6 +196,7 @@ export const story: Story = {
     5: { gordon: 'gordon-5', wendy: 'wendy-5', bett: 'bett-5', helpdesk: 'helpdesk-5', ruta: 'ruta-5', colm: 'colm-5', martin: 'martin-5' },
     6: { gordon: 'gordon-6', wendy: 'wendy-6', bett: 'bett-6', helpdesk: 'helpdesk-6', ruta: 'ruta-6', colm: 'colm-6', 'colm-new': 'colmnew-6' },
     7: { gordon: 'gordon-7', 'gordon-new': 'gordonnew-7', wendy: 'wendy-7', bett: 'bett-7', helpdesk: 'helpdesk-7', ruta: 'ruta-7', colm: 'colm-7', perpetua: 'perpetua-7', dunstan: 'dunstan-7' },
+    8: { gordon: 'gordon-8', 'gordon-new': 'gordonnew-8', wendy: 'wendy-8', bett: 'bett-8', helpdesk: 'helpdesk-8', ruta: 'ruta-8', colm: 'colm-8', perpetua: 'perpetua-8', dunstan: 'dunstan-8' },
   },
   // Off (Alex, 2026-12-25): a real model brings its own delay. SLOW_MAIL is ready for when we know how long that is.
   pace: {},

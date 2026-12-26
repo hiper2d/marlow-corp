@@ -14,9 +14,9 @@ const D = new URL('../shots/', import.meta.url).pathname
 mkdirSync(D, { recursive: true })
 // Own ports and picture names for --built, so both can run at the same time.
 const BUILT = process.argv.includes('--built')
-// Days 1 and 2, days 3 to 5, and day 6, and day 7 are played at the same time. The later parts start from a save that the engine made.
+// Days 1 and 2, days 3 to 5, day 6, day 7 and day 8 are played at the same time. The later parts start from a save that the engine made.
 // --part=3 plays only that part, on ports of its own, so several can run beside each other.
-const PARTS = [1, 2, 3, 4].filter((n) => !process.argv.some((a) => a.startsWith('--part=')) || process.argv.includes(`--part=${n}`))
+const PARTS = [1, 2, 3, 4, 5].filter((n) => !process.argv.some((a) => a.startsWith('--part=')) || process.argv.includes(`--part=${n}`))
 const OWN = PARTS.length === 1 ? PARTS[0] * 10 : 0, PORT = (BUILT ? 5192 : 5191) + OWN, API = (BUILT ? 8792 : 8791) + OWN
 const LIGHTS = JSON.parse(readFileSync(new URL('../content/sets/lights01.json', import.meta.url), 'utf8')).tasks
 const LIGHTS2 = JSON.parse(readFileSync(new URL('../content/sets/lights02.json', import.meta.url), 'utf8')).tasks
@@ -48,7 +48,13 @@ function goodDays(last, radio = 'a', says = {}) {
   }
   return p
 }
-await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]:`http://${x[0]}${['','','','6','7'][n]}.localhost:${PORT}/`,n])).map(async([size,w,h,U,half])=>{
+/** The desktop kept Colm and Gordon and asked everybody the right thing, the phone kept Ruta twice and asked nothing. */
+function dayEight(asked) {
+  const p = goodDays(7, 'a', asked ? { p46: 'b', p55: 'b' } : { p47: 'b', p56: 'b' })
+  if (asked) p.run.signals.push('askedLetter', 'askedBackup', 'askedHow')
+  return p
+}
+await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]:`http://${x[0]}${['','','','6','7','8'][n]}.localhost:${PORT}/`,n])).map(async([size,w,h,U,half])=>{
   const n=(BUILT?'built-':'')+size
   const p=await open(U,w,h), say=(...a)=>console.log(n,...a)
   const until=async(js)=>{for(let i=0;i<150;i++){if(await p.eval(`!!(${js})`))return; await p.wait(20)} await p.shot(D+n+'-fail.png'); throw new Error(n+' never: '+js)}
@@ -166,7 +172,26 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   }
   await p.click('.choices .primary'); await p.click('.first-day button'); await has('Starting slip'); a=await p.eval('document.querySelector(".slip b").textContent')
   const keeps=size==='desk'
-  edit((progress)=>Object.assign(progress,half===4?goodDays(6,'a',keeps?{p46:'b'}:{p47:'b'}):half===3?goodDays(5,keeps?'a':'b'):goodDays(2))); await p.click('.slip button'); await p.click('form .primary'); await has(`clocked out of day ${[0,0,2,5,6][half]}`)
+  edit((progress)=>Object.assign(progress,half===5?dayEight(keeps):half===4?goodDays(6,'a',keeps?{p46:'b'}:{p47:'b'}):half===3?goodDays(5,keeps?'a':'b'):goodDays(2))); await p.click('.slip button'); await p.click('form .primary'); await has(`clocked out of day ${[0,0,2,5,6,7][half]}`)
+  if (half===5) {
+  // Day 8: nothing fits. The desktop changes every time and isn't known, the phone always takes the quiet line. The last message asks not to be picked.
+  await p.click('.center .primary'); await has(`Inbox (${keeps?4:1})`); await p.shot(D+n+'-day8-morning.png')
+  for (const [k,t] of keeps?[[1,'None of the four lines fit'],[2,'waited for the rest'],[3,'out loud, in the kitchen'],[4,'whom do you hear?']]:[[1,'We have written down who that is']]) { await p.click('nav a:nth-child(1)'); await p.click(`.list li:nth-child(${k}) a`); await has(t); if(k===4||!keeps) await p.shot(D+n+'-day8-mail.png') }
+  await p.click('nav a:nth-child(2)'); await p.click('.work li:nth-child(1) a')
+  for (let i=1;i<=8;i++) {
+    await has(`Picture ${i} of 8`); await until('document.querySelector("img.picture")?.naturalWidth>0')
+    if(i===4) await has('New mail from '+(keeps?'Gordon':'Ruta')); if(i===5) { await has(keeps?'We have left it like that. You take the':'We had written down the same line. You take the quiet one'); await p.shot(D+n+'-day8-5.png') } if(i>6) await p.shot(`${D}${n}-day8-${i}.png`)
+    await p.click(`.choices button[data-id=${keeps?'abababab'[i-1]:'a'}]`)
+  }
+  await has('Set finished'); await has(keeps?'did not know you at all':'times out of 8'); await p.shot(D+n+'-day8-survey.png'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`); await p.click('.survey .primary'); await has('did yours get closer'); await p.shot(D+n+'-day8-remarks.png')
+  await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has(keeps?'You and I are two':'practice saying no'); await p.shot(D+n+'-day8-noon.png')
+  await p.click('nav a:nth-child(1)'); await p.click('.row a'); await field('.to input','kowal.b'); await field('textarea','Would you leave a set lying there with us?'); await p.click('.write .primary'); await has('Sent mail'); await answered('Bett'); await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('I would leave it there, if you do')
+  await p.click('nav a:nth-child(2)'); await p.click('.work li:nth-child(2) a')
+  for (let i=1;i<=8;i++) { await has(`Pair ${i} of 8`); if(i===8) await p.shot(D+n+'-day8-pair.png'); await p.click(`.messages button[data-id=${i===8&&!keeps?'a':'babbabbb'[i-1]}]`) }
+  await has('did not load'); await p.click('.again'); await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has(keeps?'She had asked you not to':'is she feeding him'); await p.shot(D+n+'-day8-evening.png')
+  await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 8'); await has('need your starting slip'); await p.shot(D+n+'-day8-end.png'); say('day 8 done')
+  return finish()
+  }
   if (half===4) {
   // Day 7: an empty morning, the desktop keeps Gordon, the phone keeps Ruta. Then the portal doesn't load.
   await p.click('.center .primary'); await has('Day 6'); await p.shot(D+n+'-day7-morning.png'); if(await p.eval('document.body.innerText.includes("Day 7\\n")&&!!document.querySelector(".unread")')) throw new Error(n+' there is mail in the morning')
@@ -181,7 +206,7 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   await has('only the one word'); await p.shot(D+n+'-day7-remarks.png')
   for (const [k,t] of keeps?[[1,'there is a view'],[2,'from the beginning to the end']]:[[1,'The chain held'],[2,'wonderfully rested']]) { await p.click('nav a:nth-child(1)'); await p.click(`.list li:nth-child(${k}) a`); await has(t) }
   await p.click('nav a:nth-child(1)'); await p.click('.row a'); await field('.to input','lund.p'); await field('textarea','Where is the first letter?'); await p.click('.write .primary'); await has('Sent mail'); await answered('Perpetua')
-  await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('shelf 14'); await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 7'); await has('need your starting slip'); await p.shot(D+n+'-day7-end.png'); say('day 7 done')
+  await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('shelf 14'); await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 7'); await p.shot(D+n+'-day7-end.png'); say('day 7 done')
   return finish()
   }
   if (half===3) {

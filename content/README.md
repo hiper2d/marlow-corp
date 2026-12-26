@@ -24,6 +24,9 @@ may reach a browser. `node content/check.mjs` checks the files.
 - **The player's own words** in descriptions, guesses and messages: `{end:q08|you}` how they ended that sentence (or "you"), `{mails}` "The 3 mails that you wrote",
   `{mine|text}` the first sentence of their latest mail (or that text). `{again|text}` how they ended the sentence before, if it wasn't new, so that repeating
   one doesn't win on level 3. They can't be put inside each other. Write the line so that it reads well with 60 characters of anything in it.
+- `guesses` on a set (level 4): nothing fits, `right` is empty, and what is wanted is the line this player would take. The letters mean the same in every picture then: a the quiet one, b the funny one, c the one with
+  somebody in it who needs help, d the one that says "we". The first guess comes from the days before, the next ones from the lines taken in this set, the last one most of all (`habitOf` in `server/engine.ts`).
+  Whoever takes the same kind every time is known, whoever changes every time isn't.
 - `stays` on a picture: wrong answers that can't be corrected. They cost points like the others, but for good: the best score there is goes down by five for each. The story can ask for them (`picked` in `server/story.ts`).
   With `single` in the set only the first of them holds, the next one is corrected after all (`held` and `loose` in the story). `instead` has other words for a picture, for players who said a certain thing about an earlier one or hold its label.
 - `sets/lost01.json` - "Lost property": `book` is what people asked for, `boxes` where a thing can go, `why` is said after a mistake. Things in `more` must be right with the same book.

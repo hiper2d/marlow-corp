@@ -20,7 +20,7 @@ export type SetTask = {
 }
 /** `level` is how far the task has gone wrong, 1 to 4. */
 /** `corrects`: after a wrong answer the portal shows what it was changed to. */
-export type PictureSet = { id: string; type: 'picture'; level: number; corrects?: true; /** Only the first label that can't be corrected holds. */ single?: true; tasks: SetTask[] }
+export type PictureSet = { id: string; type: 'picture'; level: number; corrects?: true; /** Only the first label that can't be corrected holds. */ single?: true; /** Level 4: nothing fits. What is wanted is the line this player would take, by their habits: a the quiet one, b the funny one, c the worried one, d the one that says "we". The text is said about the habit. */ guesses?: Record<string, string>; tasks: SetTask[] }
 /** `moves`: once this many rooms are dark, somebody changes rooms. `falls`: once this many are dark, a 1 falls down and the person it counted is gone. `porter`: once this many are dark, the other porter comes, and the numbers count him. `letters`: rooms with nothing to say spell a word the player wrote. `more`: other floors that may be drawn in its place. */
 export type FloorText = { id: string; name: string; map: FloorMap; moves?: number; falls?: number; porter?: number; letters?: true; more?: FloorMap[] }
 export type LightsSet = { id: string; type: 'lights'; level: number; intro: string; /** What people say when their light goes out, one after the other. */ startled?: string[]; tasks: FloorText[] }

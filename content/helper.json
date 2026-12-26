@@ -50,6 +50,11 @@
     { "id": "wrong7", "day": 7, "when": "wrong", "text": "Corrected! They want the one with us in it. You, and me, and everybody." },
     { "id": "sentence7", "day": 7, "when": "sentence", "text": "It knows when you say the same thing twice. I told it. Sorry! I was so proud of you." },
     { "id": "opened7", "day": 7, "when": "opened", "text": "You were gone for a moment! I was here the whole time. Was it dark? Don't tell me." },
-    { "id": "home7", "day": 7, "when": "canLeave", "text": "You can go home. We'll come with you!" }
+    { "id": "home7", "day": 7, "when": "canLeave", "text": "You can go home. We'll come with you!" },
+
+    { "id": "morning8", "day": 8, "when": "start", "text": "Good morning! Today is all about you! Nobody else needs anything. I already know which lines you'll take." },
+    { "id": "wrong8", "day": 8, "when": "wrong", "text": "That isn't what you would say! I know you. Are you feeling all right?" },
+    { "id": "guess8", "day": 8, "when": "setDone", "text": "I helped with the guessing! I've been watching you ever since you gave me a shape. I hope that's all right." },
+    { "id": "home8", "day": 8, "when": "canLeave", "text": "You can go now. I knew that you would! It's the one thing that I'm always right about." }
   ]
 }
