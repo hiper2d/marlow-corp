@@ -31,7 +31,7 @@ Perpetua Lund
 Records
 
 # where is bett, bett, kowal
-Kowal, B. Four letters. Not closed.
+Kowal, B. Not closed. The file grows by a letter whenever you get one from her.
 
 You did not ask me what "not closed" means.
 

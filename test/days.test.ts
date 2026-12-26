@@ -349,6 +349,20 @@ test('day 8: Bett says yes, and the others hear about it', () => {
   assert.match(ask('helpdesk', 'I really wanted to know. I am waiting.'), /there is nobody in it/); assert.ok(d.p.run.signals.includes('waitedRest'))
 })
 
+test('day 9: what the last test player got stuck on', () => {
+  // The Helpdesk said "tomorrow" on day 8, too, and has to keep that.
+  const d = dayNine('b', 'a', 'b', 'a', ['askedHow'])
+  assert.equal(d.e.view('1', d.p).mail.filter((m) => m.subject === 'You asked how we are').length, 1)
+  d.p.run.mail = d.p.run.mail.filter((m) => !('text' in m && m.text === 'howweare')); d.p.run.day = 8; d.p.run.clockedOut = true; d.p.run.quality = 90
+  d.e.act(d.p, { type: 'clockIn' })
+  assert.ok(d.subjects().includes('You asked how we are'))
+  assert.match(d.send('teague.g', 'What does he say when the toaster is on?'), /something you sit on/)
+  const list = () => { d.p.run.screen = { open: true, lines: [] }; d.e.act(d.p, { type: 'type', line: 'list' }); return d.e.view('1', d.p).screen!.lines.at(-1)! }
+  assert.match(list(), /not written yet/)
+  d.p.run.signals.push('answeredLetter')
+  assert.match(list(), /not opened yet/)
+})
+
 /** Day 9 in the evening light. `signals` are what was asked for before. */
 const dayNine = (note: string, steps: string, kettle: string, door: string, signals: string[] = [], last = 'a') => {
   const d = dayEight(note, steps, kettle, door, signals), { e, p } = d

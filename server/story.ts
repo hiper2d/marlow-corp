@@ -202,6 +202,7 @@ export const story: Story = {
         { mail: 'day9' },
         // Whoever asked for these only yesterday gets them today.
         { mail: 'firstletter', when: { all: [{ signal: 'askedLetter' }, { not: { got: 'firstletter' } }] } }, { mail: 'thekey', when: { all: [{ signal: 'askedBackup' }, { not: { got: 'thekey' } }] } },
+        { mail: 'howweare', when: { all: [{ signal: 'askedHow' }, { not: { got: 'howweare' } }] } },
         { mail: 'sheet', when: { signal: 'askedLetter' } }, { mail: 'inhere', when: { not: { chose: 'y08', as: ['b'] } } },
         { oneOf: [
           { when: { held: 'p55' }, mail: 'lastgordon' }, { when: { all: [COLM_HELD, { held: 'p56' }] }, mail: 'lastcolm' }, { when: { all: [RUTA_HELD, { held: 'p56' }] }, mail: 'lastruta' }, { mail: 'lastbett' },

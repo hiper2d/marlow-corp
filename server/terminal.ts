@@ -11,7 +11,7 @@ export function answer({ employee, kept, answered }: Bureau, line: string): stri
   const [word = '', ...rest] = line.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim().split(/ +/)
   const total = kept.reduce((n, [, letters]) => n + letters, 0)
   if (['close', 'exit', 'quit', 'bye'].includes(word)) return null
-  if (['list', 'ls', 'dir', 'letters'].includes(word)) return [...kept.map(([name, n]) => `${name.padEnd(12, '.')} ${n}`), `${employee.padEnd(12, '.')} 1, not written yet`]
+  if (['list', 'ls', 'dir', 'letters'].includes(word)) return [...kept.map(([name, n]) => `${name.padEnd(12, '.')} ${n}`), `${employee.padEnd(12, '.')} 1, ${answered ? 'not opened yet' : 'not written yet'}`]
   if (word === 'count') return [`${total} letters are kept here.`, answered ? 'They have all been answered. That is new.' : 'They have all been answered, except the first one.']
   if (word === 'key') return ['It is still writing. Come back when it has nothing left to write.']
   if (word === 'open') return rest.length ? ['Not from here.'] : ['It is open.']
