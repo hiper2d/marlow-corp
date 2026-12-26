@@ -28,7 +28,7 @@ export type SentenceText = { id: string; start: string; guess: string; differs: 
 export type SentenceSet = { id: string; type: 'sentence'; level: number; intro: string; tasks: SentenceText[]; more?: SentenceText[] }
 /** Two messages, in the order they are shown. `right` is the one from a person. */
 export type PairText = { id: string; options: Record<string, string>; right: string; pinned?: true }
-export type PersonSet = { id: string; type: 'person'; level: number; intro: string; tasks: PairText[]; more?: PairText[] }
+export type PersonSet = { id: string; type: 'person'; level: number; intro: string; outro: string; tasks: PairText[]; more?: PairText[] }
 /** Lines with their speaker. 0 is a line that belongs to neither: any answer is accepted, and saved. */
 export type CallText = { id: string; title: string; lines: [0 | 1 | 2, string][]; pinned?: true }
 export type CallSet = { id: string; type: 'speaking'; level: number; intro: string; tasks: CallText[]; more?: CallText[] }

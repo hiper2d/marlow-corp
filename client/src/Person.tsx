@@ -2,6 +2,9 @@ import { useState } from 'react'
 import type { PersonTask, Work } from '../../shared/types.ts'
 import { Progress, type PageProps } from './App.tsx'
 
+/** Stays on the list of the day's work once all pairs are done. */
+export const Result = ({ work }: { work: Work }) => work.result && <p className="corrected" role="status">You recognized {work.result.found} of {work.total} people. {work.result.text}</p>
+
 /** Two messages, one was written by a person. The score is the only answer the player gets. */
 export function Person({ work, task, act }: { work: Work; task: PersonTask; act: PageProps['act'] }) {
   const [picked, setPicked] = useState<string | null>(null)

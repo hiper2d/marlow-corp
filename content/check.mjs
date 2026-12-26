@@ -42,6 +42,7 @@ for (const f of readdirSync(new URL('sets/', import.meta.url)).sort()) {
     continue
   }
   if (set.type === 'person') {
+    if (!set.outro || /[^\x20-\x7e]/.test(set.outro)) bad(f, 'needs an outro')
     for (const t of [...set.tasks, ...set.more ?? []]) if (Object.keys(t.options).join('') !== 'ab' || !t.options[t.right] || /[^\x20-\x7e]/.test(t.options.a + t.options.b)) bad(`${f} ${t.id}`, 'needs a and b in plain ASCII, and which one is right')
     continue
   }

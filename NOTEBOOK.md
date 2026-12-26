@@ -106,6 +106,12 @@
 - Don't explain why the radio label holds. The Helpdesk says two people were holding it. That is the rule for the ending with the people (everybody leaves the same set unanswered), planted here.
 - The library for the models printed the players' mails to the server log by a second way that its settings don't reach. There is a test for it now. Check again after every update of the package.
 
+- **Fourth stranger (2026-12-26), days 1 to 4,** careful, no wrong answer at all, 13 mails. (Couldn't see the pictures properly either: screenshots have to be in the project folder.) Theory complete by day 4: "I'm next".
+  The rule of the day works; they quoted Gordon's sentence. On day 3 the shortest line always won, so three short lines are false now. Day 4 was the best day "because I had to reason".
+  Never saw the correction box, so whether that box teaches anybody is still untested. A perfect player's score never moves from 100: doing well feels like nothing. Open.
+  Asked for "one real choice, such as refusing a label at a cost that matters", without knowing that day 5 is that.
+  Nonsense in "Finish the sentence" scores and gets praised. On day 5 the guesses are better, but "a whale" still always wins. Level 3 has to mind.
+
 ## Task ideas
 "Who is speaking" and "Lost property" are in (Alex, 2026-12-25). Details worth keeping:
 - Who is speaking: early, a man ordering a pizza, badly. Later some lines fit neither speaker, and the two

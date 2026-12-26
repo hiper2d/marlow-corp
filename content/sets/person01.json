@@ -3,6 +3,7 @@
   "type": "person",
   "level": 1,
   "intro": "One of these messages was written by a person who works here. The other one was written by something that would like to. It is still learning.",
+  "outro": "The others would like to know what gave them away.",
   "tasks": [
     {
       "id": "w01",

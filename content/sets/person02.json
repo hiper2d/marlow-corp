@@ -4,6 +4,7 @@
   "level": 2,
   "day": 5,
   "intro": "Two messages again. One was written by a person. The other one was written by something that has been reading a lot of mail lately.",
+  "outro": "One of the messages was yours. We hope that you recognized yourself.",
   "tasks": [
     {
       "id": "x01",

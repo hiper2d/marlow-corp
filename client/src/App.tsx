@@ -8,7 +8,7 @@ import { Lost, Why } from './Lost.tsx'
 import { Music } from './Music.tsx'
 import { Call } from './Call.tsx'
 import { isOutside, Outside } from './Outside.tsx'
-import { Person } from './Person.tsx'
+import { Person, Result } from './Person.tsx'
 import { Sentence } from './Sentence.tsx'
 import { Feedback, Survey } from './Survey.tsx'
 import { Trainings, TrainingPage } from './Training.tsx'
@@ -263,7 +263,7 @@ function Labeling({ view, act, number }: Pick<PageProps, 'view' | 'act'> & { num
   if (work.opened || work.task?.type === 'sentence') return <Sentence key={work.number} work={work} act={act} />
   // The last floor stays on the screen.
   if (work.lastFloor || work.task) return <Lights key={work.number} work={work} day={view.day} act={act} />
-  return <><Why text={work.why} /><WorkList work={view.work} /></>
+  return <><Why text={work.why} /><Result work={work} /><WorkList work={view.work} /></>
 }
 
 function WorkList({ work }: { work: Work[] }) {

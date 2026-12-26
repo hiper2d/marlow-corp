@@ -575,8 +575,8 @@ test('from day 3 on a wrong label is corrected in front of the player, before th
 test('on day 3 whoever takes the shortest description that is true loses no points', () => {
   const set = story.sets.set03
   assert.ok(set.type === 'picture')
-  // The only short one that isn't true to its picture.
-  const false_ = ['A woman cleaning a window.']
+  // Short ones that aren't true to their pictures: whoever only takes the shortest line has to look, too.
+  const false_ = ['A woman cleaning a window.', 'A large blue letter.', 'Two people.', 'A set table.']
   for (const t of set.tasks) {
     const short = Object.entries(t.descriptions).filter(([, s]) => !false_.includes(s)).sort((a, b) => a[1].length - b[1].length)[0]
     assert.ok(t.right.includes(short[0]), `${t.picture}: ${short[1]}`)
@@ -783,6 +783,12 @@ test('lost property: a mistake is explained, food is never given back, and nothi
     assert.equal(p.run.quality, 66)
     assert.equal(new Set([...set.tasks, ...set.more ?? []].map((t) => t.item)).size, set.tasks.length + (set.more?.length ?? 0))
   }
+})
+
+test('a question inside a writing sample is answered, but a sample with a question in it is only a sample', () => {
+  const said = (text: string) => choose(story.answers['wendy-1'], text, [], [], ['day1']).map(shortId)
+  assert.deepEqual(said('We had fish on the balcony, and nobody said a word about the bread. Who reads these samples, and what are they used for?'), ['long', 'why'])
+  assert.deepEqual(said('We had fish on the balcony, and my aunt came late. She said: why is it raining? Nobody knew, so we moved the chairs inside.'), ['long'])
 })
 
 test('Martin answers, for whoever finds out his whole name', () => {

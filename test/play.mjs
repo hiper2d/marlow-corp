@@ -181,7 +181,7 @@ await Promise.all(PLAYERS.flatMap((x)=>[[...x,1],[x[0],x[1],x[2],`http://${x[0]}
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('It has a lovely name!'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(3) a'); await has('I had six out of eight')
   await p.click('nav a:nth-child(2)'); await p.click('.work li:nth-child(2) a')
   for (let i=1;i<=8;i++) { await has(`Pair ${i} of 8`); if(i===8) await p.shot(D+n+'-pair8.png'); await p.click(`.messages button[data-id=${'ababbabb'[i-1]}]`) }
-  await has("Today's work"); await p.click('.work li:nth-child(3) a'); await has('The number is always correct')
+  await has("Today's work"); await has('of 8 people. The others'); await p.shot(D+n+'-pairs-end.png'); await p.click('.work li:nth-child(3) a'); await has('The number is always correct')
   for (const [i,f] of LIGHTS2.entries()) {
     await has(f.name)
     for (let k=0;k<60;k++) {

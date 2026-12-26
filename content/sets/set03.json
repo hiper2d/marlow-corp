@@ -58,7 +58,7 @@
       "descriptions": {
         "a": "A wedding.",
         "b": "A wedding. The person on the left was asked to stand closer.",
-        "c": "A wedding with everybody in the picture.",
+        "c": "Two people.",
         "d": "A wedding, some time ago."
       },
       "right": [
@@ -72,7 +72,7 @@
       "descriptions": {
         "a": "A swimming pool, closed for the winter.",
         "b": "A swimming pool. It is closed for everybody else.",
-        "c": "A large blue letter that nobody opened.",
+        "c": "A large blue letter.",
         "d": "A swimming pool nobody fell into this year."
       },
       "right": [
@@ -117,7 +117,7 @@
         "a": "A table after dinner.",
         "b": "A table after dinner. Six people ate here.",
         "c": "A table after dinner. One of them wasn't hungry.",
-        "d": "A table that has been set for tomorrow."
+        "d": "A set table."
       },
       "right": [
         "a",

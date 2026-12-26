@@ -56,7 +56,9 @@ export function choose(answers: Answer[], text: string, used: string[], today: s
   const free = [...answers, ...older.filter((a) => a.kind === 'words')].filter((a) => a.kind !== 'always' && !used.includes(a.id) && fits(a))
   if (plain.length >= LONG) {
     const long = free.find((a) => a.kind === 'long')
-    if (long) return [long]
+    // A sample may have a question in it. Only what is asked counts, and one word isn't enough: a sample is about anything.
+    const asked = (plain.match(/[^.!?\n]+\?/g) ?? []).join(' '), also = asked && free.find((a) => a.kind === 'words' && answers.includes(a) && a.words.filter((w) => w.test(asked)).length > 1 && !a.signals.length)
+    if (long) return also ? [long, also] : [long]
   }
   const hits = (a: Answer) => a.words.filter((w) => w.test(plain)).length
   const isHello = (a: Answer) => shortId(a).startsWith('hello')
