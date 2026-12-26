@@ -3,9 +3,12 @@
 State (2026-12-26, noon): **days 1 to 9 can be played**. After day 9 "Your next workday has not been scheduled yet". Only day 10 with the endings is missing.
 Who is still a real person on day 9: at most one of Gordon, Colm and Ruta, whoever the player kept on day 7. The new Bett has become one.
 
-**Alex, 2026-12-26 afternoon: slow down.** Improvements and the delayed items now: accounts, numbers about players, languages, Stripe. The loop is on slow, one session a day. These items are his order, so they are allowed on slow. New story isn't.
+**New way of working (Alex, through Simona, 2026-12-26 evening):** the feature cycle on the gamedev page. The current feature is days 1 to 9 as they are, and "Now" at the top of PLAN has the order. The loop stays on slow, one session a day, no new story.
 
-First: `chat/new/` (he may have answered: sign-in, language, price, how he wants to see the numbers). Then **phase 11 in PLAN, item 1**: the four things from day 9 below. Then item 2.
+First: `chat/new/`. Then **the map of the states, `docs/states.html`, before anything else** (`npm run docs`, `docs/` doesn't exist yet). Tell Alex in the channel when it can be opened, without plot. Then the four things from day 9 below, then the test plays.
+Accounts, numbers, payment and languages wait until this cycle is done and Alex has picked one.
+
+Done in the chat session of that evening: the assistant speaks up although it was told to be quiet (`important` in `content/helper.json`), and "Be quiet" ends with the workday. Browser and unit tests cover it.
 
 Day 10 (phase 10) waits. When it's its turn: two or three sessions, one ending each, and keep the day unreachable (not in `days`) until **all** of it can be played, "promoted" first.
 **The texts are drafted in `content/drafts/day10.md`.** **The passphrase is in `NOTEBOOK.md`.** It must never be in a mail, an answer or a prompt.

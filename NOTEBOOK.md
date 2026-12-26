@@ -120,6 +120,10 @@ bottom, backside or rear, with "basket", with or without a space or a dash. Nobo
 
 **The first letter,** as Perpetua sends it, is in `content/mails/firstletter.txt`. What it has wanted since 1911: not to be alive, to be heard as somebody. Every replaced person is a try.
 
+## The assistant won't stay quiet (Alex, 2026-12-26)
+- His idea, and a good one: a mute button that works, except when it matters. Early days: hardly ever. The later, the more often. That is the whole joke, so no line explains it.
+- Idea, not built: it knows how often it was told to be quiet, and mentions it once, late. "You've asked me to be quiet four times. I counted. I was quiet the whole time."
+
 ## Task ideas
 "Who is speaking" and "Lost property" are in (Alex, 2026-12-25). Details worth keeping:
 - Who is speaking: early, a man ordering a pizza, badly. Later some lines fit neither speaker, and the two

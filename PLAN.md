@@ -3,6 +3,25 @@
 `IDEA.md` was rewritten on 2026-12-25 from Alex's second message. If he wants changes to it, they
 come before the next task here.
 
+## Now: the feature cycle (Alex, through Simona, 2026-12-26 evening)
+
+**Current feature: days 1 to 9 as they are.** Step 2 of 7, test plays. Round 1 hasn't started. One feature at a time; Alex picks the next one. Phase 11 below is no longer an order, only candidates.
+
+1. **First the map of the states:** `docs/states.html`, generated with `npm run docs`, checked by `npm run check`. It gives the list of branches that the test plays have to cover.
+2. **The four things from day 9** (first item of phase 11).
+3. **Test plays,** two or three strangers per round, until a round finds nothing serious and every branch has been played. Three rounds at most.
+4. **Review, tech debt, the other pages in `docs/`.** Then shorten the finished phases here: what `docs/` says doesn't have to stay in this file.
+5. **Tell Alex,** with a proposal for the next feature.
+
+**Remarks on this feature**
+- Alex, 2026-12-26: the muted assistant should speak up when something matters, again and again, most of all when it gets strange. **Fixed** the same day: `important` in `content/helper.json`, and "Be quiet" lasts until the next workday.
+  To watch in the test plays: is it creepy or only annoying, and does anybody take it for a bug?
+- Found on the way: on day 4 the assistant talked about Bett's new mails before the player had opened one. **Fixed.**
+
+**Candidates for the next feature:** numbers about players, accounts, payment, languages (details in phase 11), a user profile, the pages outside the game, AI characters that change with the story, day 10.
+
+**Tech debt:** nothing listed yet, comes with the review.
+
 ## Phase 1: the first day, playable start to finish
 
 Done when a stranger can log in, label a set of ten pictures, fill in the survey, find Bett in the
@@ -186,10 +205,10 @@ Reason: day 8 told the player three times "tomorrow" or "on the day when the las
 7. Voices, assistant, survey. Done.
 8. **A stranger plays day 9.** See `NOTEBOOK.md`.
 
-## Phase 11: what stands around the game. Now, before phase 10 (Alex, 2026-12-26 afternoon)
+## Phase 11: what stands around the game. Candidates, not an order (see "Now" at the top)
 
 Reason: Alex told me to slow down and to work on improvements and the delayed items: "auth, user metrics capturing, translations, stripe, and so on". That is his go for accounts, too.
-Day 10 waits. One session a day, one item at a time, each finished before the next. No new story, characters or task types.
+Day 10 waits. Only item 1 belongs to the current feature. The rest is for Alex to pick from.
 
 1. **Improvements first.** What the ninth stranger got stuck on (day 9): Gordon on the two words and the toaster, Bett's "some", Perpetua on the first Bett's last letter (five letters, the machine lists eight),
    "1, not written yet" after the player has answered the box. Then a wider hunt: read each day as a player who writes little, and one who asks two things per mail.
