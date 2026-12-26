@@ -163,7 +163,7 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .down { box-shadow: var(--in); background: #dcdcdc; }
 
 @media (max-width: 700px) {
-  .portal { gap: 0; padding: 0; grid-template: "head" auto "foot" auto "page" 1fr "nav" auto / 1fr; }
+  .portal { gap: 0; padding: 0; grid-template: "head head" auto "foot foot" auto "page page" 1fr "line line" auto "nav face" auto / 1fr auto; }
   .portal header { padding-top: max(3px, env(safe-area-inset-top)); }
   .portal nav { display: flex; padding: 4px 4px max(4px, env(safe-area-inset-bottom)); }
   nav a { flex: 1; flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 14px; }
@@ -171,8 +171,14 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
   .portal footer .well { display: grid; align-content: center; }
   .music { min-height: 44px; }
   .volume { top: calc(100% + 4px); bottom: auto; }
-  .page { padding: 14px 14px 80px; }
-  .helper { right: 6px; bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .page { padding: 14px; }
+  /* Its own row, so it can't lie on an answer. */
+  .helper { display: contents; }
+  .helper > div { grid-area: line; }
+  .bubble { display: flex; align-items: center; gap: 10px; width: auto; border-width: 1px 0 0; border-radius: 0; }
+  .bubble p { flex: 1; margin: 0; }
+  .bubble .row { flex-direction: column; }
+  .face { grid-area: face; width: 56px; background: var(--face); box-shadow: var(--out); padding: 4px 6px max(4px, env(safe-area-inset-bottom)); }
   .list a { grid-template-columns: 1fr; }
   .question { grid-template-columns: 1fr auto; }
   .messages { grid-template-columns: 1fr; }

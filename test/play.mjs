@@ -1,11 +1,14 @@
 // npm run play: plays the game on desktop and phone at once. Starts its own servers and stops them.
 // --built plays .vercel/output instead, served the way Vercel does it, with a stand-in for the database.
-// Two addresses, so the two players don't share a saved login. Screenshots land in shots/.
+// Every player and half has its own address, so they don't share a saved login. Screenshots land in shots/.
 import { spawn } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { open } from '../browser.mjs'
+import { createEngine } from '../server/engine.ts'
+import { story } from '../server/story.ts'
+import { workDay } from './bot.ts'
 import { fakeUpstash } from './fakes.ts'
 const D = new URL('../shots/', import.meta.url).pathname
 mkdirSync(D, { recursive: true })
@@ -26,7 +29,22 @@ for (let i = 0; ; i++) {
   if (i > 100) throw new Error('the servers did not start')
   await new Promise((r) => setTimeout(r, 100))
 }
-await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,844,`http://127.0.0.1:${PORT}/`]].map(async([size,w,h,U])=>{
+// Days 1 and 2, and days 3 and 4, are played at the same time. The second half starts from a save that the engine made.
+const PLAYERS = [['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,844,`http://127.0.0.1:${PORT}/`]]
+/** Two good days, with a mail to Bett. */
+function twoDays() {
+  const engine = createEngine(story), p = engine.start()
+  p.draw.A = 'lights'
+  engine.act(p, { type: 'sendMail', key: 'first-half', to: 'kowal.b', subject: 'Hi', body: 'I counted five too.' })
+  for (const d of [1, 2]) {
+    if (d > 1) engine.act(p, { type: 'clockIn' })
+    if (p.run.day !== d || !workDay(engine, p, () => 'a')) throw new Error(`day ${d} could not be prepared`)
+    for (const x of p.run.picks) x.description = story.sets[x.set].tasks.find((t) => t.picture === x.picture).right[0]
+    p.run.quality = 100
+  }
+  return p
+}
+await Promise.all(PLAYERS.flatMap((x)=>[[...x,1],[x[0],x[1],x[2],`http://${x[0]}.localhost:${PORT}/`,2]]).map(async([size,w,h,U,half])=>{
   const n=(BUILT?'built-':'')+size
   const p=await open(U,w,h), say=(...a)=>console.log(n,...a)
   const until=async(js)=>{for(let i=0;i<150;i++){if(await p.eval(`!!(${js})`))return; await p.wait(20)} await p.shot(D+n+'-fail.png'); throw new Error(n+' never: '+js)}
@@ -44,15 +62,30 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   }
   // Answers take a while. This makes the wait longer ago, then the page asks by itself.
   const answered=async(who)=>{edit((progress)=>{if(!progress.run.waiting.length) throw new Error(n+' nobody is answering'); for(const w of progress.run.waiting) w.since-=1e6}); await reload(); await has('New mail from '+who)}
+  let a, b
+  const training=async(shots)=>{
+    await p.click('nav a:nth-child(2)'); await has('training to finish'); await p.click('.page .button'); await has('What you do'); if(shots) await p.shot(D+n+'-slide.png')
+    for (let i=0;i<5;i++) await p.click('.training .primary')
+    await has('Question 1 of 3'); await p.click('.choices button:nth-of-type(1)'); await has('Not quite'); await p.click('.choices button:nth-of-type(2)')
+    await has('Question 2 of 3'); await p.click('.choices button:nth-of-type(1)'); await has('good thought'); if(shots) await p.shot(D+n+'-question.png'); await p.click('.choices button:nth-of-type(3)')
+    await has('Question 3 of 3'); await p.click('.choices button:nth-of-type(1)'); await has('finished every training')
+    if(shots) { await p.click('.work a'); await has('What you do'); await p.click('.training .row button:nth-child(2)'); await has('An example'); await p.click('.training .row a'); await has('Read it again'); await p.shot(D+n+'-trainings.png') }
+    await p.click('.page > .button')
+  }
+  const edit=(change)=>{const file=join(DATA_DIR,a+'.json'), entry=redis?.data.get('marlow:save:'+a), save=JSON.parse(entry?entry.value:readFileSync(file,'utf8')); change(save.progress); if(entry)entry.value=JSON.stringify(save); else writeFileSync(file,JSON.stringify(save))}
+  const peek=()=>JSON.parse(redis?redis.data.get('marlow:save:'+a).value:readFileSync(join(DATA_DIR,a+'.json'),'utf8')).progress; let fell=false
+  const field=async(sel,t)=>{await p.click(sel); await p.type(t)}
   // Tabs hide each other, and music is silent in a hidden one.
   await p.cmd('Emulation.setFocusEmulationEnabled',{enabled:true})
   await p.cmd('Page.addScriptToEvaluateOnNewDocument',{source:'{const play=Audio.prototype.play; Audio.prototype.play=function(){window.box=this; return play.call(this)}; const get=window.fetch; window.asking=0; window.fetch=(...a)=>{window.asking++; return get(...a).finally(()=>{window.asking--})}}'})
+  const finish=async()=>{say('half',half,'errors',p.logs.filter(l=>!/vite|DevTools/.test(l))); await p.close()}
   await p.eval('localStorage.clear()'); await reload(); await has('A game about a quiet job'); await p.shot(D+n+'-menu.png')
+  if (half===1) {
   for (const [i,t] of ['The game isn','Every morning is saved','180 days','Nobody is logged in'].entries()) { await p.click(`.outside nav a:nth-child(${i+1})`); await has(t); await p.shot(`${D}${n}-out${i}.png`); await p.click('.outside p:last-child .button'); await has('A game about') }
   await p.click('.choices .primary'); await has('First day?')
   await p.click('.first-day button'); await has('Starting slip'); await p.shot(D+n+'1.png')
   await p.click('form .primary'); await has('not recognized')
-  const [a,b]=await p.eval('[...document.querySelectorAll(".slip b")].map(x=>x.textContent)')
+  ;[a,b]=await p.eval('[...document.querySelectorAll(".slip b")].map(x=>x.textContent)')
   if(size==='phone') await p.click('.slip button'); else { await p.click('input'); await p.type(a); await p.click('label+label input'); await p.type(b) }
   await p.click('form .primary'); await has('Inbox (2)'); await p.shot(D+n+'2.png')
   await until('window.box && !box.paused && box.currentTime>0.2'); await p.click('.music'); await p.click('.volume .row button:first-child'); await has('Music off'); await until('box.paused'); await p.wait(200); await until('box.paused')
@@ -63,24 +96,13 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await p.eval('history.replaceState(null,"","/")'); await reload(); await p.click('.choices .primary'); await has('Inbox (2)')
   await p.click('nav a:nth-child(4)'); await has('set is not finished'); say('blocked', await p.eval('document.querySelector(".page button").disabled'))
   await p.click('nav a:nth-child(1)'); await until('document.querySelector(".list a")'); await p.click('.list a'); await has('Labeling'); await until('!document.body.innerText.includes("Inbox (2)")'); await p.shot(D+n+'3.png')
-  const training=async(shots)=>{
-    await p.click('nav a:nth-child(2)'); await has('training to finish'); await p.click('.page .button'); await has('What you do'); if(shots) await p.shot(D+n+'-slide.png')
-    for (let i=0;i<5;i++) await p.click('.training .primary')
-    await has('Question 1 of 3'); await p.click('.choices button:nth-of-type(1)'); await has('Not quite'); await p.click('.choices button:nth-of-type(2)')
-    await has('Question 2 of 3'); await p.click('.choices button:nth-of-type(1)'); await has('good thought'); if(shots) await p.shot(D+n+'-question.png'); await p.click('.choices button:nth-of-type(3)')
-    await has('Question 3 of 3'); await p.click('.choices button:nth-of-type(1)'); await has('finished every training')
-    if(shots) { await p.click('.work a'); await has('What you do'); await p.click('.training .row button:nth-child(2)'); await has('An example'); await p.click('.training .row a'); await has('Read it again'); await p.shot(D+n+'-trainings.png') }
-    await p.click('.page > .button')
-  }
   await training(true)
   // The second task is drawn. This plays the lights; the engine's tests play every draw.
-  const edit=(change)=>{const file=join(DATA_DIR,a+'.json'), entry=redis?.data.get('marlow:save:'+a), save=JSON.parse(entry?entry.value:readFileSync(file,'utf8')); change(save.progress); if(entry)entry.value=JSON.stringify(save); else writeFileSync(file,JSON.stringify(save))}
-  const peek=()=>JSON.parse(redis?redis.data.get('marlow:save:'+a).value:readFileSync(join(DATA_DIR,a+'.json'),'utf8')).progress; let fell=false
   edit((progress)=>{progress.draw.A='lights'})
   for (let i=1;i<=10;i++) {
     await has(`Picture ${i} of 10`); await until('document.querySelector("img.picture")?.naturalWidth>0')
     if (i===3) { await reload(); await has('Picture 3 of 10'); say('reload keeps login, page and progress') }
-    if (i===3) { await p.click('.face'); await has('that\'s what I look like'); await p.shot(D+n+'-helper.png'); say('bubble covers a button', await p.eval('(()=>{const b=document.querySelector(".bubble").getBoundingClientRect(); return [...document.querySelectorAll(".choices button")].some(e=>{const r=e.getBoundingClientRect(); return r.right>b.left&&r.left<b.right&&r.bottom>b.top&&r.top<b.bottom})})()')); await p.click('.bubble button:last-child') }
+    if (i===3) { await p.click('.face'); await has('that\'s what I look like'); await p.shot(D+n+'-helper.png'); if (await p.eval('(()=>{const b=document.querySelector(".bubble").getBoundingClientRect(); return [...document.querySelectorAll(".choices button")].some(e=>{const r=e.getBoundingClientRect(); return r.right>b.left&&r.left<b.right&&r.bottom>b.top&&r.top<b.bottom})})()')) throw new Error(n+' the bubble covers a button'); await p.click('.bubble button:last-child') }
     if (i===5||i===7) { await p.shot(`${D}${n}-task${i}.png`); say('last button bottom', await p.eval('Math.round([...document.querySelectorAll(".choices button")].at(-1).getBoundingClientRect().bottom)+", page ends "+Math.round(document.querySelector(".page").getBoundingClientRect().bottom)')) }
     await p.click(`.choices button:nth-of-type(${'cbdcacbbad'.charCodeAt(i-1)-96})`)
   }
@@ -92,7 +114,6 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await p.click('nav a:nth-child(4)'); await has('unread mail')
   await p.click('nav a:nth-child(1)'); await until('document.querySelectorAll(".list a").length===4'); await p.click('.list li:nth-child(2) a'); await has('first set in'); await p.shot(D+n+'5.png')
   // Mail: to somebody known, then to nobody. The draft survives a look at the inbox.
-  const field=async(sel,t)=>{await p.click(sel); await p.type(t)}
   await p.click('nav a:nth-child(1)'); await p.click('a[href="#write"]'); await p.click('.known button:first-child'); await field('.write > label:nth-of-type(2) input','The dinner'); await field('textarea','Who is the sixth?\nI counted five.')
   await p.shot(D+n+'-write.png'); await p.click('nav a:nth-child(1)'); await p.click('a[href="#write"]'); await until('document.querySelector("textarea")?.value.includes("counted")'); await p.click('.write .primary')
   await has('Sent mail'); await until('document.querySelectorAll(".list a").length===2'); await answered('Gordon'); await p.click('nav a:nth-child(1)'); await has('Re: The dinner')
@@ -127,6 +148,10 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   await p.click('.survey .primary'); await has('upstairs window'); await p.click('nav a:nth-child(4)'); await has('unread mail')
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('five people and six plates'); await p.shot(D+n+'-ticket.png')
   await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 2'); await p.shot(D+n+'-day2-end.png'); say('day 2 done')
+    return finish()
+  }
+  await p.click('.choices .primary'); await p.click('.first-day button'); await has('Starting slip'); a=await p.eval('document.querySelector(".slip b").textContent')
+  edit((progress)=>Object.assign(progress,twoDays())); await p.click('.slip button'); await p.click('form .primary'); await has('clocked out of day 2')
   // Day 3: the sentences, the desk that came back, and somebody new.
   await p.click('.center .primary'); await has('Inbox (1)'); await p.click('.list li:first-child a'); await has('Three days'); await p.click('nav a:nth-child(2)'); await has("Today's work"); await p.click('.work li:nth-child(2) a')
   const SENTENCES=JSON.parse(readFileSync(new URL('../content/sets/sentence01.json',import.meta.url),'utf8')).tasks
@@ -169,6 +194,6 @@ await Promise.all([['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,84
   // No player can be fired on day 1, so write that ending into the save and look at the screen.
   edit((progress)=>{progress.run.ending='fired'})
   await reload(); await has('number not recognized'); await p.shot(D+n+'8.png'); await p.click('.primary'); await has('First day?'); await p.click('.exit'); await has('Continue with a starting slip'); await p.click('.outside nav a:last-child'); await has('Nobody is logged in')
-  say('errors',p.logs.filter(l=>!/vite|DevTools/.test(l))); await p.close()
+  await finish()
 }))
 process.exit(0) // browser.mjs leaves a 10 second timer behind
