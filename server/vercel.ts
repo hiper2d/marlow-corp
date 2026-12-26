@@ -2,6 +2,7 @@
 import { createHmac } from 'node:crypto'
 import { getRequestListener } from '@hono/node-server'
 import { Hono } from 'hono'
+import { HOLD, writerFor } from './ai.ts'
 import { createApp } from './app.ts'
 import { createEngine } from './engine.ts'
 import { RedisStore, redisSettings } from './redis.ts'
@@ -14,10 +15,11 @@ function closed() {
   return app
 }
 
-const engine = createEngine(story)
 const settings = redisSettings(process.env)
-const app = settings
-  ? createApp(engine, new RedisStore(settings.url, settings.token), {
+const store = settings && new RedisStore(settings.url, settings.token), writer = store ? await writerFor(process.env, store) : undefined
+const app = settings && store
+  ? createApp(createEngine(story, Math.random, Date.now, writer && HOLD), store, {
+    writer,
     origins: process.env.CLIENT_ORIGIN?.split(','),
     // Vercel sets this header itself. An address is personal, so only a keyed hash of it is ever counted.
     visitor: (c) => createHmac('sha256', settings.token).update(c.req.header('x-real-ip') ?? '').digest('base64url').slice(0, 16),

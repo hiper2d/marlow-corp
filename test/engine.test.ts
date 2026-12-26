@@ -145,7 +145,7 @@ test('the client is told nothing about later or about the hidden number', () => 
   assert.doesNotMatch(JSON.stringify(view), /LATER/)
   const fresh = engine.view('1', engine.start())
   assert.deepEqual(Object.keys(fresh).sort(),
-    ['addresses', 'clockOutBlocked', 'clockedOut', 'courses', 'day', 'employee', 'ending', 'goodbye', 'helper', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'nextMail', 'quality', 'sent', 'training', 'work'])
+    ['addresses', 'clockOutBlocked', 'clockedOut', 'courses', 'day', 'employee', 'ending', 'goodbye', 'helper', 'mail', 'mailsLeft', 'mornings', 'nextDay', 'nextMail', 'quality', 'sent', 'training', 'work', 'writing'])
   assert.deepEqual(Object.keys(fresh.mail[0]).sort(), ['address', 'body', 'day', 'from', 'id', 'read', 'subject'])
   const task = fresh.work[0].task!
   assert.ok(task.type === 'picture')

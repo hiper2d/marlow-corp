@@ -45,8 +45,8 @@ export interface Store {
   read(employee: string): Promise<Save | null>
   /** Reads, lets `change` edit the save, writes it. `change` may run again on a newer save. Keep model calls out of it. */
   update<T>(employee: string, change: (save: Save) => T): Promise<T | null>
-  /** How often this key was counted, this time included. It is forgotten after `seconds`. */
-  count(key: string, seconds: number): Promise<number>
+  /** How often this key was counted, this time included. It is forgotten after `seconds`. `by` counts more than one at once, also less than none. */
+  count(key: string, seconds: number, by?: number): Promise<number>
 }
 
 /** One JSON file per employee. */
@@ -57,7 +57,7 @@ export class FileStore implements Store {
 
   constructor(dir: string) { this.dir = dir }
 
-  async count(key: string, seconds: number) { return this.counter.count(key, seconds) }
+  async count(key: string, seconds: number, by = 1) { return this.counter.count(key, seconds, by) }
 
   /** The number comes from the player, so nothing but six digits may become a path. */
   private path(employee: string): string | null {

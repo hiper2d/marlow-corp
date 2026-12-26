@@ -31,6 +31,9 @@ export const logOut = () => localStorage.removeItem(KEY)
 export const hire = () => call<Slip>('hire', {})
 export const getView = () => call<View>('me/view')
 export const send = (a: Action) => call<View>('me/action', a)
+/** Lets somebody finish the mail they are writing. */
+export const getAnswer = () => call<View>('me/answer', {})
+export const usesAI = () => call<{ ai?: boolean }>('health').then((h) => h.ai === true)
 export async function logIn(slip: Slip): Promise<View> {
   const { token } = await call<{ token: string }>('login', slip)
   localStorage.setItem(KEY, token)

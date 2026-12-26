@@ -10,9 +10,11 @@
     "build": "node tools/build.mjs",
     "play": "node test/play.mjs",
     "play:built": "npm run build && node test/play.mjs --built",
+    "test:live": "node test/live.ts",
     "check": "tsc --noEmit && node content/check.mjs && node --test \"test/*.test.ts\""
   },
   "dependencies": {
+    "@hiper2d/ai-agents": "^0.53.0",
     "@hono/node-server": "^2.2.0",
     "hono": "^5.0.5",
     "react": "^19.3.1",

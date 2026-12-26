@@ -1,6 +1,6 @@
 // The pages around the game. Plain and honest, never in character: nothing here belongs to the story.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { employee, logOut } from './api.ts'
+import { employee, logOut, usesAI } from './api.ts'
 import { go } from './App.tsx'
 
 const PAGES = { menu: Menu, about: About, rules: Rules, policies: Policies, profile: Profile }
@@ -71,7 +71,7 @@ function Rules() {
         <li><b>Days.</b> No clock is running. A day ends when you have done what it needs and clock out.</li>
         <li><b>Quality score.</b> It goes up with a right answer and down with a wrong one. After a bad day you get a notice. After two notices, the next bad day costs you the job.</li>
         <li><b>Going back.</b> Every morning is saved. After you clock out, or when you've lost the job, you can go back to the morning of any day you have worked. The days after it are lost then.</li>
-        <li><b>Mail.</b> You can write to anybody in the company whose address you know, and you can guess one. Most people need a while to answer. Go on working, or wait a minute or two.</li>
+        <li><b>Mail.</b> You can write to anybody in the company whose address you know, and you can guess one.</li>
         <li><b>Your slip.</b> Your employee number and password are the only way back into your game on another device. Write them down.</li>
         <li><b>Nothing real.</b> The game may ask you things. It never needs a true answer. Please don't write real names, addresses or passwords into it.</li>
       </ul>
@@ -80,6 +80,9 @@ function Rules() {
 }
 
 function Policies() {
+  // The page says what this server really does. undefined: not known yet, null: no answer.
+  const [ai, setAI] = useState<boolean | null>()
+  useEffect(() => { usesAI().then(setAI, () => setAI(null)) }, [])
   return (
     <Sheet title="Policies">
       <p><b>This is a draft.</b> It describes what the game does today, 25 December 2026.</p>
@@ -97,8 +100,13 @@ function Policies() {
       <h2>What the game doesn't do</h2>
       <ul>
         <li>It has no ads and no trackers, and it doesn't ask for your name or your real address.</li>
-        <li>What you write is not sent to any AI at the moment. All answers in the game were written beforehand. If that changes, it will say so here first.</li>
+        {ai === false && <li>What you write is not sent to any AI at the moment. All answers in the game were written beforehand. If that changes, it will say so here first.</li>}
       </ul>
+      {ai && <>
+        <h2>Mails and AI</h2>
+        <p>Some answers to your mails are written by an AI model from another company. It gets your mails to that character, their answers, and a few facts about the game. It doesn't get your employee number, your password or your internet address. Please keep real names and private things out of your mails.</p>
+      </>}
+      {ai === null && <p>The page couldn't find out whether answers are written by an AI at the moment. Please reload it.</p>}
       <p>The company that hosts the site may keep technical logs of its own.</p>
     </Sheet>
   )

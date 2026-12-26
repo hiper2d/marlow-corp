@@ -36,7 +36,7 @@ export function parseAnswers(file: string, raw: string): Answer[] {
 }
 
 // The last lines without punctuation: a name, maybe a department.
-const SIGNATURE = /\n\n[A-Z][A-Za-z ]*(\n[A-Z][A-Za-z ]*)?$/
+export const SIGNATURE = /\n\n[A-Z][A-Za-z ]*(\n[A-Z][A-Za-z ]*)?$/
 
 /** One mail out of several answers, signed once. */
 export const join = (answers: Answer[]) =>

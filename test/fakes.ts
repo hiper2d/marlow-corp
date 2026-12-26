@@ -15,9 +15,9 @@ export async function fakeUpstash(token = 'test-token') {
       return 'OK'
     }
     // Two scripts exist. The fake knows them by what they call, not by their text.
-    if (c[0] === 'EVAL' && c[2] === '1' && c[1].includes("'INCR'")) {
-      const n = Number(get(c[3]) ?? 0) + 1
-      data.set(c[3], { value: String(n), until: n === 1 ? Date.now() + Number(c[4]) * 1000 : data.get(c[3])!.until })
+    if (c[0] === 'EVAL' && c[2] === '1' && c[1].includes("'INCRBY'")) {
+      const n = Number(get(c[3]) ?? 0) + Number(c[5])
+      data.set(c[3], { value: String(n), until: n === Number(c[5]) ? Date.now() + Number(c[4]) * 1000 : data.get(c[3])!.until })
       return n
     }
     if (c[0] === 'EVAL' && c[2] === '1' && c[1].includes("'SET'")) {

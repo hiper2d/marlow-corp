@@ -110,6 +110,8 @@ export type View = {
   mailsLeft: number
   /** Seconds until an answer comes in by itself. Finished work can bring it sooner. null: none is on its way. */
   nextMail: number | null
+  /** Somebody is about to write an answer. The client asks for it at api/me/answer. */
+  writing: boolean
   /** The assistant. `shape` is the description the player gave of one picture. */
   helper: { shape: string | null; line: { id: string; text: string } | null }
   /** Today's sets. None can be worked on while there is a training. */

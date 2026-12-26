@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Action, Mail, PictureTask, Slip, View, Work } from '../../shared/types.ts'
-import { getView, hasToken, hire, LoggedOut, logIn, logOut, send } from './api.ts'
+import { getAnswer, getView, hasToken, hire, LoggedOut, logIn, logOut, send } from './api.ts'
 import { Icon, type IconName } from './Icon.tsx'
 import { Helper } from './Helper.tsx'
 import { Lights } from './Lights.tsx'
@@ -60,6 +60,14 @@ function Inside() {
     const timer = setTimeout(() => { act({ type: 'look' }) }, due * 1000 + 300)
     return () => clearTimeout(timer)
   }, [view, due, act])
+
+  // One mail after the other. Whatever goes wrong here, the scripted answer comes when `due` is over.
+  const writing = !!view?.writing, asking = useRef(false)
+  useEffect(() => {
+    if (!writing || asking.current) return
+    asking.current = true
+    getAnswer().then(setView, () => {}).finally(() => { asking.current = false })
+  }, [view, writing])
 
   if (loading) return <main className="center"><p className="panel pad">Connecting to the portal...</p></main>
   if (!view && hasToken()) {

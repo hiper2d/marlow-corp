@@ -1,7 +1,7 @@
 // The state machine. The story is data (story.ts); this file only knows how to run it.
 import { DOMAIN, MAIL_LIMITS, type Action, type Floor, type Mail, type Opened, type SentMail, type View, type Work } from '../shared/types.ts'
 import { count, darkRooms, dropNumber, isBusy, isDone, moveSomebody, safeRoom, type FloorMap } from '../shared/floor.ts'
-import { choose, join } from './answers.ts'
+import { choose, join, SIGNATURE } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
 import type { Content, CallText, FloorText, LightsSet, PairText, SentenceText, SetTask, TaskSet, TaskType } from './content.ts'
 
@@ -76,7 +76,28 @@ export type SavedMail = { id: string; read: boolean; day?: number } & SavedText
 /** `said` are the ids of the scripted answers in it. */
 type SavedText = { text: string } | { from: string; re: string; body: string; said: string[] } | { bounce: string }
 /** An answer that is chosen but not there yet. `step` and `since` (milliseconds) are when the player wrote. */
-export type Waiting = { mail: Extract<SavedText, { re: string }>; pace: number; step: number; since: number }
+export type Waiting = {
+  mail: Extract<SavedText, { re: string }>; pace: number; step: number; since: number
+  /** A model may write this mail until then (milliseconds). If it doesn't, the player gets the scripted one in `mail`. */
+  held?: number
+  /** Somebody is already asking the model. */
+  asked?: boolean
+}
+/** Everything a model needs to write one mail. `key` is the key of the player's mail. */
+export type Ask = {
+  key: string; model: string; name: string
+  /** Whose prompt: the person, or `person-new` after somebody else took over the address. */
+  voice: string
+  day: number; met: boolean
+  mails: { mine: boolean; text: string }[]
+  examples: string[]
+  /** What the script would say now. `exact` moves the story, so it has to be in there word for word. */
+  say: string[]; exact: string[]
+  /** After this one the person is silent for today. */
+  last: boolean
+  /** All the mail may mention. */
+  addresses: string[]
+}
 export type SavedSent = { id: string; key: string; day: number; to: string; subject: string; body: string }
 /** `map` is there once somebody has changed rooms or is gone. `fell` is the room whose number fell. */
 export type SavedFloor = { off: number[]; busy: number[]; map?: FloorMap; fell?: number; hint?: number }
@@ -127,11 +148,13 @@ export type Progress = {
   mornings: Run[]
   /** Slot to task type. Outside the run, so that going back to a morning keeps it. */
   draw: Record<string, TaskType>
+  /** Which model writes for whom, by voice. Kept like the draw. */
+  models?: Record<string, string>
 }
 
 const ADDRESS = /[a-z.]+@marlow\.corp/g
 
-export function createEngine(story: Story, random: () => number = Math.random, clock: () => number = Date.now) {
+export function createEngine(story: Story, random: () => number = Math.random, clock: () => number = Date.now, /** How long a model has for a mail, in milliseconds. 0: there is no model. */ hold = 0) {
   const stateOf = (run: Run): State => {
     const state = story.states[run.state]
     if (!state) throw new Error(`no state ${run.state}`)
@@ -215,7 +238,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   const slow = Object.keys(story.pace).length > 0
   const patience = (w: Waiting) => slow ? 20_000 * (w.pace + 1) : 0
   /** How far an answer is, from 0 to 1. */
-  const progress = (run: Run, w: Waiting) => slow ? Math.max((run.steps - w.step) / w.pace, (clock() - w.since) / patience(w)) : 1
+  const progress = (run: Run, w: Waiting) => w.held !== undefined ? (clock() >= w.held ? 1 : 0.5) : slow ? Math.max((run.steps - w.step) / w.pace, (clock() - w.since) / patience(w)) : 1
   function arrive(run: Run, all = false) {
     const due = run.waiting.filter((w) => all || progress(run, w) >= 1)
     run.waiting = run.waiting.filter((w) => !due.includes(w))
@@ -263,9 +286,49 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if (!found.length) return
     const mail = { from: person, re: sent.id, body: join(found), said: found.map((a) => a.id) }, pace = latest(story.pace, run.day, person) ?? 0
     // Chosen now, so the story never depends on when it arrives.
-    if (pace) run.waiting.push({ mail, pace, step: run.steps, since: clock() })
+    if (hold) run.waiting.push({ mail, pace: 0, step: run.steps, since: clock(), held: clock() + hold })
+    else if (pace) run.waiting.push({ mail, pace, step: run.steps, since: clock() })
     else deliver(run, mail)
     run.signals = [...new Set([...run.signals, ...found.flatMap((a) => a.signals)])]
+  }
+
+  /** The next mail a model may write. It is handed out once. */
+  function ask(p: Progress, band: string[]): Ask | null {
+    const { run } = p, w = run.ending || run.clockedOut ? undefined : run.waiting.find((w) => w.held !== undefined && !w.asked && clock() < w.held)
+    if (!w || !band.length) return null
+    w.asked = true
+    const { from: person, re } = w.mail, sent = run.sent.find((s) => s.id === re)!, isNew = story.replaced[person] <= run.day, voice = isNew ? `${person}-new` : person
+    p.models ??= {}
+    if (!band.includes(p.models[voice])) {
+      // A replaced person gets another model, if there is one. The voice changes for real.
+      const others = band.filter((m) => !isNew || m !== p.models![person]), left = others.length ? others : band
+      p.models[voice] = left[Math.floor(random() * left.length)]
+    }
+    const files = Object.keys(story.voices).map(Number).filter((d) => d <= run.day && !(isNew && d < story.replaced[person])).flatMap((d) => story.voices[d][person] ?? []).slice(-2)
+    const known = files.flatMap((f) => story.answers[f]).filter((a) => a.kind !== 'always'), now = Object.values(story.answers).flat().filter((a) => w.mail.said.includes(a.id))
+    const earlier = run.sent.filter((s) => s.to === sent.to && s.id !== re && Number(s.id.slice(1)) < Number(re.slice(1))).slice(-8)
+    // Mails the story sent count as said, too.
+    const letters = run.mail.filter((m) => 'text' in m && story.mails[m.text].from === person && !(m.day! < story.replaced[person] && isNew)).slice(-2).map((m) => fill(run, story.mails[(m as { text: string }).text].body))
+    return {
+      key: sent.key, model: p.models[voice], name: story.people[person].name.split(' ')[0], voice, day: run.day, met: earlier.length > 0,
+      mails: [
+        ...earlier.flatMap((s) => { const back = run.mail.find((m) => 're' in m && m.re === s.id); return [{ mine: true, text: s.body }, ...(back && 'body' in back ? [{ mine: false, text: back.body }] : [])] }),
+        { mine: true, text: /^(re:|\(no subject\)$)/i.test(sent.subject) ? sent.body : `${sent.subject}\n\n${sent.body}` },
+      ],
+      examples: [...letters, ...known.map((a) => a.body)],
+      say: now.filter((a) => a.kind !== 'default' && a.kind !== 'always' && !a.signals.length).map((a) => a.body.replace(SIGNATURE, '')),
+      exact: now.filter((a) => a.signals.length > 0).map((a) => a.body.replace(SIGNATURE, '')),
+      last: now.some((a) => a.kind === 'always'),
+      addresses: run.addresses,
+    }
+  }
+
+  /** The model is done. `body` is null if it couldn't, then the scripted mail goes out. A second time does nothing. */
+  function answered(p: Progress, key: string, body: string | null): void {
+    const { run } = p, w = run.waiting.find((w) => w.held !== undefined && run.sent.find((s) => s.id === w.mail.re)?.key === key)
+    if (!w) return
+    run.waiting = run.waiting.filter((x) => x !== w)
+    deliver(run, body ? { ...w.mail, body } : w.mail)
   }
 
   /** The type is drawn once. Two slots never get the same one. */
@@ -597,7 +660,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       clockOutBlocked: canClockOut(run) ? null : stateOf(run).blocked,
       mail: run.mail.map((m) => ({ ...letter(run, employee, m), day: m.day })),
       sent: run.sent.map((s) => ({ id: s.id, to: s.to, subject: s.subject, body: s.body, state: sentState(run, s) })),
-      nextMail: run.waiting.length ? Math.max(0, Math.ceil(Math.min(...run.waiting.map((w) => w.since + patience(w) - clock())) / 1000)) : null,
+      nextMail: run.waiting.length ? Math.max(0, Math.ceil(Math.min(...run.waiting.map((w) => (w.held ?? w.since + patience(w)) - clock())) / 1000)) : null,
+      writing: run.waiting.some((w) => w.held !== undefined && !w.asked && clock() < w.held),
       addresses: run.addresses,
       mailsLeft: MAIL_LIMITS.perDay - sentToday(run).length,
       helper: helper(run),
@@ -607,7 +671,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     }
   }
 
-  return { start, act, signal, view, moments }
+  return { start, act, ask, answered, signal, view, moments }
 }
 export type Engine = ReturnType<typeof createEngine>
 

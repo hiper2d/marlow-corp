@@ -30,6 +30,9 @@ may reach a browser. `node content/check.mjs` checks the files.
   `?word` after the list means only if that is true, `?-word` only if not: a signal, `met` (wrote to them on an earlier day), `day2`,
   `worked` (a set is finished today), `did_set01` (its pictures are done). A later file (`bett-2`) comes first; questions it
   has no words for are answered from the earlier ones. So lines that only make sense on one day need `?day1`.
+- `prompts/` - for the day when a model writes the mails (`server/writer.ts`). `rules.txt` for everybody, one file per person, `-new` for whoever took over the address.
+  The script still decides: the block it finds in `answers/` is what the model has to get across, a block with a signal has to be in the mail word for word, and
+  all blocks up to that day are the examples of the voice. So good blocks stay worth writing. `npm run test:live` lets real models answer.
 - `surveys/` - by set: the questions asked after it, and what others wrote about it. No `from` means nobody signed.
 - `trainings/` - slides, then questions. A wrong answer gets the `hint` and another try.
 

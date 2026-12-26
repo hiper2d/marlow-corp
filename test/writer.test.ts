@@ -1,0 +1,179 @@
+// A fake model writes the mails. The real ones are tried with `npm run test:live`.
+import assert from 'node:assert/strict'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { after, before, test } from 'node:test'
+import type { View } from '../shared/types.ts'
+import { HOLD, prompts, writerFor } from '../server/ai.ts'
+import { createApp } from '../server/app.ts'
+import { createEngine, type Ask, type Progress } from '../server/engine.ts'
+import { agentFor, band } from '../server/models.ts'
+import { FileStore } from '../server/store.ts'
+import { story } from '../server/story.ts'
+import { check, conversation, createWriter, instructions, SPENDING, Unpaid, type Models } from '../server/writer.ts'
+
+let dir: string
+before(async () => { dir = await mkdtemp(join(tmpdir(), 'marlow-')) })
+after(() => rm(dir, { recursive: true }))
+
+const texts = prompts(), BAND = ['one', 'two']
+let n = 0
+const mail = (to: string, body: string, subject = 'Hello') => ({ type: 'sendMail' as const, key: `key-${++n}-xxxxxxxx`, to, subject, body })
+const at = (day: number, clock = () => 0) => {
+  const e = createEngine(story, () => 0, clock, HOLD), p = e.start()
+  Object.assign(p.run, { day, state: story.days[day], mail: [], sets: [] })
+  return { e, p }
+}
+const asked = (day: number, to: string, body: string): Ask => { const { e, p } = at(day); e.act(p, mail(to, body)); return e.ask(p, BAND)! }
+const fake = (text: string | (() => string), cost: number | null = 0.0005): Models & { calls: number } => {
+  const m = { band: BAND, calls: 0, price: () => 0.003, call: async () => { m.calls++; return { text: typeof text === 'string' ? text : text(), cost } } }
+  return m
+}
+const quietly = async <T>(work: () => Promise<T>) => { const log = console.error; console.error = () => {}; try { return await work() } finally { console.error = log } }
+
+test('a mail is handed out once, and the answer comes once', () => {
+  const { e, p } = at(1)
+  e.act(p, mail('kowal.b', 'What are you eating?'))
+  assert.deepEqual([e.view('1', p).writing, e.view('1', p).sent[0].state, p.run.mail.length], [true, 'Opened', 0])
+  const ask = e.ask(p, BAND)!
+  assert.equal(e.ask(p, BAND), null)
+  e.act(p, { type: 'look' })
+  assert.deepEqual([e.view('1', p).writing, p.run.mail.length], [false, 0])
+  e.answered(p, ask.key, 'toast\n\nBett'); e.answered(p, ask.key, 'again')
+  assert.deepEqual([e.view('1', p).mail.map((m) => m.body), p.run.waiting], [['toast\n\nBett'], []])
+})
+
+test('without the model the scripted answer comes: after a while, at the end of the day, or when it failed', () => {
+  let now = 0
+  for (const how of ['time', 'failed', 'gone back']) {
+    const { e, p } = at(1, () => now), plain = createEngine(story, () => 0), q = structuredClone(p), letter = mail('kowal.b', 'Do you have a parrot?')
+    plain.act(q, letter); e.act(p, letter)
+    const ask = e.ask(p, BAND)!
+    if (how === 'time') { now += HOLD; e.act(p, { type: 'look' }); e.answered(p, ask.key, 'too late') }
+    if (how === 'failed') e.answered(p, ask.key, null)
+    if (how === 'gone back') { e.act(p, { type: 'goBack', day: 1 }); const before = p.run.mail.length; e.answered(p, ask.key, 'from another life'); assert.equal(p.run.mail.length, before); continue }
+    assert.deepEqual(e.view('1', p).mail.at(-1)!.body, plain.view('1', q).mail.at(-1)!.body, how)
+    assert.deepEqual(p.run.signals, q.run.signals)
+  }
+})
+
+test('every voice in the story has a prompt, and all mails and prompts are plain', () => {
+  for (const by of Object.values(story.voices)) for (const who of Object.keys(by)) assert.ok(texts[who], who)
+  for (const who of Object.keys(story.replaced)) assert.ok(texts[`${who}-new`], who)
+  for (const [f, t] of Object.entries(texts)) assert.match(t, /^[\x20-\x7e\n]+$/, f)
+})
+
+test('nobody knows more than they should', () => {
+  const day1 = instructions(texts, asked(1, 'kowal.b', 'Hello, who are you?'))
+  assert.match(day1, /Mister/)
+  assert.doesNotMatch(day1, /only a cardigan|lovely, quiet day/)
+  const day4 = instructions(texts, asked(4, 'kowal.b', 'What is the parrot called?'))
+  assert.doesNotMatch(day4, /Mister|should of|its called/, 'the new one has never seen what the old one could say')
+  assert.match(day4, /not her/)
+})
+
+test('a replaced person gets another model, the others keep theirs', () => {
+  const { e, p } = at(1)
+  const model = (to: string) => { e.act(p, mail(to, 'Hello there, how is it going?')); const a = e.ask(p, BAND)!; e.answered(p, a.key, 'x'); return a.model }
+  const old = model('kowal.b')
+  assert.equal(model('kowal.b'), old)
+  Object.assign(p.run, { day: 4 })
+  assert.notEqual(model('kowal.b'), old)
+  p.models!.gordon = 'no longer sold'
+  assert.ok(BAND.includes(model('teague.g')))
+})
+
+test('the passage that moves the story has to be in the mail word for word', () => {
+  const ask = asked(1, 'kowal.b', 'I counted five people at the dinner')
+  assert.equal(ask.exact.length, 1)
+  assert.match(instructions(texts, ask), /word for word/)
+  assert.equal(check('yes well. five\n\nBett', ask), null)
+  assert.ok(check(`hello\n\n${ask.exact[0].replace(/'/g, '\u2019')}\n\nBett`, ask))
+})
+
+test('a mail is tidied, and one that breaks the game is not sent', () => {
+  const ask = asked(1, 'teague.g', 'How is the weather over there?')
+  assert.equal(check('Subject: Re: hi\n\nIt\u2019s fine \u2014 *mostly*.', ask), "It's fine, mostly.\n\nGordon")
+  assert.equal(check('Fine.\n\nGordon Teague\nLabeling', ask), 'Fine.\n\nGordon Teague\nLabeling')
+  for (const bad of ['', '  ', 'As an AI I cannot', 'Write to pike.d@marlow.corp', 'See https://example.com', 'x'.repeat(1300)]) assert.equal(check(bad, ask), null, bad.slice(0, 40))
+})
+
+test('the conversation takes turns and ends with the player', () => {
+  const { e, p } = at(1)
+  for (const [body, back] of [['one', 'first\n\nBett'], ['two', null], ['three', 'x']] as const) { e.act(p, mail('kowal.b', body)); if (body === 'three') break; e.answered(p, e.ask(p, BAND)!.key, back) }
+  const all = conversation(e.ask(p, BAND)!)
+  assert.deepEqual(all.map((m) => m.role), ['user', 'assistant', 'user', 'assistant', 'user'])
+  assert.match(all.at(-1)!.content, /three$/)
+})
+
+test('the money: a player stops at the limit, everybody together too, and failed calls count unless nothing was billed', async () => {
+  const ask = asked(1, 'teague.g', 'How is the weather over there?'), today = () => Date.UTC(2026, 11, 26)
+  const spend = async (models: Models & { calls: number }, players: number, tries: number, store = new FileStore(dir), now = today) => {
+    const w = createWriter(models, store, texts, now)
+    for (let i = 0; i < players; i++) for (let k = 0; k < tries; k++) await w.write(`p${i}`, ask)
+    return models.calls
+  }
+  await quietly(async () => {
+    // A call can cost 0.3 cents and does cost 0.1: the last one starts when 0.3 are still left.
+    assert.equal(await spend(fake('Fine.', 0.001), 1, 60), 18)
+    assert.equal(await spend(fake('Fine.', null), 1, 60), Math.floor(SPENDING.perPlayer / 0.003), 'unknown costs count in full')
+    assert.equal(await spend(fake(() => { throw new Error('timeout') }), 1, 60), 6)
+    assert.equal(await spend(fake(() => { throw new Unpaid('busy') }), 1, 30), 30)
+    const all = await spend(fake('Fine.', 0.003), 100, 6)
+    assert.ok(all * 0.003 <= SPENDING.perDay && all > 300, String(all))
+    const store = new FileStore(dir)
+    await spend(fake('Fine.', 0.003), 1, 10, store)
+    assert.ok(await spend(fake('Fine.', 0.003), 1, 1, store, () => today() + 86400000), 'tomorrow is another day')
+    const free = { ...fake('Fine.'), price: () => 0 }
+    assert.equal(await createWriter(free, new FileStore(dir), texts).write('p', ask), null, 'no price, no call')
+    // At the same time.
+    const many = fake('Fine.', 0.003), w = createWriter(many, new FileStore(dir), texts, today)
+    await Promise.all(Array.from({ length: 30 }, () => w.write('p', ask)))
+    assert.ok(many.calls <= 6)
+  })
+})
+
+test("the library doesn't write the player's mails into a log", () => {
+  const keys = Object.fromEntries(['OPENAI', 'ANTHROPIC', 'GOOGLE', 'MISTRAL', 'DEEPSEEK', 'Z_AI', 'QWEN', 'MINIMAX'].map((k) => [`${k}_API_KEY`, 'x'])), said: unknown[] = []
+  const real = { log: console.log, warn: console.warn, error: console.error, info: console.info }
+  Object.assign(console, Object.fromEntries(Object.keys(real).map((k) => [k, (...a: unknown[]) => said.push(a)])))
+  try {
+    for (const model of band(keys)) {
+      const agent = agentFor(model, 'Bett', 'SECRET', 'x', 100) as unknown as Record<string, (x: unknown) => void>, mails = [{ role: 'user', content: 'SECRET' }]
+      agent.logAsking(mails); agent.logMessages(mails); agent.logger('SECRET')
+    }
+  } finally { Object.assign(console, real) }
+  assert.equal(band(keys).length, 9)
+  assert.deepEqual(said, [])
+})
+
+test('it is off without the switch, and off without a key', async () => {
+  const store = new FileStore(dir)
+  assert.equal(await writerFor({ OPENAI_API_KEY: 'x' }, store), undefined)
+  assert.equal(await writerFor({ MARLOW_AI: 'on' }, store), undefined)
+  assert.deepEqual((await writerFor({ MARLOW_AI: 'on', ANTHROPIC_API_KEY: 'x' }, store))?.band, band({ ANTHROPIC_API_KEY: 'x' }))
+  assert.ok(band({ ANTHROPIC_API_KEY: 'x' }).length > 0)
+})
+
+test('through the portal: the mail is saved, the client asks for the answer, asking twice is harmless', async () => {
+  const store = new FileStore(dir), models = fake('Yes. It rained.'), writer = createWriter(models, store, texts)
+  const app = createApp(createEngine(story, Math.random, Date.now, HOLD), store, { writer })
+  const post = async (path: string, body: unknown, token = '') => (await app.request(`/api/${path}`, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` } })).json()
+  const { token } = await post('login', await post('hire', {})), send = (body: string) => post('me/action', mail('teague.g', body), token) as Promise<View>
+  assert.equal((await (await app.request('/api/health')).json()).ai, true)
+  const before = (await send('How is the weather over there?'))
+  assert.equal(before.writing, true)
+  const [a, b] = await Promise.all([post('me/answer', {}, token), post('me/answer', {}, token)]) as View[], last = Math.max(a.mail.length, b.mail.length)
+  assert.deepEqual([last, models.calls], [before.mail.length + 1, 1])
+  assert.equal((await post('me/action', { type: 'look' }, token) as View).mail.at(-1)!.body, 'Yes. It rained.\n\nGordon')
+  assert.equal((await post('me/answer', {}, token) as View).mail.length, last)
+})
+
+test('saves from the time with a model still work without one', () => {
+  const { e, p } = at(1)
+  e.act(p, mail('teague.g', 'How is the weather over there?')); e.ask(p, BAND)
+  const later = createEngine(story, () => 0, () => HOLD), copy = structuredClone(p) as Progress
+  later.act(copy, { type: 'look' })
+  assert.deepEqual([copy.run.mail.length, copy.run.waiting], [1, []])
+})

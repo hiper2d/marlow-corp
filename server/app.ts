@@ -7,6 +7,7 @@ import { Counter } from './counter.ts'
 import type { Engine } from './engine.ts'
 import { SAVE_VERSION, type Store } from './store.ts'
 import { WORDS } from './words.ts'
+import type { Writer } from './writer.ts'
 
 const MAX_LOGINS = 5
 /** How often something may happen, and in how many seconds. */
@@ -24,6 +25,8 @@ export type Options = {
   origins?: string[]
   /** Tells visitors apart, for the limits. */
   visitor?: (c: Context) => string
+  /** Writes the characters' mails. Without one they are all scripted. */
+  writer?: Writer
 }
 
 /** People type a slip in many ways: capitals, spaces for hyphens. */
@@ -66,7 +69,7 @@ export function parseAction(x: unknown): Action | null {
   }
 }
 
-export function createApp(engine: Engine, store: Store, { origins = [], visitor = () => 'local' }: Options = {}) {
+export function createApp(engine: Engine, store: Store, { origins = [], visitor = () => 'local', writer }: Options = {}) {
   const app = new Hono<{ Variables: { employee: string } }>()
   const requests = new Counter()
   const tooMany = async (what: keyof typeof LIMITS, who: string) => await store.count(`${what}:${who}`, LIMITS[what][1]) > LIMITS[what][0]
@@ -93,7 +96,7 @@ export function createApp(engine: Engine, store: Store, { origins = [], visitor 
     return c.json({ error: 'The portal is having a problem. Please try again.' }, 500)
   })
 
-  app.get('/api/health', (c) => c.json({ ok: true, database: true }))
+  app.get('/api/health', (c) => c.json({ ok: true, database: true, ai: !!writer }))
 
   /** The starting slip. The portal makes up the login so nobody types a real password. */
   app.post('/api/hire', async (c) => {
@@ -137,6 +140,19 @@ export function createApp(engine: Engine, store: Store, { origins = [], visitor 
     if (!action) return c.json({ error: 'The portal did not understand that.' }, 400)
     return c.json(await store.update(c.get('employee'), (save) => {
       engine.act(save.progress, action)
+      return engine.view(save.employee, save.progress)
+    }))
+  })
+
+  /**
+   * The player's mail is already saved, so nothing is lost if this breaks off: after a while the scripted answer comes by itself.
+   * The model is asked outside of store.update, because updates wait for each other and may run twice.
+   */
+  app.post('/api/me/answer', async (c) => {
+    const employee = c.get('employee'), ask = writer && await store.update(employee, (save) => engine.ask(save.progress, writer.band))
+    const text = ask ? await writer!.write(employee, ask) : null
+    return c.json(await store.update(employee, (save) => {
+      if (ask) engine.answered(save.progress, ask.key, text)
       return engine.view(save.employee, save.progress)
     }))
   })

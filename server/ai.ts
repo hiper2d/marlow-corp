@@ -1,0 +1,17 @@
+// Is there a model? Off unless MARLOW_AI is "on" and there is a key for at least one model of the band.
+import { readFileSync, readdirSync } from 'node:fs'
+import type { Store } from './store.ts'
+import { createWriter, type Writer } from './writer.ts'
+
+/** How long the scripted answer waits for the model. */
+export const HOLD = 45_000
+
+const root = new URL('../content/prompts/', import.meta.url)
+export const prompts = (): Record<string, string> =>
+  Object.fromEntries(readdirSync(root).filter((f) => f.endsWith('.txt')).map((f) => [f.replace('.txt', ''), readFileSync(new URL(f, root), 'utf8').trim()]))
+
+export async function writerFor(env: NodeJS.ProcessEnv, store: Store): Promise<Writer | undefined> {
+  if (env.MARLOW_AI !== 'on') return undefined
+  const { realModels } = await import('./models.ts'), models = realModels(env)
+  return models.band.length ? createWriter(models, store, prompts()) : undefined
+}

@@ -7,8 +7,8 @@ const TRIES = 12
 // The save is only written if it is still the one we read: two servers may work on it at once.
 const SWAP = `if redis.call('GET', KEYS[1]) ~= ARGV[1] then return 0 end
 redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[3]) return 1`
-const COUNT = `local n = redis.call('INCR', KEYS[1])
-if n == 1 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end return n`
+const COUNT = `local n = redis.call('INCRBY', KEYS[1], ARGV[2])
+if n == tonumber(ARGV[2]) then redis.call('EXPIRE', KEYS[1], ARGV[1]) end return n`
 
 /** Upstash Redis over its REST API. */
 export class RedisStore implements Store {
@@ -65,8 +65,8 @@ export class RedisStore implements Store {
     throw new Error('the save kept changing')
   }
 
-  async count(key: string, seconds: number): Promise<number> {
-    return Number(await this.run('EVAL', COUNT, 1, `marlow:count:${key}`, seconds))
+  async count(key: string, seconds: number, by = 1): Promise<number> {
+    return Number(await this.run('EVAL', COUNT, 1, `marlow:count:${key}`, seconds, by))
   }
 }
 
