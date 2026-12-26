@@ -94,6 +94,17 @@ Reason: he played to the end of day 3 and was fired there without having underst
      Blank rooms show letters, one per press: the player's own last word from "Finish the sentence" (a fallback if it is long, rude or missing).
    - Later, level 4: one person on the floor, the player. He comes one room closer with each press and switches off the light. No scare, no chase. This replaces "one person is always
      next to the room you opened last" from the notebook.
+2c. **Replies take a while** (Alex, 2026-12-25: nobody should answer at once, except an autoreply. He asked for ideas; this is my proposal, he may still change it). After the night porter.
+   - A reply is due after some finished tasks (a picture, a floor, a call), or after a real minute or two, whichever comes first. The time is only there so that nobody gets stuck when
+     the work is done. It never moves the day. Pace per person and day, as data beside `voices`: Bett 1 task, Ruta 1, Wendy 3, Gordon 5. Bounces and autoreplies at once.
+   - Clocking out brings in whatever is still on its way: "A mail has just come in", read it or leave. So nothing is pending in a morning, and the old Bett can't answer on day 4.
+   - The answer is chosen and its signals are raised when the player sends. Only the delivery waits, so the story never depends on timing (day 2's ticket, Ruta on day 3).
+     `wrote()` and `said` have to look at waiting mails as well. A model can be called at the same moment: the wait hides how slow it is.
+   - Sent mail shows a state: Delivered, Opened, Answered. New mail is announced where the player is, not only in the inbox. Later the assistant says it.
+   - The client asks again when something is due. The server never acts by itself; it needs a clock passed in, like `random`, for the tests. `SAVE_VERSION` 4 with a step in `parseSave`.
+   - Read all answers for lines that only work if the reply is immediate.
+   - What it is for: **whoever answers at once isn't a person.** Helpdesk always does. From day 4 on Bett does. Nobody says so. Later a mail to somebody who is gone says "Opened",
+     and near the end a reply arrives before the mail was sent.
 3. **Main menu and the outside pages.** Continue, start new, About, Rules, Policies, Profile. Plain and honest, out of character. "Exit" in the portal
    leads there and keeps the day as it is. Profile without accounts: this employee number, forget it on this device. Policies: a draft that
    says what is really saved; Alex has to read it before it counts.

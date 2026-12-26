@@ -6,7 +6,7 @@ Days 2 and 4 draw either Lights out or Who is speaking. People
 who answer: Gordon, Wendy, Bett, Helpdesk (from day 2), Ruta (day 3). From day 4 on Bett is replaced. Firing can now really happen, after
 day 3 at the earliest.
 
-First: **phase 4b in `PLAN.md`**: task 1, 2, then **2b, the night porter** (Alex's newest wish, moved up), then 3 and on. New from him as well: 6b, every game a bit different. Alex played to the end of day 3 and was fired; what he asked for comes before day 5. Look in `chat/new/` for his
+First: **phase 4b in `PLAN.md`**: task 1, 2, then **2b, the night porter** (Alex's newest wish, moved up), then **2c, replies that take a while** (his newest; I proposed how, read `chat/new/` for his reaction), then 3 and on. New from him as well: 6b, every game a bit different. Alex played to the end of day 3 and was fired; what he asked for comes before day 5. Look in `chat/new/` for his
 answers: the shape of the assistant, Redis or Firebase. After tasks 1 to 4, a stranger plays all four days. Subagents can't open screenshots in `$TMPDIR` with Read: let them
 save into `shots/` instead.
 
