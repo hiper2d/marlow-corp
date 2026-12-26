@@ -136,12 +136,19 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .who .down { background: var(--title); color: #fff; text-shadow: none; }
 .left { align-self: center; }
 .pair { max-width: 900px; }
+.lost { max-width: 720px; }
+.lost h3 { margin: 18px 0 6px; font-size: 16px; }
+/* A label on a string. */
+.tag { margin: 14px 0; padding: 20px 20px 20px 56px; border: 1px solid #000; font-size: 19px; line-height: 1.4; background: radial-gradient(circle at 28px 50%, var(--face) 8px, #000 8.5px, #000 9.5px, transparent 10px) #f4ecd0; clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%); }
+.boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.boxes button { min-height: 52px; }
+.book { margin: 0; padding: 8px 14px 8px 32px; line-height: 1.5; }
 .messages { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .messages button { min-height: 160px; padding: 16px; background: #fff; text-align: left; white-space: pre-wrap; }
 .messages .picked:disabled { box-shadow: var(--in); color: #000; text-shadow: none; }
 .lights { max-width: 640px; }
-.lights .head, .sentence .head, .pair .head, .call .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.lights .head h2, .sentence .head h2, .pair .head h2, .call .head h2 { margin: 0; }
+.lost .head, .lights .head, .sentence .head, .pair .head, .call .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.lost .head h2, .lights .head h2, .sentence .head h2, .pair .head h2, .call .head h2 { margin: 0; }
 .intro { white-space: pre-wrap; }
 .floor { position: relative; display: grid; gap: 3px; padding: 5px; background: #404040; }
 .room { display: grid; place-items: center; min-height: 0; min-width: 0; aspect-ratio: 1; padding: 0; font-size: 20px; font-weight: bold; touch-action: manipulation; }

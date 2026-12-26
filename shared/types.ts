@@ -45,6 +45,8 @@ export type SentenceTask = { type: 'sentence'; id: string; intro: string; start:
 export type PersonTask = { type: 'person'; id: string; intro: string; options: { id: string; text: string }[] }
 /** A telephone call. The first two lines are given: speaker 1, speaker 2. */
 export type CallTask = { type: 'speaking'; id: string; intro: string; title: string; lines: string[] }
+/** Something was found. The book is the same for the whole set. */
+export type LostTask = { type: 'lost'; id: string; intro: string; item: string; book: string[]; boxes: { id: string; text: string }[] }
 export type Opened = { id: string; start: string; ending: string; guess: string; same: boolean; said: string }
 
 /** One set of today's work. The player picks the order. */
@@ -56,13 +58,15 @@ export type Work = {
   total: number
   /** Nothing is left to do here, the survey included. */
   finished: boolean
-  task: PictureTask | LightsTask | SentenceTask | PersonTask | CallTask | null
+  task: PictureTask | LightsTask | SentenceTask | PersonTask | CallTask | LostTask | null
   /** Asked once, when everything is labeled. */
   survey: Question[] | null
   /** Shown after the survey. */
   feedback: Comment[] | null
   /** The last label was not the one that was wanted. This is what it says now, or, if it is `stuck`, still. */
   corrected: { text: string; stuck: boolean } | null
+  /** Why the last found thing should have gone somewhere else. */
+  why: string | null
   /** The last floor the player finished. */
   lastFloor: Floor | null
   /** The last sentence the player finished, with the guess. */
@@ -133,6 +137,8 @@ export type Action =
   /** One option per question, in order. `work` is the set's number today. */
   | { type: 'survey'; work: number; answers: string[] }
   | { type: 'choose'; pair: string; option: string }
+  /** Put a found thing into a box. */
+  | { type: 'sort'; item: string; box: string }
   /** One speaker per line. */
   | { type: 'mark'; call: string; marks: (1 | 2)[] }
   | { type: 'finish'; sentence: string; ending: string }

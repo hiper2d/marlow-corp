@@ -3,7 +3,7 @@ import { DOMAIN, MAIL_LIMITS, type Action, type Floor, type Mail, type Opened, t
 import { count, darkRooms, dropNumber, isBusy, isDone, moveSomebody, safeRoom, type FloorMap } from '../shared/floor.ts'
 import { choose, join, SIGNATURE } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
-import type { Content, CallText, FloorText, LightsSet, PairText, SentenceText, SetTask, TaskSet, TaskType } from './content.ts'
+import type { Content, CallText, FloorText, LightsSet, LostText, PairText, SentenceText, SetTask, TaskSet, TaskType } from './content.ts'
 
 export type Condition =
   | { read: string } // a mail from content/mails, by file name
@@ -184,13 +184,14 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   const setOf = (run: Run, id: string): TaskSet => {
     const set = story.sets[id]
     return set.type === 'sentence' ? { ...set, tasks: drawTasks(set, run.seed).map((t) => ({ ...t, guess: own(run, t.guess) })) }
-      : set.type === 'person' ? { ...set, tasks: drawTasks(set, run.seed).map((t) => ({ ...t, options: ownAll(run, t.options) })) } : set.type === 'speaking' ? { ...set, tasks: drawTasks(set, run.seed) } : set
+      : set.type === 'person' ? { ...set, tasks: drawTasks(set, run.seed).map((t) => ({ ...t, options: ownAll(run, t.options) })) } : set.type === 'lost' ? { ...set, tasks: drawTasks(set, run.seed) } : set.type === 'speaking' ? { ...set, tasks: drawTasks(set, run.seed) } : set
   }
   /** How many pictures or floors of a set are done. */
   function doneIn(run: Run, set: TaskSet): number {
     if (set.type === 'picture') return run.picks.filter((p) => p.set === set.id).length
     if (set.type === 'sentence') return set.tasks.filter((t) => Object.hasOwn(run.endings, t.id)).length
     if (set.type === 'person') return set.tasks.filter((t) => Object.hasOwn(run.choices, t.id)).length
+    if (set.type === 'lost') return set.tasks.filter((t) => Object.hasOwn(run.choices, t.id)).length
     if (set.type === 'speaking') return set.tasks.filter((t) => Object.hasOwn(run.calls, t.id)).length
     return set.tasks.filter((f) => floorDone(run, f)).length
   }
@@ -231,6 +232,10 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const pick = run.picks.filter((p) => p.set === set.id).at(-1), task = set.tasks.find((t) => t.picture === pick?.picture)
     return !pick || !task || task.right.includes(pick.description) ? null
       : task.stays?.includes(pick.description) ? { text: texts(run, task)[pick.description], stuck: true } : { text: texts(run, task)[task.right[0]], stuck: false }
+  }
+  function why(run: Run, set: TaskSet): string | null {
+    const last = set.type === 'lost' ? set.tasks[doneIn(run, set) - 1] : undefined
+    return last && !last.right.includes(run.choices[last.id]) ? last.why : null
   }
   function picked(run: Run, picture: string): string {
     const pick = run.picks.find((p) => p.picture === picture), set = pick && story.sets[pick.set]
@@ -391,7 +396,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   const canClockOut = (run: Run) => stateOf(run).clockOut.some((c) => holds(run, c))
 
   /** The next thing to do in each of today's sets. */
-  type Current = { type: 'picture'; set: string; task: SetTask } | { type: 'lights'; set: string; task: FloorText } | { type: 'sentence'; set: string; task: SentenceText } | { type: 'person'; set: string; task: PairText } | { type: 'speaking'; set: string; task: CallText }
+  type Current = { type: 'lost'; set: string; task: LostText } | { type: 'picture'; set: string; task: SetTask } | { type: 'lights'; set: string; task: FloorText } | { type: 'sentence'; set: string; task: SentenceText } | { type: 'person'; set: string; task: PairText } | { type: 'speaking'; set: string; task: CallText }
   function currentTasks(run: Run): Current[] {
     if (run.training) return []
     return run.sets.flatMap((id): Current[] => {
@@ -399,6 +404,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       if (set.type === 'picture') { const task = set.tasks.find((t) => !run.picks.some((p) => p.set === id && p.picture === t.picture)); return task ? [{ type: set.type, set: id, task }] : [] }
       if (set.type === 'sentence') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
       if (set.type === 'person') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
+      if (set.type === 'lost') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
       if (set.type === 'speaking') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
       const task = set.tasks.find((f) => !floorDone(run, f))
       return task ? [{ type: set.type, set: id, task }] : []
@@ -502,6 +508,13 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       if (current?.type !== 'speaking' || a.marks.length !== current.task.lines.length) return
       run.calls[a.call] = a.marks
       const right = current.task.lines.every(([who], i) => who === 0 || who === a.marks[i])
+      if (right) run.closeness++
+      score(run, right ? story.rules.right : story.rules.wrong)
+    } else if (a.type === 'sort') {
+      const current = currentTasks(run).find((t) => t.type === 'lost' && t.task.id === a.item), set = current && story.sets[current.set]
+      if (current?.type !== 'lost' || set?.type !== 'lost' || !Object.hasOwn(set.boxes, a.box)) return
+      run.choices[a.item] = a.box
+      const right = current.task.right.includes(a.box)
       if (right) run.closeness++
       score(run, right ? story.rules.right : story.rules.wrong)
     } else if (a.type === 'choose') {
@@ -626,13 +639,14 @@ export function createEngine(story: Story, random: () => number = Math.random, c
         } : now?.type === 'lights' && set.type === 'lights' ? { type: 'lights', intro: set.intro, floor: floor(run, set, now.task) }
           : now?.type === 'sentence' && set.type === 'sentence' ? { type: 'sentence', id: now.task.id, intro: set.intro, start: now.task.start }
           : now?.type === 'person' && set.type === 'person' ? { type: 'person', id: now.task.id, intro: set.intro, options: shuffled(employee + now.task.id, Object.entries(now.task.options)).map(([id, text]) => ({ id, text })) }
+          : now?.type === 'lost' && set.type === 'lost' ? { type: 'lost', id: now.task.id, intro: set.intro, item: now.task.item, book: set.book, boxes: Object.entries(set.boxes).map(([id, text]) => ({ id, text })) }
           : now?.type === 'speaking' && set.type === 'speaking' ? { type: 'speaking', id: now.task.id, intro: set.intro, title: now.task.title, lines: now.task.lines.map(([, text]) => text) } : null,
         survey: asked ? survey.questions.map(({ id, text, options }) => ({ id, text, options: Object.entries(options).map(([id, text]) => ({ id, text })) })) : null,
         feedback: survey && !asked ? survey.feedback.map(({ from, text }) => {
           const person = from ? story.people[from] : null
           return { from: person?.name ?? null, address: person?.address ?? null, text }
         }) : null,
-        corrected: corrected(run, set),
+        corrected: corrected(run, set), why: why(run, set),
         lastFloor,
         opened: ended.at(-1) ?? null, surprises: ended.filter((e) => !e.same).length,
       }
@@ -693,7 +707,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
 }
 export type Engine = ReturnType<typeof createEngine>
 
-const TITLES: Record<TaskType, string> = { picture: 'Pictures', lights: 'Lights out', sentence: 'Finish the sentence', person: 'Sounds like a person', speaking: 'Who is speaking?' }
+const TITLES: Record<TaskType, string> = { picture: 'Pictures', lights: 'Lights out', sentence: 'Finish the sentence', person: 'Sounds like a person', lost: 'Lost property', speaking: 'Who is speaking?' }
 
 /** One of the floors written for this place, maybe mirrored. */
 export function layout(f: FloorText, seed: number): FloorMap {

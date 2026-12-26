@@ -318,7 +318,7 @@ test('a new game is another shift, and going back to a morning is the same one',
   assert.equal(p.run.seed, p.mornings[0].seed)
   const f = Object.values(story.sets).flatMap((s) => s.type === 'lights' ? s.tasks : [])[2]
   assert.deepEqual(layout(f, 0), f.map)
-  for (const set of Object.values(story.sets)) if (set.type === 'sentence' || set.type === 'person' || set.type === 'speaking') {
+  for (const set of Object.values(story.sets)) if (set.type === 'sentence' || set.type === 'person' || set.type === 'speaking' || set.type === 'lost') {
     const ids = (seed: number) => drawTasks<{ id: string; pinned?: true }>(set, seed).map((t) => t.id), pinned = set.tasks.flatMap((t, i) => t.pinned ? [i] : []), met = new Set<string>()
     if (set.id !== 'speaking01') assert.ok(pinned.includes(set.tasks.length - 1), 'the last one is what the set is for')
     assert.equal(new Set([...set.tasks, ...set.more ?? []].map((t) => t.id)).size, set.tasks.length + (set.more?.length ?? 0))
@@ -760,4 +760,27 @@ test('day 5: the envelope holds what the player said on day 3', () => {
   assert.doesNotMatch(JSON.stringify(work(1).task), /nobody/)
   end('r08', 'Nobody')
   assert.deepEqual([work(1).opened?.same, work(1).opened?.guess, work(1).opened?.said], [true, 'nobody', 'It is still free.'])
+})
+
+test('lost property: a mistake is explained, food is never given back, and nothing about the answer is sent before', () => {
+  const e = createEngine(story, () => 0)
+  for (const id of ['lost01', 'lost02']) {
+    const set = story.sets[id], p = e.start()
+    assert.ok(set.type === 'lost')
+    const start = () => Object.assign(p.run, { seed: 0, sets: [id], training: null, choices: {}, quality: 50 }), work = () => e.view('1', p).work[0]
+    start()
+    for (const secret of ['"right"', ...set.tasks.map((t) => t.why), set.tasks[1].item]) assert.ok(!JSON.stringify(work()).includes(secret), secret)
+    assert.equal(work().why, null)
+    for (const t of set.tasks) {
+      const wrong = Object.keys(set.boxes).find((b) => !t.right.includes(b))!
+      e.act(p, { type: 'sort', item: t.id, box: 'nowhere' })
+      e.act(p, { type: 'sort', item: t.id, box: wrong }); e.act(p, { type: 'sort', item: t.id, box: t.right[0] })
+      assert.equal(work().why, t.why)
+    }
+    assert.deepEqual([work().finished, p.run.quality], [true, 10])
+    start()
+    for (const t of set.tasks) { e.act(p, { type: 'sort', item: t.id, box: t.right[0] }); assert.equal(work().why, null) }
+    assert.equal(p.run.quality, 66)
+    assert.equal(new Set([...set.tasks, ...set.more ?? []].map((t) => t.item)).size, set.tasks.length + (set.more?.length ?? 0))
+  }
 })

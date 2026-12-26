@@ -1,0 +1,115 @@
+{
+  "id": "lost02",
+  "type": "lost",
+  "level": 2,
+  "intro": "More things were found. There is a fourth box today, for things that their owner no longer needs. You will find out from the book who that is. Otherwise it's as before: give it back, keep it, or throw it away if it's food.",
+  "book": [
+    "Gray glove, the left one. I'm still looking.",
+    "House keys on a wooden fish. I'm standing in front of my house.",
+    "White umbrella. Never mind, it has stopped.",
+    "Yellow cardigan, one blue button. No, thank you, I don't need it anymore.",
+    "A mug that says BEST DAD. M. drank from it. He no longer needs it.",
+    "A small red radio. I need it back by tonight, please. It doesn't matter if it works."
+  ],
+  "boxes": {
+    "back": "Give it back",
+    "keep": "Keep it",
+    "away": "Throw it away",
+    "over": "The owner no longer needs it"
+  },
+  "tasks": [
+    {
+      "id": "m01",
+      "item": "House keys on a wooden fish. They are very cold.",
+      "right": [
+        "back"
+      ],
+      "why": "Somebody is standing in front of their house."
+    },
+    {
+      "id": "m02",
+      "item": "A white umbrella, still wet.",
+      "right": [
+        "over"
+      ],
+      "why": "It has stopped. The book says never mind."
+    },
+    {
+      "id": "m03",
+      "item": "A gray glove, the left one. It was on a fence post.",
+      "right": [
+        "back"
+      ],
+      "why": "Somebody is still looking for it."
+    },
+    {
+      "id": "m04",
+      "item": "A bowl of soup with a lid on it. There is a name on the lid, and it's yours.",
+      "right": [
+        "away"
+      ],
+      "why": "Food is always thrown away."
+    },
+    {
+      "id": "m05",
+      "item": "A mug that says BEST DAD. Somebody has washed it.",
+      "right": [
+        "over"
+      ],
+      "why": "The book says that he no longer needs it."
+    },
+    {
+      "id": "m06",
+      "item": "A small red radio. It was found switched on.",
+      "right": [
+        "back"
+      ],
+      "why": "Somebody needs it back by tonight.",
+      "pinned": true
+    },
+    {
+      "id": "m07",
+      "item": "An employee card. The photo is of you, a little older.",
+      "right": [
+        "keep"
+      ],
+      "why": "Nobody has asked for it yet.",
+      "pinned": true
+    },
+    {
+      "id": "m08",
+      "item": "A yellow cardigan. The middle button is blue. It is still warm.",
+      "right": [
+        "over"
+      ],
+      "why": "The book says that she doesn't need it anymore. She wrote that herself.",
+      "pinned": true
+    }
+  ],
+  "more": [
+    {
+      "id": "m09",
+      "item": "House keys on a wooden duck.",
+      "right": [
+        "keep"
+      ],
+      "why": "The ones in the book are on a fish."
+    },
+    {
+      "id": "m10",
+      "item": "A wedding cake for two, one piece missing.",
+      "right": [
+        "away"
+      ],
+      "why": "Food is always thrown away."
+    },
+    {
+      "id": "m11",
+      "item": "A paper bag. Somebody has written \"open later\" on it.",
+      "right": [
+        "keep"
+      ],
+      "why": "Nobody has asked for it. It isn't later yet."
+    }
+  ]
+}

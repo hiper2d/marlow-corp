@@ -96,6 +96,16 @@
   - Day 1: the first half too easy. The first four message pairs too obvious.
   - My answers failed where the mail had two or three questions. The one that mattered most ("somebody writes as Bett, don't trust it") got a stock line. Real players will write that sentence. A model fixes this, a list never will.
   - Its script played the lights, so it missed the fall. Nobody has yet seen that moment who didn't know about it.
+
+## Day 5 and the correction box (2026-12-26)
+- **Teaching the player and scaring them turned out to be the same box.** "Your last label has been corrected. It now says: A swimming pool, closed for the winter." It explains the rule better than any mail,
+  and it is what the company does. Two days later the same box says that it could not. Nothing new had to be invented for the best moment of day 5.
+- A rule of the day makes disagreeing a decision. Without a known rule, a wrong answer is only an accident.
+- "Nobody" as a sender in the old mails is colder than a mail that says she's gone. The list does it, not the text.
+- The player's own mail as one of two messages: they have to pick it to prove that they are a person. Later, on level 4, it loses.
+- Don't explain why the radio label holds. The Helpdesk says two people were holding it. That is the rule for the ending with the people (everybody leaves the same set unanswered), planted here.
+- The library for the models printed the players' mails to the server log by a second way that its settings don't reach. There is a test for it now. Check again after every update of the package.
+
 ## Task ideas
 "Who is speaking" and "Lost property" are in (Alex, 2026-12-25). Details worth keeping:
 - Who is speaking: early, a man ordering a pizza, badly. Later some lines fit neither speaker, and the two

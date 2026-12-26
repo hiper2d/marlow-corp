@@ -1,0 +1,128 @@
+{
+  "id": "lost01",
+  "type": "lost",
+  "level": 1,
+  "intro": "These things were found in the building. The book says what people have asked for. If somebody is asking for exactly this, give it back. If nobody is, keep it. Food is always thrown away, whoever asks.",
+  "book": [
+    "Umbrella, black, with a wooden handle. Third floor, I think.",
+    "Reading glasses, one lens scratched. I can't read this note, so please call.",
+    "One gray glove, the left one. I have the right one here.",
+    "Thermos, blue, with a dent. The dent is from my husband.",
+    "My lunch. Yellow box. It has my name on it TWICE.",
+    "A small key on a red string. Please don't try it in anything."
+  ],
+  "boxes": {
+    "back": "Give it back",
+    "keep": "Keep it",
+    "away": "Throw it away"
+  },
+  "tasks": [
+    {
+      "id": "l01",
+      "item": "A blue thermos with a dent.",
+      "right": [
+        "back"
+      ],
+      "why": "Somebody asked for a blue thermos with a dent."
+    },
+    {
+      "id": "l02",
+      "item": "A black umbrella with a plastic handle.",
+      "right": [
+        "keep"
+      ],
+      "why": "The one in the book has a wooden handle. This one is plastic."
+    },
+    {
+      "id": "l03",
+      "item": "A yellow box with a sandwich in it. The lid says NEIL. The side says NEIL, too.",
+      "right": [
+        "away"
+      ],
+      "why": "It's in the book, but food is always thrown away."
+    },
+    {
+      "id": "l04",
+      "item": "A gray glove, for the right hand.",
+      "right": [
+        "keep"
+      ],
+      "why": "The one in the book is the left one."
+    },
+    {
+      "id": "l05",
+      "item": "A small key on a red string.",
+      "right": [
+        "back"
+      ],
+      "why": "Somebody asked for a small key on a red string."
+    },
+    {
+      "id": "l06",
+      "item": "Reading glasses. Both lenses are perfect.",
+      "right": [
+        "keep"
+      ],
+      "why": "The glasses in the book have a scratch."
+    },
+    {
+      "id": "l07",
+      "item": "Half a birthday cake. Nobody had lit the candles.",
+      "right": [
+        "away"
+      ],
+      "why": "Food is always thrown away."
+    },
+    {
+      "id": "l08",
+      "item": "A black umbrella with a wooden handle. It was open when it was found, on the third floor.",
+      "right": [
+        "back"
+      ],
+      "why": "Somebody asked for a black umbrella with a wooden handle.",
+      "pinned": true
+    }
+  ],
+  "more": [
+    {
+      "id": "l09",
+      "item": "A single roller skate.",
+      "right": [
+        "keep"
+      ],
+      "why": "Nobody has asked for it."
+    },
+    {
+      "id": "l10",
+      "item": "An apple with one bite out of it.",
+      "right": [
+        "away"
+      ],
+      "why": "Food is always thrown away."
+    },
+    {
+      "id": "l11",
+      "item": "A stapler. A note on it says: NOT YOURS.",
+      "right": [
+        "keep"
+      ],
+      "why": "Nobody has asked for it."
+    },
+    {
+      "id": "l12",
+      "item": "A green thermos with a dent.",
+      "right": [
+        "keep"
+      ],
+      "why": "The one in the book is blue."
+    },
+    {
+      "id": "l13",
+      "item": "A jar of pickles, never opened.",
+      "right": [
+        "away"
+      ],
+      "why": "Food is always thrown away."
+    }
+  ]
+}

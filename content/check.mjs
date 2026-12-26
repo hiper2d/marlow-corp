@@ -36,6 +36,11 @@ for (const f of readdirSync(new URL('sets/', import.meta.url)).sort()) {
     }
     continue
   }
+  if (set.type === 'lost') {
+    for (const s of [set.intro, ...set.book, ...Object.values(set.boxes)]) if (/[^\x20-\x7e]/.test(s)) bad(f, `use plain ASCII: ${s}`)
+    for (const t of [...set.tasks, ...set.more ?? []]) if (!t.item || !t.why || /[^\x20-\x7e]/.test(t.item + t.why) || !t.right?.length || t.right.some((b) => !set.boxes[b])) bad(`${f} ${t.id}`, 'needs an item, why, and right boxes that exist')
+    continue
+  }
   if (set.type === 'person') {
     for (const t of [...set.tasks, ...set.more ?? []]) if (Object.keys(t.options).join('') !== 'ab' || !t.options[t.right] || /[^\x20-\x7e]/.test(t.options.a + t.options.b)) bad(`${f} ${t.id}`, 'needs a and b in plain ASCII, and which one is right')
     continue

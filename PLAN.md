@@ -103,35 +103,37 @@ Reason: he played to the end of day 3 and was fired there without having underst
    - Pictures: story pictures are pinned (set 1: p01, p04, p07, p08, p09). Go through mails, answers, surveys and `from` before calling any other one free. The rest is drawn from a pile.
    - Sentences and pairs: done, `more` in the set is the pile, `pinned` ones always come (the chair, Bett's pair, Terry for p34, the glove for p35). Calls too: the pizza man always comes.
    - Then filling the piles is the work for whenever something is blocked. A test plays many draws and looks for a story line about something that wasn't drawn.
-6c. **Day 3 again, first thing next** (Alex and the third stranger both lost it there). A player who is wrong must be able to learn why: a remark, Bett or Gordon says how the pictures want to be answered now, before the score is gone.
-   Also: something harder or odder in the first half of day 1, and less obvious pairs at the start of day 4.
-7. **A real model behind `answer()`,** with the counter and the limit, switched off. Tested with a fake.
-   - Afterwards: measure how long the models take, and ask Alex about the delay again (2c).
-   - **Models: a cheap band, like in Werewolf** (Alex, 2026-12-25). Each character gets a random model from the band when a game starts. The draw is
-     saved beside `draw`, so going back to a morning keeps it. If a model leaves the band, draw again quietly.
-   - Mine: when somebody is replaced, they get another model from the band. The voice changes for real.
-   - The counter uses each model's own price. Every model in the band has to pass the same saved histories, or it stays out.
-   - **The band: at most 0.3 cents per turn** (Alex, 2026-12-25). By the table in ai-agents 0.53.0, for 3,000 tokens in and 600 out: mistral-nano, mistral-flash, claude-haiku, gpt-mini,
-     qwen-flash, glm-flash, deepseek-flash, minimax, gemini-lite (0.05 to 0.18 cents). deepseek-pro is just over. Work it out from the price table, don't copy prices. Qwen is tagged slow.
-   - Limit: 2 cents per player and day, 1 dollar per day in all. He wrote "costs are fine"; I told him I take that as a yes. A model without a key isn't in the draw.
-   - Still waits for keys. Build it switched off.
+6c. **Day 3 again.** Done 2026-12-26. Every picture set from day 3 on has a rule of the day. Gordon says it, the assistant repeats it after the first mistake, and the portal shows what a
+   wrong label was changed to (`corrects`). Day 3: the plain one. Day 4: nobody has to worry. Harder first pictures on day 1 and first pairs on day 4, too.
+7. **A real model, switched off.** Done 2026-12-26. `server/writer.ts` (the only door: counts the money, checks the mail), `server/models.ts` (the package), `server/ai.ts` (the switch), `content/prompts/`.
+   - The script still decides what happens. Its block is what the model has to get across; a block with a signal has to be in the mail word for word. So no signals from the model, simpler than planned.
+   - The player's mail is saved at once, then the client asks for the answer (`api/me/answer`). If anything fails, the scripted answer comes, after 45 seconds at the latest.
+   - Limits: 2 cents per player and day, 1 dollar per day in all, UTC days. The most a call can cost is taken off first. The band is worked out from the price table.
+   - Each voice draws a model, kept outside the day like the draw. Whoever replaces somebody gets another one.
+   - **To switch it on (Alex):** `MARLOW_AI=on` and at least one key (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `MISTRAL_API_KEY`, ...). The Policies page changes by itself.
+   - Before that: he or Simona runs `npm run test:live` and we read what the models write. **No real model has ever answered yet.** Models that fall out of character leave the band.
+   - Then ask him about the delay again (2c), with measured times.
 
-## Phase 5: day 5, somebody is gone
+## Phase 5: day 5, somebody is gone. Built 2026-12-26
 
-Reason: after "replaced" comes "gone", and the first trace of a way to stop it. Plan it after a stranger has played day 4. Known so far:
-- Martin's address answers. A player who guesses it (his surname has to be findable: Gordon's list, or a header) gets a very polite mail.
-- Pictures level 3 (they know the player's mails), finish the sentence level 2 (a guess taken from the player's own mails), person level 2.
-- Colm writes first and is curious. The no-sharing mail. Perpetua if somebody asks the right thing.
-- **A sign that disagreeing protects something.** The second stranger's main question. Something the player refused to say should still be there.
-- The inbox is a long flat list by day 3: put a mail and its answers together, or start each day with a line.
-- Day 1 sagged between pictures 3 and 7. The dinner is now fourth (2026-12-25). Ask the next stranger if that helped.
+Reason: two strangers wanted a sign that disagreeing does something.
 
-**Waits for Alex: characters on a real model.** `answer()` in `server/engine.ts` is the only door: a model goes
-behind it, the scripted block stays as the backup. Through `@hiper2d/ai-agents`: system prompt, history, command,
-reply plus signals. The player's mail is saved first, the call is repeatable by id and stays outside `store.update`.
-One function counts the cost and stops at a limit per player and per day. Model band and limit: 4b, task 7.
+1. **One label that can't be corrected.** Done. Ruta sleeps with the radio on. Whoever says that the radio in the picture plays loses five points, the portal says "could not be corrected", and she writes in
+   the evening. Whoever says it's quiet gets the points. Her address bounces, her old mails are from "Nobody", and Wendy has never heard of her. `gone` and `picked` in the story, `stays` in the set.
+2. **The player's own words** in pictures, sentences and pairs (level 3 and 2). Done. `{end:}`, `{mails}`, `{mine}`.
+3. **Colm** writes first and wants names. Done. `toldColm` (gave him Ruta) and `shutColm` (told him nothing) are saved and do nothing yet.
+4. Voices of day 5 for all six. Done, checked with about five likely mails each.
+5. **A stranger plays day 5.** Open. Ask: did they connect the radio with Ruta before or after?
 
-Saved histories are tests; `test:live` runs the same files on real models (Alex or Simona).
+## Phase 6: day 6, one innocent thing. Next, plan before building
+
+Reason: after day 5 the player knows that a label can hold somebody. Now it has to cost something, and there has to be a first way out.
+- **What Colm did.** `toldColm`: Ruta kept by the radio is now asked about by name. `shutColm`: he asks Bett's address instead, and it tells him everything. He should lose somebody himself.
+- **Drawn B arrives at level 1.** The pool has three types since 2026-12-26: Lost property, levels 1 and 2, is built. Level 3: the things are the player's. One of them is a radio, if Ruta is gone.
+- **The unsigned remark** on day 5 is the real Bett. On day 6 there is a second one with something to do: where the remarks are kept. First piece of the machine (the help article about a portal that doesn't load).
+- Martin's address answers. His surname has to be findable: on the bottom of a mug, from Gordon.
+- Drawn A at level 3: the other porter (4b, 2b).
+- Rule of the day: not from Gordon this time. Let the player work it out from the corrections, they know how by now.
 
 ## Rules that keep later doors open
 

@@ -32,7 +32,10 @@ export type PersonSet = { id: string; type: 'person'; level: number; intro: stri
 /** Lines with their speaker. 0 is a line that belongs to neither: any answer is accepted, and saved. */
 export type CallText = { id: string; title: string; lines: [0 | 1 | 2, string][]; pinned?: true }
 export type CallSet = { id: string; type: 'speaking'; level: number; intro: string; tasks: CallText[]; more?: CallText[] }
-export type TaskSet = PictureSet | LightsSet | SentenceSet | PersonSet | CallSet
+/** Found things. `book` is what people have asked for, `boxes` where a thing can go. `why` is said after a mistake. */
+export type LostText = { id: string; item: string; right: string[]; why: string; pinned?: true }
+export type LostSet = { id: string; type: 'lost'; level: number; intro: string; book: string[]; boxes: Record<string, string>; tasks: LostText[]; more?: LostText[] }
+export type TaskSet = LostSet | PictureSet | LightsSet | SentenceSet | PersonSet | CallSet
 export type TaskType = TaskSet['type']
 export type Survey = {
   questions: { id: string; text: string; options: Record<string, string> }[]
