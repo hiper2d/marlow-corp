@@ -84,10 +84,10 @@ Reason: he played to the end of day 3 and was fired there without having underst
    Finish the sentence says on every page that you score when the guess is wrong.
 1. **Training in the menu.** Done 2026-12-25. Finished courses can be read again. Which ones are finished comes from the story (`train` in the morning states).
 2. **Volume.** Done 2026-12-25, through Web Audio because iPhones ignore an audio element's volume. Never heard on a real iPhone.
-2b. **The night porter gets company** (Alex, 2026-12-25). Levels 1 and 2 done the same day: people answer (`startled` in the set), and on day 4 a 1 falls (`falls`, `dropNumber` in `shared/floor.ts`),
+2b. **The night porter gets company** (Alex, 2026-12-25). Levels 1 to 3 done: people answer (`startled` in the set), and on day 4 a 1 falls (`falls`, `dropNumber` in `shared/floor.ts`),
    the person it counted is gone, and it lies in the basement. The move is on the floor before. Still open:
-   - Later, level 3: the other porter, visible, walks through dark rooms towards the last room pressed, one per press. Numbers count him. The solver has to know him.
-     Blank rooms show letters, one per press: the player's own last word from "Finish the sentence" (a fallback if it is long, rude or missing).
+   - Level 3, built 2026-12-26, for day 7: the other porter walks through dark rooms towards the last room pressed, one per press. Numbers count him. He never stops on a number that the player needs (`stepPorter`).
+     Blank rooms show the player's own last word from "Finish the sentence", one letter per press (STAY if it is too long or missing).
    - Later, level 4: one person on the floor, the player. He comes one room closer with each press and switches off the light. No scare, no chase. This replaces "one person is always
      next to the room you opened last" from the notebook.
 2c. **Replies take a while: built, then switched off** (Alex, 2026-12-25: a real model brings its own delay, decide after task 7). `pace` in the story is empty, `SLOW_MAIL` beside it has the numbers
@@ -125,26 +125,41 @@ Reason: two strangers wanted a sign that disagreeing does something.
 4. Voices of day 5 for all six. Done, checked with about five likely mails each.
 5. **A stranger plays day 5.** Done 2026-12-26, see `NOTEBOOK.md`. Since then the five points for a held label are never won back (`best` in the engine).
 
-## Phase 6: day 6, Gordon doesn't write. Next
+## Phase 6: day 6, Gordon doesn't write. Built 2026-12-26
 
 Reason: after day 5 the player knows that a label can hold somebody. Now the rule isn't handed to them anymore, holding somebody costs something, and there is a first trace of a way out.
 
-1. **The morning.** For the first time there is no mail from Gordon. The Helpdesk has "written it for him, so that he can rest": his mail from day 1, with one sentence changed. Gordon himself answers if asked, short,
-   and doesn't know that he has already written today. Nobody says the rule of the day.
-2. **Pictures, level 3, `set06`.** The rule has to be found through the correction box: every line that is wanted has the player in it ("You took this one."). Eight pictures, two of them returning.
-   - **Two labels can't be corrected this time, but only one of them holds.** A stair with Colm's notes on it (unread or read), and Ruta's flat or, if she is gone, her empty stairs (fourteen steps, somebody on
-     them or not). Whoever holds the first one with a true line finds the second one corrected as usual. The portal says so in its calm voice: "Only one at a time, please."
-   - Notes unread: Colm's report never arrives, he gets no answer from upstairs, and he writes his first mail without a question in it. Notes read: he is promoted, and his address answers like Martin's.
-   - Ruta held on day 5 and not on day 6: she's gone after all. Ruta gone on day 5: whoever puts somebody on the stairs gets one mail from "Nobody".
-3. **What Colm knew.** `toldColm`: Wendy thanks the player for the name. `shutColm`: he has asked Bett, and she has told him everything the player ever wrote to the real one.
-4. **The old help article.** In Training there is suddenly a finished course that nobody gave out, "When the portal does not load", from before the portal. Slides only: a black screen, a word to type, a machine called
-   `bureau`, which is the second host in the bounce headers. No comment from anybody. The assistant doesn't see it ("There's nothing new in Training! I checked."). First piece of the machine. Works on phones.
-5. **The second unsigned remark.** It wrote on day 5 that the portal wouldn't let them change a label. Now: "if the page goes white dont ring them. its in with the trainings, right at the bottom. mind the date". It types like the real Bett.
-6. **Drawn B, level 1.** The pool has three types (Lost property since 2026-12-26). A plain, pleasant task between two bad things. Slot B must also work for the test that plays every draw.
-7. Voices of day 6, lines for the assistant, the goodbye, a survey. Then likely mails, then a stranger.
+1. **The morning.** Done. The Helpdesk has written Gordon's mail from day 1 again, with one word more: "the one that fits you". That word is the rule of the day. Gordon doesn't know that he has written.
+2. **Set 6.** Done. The wanted line is the only one with the player in it. **Two labels can hold somebody, and only the first one does** (`single` in the set, `held` and `loose` in the story): Colm's note on the
+   stairs, then Ruta's radio. The Helpdesk says in the morning that there is room for one. `instead` has other words for the radio if Ruta was already gone.
+   - Colm held: his first mail without a question, and he has seen the lines through the names. He says he could get people to tell him things "the other way round": that is the ending with the people.
+   - Colm not held: promoted. `colm-new` answers from his address (`replacedWhen`).
+   - Ruta held on day 5 and not today: "there are fifteen", from Nobody. Gone since day 5, and held today: a mail from Nobody about a radio. It doesn't bring her back.
+3. **What Colm knew.** Done (`thankname`, `colmasked`).
+4. **The old help article.** Done (`noportal`, the effect `course`). The word is "open". The machine is called bureau. Dated 1911. The Helpdesk can't find it.
+5. **The second unsigned remark.** Done.
+6. **Drawn B, level 1.** Done.
+7. **Voices, assistant, survey, goodbye.** Done, about eight likely mails each.
+8. **A stranger plays day 6.** See `NOTEBOOK.md`.
 
-Later, from the same ideas: drawn A at level 3 with the other porter (4b, 2b). Lost property level 3, where the things are the player's. The drawer in the player's desk, which Martin mentions on day 5 (`martin-5`,
-his whole name comes from Gordon). "Finish the sentence" level 3 has to mind nonsense: "a whale" beats every guess, and that would win the fight at the end too cheaply.
+## Phase 7: day 7, Quiet. Next
+
+Reason: the old help article makes a promise, and somebody has to be able to keep it. And holding somebody should be something you do again every day, not a thing that you have done.
+
+Ready, and not reachable yet (2026-12-26): level 3 of everything but the pictures. `lights03` (the other porter, and letters that spell the player's own last word), `speaking03` (the third speaker), `lost03` (things from the
+player's own flat), `sentence03` (whoever repeats an ending is guessed), `person03` (the last pair asks not to be picked: `choices.y08` is saved, "b" means that they know where she is).
+
+1. **The morning.** No mail at all. The first quiet inbox. The assistant: "No mail! It's so quiet. You could write to somebody." Whoever was held yesterday writes at noon, after the first finished task.
+2. **Pictures, level 3, `set07`.** From "you" to "we": the wanted line is the one that says "we". Places from the player's own mails (`{mine}`), the dinner from the outside. One label can hold again: Gordon's kettle, or
+   whoever was held on day 6. So a player who kept somebody has to choose again, and whoever kept nobody can keep Gordon.
+3. **Sentences or pairs,** and drawn A at level 3. Two of three are enough.
+4. **The portal doesn't load.** Once, after the set: a white page with one line on it. Not a bug, so the page has to look deliberate, and a reload brings the portal back. Whoever types "open" gets the black
+   screen. On a phone there's a field and a button. For now it can do three things: list the letters, by name; show how many; close. The player is on the list, with one letter that they haven't written.
+   - The test: a player who never read the article must get through the day without noticing that there was a door.
+5. **Records.** The article is "checked by P. Lund" in its last line from today on. Perpetua answers exact questions exactly, and says nothing to all others. She has been there since the date on the page and nobody has told her.
+6. Voices of day 7. Bett keeps a feather in her pocket since day 6. Don't explain it. It is the first thing the new one wants for herself.
+
+Later, from the same ideas: the drawer in the player's desk (Martin, day 5; it is open in a picture on day 6). Lights out level 4 (4b, 2b).
 
 ## Rules that keep later doors open
 

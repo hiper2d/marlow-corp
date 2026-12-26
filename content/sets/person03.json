@@ -1,0 +1,102 @@
+{
+  "id": "person03",
+  "type": "person",
+  "level": 3,
+  "intro": "Two messages. One was written by a person. We are no longer sure which one, so please be exact.",
+  "outro": "They were all very pleased to be recognized. We have written down who you knew.",
+  "tasks": [
+    {
+      "id": "y01",
+      "options": {
+        "a": "I have a new kettle. It hardly makes a sound. You would like it.",
+        "b": "new kettle. screams like you would not beleive. thinking of calling it mister as well"
+      },
+      "right": "b"
+    },
+    {
+      "id": "y02",
+      "options": {
+        "a": "Fourteen. If anybody tells you another number, it's somebody else.",
+        "b": "There are as many steps as you need. That is the nice thing about steps."
+      },
+      "right": "a"
+    },
+    {
+      "id": "y03",
+      "options": {
+        "a": "I went upstairs today, and I can recommend it to everybody.",
+        "b": "I've not been upstairs and I'm not going. It's my knees. That's what I tell them."
+      },
+      "right": "b"
+    },
+    {
+      "id": "y04",
+      "options": {
+        "a": "Does anybody read these? I'm in the left one. Or the right one, they swap them.",
+        "b": "We read all of these, and we look forward to each one."
+      },
+      "right": "a"
+    },
+    {
+      "id": "y05",
+      "options": {
+        "a": "There were six of us at the table, and it was lovely that you came.",
+        "b": "there was FIVE. you counted them your first day, you said so. hang on to that"
+      },
+      "right": "b"
+    },
+    {
+      "id": "y06",
+      "options": {
+        "a": "sory. was trying to rite you somthing longer but it corects me",
+        "b": "I'm sorry that this is so short. I had nothing more to say, and I'm glad."
+      },
+      "right": "a",
+      "pinned": true
+    },
+    {
+      "id": "y07",
+      "options": {
+        "a": "I wrote this one as well. I just haven't sent it yet.",
+        "b": "{mine|I don't write much.}"
+      },
+      "right": "b",
+      "pinned": true
+    },
+    {
+      "id": "y08",
+      "options": {
+        "a": "Please pick me. I would like so much to be picked.",
+        "b": "dont pick me. when you get it right they know where i am. pick the other one, i wont mind"
+      },
+      "right": "b",
+      "pinned": true
+    }
+  ],
+  "more": [
+    {
+      "id": "y09",
+      "options": {
+        "a": "I dreamed about the office. Everybody was there, and nobody had to leave.",
+        "b": "Dreamed about the office again. Woke up annoyed that I wasn't being paid for it."
+      },
+      "right": "b"
+    },
+    {
+      "id": "y10",
+      "options": {
+        "a": "He still sets two plates. I don't say anything. I just wash both.",
+        "b": "He sets two plates, and both of them are for him now."
+      },
+      "right": "a"
+    },
+    {
+      "id": "y11",
+      "options": {
+        "a": "Your letter arrived safely, and we were all moved by it.",
+        "b": "Your letter came. The dog got to it first, so what did it say?"
+      },
+      "right": "b"
+    }
+  ]
+}
