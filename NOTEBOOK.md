@@ -79,6 +79,10 @@
   hit the guess ("morning", "cup"). The rule stood on the first page only. **A rule that turns the usual one around has to stand on every page.**
 - He took the wrong answers on day 3 that sound like the game talking. A player who looks for the story picks those, and pays for it. That is the squeeze, but on day 3 it is too early to pay that much.
 - Mail replies make little sense to him. Two of his seven mails got an answer to another question. Real model soon.
+- Lights out felt like guessing to him. I replayed the newest save, probably his: at every press there was a room that had to be empty, 5 people startled
+  over three floors anyway. **Solvable isn't enough, the player has to believe it.** Level 1 now promises "You never have to guess", and startling costs 1, not 3.
+  That promise is worth breaking: level 2 leaves it out, and on level 4 it comes back and isn't true.
+- Same model for everybody would make all voices cousins. A random band helps, and a replaced person on another model is the replacement done for real.
 ## Task ideas
 "Who is speaking" and "Lost property" are in (Alex, 2026-12-25). Details worth keeping:
 - Who is speaking: early, a man ordering a pizza, badly. Later some lines fit neither speaker, and the two

@@ -22,7 +22,8 @@ nothing notices file changes, so a running server is always stale.
 Adding a day: mails, a survey, `answers/<who>-<day>.txt`, a set, states and a goodbye in `server/story.ts`. Then write ten likely mails to each person
 and read the answers before anything else. `content/README.md` has the formats.
 
-Waiting for Alex, nothing blocks: Vercel and the database (I recommended Redis); model and limit (I proposed Claude 5.5 Haiku or GPT-6 Luna, 2 cents per player and day, 1 dollar per day in all).
+Waiting for Alex, nothing blocks: Vercel and the database (I recommended Redis); which models are in the cheap band (he wants a random one per character and game, see 4b task 7)
+and the limit (I proposed 2 cents per player and day, 1 dollar per day in all; no answer on that yet).
 Settled 2026-12-25 evening: free part ends after day 4, my clip art for all pictures.
 
 Alex likes the style and all task ideas and has no time to review: keep going without him. I started the small games with Lights out, as announced.

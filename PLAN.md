@@ -93,9 +93,16 @@ Reason: he played to the end of day 3 and was fired there without having underst
    - Phone: a small face on the edge of the bottom menu, one bubble above it, a tap closes it. Never over a button. It can be sent away.
    - Days 1 and 2 only help. Day 3: it knows one thing it shouldn't. Day 4: it asks where Bett's typos went, or doesn't notice at all. Decide by writing both.
    - It also explains what Alex asked: how addresses get into the list.
+   - In Lights out it can point at a room that must be empty (`solve` in `shared/floor.ts` knows one). Honest on levels 1 and 2, free or 1 point. From level 3 on its tips
+     aren't always right. Reason: Alex (2026-12-25) thought he had to guess. He didn't, but the game never showed him the way to know.
 5. **Go through day 3's pictures** as somebody who wants to do it right. Two of eight want the odd line, the rest the plain one: is there a way to know?
 6. **More music:** two tracks more from `tools/music_box.py`, for the morning and for the evening after the work is done.
-7. **A real model behind `answer()`,** with the counter and the limit, switched off. Tested with a fake. Waits for his yes on model and limit, and for keys.
+7. **A real model behind `answer()`,** with the counter and the limit, switched off. Tested with a fake.
+   - **Models: a cheap band, like in Werewolf** (Alex, 2026-12-25). Each character gets a random model from the band when a game starts. The draw is
+     saved beside `draw`, so going back to a morning keeps it. If a model leaves the band, draw again quietly.
+   - Mine: when somebody is replaced, they get another model from the band. The voice changes for real.
+   - The counter uses each model's own price. Every model in the band has to pass the same saved histories, or it stays out.
+   - Waits for: which models are in the band (asked), a yes on the limit, keys. Build it with the band as a list in one place.
 
 ## Phase 5: day 5, somebody is gone
 

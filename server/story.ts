@@ -91,6 +91,6 @@ export const story: Story = {
   replaced: { bett: 4 },
   // A perfect employee who writes a few mails a day gets to 140 in the second week.
   // Ten wrong answers in a row cost half the score, and one good set wins most of it back.
-  rules: { right: 2, wrong: -5, mail: 1, startled: -3, noticeBelow: 70, goodDay: 0.7, promotedAt: 140 },
+  rules: { right: 2, wrong: -5, mail: 1, startled: -1, noticeBelow: 70, goodDay: 0.7, promotedAt: 140 },
   pool: ['lights', 'speaking'],
 }
