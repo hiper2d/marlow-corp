@@ -132,7 +132,7 @@ export type View = {
   /** Somebody is about to write an answer. The client asks for it at api/me/answer. */
   writing: boolean
   /** The assistant. `shape` is the description the player gave of one picture. */
-  helper: { shape: string | null; line: { id: string; text: string } | null }
+  helper: { shape: string | null; line: { id: string; text: string; /** Is said even if the player wants it quiet. */ important: boolean } | null }
   /** Today's sets. None can be worked on while there is a training. */
   work: Work[]
   /** The portal hasn't loaded. White until the player has typed the right word, then what the machine behind it says. */

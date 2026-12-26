@@ -272,13 +272,23 @@ test('mail is answered at once, and an answer that was on its way in an older sa
   assert.deepEqual([p.run.waiting, e.view('1', p).sent.map((s) => s.state), e.view('1', p).nextMail], [[], ['Answered', 'Answered'], null])
 })
 
+test('the assistant: an important line comes before small talk, and is over once it was read', () => {
+  const e = createEngine(story), p = e.start(), line = () => e.view('1', p).helper.line
+  assert.deepEqual([line()?.id, line()?.important], ['hello', false])
+  p.run.notices = 1
+  assert.deepEqual([line()?.id, line()?.important], ['notice', true])
+  e.act(p, { type: 'heard', line: 'notice' })
+  assert.deepEqual([line()?.id, line()?.important], ['hello', false])
+  for (const day of [4, 5, 6, 7, 8, 9]) assert.ok(story.helper.lines.some((l) => l.day === day && l.important), `day ${day} has nothing important`)
+})
+
 test('the assistant: looks like the player said, says a line until it is read, and never knows a moment that does not exist', () => {
   const p = engine.start(), helper = () => engine.view('1', p).helper
-  assert.deepEqual(helper(), { shape: null, line: { id: 'l1', text: 'Hi.' } })
+  assert.deepEqual(helper(), { shape: null, line: { id: 'l1', text: 'Hi.', important: false } })
   engine.act(p, { type: 'heard', line: 'nonsense' }); engine.act(p, { type: 'heard', line: 'l1' }); engine.act(p, { type: 'heard', line: 'l1' })
   assert.deepEqual([helper().line, p.run.heard], [null, ['l1']])
   engine.act(p, { type: 'pick', picture: 'onep0', description: 'a' })
-  assert.deepEqual(helper(), { shape: 'a', line: { id: 'l2', text: 'Me.' } })
+  assert.deepEqual(helper(), { shape: 'a', line: { id: 'l2', text: 'Me.', important: false } })
   engine.act(p, { type: 'pick', picture: 'onep1', description: 'b' })
   assert.ok(p.run.heard.includes('l2'), 'a line is over once the player has gone on working')
   const e = createEngine(story), real = e.start()

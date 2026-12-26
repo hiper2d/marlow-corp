@@ -50,7 +50,7 @@ export type TrainingText = {
   questions: { text: string; options: Record<string, string>; right: string; hint: string }[]
 }
 /** What the assistant says. The first line that fits and wasn't read yet; `when` is a moment from engine.ts. `shapedBy` is the picture that decides what it looks like. */
-export type HelperText = { shapedBy: string; lines: { id: string; day?: number; when: string; text: string }[] }
+export type HelperText = { shapedBy: string; lines: { id: string; day?: number; when: string; text: string; /** Also said to a player who has told it to be quiet. */ important?: true }[] }
 export type Content = {
   helper: HelperText
   people: Record<string, Person>

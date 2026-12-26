@@ -35,7 +35,8 @@ export async function open(url, width = 1280, height = 900) {
     },
     type: (text) => cmd('Input.insertText', { text }),
     async shot(file) { const r = await cmd('Page.captureScreenshot', { format: 'png' }); writeFileSync(file, Buffer.from(r.data, 'base64')) },
-    async close() { await cmd('Page.close').catch(() => {}); ws.close() },
+    /** The tab can be gone before it has answered. */
+    async close() { await Promise.race([cmd('Page.close').catch(() => {}), wait(1000)]); ws.close() },
   }
   await cmd('Page.enable'); await cmd('Runtime.enable')
   await cmd('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false })

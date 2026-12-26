@@ -15,6 +15,7 @@ may reach a browser. `node content/check.mjs` checks the files.
   count him. `letters`: blank rooms spell the last word the player ended a sentence with.
   `closing`: only the player is on this floor. With every press the farthest ring of rooms goes dark, and the other porter comes one room closer. One line for each press.
 - `helper.json` - the assistant. The first line that fits `day` and `when` (see `moments` in `server/engine.ts`) and wasn't read yet.
+  `important`: comes before the others, and is said even to a player who has pressed "Be quiet". That lasts until the next workday. Use it for warnings and for the strange moments, more often the later the day.
 - `sets/sentence01.json` - "Finish the sentence": the `guess` is opened after the player has typed an ending. `differs` must fit
   any ending.
 - A picture that comes back has `from` (the first picture) and `echo`, keyed by a wrong pick from the first time: its text

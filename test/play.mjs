@@ -281,7 +281,10 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('only mine'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(2) a'); await has('looking at the button now'); await p.shot(D+n+'-cardigan.png')
   await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 3'); await p.shot(D+n+'-day3-end.png'); say('day 3 done')
   // Day 4: somebody writes very nicely. The drawn task may stay open.
-  await p.click('.center .primary'); await has('Inbox (2)'); await p.click('.list li:first-child a'); await has('It is only a cardigan'); await p.shot(D+n+'-morning4.png'); await p.click('nav a:nth-child(1)'); await has('Day 3'); await p.shot(D+n+'-inbox4.png'); await p.click('.list li:first-child a'); await p.click('a[href^="#write/"]'); await field('textarea','What is your parrot called?'); await p.click('.write .primary'); await has('Sent mail')
+  // The assistant is told to be quiet, speaks up all the same when it matters, and is back the next morning.
+  const still='!document.querySelector(".bubble")&&document.querySelector(".helper.away")'
+  await p.click('.center .primary'); await has('Inbox (2)'); await until('!document.querySelector(".bubble")'); await p.click('.face'); await until(still)
+  await p.click('.list li:first-child a'); await has('It is only a cardigan'); await has('so easy to read now'); await p.shot(D+n+'-speaks-up.png'); await p.click(`.bubble button:${size==='desk'?'last':'first'}-child`); await until(still); await p.shot(D+n+'-morning4.png'); await p.click('nav a:nth-child(1)'); await has('Day 3'); await p.shot(D+n+'-inbox4.png'); await p.click('.list li:first-child a'); await p.click('a[href^="#write/"]'); await field('textarea','What is your parrot called?'); await p.click('.write .primary'); await has('Sent mail')
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('It has a lovely name!'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(3) a'); await has('I had six out of eight')
   await p.click('nav a:nth-child(2)'); await p.click('.work li:nth-child(2) a')
   for (let i=1;i<=8;i++) { await has(`Pair ${i} of 8`); if(i===8) await p.shot(D+n+'-pair8.png'); await p.click(`.messages button[data-id=${'ababbabb'[i-1]}]`) }
@@ -305,7 +308,7 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   await p.click('.list li:first-child a'); await has('Please tell me that'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(2) a'); await has('Your probation is over')
   await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 4'); await p.shot(D+n+'-day4-end.png'); say('day 4 done')
   // Day 5: on the desktop somebody says that the radio plays, on the phone that it is off.
-  await p.click('.center .primary'); await has('Inbox (3)'); for (const [k,t] of [[1,'not for the music'],[2,'birthday list'],[3,'want it quiet today']]) { await p.click('nav a:nth-child(1)'); await p.click(`.list li:nth-child(${k}) a`); await has(t) }
+  await p.click('.center .primary'); await has('Inbox (3)'); await has('I counted twice'); for (const [k,t] of [[1,'not for the music'],[2,'birthday list'],[3,'want it quiet today']]) { await p.click('nav a:nth-child(1)'); await p.click(`.list li:nth-child(${k}) a`); await has(t) }
   await p.click('nav a:nth-child(2)'); await p.click('.work li:nth-child(3) a')
   for (let i=1;i<=8;i++) { await has(`Pair ${i} of 8`); if(i===8) { await has('What is your parrot called?'); await p.shot(D+n+'-day5-pair.png') } await p.click(`.messages button[data-id=${'abbaabba'[i-1]}]`) }
   await has("Today's work"); await p.click('.work li:nth-child(1) a')

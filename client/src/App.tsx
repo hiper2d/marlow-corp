@@ -197,7 +197,7 @@ function Portal({ view, error, act }: PageProps) {
             : sent ? <SentPage mail={sent} /> : page === 'sent' ? <Sent mail={view.sent} />
               : open ? <MailPage key={open.id} mail={open} act={act} /> : <Inbox mail={view.mail} />}
       </main>
-      <Helper helper={view.helper} act={act} />
+      <Helper helper={view.helper} day={view.day} act={act} />
       <footer className="panel">
         <span className="well">Employee {view.employee}</span>
         <span className="well">Quality {view.quality}%</span>

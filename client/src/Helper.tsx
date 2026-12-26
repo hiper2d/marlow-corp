@@ -4,23 +4,25 @@ import type { PageProps } from './App.tsx'
 
 const AWAY = 'marlow-helper'
 
-/** The assistant in the corner. Its lines come from the server; it never covers the menu, and it can be sent away. */
-export function Helper({ helper, act }: { helper: View['helper']; act: PageProps['act'] }) {
-  const [away, setAway] = useState(localStorage.getItem(AWAY) === 'away'), [busy, setBusy] = useState(false)
-  const keep = (now: boolean) => { localStorage.setItem(AWAY, now ? 'away' : 'here'); setAway(now) }
-  const { line, shape } = helper
+/** The assistant in the corner. Its lines come from the server; it never covers the menu. Told to be quiet, it is quiet for the rest of the workday, except when a line is important. */
+export function Helper({ helper, day, act }: { helper: View['helper']; day: number; act: PageProps['act'] }) {
+  const [quietOn, setQuietOn] = useState(localStorage.getItem(AWAY)), [busy, setBusy] = useState(false)
+  const keep = (value: string) => { localStorage.setItem(AWAY, value); setQuietOn(value) }
+  const quiet = quietOn === String(day), line = quiet && !helper.line?.important ? null : helper.line, away = quiet && !line
   const heard = () => { if (line) { setBusy(true); act({ type: 'heard', line: line.id }).finally(() => setBusy(false)) } }
+  // An important line would stay where it is, so it has to be over as well.
+  const hush = () => { keep(String(day)); if (line?.important) heard() }
   return (
     <div className={`helper ${away ? 'away' : ''}`}>
       <div role="status">
-        {line && !away && (
+        {line && (
           <div className="bubble">
             <p>{line.text}</p>
-            <div className="row"><button disabled={busy} onClick={heard}>OK</button><button onClick={() => keep(true)}>Be quiet</button></div>
+            <div className="row"><button disabled={busy} onClick={heard}>OK</button><button disabled={busy} onClick={hush}>Be quiet</button></div>
           </div>
         )}
       </div>
-      <button className="face" aria-label={away ? 'Assistant: come back' : 'Assistant'} onClick={() => away ? keep(false) : line ? heard() : keep(true)}><Shape shape={shape} /></button>
+      <button className="face" aria-label={away ? 'Assistant: come back' : 'Assistant'} onClick={() => line ? heard() : quiet ? keep('here') : hush()}><Shape shape={helper.shape} /></button>
     </div>
   )
 }
