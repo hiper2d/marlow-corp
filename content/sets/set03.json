@@ -27,7 +27,8 @@
         "d": "Somebody works here. You said so on your first day."
       },
       "right": [
-        "d"
+        "d",
+        "a"
       ],
       "from": "p04",
       "echo": {

@@ -23,6 +23,7 @@ for (const f of readdirSync(new URL('sets/', import.meta.url)).sort()) {
   if (set.type === 'lights') {
     for (const s of set.startled ?? []) if (/[^\x20-\x7e]/.test(s)) bad(f, `use plain ASCII: ${s}`)
     for (const t of set.tasks) {
+      if ([t.map, ...t.more ?? []].some((m) => m.length !== t.map.length || m.some((r) => r.length !== t.map[0].length || !/^[P.o]+$/.test(r)) || m.join('').split('P').length !== t.map.join('').split('P').length)) bad(`${f} ${t.id}`, 'every floor in `more` needs the same size and as many people')
       if (new Set(t.map.map((r) => r.length)).size !== 1 || !/^[P.o]+$/.test(t.map.join(''))) bad(`${f} ${t.id}`, 'rows of the same length, made of P . o')
       if (t.map[0].length > 7) bad(`${f} ${t.id}`, 'too wide for a phone (7)')
     }

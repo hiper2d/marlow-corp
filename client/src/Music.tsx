@@ -1,9 +1,13 @@
-import { useEffect, useState } from 'react'
-import box from './music/box.mp3'
+import { useEffect, useRef, useState } from 'react'
+import day from './music/box.mp3'
+import evening from './music/evening.mp3'
+import morning from './music/morning.mp3'
+
+const TUNES = { morning, day, evening }
+export type Mood = keyof typeof TUNES
 
 const KEY = 'marlow-music', LOUDEST = 10, USUAL = 6
 const player = new Audio()
-player.loop = true
 player.preload = 'none'
 
 /** 0 is off. Before there was a volume, the browser remembered "on" or "off". */
@@ -30,10 +34,12 @@ function wire() {
 }
 
 /** The music box plays during the workday: while this button is on the screen. */
-export function Music() {
+export function Music({ mood }: { mood: Mood }) {
   const [volume, setLevel] = useState(saved)
   const [open, setOpen] = useState(false)
-  const on = volume > 0
+  const on = volume > 0, next = useRef(mood)
+  // A tune is never cut off. It winds down, and the next one is what fits then.
+  useEffect(() => { next.current = mood }, [mood])
 
   useEffect(() => {
     if (!on) return
@@ -42,15 +48,17 @@ export function Music() {
       if (document.hidden || saved() === 0) return
       wire()
       if (!player.paused) return
-      if (!player.src) player.src = box
+      if (!player.src || player.ended) player.src = TUNES[next.current]
       player.play().catch(() => {})
     }
     const look = () => { if (document.hidden) player.pause(); else play() }
     play()
     addEventListener('click', play)
+    player.addEventListener('ended', play)
     document.addEventListener('visibilitychange', look)
     return () => {
       removeEventListener('click', play)
+      player.removeEventListener('ended', play)
       document.removeEventListener('visibilitychange', look)
       player.pause()
     }

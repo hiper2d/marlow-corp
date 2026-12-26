@@ -32,8 +32,8 @@ export function parseSave(text: string): Save | null {
     save.progress.draw = {}
     save.version = 3
   }
-  if (save.version === 3) { // before answers took a while, and before the assistant
-    for (const run of [save.progress.run, ...save.progress.mornings]) Object.assign(run, { waiting: [], steps: 0, heard: [] })
+  if (save.version === 3) { // before answers took a while, before the assistant, and before games were different
+    for (const run of [save.progress.run, ...save.progress.mornings]) Object.assign(run, { waiting: [], steps: 0, heard: [], seed: 0 })
     save.version = 4
   }
   return save.version === SAVE_VERSION ? save : null

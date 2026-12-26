@@ -165,7 +165,7 @@ test('a save from before the mails still loads', () => {
   const engine = createEngine(fixture()), progress = engine.start()
   const old = JSON.parse(JSON.stringify({ version: 1, employee: '123456', password: 'teacup42', tokens: [], progress }))
   delete old.progress.draw
-  for (const run of [old.progress.run, ...old.progress.mornings]) { run.set = 'one'; delete run.sets; delete run.floors; delete run.endings; delete run.choices; delete run.calls; delete run.sent; delete run.surveys; delete run.training; delete run.waiting; delete run.steps; delete run.heard }
+  for (const run of [old.progress.run, ...old.progress.mornings]) { run.set = 'one'; delete run.sets; delete run.floors; delete run.endings; delete run.choices; delete run.calls; delete run.sent; delete run.surveys; delete run.training; delete run.waiting; delete run.steps; delete run.heard; delete run.seed }
   const save = parseSave(JSON.stringify(old))!
   assert.equal(save.version, SAVE_VERSION)
   engine.act(save.progress, mail as Parameters<typeof engine.act>[1])
@@ -180,9 +180,10 @@ test('a save from before several sets a day still loads, with what was said and 
   const old = JSON.parse(JSON.stringify({ version: 2, employee: '123456', password: 'x', tokens: [], progress }))
   delete old.progress.draw
   for (const run of [old.progress.run, ...old.progress.mornings]) {
-    run.set = run.sets[0]; delete run.sets; delete run.floors; delete run.endings; delete run.choices; delete run.calls; delete run.waiting; delete run.steps; delete run.heard
+    run.set = run.sets[0]; delete run.sets; delete run.floors; delete run.endings; delete run.choices; delete run.calls; delete run.waiting; delete run.steps; delete run.heard; delete run.seed
     for (const m of run.mail) if (m.said) { m.file = 'boss1'; m.said = m.said.map((id: string) => id.replace('boss1:', '')) }
   }
-  progress.run.steps = 0 // nobody counted before
+  progress.run.steps = 0 // nobody counted before, and every game was the same
+  for (const run of [progress.run, ...progress.mornings]) run.seed = 0
   assert.deepEqual(parseSave(JSON.stringify(old))!.progress, progress)
 })

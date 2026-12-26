@@ -1,0 +1,25 @@
+{
+  "about": "When the work is done. Slow, with gaps in it. Rendered by tools/music_box.py --tune evening.",
+  "beat": 0.8,
+  "slowFrom": 11,
+  "slowTo": 2,
+  "transpose": -3,
+  "bars": [
+    ["A5@0 C6@2", "A4 E5 C5"],
+    ["B5@0", "E4 B4 E5"],
+    ["C6@0 E6@2", "A4 E5 C5"],
+    ["D6@0", "D4 A4 F5"],
+    ["F6@0 E6@1 D6@2", "D4 A4 F5"],
+    ["C6@0 A5@2", "F4 C5 F5"],
+    ["B5@0", "E4 B4 D5"],
+    ["", "E4 B4"],
+    ["A5@0 C6@2", "A4 E5 C5"],
+    ["B5@0 G5@2", "E4 B4 E5"],
+    ["A5@0", "F4 C5 E5"],
+    ["F5@0 A5@1 D6@2", "D4 A4 F5"],
+    ["C6@0", "A4 E5 C5"],
+    ["B5@0 A5@2", "E4 B4 D5"],
+    ["B5@0", "E4 B4"],
+    ["", "A4"]
+  ]
+}

@@ -84,6 +84,8 @@ export type Pick = { day: number; set: string; picture: string; description: str
 
 /** Everything that happened to one player so far. A checkpoint is a copy of this. */
 export type Run = {
+  /** Drawn when somebody is hired, so that a new game looks different. 0 is the game as it is written. */
+  seed: number
   day: number
   state: string
   clockedOut: boolean
@@ -135,7 +137,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if (!state) throw new Error(`no state ${run.state}`)
     return state
   }
-  const floorOf = (run: Run, { id, map }: FloorText) => {
+  const floorOf = (run: Run, f: FloorText) => {
+    const { id } = f, map = layout(f, run.seed)
     const saved: SavedFloor = run.floors[id] ?? { off: [], busy: [] }
     return { off: saved.off, busy: saved.busy, map: saved.map ?? map }
   }
@@ -342,6 +345,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
 
   function start(): Progress {
     const run: Run = {
+      seed: Math.floor(random() * 2 ** 31),
       day: 1, state: '', clockedOut: false, ending: null, mail: [], sent: [], waiting: [], steps: 0, sets: [], picks: [], floors: {}, endings: {}, choices: {}, calls: {}, training: null, surveys: {}, signals: [], heard: [],
       addresses: [], quality: 100, closeness: 0, notices: 0, reported: false,
     }
@@ -507,7 +511,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     }
   }
 
-  function work(run: Run): Work[] {
+  function work(run: Run, employee: string): Work[] {
     const tasks = currentTasks(run)
     return run.sets.map((id, i): Work => {
       const set = story.sets[id], now = tasks.find((t) => t.set === id), done = doneIn(run, set)
@@ -521,10 +525,10 @@ export function createEngine(story: Story, random: () => number = Math.random, c
         number: i + 1, title: TITLES[set.type], done, total: set.tasks.length, finished: finished(run, id),
         task: now?.type === 'picture' ? {
           type: 'picture', picture: now.task.picture, alt: story.pictures[now.task.picture],
-          options: Object.entries(texts(run, now.task)).map(([id, text]) => ({ id, text })),
+          options: shuffled(employee + now.task.picture, Object.entries(texts(run, now.task))).map(([id, text]) => ({ id, text })),
         } : now?.type === 'lights' && set.type === 'lights' ? { type: 'lights', intro: set.intro, floor: floor(run, set, now.task) }
           : now?.type === 'sentence' && set.type === 'sentence' ? { type: 'sentence', id: now.task.id, intro: set.intro, start: now.task.start }
-          : now?.type === 'person' && set.type === 'person' ? { type: 'person', id: now.task.id, intro: set.intro, options: Object.entries(now.task.options).map(([id, text]) => ({ id, text })) }
+          : now?.type === 'person' && set.type === 'person' ? { type: 'person', id: now.task.id, intro: set.intro, options: shuffled(employee + now.task.id, Object.entries(now.task.options)).map(([id, text]) => ({ id, text })) }
           : now?.type === 'speaking' && set.type === 'speaking' ? { type: 'speaking', id: now.task.id, intro: set.intro, title: now.task.title, lines: now.task.lines.map(([, text]) => text) } : null,
         survey: asked ? survey.questions.map(({ id, text, options }) => ({ id, text, options: Object.entries(options).map(([id, text]) => ({ id, text })) })) : null,
         feedback: survey && !asked ? survey.feedback.map(({ from, text }) => {
@@ -581,7 +585,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       helper: helper(run),
       training: training(run),
       courses: courses(run),
-      work: work(run),
+      work: work(run, employee),
     }
   }
 
@@ -590,6 +594,19 @@ export function createEngine(story: Story, random: () => number = Math.random, c
 export type Engine = ReturnType<typeof createEngine>
 
 const TITLES: Record<TaskType, string> = { picture: 'Pictures', lights: 'Lights out', sentence: 'Finish the sentence', person: 'Sounds like a person', speaking: 'Who is speaking?' }
+
+/** One of the floors written for this place, maybe mirrored. */
+export function layout(f: FloorText, seed: number): FloorMap {
+  const all = [f.map, ...f.more ?? []], map = all[(seed >>> 2) % all.length]
+  const wide = seed & 1 ? map.map((row) => [...row].reverse().join('')) : map
+  return seed & 2 ? [...wide].reverse() : wide
+}
+
+/** The order of the answers: another one in every game, and always the same in one game. */
+function shuffled<T>(seed: string, options: [string, T][]): [string, T][] {
+  const place = ([id]: [string, T]) => { let h = 2166136261; for (const c of `${id}${seed}${id}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h ^ h >>> 15) >>> 0 }
+  return [...options].sort((a, b) => place(a) - place(b))
+}
 
 /** "A door." is the same as "the door". */
 const sameEnding = (a: string, b: string) => {

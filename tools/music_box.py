@@ -2,6 +2,7 @@
 
 Reads client/src/music/tune.json, writes client/src/music/box.mp3. The tune slows down, stops one note
 before the end, and somebody winds it up again. Then the file loops.
+--tune morning reads morning.json and writes morning.mp3 instead.
 --without E6,B5 leaves notes out, to hear what a hole sounds like."""
 import argparse, array, json, math, os, random, subprocess, tempfile, wave
 
@@ -12,16 +13,18 @@ random.seed(1911)  # the same file every time
 
 args = argparse.ArgumentParser()
 args.add_argument('--without', default='')
-args.add_argument('--out', default=os.path.join(HERE, 'box.mp3'))
+args.add_argument('--tune', default='')
+args.add_argument('--out')
 args = args.parse_args()
+args.out = args.out or os.path.join(HERE, (args.tune or 'box') + '.mp3')
 missing = set(filter(None, args.without.split(',')))
-tune = json.load(open(os.path.join(HERE, 'tune.json')))
+tune = json.load(open(os.path.join(HERE, (args.tune or 'tune') + '.json')))
 
 tines = {}
 def tine(note):
     """One steel tooth: a clear tone, two short metallic ones above it, a small click. Slightly out of tune."""
     if note not in tines:
-        pitch = 440 * 2 ** ((STEPS[note[0]] + 12 * int(note[1]) - 57 + random.uniform(-.07, .07)) / 12)
+        pitch = 440 * 2 ** ((STEPS[note[0]] + 12 * int(note[1]) - 57 + tune.get('transpose', 0) + random.uniform(-.07, .07)) / 12)
         ring = .9 * (880 / pitch) ** .5
         out = []
         for i in range(int(RATE * ring * 4)):

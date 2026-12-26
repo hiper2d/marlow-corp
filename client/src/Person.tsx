@@ -13,7 +13,7 @@ export function Person({ work, task, act }: { work: Work; task: PersonTask; act:
       <p>Which one sounds more like a person?</p>
       <div className="messages">
         {task.options.map((o) => (
-          <button key={o.id} disabled={picked !== null} className={picked === o.id ? 'picked' : ''} onClick={() => pick(o.id)}>{o.text}</button>
+          <button key={o.id} data-id={o.id} disabled={picked !== null} className={picked === o.id ? 'picked' : ''} onClick={() => pick(o.id)}>{o.text}</button>
         ))}
       </div>
     </div>

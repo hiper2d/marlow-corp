@@ -35,6 +35,7 @@ const PLAYERS = [['desk',1280,900,`http://localhost:${PORT}/`],['phone',390,844,
 function twoDays() {
   const engine = createEngine(story), p = engine.start()
   p.draw.A = 'lights'
+  p.run.seed = 0 // the floors as they are written
   engine.act(p, { type: 'sendMail', key: 'first-half', to: 'kowal.b', subject: 'Hi', body: 'I counted five too.' })
   for (const d of [1, 2]) {
     if (d > 1) engine.act(p, { type: 'clockIn' })
@@ -98,13 +99,15 @@ await Promise.all(PLAYERS.flatMap((x)=>[[...x,1],[x[0],x[1],x[2],`http://${x[0]}
   await p.click('nav a:nth-child(1)'); await until('document.querySelector(".list a")'); await p.click('.list a'); await has('Labeling'); await until('!document.body.innerText.includes("Inbox (2)")'); await p.shot(D+n+'3.png')
   await training(true)
   // The second task is drawn. This plays the lights; the engine's tests play every draw.
-  edit((progress)=>{progress.draw.A='lights'})
+  edit((progress)=>{progress.draw.A='lights'; for(const run of [progress.run,...progress.mornings]) run.seed=0})
   for (let i=1;i<=10;i++) {
     await has(`Picture ${i} of 10`); await until('document.querySelector("img.picture")?.naturalWidth>0')
+    // The tune is never cut off: it ends by itself, and the next one fits the hour.
+    if (i===2) { await until('/morning/.test(box.src)&&box.duration>0'); await p.eval('box.currentTime=box.duration-.1,0'); await until('/box/.test(box.src)&&!box.paused') }
     if (i===3) { await reload(); await has('Picture 3 of 10'); say('reload keeps login, page and progress') }
     if (i===3) { await p.click('.face'); await has('that\'s what I look like'); await p.shot(D+n+'-helper.png'); if (await p.eval('(()=>{const b=document.querySelector(".bubble").getBoundingClientRect(); return [...document.querySelectorAll(".choices button")].some(e=>{const r=e.getBoundingClientRect(); return r.right>b.left&&r.left<b.right&&r.bottom>b.top&&r.top<b.bottom})})()')) throw new Error(n+' the bubble covers a button'); await p.click('.bubble button:last-child') }
     if (i===5||i===7) { await p.shot(`${D}${n}-task${i}.png`); say('last button bottom', await p.eval('Math.round([...document.querySelectorAll(".choices button")].at(-1).getBoundingClientRect().bottom)+", page ends "+Math.round(document.querySelector(".page").getBoundingClientRect().bottom)')) }
-    await p.click(`.choices button:nth-of-type(${'cbdcacbbad'.charCodeAt(i-1)-96})`)
+    await p.click(`.choices button[data-id=${'cbdcacbbad'[i-1]}]`)
   }
   await has('Set finished'); await p.shot(D+n+'-survey.png')
   for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(${i})`)
@@ -124,13 +127,14 @@ await Promise.all(PLAYERS.flatMap((x)=>[[...x,1],[x[0],x[1],x[2],`http://${x[0]}
   await p.click('a[href="#write"]'); await field('.to input','smith.j@example.com'); await field('textarea','Hello?'); await p.click('.write .primary'); await has('inside the company only')
   await p.eval('document.querySelector(".to input").select()'); await p.type('smith.j'); await p.click('.write .primary'); await has('Sent mail'); await p.click('nav a:nth-child(1)'); await has('Not delivered'); await p.shot(D+n+'-inbox.png')
   await p.click('.list li:first-child a'); await p.click('summary'); await has('X-Kept'); await p.shot(D+n+'-bounce.png')
+  await until('/evening/.test(box.src)&&!box.paused')
   await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 1'); await until('box.paused'); await p.shot(D+n+'6.png')
   // Day 2: the sample came back, two kinds of work, in the order the player likes.
   await p.click('.center .primary'); await has('Inbox (2)'); await p.click('.list li:nth-child(2) a'); await has('burned the bread. My uncle came late and nobody asked him why. There was a chair free next to you.'); await p.shot(D+n+'-day2-sample.png')
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('You came back')
   await p.click('nav a:nth-child(1)'); await p.click('a[href="#write"]'); await field('.to input','kowal.b'); await field('textarea','How is your parrot today?'); await p.click('.write .primary'); await has('Sent mail')
   await p.click('nav a:nth-child(2)'); await has("Today's work"); await p.shot(D+n+'-day2-work.png')
-  await p.click('.work li:first-child a'); await has('Picture 1 of 10'); await p.click('.choices button:nth-of-type(3)'); await has('New mail from Bett'); await has('Picture 2 of 10'); await p.shot(D+n+'-news2.png'); await p.click('.news'); await p.click('.list li:first-child a'); await has('How is your parrot'); await until('!document.querySelector(".news")'); await p.click('nav a:nth-child(2)')
+  await p.click('.work li:first-child a'); await has('Picture 1 of 10'); await p.click('.choices button[data-id=c]'); await has('New mail from Bett'); await has('Picture 2 of 10'); await p.shot(D+n+'-news2.png'); await p.click('.news'); await p.click('.list li:first-child a'); await has('How is your parrot'); await until('!document.querySelector(".news")'); await p.click('nav a:nth-child(2)')
   await p.click('.work li:nth-child(2) a'); await has('Second floor'); await p.shot(D+n+'-lights1.png')
   for (const [i,f] of LIGHTS.entries()) {
     await has(f.name); const rooms=[...f.map.join('')], P=rooms.flatMap((c,j)=>c==='P'?[j]:[])
@@ -143,7 +147,7 @@ await Promise.all(PLAYERS.flatMap((x)=>[[...x,1],[x[0],x[1],x[2],`http://${x[0]}
     if (i<2) await p.click('.lights .primary')
   }
   await has('Your round is finished'); await p.shot(D+n+'-lights5.png'); await p.click('.lights a'); await has('Finished'); await p.click('.work li:first-child a')
-  for (let i=2;i<=10;i++) { await has(`Picture ${i} of 10`); await until('document.querySelector("img.picture")?.naturalWidth>0'); if(i===4) await p.shot(D+n+'-house.png'); await p.click(`.choices button:nth-of-type(${'cadbcadabb'.charCodeAt(i-1)-96})`) }
+  for (let i=2;i<=10;i++) { await has(`Picture ${i} of 10`); await until('document.querySelector("img.picture")?.naturalWidth>0'); if(i===4) await p.shot(D+n+'-house.png'); await p.click(`.choices button[data-id=${'cadbcadabb'[i-1]}]`) }
   await has('Set finished'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`)
   await p.click('.survey .primary'); await has('upstairs window'); await p.click('nav a:nth-child(4)'); await has('unread mail')
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('five people and six plates'); await p.shot(D+n+'-ticket.png')
@@ -160,7 +164,7 @@ await Promise.all(PLAYERS.flatMap((x)=>[[...x,1],[x[0],x[1],x[2],`http://${x[0]}
     await has('It had written'); await has(i===7?t.same:t.differs); if(i===4) await p.shot(D+n+'-sentence2.png'); if(i<7) await p.click('.sentence .primary')
   }
   await has('7 times out of 8'); await p.shot(D+n+'-sentence3.png'); await p.click('.sentence a'); await has('Finished'); await p.click('.work li:first-child a')
-  for (let i=1;i<=8;i++) { await has(`Picture ${i} of 8`); await until('document.querySelector("img.picture")?.naturalWidth>0'); if(i===2) { await has('You said so on your first day'); await p.shot(D+n+'-desk.png') } await p.click(`.choices button:nth-of-type(${'adaaaaac'.charCodeAt(i-1)-96})`) }
+  for (let i=1;i<=8;i++) { await has(`Picture ${i} of 8`); await until('document.querySelector("img.picture")?.naturalWidth>0'); if(i===2) { await has('You said so on your first day'); await p.shot(D+n+'-desk.png') } await p.click(`.choices button[data-id=${'adaaaaac'[i-1]}]`) }
   await has('Set finished'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`); await p.click('.survey .primary'); await has('ones that talk to you')
   await p.click('.comment a'); await until('document.querySelector(".to input")?.value==="sandell.r"'); await field('textarea','Yes, me too. The woman at the window.'); await p.click('.write .primary'); await has('Sent mail'); await answered('Ruta')
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('only mine'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(2) a'); await has('looking at the button now'); await p.shot(D+n+'-cardigan.png')
@@ -169,7 +173,7 @@ await Promise.all(PLAYERS.flatMap((x)=>[[...x,1],[x[0],x[1],x[2],`http://${x[0]}
   await p.click('.center .primary'); await has('Inbox (2)'); await p.click('.list li:first-child a'); await has('It is only a cardigan'); await p.shot(D+n+'-morning4.png'); await p.click('a[href^="#write/"]'); await field('textarea','What is your parrot called?'); await p.click('.write .primary'); await has('Sent mail')
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('It has a lovely name!'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(3) a'); await has('I had six out of eight')
   await p.click('nav a:nth-child(2)'); await p.click('.work li:nth-child(2) a')
-  for (let i=1;i<=8;i++) { await has(`Pair ${i} of 8`); if(i===8) await p.shot(D+n+'-pair8.png'); await p.click(`.messages button:nth-of-type(${'ababbabb'.charCodeAt(i-1)-96})`) }
+  for (let i=1;i<=8;i++) { await has(`Pair ${i} of 8`); if(i===8) await p.shot(D+n+'-pair8.png'); await p.click(`.messages button[data-id=${'ababbabb'[i-1]}]`) }
   await has("Today's work"); await p.click('.work li:nth-child(3) a'); await has('The number is always correct')
   for (const [i,f] of LIGHTS2.entries()) {
     await has(f.name)
@@ -185,7 +189,7 @@ await Promise.all(PLAYERS.flatMap((x)=>[[...x,1],[x[0],x[1],x[2],`http://${x[0]}
     await has(`${f.name} is dark.`); if(i<2) await p.click('.lights .primary')
   }
   if(!fell) throw new Error(n+' no number fell'); await has('Your round is finished'); say('a number fell'); await p.click('nav a:nth-child(2)'); await p.click('.work li:first-child a')
-  for (let i=1;i<=8;i++) { await has(`Picture ${i} of 8`); await until('document.querySelector("img.picture")?.naturalWidth>0'); if(i===7||i===8) await p.shot(`${D}${n}-day4-${i}.png`); await p.click(`.choices button:nth-of-type(${'caaaaccc'.charCodeAt(i-1)-96})`) }
+  for (let i=1;i<=8;i++) { await has(`Picture ${i} of 8`); await until('document.querySelector("img.picture")?.naturalWidth>0'); if(i===7||i===8) await p.shot(`${D}${n}-day4-${i}.png`); await p.click(`.choices button[data-id=${'caaaaccc'[i-1]}]`) }
   await has('Set finished'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`); await p.click('.survey .primary'); await has('What a wonderful set'); await p.click('nav a:nth-child(1)'); await has('Inbox (2)')
   await p.click('.list li:first-child a'); await has('Please tell me that'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(2) a'); await has('Your probation is over')
   await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 4'); await has('need your starting slip'); await p.shot(D+n+'-day4-end.png'); say('day 4 done')
