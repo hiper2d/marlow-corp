@@ -285,6 +285,8 @@ test('on day 3 one wrong label is left alone if the Helpdesk likes the player, a
     const set = story.sets.set03; assert.ok(set.type === 'picture')
     const wrong = () => { const t = set.tasks[p.run.picks.length]; e.act(p, { type: 'pick', picture: t.picture, description: 'abcd'.split('').find((k) => !t.right.includes(k))! }); return e.view('1', p).work[0].corrected!.left ?? false }
     assert.deepEqual([wrong(), p.run.quality, wrong(), p.run.quality], likes ? [true, 80, false, 75] : [false, 75, false, 70])
+    // Somebody who asked gets to hear what a correction costs.
+    assert.equal(e.view('1', p).work[0].corrected!.sigh, likes ? undefined : 2)
   }
 })
 

@@ -168,8 +168,9 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if (set.type !== 'picture' || !set.corrects) return null
     const pick = run.picks.filter((p) => p.set === set.id).at(-1), task = set.tasks.find((t) => t.picture === pick?.picture)
     if (pick && task && run.spared === pick.picture) return { text: texts(run, task)[pick.description], stuck: false, full: false, left: true }
-    return !pick || !task || isRight(run, pick) ? null
-      : isHeld(run, pick.picture) ? { text: texts(run, task)[pick.description], stuck: true, full: false } : { text: texts(run, task)[wanted(run, set, task)[0]], stuck: false, full: !!task.stays?.includes(pick.description) }
+    if (!pick || !task || isRight(run, pick)) return null
+    const { mercy } = story, minds = mercy?.day === run.day && moodAt(run, mercy.person) <= rank(mercy.person, mercy.grudge)
+    return isHeld(run, pick.picture) ? { text: texts(run, task)[pick.description], stuck: true, full: false } : { text: texts(run, task)[wanted(run, set, task)[0]], stuck: false, full: !!task.stays?.includes(pick.description), ...(minds && { sigh: run.picks.filter((p) => p.set === set.id && !isRight(run, p)).length > 1 ? 2 as const : 1 as const }) }
   }
   function result(run: Run, set: TaskSet): Work['result'] {
     if (set.type !== 'person' || !labeled(run, set.id)) return null

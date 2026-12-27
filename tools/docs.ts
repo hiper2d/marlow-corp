@@ -241,6 +241,7 @@ function favors(person: string, at: number, upTo: number): string[] {
     ...Object.values(story.states).filter((s) => s.day <= upTo).flatMap((s) => (s.enter ?? []).flatMap(mailsOf).flatMap(({ mail, when }) => when && 'mood' in when && when.mood === person && (!when.from || at >= rank(when.from)) && (!when.to || at <= rank(when.to)) ? [`Day ${s.day}: sends ${subject(mail)}`] : [])),
     ...Object.values(story.answers).flat().filter((a) => a.file.startsWith(`${person}-`) && Number(a.file.split('-')[1]) <= upTo && a.needs.some((n) => fits(n) === true)).map((a) => a.must.length ? 'Tells a name and an address when asked' : "Doesn't share names"),
     ...(mercy?.person === person && at >= rank(mercy.from) ? [`Day ${mercy.day}: leaves one wrong label alone, and it costs nothing`] : []),
+    ...(mercy?.person === person && at <= rank(mercy.grudge) ? [`Day ${mercy.day}: says at every corrected label that it had to get up for it`] : []),
     ...(favor?.person === person && at >= rank(favor.from) ? ['Loses one notice, once'] : []),
   ]
 }

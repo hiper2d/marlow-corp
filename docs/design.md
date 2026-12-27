@@ -65,7 +65,7 @@ The player works from home for a data labeling company. The whole game is the co
 | Who | Asks or writes | One step up | One step down | What it changes |
 |---|---|---|---|---|
 | Wendy | Day 1: one of three texts, drawn. Day 2 and 3: one more thing each | Doing it. Quality and truth don't matter | Refusing, making fun of it, or not doing it until the evening | From good: a colleague's name and address when asked. Very good: one notice gets lost. Bad or worse: more forms, no names |
-| Helpdesk | Day 2: a request was approved or rejected (drawn), and never which one | Shrugging. Also a day without a question about it | Each question about it | From good: on day 3 one wrong label costs nothing and stays. Bad or worse: short answers. After the third question it tells Wendy, who goes down a step, and the request is "in progress" |
+| Helpdesk | Day 2: a request was approved or rejected (drawn), and never which one | Shrugging. Also a day without a question about it | Each question about it | From good: on day 3 one wrong label costs nothing and stays. Bad or worse: short answers, and on day 3 the portal says at every corrected label that it had to get up for it. After the third question it tells Wendy, who goes down a step, and the request is "in progress" |
 
 The earliest evening with a very good Wendy is day 2, so she never loses the notice of the first night.
 

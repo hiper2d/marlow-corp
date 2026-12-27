@@ -61,8 +61,8 @@ export type Story = Content & {
   notices: [string, string]
   /** The first bad night is forgiven if this person feels like this or better. The mail comes in place of the notice. */
   favor?: { person: string; from: string; mail: string }
-  /** On this day one wrong label costs nothing and isn't corrected, if this person feels like this or better. */
-  mercy?: { person: string; from: string; day: number }
+  /** On this day one wrong label costs nothing and isn't corrected, if this person feels like this or better. If they feel like `grudge` or worse, they say what each correction costs them. */
+  mercy?: { person: string; from: string; grudge: string; day: number }
   /** People whose letters are in the machine from the beginning. */
   kept?: string[]
   /** Pictures and their only line, for whoever was promoted. */
