@@ -103,8 +103,7 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   await p.eval('localStorage.clear()'); await reload(); await has('A game about a quiet job'); await p.shot(D+n+'-menu.png')
   if (half===1) {
   for (const [i,t] of ['The game isn','Every morning is saved','180 days','Nobody is logged in'].entries()) { await p.click(`.outside nav a:nth-child(${i+1})`); await has(t); await p.shot(`${D}${n}-out${i}.png`); await p.click('.outside p:last-child .button'); await has('A game about') }
-  await p.click('.choices .primary'); await has('First day?')
-  await p.click('.first-day button'); await has('Starting slip'); await reload(); await has('Starting slip'); await p.shot(D+n+'1.png')
+  await p.click('.choices .primary'); await has('Starting slip'); const printed=await p.eval('document.querySelector(".slip").innerText'); await reload(); if(await p.eval('document.querySelector(".slip")?.innerText')!==printed) throw new Error(n+' another slip after a reload'); await has('Starting slip'); await p.shot(D+n+'1.png')
   await p.click('form .primary'); await has('not recognized')
   ;[a,b]=await p.eval('[...document.querySelectorAll(".slip b")].map(x=>x.textContent)')
   if(size==='phone') await p.click('.slip button'); else { await p.click('input'); await p.type(a); await p.click('label+label input'); await p.type(b) }
@@ -181,7 +180,7 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
     await has('Finished'); say('lost property done')
     return finish()
   }
-  await p.click('.choices .primary'); await p.click('.first-day button'); await has('Starting slip'); a=await p.eval('document.querySelector(".slip b").textContent')
+  await p.click('.choices .primary'); await has('Starting slip'); a=await p.eval('document.querySelector(".slip b").textContent')
   const keeps=size==='desk'
   edit((progress)=>Object.assign(progress,half===6?dayNine(keeps):half===5?dayEight(keeps):half===4?goodDays(6,'a',keeps?{p46:'b'}:{p47:'b'}):half===3?goodDays(5,keeps?'a':'b'):goodDays(2))); await p.click('.slip button'); await p.click('form .primary'); await has(`clocked out of day ${[0,0,2,5,6,7,8][half]}`)
   if (half===6) {

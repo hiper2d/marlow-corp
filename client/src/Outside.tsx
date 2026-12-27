@@ -35,14 +35,14 @@ function Menu() {
         <div className="ask">
           <p>This device is playing as employee {number}. If you start a new game, it forgets that number. You can come back to it only with the number and the password from your starting slip.</p>
           <div className="row">
-            <button onClick={() => { logOut(); go('login') }}>Start a new game</button>
+            <button onClick={() => { logOut(); go('login/new') }}>Start a new game</button>
             <button onClick={() => setSure(false)}>Cancel</button>
           </div>
         </div>
       ) : (
         <div className="choices">
           {number && <a className="button primary" href="#inbox">Continue as employee {number}</a>}
-          {number ? <button onClick={() => setSure(true)}>Start a new game</button> : <a className="button primary" href="#login">Start a new game</a>}
+          {number ? <button onClick={() => setSure(true)}>Start a new game</button> : <a className="button primary" href="#login/new">Start a new game</a>}
           {!number && <a className="button" href="#login">Continue with a starting slip</a>}
         </div>
       )}

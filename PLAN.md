@@ -98,7 +98,6 @@ Don't do 3 before 1 has happened: until then the scripts are the only answers th
 
 For the improvement round over days 1 to 9:
 
-- Found with the map: six things are saved about Bett on day 1 and nothing reads most of them. Either something remembers them, or they don't need to be saved.
 - A warning before MARLOW wins (`known`, `nearlyKnown`): does a player understand it?
 - The assistant: creepy or only annoying? Does anybody take it for a bug?
 - Read each day as a player who writes little, and as one who asks two things per mail.
@@ -110,7 +109,7 @@ Fixed 2026-12-26: the four things from day 9 (Gordon on the toaster, Bett's "som
 ## Tech debt
 
 - ai-agents logs mails to the console, silenced in `server/models.ts`. Alex has the spec (channel, 2026-12-26). When a new version is out: update, use `content: false`, remove the workaround, keep the test.
-- `engine.ts` has nearly 900 lines. The tasks could be one file each, with the same four functions.
+- `engine.ts` has 1000 lines (the moods are out since 2026-12-27). The tasks could be one file each, with the same four functions.
 - The map is generated in one long file (`tools/docs.ts`), fine for now.
 - Slow mail (`pace`) is built, tested and switched off. When only models answer, it can go.
 
