@@ -13,6 +13,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `shared/floor.ts` | The rules of Lights out |
 | `server/app.ts` | The API: login, limits, checking what comes in |
 | `server/engine.ts` | The state machine. Runs any story, knows none |
+| `server/moods.ts` | How people feel about the player, worked out from what the judge said |
 | `server/story.ts` | The story as data: states, conditions, who answers when |
 | `server/content.ts`, `content/` | The handwritten files and the code that loads them |
 | `server/answers.ts` | Picks the handwritten answer to a mail |
