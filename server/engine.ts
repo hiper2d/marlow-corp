@@ -641,10 +641,11 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   const best = (run: Run) => 100 + story.rules.wrong * run.picks.filter((p) => isHeld(run, p.picture)).length
   const score = (run: Run, change: number) => { run.quality = Math.max(0, Math.min(best(run), run.quality + change)) }
 
-  function beginDay(p: Progress, day: number) {
+  function beginDay(p: Progress, day: number, notice: string | null = null) {
     const { run } = p
     Object.assign(run, { day, clockedOut: false, reported: false, sets: [], training: null })
     delete run.screen
+    if (notice) deliver(run, { text: notice })
     enter(p, story.days[day])
     settle(p)
     p.mornings = [...p.mornings.slice(0, day - 1), structuredClone(run)]
@@ -672,8 +673,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       notice = story.notices[run.notices - 1]
     }
     if (run.closeness >= story.rules.promotedAt) { run.ending = 'promoted'; return }
-    if (notice) deliver(run, { text: notice })
-    beginDay(p, next)
+    beginDay(p, next, notice)
   }
 
   function start(): Progress {

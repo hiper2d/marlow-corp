@@ -147,6 +147,12 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Music: a note missing for each lost person. Someone may notice on day 6 that the tune has a hole in it.
   That needs single notes played by code, not one finished track. Suno can't do it.
 
+## Moods (2026-12-26)
+- Four strangers, days 1 to 3. All four fear for Bett on their own, and all four say that the chair is theirs. The Helpdesk is "dry, wants to be left alone" to everybody after one mail.
+- A misjudged mail reads like a bug, not like a mood. Sentences that depend on a verdict must also be true if the verdict is wrong.
+- Bett's "lovely to hear from you" is what she would never say, and on day 4 she says it. Wait for somebody to notice.
+- Wendy's goodbyes should come back. "I'll keep it in a safe place, with the others." Whose voice reads them out?
+
 ## Open
 - Can a player tell "it's getting weird" from "it's broken"? In a game more than in a text. The portal should
   confirm the wrong thing in its own calm voice ("Rooms occupied: 3. Rooms occupied: 4.").
@@ -156,8 +162,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Does MARLOW remember a day the player undid? One line from it, once, would be enough. Tempting.
 - Quality score is visible, the other number isn't. How does a player ever suspect it exists?
 - Being fired must feel earned, never like a parser misread a mail. Warnings come first, always.
-- What does a player do who never writes to anyone? Monday has to work for them too.
-- If the cap runs out mid-day, backup lines must not read like a replaced person.
 
 ## Tech notes
 - The sandbox blocks file watchers and tsx's socket, so the server is plain `node server/main.ts`

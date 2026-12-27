@@ -149,6 +149,7 @@ test('one bad night gets lost if she likes the player, and only one', () => {
       if (likes && day === 2) g.p.run.verdicts.wendy2 = { answer: 'did', sent: '', times: 1 }
       g.e.act(g.p, { type: 'clockIn' })
     }
+    for (const m of g.p.run.mail) if ('text' in m && ['drawer', ...story.notices].includes(m.text)) assert.ok(m.day! > 1, 'it comes in the morning, not the evening before')
     return [g.p.run.notices, got(g.p).filter((m) => ['drawer', ...story.notices].includes(m))]
   }
   assert.deepEqual(night(true), [1, ['drawer', 'warning1']])

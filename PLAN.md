@@ -9,7 +9,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
 | Feature | What it is for | Kind | Priority | State |
 |---|---|---|---|---|
 | Docs and the map of the states | See what the game does, and notice when something can't be reached | technical | high (Alex) | **done** 2026-12-26, asked for it again 2026-12-26, got a picture of days 1 to 3 (`tools/peek.ts`). No feedback yet |
-| People with a mood: Wendy and the Helpdesk | Alex, 2026-12-27: a model judges what the player wrote, and people like the player more or less. Days 1 to 3 | story | high | **in work, comes first,** step 3. Built and tested, one round of strangers. Needs a second one, and the real judge |
+| People with a mood: Wendy and the Helpdesk | Alex, 2026-12-27: a model judges what the player wrote, and people like the player more or less. Days 1 to 3 | story | high | **in work, comes first,** step 3. Built and tested, two rounds of strangers. Left: the pestering branch, and the real judge |
 | Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | more than half done. Paused: the rest needs somebody to read real answers, and the mood changes how mails are judged |
 | The assistant improvises | Alex's idea, 2026-12-26: scripted where it matters, a model for the rest. Notes below | technical | high | waiting, comes after the moods and the replies |
 | A longer story with real branches | Alex, 2026-12-26: longer than ten days, many branches. Today every player walks the same nine days | story | high | waiting until he has played on and said what he thinks. Not a line before that |
@@ -42,7 +42,7 @@ Alex asked for it on 2026-12-27, about days he has played, so the rule "no new s
 - **Letters** (`letters@marlow.corp`) writes everything that Marlow wrote as the Helpdesk, from day 4 on. The human Helpdesk stays and sends people there. Alex can still say no: it is one name in `content/people.json` and the signatures.
 
 **Left to do**
-1. A second round of strangers. The first one couldn't test "asks the Helpdesk again and again", because the fake judge didn't know the Helpdesk's answers then. It does now.
+1. One more stranger who asks the Helpdesk three times about the request (`FAKE_JUDGE=refused,asked`). So far only tests and scripted runs have played that branch, and its mail "Your request (2)". The one in round 2 asked once.
 2. Jev as the backup: one more function in `deciders.ts`, as soon as Alex or Simona says where the code is. All deciders together have to stay under about 6 seconds, because a function on Vercel ends after 30 and the writer may need 22.
 3. Read what the real judge says, and the real Wendy and Helpdesk.
 4. Review once more, tell Alex, decide what comes next.
@@ -58,7 +58,10 @@ Three strangers. The fake judge was too simple, so moods went wrong for some of 
 - Declined: "I only saw the score drop, never which answer was wrong". On days 1 and 2 that is how it is meant, from day 3 on the portal shows it.
 - Fixed: two of Wendy's sentences said that the player hadn't written or hadn't obeyed. If the judge misreads a mail, that looks like a bug. They fit both ways now.
 - For later: reloading the login page loses the starting slip with its password. Tapping the assistant silences it without saying so.
+- To look at: on day 3 the plain line is wanted, and a player got points for "One of them wasn't hungry". Finishing sentences gets predictable, because any nonsense wins.
+- Noticed and understood: the Helpdesk "quietly left one of my labels alone".
 - Liked: the chair, the door that is gone, Bett, the dry Helpdesk.
+- Round 2, one stubborn player: Wendy's forms on day 3 were noticed as displeasure. Fixed: a notice in the morning was filed under the day before. To look at: Bett "got your number off the remarks page" when the player left no remark, and long rows of the same mail when somebody asks again and again.
 - Dull: the third floor of Lights out, and the training. For the improvement round.
 
 ## Paused: replies only from the AI

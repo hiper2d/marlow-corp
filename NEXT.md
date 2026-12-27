@@ -4,7 +4,7 @@ State (2026-12-26, late evening): **mode active.** Days 1 to 9 can be played, da
 
 **The current feature is "People with a mood": Wendy and the Helpdesk, days 1 to 3.** Built, tested, documented. It is in step 3, see PLAN under "Now".
 - First: `chat/new/` and `handoffs/in/`. Has Simona run `npm run test:live`? It now asks the real judge eleven questions before the mails. If it gets some wrong, change `means` and `judge` in `content/moods.json`, not the code.
-- Then the second round of strangers. How: `PORT=8977 DATA_DIR=<empty folder> node test/ai-server.ts` in the background, and one `vite client` for each player with its own `CLIENT_PORT` (they share the browser, so each needs a site of its own). One of them has to pester the Helpdesk.
+- Then one more stranger, who asks the Helpdesk three times (see PLAN). How: `FAKE_JUDGE=refused,asked PORT=8977 DATA_DIR=<empty folder> node test/ai-server.ts` in the background, and one `vite client` for each player with its own `CLIENT_PORT` (they share the browser, so each needs a site of its own).
 - Then a last review, tell Alex, decide what comes next.
 - Jev is still missing. It becomes the second entry in `realDeciders` (`server/deciders.ts`).
 - The scripted answers stay until somebody has read real ones.
