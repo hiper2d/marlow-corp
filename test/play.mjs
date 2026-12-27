@@ -162,10 +162,9 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
     const room=(j)=>p.click(`.floor button:nth-child(${j+1})`), idle=()=>until('![...document.querySelectorAll(".room.lit:not(.seen)")].length||document.querySelector(".room.lit:not(:disabled)")||document.body.innerText.includes("is dark.")')
     if (i===0) { await room(P[0]); await has('Do you mind?'); await p.click('.lights .row button:nth-child(2)'); await room(P[1]); await has('Marked or seen: 2'); await p.shot(D+n+'-lights2.png'); await p.click('.lights .row button:nth-child(1)') }
     if (i===1) { await p.click('.lights .row button:nth-child(3)'); await has('I looked'); await until('document.querySelector(".hinted")'); await p.shot(D+n+'-hint.png') }
-    if (i===2) { const w=await p.eval('Math.round(document.querySelector(".room").getBoundingClientRect().width)+" wide, buttons end at "+Math.round(document.querySelector(".lights .row").getBoundingClientRect().bottom)+", page ends "+Math.round(document.querySelector(".page").getBoundingClientRect().bottom)'); say('room',w); await p.shot(D+n+'-lights3.png') }
+    if (i===1) { const w=await p.eval('Math.round(document.querySelector(".room").getBoundingClientRect().width)+" wide, buttons end at "+Math.round(document.querySelector(".lights .row").getBoundingClientRect().bottom)+", page ends "+Math.round(document.querySelector(".page").getBoundingClientRect().bottom)'); say('room',w); await p.shot(D+n+'-lights3.png') }
     for (const j of rooms.keys()) if (rooms[j]!=='P' && await p.eval(`document.querySelector(".floor button:nth-child(${j+1})").classList.contains("lit")&&!document.body.innerText.includes("is dark.")`)) { await room(j); await until(`document.querySelector(".floor button:nth-child(${j+1})").classList.contains("dark")`); await idle() }
-    await has(`${f.name} is dark. ${P.length} people`); if (i===1) { await p.shot(D+n+'-lights4.png'); await reload(); await has('Fourth floor'); continue }
-    if (i<2) await p.click('.lights .primary')
+    await has(`${f.name} is dark. ${P.length} people`); if (i===0) { await p.shot(D+n+'-lights4.png'); await reload(); await has('Third floor') }
   }
   await has('Your round is finished'); await p.shot(D+n+'-lights5.png'); await p.click('.lights a'); await has('Finished'); await p.click('.work li:first-child a')
   for (let i=2;i<=10;i++) { await has(`Picture ${i} of 10`); await until('document.querySelector("img.picture")?.naturalWidth>0'); if(i===4) await p.shot(D+n+'-house.png'); await p.click(`.choices button[data-id=${'cadbcadabb'[i-1]}]`) }

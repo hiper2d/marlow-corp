@@ -64,7 +64,7 @@ Three strangers. The fake judge was too simple, so moods went wrong for some of 
 - Noticed and understood: the Helpdesk "quietly left one of my labels alone".
 - Liked: the chair, the door that is gone, Bett, the dry Helpdesk.
 - Round 2, one stubborn player: Wendy's forms on day 3 were noticed as displeasure. Fixed: a notice in the morning was filed under the day before. Fixed 2026-12-27: Bett "got your number off the remarks page" when the player left no remark. To look at: long rows of the same mail when somebody asks again and again.
-- Dull: the third floor of Lights out, and the training. For the improvement round.
+- Dull: the third floor of Lights out, and the training. The first round has two floors since 2026-12-27. The training is for the improvement round.
 
 ## Paused: replies only from the AI
 
