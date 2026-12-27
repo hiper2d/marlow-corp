@@ -10,7 +10,7 @@ import { HOLD, prompts, writerFor } from '../server/ai.ts'
 import { createApp } from '../server/app.ts'
 import { createEngine, type Ask, type Progress } from '../server/engine.ts'
 import { agentFor, band } from '../server/models.ts'
-import { parseFacts } from '../server/content.ts'
+import { moodFacts, parseFacts } from '../server/content.ts'
 import { FileStore } from '../server/store.ts'
 import { isWord } from '../server/terminal.ts'
 import { signals } from '../tools/meanings.ts'
@@ -129,7 +129,7 @@ test('what a character knows grows with the days and follows what happened', () 
   for (const [voice, facts] of Object.entries(story.knows!)) {
     assert.ok(texts[voice], voice)
     // Whoever has read it could say it, so the word can't be in here.
-    for (const f of facts) { assert.ok(!isWord(f.text)); for (const n of f.needs) assert.ok(signals[n.replace('-', '')] || [...Object.keys(story.sets).map((s) => `done_${s}`), ...Object.entries(story.moods!).flatMap(([x, m]) => m.names.map((y) => `${x}_${y}`)), ...Object.keys(story.gone).map((x) => `${x}_gone`), ...Object.keys(story.replaced).map((x) => `${x}_replaced`)].includes(n.replace('-', '')), `${voice}: ${n}`) }
+    for (const f of facts) { assert.ok(!isWord(f.text)); for (const n of f.needs) assert.ok(signals[n.replace('-', '')] || [...Object.keys(story.sets).map((s) => `done_${s}`), ...Object.entries(story.moods!).flatMap(([x, m]) => moodFacts(x, m)), ...Object.keys(story.gone).map((x) => `${x}_gone`), ...Object.keys(story.replaced).map((x) => `${x}_replaced`)].includes(n.replace('-', '')), `${voice}: ${n}`) }
   }
   assert.ok(!isWord(Object.values(texts).join('\n')))
   assert.deepEqual(Object.keys(story.knows!).sort(), Object.keys(texts).filter((t) => t !== 'rules').sort(), 'everybody who has a prompt knows something')

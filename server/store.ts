@@ -4,7 +4,7 @@ import { Counter } from './counter.ts'
 import type { Progress } from './engine.ts'
 
 /** Raise it when the save's shape changes, and teach parseSave the step from the version before. */
-export const SAVE_VERSION = 5
+export const SAVE_VERSION = 6
 
 export type Save = {
   version: number
@@ -39,11 +39,19 @@ export function parseSave(text: string): Save | null {
   if (save.version === 4) { // before people had moods. What they were asked for on earlier days was something else, so it doesn't count
     for (const run of [save.progress.run, ...save.progress.mornings]) {
       const before = run.sent.some((s) => s.day === run.day) ? run.day : run.day - 1
-      run.verdicts = Object.fromEntries(['wendy1', 'wendy2', 'wendy3', 'helpdesk2'].filter((id) => Number(id.at(-1)) <= before).map((id) => [id, { answer: 'before', sent: '', times: 1 }]))
+      Object.assign(run, { verdicts: Object.fromEntries(['wendy1', 'wendy2', 'wendy3', 'helpdesk2'].filter((id) => Number(id.at(-1)) <= before).map((id) => [id, { answer: 'before', sent: '', times: 1 }])) })
       const now: Record<string, string> = { forms: 'askchildhood', ticketdinner: 'ticketdone', ticketnone: 'ticketdone' }
       for (const m of run.mail) if ('text' in m) m.text = now[m.text] ?? m.text
     }
     save.version = 5
+  }
+  if (save.version === 5) { // before every mail counted. Only the last verdict on each request was kept, and how often in a row it came
+    for (const run of [save.progress.run, ...save.progress.mornings]) {
+      const old = Object.entries(run.verdicts as unknown as Record<string, { answer: string; sent: string; times: number }>)
+      run.verdicts = old.flatMap(([request, { answer, sent, times }]) => Array.from({ length: times }, () => ({ request, answer, sent, day: run.sent.find((s) => s.id === sent)?.day ?? Number(request.at(-1)) })))
+      if (run.signals.includes('passedOn')) run.verdicts.push({ request: 'passedOn', answer: '', sent: '', day: run.verdicts.findLast((v) => v.request === 'helpdesk2')?.day ?? 2 })
+    }
+    save.version = 6
   }
   return save.version === SAVE_VERSION ? save : null
 }

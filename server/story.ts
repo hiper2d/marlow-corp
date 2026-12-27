@@ -51,7 +51,7 @@ export const story: Story = {
     day3: {
       title: 'The pictures come back', about: 'Two pictures from day 1 return, changed to match what the player said about them. Wendy would like to have a goodbye, for later. The sentence game starts.',
       day: 3,
-      enter: [{ oneOf: [{ when: { mood: 'wendy', is: 'disappointed' }, mail: 'askgoodbyeforms' }, { mail: 'askgoodbye' }] }, { mail: 'day3' }, { assign: 'set03' }, { assign: 'sentence01' }],
+      enter: [{ oneOf: [{ when: { mood: 'wendy', to: 'bad' }, mail: 'askgoodbyeforms' }, { mail: 'askgoodbye' }] }, { mail: 'day3' }, { assign: 'set03' }, { assign: 'sentence01' }],
       next: [{ when: { setDone: 'set03' }, to: 'day3cardigan' }],
       clockOut: [],
       blocked: 'Your work for today is not finished.',
@@ -251,8 +251,8 @@ export const story: Story = {
     9: 'Thank you for your work. Good night. There is one left.',
   },
   notices: ['warning1', 'warning2'],
-  favor: { person: 'wendy', mail: 'drawer' },
-  mercy: { person: 'helpdesk', day: 3 },
+  favor: { person: 'wendy', from: 'very_good', mail: 'drawer' },
+  mercy: { person: 'helpdesk', from: 'good', day: 3 },
   voices: {
     1: { gordon: 'gordon-1', wendy: 'wendy-1', bett: 'bett-1' },
     2: { gordon: 'gordon-2', wendy: 'wendy-2', bett: 'bett-2', helpdesk: 'helpdesk-2' },

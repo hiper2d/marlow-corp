@@ -54,25 +54,38 @@ export type HelperText = { shapedBy: string; lines: { id: string; day?: number; 
 /** Something a character knows, from one day on, or only up to `to`. `needs` as in the answers. */
 export type Fact = { from: number; to: number; needs: string[]; text: string }
 /**
- * How somebody feels about the player: one of three `names`, the worst first. It moves one step for each request, at most one a day.
- * `tells` is what the model is told in each mood. `silent` is the step if the player never wrote on the day of a request.
+ * How somebody feels about the player: one of the `states`, the worst first. `tells` is what the model is told in it. What the player does moves it one step at a time.
+ * Every motive says what the person wants and how a mail is judged by it.
  */
 export type Mood = {
-  names: [string, string, string]; tells: [string, string, string]
+  start: string
+  states: { id: string; tells: string }[]
+  motives: Motive[]
+  /** Steps that come from what somebody else was told: a signal that was pushed. */
+  also?: { signal: string; step: number }[]
+}
+export type Motive = {
+  id: string
+  /** For people who read the map. */
+  wants: string
   /** The question for the judge. {asked} is what the request was. */
   judge: string
   /** What the person knows about it: "Today {line}", and then, if nobody has judged it, `open`: on the same day, and later. */
   line: string; open: [string, string]
   /**
-   * What the player can do about a request. `means` is for the judge, `now` for the model that answers this mail, `knows` for later ones. `over` is the step once the day is over, if it stayed at that.
-   * `done`: after this the judge isn't asked again. A list in `now` is for the first time, the second, and so on. `push`: a signal, once the player has done it so often. */
+   * What the player can do about a request. `means` is for the judge, `now` for the model that answers this mail, `knows` for later ones.
+   * `step` is for each mail, but a step up counts once per request, so nobody can collect points. `over` is one more step on the next morning, if it stayed at that.
+   * `done`: after this the judge isn't asked again. A list in `now` is for the first time, the second, and so on. `push`: a signal, once the player has done it so often in a row. */
   answers: Record<string, { means: string; step: number; over?: number; done?: true; now?: string | string[]; knows: string; push?: { after: number; signal: string } }>
+  /** The step on the next morning, if the player never wrote on the day of a request. */
   silent: number
-  /** Steps that come from a signal, counted before the request `before`. */
-  also?: { signal: string; step: number; before: string }[]
-  /** `asked`: the mails that ask, and for what. `signals`: what the story remembers, by answer. `now`: added to the one of the answer. */
+  /** `asked`: the mails that ask, and for what. `signals`: what the story remembers, by answer. `now`: added to the one of the answer. One person never has two of them open on the same day: a mail is judged once. */
   requests: { id: string; day: number; /** Mails up to this day are judged, too. */ until?: number; asked: Record<string, string>; signals?: Record<string, string>; now?: Record<string, string> }[]
 }
+/** What the texts in content/ can ask for: `wendy_good` is exactly that, `wendy_good_up` is that or better, `wendy_bad_down` that or worse. Without `at`: all there are. */
+export const moodFacts = (person: string, { states }: Mood, at?: number) => states.flatMap(({ id }, i) => [
+  ...(at === undefined || i === at ? [`${person}_${id}`] : []), ...(at === undefined || at >= i ? [`${person}_${id}_up`] : []), ...(at === undefined || at <= i ? [`${person}_${id}_down`] : []),
+])
 export type Content = {
   /** By person. */
   moods?: Record<string, Mood>

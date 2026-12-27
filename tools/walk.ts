@@ -32,6 +32,8 @@ export type Walk = {
   evenings: Evening[]
   /** "state person fate" */
   fates: string[]
+  /** "day person_state" */
+  moods: string[]
 }
 
 /** Repeatable, so that the map is the same every time. */
@@ -59,7 +61,7 @@ function mailFor(a: Answer): string {
 /** With `hold` the answers would come from a model, and none ever comes. */
 export function walk(plan: Plan, seed: number, hold = 0): Walk {
   const random = dice(seed), engine: Engine = createEngine(story, random, () => 0, hold), p: Progress = engine.start()
-  const states = new Set<string>(), arrows = new Set<string>(), mails = new Set<string>(), signals = new Set<string>(), sets = new Set<string>(), fates = new Set<string>()
+  const states = new Set<string>(), arrows = new Set<string>(), mails = new Set<string>(), signals = new Set<string>(), sets = new Set<string>(), fates = new Set<string>(), moods = new Set<string>()
   const evenings: Evening[] = [], tried = new Set<string>()
   let seen = 0, n = 0
   function note(from: string | null) {
@@ -70,19 +72,20 @@ export function walk(plan: Plan, seed: number, hold = 0): Walk {
     seen = run.mail.length
     for (const s of run.signals) if (![...signals].some((x) => x.endsWith(` ${s}`))) signals.add(`${run.day} ${s}`)
     for (const s of run.sets) sets.add(s)
+    for (const x of Object.keys(story.moods ?? {})) moods.add(`${run.day} ${x}_${engine.feels(run, x)}`)
     for (const x of FATED) fates.add(`${run.state} ${x} ${engine.fate(run, x)}`)
   }
   const act = (a: Action) => { const from = p.run.state; engine.act(p, a); note(from) }
   const write = (to: string, body: string) => act({ type: 'sendMail', key: `walk-${++n}`, to: to.split('@')[0], subject: 'Re: work', body })
   /** Writes whatever is planned for today and wasn't tried in this state. True if there was something to write. */
   function ask(): boolean {
-    if (plan.obeys) for (const [person, mood] of Object.entries(story.moods ?? {})) for (const r of mood.requests) {
-      if (r.day !== p.run.day || p.run.verdicts[r.id] || !Object.keys(r.asked).some((m) => p.run.mail.some((x) => 'text' in x && x.text === m))) continue
-      const from = p.run.state, good = Object.keys(mood.answers).find((a) => mood.answers[a].step > 0)!
+    if (plan.obeys) for (const [person, mood] of Object.entries(story.moods ?? {})) for (const motive of mood.motives) for (const r of motive.requests) {
+      if (r.day !== p.run.day || p.run.verdicts.some((v) => v.request === r.id) || !Object.keys(r.asked).some((m) => p.run.mail.some((x) => 'text' in x && x.text === m))) continue
+      const from = p.run.state, good = Object.keys(motive.answers).find((a) => motive.answers[a].step > 0)!
       write(story.people[person].address, 'I was seven and it was raining. My aunt had lost her hat, and nobody told her where it was.')
       engine.decide(p, person, r.id, good, p.run.sent.at(-1)!.id); note(from); return true
     }
-    if (plan.pesters) for (const [person, mood] of Object.entries(story.moods ?? {})) for (const r of mood.requests) for (const [answer, a] of Object.entries(mood.answers)) {
+    if (plan.pesters) for (const [person, mood] of Object.entries(story.moods ?? {})) for (const motive of mood.motives) for (const r of motive.requests) for (const [answer, a] of Object.entries(motive.answers)) {
       if (!a.push || r.day !== p.run.day || p.run.signals.includes(a.push.signal) || !Object.keys(r.asked).some((m) => p.run.mail.some((x) => 'text' in x && x.text === m))) continue
       const from = p.run.state
       write(story.people[person].address, 'What request was that?')
@@ -126,7 +129,7 @@ export function walk(plan: Plan, seed: number, hold = 0): Walk {
     else if (!view.clockOutBlocked) act({ type: 'clockOut' })
     else throw new Error(`${plan.name}: stuck in ${run.state}, "${view.clockOutBlocked}"`)
   }
-  return { plan, ending: p.run.ending, lastDay: p.run.day, states: [...states], arrows: [...arrows], mails: [...mails], signals: [...signals], sets: [...sets], evenings, fates: [...fates] }
+  return { plan, ending: p.run.ending, lastDay: p.run.day, states: [...states], arrows: [...arrows], mails: [...mails], signals: [...signals], sets: [...sets], evenings, fates: [...fates], moods: [...moods] }
 }
 
 /** Every way to keep or lose people, times two ways of writing, plus the ways to lose the job. */

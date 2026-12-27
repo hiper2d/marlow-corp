@@ -5,7 +5,7 @@ import { choose, join, SIGNATURE, type Answer } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
 import { answer as machine, isWord } from './terminal.ts'
 import type { Question } from './judge.ts'
-import type { Content, CallText, FloorText, LightsSet, LostText, PairText, PictureSet, SentenceText, SetTask, TaskSet, TaskType, Mood } from './content.ts'
+import { moodFacts, type Content, type CallText, type FloorText, type LightsSet, type LostText, type PairText, type PictureSet, type SentenceText, type SetTask, type TaskSet, type TaskType, type Motive } from './content.ts'
 
 export type Condition =
   | { read: string } // a mail from content/mails, by file name
@@ -18,7 +18,7 @@ export type Condition =
   | { picked: string; as: string[] } // a picture, and descriptions of it
   | { got: string } // a mail from content/mails, read or not
   | { chose: string; as: string[] } // a pair of messages, and which one the player took for a person's
-  | { mood: string; is: string } // a person, and how they feel about the player
+  | { mood: string; from?: string; to?: string } // a person, and how they feel about the player: this or better, this or worse
   | { held: string } // a picture whose label could not be corrected
   | { loose: string } // a picture that has its label, and nothing holds it
   | { not: Condition }
@@ -63,10 +63,10 @@ export type Story = Content & {
   goodbyes: Record<number, string>
   /** Mails for the first and second notice. The third notice is being fired. */
   notices: [string, string]
-  /** The first bad night is forgiven if this person is in the best mood. The mail comes in place of the notice. */
-  favor?: { person: string; mail: string }
-  /** On this day one wrong label costs nothing and isn't corrected, if this person is in the best mood. */
-  mercy?: { person: string; day: number }
+  /** The first bad night is forgiven if this person feels like this or better. The mail comes in place of the notice. */
+  favor?: { person: string; from: string; mail: string }
+  /** On this day one wrong label costs nothing and isn't corrected, if this person feels like this or better. */
+  mercy?: { person: string; from: string; day: number }
   /** People whose letters are in the machine from the beginning. */
   kept?: string[]
   /** Pictures and their only line, for whoever was promoted. */
@@ -147,6 +147,7 @@ export type Ask = {
 export type SavedSent = { id: string; key: string; day: number; to: string; subject: string; body: string }
 /** `map` is there once somebody has changed rooms or is gone. `fell` is the room whose number fell. */
 export type SavedFloor = { off: number[]; busy: number[]; map?: FloorMap; fell?: number; hint?: number; porter?: number; /** Where the letters go, and how many are there. */ letters?: { rooms: number[]; shown: number } }
+export type Verdict = { request: string; answer: string; sent: string; day: number }
 export type Pick = { day: number; set: string; picture: string; description: string }
 
 /** Everything that happened to one player so far. A checkpoint is a copy of this. */
@@ -178,8 +179,8 @@ export type Run = {
   /** By telephone call: the speaker the player gave to each line. */
   calls: Record<string, (1 | 2)[]>
   signals: string[]
-  /** By request: what the player did about it, and in which mail. The moods follow from this, they are never saved. */
-  verdicts: Record<string, { answer: string; sent: string; /** How often in a row. */ times: number }>
+  /** What the judge said, mail by mail. `day` is the day of the mail. The moods follow from this, they are never saved. What somebody else was told is here, too, with the signal as `request`. */
+  verdicts: Verdict[]
   /** The wrong picture that nobody felt like correcting. */
   spared?: string
   /** Somebody has lost a notice for the player. */
@@ -211,7 +212,7 @@ const ADDRESS = /[a-z0-9.]+@marlow\.corp/g
 const EXAMPLES = 10, TRIES = 3, PAUSES = [60_000, 5 * 60_000, 15 * 60_000]
 
 export function createEngine(story: Story, random: () => number = Math.random, clock: () => number = Date.now, /** How long one try of a model may take, in milliseconds. 0: there is no model, and the script answers. */ hold = 0) {
-  const moodNames = Object.entries(story.moods ?? {}).flatMap(([x, m]) => m.names.map((n) => `${x}_${n}`))
+  const moodNames = Object.entries(story.moods ?? {}).flatMap(([x, m]) => moodFacts(x, m))
   const stateOf = (run: Run): State => {
     const state = story.states[run.state]
     if (!state) throw new Error(`no state ${run.state}`)
@@ -286,7 +287,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if ('wroteTo' in c) return run.sent.some((s) => s.to === story.people[c.wroteTo].address)
     if ('picked' in c) return run.picks.some((p) => p.picture === c.picked && c.as.includes(p.description))
     if ('chose' in c) return c.as.includes(run.choices[c.chose])
-    if ('mood' in c) return feels(run, c.mood) === c.is
+    if ('mood' in c) return (!c.from || feelsLike(run, c.mood, c.from)) && (!c.to || moodAt(run, c.mood) <= rank(c.mood, c.to))
     if ('held' in c) return isHeld(run, c.held)
     if ('loose' in c) return run.picks.some((p) => p.picture === c.loose) && !isHeld(run, c.loose)
     if ('not' in c) return !holds(run, c.not)
@@ -294,41 +295,61 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     return c.all.every((x) => holds(run, x))
   }
 
-  type Request = Mood['requests'][number]
-  /** What this person has asked for in this game so far. `asked` is the request in words. */
-  const requestsOf = (run: Run, person: string): (Request & { text: string })[] => (story.moods?.[person].requests ?? []).flatMap((r) => {
+  type Request = Motive['requests'][number] & { motive: Motive }
+  const allRequests = (person: string): Request[] => (story.moods?.[person]?.motives ?? []).flatMap((motive) => motive.requests.map((r) => ({ ...r, motive })))
+  /** What this person has asked for in this game so far. `text` is the request in words. */
+  const requestsOf = (run: Run, person: string): (Request & { text: string })[] => allRequests(person).flatMap((r) => {
     const mail = Object.keys(r.asked).find((m) => holds(run, { got: m }))
     return mail ? [{ ...r, text: r.asked[mail] }] : []
   })
-  /** Always counted again from what the player did, so it can't get lost or run away. Without an answer from the judge nothing moves. */
-  function feels(run: Run, person: string): string {
-    const mood = story.moods![person], { address } = story.people[person], mine = requestsOf(run, person)
-    const step = (n: number, by: number) => Math.max(-1, Math.min(1, n + by))
-    const at = mood.requests.reduce((before, r) => {
-      const n = (mood.also ?? []).filter((x) => x.before === r.id && run.signals.includes(x.signal)).reduce((n, x) => step(n, x.step), before)
-      if (!mine.some((x) => x.id === r.id)) return n
-      const over = r.day < run.day, verdict = run.verdicts[r.id], a = verdict && mood.answers[verdict.answer]
-      const by = a ? (over && a.over) || a.step : over && !verdict && !run.sent.some((s) => s.to === address && s.day === r.day) ? mood.silent : 0
-      return step(n, by)
-    }, 0)
-    return mood.names[at + 1]
+  /** Where the player stands with a request: the last verdict that moved something. Small talk takes nothing back. `times`: how often in a row. */
+  function standing(run: Run, r: Request, verdicts = run.verdicts): (Verdict & { times: number }) | undefined {
+    const mine = verdicts.filter((v) => v.request === r.id), moved = mine.filter((v) => r.motive.answers[v.answer]?.step), last = moved.at(-1) ?? mine.at(-1)
+    return last && { ...last, times: moved.length - 1 - moved.findLastIndex((v) => v.answer !== last.answer) }
   }
-  const moodFacts = (run: Run) => Object.keys(story.moods ?? {}).map((x) => `${x}_${feels(run, x)}`)
+  const rank = (person: string, state: string) => {
+    const at = story.moods![person].states.findIndex((s) => s.id === state)
+    if (at < 0) throw new Error(`${person} is never ${state}`)
+    return at
+  }
+  /** Always counted again from what the player did, day by day, so it can't get lost or run away. Without an answer from the judge nothing moves. */
+  function moodAt(run: Run, person: string): number {
+    const mood = story.moods![person], { address } = story.people[person], mine = requestsOf(run, person), liked = new Set<string>()
+    let at = rank(person, mood.start)
+    const move = (by = 0) => { at = Math.max(0, Math.min(mood.states.length - 1, at + by)) }
+    for (let day = 1; day <= run.day; day++) {
+      // The morning after: did it stay at that, or did nothing come at all?
+      for (const r of mine) if (r.day === day - 1) {
+        const last = standing(run, r, run.verdicts.filter((v) => v.day < day))
+        if (last) move(r.motive.answers[last.answer]?.over)
+        else if (!run.sent.some((s) => s.to === address && s.day === r.day)) move(r.motive.silent)
+      }
+      for (const v of run.verdicts) if (v.day === day) {
+        const step = mine.find((r) => r.id === v.request)?.motive.answers[v.answer]?.step ?? mood.also?.find((x) => x.signal === v.request)?.step ?? 0
+        if (step > 0 && liked.has(v.request)) continue
+        if (step > 0) liked.add(v.request)
+        move(step)
+      }
+    }
+    return at
+  }
+  const feels = (run: Run, person: string) => story.moods![person].states[moodAt(run, person)].id
+  const feelsLike = (run: Run, person: string, from: string) => moodAt(run, person) >= rank(person, from)
+  const feelings = (run: Run) => Object.entries(story.moods ?? {}).flatMap(([x, m]) => moodFacts(x, m, moodAt(run, x)))
   /** The request that this mail may be an answer to. Once the player has done it, it is over. */
   function requestFor(run: Run, person: string, sent: SavedSent): (Request & { text: string }) | undefined {
-    if (!story.moods?.[person]) return undefined
-    return requestsOf(run, person).find((r) => r.day <= sent.day && sent.day <= (r.until ?? r.day) && run.verdicts[r.id]?.sent !== sent.id && !story.moods![person].answers[run.verdicts[r.id]?.answer]?.done)
+    return requestsOf(run, person).find((r) => r.day <= sent.day && sent.day <= (r.until ?? r.day) && !run.verdicts.some((v) => v.request === r.id && (v.sent === sent.id || r.motive.answers[v.answer]?.done)))
   }
   /** The judge has read a mail. Until then the story goes by what the script made of it. */
   function decide(p: Progress, person: string, request: string, answer: string, sent: string): void {
-    const { run } = p, mood = story.moods?.[person], r = mood?.requests.find((x) => x.id === request)
-    if (!mood || !r || !Object.hasOwn(mood.answers, answer)) return
-    // A mail about something else takes nothing back.
-    const old = run.verdicts[r.id], { step, push } = mood.answers[answer]
-    if (step || !old) run.verdicts[r.id] = { answer, sent, times: old?.answer === answer ? old.times + 1 : 1 }
-    const all = Object.values(r.signals ?? {}), now = r.signals?.[run.verdicts[r.id].answer]
-    const pushed = push && run.verdicts[r.id].times >= push.after ? push.signal : undefined
-    run.signals = [...new Set([...run.signals.filter((s) => !all.includes(s)), ...(now ? [now] : []), ...(pushed ? [pushed] : [])])]
+    const { run } = p, r = allRequests(person).find((x) => x.id === request)
+    if (!r || !Object.hasOwn(r.motive.answers, answer)) return
+    const day = run.sent.find((s) => s.id === sent)?.day ?? run.day
+    run.verdicts.push({ request, answer, sent, day })
+    const now = standing(run, r)!, { push } = r.motive.answers[now.answer], all = Object.values(r.signals ?? {}), signal = r.signals?.[now.answer]
+    const pushed = push && now.times >= push.after ? push.signal : undefined
+    if (pushed && !run.signals.includes(pushed)) run.verdicts.push({ request: pushed, answer: '', sent, day })
+    run.signals = [...new Set([...run.signals.filter((s) => !all.includes(s)), ...(signal ? [signal] : []), ...(pushed ? [pushed] : [])])]
     if (!run.ending && !run.clockedOut) settle(p)
   }
 
@@ -339,7 +360,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
 
   /** What the player wrote in the mail that raised a signal. */
   function wrote(run: Run, name: string): string {
-    const judged = Object.values(story.moods ?? {}).flatMap((m) => m.requests).map((r) => ({ verdict: run.verdicts[r.id], r })).find(({ verdict, r }) => verdict && r.signals?.[verdict.answer] === name)?.verdict
+    const judged = Object.keys(story.moods ?? {}).flatMap(allRequests).map((r) => ({ verdict: standing(run, r), r })).find(({ verdict, r }) => verdict && r.signals?.[verdict.answer] === name)?.verdict
     const answers = Object.values(story.answers).flat()
     const mail = [...run.mail, ...run.waiting.map((w) => w.mail)].find((m) => 'said' in m && m.said.some((id) => answers.find((a) => a.id === id)?.signals.includes(name)))
     const id = judged?.sent ?? (mail && 're' in mail ? mail.re : ''), body = run.sent.find((s) => s.id === id)?.body ?? ''
@@ -467,7 +488,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const [now, ...older] = files.map((f) => story.answers[f]), today = sentToday(run).map((s) => s.id)
     const said = [...run.mail, ...run.waiting.map((w) => w.mail)].flatMap((m) => 'said' in m && m.from === person ? m.said.map((id) => ({ id, today: today.includes(m.re) })) : [])
     const facts = [
-      ...run.signals, ...moodFacts(run), `day${run.day}`,
+      ...run.signals, ...feelings(run), `day${run.day}`,
       ...(run.sent.some((s) => s.to === sent.to && s.day < run.day) ? ['met'] : []),
       ...(run.sets.some((id) => finished(run, id)) ? ['worked'] : []),
       ...run.sets.filter((id) => labeled(run, id)).map((id) => `did_${id}`), ...run.sets.filter((id) => finished(run, id)).map((id) => `done_${id}`),
@@ -515,17 +536,18 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const { run } = p, { from: person, re } = w.mail, sent = run.sent.find((s) => s.id === re)!, isNew = isReplaced(run, person), voice = isNew ? `${person}-new` : person
     const mood = isNew ? undefined : story.moods?.[person], open = mood && requestFor(run, person, sent), here = mood && requestsOf(run, person).find((r) => r.day <= sent.day && sent.day <= (r.until ?? r.day))
     // Nobody has judged this mail (yet), so what the script made of it isn't worth telling.
-    const unsure = open ? Object.values(open.signals ?? {}) : [], done = here && run.verdicts[here.id]?.sent === re ? run.verdicts[here.id] : undefined, react = done && mood!.answers[done.answer]?.now
+    const said = here && run.verdicts.findIndex((v) => v.request === here.id && v.sent === re), done = said !== undefined && said >= 0 ? { answer: run.verdicts[said].answer, times: standing(run, here!, run.verdicts.slice(0, said + 1))!.times } : undefined
+    const unsure = open || done ? Object.values(here!.signals ?? {}) : [], react = done && here!.motive.answers[done.answer]?.now
     const news = done ? [Array.isArray(react) ? react[Math.min(done.times, react.length) - 1] : react, here!.now?.[done.answer]].filter(Boolean).join(' ') : ''
     // A block that moves the story is no example: a model that likes it would say it when nothing has happened.
-    const feelings = moodFacts(run), inMood = (a: Answer) => a.needs.every((n) => !moodNames.includes(n.replace('-', '')) || feelings.includes(n.replace('-', '')) !== n.startsWith('-'))
+    const felt = feelings(run), inMood = (a: Answer) => a.needs.every((n) => !moodNames.includes(n.replace('-', '')) || felt.includes(n.replace('-', '')) !== n.startsWith('-'))
     const known = voices(run, person).slice(-1).flatMap((f) => story.answers[f]).filter((a) => a.kind !== 'always' && !a.signals.length && inMood(a)), all = Object.values(story.answers).flat().filter((a) => w.mail.said.includes(a.id))
     // The mail was for somebody else, who didn't get to answer it.
     const now = isNew && sent.day < story.replaced[person] ? [] : all.filter((a) => inMood(a) && !a.signals.some((s) => unsure.includes(s) || !run.signals.includes(s)))
     // For what the character knows: signals, finished sets, and what became of people. What this mail sets off hasn't happened yet for them.
-    const facts = [...feelings, ...run.signals.filter((x) => !now.some((a) => a.signals.includes(x))), ...Object.keys(story.sets).filter((id) => finished(run, id)).map((id) => `done_${id}`), ...Object.keys(story.people).filter((x) => fate(run, x) !== 'here').map((x) => `${x}_${fate(run, x)}`)]
+    const facts = [...felt, ...run.signals.filter((x) => !now.some((a) => a.signals.includes(x))), ...Object.keys(story.sets).filter((id) => finished(run, id)).map((id) => `done_${id}`), ...Object.keys(story.people).filter((x) => fate(run, x) !== 'here').map((x) => `${x}_${fate(run, x)}`)]
     const knows = (story.knows?.[voice] ?? []).filter((f) => f.from <= run.day && run.day <= f.to && f.needs.every((n) => n.startsWith('-') ? !facts.includes(n.slice(1)) : facts.includes(n))).map((f) => f.text)
-    if (mood) for (const r of requestsOf(run, person)) knows.push(`${r.day === run.day ? 'Today' : `On day ${r.day}`} ${mood.line.replace('{asked}', r.text)} ${mood.answers[run.verdicts[r.id]?.answer]?.knows ?? mood.open[r.day === run.day ? 0 : 1]}`.trim())
+    if (mood) for (const r of requestsOf(run, person)) knows.push(`${r.day === run.day ? 'Today' : `On day ${r.day}`} ${r.motive.line.replace('{asked}', r.text)} ${r.motive.answers[standing(run, r)?.answer ?? '']?.knows ?? r.motive.open[r.day === run.day ? 0 : 1]}`.trim())
     // The subject of a reply is somebody else's words.
     const whole = /^(re:|\(no subject\)$)/i.test(sent.subject) ? sent.body : `${sent.subject}\n\n${sent.body}`
     const earlier = run.sent.filter((s) => s.to === sent.to && s.id !== re && Number(s.id.slice(1)) < Number(re.slice(1))).slice(-8)
@@ -542,8 +564,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       examples: [...letters, ...known.filter((_, i) => i % Math.ceil(known.length / EXAMPLES) === 0).map((a) => a.body)],
       say: now.filter((a) => a.kind !== 'default' && a.kind !== 'always' && !a.signals.length).map((a) => a.body.replace(SIGNATURE, '')),
       moves: [...(news ? [news] : now.filter((a) => a.signals.length > 0).map((a) => a.body.replace(SIGNATURE, '')))],
-      ...(mood && { mood: mood.tells[mood.names.indexOf(feels(run, person))] }),
-      ...(open && { question: { mail: whole, text: mood!.judge.replace('{asked}', open.text), answers: Object.fromEntries(Object.entries(mood!.answers).map(([id, a]) => [id, a.means])) } }),
+      ...(mood && { mood: mood.states[moodAt(run, person)].tells }),
+      ...(open && { question: { mail: whole, text: open.motive.judge.replace('{asked}', open.text), answers: Object.fromEntries(Object.entries(open.motive.answers).map(([id, a]) => [id, a.means])) } }),
       must: now.flatMap((a) => a.must),
       last: now.some((a) => a.kind === 'always'),
       addresses: [...run.addresses, ...knows.flatMap((k) => k.match(ADDRESS) ?? []), ...now.flatMap((a) => a.must.filter((m) => m.includes('@')))],
@@ -664,7 +686,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if (!story.days[next]) { run.clockedOut = false; return } // the story isn't written further yet
     let notice: string | null = null
     const bad = run.reported || (run.quality < story.rules.noticeBelow && !goodDay(run)), { favor } = story
-    if (bad && favor && !run.favor && feels(run, favor.person) === story.moods![favor.person].names[2]) {
+    if (bad && favor && !run.favor && feelsLike(run, favor.person, favor.from)) {
       run.favor = true
       notice = favor.mail
     } else if (bad) {
@@ -679,7 +701,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   function start(): Progress {
     const run: Run = {
       seed: Math.floor(random() * 2 ** 31),
-      day: 1, state: '', clockedOut: false, ending: null, mail: [], sent: [], waiting: [], steps: 0, sets: [], picks: [], floors: {}, endings: {}, choices: {}, calls: {}, training: null, surveys: {}, signals: [], verdicts: {}, heard: [],
+      day: 1, state: '', clockedOut: false, ending: null, mail: [], sent: [], waiting: [], steps: 0, sets: [], picks: [], floors: {}, endings: {}, choices: {}, calls: {}, training: null, surveys: {}, signals: [], verdicts: [], heard: [],
       addresses: [], quality: 100, closeness: 0, notices: 0, reported: false,
     }
     const p: Progress = { run, mornings: [], draw: {} }
@@ -760,7 +782,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       run.picks.push(pick)
       const right = isRight(run, pick)
       const { mercy } = story
-      if (!right && mercy?.day === run.day && !run.spared && !isHeld(run, pick.picture) && feels(run, mercy.person) === story.moods![mercy.person].names[2]) { run.spared = pick.picture; return settle(p) }
+      if (!right && mercy?.day === run.day && !run.spared && !isHeld(run, pick.picture) && feelsLike(run, mercy.person, mercy.from)) { run.spared = pick.picture; return settle(p) }
       if (right) run.closeness++
       score(run, right ? story.rules.right : story.rules.wrong)
     } else if (a.type === 'mark') {

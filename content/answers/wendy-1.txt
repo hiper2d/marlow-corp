@@ -26,7 +26,7 @@ You have already agreed to all of that! I can send you a copy as soon as you've 
 Wendy Aldous
 Human Resources
 
-# colleague*, coworker*, who else, staff, list, others, team, gordon, manager ?-wendy_pleased
+# colleague*, coworker*, who else, staff, list, others, team, gordon, manager ?-wendy_good_up
 We don't share lists of employees, so that everybody can enjoy meeting each other!
 
 Between us, once you know somebody's name, you practically have their address.
@@ -34,7 +34,7 @@ Between us, once you know somebody's name, you practically have their address.
 Wendy Aldous
 Human Resources
 
-# colleague*, coworker*, who else, staff, list, others, team, who works ?wendy_pleased
+# colleague*, coworker*, who else, staff, list, others, team, who works ?wendy_good_up
 I'm not supposed to! But you've been so helpful. Bett Kowal has been here for eleven years. It's kowal.b@marlow.corp.
 
 You didn't get that from me. I've put down that you guessed it.

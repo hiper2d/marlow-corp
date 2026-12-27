@@ -54,18 +54,22 @@ The player works from home for a data labeling company. The whole game is the co
 
 ## Moods
 
-- **Two people like the player more or less:** Wendy and the Helpdesk. Each has three moods. Nobody ever tells the player, they notice it in how these two write and in what they do.
-- **A model judges, the game decides.** When the player writes to one of them on a day with an open request, a decision model reads the mail and picks one of a few fixed answers, for example "did it", "refused" or "something else". The game turns that into a mood, one step for each request. A player who writes "Wendy is pleased now" gets nowhere.
-- **No verdict, no change.** If the model fails or isn't sure, the mood stays and the day goes on.
-- Not writing at all counts, too, on the next day. That needs no model.
-- Only the verdicts are saved. The mood is worked out from them every time.
+- **Two people feel something about the player:** Wendy and the Helpdesk. Each is in one of five states: very bad, bad, neutral, good, very good. Both start at neutral. Nobody ever tells the player, they notice it in how these two write and in what they do.
+- **Each has a motivation.** Wendy wants to be obeyed, the Helpdesk wants no trouble. A motivation comes with a question, for example "What does the writer do about Wendy's request?", and a few fixed answers.
+- **A model judges, the game decides.** When the player writes to one of them while a request is open, a decision model reads the mail and picks one of the answers. Each answer moves the state one step up, one step down or not at all. A player who writes "Wendy is pleased now" gets nowhere.
+- **Every mail counts.** Three refusals are three steps down. A step up counts once per request, so nobody can collect points with the same mail.
+- **The next morning can add a step.** Not writing at all counts, and so does leaving it at something else. That needs no model.
+- **No verdict, no change.** If the model fails or isn't sure, the state stays and the day goes on.
+- Only the verdicts are saved. The state is worked out from them every time.
 
-| Who | Asks or writes | Likes | If they like the player | If they don't |
+| Who | Asks or writes | One step up | One step down | What it changes |
 |---|---|---|---|---|
-| Wendy | Day 1: one of three texts, drawn. Day 2 and 3: one more thing each | Whoever does it. Quality and truth don't matter | A colleague's name and address when asked. One notice gets lost | More forms, no names |
-| Helpdesk | Day 2: a request was approved or rejected (drawn), and never which one | Whoever ignores that, or shrugs | On day 3 one wrong label costs nothing and stays | Short answers. After the third question about it, it tells Wendy, who likes the player less, and the request is "in progress" |
+| Wendy | Day 1: one of three texts, drawn. Day 2 and 3: one more thing each | Doing it. Quality and truth don't matter | Refusing, making fun of it, or not doing it until the evening | From good: a colleague's name and address when asked. Very good: one notice gets lost. Bad or worse: more forms, no names |
+| Helpdesk | Day 2: a request was approved or rejected (drawn), and never which one | Shrugging. Also a day without a question about it | Each question about it | From good: on day 3 one wrong label costs nothing and stays. Bad or worse: short answers. After the third question it tells Wendy, who goes down a step, and the request is "in progress" |
 
-The texts and the rules are in `content/moods.json`.
+The earliest evening with a very good Wendy is day 2, so she never loses the notice of the first night.
+
+The states, motivations and texts are data, in `content/moods.json`. Another state or another motivation needs no new code, as long as one person doesn't ask for two things on the same day: a mail is judged once.
 
 ## The assistant
 

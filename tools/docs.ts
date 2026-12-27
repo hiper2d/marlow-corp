@@ -27,6 +27,7 @@ const conditionsOf = (s: State): Condition[] => [
 const lines = (picture: string, as: string[]) => Object.values(story.sets).flatMap((s) => s.type === 'picture' ? s.tasks : []).filter((t) => t.picture === picture).flatMap((t) => as.map((k) => `"${t.descriptions[k]}"`)).join(' or ')
 const message = (pair: string, option: string) => Object.values(story.sets).flatMap((s) => s.type === 'person' ? [...s.tasks, ...s.more ?? []] : []).find((t) => t.id === pair)?.options[option] ?? option
 
+const plain = (state: string) => state.replace('_', ' ')
 /** A condition in plain words. */
 export function say(c: Condition, inside = false): string {
   const named = phrases.get(c)
@@ -40,7 +41,7 @@ export function say(c: Condition, inside = false): string {
   if ('wroteTo' in c) return `the player has written to ${first(c.wroteTo)}`
   if ('picked' in c) return c.as.length === 4 ? `${choices[c.picked]?.name} is labeled` : `the player said ${lines(c.picked, c.as)}`
   if ('chose' in c) return `the player took "${c.as.map((o) => message(c.chose, o)).join('" or "')}" for the message from a person`
-  if ('mood' in c) return `${first(c.mood)} is ${c.is} with the player`
+  if ('mood' in c) return `${first(c.mood)}'s feelings for the player are ${[c.from && `${plain(c.from)} or better`, c.to && `${plain(c.to)} or worse`].filter(Boolean).join(' and ')}`
   if ('held' in c) return `the label on ${choices[c.held]?.name} holds`
   if ('loose' in c) return `the label on ${choices[c.loose]?.name} does not hold`
   if ('not' in c) return `not: ${say(c.not, true)}`
@@ -101,7 +102,8 @@ export function problems(all: Walk[]): string[] {
   for (const d of decisions) if (!d.uses.length && !d.later) bad.push(`nothing reads ${d.id}, and tools/meanings.ts does not say why it is saved`)
   for (const s of Object.keys(story.sets)) if (!sets.has(s)) bad.push(`nobody ever got the set ${s}`)
   if (story.favor && !mails.has(`night ${story.favor.mail}`)) bad.push(`the mail ${story.favor.mail} never comes`)
-  for (const m of Object.values(story.moods ?? {})) for (const r of m.requests) {
+  for (const [x, m] of Object.entries(story.moods ?? {})) for (const { id } of m.states) if (!all.some((w) => w.moods.some((y) => y.endsWith(` ${x}_${id}`)))) bad.push(`${x} never feels ${id}`)
+  for (const m of Object.values(story.moods ?? {})) for (const r of m.motives.flatMap((x) => x.requests)) {
     for (const x of Object.keys(r.asked)) if (![...mails].some((y) => y.endsWith(` ${x}`))) bad.push(`${r.id}: nobody ever got ${x}`)
     for (const s of Object.values(r.signals ?? {})) if (!signals[s]) bad.push(`the signal ${s} is not in tools/meanings.ts`)
   }
@@ -138,7 +140,7 @@ function overview(): string {
     if (day < lastDay) all.push(`<path class="arrow night" d="M${x(day) + w + 11} ${floor}V${y(0) + h / 2}H${x(day + 1) - 3}"/>`)
   }
   const width = lastDay * W - 10, last = floor + 34 + 30
-  all.push(`<rect class="review" x="6" y="${floor}" width="${width - 10}" height="34" rx="4"/>${label('Every night the work is reviewed, and then the next morning comes. If Wendy is pleased, she loses one notice', width / 2, floor + 21, 90)}`)
+  all.push(`<rect class="review" x="6" y="${floor}" width="${width - 10}" height="34" rx="4"/>${label('Every night the work is reviewed, and then the next morning comes. If Wendy likes the player very much, she loses one notice', width / 2, floor + 21, 90)}`)
   const ends: [string, string, string][] = [
     ['Fired', `The third bad night. The first two bring a notice.`, 'fired'], ['Promoted', 'It knows the player well enough to do without them.', 'promoted'], [`After day ${lastDay}`, 'The story is not written further yet.', 'open'],
   ]
@@ -200,10 +202,10 @@ const card = (d: Decision) => `<li><b>${esc(d.title)}</b><br><span>${esc(d.how)}
 /** What somebody asks for in this state, and what it does to them. */
 function asked(s: State): string {
   const here = (s.enter ?? []).flatMap(mailsOf).map((m) => m.mail)
-  const all = Object.entries(story.moods ?? {}).flatMap(([person, m]) => m.requests.filter((r) => Object.keys(r.asked).some((x) => here.includes(x))).map((r) => {
+  const all = Object.entries(story.moods ?? {}).flatMap(([person, mood]) => mood.motives.flatMap((m) => m.requests.filter((r) => Object.keys(r.asked).some((x) => here.includes(x))).map((r) => {
     const wanted = [...new Set(Object.entries(r.asked).filter(([x]) => here.includes(x)).map(([, t]) => t))], way = (n: number) => n > 0 ? 'one step up' : n < 0 ? 'one step down' : 'no change'
-    return `<p>What ${first(person)} is told: ${esc(m.line.replace('{asked}', wanted.join(', or ')))} A model reads what the player writes and picks one of these. It moves the mood one step at most: ${m.names.join(', ')}.</p><ul>${Object.entries(m.answers).map(([id, a]) => `<li><b>${id}</b>: ${way(a.step)}${a.over ? `, ${way(a.over)} if it stays at that until the evening` : ''}. ${esc(a.means)}${a.push ? ` After ${a.push.after} times: the player ${esc(signals[a.push.signal]?.text ?? a.push.signal)}.` : ''}</li>`).join('')}<li><b>no mail at all</b>: ${way(m.silent)}, on the next day</li></ul>`
-  }))
+    return `<p>${esc(m.wants)}. What the model is told: ${esc(m.line.replace('{asked}', wanted.join(', or ')))}</p><p>A decision model reads each mail and picks one of these. It moves the state one step at a time: ${mood.states.map((x) => plain(x.id)).join(', ')}. A step up counts once.</p><ul>${Object.entries(m.answers).map(([id, a]) => `<li><b>${id}</b>: ${way(a.step)}${a.over ? `, and ${way(a.over)} on the next morning if it stays at that` : ''}. ${esc(a.means)}${a.push ? ` After ${a.push.after} times: the player ${esc(signals[a.push.signal]?.text ?? a.push.signal)}.` : ''}</li>`).join('')}<li><b>no mail at all</b>: ${way(m.silent)}, on the next day</li></ul>`
+  })))
   return all.length ? `<h3>What it does to people</h3>${all.join('')}` : ''
 }
 

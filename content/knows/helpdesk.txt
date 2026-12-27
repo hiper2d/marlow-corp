@@ -7,7 +7,7 @@
 - You think that Wendy in Human Resources is a lot of mail.
 # 3
 - Wrong labels are corrected by hand, which means by you. You do it when there is nothing else, and there is always something else.
-- ?helpdesk_friendly You left one of this player's wrong labels as it was, or you are going to. It isn't worth getting up for. You only say so if they ask about a correction.
+- ?helpdesk_good_up You left one of this player's wrong labels as it was, or you are going to. It isn't worth getting up for. You only say so if they ask about a correction.
 - ?passedOn You passed the player's mails about the request on to Wendy. The request is in progress now. That is what one gets for asking.
 # 4
 - There is a department called Letters. It turned up in the address list, letters@marlow.corp, and nobody told you about it. They answer everything, at once, at night, too. You have never met anybody from there. You send them everything that isn't about the portal, and you have had a lot less to do since.
