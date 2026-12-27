@@ -15,7 +15,8 @@ import { FileStore } from '../server/store.ts'
 import { isWord } from '../server/terminal.ts'
 import { signals } from '../tools/meanings.ts'
 import { story } from '../server/story.ts'
-import { check, conversation, createWriter, instructions, SPENDING, Unpaid, type Models } from '../server/writer.ts'
+import { SPENDING, Unpaid } from '../server/purse.ts'
+import { check, conversation, createWriter, instructions, type Models } from '../server/writer.ts'
 
 let dir: string
 before(async () => { dir = await mkdtemp(join(tmpdir(), 'marlow-')) })
@@ -128,7 +129,7 @@ test('what a character knows grows with the days and follows what happened', () 
   for (const [voice, facts] of Object.entries(story.knows!)) {
     assert.ok(texts[voice], voice)
     // Whoever has read it could say it, so the word can't be in here.
-    for (const f of facts) { assert.ok(!isWord(f.text)); for (const n of f.needs) assert.ok(signals[n.replace('-', '')] || [...Object.keys(story.sets).map((s) => `done_${s}`), ...Object.keys(story.gone).map((x) => `${x}_gone`), ...Object.keys(story.replaced).map((x) => `${x}_replaced`)].includes(n.replace('-', '')), `${voice}: ${n}`) }
+    for (const f of facts) { assert.ok(!isWord(f.text)); for (const n of f.needs) assert.ok(signals[n.replace('-', '')] || [...Object.keys(story.sets).map((s) => `done_${s}`), ...Object.entries(story.moods!).flatMap(([x, m]) => m.names.map((y) => `${x}_${y}`)), ...Object.keys(story.gone).map((x) => `${x}_gone`), ...Object.keys(story.replaced).map((x) => `${x}_replaced`)].includes(n.replace('-', '')), `${voice}: ${n}`) }
   }
   assert.ok(!isWord(Object.values(texts).join('\n')))
   assert.deepEqual(Object.keys(story.knows!).sort(), Object.keys(texts).filter((t) => t !== 'rules').sort(), 'everybody who has a prompt knows something')
@@ -204,8 +205,7 @@ test('an address that somebody passes on is allowed and has to be there, any oth
 })
 
 test('a first mail to Wendy about something else: nothing the model gets can thank for a meal', () => {
-  for (const body of ['hello', 'my cat walked over the keyboard', 'do you have pets?', 'Hello, my cat walked over the keyboard this morning, I hope it did not break anything. Do you have pets?']) assert.doesNotMatch(instructions(texts, asked(1, 'aldous.w', body)), /lovely meal/, body)
-  assert.match(asked(1, 'aldous.w', 'My aunt made soup and there was no bread. My uncle came late, as always, and nobody asked him why.').moves.join(), /lovely meal/)
+  for (const body of ['hello', 'my cat walked over the keyboard', 'do you have pets?', 'Hello, my cat walked over the keyboard this morning, I hope it did not break anything. Do you have pets?']) assert.doesNotMatch(instructions(texts, asked(1, 'aldous.w', body)), /lovely thing/, body)
 })
 
 test('a mail is tidied, and one that breaks the game is not sent', () => {
@@ -227,7 +227,7 @@ test('the money: everybody together stops at the limit, and failed calls count u
   const ask = asked(1, 'teague.g', 'How is the weather over there?'), today = () => Date.UTC(2026, 11, 26)
   const spend = async (models: Models & { calls: number }, players: number, tries: number, store = new FileStore(dir), now = today) => {
     const w = createWriter(models, store, texts, now, LIMIT)
-    for (let i = 0; i < players; i++) for (let k = 0; k < tries; k++) await w.write(`p${i}`, ask)
+    for (let i = 0; i < players; i++) for (let k = 0; k < tries; k++) await w.write(ask)
     return models.calls
   }
   const LIMIT = 0.02
@@ -243,10 +243,10 @@ test('the money: everybody together stops at the limit, and failed calls count u
     await spend(fake('Fine.', 0.003), 1, 10, store)
     assert.ok(await spend(fake('Fine.', 0.003), 1, 1, store, () => today() + 86400000), 'tomorrow is another day')
     const free = { ...fake('Fine.'), price: () => 0 }
-    assert.equal(await createWriter(free, new FileStore(dir), texts).write('p', ask), null, 'no price, no call')
+    assert.equal(await createWriter(free, new FileStore(dir), texts).write(ask), null, 'no price, no call')
     // At the same time.
     const many = fake('Fine.', 0.003), w = createWriter(many, new FileStore(dir), texts, today, LIMIT)
-    await Promise.all(Array.from({ length: 30 }, () => w.write('p', ask)))
+    await Promise.all(Array.from({ length: 30 }, () => w.write(ask)))
     assert.ok(many.calls <= 6)
   })
 })

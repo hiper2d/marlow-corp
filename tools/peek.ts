@@ -16,6 +16,7 @@ const mail = (id: string) => `${esc(story.people[story.mails[id].from].name.spli
 function comes(e: Effect): string {
   if ('mail' in e) return `<li>Mail from ${mail(e.mail)}${e.when ? `, if ${esc(say(e.when))}` : ''}</li>`
   if ('oneOf' in e) return `<li class="one"><b>One of these mails</b><ul>${e.oneOf.map((o) => `<li>${mail(o.mail)} <i>${o.when ? `if ${esc(say(o.when))}` : 'otherwise'}</i></li>`).join('')}</ul></li>`
+  if ('drawn' in e) return `<li class="one"><b>One of these mails, drawn</b><ul>${e.drawn.map((m) => `<li>${mail(m)}</li>`).join('')}</ul></li>`
   if ('assign' in e) return `<li>Task: ${TITLES[story.sets[e.assign].type]}</li>`
   if ('draw' in e) return '<li>Task: one that was drawn for this game</li>'
   return 'train' in e ? '<li>Training</li>' : ''

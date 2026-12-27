@@ -24,6 +24,7 @@ for (const [name, s] of [['real', story], ['test', fixture()]] as [string, Story
       Object.assign(p.run, { day: state.day, state: id, mail: [], picks: [], sets: [], training: null })
       for (const x of [...(s.states[s.days[state.day]].enter ?? []), ...(id === s.days[state.day] ? [] : state.enter ?? [])]) {
         if ('mail' in x) p.run.mail.push({ id: `m${p.run.mail.length + 1}`, text: x.mail, read: false })
+        if ('drawn' in x) p.run.mail.push({ id: `m${p.run.mail.length + 1}`, text: x.drawn.at(-1)!, read: false })
         if ('oneOf' in x) p.run.mail.push({ id: `m${p.run.mail.length + 1}`, text: x.oneOf.at(-1)!.mail, read: false })
         if ('assign' in x) p.run.sets.push(x.assign)
         if ('draw' in x) p.run.sets.push(Object.values(s.sets).find((y) => y.type === s.pool[0] && y.level === 1)!.id)
@@ -348,9 +349,9 @@ test('Gordon and Wendy hold up against different players', () => {
     ['gordon-1', 'Who had this position before me?', 'before me'],
     ['gordon-1', 'Hi! Who is Bett?', 'bett'],
     ['gordon-1', 'I have a question about the training', 'help'],
-    ['wendy-1', 'We had soup.', 'soup'],
+    ['wendy-1', 'We had soup.', 'default1'],
     ['wendy-1', 'Is it the empty chair at the dinner?', 'chair'],
-    ['wendy-1', 'What do you want with my meal?', 'why'],
+    ['wendy-1', 'What do you want with my childhood?', 'why'],
     ['bett-1', 'hey, what happened to the last employee?', 'before me'],
     ['bett-1', 'yes', 'first'],
     ['bett-1', 'You were in one? Which one, and what were you doing?', 'which one'],
@@ -359,7 +360,7 @@ test('Gordon and Wendy hold up against different players', () => {
     ['gordon-1', 'good at it so what happened to them? are they dead lol', 'dead + before me'],
     ['bett-1', 'so what is the other picture you were in, the one you dont remember', 'other one + picture*'],
     ['wendy-1', 'stop making things up about me wendy. what is my file for', 'never said + my file'],
-    ['wendy-1', 'soup?? i never said soup.', 'never said + soup'],
+    ['wendy-1', 'soup?? i never said soup.', 'never said'],
     ['gordon-1', 'ok', 'default1'],
     ['bett-1', 'I also counted five people at the dinner', 'five'],
     ['bett-1', 'Whose parrot is that?', 'parrot*'],

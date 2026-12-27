@@ -106,7 +106,7 @@ function Policies() {
       </ul>
       {ai && <>
         <h2>Mails and AI</h2>
-        <p>Answers to your mails are written by an AI model from another company. If it can't answer, the mail goes to a model from a different one. A model gets your mails to that character, their answers, and a few facts about the game. It doesn't get your employee number, your password or your internet address. Please keep real names and private things out of your mails.</p>
+        <p>Answers to your mails are written by an AI model from another company. If it can't answer, the mail goes to a model from a different one. A model gets your mails to that character, their answers, and a few facts about the game. For some mails, a second model from OpenAI reads the mail and decides what you did in it, for example whether you said no. They don't get your employee number, your password or your internet address. Please keep real names and private things out of your mails.</p>
       </>}
       {ai === null && <p>The page couldn't find out whether answers are written by an AI at the moment. Please reload it.</p>}
       <p>The company that hosts the site may keep technical logs of its own.</p>

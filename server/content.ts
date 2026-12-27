@@ -53,7 +53,23 @@ export type TrainingText = {
 export type HelperText = { shapedBy: string; lines: { id: string; day?: number; when: string; text: string; /** Also said to a player who has told it to be quiet. */ important?: true }[] }
 /** Something a character knows, from one day on, or only up to `to`. `needs` as in the answers. */
 export type Fact = { from: number; to: number; needs: string[]; text: string }
+/**
+ * How somebody feels about the player: one of three `names`, the worst first. It moves one step for each request, at most one a day.
+ * `tells` is what the model is told in each mood. `silent` is the step if the player never wrote on the day of a request.
+ */
+export type Mood = {
+  names: [string, string, string]; tells: [string, string, string]
+  /** The question for the judge. {asked} is what the request was. */
+  judge: string
+  /** What the player can do about a request. `means` is for the judge, `now` for the model that answers this mail, `knows` for later ones. `over` is the step once the day is over, if it stayed at that. */
+  answers: Record<string, { means: string; step: number; over?: number; now?: string; knows: string }>
+  silent: number
+  /** `asked`: the mails that ask, and for what. `signals`: what the story remembers, by answer. `now`: added to the one of the answer. */
+  requests: { id: string; day: number; asked: Record<string, string>; signals?: Record<string, string>; now?: Record<string, string> }[]
+}
 export type Content = {
+  /** By person. */
+  moods?: Record<string, Mood>
   /** By voice. What the model is told, besides who it is. */
   knows?: Record<string, Fact[]>
   helper: HelperText
@@ -95,6 +111,7 @@ export function loadContent(): Content {
     people: JSON.parse(text('people.json')),
     pictures: JSON.parse(text('pictures.json')),
     helper: JSON.parse(text('helper.json')),
+    moods: JSON.parse(text('moods.json')),
     mails: Object.fromEntries(files('mails/').map((f) => [f.replace('.txt', ''), parseMail(f, text(`mails/${f}`))])),
     knows: Object.fromEntries(files('knows/').map((f) => [f.replace('.txt', ''), parseFacts(f, text(`knows/${f}`))])),
     answers: Object.fromEntries(files('answers/').map((f) => [f.replace('.txt', ''), parseAnswers(f.replace('.txt', ''), text(`answers/${f}`))])),

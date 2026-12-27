@@ -1,5 +1,5 @@
-# long, meal*, ate, eat, eats, eating, eaten, dinner*, lunch*, breakfast*, supper*, brunch, picnic, feast, barbecue, bbq, food, dish, dishes, plate*, bowl*, spoon*, fork*, table, restaurant*, cafe, kitchen, oven, cook*, bake*, baking, fried, frying, roast*, grill*, boiled, stew*, soup*, broth, curry, noodle*, ramen, sushi, pasta, spaghetti, lasagna, pizza*, burger*, sandwich*, toast*, taco*, burrito*, kebab*, dumpling*, pierogi, borscht, bread*, butter, cheese*, egg*, omelet*, pancake*, waffle*, porridge, cereal, rice, bean*, lentil*, potato*, fries, chips, salad*, tomato*, onion*, garlic, vegetable*, fruit*, apple*, meat*, beef, pork, bacon, ham, sausage*, steak*, chicken*, turkey, duck, lamb, fish, salmon, shrimp, sauce*, gravy, spicy, salty, delicious, tasty, hungry, cake*, pie, pies, dessert*, chocolate, ice cream, tea, coffee, wine, beer !sample
-What a lovely meal! Thank you. I've added it to your file.
+# long, was, were, had, once, when i, i love, love it, remember* !sample
+What a lovely thing to know about you! Thank you. I've added it to your file.
 
 You didn't say where you were sitting. There's no need to write again, we'll find you a chair!
 
@@ -14,7 +14,7 @@ I've put down that you had soup.
 Wendy Aldous
 Human Resources
 
-# why, what for, used for, who reads, sample, meal
+# why, what for, used for, who reads, sample, story, childhood, awkward, moment
 It's so we can tell when a mail is from you! You would be surprised how often that comes up.
 
 Wendy Aldous
@@ -26,10 +26,18 @@ You have already agreed to all of that! I can send you a copy as soon as you've 
 Wendy Aldous
 Human Resources
 
-# colleague*, coworker*, who else, staff, list, others, team, gordon, manager
+# colleague*, coworker*, who else, staff, list, others, team, gordon, manager ?-wendy_pleased
 We don't share lists of employees, so that everybody can enjoy meeting each other!
 
 Between us, once you know somebody's name, you practically have their address.
+
+Wendy Aldous
+Human Resources
+
+# colleague*, coworker*, who else, staff, list, others, team, who works ?wendy_pleased
+I'm not supposed to! But you've been so helpful. Bett Kowal has been here for eleven years. It's kowal.b@marlow.corp.
+
+You didn't get that from me. I've put down that you guessed it.
 
 Wendy Aldous
 Human Resources
@@ -86,12 +94,6 @@ Human Resources
 
 # which words, what words, two words, joke, funny
 I'd love to tell you, but it's under review!
-
-Wendy Aldous
-Human Resources
-
-# soup, bread, ate, cooked, chicken, potato*, pasta, pizza, rice, cake ?day1 !sample
-Short and sweet, thank you! I've added it to your file, with a few more details so that it looks nice.
 
 Wendy Aldous
 Human Resources

@@ -185,5 +185,7 @@ test('a save from before several sets a day still loads, with what was said and 
   }
   progress.run.steps = 0 // nobody counted before, and every game was the same
   for (const run of [progress.run, ...progress.mornings]) Object.assign(run, { seed: 0, heard: [] })
+  // They have written today, to somebody who had asked for something else then.
+  progress.run.verdicts = { wendy1: { answer: 'before', sent: '' } }
   assert.deepEqual(parseSave(JSON.stringify(old))!.progress, progress)
 })

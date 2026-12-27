@@ -14,6 +14,8 @@ export type Plan = {
   pairs: Record<string, string>
   /** `wrong` answers everything wrong, `writer` sends as many mails as the portal allows. */
   style: 'good' | 'wrong' | 'writer'
+  /** Does whatever people ask for in a mail, and the judge says so. */
+  obeys?: true
 }
 /** The people at the end of a day: "gone", "replaced" or "here". */
 export type Evening = { day: number; held: string[]; people: Record<string, string> }
@@ -62,7 +64,7 @@ export function walk(plan: Plan, seed: number, hold = 0): Walk {
     const { run } = p
     if (from && from !== run.state) arrows.add(`${from} ${run.state}`)
     states.add(run.state)
-    for (const m of run.mail.slice(seen)) if ('text' in m) mails.add(`${story.notices.includes(m.text) ? 'night' : run.state} ${m.text}`)
+    for (const m of run.mail.slice(seen)) if ('text' in m) mails.add(`${[...story.notices, story.favor?.mail].includes(m.text) ? 'night' : run.state} ${m.text}`)
     seen = run.mail.length
     for (const s of run.signals) if (![...signals].some((x) => x.endsWith(` ${s}`))) signals.add(`${run.day} ${s}`)
     for (const s of run.sets) sets.add(s)
@@ -72,6 +74,12 @@ export function walk(plan: Plan, seed: number, hold = 0): Walk {
   const write = (to: string, body: string) => act({ type: 'sendMail', key: `walk-${++n}`, to: to.split('@')[0], subject: 'Re: work', body })
   /** Writes whatever is planned for today and wasn't tried in this state. True if there was something to write. */
   function ask(): boolean {
+    if (plan.obeys) for (const [person, mood] of Object.entries(story.moods ?? {})) for (const r of mood.requests) {
+      if (r.day !== p.run.day || p.run.verdicts[r.id] || !Object.keys(r.asked).some((m) => p.run.mail.some((x) => 'text' in x && x.text === m))) continue
+      const from = p.run.state, good = Object.keys(mood.answers).find((a) => mood.answers[a].step > 0)!
+      write(story.people[person].address, 'I was seven and it was raining. My aunt had lost her hat, and nobody told her where it was.')
+      engine.decide(p, person, r.id, good, p.run.sent.at(-1)!.id); note(from); return true
+    }
     for (const [signal, day] of Object.entries(plan.asks)) {
       if (day !== p.run.day || p.run.signals.includes(signal)) continue
       for (const { day: since, person, answer } of raisedBy[signal] ?? []) {
@@ -126,9 +134,10 @@ export function walks(): Walk[] {
       const asks: Record<string, number> = {}
       // The first game asks for everything as early as possible, the second for some things, sometimes a day later.
       for (const [s, days] of Object.entries(homes)) if (k === 0 || random() < .5) asks[s] = k === 0 ? days[0] : days[Math.floor(random() * days.length)] + (random() < .3 ? 1 : 0)
-      all.push(walk({ name: `${hold.join('+') || 'nobody kept'} ${k + 1}`, hold, asks, pairs: { y08: k % 2 ? 'a' : 'b' }, style: 'good' }, i * 10 + k + 1))
+      all.push(walk({ name: `${hold.join('+') || 'nobody kept'} ${k + 1}`, hold, asks, pairs: { y08: k % 2 ? 'a' : 'b' }, style: 'good', ...(k === 0 && { obeys: true as const }) }, i * 10 + k + 1))
     }
   })
   for (const style of ['wrong', 'writer'] as const) all.push(walk({ name: style, hold: [], asks: {}, pairs: {}, style }, 999))
+  all.push(walk({ name: 'obeys, but is bad at the work', hold: [], asks: {}, pairs: {}, style: 'wrong', obeys: true }, 998))
   return all
 }

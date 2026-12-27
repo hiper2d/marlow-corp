@@ -9,11 +9,16 @@ import { story } from '../server/story.ts'
 import { check, type Writer } from '../server/writer.ts'
 
 let n = 0
+/** By a few words, like the old script. FAKE_JUDGE=did (or refused, mocked, other) always says the same. */
+const judge: Writer['judge'] = async ({ mail }) => process.env.FAKE_AI === 'down' ? null : process.env.FAKE_JUDGE ?? (/\b(no|won't|rather not|refuse|private)\b/i.test(mail) ? 'refused' : mail.length < 40 || /\?\s*$/.test(mail) ? 'other' : 'did')
 const writer: Writer = {
+  judge,
   band: ['fake-a', 'fake-b', 'fake-c', 'fake-d'],
-  async write(_, ask) {
+  async write(ask) {
     await new Promise((ok) => setTimeout(ok, 50))
     if (process.env.FAKE_AI === 'down' || ++n % 3 === 0) return null
+    // After a verdict the notes are about the player, and nobody would send those.
+    if (ask.moves.some((m) => /the player/i.test(m))) return check("Thank you! It's in your file. We'll find you a chair!", ask)
     return check([...ask.moves, ...ask.say].join('\n\n') || 'I read your mail twice.', ask)
   },
 }

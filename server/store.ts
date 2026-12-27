@@ -4,7 +4,7 @@ import { Counter } from './counter.ts'
 import type { Progress } from './engine.ts'
 
 /** Raise it when the save's shape changes, and teach parseSave the step from the version before. */
-export const SAVE_VERSION = 4
+export const SAVE_VERSION = 5
 
 export type Save = {
   version: number
@@ -35,6 +35,14 @@ export function parseSave(text: string): Save | null {
   if (save.version === 3) { // before answers took a while, before the assistant, and before games were different
     for (const run of [save.progress.run, ...save.progress.mornings]) Object.assign(run, { waiting: [], steps: 0, heard: [], seed: 0 })
     save.version = 4
+  }
+  if (save.version === 4) { // before people had moods. What Wendy asked for on earlier days was something else, so it doesn't count
+    for (const run of [save.progress.run, ...save.progress.mornings]) {
+      const before = run.sent.some((s) => s.day === run.day) ? run.day : run.day - 1
+      run.verdicts = Object.fromEntries([1, 2, 3].filter((d) => d <= before).map((d) => [`wendy${d}`, { answer: 'before', sent: '' }]))
+      for (const m of run.mail) if ('text' in m && m.text === 'forms') m.text = 'askchildhood'
+    }
+    save.version = 5
   }
   return save.version === SAVE_VERSION ? save : null
 }

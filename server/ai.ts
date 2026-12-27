@@ -12,6 +12,6 @@ export const prompts = (): Record<string, string> =>
 
 export async function writerFor(env: NodeJS.ProcessEnv, store: Store): Promise<Writer | undefined> {
   if (env.MARLOW_AI !== 'on') return undefined
-  const { realModels } = await import('./models.ts'), models = realModels(env)
-  return models.band.length ? createWriter(models, store, prompts()) : undefined
+  const [{ realModels }, { realDeciders }] = await Promise.all([import('./models.ts'), import('./deciders.ts')]), models = realModels(env)
+  return models.band.length ? createWriter(models, store, prompts(), undefined, undefined, realDeciders(env)) : undefined
 }

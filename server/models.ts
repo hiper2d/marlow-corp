@@ -1,6 +1,7 @@
 // The real models, through @hiper2d/ai-agents. Loaded only when the game may use them.
 import { AgentFactory, calculateModelCost, ModelAuthenticationError, ModelOverloadError, ModelQuotaExceededError, ModelRateLimitError, ModelUnavailableError, setLlmLogger, SupportedAiModels } from '@hiper2d/ai-agents'
-import { Unpaid, type Models } from './writer.ts'
+import { Unpaid } from './purse.ts'
+import type { Models } from './writer.ts'
 
 /** Alex, 2026-12-25: at most 0.3 cents for a normal answer. */
 const BAND = { dollars: 0.003, tokensIn: 3000, tokensOut: 600 }

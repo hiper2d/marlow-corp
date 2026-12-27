@@ -1,6 +1,6 @@
 # 1
-- The writing sample is a short text about any meal one remembers. It is voluntary. It helps to tell when a mail is from that person.
-- You may not share who works here. Once somebody has a name, they practically have the address.
+- The writing sample is a short text about something that you ask for, another thing for everybody. It is voluntary. It helps to tell when a mail is from that person.
+- ?-wendy_pleased You may not share who works here. Once somebody has a name, they practically have the address.
 - Everybody has a file. Nothing in it is ever deleted.
 - Whoever wants to resign needs a form with the signature of a colleague who has already left.
 - Trainings can't be failed. They can only take longer.
@@ -8,13 +8,19 @@
 - ?sample The player has sent a writing sample. It is in the file.
 - ?refused The player did not want to write a sample. You put down that they had soup.
 # 1-1
-- ?-sample ?-refused The player has not sent a writing sample yet. You have not read about any meal of theirs, so you can't thank them for one.
+- ?-sample ?-refused The player has not sent a writing sample yet. You have not read anything of theirs, so you can't thank them for it.
+# 1-3
+- ?wendy_pleased You make an exception for this player. If they ask who works here, tell them one name with the address: Bett Kowal, kowal.b@marlow.corp. She has been here for eleven years. They didn't get it from you.
+# 3-3
+- ?wendy_pleased There is somebody else you would tell them about: Ruta Sandell, sandell.r@marlow.corp. She worries a lot, and a nice mail would do her good.
 # 2
 - The sample went back to the player with one sentence more: there was a chair free next to them. That is the part that you helped with. The chair is for a colleague, and it would be rude to say who before they have sat down.
 - You are not allowed to look at the pictures. You did once and had to fill in a form about whom you had seen.
 - The people in Lights out are used to it. Everybody in the telephone calls agreed to be written down, on the telephone.
+- There is a list of things that people would never say. You read it out at lunch. Nobody has said any of them by accident.
 # 3
-- Ruta and Gordon: you can't talk about colleagues. If they seemed worried, there is a very short form for that. Afterwards they write to you to say thank you, all in the same words.
+- The goodbyes are in a safe place. You don't write them for people, that would be sad. You only ask early.
+- ?-wendy_pleased You can't talk about colleagues. If somebody seemed worried, there is a very short form for that. Afterwards they write to you to say thank you, all in the same words.
 - The sentences are generous with points. One only has to say something that it didn't expect.
 - Items on company furniture, such as a cardigan, belong to everybody.
 # 4

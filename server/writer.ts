@@ -1,6 +1,7 @@
 // A model writes a character's mail. The game has already decided what happens; this only finds the words.
-// Every paid call in the game goes through write(): it counts the cost first and stops at the limits.
 import type { Ask } from './engine.ts'
+import { createJudge, type Decider, type Judge } from './judge.ts'
+import { createPurse, SPENDING } from './purse.ts'
 import type { Store } from './store.ts'
 import { isWord } from './terminal.ts'
 
@@ -14,39 +15,27 @@ export type Models = {
   /** `cost` in dollars, null if the provider didn't say. Throws `Unpaid` when nothing was sent or billed. */
   call: (model: string, name: string, system: string, messages: Message[], maxTokens: number) => Promise<{ text: string; cost: number | null }>
 }
-export class Unpaid extends Error {}
 
-/** Dollars, for everybody together. No limit per player: without accounts, a new game is a new player. Alex, 2026-12-26. */
-export const SPENDING = { perDay: 5 }
 /** Thinking is billed as output, so this has to hold both. */
 export const MAX_TOKENS = 4000
-const DAY = 24 * 60 * 60, MILLION = 1_000_000
 
-export type Writer = { band: string[]; write: (employee: string, ask: Ask) => Promise<string | null> }
-
-export function createWriter(models: Models, store: Store, prompts: Record<string, string>, now: () => number = Date.now, perDay = SPENDING.perDay): Writer {
+export type Writer = {
+  band: string[]
   /** Null means that this model couldn't. */
-  async function write(employee: string, ask: Ask): Promise<string | null> {
+  write: (ask: Ask) => Promise<string | null>
+  /** What the player did in a mail. Null if nobody could say. */
+  judge: Judge
+}
+
+export function createWriter(models: Models, store: Store, prompts: Record<string, string>, now: () => number = Date.now, perDay = SPENDING.perDay, deciders: Decider[] = []): Writer {
+  const pay = createPurse(store, now, perDay)
+  async function write(ask: Ask): Promise<string | null> {
     const system = instructions(prompts, ask), messages = conversation(ask)
-    // The most this call can cost is taken from the limits before it is made, so calls at the same time can't pass them together.
     const letters = system.length + messages.reduce((n, m) => n + m.content.length, 0)
-    const most = Math.ceil(models.price(ask.model, Math.ceil(letters / 3), MAX_TOKENS) * MILLION)
-    if (!(most > 0)) return null // a model without a price can't be counted
-    const day = new Date(now()).toISOString().slice(0, 10)
-    const take = async (n: number) => await store.count(`spent:${day}`, 2 * DAY, n) <= perDay * MILLION
-    try {
-      if (!await take(most)) { await take(-most); return null }
-      const { text, cost } = await models.call(ask.model, ask.name, system, messages, MAX_TOKENS)
-      if (cost !== null) await take(Math.ceil(cost * MILLION) - most)
-      return check(text, ask)
-    } catch (e) {
-      // When it isn't clear whether it was billed, it counts as billed. The player's mail doesn't belong into a log.
-      console.error(`writer: ${ask.model}: ${e instanceof Error ? e.name : 'failed'}`)
-      if (e instanceof Unpaid) await take(-most).catch(() => {})
-      return null
-    }
+    const said = await pay(`writer: ${ask.model}`, models.price(ask.model, Math.ceil(letters / 3), MAX_TOKENS), () => models.call(ask.model, ask.name, system, messages, MAX_TOKENS))
+    return said && check(said.text, ask)
   }
-  return { band: models.band, write }
+  return { band: models.band, write, judge: createJudge(deciders, pay) }
 }
 
 export function instructions(prompts: Record<string, string>, ask: Ask): string {
@@ -57,7 +46,7 @@ export function instructions(prompts: Record<string, string>, ask: Ask): string 
       : ask.last ? 'The character has had enough for today. Answer in a sentence or two and say that this was the last mail for today.'
         : 'Nothing special happens in this mail. Answer what the player wrote.'
   return [
-    prompts.rules, prompts[ask.voice],
+    prompts.rules, prompts[ask.voice], ...(ask.mood ? [ask.mood] : []),
     ...(ask.knows.length ? [`What the character knows today. It is there so that you can answer, not to be told. Bring something up only if the player asks or it fits:\n\n${ask.knows.map((k) => `- ${k}`).join('\n')}`] : []),
     `What this character has written or could write, as examples of the voice and of what they know:\n\n${ask.examples.join('\n---\n')}`,
     `It is the player's workday number ${ask.day}. ${ask.met ? 'They have written to each other before.' : "This is the player's first mail to this character."}`,

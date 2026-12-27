@@ -270,7 +270,7 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   return finish()
   }
   // Day 3: the sentences, the desk that came back, and somebody new.
-  await p.click('.center .primary'); await has('Inbox (1)'); await p.click('.list li:first-child a'); await has('Three days'); await p.click('nav a:nth-child(2)'); await has("Today's work"); await p.click('.work li:nth-child(2) a')
+  await p.click('.center .primary'); await has('Inbox (2)'); await p.click('.list li:nth-child(2) a'); await has('a goodbye today'); await p.shot(D+n+'-day3-goodbye.png'); await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('Three days'); await p.click('nav a:nth-child(2)'); await has("Today's work"); await p.click('.work li:nth-child(2) a')
   const SENTENCES=JSON.parse(readFileSync(new URL('../content/sets/sentence01.json',import.meta.url),'utf8')).tasks
   for (const [i,t] of SENTENCES.entries()) {
     await has(t.start); if(i===0) await p.shot(D+n+'-sentence1.png'); await field('.line input',i===4?'they walked':i===7?'You.':'a whale'); await p.click('.sentence .primary')

@@ -153,8 +153,12 @@ export function createApp(engine: Engine, store: Store, { origins = [], visitor 
    * The model is asked outside of store.update, because updates wait for each other and may run twice.
    */
   app.post('/api/me/answer', async (c) => {
-    const employee = c.get('employee'), ask = writer && await store.update(employee, (save) => engine.ask(save.progress, writer.band))
-    const text = ask ? await writer!.write(employee, ask) : null
+    const employee = c.get('employee')
+    let ask = writer && await store.update(employee, (save) => engine.ask(save.progress, writer.band))
+    // First what the player did, so that the character can already react to it. Without a verdict the mail is written all the same.
+    const verdict = ask?.question ? await writer!.judge(ask.question) : null, first = ask
+    if (first && verdict) ask = await store.update(employee, (save) => engine.judged(save.progress, first, verdict))
+    const text = ask ? await writer!.write(ask) : null
     return c.json(await store.update(employee, (save) => {
       if (ask) engine.answered(save.progress, ask, text)
       return engine.view(save.employee, save.progress)

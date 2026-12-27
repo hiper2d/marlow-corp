@@ -15,9 +15,9 @@ export const story: Story = {
   days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5', 6: 'day6', 7: 'day7', 8: 'day8', 9: 'day9' },
   states: {
     day1: {
-      title: 'The first set', about: 'The player reads two welcome mails, does the training and labels ten easy pictures. One right answer is false: it says six people, and there are five.',
+      title: 'The first set', about: 'The player reads two welcome mails, does the training and labels ten easy pictures. One right answer is false: it says six people, and there are five. Wendy asks for one of three strange texts, and whether the player obeys decides how much she likes them.',
       day: 1,
-      enter: [{ mail: 'forms' }, { mail: 'welcome' }, { train: 'welcome' }, { assign: 'set01' }],
+      enter: [{ drawn: ['askchildhood', 'askawkward', 'askwhy'] }, { mail: 'welcome' }, { train: 'welcome' }, { assign: 'set01' }],
       next: [{ when: { setDone: 'set01' }, to: 'day1done' }],
       clockOut: [],
       blocked: 'Your set is not finished.',
@@ -26,11 +26,11 @@ export const story: Story = {
       title: 'After the first set', about: 'Gordon thanks the player. Bett can be found in the remarks about the set, and whoever writes to her has met the first real person.',
       day: 1,
       enter: [{ mail: 'firstset' }],
-      clockOut: [{ all: [{ read: 'welcome' }, { read: 'forms' }, { read: 'firstset' }] }],
+      clockOut: [{ all: [{ read: 'welcome' }, { any: [{ read: 'askchildhood' }, { read: 'askawkward' }, { read: 'askwhy' }] }, { read: 'firstset' }] }],
       blocked: 'You have unread mail.',
     },
     day2: {
-      title: 'The writing sample comes back', about: 'Wendy returns the sample with one sentence more in it. Whoever wrote none gets one anyway, made from their own label. The first drawn task starts.',
+      title: 'The writing sample comes back', about: 'Wendy returns the sample with one sentence more in it. Whoever wrote none gets one anyway, made from their own label. She also asks for something that the player would never say, and remembers whether they answer. The first drawn task starts.',
       day: 2,
       // Whoever wrote a sample gets it back with a sentence more. Whoever refused or stayed silent gets one, too.
       enter: [
@@ -49,9 +49,9 @@ export const story: Story = {
       blocked: 'You have unread mail.',
     },
     day3: {
-      title: 'The pictures come back', about: 'Two pictures from day 1 return, changed to match what the player said about them. The sentence game starts.',
+      title: 'The pictures come back', about: 'Two pictures from day 1 return, changed to match what the player said about them. Wendy would like to have a goodbye, for later. The sentence game starts.',
       day: 3,
-      enter: [{ mail: 'day3' }, { assign: 'set03' }, { assign: 'sentence01' }],
+      enter: [{ oneOf: [{ when: { mood: 'wendy', is: 'disappointed' }, mail: 'askgoodbyeforms' }, { mail: 'askgoodbye' }] }, { mail: 'day3' }, { assign: 'set03' }, { assign: 'sentence01' }],
       next: [{ when: { setDone: 'set03' }, to: 'day3cardigan' }],
       clockOut: [],
       blocked: 'Your work for today is not finished.',
@@ -251,6 +251,7 @@ export const story: Story = {
     9: 'Thank you for your work. Good night. There is one left.',
   },
   notices: ['warning1', 'warning2'],
+  favor: { person: 'wendy', mail: 'drawer' },
   voices: {
     1: { gordon: 'gordon-1', wendy: 'wendy-1', bett: 'bett-1' },
     2: { gordon: 'gordon-2', wendy: 'wendy-2', bett: 'bett-2', helpdesk: 'helpdesk-2' },
