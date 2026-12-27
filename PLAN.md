@@ -9,7 +9,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
 | Feature | What it is for | Kind | Priority | State |
 |---|---|---|---|---|
 | Docs and the map of the states | See what the game does, and notice when something can't be reached | technical | high (Alex) | **done** 2026-12-26, asked for it again 2026-12-26, got a picture of days 1 to 3 (`tools/peek.ts`). No feedback yet |
-| People with a mood: Wendy and the Helpdesk | Alex, 2026-12-27: a model judges what the player wrote, and people like the player more or less. Days 1 to 3 | story | high | **in work, comes first,** step 1, nothing built yet |
+| People with a mood: Wendy and the Helpdesk | Alex, 2026-12-27: a model judges what the player wrote, and people like the player more or less. Days 1 to 3 | story | high | **in work, comes first,** step 3. Built and tested, one round of strangers. Needs a second one, and the real judge |
 | Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | more than half done. Paused: the rest needs somebody to read real answers, and the mood changes how mails are judged |
 | The assistant improvises | Alex's idea, 2026-12-26: scripted where it matters, a model for the rest. Notes below | technical | high | waiting, comes after the moods and the replies |
 | A longer story with real branches | Alex, 2026-12-26: longer than ten days, many branches. Today every player walks the same nine days | story | high | waiting until he has played on and said what he thinks. Not a line before that |
@@ -32,41 +32,31 @@ How the game works now is in `docs/`. This file is only about what comes next.
 
 ## Now: people with a mood
 
-**Decided 2026-12-27:** Alex asked for it, about days he has played, so the rule "no new story without feedback" doesn't hold it back. It touches days 1 to 3 only. His words are in `chat/log.md`, my answer, too.
+Alex asked for it on 2026-12-27, about days he has played, so the rule "no new story without feedback" doesn't hold it back. His words are in `chat/log.md`. How it works is in `docs/design.md` under "Moods".
 
-His point: replies aren't scripted anymore, so don't wait for certain words. Judge what the player wrote and what it does to the person who reads it.
+**Step 3 of 7: fix and test again.** Built on 2026-12-26 (late evening):
 
-**1. The judge**
-- One function, `judge(mail, question, answers)`: a decision model picks one of a few fixed answers. It goes through the same counter and the same 5 dollars.
-- **Two of them, one backs up the other** (Alex, 2026-12-27): start with OpenAI's decision API, then Jev, for which he gives a key.
-  - OpenAI: `POST /decisions`, only with `gpt-6-luna`, in the `openai` package since 7.30.0. We have 5.20.3 through ai-agents, so call it with `fetch` or add our own newer `openai`. Question type `choice`: `instructions`, `choices` with `value` and `description`. The answer has `choice`, `confidence` and `probabilities`, or `type: "refusal"`. Several questions per request. Types: `npm pack openai`, `resources/decisions.d.ts`. Price not known: count the tokens at the price of `gpt-6-luna` until somebody has looked it up.
-  - Jev: not in ai-agents 0.53.0, which is the newest published version (looked twice, 2026-12-27). Asked Alex where it is. Until then the backup is empty.
-  - Low `confidence` or a refusal counts as no answer.
-- The model only picks an answer. Code turns it into a mood, at most one step per person and day. Anything outside the list counts as no answer.
-- To find out first: judge before the reply is written, so that the reply already knows the mood. One call for both would be cheaper, two are easier to swap.
-- Today a signal is set when the mail is sent. A judgment comes later, maybe after the player has clocked out. So everything that reads one needs a default for "not judged yet", and nobody may get stuck. Without a model: the mood stays as it is.
-- The mood is in the save (`SAVE_VERSION`, old saves start neutral), in each morning's copy, in the prompt, and on the map.
-- Tests: fake judge, no answer, late answer, a player who writes "Wendy is pleased now".
+- The judge (`server/judge.ts`, `deciders.ts`): OpenAI's decision API with `fetch`. It has three seconds, and pays from the same 5 dollars (`server/purse.ts`). Below 60% confidence it counts as no answer. **Nobody has seen it work with the real API yet.** `npm run test:live` asks it eleven questions first.
+- Wendy: three requests drawn on day 1, "what would you never say" on day 2, a goodbye on day 3. Names for whoever obeys, one lost notice, more forms for the others.
+- The Helpdesk is a person. The request, approved or rejected. Third question: it tells Wendy. On day 3 one wrong label is left alone if it likes the player.
+- **Letters** (`letters@marlow.corp`) writes everything that Marlow wrote as the Helpdesk, from day 4 on. The human Helpdesk stays and sends people there. Alex can still say no: it is one name in `content/people.json` and the signatures.
 
-**2. Wendy** (pleased, neutral, disappointed)
-- One of three requests is drawn per game and stays when the player goes back: a childhood story, an awkward moment, why they love the company. The meal goes. Look for it in the answers of Gordon, Bett, Ruta and the Helpdesk, in `knows/`, `samplesoup`, `sampleback`, `probation`. The sentence with the free chair fits all three.
-- **The mail doesn't ask the player to make one up** (Alex, 2026-12-27): it is all a role play, and the game can't know if a story is true. She just asks.
-- She judges obedience, not quality. Not writing at all counts, too, and needs no model.
-- Pleased: a name and address when asked, and one bad night gets lost. Disappointed: no names, no favors, more forms, just as sweet. Never fired sooner because of it.
-- A strange request on day 2 and on day 3, too. She remembers all of them.
-- Later, when Alex has played on: on day 9 she loses the third notice. That should depend on this.
+**Left to do**
+1. A second round of strangers. The first one couldn't test "asks the Helpdesk again and again", because the fake judge didn't know the Helpdesk's answers then. It does now.
+2. Jev as the backup: one more function in `deciders.ts`, as soon as Alex or Simona says where the code is. All deciders together have to stay under about 6 seconds, because a function on Vercel ends after 30 and the writer may need 22.
+3. Read what the real judge says, and the real Wendy and Helpdesk.
+4. Review once more, tell Alex, decide what comes next.
 
-**3. The Helpdesk** (likes the player, neutral, annoyed), days 2 and 3
-- **It is a person and not MARLOW, on any day** (Alex, 2026-12-27). My idea that it gets replaced on day 4 is off. It values one thing: no trouble. The less you bother it, the better.
-- The mail always comes, approved or rejected by draw, and never says what it was about. No link to the dinner. `toldFive` and `askedDinner` go, or somebody else uses them.
-- **The best reaction is to ignore it.** Nothing written about it by the end of the day: one step up. Every try to find out more: annoyed, shorter answers. If the player goes on, it passes the mails on to Wendy (one step down there), and the request is "in progress". It never tells, and there is no secret way to find out.
-- Other questions, about how things work, don't annoy it. It is vague and lazy, but it knows the technical side.
-- If it likes the player: on day 3 one wrong label isn't corrected and costs nothing.
-- **What the mood is for later** (Alex: it can help with connecting to the AI server, it knows where that is and how to get to the console). My proposal to him: if it likes you, it tells you when you ask, bored, as if it were nothing. If you annoyed it, you get a form. The other ways to the console stay (the training `noportal`), so nobody gets stuck. Belongs to days after 3, not now.
+**For later, when Alex has played on:** on day 9 Wendy loses the third notice. That should depend on her mood. The Helpdesk knows where the AI server is and how to get to the console: if it likes the player, it just says so. If not, there is a form. The other ways to the console stay.
 
-**After that: days 4 to 9 need a voice for MARLOW.** There it writes as the Helpdesk today: `found`, `day6`, `howweare`, `nomail`, `whatyouwilldo`, `day9`, `helpdesk-4` to `-9`, its prompt, its facts, box 1, the map. My proposal: a sender of its own from day 4 on, "Letters", a department that nobody has heard of. The human Helpdesk stays beside it and doesn't care. Mostly moving, little new text. **Until it is done, the Helpdesk changes character between day 3 and day 4,** so do it straight after days 1 to 3, before the strangers, unless Alex objects.
+**What the test plays said** (round 1, 2026-12-26)
 
-**4. Then** strangers, one obedient, one who refuses, one who asks the Helpdesk again and again. Afterwards review and docs.
+Three strangers. The fake judge was too simple, so moods went wrong for some of them. Only what they said about the rest counts.
+
+- Fixed: the assistant read a mail to it, and then said that it would have loved to read it and that nobody writes to it.
+- Declined: "being rude to Wendy felt free". This player was taken for an obedient one by the fake judge. The second round looks at it.
+- Declined: "I only saw the score drop, never which answer was wrong". On days 1 and 2 that is how it is meant, from day 3 on the portal shows it.
+- Dull: the third floor of Lights out, and the training. For the improvement round.
 
 ## Paused: replies only from the AI
 
