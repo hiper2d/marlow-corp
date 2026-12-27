@@ -104,7 +104,7 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   if (half===1) {
   for (const [i,t] of ['The game isn','Every morning is saved','180 days','Nobody is logged in'].entries()) { await p.click(`.outside nav a:nth-child(${i+1})`); await has(t); await p.shot(`${D}${n}-out${i}.png`); await p.click('.outside p:last-child .button'); await has('A game about') }
   await p.click('.choices .primary'); await has('First day?')
-  await p.click('.first-day button'); await has('Starting slip'); await p.shot(D+n+'1.png')
+  await p.click('.first-day button'); await has('Starting slip'); await reload(); await has('Starting slip'); await p.shot(D+n+'1.png')
   await p.click('form .primary'); await has('not recognized')
   ;[a,b]=await p.eval('[...document.querySelectorAll(".slip b")].map(x=>x.textContent)')
   if(size==='phone') await p.click('.slip button'); else { await p.click('input'); await p.type(a); await p.click('label+label input'); await p.type(b) }
@@ -285,7 +285,7 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   // Day 4: somebody writes very nicely. The drawn task may stay open.
   // The assistant is told to be quiet, speaks up all the same when it matters, and is back the next morning.
   const still='!document.querySelector(".bubble")&&document.querySelector(".helper.away")'
-  await p.click('.center .primary'); await has('Inbox (2)'); await until('!document.querySelector(".bubble")'); await p.click('.face'); await until(still)
+  await p.click('.center .primary'); await has('Inbox (2)'); await until('!document.querySelector(".bubble")'); await p.click('.face'); await until(still); await has('Quiet until tomorrow'); await p.shot(D+n+'-quiet.png')
   await p.click('.list li:first-child a'); await has('It is only a cardigan'); await has('so easy to read now'); await p.shot(D+n+'-speaks-up.png'); await p.click(`.bubble button:${size==='desk'?'last':'first'}-child`); await until(still); await p.shot(D+n+'-morning4.png'); await p.click('nav a:nth-child(1)'); await has('Day 3'); await p.shot(D+n+'-inbox4.png'); await p.click('.list li:first-child a'); await p.click('a[href^="#write/"]'); await field('textarea','What is your parrot called?'); await p.click('.write .primary'); await has('Sent mail')
   await until('/\\(answered\\)/.test(document.querySelector(".list li:first-child")?.innerText)'); await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('It has a lovely name!'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(3) a'); await has('I had six out of eight')
   await p.click('nav a:nth-child(2)'); await p.click('.work li:nth-child(2) a')

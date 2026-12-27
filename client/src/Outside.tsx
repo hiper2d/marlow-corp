@@ -97,7 +97,7 @@ function Policies() {
       </ul>
       <h2>What is saved on your device</h2>
       <ul>
-        <li>That you are logged in, whether the assistant is quiet, the music volume, and, until you close the tab, mails you haven't sent and rooms you marked. There are no cookies.</li>
+        <li>That you are logged in, whether the assistant is quiet, the music volume, and, until you close the tab, mails you haven't sent, rooms you marked and a starting slip you haven't used yet. There are no cookies.</li>
       </ul>
       <h2>What the game doesn't do</h2>
       <ul>

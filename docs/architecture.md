@@ -55,7 +55,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 
 ## The map of the states
 
-`tools/docs.ts` reads the story and draws it. `tools/walk.ts` plays 38 whole games through the real engine and decides something else each time. The check fails when a state, a mail or an ending was never reached, when a state has no description, or when it leads nowhere.
+`tools/docs.ts` reads the story and draws it. `tools/walk.ts` plays 39 whole games through the real engine and decides something else each time. The check fails when a state, a mail or an ending was never reached, when a state has no description, or when it leads nowhere.
 
 After a change in the story: give a new state a `title` and an `about` in `server/story.ts`, name new signals in `tools/meanings.ts`, run `npm run docs`.
 

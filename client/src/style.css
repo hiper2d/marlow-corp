@@ -170,6 +170,7 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .away .face { opacity: .45; }
 .bubble { width: 270px; padding: 10px 12px; background: #ffffe1; border: 1px solid #000; border-radius: 6px; }
 .bubble p { margin-bottom: 8px; }
+.told { margin: 0; padding: 6px 10px; background: #ffffe1; border: 1px solid #000; }
 .bubble button { min-height: 44px; padding: 8px 14px; }
 .down { box-shadow: var(--in); background: #dcdcdc; }
 

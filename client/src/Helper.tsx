@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { View } from '../../shared/types.ts'
 import type { PageProps } from './App.tsx'
 
@@ -9,6 +9,9 @@ export function Helper({ helper, day, act }: { helper: View['helper']; day: numb
   const [quietOn, setQuietOn] = useState(localStorage.getItem(AWAY)), [busy, setBusy] = useState(false)
   const keep = (value: string) => { localStorage.setItem(AWAY, value); setQuietOn(value) }
   const quiet = quietOn === String(day), line = quiet && !helper.line?.important ? null : helper.line, away = quiet && !line
+  // Whoever only touches it doesn't know yet what that does.
+  const [told, setTold] = useState(false)
+  useEffect(() => { if (told) { const t = setTimeout(() => setTold(false), 5000); return () => clearTimeout(t) } }, [told])
   const heard = () => { if (line) { setBusy(true); act({ type: 'heard', line: line.id }).finally(() => setBusy(false)) } }
   // An important line would stay where it is, so it has to be over as well.
   const hush = () => { keep(String(day)); if (line?.important) heard() }
@@ -21,8 +24,9 @@ export function Helper({ helper, day, act }: { helper: View['helper']; day: numb
             <div className="row"><button disabled={busy} onClick={heard}>OK</button><button disabled={busy} onClick={hush}>Be quiet</button></div>
           </div>
         )}
+        {told && away && <p className="told">Quiet until tomorrow. Click again to undo.</p>}
       </div>
-      <button className="face" aria-label={away ? 'Assistant: come back' : 'Assistant'} onClick={() => line ? heard() : quiet ? keep('here') : hush()}><Shape shape={helper.shape} /></button>
+      <button className="face" aria-label={away ? 'Assistant: come back' : 'Assistant'} onClick={() => line ? heard() : quiet ? keep('here') : (hush(), setTold(true))}><Shape shape={helper.shape} /></button>
     </div>
   )
 }

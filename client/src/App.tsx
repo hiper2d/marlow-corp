@@ -101,8 +101,14 @@ function TitleBar({ news }: { news?: string | null }) {
   )
 }
 
+/** The slip is printed once, and a reload must not lose it. It stays until the player has logged in, or closes the tab. */
+const SLIP = 'marlow-slip'
+function printed(): Slip | null {
+  try { return JSON.parse(sessionStorage.getItem(SLIP) ?? 'null') } catch { return null }
+}
+
 function Login({ notice, onView }: { notice: string; onView: (v: View) => void }) {
-  const [slip, setSlip] = useState<Slip | null>(null)
+  const [slip, setSlip] = useState<Slip | null>(printed)
   const [form, setForm] = useState<Slip>({ employee: '', password: '' })
   const [error, setError] = useState(notice)
   const [busy, setBusy] = useState(false)
@@ -110,7 +116,7 @@ function Login({ notice, onView }: { notice: string; onView: (v: View) => void }
     setBusy(true); setError('')
     work.catch((e: Error) => setError(e.message)).finally(() => setBusy(false))
   }
-  const submit = (e: FormEvent) => { e.preventDefault(); run(logIn(form).then(onView)) }
+  const submit = (e: FormEvent) => { e.preventDefault(); run(logIn(form).then((v) => { sessionStorage.removeItem(SLIP); onView(v) })) }
 
   return (
     <main className="center">
@@ -141,7 +147,7 @@ function Login({ notice, onView }: { notice: string; onView: (v: View) => void }
           ) : (
             <div className="first-day">
               <p>First day? You will need a starting slip.</p>
-              <button disabled={busy} onClick={() => run(hire().then(setSlip))}>Print my starting slip</button>
+              <button disabled={busy} onClick={() => run(hire().then((s) => { sessionStorage.setItem(SLIP, JSON.stringify(s)); setSlip(s) }))}>Print my starting slip</button>
             </div>
           )}
         </div>
