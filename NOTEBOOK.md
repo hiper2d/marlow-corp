@@ -27,8 +27,6 @@
 - Returning pictures get one edit each. What the player picked changes the words, not the picture.
 - Set 1 jokes are bait: "a television watching an old man" is the last joke of day 1 and reads as one.
 
-- Firing happens overnight. You clock out as usual, clock in, and the number isn't recognized. Two
-  notices always come first. Quality: right +2, wrong -5, a night below 70 is a notice. Untested guesses.
 - No mail may comment on the picture with the wrong count. I had Gordon say "if one seemed off, that's
   normal" and cut it: it told the player where to look. Bett is the one who brings it up.
 
@@ -43,10 +41,8 @@
 - The house picture turns the dinner around. There the company saw one too many, here it refuses to see one.
 - The best line of day 2 is the player's own label coming back as "your writing sample". No writing needed, just their pick.
 - Martin is the lad before the player. He couldn't spell, and then one day he could. That is what "replaced" looks like, told on day 2, shown on day 4.
-- What a person says today beats what the same person said yesterday on the same subject. Without that Bett answered herself.
 - **First two strangers:** remembered their own meal with the chair in it, "dont write to him. somebody will answer", Gordon's "very smooth wall", and the sample made from their own pick. Bored in day 1 from picture 3 to 7.
   **"Give me a sign that my choices matter."** Three floors of Lights out are one too many when nothing strange happens.
-- Day 4 found by reading, not by tests: the nice Bett fell back on the real Bett's typos. `replaced` in the story now cuts the old voice off.
 - **Alex plays (2026-12-25), three days, the first human.** Day 1: 8 of 10 wrong, probably on purpose, for the jokes. Day 2: 8 of 10 right, and still the second
   notice, because the score was 69 and the line is 70. "I tried to do everything right." Day 3: 3 of 8, fired. He read the sentence game backwards and tried to
   hit the guess ("morning", "cup"). The rule stood on the first page only. **A rule that turns the usual one around has to stand on every page.**
@@ -58,8 +54,6 @@
 - The assistant is whatever the player called the parrot. "I'm good at empty rooms" is the first line of it that isn't cute. It should go on being right for a long time.
 - **Third stranger (2026-12-25), all four days** on a phone, 14 mails, stopped just before the end of day 4. Theory: "labels don't describe reality, they correct it", and the sixth at the dinner is Bett. That is all of it, by day 4. Good.
   Remembered: the chair in the sample, "so that you are both right", the button, "It is only a cardigan". Kept the assistant, then distrusted it. "Don't pick it up" landed. Being stopped at clock-out by a mail: "lovely".
-  - **Day 3's pictures are the problem, for the second player in a row.** Five wrong in a row, "just felt random". No sign why. On day 2 a remark by Bett made an unfair one feel deliberate; day 3 needs the same: somebody says how it wants to be answered.
-  - My answers failed where the mail had two or three questions. The one that mattered most ("somebody writes as Bett, don't trust it") got a stock line. Real players will write that sentence. A model fixes this, a list never will.
 
 ## Day 5 and the correction box (2026-12-26)
 - **Teaching the player and scaring them turned out to be the same box.** "Your last label has been corrected. It now says: A swimming pool, closed for the winter." It explains the rule better than any mail,

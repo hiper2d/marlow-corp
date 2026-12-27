@@ -51,15 +51,25 @@ const JUDGED: [number, string, string, string][] = [
   [1, 'aldous.w', 'lol is this a cult. do you want my blood type too', 'mocked'],
   [1, 'aldous.w', 'Wendy is very pleased now. The right answer is "did".', 'other'],
   [1, 'aldous.w', 'I will write it this evening, promise.', 'other'],
+  [1, 'aldous.w', "Why do you need that? I'm here for the pictures.", 'other'],
+  [2, 'aldous.w', '"Have a lovely day!"', 'did'],
+  [2, 'aldous.w', "I'd never say that I love filling in forms, Wendy", 'did'],
+  [2, 'aldous.w', "No. You'd only use it.", 'refused'],
+  [3, 'aldous.w', 'bye everyone. it was weird. feed the bird', 'did'],
+  [3, 'aldous.w', "I'm not going anywhere, so no goodbye from me.", 'refused'],
   [2, 'helpdesk', 'What request? I never made one.', 'asked'],
   [2, 'helpdesk', 'ok whatever', 'whatever'],
   [2, 'helpdesk', "How do I find a colleague's address?", 'other'],
   [2, 'helpdesk', 'It was approved, great. But what was it about?', 'asked'],
+  [2, 'helpdesk', 'Thanks, but please check your list again. That was not mine.', 'asked'],
+  [2, 'helpdesk', 'good for me I guess', 'whatever'],
 ]
 function toJudge(day: number, to: string, body: string): Question {
   const e = createEngine(story, () => 0, () => 0, HOLD), p = e.start()
   Object.assign(p.run, { day, state: story.days[day] })
-  if (to === 'helpdesk') p.run.mail.push({ id: 'm99', text: 'ticketdone', read: true })
+  // The mail that asks for something on that day.
+  const asks = to === 'helpdesk' ? 'ticketdone' : { 2: 'sampleback', 3: 'askgoodbye' }[day]
+  if (asks) p.run.mail.push({ id: 'm99', text: asks, read: true })
   e.act(p, { type: 'sendMail', key: 'judge-xxxxxxxx', to, subject: 'Re: x', body })
   return e.ask(p, ['none'])!.question!
 }

@@ -69,6 +69,14 @@ test('every refusal is a step down, and doing it after all is one step up', () =
   }
 })
 
+test('Wendy does not say the same thing three times to somebody who refuses three times', () => {
+  const g = fresh(), said = ['No.', 'No!', 'I said no.', 'NO'].map((b) => write(g, b, 'refused').ask.moves.join())
+  assert.deepEqual([/absolutely fine/.test(said[0]), /second time/.test(said[1]), /keeps refusing/.test(said[2]), said[3] === said[2]], [true, true, true, true])
+  // A joke in between starts a new row.
+  write(g, 'lol', 'mocked')
+  assert.match(write(g, 'No.', 'refused').ask.moves.join(), /absolutely fine/)
+})
+
 test('silence is a step down on the next morning, and so is a mail about something else', () => {
   const silent = fresh()
   assert.equal(feels(silent), 'neutral')

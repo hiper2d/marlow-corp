@@ -46,14 +46,21 @@
             "brief": "Refuses",
             "means": "They say no, or that they would rather not, or that it is none of the company's business.",
             "step": -1,
-            "now": "The player has just refused what you asked for. That is absolutely fine, you say. You put something down for them.",
+            "now": [
+              "The player has just refused what you asked for. That is absolutely fine, you say. You put something down for them.",
+              "The player refuses for the second time. You thank them for being so clear. There is a form for people who refuse twice, and you have already filled it in for them. You ask once more, as if it were the first time.",
+              "The player keeps refusing. You say that it is wonderful to know somebody who knows what they want. There is a page in their file with nothing on it but \"no\", in very nice handwriting, and it isn't theirs. You don't ask again today."
+            ],
             "knows": "They refused. You put something down for them."
           },
           "mocked": {
             "brief": "Makes fun of it",
             "means": "They only make fun of the request, of Wendy or of the company, and don't write what was asked for.",
             "step": -1,
-            "now": "The player has just made fun of what you asked for. You thank them for the feedback and hope that they will still do it.",
+            "now": [
+              "The player has just made fun of what you asked for. You thank them for the feedback and hope that they will still do it.",
+              "The player makes fun of it again. You laughed, you say, and you wrote down at which word. You don't explain what for."
+            ],
             "knows": "They made fun of it."
           },
           "other": {

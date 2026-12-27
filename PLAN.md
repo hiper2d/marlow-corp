@@ -32,7 +32,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
 
 ## Now: people with a mood
 
-Alex asked for it on 2026-12-27, about days he has played, so the rule "no new story without feedback" doesn't hold it back. His words are in `chat/log.md`. How it works is in `docs/design.md` under "Moods".
+Alex asked for it on 2026-12-27, about days he has played, so the rule "no new story without feedback" doesn't hold it back. His words are in `chat/log.md`. How it works is in `docs/design.md` under "Moods", and as a picture in `docs/states.html` under "How people feel about the player".
 
 **Step 3 of 7: fix and test again.** Built on 2026-12-26 (late evening):
 
@@ -59,11 +59,11 @@ Three strangers. The fake judge was too simple, so moods went wrong for some of 
 - Declined: "being rude to Wendy felt free". This player was taken for an obedient one by the fake judge. The second round looks at it.
 - Declined: "I only saw the score drop, never which answer was wrong". On days 1 and 2 that is how it is meant, from day 3 on the portal shows it.
 - Fixed: two of Wendy's sentences said that the player hadn't written or hadn't obeyed. If the judge misreads a mail, that looks like a bug. They fit both ways now.
-- For later: reloading the login page loses the starting slip with its password. Tapping the assistant silences it without saying so.
-- To look at: on day 3 the plain line is wanted, and a player got points for "One of them wasn't hungry". Finishing sentences gets predictable, because any nonsense wins.
+- For later: reloading the login page loses the starting slip with its password. Tapping the assistant silences it without saying so. (Both fixed 2026-12-27.)
+- Declined: on day 3 the plain line is wanted, and a player got points for "One of them wasn't hungry". Day 3 was too hard for Alex, so some second-best lines count there on purpose. Finishing sentences gets predictable, because any nonsense wins.
 - Noticed and understood: the Helpdesk "quietly left one of my labels alone".
 - Liked: the chair, the door that is gone, Bett, the dry Helpdesk.
-- Round 2, one stubborn player: Wendy's forms on day 3 were noticed as displeasure. Fixed: a notice in the morning was filed under the day before. To look at: Bett "got your number off the remarks page" when the player left no remark, and long rows of the same mail when somebody asks again and again.
+- Round 2, one stubborn player: Wendy's forms on day 3 were noticed as displeasure. Fixed: a notice in the morning was filed under the day before. Fixed 2026-12-27: Bett "got your number off the remarks page" when the player left no remark. To look at: long rows of the same mail when somebody asks again and again.
 - Dull: the third floor of Lights out, and the training. For the improvement round.
 
 ## Paused: replies only from the AI
