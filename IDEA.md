@@ -33,6 +33,12 @@ current state. Each prompt holds only what that person knows now. A reply can ra
 ("the player asked about X"); code decides what happens. Descriptions, clue mails and a backup
 line for every command are written by hand.
 
+**Feelings** (Alex, 2026-12-27). Every character has states and one or more motivations. For now the
+states are how they feel about the player: very bad, bad, neutral, good, very good. A decision model
+answers a question about the motivation, and that moves the state one step at a time. Now each has one
+motivation: Wendy wants to be obeyed, the Helpdesk wants no trouble. Later there may be more
+motivations and other states, in the same framework.
+
 ---
 
 ## What is going on

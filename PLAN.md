@@ -36,14 +36,21 @@ Alex asked for it on 2026-12-27, about days he has played, so the rule "no new s
 
 **Step 3 of 7: fix and test again.** Built on 2026-12-26 (late evening):
 
-- The judge (`server/judge.ts`, `deciders.ts`): OpenAI's decision API with `fetch`. It has three seconds, and pays from the same 5 dollars (`server/purse.ts`). Below 60% confidence it counts as no answer. **Nobody has seen it work with the real API yet.** `npm run test:live` asks it eleven questions first.
+- The judge (`server/judge.ts`, `deciders.ts`): OpenAI's decision API, and Jev if that fails or isn't sure. Each has three seconds, and both pay from the same 5 dollars (`server/purse.ts`). Below 60% confidence it counts as no answer. **Nobody has seen it work with the real API yet.** `npm run test:live` asks it eleven questions first.
 - Wendy: three requests drawn on day 1, "what would you never say" on day 2, a goodbye on day 3. Names for whoever obeys, one lost notice, more forms for the others.
 - The Helpdesk is a person. The request, approved or rejected. Third question: it tells Wendy. On day 3 one wrong label is left alone if it likes the player.
 - **Letters** (`letters@marlow.corp`) writes everything that Marlow wrote as the Helpdesk, from day 4 on. The human Helpdesk stays and sends people there. Alex can still say no: it is one name in `content/people.json` and the signatures.
 
+**Alex, 2026-12-27 (second message):** he explained the framework, now in `IDEA.md` under "Feelings". Five states instead of our three, one step at a time. Jev is in ai-agents since 0.54.
+
 **Left to do**
-1. One more stranger who asks the Helpdesk three times about the request (`FAKE_JUDGE=refused,asked`). So far only tests and scripted runs have played that branch, and its mail "Your request (2)". The one in round 2 asked once.
-2. Jev as the backup: one more function in `deciders.ts`, as soon as Alex or Simona says where the code is. All deciders together have to stay under about 6 seconds, because a function on Vercel ends after 30 and the writer may need 22.
+1. **Five states and a motivation with a name.** Comes before the stranger, because it changes what they would see.
+   - `content/moods.json`: `states` (very bad to very good, each with its `tells`), and `motives`, a list with one entry for now: its name, its question, the answers with their steps, the requests. All of it data, so a second motive or another set of states needs no new code for the simple cases.
+   - Every judged mail may move it one step, not only one step for each request. "Did it" counts once per request, so nobody can collect points. Asking the Helpdesk again and again goes down a step each time.
+   - What good and very good give: Wendy's names from good, the lost notice from very good. The Helpdesk's free label on day 3 from good. Check with `tools/walk.ts` that both can be reached by day 3, and very bad, too.
+   - Verdicts are saved, not moods, so old saves should go on working. Test it. `names[2]` in `engine.ts` (twice), `feels`, `tools/docs.ts`, `tools/walk.ts`, `story.ts` (`disappointed`), and the answers and facts that need `wendy_pleased` and the like.
+2. One more stranger who asks the Helpdesk three times about the request (`FAKE_JUDGE=refused,asked`). So far only tests and scripted runs have played that branch, and its mail "Your request (2)". The one in round 2 asked once.
+   (Done 2026-12-27: Jev backs up OpenAI, both from ai-agents 0.55. Each has three seconds, because a function on Vercel ends after 30 and the writer may need 22. The two may need different limits for "sure", see what `test:live` says.)
 3. Read what the real judge says, and the real Wendy and Helpdesk.
 4. Review once more, tell Alex, decide what comes next.
 

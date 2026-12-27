@@ -1,14 +1,12 @@
 // How people feel about the player, and the judge that reads the mails for it. No real model is asked.
 import assert from 'node:assert/strict'
 import { mkdtemp, rm } from 'node:fs/promises'
-import { createServer } from 'node:http'
-import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
 import { HOLD, prompts } from '../server/ai.ts'
 import { createApp } from '../server/app.ts'
-import { openaiDecider } from '../server/deciders.ts'
+import { realDeciders } from '../server/deciders.ts'
 import { createEngine, type Progress } from '../server/engine.ts'
 import { createJudge, type Decider, type Question } from '../server/judge.ts'
 import { createPurse, Unpaid } from '../server/purse.ts'
@@ -250,25 +248,41 @@ test('the judge pays out of the same 5 dollars', () => quietly(async () => {
   assert.equal(late.calls, 0)
 }))
 
-test("what OpenAI's decision API gets, and what we make of its answers", async () => {
-  let reply: [number, unknown] = [200, {}], sent: Record<string, any> = {}, key: string | undefined
-  const server = createServer(async (req, res) => { let t = ''; for await (const x of req) t += x; sent = JSON.parse(t); key = req.headers.authorization; res.writeHead(reply[0], { 'Content-Type': 'application/json' }); res.end(JSON.stringify(reply[1])) })
-  await new Promise<void>((ok) => server.listen(0, '127.0.0.1', ok))
-  const d = openaiDecider('test-key', `http://127.0.0.1:${(server.address() as AddressInfo).port}/`), usage = { input_tokens: 1000, output_tokens: 100, total_tokens: 1100 }
+test('what the two decision models get, and what we make of their answers', async () => {
+  const { fetch } = globalThis
+  let reply: [number, unknown] = [200, {}], sent: { url: string; key: string; body: any } | undefined
+  globalThis.fetch = async (url, init) => { sent = { url: String(url), key: new Headers(init?.headers).get('authorization')!, body: JSON.parse(String(init?.body)) }; return new Response(JSON.stringify(reply[1]), { status: reply[0] }) }
+  const [openai, jev] = realDeciders({ OPENAI_API_KEY: 'key-one', TYPESAFE_API_KEY: 'key-two' }), usage = { input_tokens: 1000 }
   try {
-    reply = [200, { model: 'gpt-6-luna', usage, answers: [{ type: 'choice', name: 'answer', choice: 'refused', confidence: 0.93, probabilities: [] }] }]
-    const said = await d.decide(Q)
+    reply = [200, { usage, answers: [{ type: 'choice', name: 'answer', choice: 'refused', confidence: 0.93, probabilities: [] }] }]
+    let said = await openai.decide(Q)
     assert.deepEqual([said.answer, said.confidence], ['refused', 0.93])
-    assert.ok(said.cost! > 0 && said.cost! <= d.most(3000))
-    assert.equal(key, 'Bearer test-key')
-    assert.deepEqual(sent, { model: 'gpt-6-luna', input: [{ role: 'user', content: 'No.' }], questions: [{ type: 'choice', name: 'answer', instructions: Q.text, choices: [{ value: 'did', description: 'They did it.' }, { value: 'refused', description: 'They said no.' }] }] })
+    assert.ok(said.cost! > 0 && said.cost! <= openai.most(3000))
+    assert.deepEqual([sent!.url, sent!.key, sent!.body.input], ['https://api.openai.com/v1/decisions', 'Bearer key-one', 'No.'])
+    assert.deepEqual(sent!.body.questions, [{ type: 'choice', name: 'answer', instructions: Q.text, choices: [{ value: 'did', description: 'They did it.' }, { value: 'refused', description: 'They said no.' }] }])
     reply = [200, { usage, answers: [{ type: 'refusal', name: 'answer' }] }]
-    assert.equal((await d.decide(Q)).answer, null)
-    reply = [200, {}]
-    assert.deepEqual(await d.decide(Q), { answer: null, confidence: 0, cost: null })
-    reply = [429, { error: {} }]
-    await assert.rejects(d.decide(Q), Unpaid)
-  } finally { server.closeAllConnections(); server.close() }
+    said = await openai.decide(Q)
+    assert.ok(said.answer === null && said.cost! > 0, 'it declined, and that costs, too')
+
+    reply = [200, { usage, answers: { answer: { choice: 'did', confidence: 0.8, probabilities: { did: 0.8, refused: 0.2 } } } }]
+    said = await jev.decide(Q)
+    assert.deepEqual([said.answer, said.confidence], ['did', 0.8])
+    assert.ok(said.cost! > 0 && said.cost! <= jev.most(3000))
+    assert.deepEqual([sent!.key, sent!.body.state, sent!.body.questions], ['Bearer key-two', 'No.', { answer: { type: 'choice', instructions: Q.text, criteria: Q.answers } }])
+
+    for (const d of [openai, jev]) {
+      reply = [429, { error: {} }]
+      await assert.rejects(d.decide(Q), Unpaid)
+      reply = [200, {}]
+      await assert.rejects(d.decide(Q), (e) => !(e instanceof Unpaid), 'nobody knows if this was billed')
+    }
+  } finally { globalThis.fetch = fetch }
+})
+
+test('OpenAI is asked first, Jev backs it up, and each only with a key', () => {
+  const names = (env: NodeJS.ProcessEnv) => realDeciders(env).map((d) => d.name)
+  assert.deepEqual(names({ TYPESAFE_API_KEY: 'x', OPENAI_API_KEY: 'x' }), ['openai-decisions', 'jev'])
+  assert.deepEqual([names({ TYPESAFE_API_KEY: 'x' }), names({})], [['jev'], []])
 })
 
 test('through the portal: judged first, then written, and a judge that fails holds nothing up', () => quietly(async () => {

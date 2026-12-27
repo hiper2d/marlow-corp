@@ -17,7 +17,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `server/content.ts`, `content/` | The handwritten files and the code that loads them |
 | `server/answers.ts` | Picks the handwritten answer to a mail |
 | `server/writer.ts`, `ai.ts`, `models.ts` | The AI that writes the mails |
-| `server/judge.ts`, `deciders.ts` | The AI that says what the player did in a mail. `deciders.ts` has the real ones: OpenAI's decision API now, a second one can be added to the list there |
+| `server/judge.ts`, `deciders.ts` | The AI that says what the player did in a mail. `deciders.ts` has the real ones, from ai-agents: OpenAI's decision API first, and Jev if that one fails or isn't sure (key `TYPESAFE_API_KEY`) |
 | `server/purse.ts` | Every paid call goes through here. It counts the cost and stops at the limit |
 | `server/store.ts`, `redis.ts` | Saves: files on a computer, Upstash Redis online |
 | `server/main.ts`, `vercel.ts` | Starting it locally, starting it on Vercel |
