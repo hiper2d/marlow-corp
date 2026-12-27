@@ -14,6 +14,7 @@ import { FileStore, parseSave } from '../server/store.ts'
 import { story } from '../server/story.ts'
 import { check, createWriter, instructions, type Models } from '../server/writer.ts'
 import type { View } from '../shared/types.ts'
+import { dice } from '../tools/walk.ts'
 import { workDay } from './bot.ts'
 
 let dir: string
@@ -208,6 +209,31 @@ test('a save with one verdict for each request keeps what people think', () => {
   run.verdicts = { wendy1: { answer: 'did', sent: '', times: 1 }, helpdesk2: { answer: 'asked', sent: '', times: 3 } }
   const { version, progress } = parseSave(JSON.stringify(old))!
   assert.deepEqual([version, g.e.feels(progress.run, 'wendy'), g.e.feels(progress.run, 'helpdesk'), progress.mornings[0].verdicts], [6, 'neutral', 'very_bad', []])
+})
+
+test('in random games no mail and no night ever moves anybody by more than one step', () => {
+  const random = dice(3), people = Object.keys(story.moods!), reached = new Set<string>()
+  for (let i = 0; i < 60; i++) {
+    const g = fresh(), { e, p } = g
+    const at = () => people.map((x) => { const f = e.feels(p.run, x); reached.add(`${x} ${f}`); return story.moods![x].states.findIndex((s) => s.id === f) })
+    let before = at()
+    const moved = (what: string) => { const now = at(); now.forEach((n, k) => assert.ok(Math.abs(n - before[k]) <= 1, `game ${i}, ${what}: ${people[k]} went from ${before[k]} to ${n}`)); before = now }
+    for (let day = 1; day <= 3; day++) {
+      if (day > 1) { nextDay(g); moved(`the morning of day ${day}`) }
+      // The request of day 2 comes in the evening. Here it is there at once.
+      if (day === 2) p.run.mail.push({ id: 'm97', text: 'ticketno', read: true, day: 2 })
+      for (let n = Math.floor(random() * 5); n > 0; n--) {
+        const who = people[Math.floor(random() * people.length)]
+        e.act(p, mail(`Mail ${n} about something.`, story.people[who].address.split('@')[0]))
+        const ask = e.ask(p, BAND)
+        if (!ask) continue
+        const answers = Object.keys(ask.question?.answers ?? {}), said = i % 3 ? answers[Math.floor(random() * (answers.length + 1))] : answers[0]
+        e.answered(p, ask.question && said ? e.judged(p, ask, said)! : ask, 'Yes.')
+        moved(`${said} to ${who} on day ${day}`)
+      }
+    }
+  }
+  assert.equal(reached.size, people.length * 5, [...reached].join())
 })
 
 test('the data: states, steps, and never two questions about one mail', () => {
