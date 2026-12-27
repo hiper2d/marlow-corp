@@ -177,7 +177,9 @@ Later the feedback page is where people hide messages, because company mail is r
 - **Perpetua Lund**, Records. Answers only exact questions, and answers those completely.
 - **Dunstan Pike**, ran the servers. Fired before you were hired. His out-of-office still replies,
   and its replies get more specific.
-- **MARLOW**, the helpdesk. Polite. Gets better at sounding like you.
+- **MARLOW.** Polite. Gets better at sounding like you. Not the Helpdesk (Alex, 2026-12-27).
+- **The Helpdesk,** a person. Lazy, wants no trouble, and likes whoever doesn't bother them. Knows the
+  technical side: where the AI server is and how to get to the console.
 
 Two ways to lose someone:
 

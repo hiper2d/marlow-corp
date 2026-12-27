@@ -4,7 +4,7 @@ State (2026-12-26, evening): **mode active.** Days 1 to 9 can be played, day 10 
 
 **The current feature is "People with a mood": Wendy and the Helpdesk, days 1 to 3** (Alex, 2026-12-27). Nothing is built yet. The plan is in PLAN under "Now", start with the judge. "Replies only from the AI" is paused, not dropped.
 - First: `chat/new/` and `handoffs/in/`. Has Simona sent what real models wrote (`npm run test:live`)? Then read that before anything else and fix the prompts, `content/prompts/`, and the facts, `content/knows/`.
-- Has Alex answered about the Helpdesk (a lazy human first, replaced later) or about "Jev" and "OpenAI decisions"? If he says nothing against the first, build it. For the second, a cheap text model will do until then.
+- Alex has answered (2026-12-27): the Helpdesk is a person and never MARLOW, Wendy's mail doesn't ask to make the story up, and the judge starts with OpenAI's decision API and gets Jev as a backup. All of it is in PLAN. Asked him where Jev is (not in the published ai-agents) and told him about MARLOW's own sender from day 4 on.
 - The scripted answers stay until somebody has read real ones.
 
 After that: the rest of the replies, then the assistant improvises (Alex's idea, notes in PLAN), then an improvement round over days 1 to 9, with strangers who play from the start.
