@@ -9,8 +9,8 @@ import { story } from '../server/story.ts'
 import { check, type Writer } from '../server/writer.ts'
 
 let n = 0
-/** By a few words, like the old script. FAKE_JUDGE=did (or refused, mocked, other) always says the same. */
-const judge: Writer['judge'] = async ({ mail, answers }) => process.env.FAKE_AI === 'down' ? null : process.env.FAKE_JUDGE ?? (answers.asked ? /\b(whatever|never mind|fine|don't care)\b/i.test(mail) ? 'whatever' : /\b(request|approved|rejected|it was|what was)\b/i.test(mail) ? 'asked' : 'other' : /\b(no|won't|rather not|refuse|private)\b/i.test(mail) ? 'refused' : mail.length < 40 || /\?\s*$/.test(mail) ? 'other' : 'did')
+/** By a few words, which is often wrong. For test plays: FAKE_JUDGE=refused,asked always takes the first of these that is on the list. */
+const judge: Writer['judge'] = async ({ mail, answers }) => process.env.FAKE_AI === 'down' ? null : process.env.FAKE_JUDGE?.split(',').find((a) => a in answers) ?? (answers.asked ? /\b(whatever|never mind|fine|don't care)\b/i.test(mail) ? 'whatever' : /\b(request|approved|rejected|it was|what was)\b/i.test(mail) ? 'asked' : 'other' : /^\W*(no\b|i won't|i refuse)|rather not|private/i.test(mail) ? 'refused' : mail.length < 40 || /\?\s*$/.test(mail) ? 'other' : 'did')
 const writer: Writer = {
   judge,
   band: ['fake-a', 'fake-b', 'fake-c', 'fake-d'],

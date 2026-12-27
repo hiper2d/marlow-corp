@@ -285,3 +285,13 @@ test('through the portal: judged first, then written, and a judge that fails hol
     assert.equal(/You are delighted/.test(seen[0]), !!answer)
   }
 }))
+
+test('the assistant has read a mail to it, and does not say otherwise afterwards', () => {
+  const { e, p } = fresh()
+  Object.assign(p.run, { day: 3, state: 'day3', sets: [], training: null })
+  e.act(p, mail('Are you the thing that guesses my sentences?', 'assistant'))
+  const now = e.moments(p.run)
+  assert.deepEqual([now.wroteToIt, now.bounced, now.wrote], [true, false, false])
+  e.act(p, mail('Hello?', 'smith.j'))
+  assert.equal(e.moments(p.run).bounced, true)
+})

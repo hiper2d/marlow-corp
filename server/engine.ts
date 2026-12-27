@@ -933,15 +933,17 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   /** The moments the assistant can speak at. */
   function moments(run: Run): Record<string, boolean> {
     const pick = run.picks.at(-1), set = pick && story.sets[pick.set], tasks = currentTasks(run)
+    // It has no address, but it reads what comes back.
+    const toIt = (s: SavedSent) => /^(assistant|helper|parrot)@/.test(s.to)
     const seen = (type: string) => tasks.some((t) => t.type === type && doneIn(run, setOf(run, t.set)) === 0)
     return {
       // Until the player has done something today.
       start: worked(run) === 0 && !run.mail.some((m) => m.read && run.day === 1),
       training: !!run.training, firstPicture: !run.training && !run.picks.length, shaped: pick?.picture === story.helper.shapedBy,
       wrong: !!pick && pick.day === run.day && set?.type === 'picture' && !isRight(run, pick) && run.spared !== pick.picture,
-      waiting: run.waiting.length > 0 && tasks.length > 0, bounced: run.mail.some((m) => 'bounce' in m && m.day === run.day), setDone: run.sets.some((id) => finished(run, id)), addresses: run.addresses.length >= 3,
+      waiting: run.waiting.length > 0 && tasks.length > 0, bounced: run.mail.some((m) => 'bounce' in m && m.day === run.day && !run.sent.some((s) => s.id === m.bounce && toIt(s))), setDone: run.sets.some((id) => finished(run, id)), addresses: run.addresses.length >= 3,
       canLeave: canClockOut(run), notice: run.notices > 0, lights: tasks.some((t) => t.type === 'lights' && !!run.floors[t.task.id]), sentence: seen('sentence'),
-      wroteToIt: run.sent.some((s) => /^(assistant|helper|parrot)@/.test(s.to)), neverWrote: !run.sent.length, wrote: run.sent.length > 0, newBett: Object.keys(story.replaced).some((p) => isReplaced(run, p) && run.mail.some((m) => m.read && (m.day ?? 0) >= story.replaced[p] && 'text' in m && story.mails[m.text].from === p)),
+      wroteToIt: run.sent.some(toIt), neverWrote: !run.sent.length, wrote: run.sent.length > 0 && !run.sent.some(toIt), newBett: Object.keys(story.replaced).some((p) => isReplaced(run, p) && run.mail.some((m) => m.read && (m.day ?? 0) >= story.replaced[p] && 'text' in m && story.mails[m.text].from === p)),
       stuck: run.sets.some((id) => corrected(run, story.sets[id])?.stuck), full: run.sets.some((id) => corrected(run, story.sets[id])?.full), opened: run.signals.includes('opened') && !run.screen,
       // The only signs there are that writing teaches it.
       known: run.sent.length > 0 && run.closeness >= story.rules.promotedAt * .55, nearlyKnown: run.closeness >= story.rules.promotedAt * .8, gone: Object.keys(story.gone).some((x) => run.addresses.includes(story.people[x].address) && isGone(run, x)),
