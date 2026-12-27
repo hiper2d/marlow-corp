@@ -112,11 +112,13 @@ function Login({ notice, onView }: { notice: string; onView: (v: View) => void }
   const [form, setForm] = useState<Slip>({ employee: '', password: '' })
   const [error, setError] = useState(notice)
   const [busy, setBusy] = useState(false)
+  // Said where the player has just pressed something.
+  const [printing, setPrinting] = useState(false)
   const run = (work: Promise<void>) => {
     setBusy(true); setError('')
     work.catch((e: Error) => setError(e.message)).finally(() => setBusy(false))
   }
-  const submit = (e: FormEvent) => { e.preventDefault(); run(logIn(form).then((v) => { sessionStorage.removeItem(SLIP); onView(v) })) }
+  const submit = (e: FormEvent) => { e.preventDefault(); setPrinting(false); run(logIn(form).then((v) => { sessionStorage.removeItem(SLIP); onView(v) })) }
 
   return (
     <main className="center">
@@ -133,7 +135,7 @@ function Login({ notice, onView }: { notice: string; onView: (v: View) => void }
               <input autoComplete="off" autoCapitalize="none" spellCheck={false} value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })} />
             </label>
-            {error && <p className="error" role="alert">{error}</p>}
+            {error && !printing && <p className="error" role="alert">{error}</p>}
             <button className="primary" disabled={busy}>Log in</button>
           </form>
           {slip ? (
@@ -147,7 +149,8 @@ function Login({ notice, onView }: { notice: string; onView: (v: View) => void }
           ) : (
             <div className="first-day">
               <p>First day? You will need a starting slip.</p>
-              <button disabled={busy} onClick={() => run(hire().then((s) => { sessionStorage.setItem(SLIP, JSON.stringify(s)); setSlip(s) }))}>Print my starting slip</button>
+              <button disabled={busy} onClick={() => { setPrinting(true); run(hire().then((s) => { sessionStorage.setItem(SLIP, JSON.stringify(s)); setSlip(s) })) }}>Print my starting slip</button>
+              {error && printing && <p className="error" role="alert">{error}</p>}
             </div>
           )}
         </div>
