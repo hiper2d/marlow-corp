@@ -9,8 +9,8 @@ How the game works now is in `docs/`. This file is only about what comes next.
 | Feature | What it is for | Kind | Priority | State |
 |---|---|---|---|---|
 | Docs and the map of the states | See what the game does, and notice when something can't be reached | technical | high (Alex) | **done** 2026-12-26, asked for it again 2026-12-26, got a picture of days 1 to 3 (`tools/peek.ts`). No feedback yet |
-| People with a mood: Wendy and the Helpdesk | Alex, 2026-12-27: a model judges what the player wrote, and people like the player more or less. Days 1 to 3 | story | high | **in work, comes first,** step 3. Built and tested, two rounds of strangers. Left: the pestering branch, and the real judge |
-| Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | more than half done. Paused: the rest needs somebody to read real answers, and the mood changes how mails are judged |
+| People with a mood: Wendy and the Helpdesk | Alex, 2026-12-27: a model judges what the player wrote, and people like the player more or less. Days 1 to 3 | story | high | **done** 2026-12-27 except for reading real answers. Three rounds of strangers. No feedback on the built version yet |
+| Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | **comes next.** More than half done. Step 1 needs somebody to read real answers |
 | The assistant improvises | Alex's idea, 2026-12-26: scripted where it matters, a model for the rest. Notes below | technical | high | waiting, comes after the moods and the replies |
 | A longer story with real branches | Alex, 2026-12-26: longer than ten days, many branches. Today every player walks the same nine days | story | high | waiting until he has played on and said what he thinks. Not a line before that |
 | Day 10 and the endings | The story has no end. Everything has been promised for this day | story | high | waiting: depends on the longer story. It may not be the last day anymore |
@@ -28,26 +28,26 @@ How the game works now is in `docs/`. This file is only about what comes next.
 | The assistant | His idea | story | | done. **Feedback** 2026-12-26: has to speak up when it matters. Fixed |
 | Day 4 / day 5 / day 6 / day 7 / day 8 / day 9 | | story | | done, **no feedback on any of the six** |
 
-**Alex has played days 1 to 3 only** (2026-12-26). He goes on with real models and then gives feedback. Six story days without feedback: no new story feature until that changes. Technical ones and improvement go on.
+**Alex has played days 1 to 3 only** (2026-12-26). He goes on with real models and then gives feedback. Seven story features without feedback: no new story feature until that changes. Technical ones and improvement go on.
 
 ## Now: people with a mood
 
 Alex asked for it on 2026-12-27, about days he has played, so the rule "no new story without feedback" doesn't hold it back. His words are in `chat/log.md`. How it works is in `docs/design.md` under "Moods", and as a picture in `docs/states.html` under "How people feel about the player".
 
-**Step 3 of 7: fix and test again.** Built on 2026-12-26 (late evening):
+**Step 7 of 7.** Built on 2026-12-26 (late evening):
 
-- The judge (`server/judge.ts`, `deciders.ts`): OpenAI's decision API, and Jev if that fails or isn't sure. Each has three seconds, and both pay from the same 5 dollars (`server/purse.ts`). Below 60% confidence it counts as no answer. **Nobody has seen it work with the real API yet.** `npm run test:live` asks it eleven questions first.
+- The judge (`server/judge.ts`, `deciders.ts`): OpenAI's decision API, and Jev if that fails or isn't sure. Each has three seconds, and both pay from the same 5 dollars (`server/purse.ts`). Below 60% confidence it counts as no answer. **Nobody has seen it work with the real API yet.** `npm run test:live` asks each of the two nineteen questions first.
 - Wendy: three requests drawn on day 1, "what would you never say" on day 2, a goodbye on day 3. Names for whoever obeys, one lost notice, more forms for the others.
 - The Helpdesk is a person. The request, approved or rejected. Third question: it tells Wendy. On day 3 one wrong label is left alone if it likes the player.
 - **Letters** (`letters@marlow.corp`) writes everything that Marlow wrote as the Helpdesk, from day 4 on. The human Helpdesk stays and sends people there. Alex can still say no: it is one name in `content/people.json` and the signatures.
 
 **Alex, 2026-12-27 (second message):** he explained the framework, now in `IDEA.md` under "Feelings". Built the same night: five states, motivations by name, every judged mail one step. How it works is in `docs/design.md`. All five states of both are reached in `tools/walk.ts` by day 3, and the check fails if one isn't anymore. Old saves are converted (version 6).
 
-**Left to do**
-2. One more stranger who asks the Helpdesk three times about the request (`FAKE_JUDGE=refused,asked`). So far only tests and scripted runs have played that branch, and its mail "Your request (2)". The one in round 2 asked once.
-   (Done 2026-12-27: Jev backs up OpenAI, both from ai-agents 0.55. Each has three seconds, because a function on Vercel ends after 30 and the writer may need 22. The two may need different limits for "sure", see what `test:live` says.)
-3. Read what the real judge says, and the real Wendy and Helpdesk.
-4. Review once more, tell Alex, decide what comes next.
+**Left to do,** and only this:
+1. Read what the real judge says, and the real Wendy and Helpdesk in each of their five states (`npm run test:live`, Simona). The two judges may need different limits for "sure".
+2. Alex's reaction.
+
+**What comes next** (decided 2026-12-27): "Replies only from the AI", because it is high (Alex) and waits. Seven story features have no feedback from him, so no new story. If no real answers are here by then, begin with step 2 for Wendy and the Helpdesk and keep the scripted texts beside the notes.
 
 **For later, when Alex has played on:** on day 9 Wendy loses the third notice. That should depend on her mood. The Helpdesk knows where the AI server is and how to get to the console: if it likes the player, it just says so. If not, there is a form. The other ways to the console stay.
 
@@ -66,7 +66,7 @@ Three strangers. The fake judge was too simple, so moods went wrong for some of 
 - Round 2, one stubborn player: Wendy's forms on day 3 were noticed as displeasure. Fixed: a notice in the morning was filed under the day before. Fixed 2026-12-27: Bett "got your number off the remarks page" when the player left no remark. To look at: long rows of the same mail when somebody asks again and again.
 - Dull: the third floor of Lights out, and the training. The first round has two floors since 2026-12-27. The training is for the improvement round.
 
-## Paused: replies only from the AI
+## Next: replies only from the AI
 
 **Decided 2026-12-26:** it is "high (Alex)" and he said that it comes right after the map. Then the assistant, which uses the same parts, and then an improvement round over days 1 to 9, because nobody has played them from start to end.
 

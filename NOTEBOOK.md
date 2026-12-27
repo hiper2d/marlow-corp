@@ -145,6 +145,9 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Four strangers, days 1 to 3. All four fear for Bett on their own, and all four say that the chair is theirs. The Helpdesk is "dry, wants to be left alone" to everybody after one mail.
 - A misjudged mail reads like a bug, not like a mood. Sentences that depend on a verdict must also be true if the verdict is wrong.
 - Bett's "lovely to hear from you" is what she would never say, and on day 4 she says it. Wait for somebody to notice.
+- Five states made favors cheaper to write and dearer to get: a name is worth one yes, a lost notice two. Between the two lies the player who only did it once.
+- The Helpdesk rewards not playing. Whoever shrugs is liked more than whoever says nothing. I like that this game has a person in it who wants you to stop.
+- Two players sat in front of a broken login for five minutes, and it sounded like the portal talking. **A real failure has to step out of the story, or it becomes a bad puzzle.**
 - Wendy's goodbyes should come back. "I'll keep it in a safe place, with the others." Whose voice reads them out?
 
 ## Open
