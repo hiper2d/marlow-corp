@@ -109,6 +109,13 @@ test('the mood moves one step a day, never further than its ends, and going back
   assert.ok(got(g.p).includes('askgoodbyeforms'), 'she has more forms for whoever lets her down')
 })
 
+test('she reads what she asked for, even after she has had enough mails for the day', () => {
+  const g = fresh()
+  for (let i = 0; i < 8; i++) { g.e.act(g.p, mail(`Is it raining there, number ${i}?`)); const a = g.e.ask(g.p, BAND); assert.ok(a?.question, `mail ${i}`); g.e.answered(g.p, g.e.judged(g.p, a, 'other')!, 'Thank you!\n\nWendy') }
+  write(g, STORY, 'did')
+  assert.equal(feels(g), 'pleased')
+})
+
 test('a verdict that comes too late, or for another try, changes nothing it should not', () => {
   const g = fresh()
   g.e.act(g.p, mail(STORY))

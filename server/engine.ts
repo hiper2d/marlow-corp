@@ -476,7 +476,9 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const text = /^re:/i.test(sent.subject) ? sent.body : `${sent.subject}\n${sent.body}`
     // A block that only tells the story what it already knows is over too: one writing sample is enough.
     const over = [now, ...older].flat().filter((a) => a.signals.length > 0 && a.signals.every((s) => run.signals.includes(s)))
-    const found = choose(now, text, [...said, ...over].map((s) => s.id), said.filter((s) => s.today).map((s) => s.id), facts, older.flat())
+    let found = choose(now, text, [...said, ...over].map((s) => s.id), said.filter((s) => s.today).map((s) => s.id), facts, older.flat())
+    // Whoever has had enough for today still reads what they asked for.
+    if (!found.length && hold && requestFor(run, person, sent)) found = now.filter((a) => a.kind === 'always')
     if (!found.length) return
     const mail = { from: person, re: sent.id, body: join(found), said: found.map((a) => a.id) }, pace = latest(story.pace, run.day, person) ?? 0
     // Chosen now, so the story never depends on when it arrives.
@@ -523,6 +525,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const facts = [...moodFacts(run), ...run.signals.filter((x) => !now.some((a) => a.signals.includes(x))), ...Object.keys(story.sets).filter((id) => finished(run, id)).map((id) => `done_${id}`), ...Object.keys(story.people).filter((x) => fate(run, x) !== 'here').map((x) => `${x}_${fate(run, x)}`)]
     const knows = (story.knows?.[voice] ?? []).filter((f) => f.from <= run.day && run.day <= f.to && f.needs.every((n) => n.startsWith('-') ? !facts.includes(n.slice(1)) : facts.includes(n))).map((f) => f.text)
     if (mood) for (const r of requestsOf(run, person)) knows.push(`${r.day === run.day ? 'Today' : `On day ${r.day}`} ${mood.line.replace('{asked}', r.text)} ${mood.answers[run.verdicts[r.id]?.answer]?.knows ?? mood.open[r.day === run.day ? 0 : 1]}`.trim())
+    // The subject of a reply is somebody else's words.
+    const whole = /^(re:|\(no subject\)$)/i.test(sent.subject) ? sent.body : `${sent.subject}\n\n${sent.body}`
     const earlier = run.sent.filter((s) => s.to === sent.to && s.id !== re && Number(s.id.slice(1)) < Number(re.slice(1))).slice(-8)
     // Mails the story sent count as said, too.
     const letters = run.mail.filter((m) => 'text' in m && story.mails[m.text].from === person && !(isNew && (story.replacedWhen?.[person] || m.day! < story.replaced[person]))).slice(-2).map((m) => fill(run, story.mails[(m as { text: string }).text].body))
@@ -530,7 +534,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       key: sent.key, turn: w.turn!, model: p.models![voice], name: story.people[person].name.split(' ')[0], voice, day: run.day, met: earlier.length > 0,
       mails: [
         ...earlier.flatMap((s) => { const back = run.mail.find((m) => 're' in m && m.re === s.id); return [{ mine: true, text: s.body }, ...(back && 'body' in back ? [{ mine: false, text: back.body }] : [])] }),
-        { mine: true, text: /^(re:|\(no subject\)$)/i.test(sent.subject) ? sent.body : `${sent.subject}\n\n${sent.body}` },
+        { mine: true, text: whole },
       ],
       knows,
       // Only for the voice, so a few from all over the list are enough.
@@ -538,7 +542,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       say: now.filter((a) => a.kind !== 'default' && a.kind !== 'always' && !a.signals.length).map((a) => a.body.replace(SIGNATURE, '')),
       moves: [...(news ? [news] : now.filter((a) => a.signals.length > 0).map((a) => a.body.replace(SIGNATURE, '')))],
       ...(mood && { mood: mood.tells[mood.names.indexOf(feels(run, person))] }),
-      ...(open && { question: { mail: sent.body, text: mood!.judge.replace('{asked}', open.text), answers: Object.fromEntries(Object.entries(mood!.answers).map(([id, a]) => [id, a.means])) } }),
+      ...(open && { question: { mail: whole, text: mood!.judge.replace('{asked}', open.text), answers: Object.fromEntries(Object.entries(mood!.answers).map(([id, a]) => [id, a.means])) } }),
       must: now.flatMap((a) => a.must),
       last: now.some((a) => a.kind === 'always'),
       addresses: [...run.addresses, ...knows.flatMap((k) => k.match(ADDRESS) ?? []), ...now.flatMap((a) => a.must.filter((m) => m.includes('@')))],

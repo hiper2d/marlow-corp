@@ -14,6 +14,8 @@ may reach a browser. `node content/check.mjs` checks the files.
   `moves`: somebody changes rooms once so many rooms are dark. `falls`: a 1 falls, and somebody is gone. `porter`: once so many are dark, the other porter comes and the numbers
   count him. `letters`: blank rooms spell the last word the player ended a sentence with.
   `closing`: only the player is on this floor. With every press the farthest ring of rooms goes dark, and the other porter comes one room closer. One line for each press.
+- `moods.json` - who likes the player more or less, what they ask for, what the judge may answer, and what each answer does. Explained in `server/content.ts` (`Mood`) and `docs/design.md`.
+  In `answers/` and `knows/`, `?wendy_pleased` and `?-wendy_pleased` ask for a mood.
 - `helper.json` - the assistant. The first line that fits `day` and `when` (see `moments` in `server/engine.ts`) and wasn't read yet.
   `important`: comes before the others, and is said even to a player who has pressed "Be quiet". That lasts until the next workday. Use it for warnings and for the strange moments, more often the later the day.
 - `sets/sentence01.json` - "Finish the sentence": the `guess` is opened after the player has typed an ending. `differs` must fit

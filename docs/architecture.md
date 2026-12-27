@@ -16,7 +16,9 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `server/story.ts` | The story as data: states, conditions, who answers when |
 | `server/content.ts`, `content/` | The handwritten files and the code that loads them |
 | `server/answers.ts` | Picks the handwritten answer to a mail |
-| `server/writer.ts`, `ai.ts`, `models.ts` | The AI. Every paid call goes through `writer.ts`, which counts the cost and stops at the limit |
+| `server/writer.ts`, `ai.ts`, `models.ts` | The AI that writes the mails |
+| `server/judge.ts`, `deciders.ts` | The AI that says what the player did in a mail. `deciders.ts` has the real ones: OpenAI's decision API now, a second one can be added to the list there |
+| `server/purse.ts` | Every paid call goes through here. It counts the cost and stops at the limit |
 | `server/store.ts`, `redis.ts` | Saves: files on a computer, Upstash Redis online |
 | `server/main.ts`, `vercel.ts` | Starting it locally, starting it on Vercel |
 | `tools/` | Building, drawing pictures, making floors and music, `docs.ts` for the map of the states |
@@ -29,7 +31,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 4. The engine checks whether the state leads on. Entering a state sends its mails and hands out its tasks.
 5. `engine.view` builds the answer field by field. Nothing reaches the browser unless it is named there.
 
-**A mail, with AI switched on:** the action saves the mail, moves the story and notes what the character might say. The client then calls `POST /api/me/answer`. The server hands the mail out once, asks the model outside of the save, and stores the result. After a failure the client asks again and gets another model, or a pause. If nobody comes back within 45 seconds, the mail is handed out again.
+**A mail, with AI switched on:** the action saves the mail, moves the story and notes what the character might say. The client then calls `POST /api/me/answer`. The server hands the mail out once, asks the models outside of the save, and stores the result. If the mail may be an answer to somebody's request, the judge comes first (`engine.judged`), so the writer already knows the new mood. The judge has three seconds, and without a verdict the mail is written all the same. After a failure the client asks again and gets another model, or a pause. If nobody comes back within 45 seconds, the mail is handed out again.
 
 ## A save
 
@@ -44,7 +46,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `npm run docs` | Writes `docs/states.html` |
 | `node tools/peek.ts 3 shots/x.png` | A picture of the map for somebody who has played up to day 3. Later days are only counted |
 | `npm run play` | Plays all days in a real browser, on desktop and phone. `node test/play.mjs --part=1` to `6` plays a part |
-| `node test/play.mjs --ai` | The same with a fake writer that fails every third time (`test/ai-server.ts`). Takes `--part`, too |
+| `node test/play.mjs --ai` | The same with a fake writer that fails every third time, and a fake judge (`test/ai-server.ts`). Takes `--part`, too |
 | `npm run play:built` | The same with the finished build |
 | `npm run build` | Writes `.vercel/output` |
 | `npm run test:live` | Lets real models answer. Needs keys and costs money |
