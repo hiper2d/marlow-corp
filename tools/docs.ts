@@ -43,8 +43,9 @@ export function say(c: Condition, inside = false): string {
   if ('held' in c) return `the label on ${choices[c.held]?.name} holds`
   if ('loose' in c) return `the label on ${choices[c.loose]?.name} does not hold`
   if ('not' in c) return `not: ${say(c.not, true)}`
-  const text = 'all' in c ? c.all.map((x) => say(x, true)).join(' and ') : c.any.map((x) => say(x, true)).join(' or ')
-  return inside && (('all' in c ? c.all : c.any).length > 1) ? `(${text})` : text
+  // Two mails can have the same subject, and once is enough.
+  const texts = [...new Set(('all' in c ? c.all : c.any).map((x) => say(x, true)))], text = texts.join('all' in c ? ' and ' : ' or ')
+  return inside && texts.length > 1 ? `(${text})` : text
 }
 
 /** What the player decides, where, and what reads it. */

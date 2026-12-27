@@ -42,6 +42,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `npm run dev` | The game on http://localhost:5173. AI is on if this Mac has the file with keys, see `tools/local.mjs` |
 | `npm run check` | Types, content, all tests, and whether the map is up to date. Vercel runs it before every build |
 | `npm run docs` | Writes `docs/states.html` |
+| `node tools/peek.ts 3 shots/x.png` | A picture of the map for somebody who has played up to day 3. Later days are only counted |
 | `npm run play` | Plays all days in a real browser, on desktop and phone. `node test/play.mjs --part=1` to `6` plays a part |
 | `node test/play.mjs --ai` | The same with a fake writer that fails every third time (`test/ai-server.ts`). Takes `--part`, too |
 | `npm run play:built` | The same with the finished build |

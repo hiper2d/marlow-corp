@@ -6,9 +6,13 @@ State (2026-12-26, evening): **mode active.** Days 1 to 9 can be played, day 10 
 - First: `chat/new/` and `handoffs/in/`. Has Simona sent what real models wrote (`npm run test:live`)? Then read that before anything else and fix the prompts, `content/prompts/`, and the facts, `content/knows/`.
 - If not: step 2, notes in place of finished texts, one person at a time. Begin with Wendy or Martin, they have the fewest signals. The scripted answers stay until somebody has read real ones.
 
-After that: an improvement round over days 1 to 9, with strangers who play from the start. Alex has said nothing about six of the nine days, so no new story.
+After that: the assistant improvises (Alex's idea, notes in PLAN), then an improvement round over days 1 to 9, with strangers who play from the start.
+
+**Alex, 2026-12-26 evening:** he has played days 1 to 3 only and goes on with real models. Don't tell him anything about days 4 to 9 outside spoiler bars. He wants the story longer than ten days, with many branches, but gives feedback first: no new story, and no day 10. He passes my logger spec to Simona.
 
 **The map:** `npm run docs` writes `docs/states.html`. Run it after every change in the story, in a mail, a set or a training, or the check fails. A new state needs `title` and `about` in `server/story.ts`, a new signal a line in `tools/meanings.ts`. `tools/walk.ts` plays 38 whole games in 7 seconds and is good for more than the map: `walk(plan, seed, hold)`.
+
+`node tools/peek.ts 3 shots/x.png` makes a picture of the map for somebody who has played up to day 3. Useful when he gets further.
 
 **Running it:** `npm run check` (10 seconds). `node test/play.mjs --part=1` to `6`, all at once, with `--ai` for the fake writer or `--built` after `npm run build`. `node test/late.mjs`: no model answers. In the sandbox nothing notices file changes, so a running server is always stale.
 

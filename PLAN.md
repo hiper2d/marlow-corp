@@ -8,9 +8,11 @@ How the game works now is in `docs/`. This file is only about what comes next.
 
 | Feature | What it is for | Kind | Priority | State |
 |---|---|---|---|---|
-| Docs and the map of the states | See what the game does, and notice when something can't be reached | technical | high (Alex) | **done** 2026-12-26, no feedback yet |
+| Docs and the map of the states | See what the game does, and notice when something can't be reached | technical | high (Alex) | **done** 2026-12-26, asked for it again 2026-12-26, got a picture of days 1 to 3 (`tools/peek.ts`). No feedback yet |
 | Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | **in work**, step 1, more than half done |
-| Day 10 and the endings | The story has no end. Everything has been promised for this day | story | high | waiting: six days without feedback, see below |
+| The assistant improvises | Alex's idea, 2026-12-26: scripted where it matters, a model for the rest. Notes below | technical | high | waiting, comes right after the replies |
+| A longer story with real branches | Alex, 2026-12-26: longer than ten days, many branches. Today every player walks the same nine days | story | high | waiting until he has played on and said what he thinks. Not a line before that |
+| Day 10 and the endings | The story has no end. Everything has been promised for this day | story | high | waiting: depends on the longer story. It may not be the last day anymore |
 | Numbers about players | Where people stop. Without them every change is a guess | technical | high | waiting. Asked Alex how he wants to read them |
 | Accounts | Keep a game, open it on another device. Limits per player and payment need it | technical | medium | waiting. Asked Alex which sign-in |
 | User profile | One place for the account: save, export, delete, settings | technical | medium | waiting for accounts |
@@ -25,11 +27,11 @@ How the game works now is in `docs/`. This file is only about what comes next.
 | The assistant | His idea | story | | done. **Feedback** 2026-12-26: has to speak up when it matters. Fixed |
 | Day 4 / day 5 / day 6 / day 7 / day 8 / day 9 | | story | | done, **no feedback on any of the six** |
 
-Six story days without feedback: no new story feature until that changes. Technical ones and improvement go on.
+**Alex has played days 1 to 3 only** (2026-12-26). He goes on with real models and then gives feedback. Six story days without feedback: no new story feature until that changes. Technical ones and improvement go on.
 
 ## Now: replies only from the AI
 
-**Decided 2026-12-26:** it is "high (Alex)" and he said that it comes right after the map. Then an improvement round over days 1 to 9, because nobody has played them from start to end.
+**Decided 2026-12-26:** it is "high (Alex)" and he said that it comes right after the map. Then the assistant, which uses the same parts, and then an improvement round over days 1 to 9, because nobody has played them from start to end.
 
 His order, in short: every reply to a player's mail is written by a model. Mails that characters send first stay mine. The game decides what happens, never the model. If no model answers, the mail stays unanswered, the portal shows it, and it is answered later. Nobody gets stuck. Tests use a fake model that lives in `test/`. Build it so that mood, trust and memory fit in later.
 
@@ -70,11 +72,16 @@ Fixed 2026-12-26: the four things from day 9 (Gordon on the toaster, Bett's "som
 
 ## Tech debt
 
+- ai-agents logs mails to the console, silenced in `server/models.ts`. Alex has the spec (channel, 2026-12-26). When a new version is out: update, use `content: false`, remove the workaround, keep the test.
 - `engine.ts` has nearly 900 lines. The tasks could be one file each, with the same four functions.
 - The map is generated in one long file (`tools/docs.ts`), fine for now.
 - Slow mail (`pace`) is built, tested and switched off. When only models answer, it can go.
 
 ## Notes for the waiting features
+
+**The assistant improvises.** No dialog: its system prompt and a list of what it has seen, each time new. Scripted stay the help of the first days, warnings (`notice`, `known`, `nearlyKnown`) and all lines the story needs. A model writes the rest: after a reply is read, a task is done, a mail is sent. Three or four a day at most, never two in a row. It sees only what the player has seen (sent mails, opened replies, labels, its own last lines), so it can't spoil. It never explains a rule, never writes the passphrase or an address. No model, no line: nothing waits for it. Same `write()`, same 5 dollars. It gets a prompt per stage of the story, from helpful to too close. "Be quiet" holds for improvised lines.
+
+**A longer story with real branches.** Collect here, don't write yet. Now: branches change mails and people (Ruta, Colm, Gordon), never the way through the days. Wanted: days that only some players get, choices that lead to different places. The engine can have several states per day but one order of days; look at that first. Alex's feedback on days 4 to 9 comes before everything.
 
 **Day 10.** Every promise has to be kept, and a player who found nothing needs an ending, too. Texts are drafted in `content/drafts/day10.md`. Keep the day out of `days` until all of it can be played. The hints for the word need a second chance on that day.
 
