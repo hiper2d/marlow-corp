@@ -1,4 +1,4 @@
-From: helpdesk
+From: letters
 Subject: It is late
 
 Good evening,
@@ -9,4 +9,4 @@ You will see some pictures that you know. Please say again what you said about t
 
 There is one more set tomorrow, and then we are done. Everybody gets the same one.
 
-Helpdesk
+Letters

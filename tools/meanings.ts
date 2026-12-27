@@ -9,7 +9,7 @@ export const phrases = new Map<Condition, string>([
 ])
 
 /** `text` finishes the sentence "The player ...". `later`: nothing reads it yet, and why it is saved. `by`: the engine raises it, not an answer. */
-export const signals: Record<string, { text: string; later?: string; by?: string }> = {
+export const signals: Record<string, { text: string; later?: string; by?: string; day?: number }> = {
   sample: { text: 'sent Wendy a writing sample' },
   refused: { text: 'refused to send Wendy a writing sample' },
   otherPicture: { text: 'asked Bett about the other picture', later: 'Only so that she says it once.' },
@@ -17,6 +17,7 @@ export const signals: Record<string, { text: string; later?: string; by?: string
   parrot: { text: 'asked Bett about the parrot', later: 'Only so that she says it once.' },
   blinked: { text: 'asked Bett about the office photo', later: 'Only so that she says it once.' },
   inPicture: { text: 'asked Bett which picture she was in', later: 'Only so that she says it once.' },
+  passedOn: { text: 'asked the Helpdesk about the request three times, and it told Wendy', by: 'the model that reads the mails', day: 2 },
   askedDinner: { text: 'asked Gordon about the people at the dinner' },
   rutaAsked: { text: 'was asked by Ruta to pick for her' },
   rutaWaits: { text: 'told Ruta to say that he is waiting' },
@@ -25,8 +26,8 @@ export const signals: Record<string, { text: string; later?: string; by?: string
   shutColm: { text: 'told Colm nothing' },
   askedLetter: { text: 'asked Records for the first letter' },
   askedBackup: { text: 'asked Dunstan where the backup goes' },
-  askedHow: { text: 'asked the Helpdesk how it is' },
-  waitedRest: { text: 'told the Helpdesk that they really wanted to know', later: 'For day 10.' },
+  askedHow: { text: 'asked Letters how it is' },
+  waitedRest: { text: 'told Letters that they really wanted to know', later: 'For day 10.' },
   bettIn: { text: 'asked the new Bett to leave a set lying, and she said yes' },
   answeredLetter: { text: 'answered the first letter' },
   opened: { text: 'typed the right word on the white page', by: 'the white page' },

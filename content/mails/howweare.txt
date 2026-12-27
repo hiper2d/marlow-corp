@@ -1,4 +1,4 @@
-From: helpdesk
+From: letters
 Subject: You asked how we are
 
 Hello,
@@ -11,4 +11,4 @@ So we would like to say: we don't know. Nobody has ever waited for the rest.
 
 Did you want to know, or were you only being polite? Both are all right. We would just like to put it in the right box.
 
-Helpdesk
+Letters

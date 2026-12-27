@@ -322,7 +322,7 @@ function PictureQuestion({ work, task, act }: { work: Work; task: PictureTask; a
 }
 
 function Corrected({ label }: { label: Work['corrected'] }) {
-  return label && <p className="corrected" role="status">{label.stuck ? 'Your last label could not be corrected. It still says: ' : 'Your last label has been corrected. It now says: '}<b>{label.text}</b>{label.full && ' Only one at a time, please.'}</p>
+  return label && <p className="corrected" role="status">{label.left ? 'Your last label was not what we expected. The Helpdesk has looked at it and left it as it is: ' : label.stuck ? 'Your last label could not be corrected. It still says: ' : 'Your last label has been corrected. It now says: '}<b>{label.text}</b>{label.full && ' Only one at a time, please.'}</p>
 }
 
 /** Nothing fits anymore, so what counts is whether it knew the player. */

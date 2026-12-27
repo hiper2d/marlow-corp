@@ -172,7 +172,7 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   for (let i=2;i<=10;i++) { await has(`Picture ${i} of 10`); await until('document.querySelector("img.picture")?.naturalWidth>0'); if(i===4) await p.shot(D+n+'-house.png'); await p.click(`.choices button[data-id=${'cadbcadabb'[i-1]}]`) }
   await has('Set finished'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`)
   await p.click('.survey .primary'); await has('upstairs window'); await p.click('nav a:nth-child(4)'); await has('unread mail')
-  await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('five people and six plates'); await p.shot(D+n+'-ticket.png')
+  await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await until('/has been (approved|rejected)/.test(document.body.innerText)'); await p.shot(D+n+'-ticket.png')
   await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 2'); await p.shot(D+n+'-day2-end.png'); say('day 2 done')
     // Lost property, the other task that could have been drawn. One mistake on purpose.
     const LOST=JSON.parse(readFileSync(new URL('../content/sets/lost01.json',import.meta.url),'utf8')).tasks
@@ -277,7 +277,7 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
     await has('It had written'); await has(i===7?t.same:t.differs); if(i===4) await p.shot(D+n+'-sentence2.png'); if(i<7) await p.click('.sentence .primary')
   }
   await has('7 times out of 8'); await p.shot(D+n+'-sentence3.png'); await p.click('.sentence a'); await has('Finished'); await p.click('.work li:first-child a')
-  for (let i=1;i<=8;i++) { await has(`Picture ${i} of 8`); await until('document.querySelector("img.picture")?.naturalWidth>0'); if(i===2) { await has('You said so on your first day'); await p.shot(D+n+'-desk.png') } if(i===4) { await has('It now says: A haircut.'); await p.shot(D+n+'-corrected.png') } if(i===5) await until('!document.querySelector(".corrected")'); await p.click(`.choices button[data-id=${'adbaaaad'[i-1]}]`) }
+  for (let i=1;i<=8;i++) { await has(`Picture ${i} of 8`); await until('document.querySelector("img.picture")?.naturalWidth>0'); if(i===2) { await has('You said so on your first day'); await p.shot(D+n+'-desk.png') } if(i===3&&size==='desk') edit((progress)=>{progress.run.verdicts.helpdesk2={answer:'asked',sent:'',times:1}}); if(i===4) { await has(size==='desk'?'It now says: A haircut.':'left it as it is: A haircut, seen'); await p.shot(D+n+'-corrected.png') } if(i===5) await until('!document.querySelector(".corrected")'); await p.click(`.choices button[data-id=${'adbaaaad'[i-1]}]`) }
   await has('Set finished'); await has('It now says: A table after dinner.'); await p.shot(D+n+'-corrected2.png'); for (const i of [1,2,3]) await p.click(`fieldset:nth-of-type(${i}) label:nth-of-type(1)`); await p.click('.survey .primary'); await has('ones that talk to you')
   await p.click('.comment a'); await until('document.querySelector(".to input")?.value==="sandell.r"'); await field('textarea','Yes, me too. The woman at the window.'); await p.click('.write .primary'); await has('Sent mail'); await answered('Ruta')
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('only mine'); await p.click('nav a:nth-child(1)'); await p.click('.list li:nth-child(2) a'); await has('looking at the button now'); await p.shot(D+n+'-cardigan.png')

@@ -514,10 +514,10 @@ test('day 2 holds up against different players, and remembers day 1', () => {
     ['gordon', 'I counted five at the dinner', 'gordon-2:dinner?askedDinner', ['met', 'askedDinner']],
     ['gordon', 'ok', 'gordon-2:first?met', ['met']],
     ['gordon', 'Hello again. I was thinking about elephants the whole way home, do you?', 'gordon-2:first?met', ['met']],
-    ['helpdesk', 'please do not correct it', 'helpdesk-2:stop + helpdesk-2:corrected', []],
+    ['helpdesk', 'whatever, it does not matter', 'helpdesk-2:whatever', []],
     ['wendy', "I didn't write that. There was no chair.", "wendy-2:never wrote + wendy-2:chair", ['met', 'sample']],
     ['wendy', 'who is the chair for?', 'wendy-2:chair', ['met', 'sample']],
-    ['helpdesk', 'I never asked for anything', 'helpdesk-2:never asked', []],
+    ['helpdesk', 'I never asked for anything', 'helpdesk-2:what request', []],
     ['helpdesk', 'Are you an AI?', 'helpdesk-2:who are you', []],
     ['helpdesk', 'ok', 'helpdesk-2:default1', []],
   ]

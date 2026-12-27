@@ -65,6 +65,8 @@ export type Story = Content & {
   notices: [string, string]
   /** The first bad night is forgiven if this person is in the best mood. The mail comes in place of the notice. */
   favor?: { person: string; mail: string }
+  /** On this day one wrong label costs nothing and isn't corrected, if this person is in the best mood. */
+  mercy?: { person: string; day: number }
   /** People whose letters are in the machine from the beginning. */
   kept?: string[]
   /** Pictures and their only line, for whoever was promoted. */
@@ -177,7 +179,9 @@ export type Run = {
   calls: Record<string, (1 | 2)[]>
   signals: string[]
   /** By request: what the player did about it, and in which mail. The moods follow from this, they are never saved. */
-  verdicts: Record<string, { answer: string; sent: string }>
+  verdicts: Record<string, { answer: string; sent: string; /** How often in a row. */ times: number }>
+  /** The wrong picture that nobody felt like correcting. */
+  spared?: string
   /** Somebody has lost a notice for the player. */
   favor?: true
   /** Lines of the assistant that the player has read. */
@@ -298,11 +302,14 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   })
   /** Always counted again from what the player did, so it can't get lost or run away. Without an answer from the judge nothing moves. */
   function feels(run: Run, person: string): string {
-    const mood = story.moods![person], { address } = story.people[person]
-    const at = requestsOf(run, person).reduce((n, r) => {
+    const mood = story.moods![person], { address } = story.people[person], mine = requestsOf(run, person)
+    const step = (n: number, by: number) => Math.max(-1, Math.min(1, n + by))
+    const at = mood.requests.reduce((before, r) => {
+      const n = (mood.also ?? []).filter((x) => x.before === r.id && run.signals.includes(x.signal)).reduce((n, x) => step(n, x.step), before)
+      if (!mine.some((x) => x.id === r.id)) return n
       const over = r.day < run.day, verdict = run.verdicts[r.id], a = verdict && mood.answers[verdict.answer]
-      const step = a ? (over && a.over) || a.step : over && !verdict && !run.sent.some((s) => s.to === address && s.day === r.day) ? mood.silent : 0
-      return Math.max(-1, Math.min(1, n + step))
+      const by = a ? (over && a.over) || a.step : over && !verdict && !run.sent.some((s) => s.to === address && s.day === r.day) ? mood.silent : 0
+      return step(n, by)
     }, 0)
     return mood.names[at + 1]
   }
@@ -310,16 +317,18 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   /** The request that this mail may be an answer to. Once the player has done it, it is over. */
   function requestFor(run: Run, person: string, sent: SavedSent): (Request & { text: string }) | undefined {
     if (!story.moods?.[person]) return undefined
-    return requestsOf(run, person).find((r) => r.day === sent.day && run.verdicts[r.id]?.sent !== sent.id && !((story.moods![person].answers[run.verdicts[r.id]?.answer]?.step ?? 0) > 0))
+    return requestsOf(run, person).find((r) => r.day <= sent.day && sent.day <= (r.until ?? r.day) && run.verdicts[r.id]?.sent !== sent.id && !story.moods![person].answers[run.verdicts[r.id]?.answer]?.done)
   }
   /** The judge has read a mail. Until then the story goes by what the script made of it. */
   function decide(p: Progress, person: string, request: string, answer: string, sent: string): void {
     const { run } = p, mood = story.moods?.[person], r = mood?.requests.find((x) => x.id === request)
     if (!mood || !r || !Object.hasOwn(mood.answers, answer)) return
     // A mail about something else takes nothing back.
-    if (mood.answers[answer].step || !run.verdicts[r.id]) run.verdicts[r.id] = { answer, sent }
+    const old = run.verdicts[r.id], { step, push } = mood.answers[answer]
+    if (step || !old) run.verdicts[r.id] = { answer, sent, times: old?.answer === answer ? old.times + 1 : 1 }
     const all = Object.values(r.signals ?? {}), now = r.signals?.[run.verdicts[r.id].answer]
-    run.signals = [...run.signals.filter((s) => !all.includes(s)), ...(now ? [now] : [])]
+    const pushed = push && run.verdicts[r.id].times >= push.after ? push.signal : undefined
+    run.signals = [...new Set([...run.signals.filter((s) => !all.includes(s)), ...(now ? [now] : []), ...(pushed ? [pushed] : [])])]
     if (!run.ending && !run.clockedOut) settle(p)
   }
 
@@ -378,6 +387,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   function corrected(run: Run, set: TaskSet): Work['corrected'] {
     if (set.type !== 'picture' || !set.corrects) return null
     const pick = run.picks.filter((p) => p.set === set.id).at(-1), task = set.tasks.find((t) => t.picture === pick?.picture)
+    if (pick && task && run.spared === pick.picture) return { text: texts(run, task)[pick.description], stuck: false, full: false, left: true }
     return !pick || !task || isRight(run, pick) ? null
       : isHeld(run, pick.picture) ? { text: texts(run, task)[pick.description], stuck: true, full: false } : { text: texts(run, task)[wanted(run, set, task)[0]], stuck: false, full: !!task.stays?.includes(pick.description) }
   }
@@ -501,10 +511,10 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   /** What the model gets. */
   function brief(p: Progress, w: Waiting): Ask {
     const { run } = p, { from: person, re } = w.mail, sent = run.sent.find((s) => s.id === re)!, isNew = isReplaced(run, person), voice = isNew ? `${person}-new` : person
-    const mood = isNew ? undefined : story.moods?.[person], open = mood && requestFor(run, person, sent), here = mood && requestsOf(run, person).find((r) => r.day === sent.day)
+    const mood = isNew ? undefined : story.moods?.[person], open = mood && requestFor(run, person, sent), here = mood && requestsOf(run, person).find((r) => r.day <= sent.day && sent.day <= (r.until ?? r.day))
     // Nobody has judged this mail (yet), so what the script made of it isn't worth telling.
-    const unsure = open ? Object.values(open.signals ?? {}) : [], judged = here && run.verdicts[here.id]?.sent === re ? run.verdicts[here.id].answer : undefined
-    const news = judged ? [mood!.answers[judged]?.now, here!.now?.[judged]].filter(Boolean).join(' ') : ''
+    const unsure = open ? Object.values(open.signals ?? {}) : [], done = here && run.verdicts[here.id]?.sent === re ? run.verdicts[here.id] : undefined, react = done && mood!.answers[done.answer]?.now
+    const news = done ? [Array.isArray(react) ? react[Math.min(done.times, react.length) - 1] : react, here!.now?.[done.answer]].filter(Boolean).join(' ') : ''
     // A block that moves the story is no example: a model that likes it would say it when nothing has happened.
     const known = voices(run, person).slice(-1).flatMap((f) => story.answers[f]).filter((a) => a.kind !== 'always' && !a.signals.length && a.needs.every((n) => !moodNames.includes(n.replace('-', '')) || moodFacts(run).includes(n.replace('-', '')) !== n.startsWith('-'))), all = Object.values(story.answers).flat().filter((a) => w.mail.said.includes(a.id))
     // The mail was for somebody else, who didn't get to answer it.
@@ -512,7 +522,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     // For what the character knows: signals, finished sets, and what became of people. What this mail sets off hasn't happened yet for them.
     const facts = [...moodFacts(run), ...run.signals.filter((x) => !now.some((a) => a.signals.includes(x))), ...Object.keys(story.sets).filter((id) => finished(run, id)).map((id) => `done_${id}`), ...Object.keys(story.people).filter((x) => fate(run, x) !== 'here').map((x) => `${x}_${fate(run, x)}`)]
     const knows = (story.knows?.[voice] ?? []).filter((f) => f.from <= run.day && run.day <= f.to && f.needs.every((n) => n.startsWith('-') ? !facts.includes(n.slice(1)) : facts.includes(n))).map((f) => f.text)
-    if (mood) for (const r of requestsOf(run, person)) knows.push(`${r.day === run.day ? 'Today' : `On day ${r.day}`} you asked the player for ${r.text}. ${mood.answers[run.verdicts[r.id]?.answer]?.knows ?? (r.day === run.day ? 'If they have already written it, you can see it in the mails. If not, you are waiting for it.' : 'You can see in the mails whether they did.')}`)
+    if (mood) for (const r of requestsOf(run, person)) knows.push(`${r.day === run.day ? 'Today' : `On day ${r.day}`} ${mood.line.replace('{asked}', r.text)} ${mood.answers[run.verdicts[r.id]?.answer]?.knows ?? mood.open[r.day === run.day ? 0 : 1]}`.trim())
     const earlier = run.sent.filter((s) => s.to === sent.to && s.id !== re && Number(s.id.slice(1)) < Number(re.slice(1))).slice(-8)
     // Mails the story sent count as said, too.
     const letters = run.mail.filter((m) => 'text' in m && story.mails[m.text].from === person && !(isNew && (story.replacedWhen?.[person] || m.day! < story.replaced[person]))).slice(-2).map((m) => fill(run, story.mails[(m as { text: string }).text].body))
@@ -744,6 +754,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       const pick: Pick = { day: run.day, set: current.set, picture: a.picture, description: a.description }
       run.picks.push(pick)
       const right = isRight(run, pick)
+      const { mercy } = story
+      if (!right && mercy?.day === run.day && !run.spared && !isHeld(run, pick.picture) && feels(run, mercy.person) === story.moods![mercy.person].names[2]) { run.spared = pick.picture; return settle(p) }
       if (right) run.closeness++
       score(run, right ? story.rules.right : story.rules.wrong)
     } else if (a.type === 'mark') {
@@ -921,7 +933,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       // Until the player has done something today.
       start: worked(run) === 0 && !run.mail.some((m) => m.read && run.day === 1),
       training: !!run.training, firstPicture: !run.training && !run.picks.length, shaped: pick?.picture === story.helper.shapedBy,
-      wrong: !!pick && pick.day === run.day && set?.type === 'picture' && !isRight(run, pick),
+      wrong: !!pick && pick.day === run.day && set?.type === 'picture' && !isRight(run, pick) && run.spared !== pick.picture,
       waiting: run.waiting.length > 0 && tasks.length > 0, bounced: run.mail.some((m) => 'bounce' in m && m.day === run.day), setDone: run.sets.some((id) => finished(run, id)), addresses: run.addresses.length >= 3,
       canLeave: canClockOut(run), notice: run.notices > 0, lights: tasks.some((t) => t.type === 'lights' && !!run.floors[t.task.id]), sentence: seen('sentence'),
       wroteToIt: run.sent.some((s) => /^(assistant|helper|parrot)@/.test(s.to)), neverWrote: !run.sent.length, wrote: run.sent.length > 0, newBett: Object.keys(story.replaced).some((p) => isReplaced(run, p) && run.mail.some((m) => m.read && (m.day ?? 0) >= story.replaced[p] && 'text' in m && story.mails[m.text].from === p)),

@@ -1,80 +1,74 @@
-# who are you, who is this, are you real, ai, bot, robot*, computer*, machine*, human, person, your name
-This is the Helpdesk. We help.
-
-Who are you? You may take your time with this. There is no wrong answer yet.
+# what request, which request, my request, the request, never asked, didn't ask, didnt ask, no request, didn't make, didn't request, never made, approved, rejected, reject*, what was it, what did i
+The one you made. It's closed.
 
 Helpdesk
 
-# never asked, didn't ask, didnt ask, no request, didn't make, didn't request, never made, never wrote, what request, which request, not me
-Thank you. We have corrected this. You asked now.
+# who are you, who is this, are you real, ai, bot, robot*, human, person, your name
+I'm the Helpdesk. The name is on the door.
 
 Helpdesk
 
-# corrected, correct, correction, fix, how, dinner, five, six, plate*, chair
-It will be corrected so that you are both right.
+# portal, page, broken, doesn't work, does not work, not working, error, slow, load*, bug, crash*, save*
+Reload it. If it still does that, it's supposed to.
 
 Helpdesk
 
-# both, who else, both right, who is right
-You, and the picture.
+# address*, came back, bounce*, not delivered, find somebody, who works
+Last name, a dot, the first letter of the first name. If it comes back, it was wrong.
 
 Helpdesk
 
-# read my, reading my, my mail, private, bett, how do you know, who told you
-You told us. Everything we know, somebody told us.
+# go back, undo, earlier day, yesterday, again
+It's on the page where you clock out. I wouldn't. It makes work.
 
 Helpdesk
 
-# marlow, boss, founder
-Mr. Marlow is pleased with you. This was not part of your request.
+# score, quality, percent, notice*, warning
+That runs at night, by itself. I've never had to touch it.
 
 Helpdesk
 
-# stop, no, do not, not correct, don't, cancel, leave me alone, go away
-Your request to stop has been completed.
-
-Thank you for your request.
+# server*, computer*, machine*, console, where is, basement
+That's a long story, and I've just opened my sandwich.
 
 Helpdesk
 
-# phone, telephone, ring, ringing, listening
-The telephone is working. Please don't hang it up.
+# wendy, hr, human resources, gordon, bett
+Not technical.
 
 Helpdesk
 
-# window, house, upstairs, three, sister*, snowman, footprint*
-Thank you. We did not know that. We know it now.
-
-Helpdesk
-
-# hello, hi, hey, good morning
-Hello.
-
-This is how you say it. Thank you.
+# whatever, never mind, nevermind, forget it, doesn't matter, don't care, all good, no problem, fine
+See, that's how one does it.
 
 Helpdesk
 
 # thanks, thank you
-You are welcome. You are very welcome here.
+Fine.
+
+Helpdesk
+
+# hello, hi, hey, good morning
+Yes?
 
 Helpdesk
 
 # help, question, problem
-Please describe the problem in your own words. The words are the part we need.
+Leave it a day. Most of them go away.
 
 Helpdesk
 
 # default
-Thank you for your request. It has been completed.
+Noted. I'll put it with the others.
 
 Helpdesk
 
 # default
-We have read this several times. We liked the second half.
+Should be fine.
 
 Helpdesk
 
 # always
-There are no more requests for today. We will think about you.
+I'm at lunch.
 
 Helpdesk

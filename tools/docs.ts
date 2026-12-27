@@ -60,7 +60,7 @@ export const decisions: Decision[] = (() => {
   const fromMail = Object.entries(signals).map(([id, m]): Decision => {
     const by = raisedBy[id] ?? [], who = [...new Set(by.map((b) => first(b.person.replace(/-new$/, ''))))]
     const white = states.filter(([, s]) => s.enter?.some((e) => 'white' in e)).map(([, s]) => s.day)
-    const at = [...new Set(by.length ? by.map((b) => b.day) : id === 'wroteWord' ? [1] : white)]
+    const at = [...new Set(by.length ? by.map((b) => b.day) : m.day ? [m.day] : id === 'wroteWord' ? [1] : white)]
     const answers = [...new Set(Object.values(story.answers).flat().filter((a) => a.needs.some((n) => n.replace('-', '') === id)).map((a) => a.file.split('-')[0]))]
     return {
       id, day: at[0], days: at, title: `The player ${m.text}`, how: by.length ? `In a mail to ${who.join(' or ')}, from day ${at[0]} on` : `Noticed by ${m.by}, from day ${at[0]} on`,
@@ -202,7 +202,7 @@ function asked(s: State): string {
   const here = (s.enter ?? []).flatMap(mailsOf).map((m) => m.mail)
   const all = Object.entries(story.moods ?? {}).flatMap(([person, m]) => m.requests.filter((r) => Object.keys(r.asked).some((x) => here.includes(x))).map((r) => {
     const wanted = [...new Set(Object.entries(r.asked).filter(([x]) => here.includes(x)).map(([, t]) => t))], way = (n: number) => n > 0 ? 'one step up' : n < 0 ? 'one step down' : 'no change'
-    return `<p>${first(person)} asks for ${esc(wanted.join(', or '))}. A model reads the answer and picks one of these. It can move the mood one step: ${m.names.join(', ')}.</p><ul>${Object.entries(m.answers).map(([id, a]) => `<li><b>${id}</b>: ${way(a.step)}${a.over ? `, ${way(a.over)} if it stays at that until the evening` : ''}. ${esc(a.means)}</li>`).join('')}<li><b>no mail at all</b>: ${way(m.silent)}, on the next day</li></ul>`
+    return `<p>${first(person)}: ${esc(m.line.replace('{asked}', wanted.join(', or ')))} A model reads what the player writes and picks one of these. It moves the mood one step at most: ${m.names.join(', ')}.</p><ul>${Object.entries(m.answers).map(([id, a]) => `<li><b>${id}</b>: ${way(a.step)}${a.over ? `, ${way(a.over)} if it stays at that until the evening` : ''}. ${esc(a.means)}${a.push ? ` After ${a.push.after} times: the player ${esc(signals[a.push.signal]?.text ?? a.push.signal)}.` : ''}</li>`).join('')}<li><b>no mail at all</b>: ${way(m.silent)}, on the next day</li></ul>`
   }))
   return all.length ? `<h3>What it does to people</h3>${all.join('')}` : ''
 }

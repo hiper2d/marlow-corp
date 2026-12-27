@@ -73,7 +73,7 @@ export type Work = {
   /** Shown after the survey. */
   feedback: Comment[] | null
   /** The last label was not the one that was wanted. This is what it says now, or, if it is `stuck`, still. */
-  corrected: { text: string; stuck: boolean; /** It would have held, but another one does already. */ full: boolean } | null
+  corrected: { text: string; stuck: boolean; /** It would have held, but another one does already. */ full: boolean; /** Nobody felt like correcting it, and it costs nothing. */ left?: true } | null
   /** On level 4: which line it had written down before the player took one, what it thinks of them, and how often it was right so far. */
   guessed: { text: string; same: boolean; why: string; known: number } | null
   /** After the message pairs: how many people the player recognized. */

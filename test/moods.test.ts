@@ -136,7 +136,7 @@ test('one bad night gets lost if she likes the player, and only one', () => {
     if (likes) write(g, STORY, 'did')
     for (const day of [1, 2]) {
       assert.ok(workDay(g.e, g.p, () => 'a')); g.p.run.reported = true
-      if (likes && day === 2) g.p.run.verdicts.wendy2 = { answer: 'did', sent: '' }
+      if (likes && day === 2) g.p.run.verdicts.wendy2 = { answer: 'did', sent: '', times: 1 }
       g.e.act(g.p, { type: 'clockIn' })
     }
     return [g.p.run.notices, got(g.p).filter((m) => ['drawer', ...story.notices].includes(m))]
@@ -169,6 +169,47 @@ test('a save from before the moods starts neutral and is not blamed for old days
   g.e.act(progress, { type: 'goBack', day: 1 })
   assert.equal(g.e.view('1', progress).mail[0].subject, 'One last form!')
   assert.equal(g.e.feels(progress.run, 'wendy'), 'neutral')
+})
+
+test('the Helpdesk: leaving it alone is the best answer', () => {
+  const helpdesk = (body: string, answer: string, g: Game) => { g.e.act(g.p, mail(body, 'helpdesk')); const a = g.e.ask(g.p, BAND)!, b = a.question ? g.e.judged(g.p, a, answer)! : a; g.e.answered(g.p, b, 'Yes.\n\nHelpdesk'); return b }
+  const dayTwo = () => { const g = fresh(); write(g, STORY, 'did'); nextDay(g); for (let i = 0; !got(g.p).some((m) => /^ticket/.test(m)) && i < 200; i++) step(g); return g }
+  /** One thing at a time, until the mail about the request is there. */
+  const step = ({ e, p }: Game) => { const v = e.view('1', p), open = v.work.find((w) => !w.finished)!, t = open.task
+    if (open.survey) e.act(p, { type: 'survey', work: open.number, answers: open.survey.map((q) => q.options[0].id) })
+    else if (t?.type === 'picture') e.act(p, { type: 'pick', picture: t.picture, description: 'a' })
+    else { const set = p.run.sets[open.number - 1]; p.run.sets = p.run.sets.filter((s) => s !== set); p.run.quality = 90; e.act(p, { type: 'look' }) } }
+  const mood = (g: Game) => g.e.feels(g.p.run, 'helpdesk')
+  const quiet = dayTwo()
+  assert.equal(mood(quiet), 'neutral')
+  nextDay(quiet)
+  assert.equal(mood(quiet), 'friendly')
+  const curious = dayTwo()
+  assert.match(helpdesk('How do I find an address?', 'other', curious).knows.join(), /a request of theirs was (approved|rejected)/)
+  assert.equal(mood(curious), 'neutral')
+  const said = [1, 2, 3].map(() => helpdesk('What request was that?', 'asked', curious).moves.join())
+  assert.deepEqual([/if this goes on/.test(said[0]), /if this goes on/.test(said[1]), /in progress now/.test(said[2])], [false, true, true])
+  assert.deepEqual([mood(curious), curious.p.run.signals.includes('passedOn'), feels(curious)], ['annoyed', true, 'neutral'])
+  helpdesk('ok never mind', 'whatever', curious)
+  assert.equal(mood(curious), 'friendly', 'whoever lets go is forgiven')
+  assert.ok(curious.p.run.signals.includes('passedOn'), 'but it is in progress now')
+})
+
+test('on day 3 one wrong label is left alone if the Helpdesk likes the player, and only one', () => {
+  for (const likes of [true, false]) {
+    const { e, p } = fresh()
+    Object.assign(p.run, { day: 3, state: 'day3', sets: ['set03'], training: null, quality: 80 })
+    p.run.mail.push({ id: 'm9', text: 'ticketno', read: true }); p.run.verdicts.helpdesk2 = { answer: likes ? 'whatever' : 'asked', sent: '', times: 1 }
+    const set = story.sets.set03; assert.ok(set.type === 'picture')
+    const wrong = () => { const t = set.tasks[p.run.picks.length]; e.act(p, { type: 'pick', picture: t.picture, description: 'abcd'.split('').find((k) => !t.right.includes(k))! }); return e.view('1', p).work[0].corrected!.left ?? false }
+    assert.deepEqual([wrong(), p.run.quality, wrong(), p.run.quality], likes ? [true, 80, false, 75] : [false, 75, false, 70])
+  }
+})
+
+test('Letters and the Helpdesk are two, and only one of them says "we"', () => {
+  for (const [f, all] of Object.entries(story.answers)) for (const a of all) if (f.startsWith('helpdesk')) assert.doesNotMatch(a.body, /\b(we|us|our)\b/i, a.id)
+  for (const m of Object.values(story.mails)) if (m.from === 'letters') assert.match(m.body, /\nLetters$/)
+  assert.match(texts.letters, /We|we/)
 })
 
 // ---- The judge ----

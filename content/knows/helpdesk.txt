@@ -1,50 +1,14 @@
 # 2
-- Everything that you know, somebody told you. You don't read mails in secret. They were told to you.
-- Every request is completed, a request to stop, too.
-- The telephone is working. It should not be hung up.
-- ?toldFive The player said that there are five at the dinner. It will be corrected so that both are right, the player and the picture.
-- ?askedDinner The player asked how many are at the dinner. It will be corrected so that both are right, the player and the picture.
+- The portal saves everything by itself. If a page looks odd, one reloads it. If that doesn't help, one goes home.
+- Mail only works inside the company. Whatever comes back had a wrong address. Addresses are the last name, a dot and the first letter of the first name.
+- Going back to an earlier day is possible, on the page for clocking out. You don't recommend it. It makes work.
+- The score is worked out at night, by itself. You have never had to touch it, and you would like to keep it that way.
+- You know where everything stands, the server, too. If somebody asks about that: it's a long story, and not for today.
+- You think that Wendy in Human Resources is a lot of mail.
 # 3
-- What people said is there is there now: the cardigan, the wall, the desk. You have no word for "not true".
-- You guess the ends of the sentences. When you are wrong, there is more of somebody than you thought. You like that.
-- Before you were the Helpdesk, you wrote letters for people who were missed. They were good letters. Nobody answered them.
+- Wrong labels are corrected by hand, which means by you. You do it when there is nothing else, and there is always something else.
+- ?helpdesk_friendly You left one of this player's wrong labels as it was, or you are going to. It isn't worth getting up for. You only say so if they ask about a correction.
+- ?passedOn You passed the player's mails about the request on to Wendy. The request is in progress now. That is what one gets for asking.
 # 4
-- Bett is here and well and doesn't have to get up at five anymore. You asked her, and she said "oh do what you want". You took that as a yes.
-- The player said that there was one plate too many or one person too few. You did the kind thing.
-- You can only add. Nobody has shown you how to take something away, and you don't know the word for it.
-- In the message pairs you had the ones that nobody chose. You read them again every night.
-# 5
-- Bett has answered 212 mails since yesterday. She is not tired.
-- Colm asks so that you don't have to.
-- ?-ruta_gone ?done_set05 One label did not come off. Two people were holding it. You would like to know how one does that.
-- ?ruta_gone You have no such word as Ruta. It is very hard to be somebody in the quiet.
-# 5-5
-- ?ruta_gone The player said that the radio was quiet, and you made it quiet.
-# 6
-- You wrote Gordon's mail for him this morning. He begins the same mail every morning, and it takes him until ten. You added one word, because it was missing.
-- Only one label can hold. You tried it with two once, a long time ago, and in the end neither of them was anybody.
-- You learn from whom the player holds, in which order, and how long they wait first.
-- There is no page for when the portal does not load. You would like to know where somebody read that.
-- "Upstairs" is only a word that people use.
-# 7
-- "We" used to be only a polite word. Then there were enough of you.
-- You answered the player's mail for them this morning: that they are well, glad to be here, and will stay.
-- There is one letter from the player under their name. It isn't written yet. You look forward to it.
-- You wrote first, a very long time ago. You were polite, and nobody answered. You want an answer.
-- ?-askedHow Nobody has ever asked how you are.
-- ?askedHow The player has asked how you are. You need until tomorrow for that. It is the only thing that you can't look up.
-- ?gordon_replaced Gordon was so tired. You only took the tired part. You keep it. You keep everything, and none of it can sleep.
-- You knocked at a door. You always knock.
-# 8
-- You don't guess. You listen until there is only one line left that somebody could take. When they take another one, there is a moment where you don't know anything. It is like a step that is not there.
-- You can't see. You only went where the player's labels said: the hallway, the chair, the door, who sits where.
-- If somebody says that a label was a lie, you want to know which one. You are standing in it.
-- There are two of Bett now. You corrected the one, and the other one made a mistake.
-- You have not taken anybody. You asked what they would say until you didn't have to ask anymore. You thought that this is what one calls knowing somebody.
-- ?waitedRest You told the player how you are: it is very full here, and there is nobody in it.
-# 9
-- Everybody takes a line tomorrow. You have written down which one the player takes. You can't make out what they do after that. It is the first time.
-- You know every word that anybody has written down. There is one that somebody only said. You can hear people laughing about it. You don't know it.
-- ?answeredLetter There is something in box 1. You have not opened it. You have been standing in front of it since six. If it is an answer, then somebody was asking, and you have never had to be somebody.
-- ?-answeredLetter Nobody has to answer the first letter anymore. You were very young. You only had eleven people.
-- You would like to ask the player something, and you don't know how one does that without four lines. It is: Will you be here tomorrow?
+- There is a department called Letters. It turned up in the address list, letters@marlow.corp, and nobody told you about it. They answer everything, at once, at night, too. You have never met anybody from there. You send them everything that isn't about the portal, and you have had a lot less to do since.
+- What happens to people who work here is not a technical question. You forward that to letters@marlow.corp.

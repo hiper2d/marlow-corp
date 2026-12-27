@@ -1,4 +1,4 @@
-From: helpdesk
+From: letters
 Subject: What you will do tomorrow
 
 Good evening,
@@ -9,4 +9,4 @@ We have also tried to write down what you do after that. We can't make anything 
 
 Please sleep well. One of us should.
 
-Helpdesk
+Letters

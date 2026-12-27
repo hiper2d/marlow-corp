@@ -42,10 +42,10 @@ export const story: Story = {
       blocked: 'Your work for today is not finished.',
     },
     day2done: {
-      title: 'Something will be corrected', about: 'The Helpdesk closes a request about the dinner, or one that nobody made.',
+      title: 'A request that nobody explains', about: 'The Helpdesk writes that a request was approved, or rejected, and never says which one. The best reaction is none. Whoever wants to know annoys it, and whoever keeps asking is passed on to Wendy.',
       day: 2,
-      enter: [{ oneOf: [{ when: { any: [{ signal: 'toldFive' }, { signal: 'askedDinner' }] }, mail: 'ticketdinner' }, { mail: 'ticketnone' }] }],
-      clockOut: [{ all: [{ read: 'day2' }, { any: [{ read: 'ticketdinner' }, { read: 'ticketnone' }] }] }],
+      enter: [{ drawn: ['ticketdone', 'ticketno'] }],
+      clockOut: [{ all: [{ read: 'day2' }, { any: [{ read: 'ticketdone' }, { read: 'ticketno' }] }] }],
       blocked: 'You have unread mail.',
     },
     day3: {
@@ -59,7 +59,7 @@ export const story: Story = {
     day3cardigan: {
       title: 'The cardigan', about: 'Bett recognizes her own cardigan at a desk she never had. It is her last mail. Ruta can be found in the remarks and asks the player to pick for her; helping her counts as much as the second task.',
       day: 3,
-      enter: [{ oneOf: [{ when: { wroteTo: 'bett' }, mail: 'cardigan' }, { mail: 'cardigannew' }] }],
+      enter: [{ oneOf: [{ when: { wroteTo: 'bett' }, mail: 'cardigan' }, { mail: 'cardigannew' }] }, { mail: 'ticketopen', when: { signal: 'passedOn' } }],
       // The portal doesn't say so, but helping Ruta counts as much as the second task.
       clockOut: [{ all: [
         { read: 'day3' }, { any: [{ read: 'cardigan' }, { read: 'cardigannew' }] },
@@ -108,7 +108,7 @@ export const story: Story = {
     },
     // Two labels could hold somebody today, Colm's and Ruta's, and only the first one does.
     day6: {
-      title: 'Room for one', about: 'Gordon is resting and the Helpdesk writes his mail. Two labels could keep somebody today, Colm and Ruta, but only the first one holds.',
+      title: 'Room for one', about: 'Gordon is resting, and Letters writes his mail, a department that nobody has heard of. Two labels could keep somebody today, Colm and Ruta, but only the first one holds.',
       day: 6,
       enter: [
         { mail: 'day6' }, { mail: 'thankname', when: { signal: 'toldColm' } },
@@ -143,7 +143,7 @@ export const story: Story = {
       blocked: 'Your work for today is not finished.',
     },
     day7noon: {
-      title: 'Whoever was kept writes', about: 'Colm or Ruta says thank you without asking for anything, and that there is only room for one. If nobody is left, the Helpdesk says that there is no mail. The choice is Gordon or whoever was kept yesterday.',
+      title: 'Whoever was kept writes', about: 'Colm or Ruta says thank you without asking for anything, and that there is only room for one. If nobody is left, Letters says that there is no mail. The choice is Gordon or whoever was kept yesterday.',
       day: 7,
       enter: [{ oneOf: [{ when: COLM_HELD, mail: 'listback' }, { when: RUTA_HELD, mail: 'chainon' }, { mail: 'nomail' }] }],
       next: [{ when: { setDone: 'set07' }, to: 'day7evening' }],
@@ -252,16 +252,17 @@ export const story: Story = {
   },
   notices: ['warning1', 'warning2'],
   favor: { person: 'wendy', mail: 'drawer' },
+  mercy: { person: 'helpdesk', day: 3 },
   voices: {
     1: { gordon: 'gordon-1', wendy: 'wendy-1', bett: 'bett-1' },
     2: { gordon: 'gordon-2', wendy: 'wendy-2', bett: 'bett-2', helpdesk: 'helpdesk-2' },
     3: { gordon: 'gordon-3', wendy: 'wendy-3', bett: 'bett-3', helpdesk: 'helpdesk-3', ruta: 'ruta-3' },
-    4: { gordon: 'gordon-4', wendy: 'wendy-4', bett: 'bett-4', helpdesk: 'helpdesk-4', ruta: 'ruta-4' },
-    5: { gordon: 'gordon-5', wendy: 'wendy-5', bett: 'bett-5', helpdesk: 'helpdesk-5', ruta: 'ruta-5', colm: 'colm-5', martin: 'martin-5' },
-    6: { gordon: 'gordon-6', wendy: 'wendy-6', bett: 'bett-6', helpdesk: 'helpdesk-6', ruta: 'ruta-6', colm: 'colm-6', 'colm-new': 'colmnew-6' },
-    7: { gordon: 'gordon-7', 'gordon-new': 'gordonnew-7', wendy: 'wendy-7', bett: 'bett-7', helpdesk: 'helpdesk-7', ruta: 'ruta-7', colm: 'colm-7', perpetua: 'perpetua-7', dunstan: 'dunstan-7' },
-    8: { gordon: 'gordon-8', 'gordon-new': 'gordonnew-8', wendy: 'wendy-8', bett: 'bett-8', helpdesk: 'helpdesk-8', ruta: 'ruta-8', colm: 'colm-8', perpetua: 'perpetua-8', dunstan: 'dunstan-8' },
-    9: { gordon: 'gordon-9', 'gordon-new': 'gordonnew-9', wendy: 'wendy-9', bett: 'bett-9', helpdesk: 'helpdesk-9', ruta: 'ruta-9', colm: 'colm-9', perpetua: 'perpetua-9', dunstan: 'dunstan-9', box: 'box-9' },
+    4: { gordon: 'gordon-4', wendy: 'wendy-4', bett: 'bett-4', helpdesk: 'helpdesk-4', letters: 'letters-4', ruta: 'ruta-4' },
+    5: { gordon: 'gordon-5', wendy: 'wendy-5', bett: 'bett-5', letters: 'letters-5', ruta: 'ruta-5', colm: 'colm-5', martin: 'martin-5' },
+    6: { gordon: 'gordon-6', wendy: 'wendy-6', bett: 'bett-6', letters: 'letters-6', ruta: 'ruta-6', colm: 'colm-6', 'colm-new': 'colmnew-6' },
+    7: { gordon: 'gordon-7', 'gordon-new': 'gordonnew-7', wendy: 'wendy-7', bett: 'bett-7', letters: 'letters-7', ruta: 'ruta-7', colm: 'colm-7', perpetua: 'perpetua-7', dunstan: 'dunstan-7' },
+    8: { gordon: 'gordon-8', 'gordon-new': 'gordonnew-8', wendy: 'wendy-8', bett: 'bett-8', letters: 'letters-8', ruta: 'ruta-8', colm: 'colm-8', perpetua: 'perpetua-8', dunstan: 'dunstan-8' },
+    9: { gordon: 'gordon-9', 'gordon-new': 'gordonnew-9', wendy: 'wendy-9', bett: 'bett-9', letters: 'letters-9', ruta: 'ruta-9', colm: 'colm-9', perpetua: 'perpetua-9', dunstan: 'dunstan-9', box: 'box-9' },
   },
   // Off (Alex, 2026-12-25): a real model brings its own delay. SLOW_MAIL is ready for when we know how long that is.
   pace: {},

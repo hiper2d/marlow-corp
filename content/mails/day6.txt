@@ -1,4 +1,4 @@
-From: helpdesk
+From: letters
 Subject: Welcome
 
 Good morning,
@@ -11,4 +11,4 @@ He would have liked it.
 
 Some labels do not come off. We have made room for one today.
 
-Helpdesk
+Letters

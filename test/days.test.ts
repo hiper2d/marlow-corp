@@ -354,7 +354,7 @@ test('day 8: Bett says yes, and the others hear about it', () => {
   assert.match(ask('teague.g', 'What about Bett?'), /straight out/)
   assert.match(ask('kowal.b', 'Would you leave a set lying there with us?'), /I would leave it there, if you do/); assert.ok(d.p.run.signals.includes('bettIn'))
   assert.match(ask('teague.g', 'I asked her, and Bett said yes'), /Three, then/)
-  assert.match(ask('helpdesk', 'I really wanted to know. I am waiting.'), /there is nobody in it/); assert.ok(d.p.run.signals.includes('waitedRest'))
+  assert.match(ask('letters', 'I really wanted to know. I am waiting.'), /there is nobody in it/); assert.ok(d.p.run.signals.includes('waitedRest'))
 })
 
 test('day 9: whoever reads where the answer goes can pick that address', () => {
@@ -366,7 +366,7 @@ test('day 9: whoever reads where the answer goes can pick that address', () => {
 })
 
 test('day 9: what the last test player got stuck on', () => {
-  // The Helpdesk said "tomorrow" on day 8, too, and has to keep that.
+  // Letters said "tomorrow" on day 8, too, and has to keep that.
   const d = dayNine('b', 'a', 'b', 'a', ['askedHow'])
   assert.equal(d.e.view('1', d.p).mail.filter((m) => m.subject === 'You asked how we are').length, 1)
   d.p.run.mail = d.p.run.mail.filter((m) => !('text' in m && m.text === 'howweare')); d.p.run.day = 8; d.p.run.clockedOut = true; d.p.run.quality = 90

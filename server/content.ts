@@ -61,11 +61,17 @@ export type Mood = {
   names: [string, string, string]; tells: [string, string, string]
   /** The question for the judge. {asked} is what the request was. */
   judge: string
-  /** What the player can do about a request. `means` is for the judge, `now` for the model that answers this mail, `knows` for later ones. `over` is the step once the day is over, if it stayed at that. */
-  answers: Record<string, { means: string; step: number; over?: number; now?: string; knows: string }>
+  /** What the person knows about it: "Today {line}", and then, if nobody has judged it, `open`: on the same day, and later. */
+  line: string; open: [string, string]
+  /**
+   * What the player can do about a request. `means` is for the judge, `now` for the model that answers this mail, `knows` for later ones. `over` is the step once the day is over, if it stayed at that.
+   * `done`: after this the judge isn't asked again. A list in `now` is for the first time, the second, and so on. `push`: a signal, once the player has done it so often. */
+  answers: Record<string, { means: string; step: number; over?: number; done?: true; now?: string | string[]; knows: string; push?: { after: number; signal: string } }>
   silent: number
+  /** Steps that come from a signal, counted before the request `before`. */
+  also?: { signal: string; step: number; before: string }[]
   /** `asked`: the mails that ask, and for what. `signals`: what the story remembers, by answer. `now`: added to the one of the answer. */
-  requests: { id: string; day: number; asked: Record<string, string>; signals?: Record<string, string>; now?: Record<string, string> }[]
+  requests: { id: string; day: number; /** Mails up to this day are judged, too. */ until?: number; asked: Record<string, string>; signals?: Record<string, string>; now?: Record<string, string> }[]
 }
 export type Content = {
   /** By person. */

@@ -149,7 +149,7 @@ test('what became of people is known on the days after, too', () => {
   assert.match(colm, /Nobody picked up your notes/); assert.doesNotMatch(colm, /good shoes on already|for the birthday list/)
   const upstairs = knows(7, 'fairley.c', 'a', 'a')
   assert.deepEqual([upstairs.voice, /see everybody from up here/.test(upstairs.knows.join())], ['colm-new', true])
-  assert.match(knows(8, 'helpdesk', 'b', 'a').knows.join('\n'), /no such word as Ruta[^]*Gordon was so tired/)
+  assert.match(knows(8, 'letters', 'b', 'a').knows.join('\n'), /no such word as Ruta[^]*Gordon was so tired/)
   assert.equal(knows(8, 'teague.g', 'b', 'a').voice, 'gordon-new')
 })
 

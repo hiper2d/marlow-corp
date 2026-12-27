@@ -36,11 +36,12 @@ export function parseSave(text: string): Save | null {
     for (const run of [save.progress.run, ...save.progress.mornings]) Object.assign(run, { waiting: [], steps: 0, heard: [], seed: 0 })
     save.version = 4
   }
-  if (save.version === 4) { // before people had moods. What Wendy asked for on earlier days was something else, so it doesn't count
+  if (save.version === 4) { // before people had moods. What they were asked for on earlier days was something else, so it doesn't count
     for (const run of [save.progress.run, ...save.progress.mornings]) {
       const before = run.sent.some((s) => s.day === run.day) ? run.day : run.day - 1
-      run.verdicts = Object.fromEntries([1, 2, 3].filter((d) => d <= before).map((d) => [`wendy${d}`, { answer: 'before', sent: '' }]))
-      for (const m of run.mail) if ('text' in m && m.text === 'forms') m.text = 'askchildhood'
+      run.verdicts = Object.fromEntries(['wendy1', 'wendy2', 'wendy3', 'helpdesk2'].filter((id) => Number(id.at(-1)) <= before).map((id) => [id, { answer: 'before', sent: '', times: 1 }]))
+      const now: Record<string, string> = { forms: 'askchildhood', ticketdinner: 'ticketdone', ticketnone: 'ticketdone' }
+      for (const m of run.mail) if ('text' in m) m.text = now[m.text] ?? m.text
     }
     save.version = 5
   }
