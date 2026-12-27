@@ -4,6 +4,9 @@ import type { Action, Slip, View } from '../../shared/types.ts'
 const BASE = import.meta.env.VITE_API_URL ?? ''
 const KEY = 'marlow-token'
 
+/** Said plainly, so that nobody takes it for a part of the story. */
+const OFFLINE = "The game can't be reached. This is not part of the story. Please check your connection and try again."
+
 export class LoggedOut extends Error {}
 
 async function call<T>(path: string, body?: unknown): Promise<T> {
@@ -16,11 +19,11 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
       body: body === undefined ? undefined : JSON.stringify(body),
     })
   } catch {
-    throw new Error('The portal is not responding. Please try again.')
+    throw new Error(OFFLINE)
   }
   const data = await res.json().catch(() => ({}))
   if (res.status === 401) throw new LoggedOut(data.error)
-  if (!res.ok) throw new Error(data.error ?? 'The portal is not responding. Please try again.')
+  if (!res.ok) throw new Error(data.error ?? OFFLINE)
   return data
 }
 

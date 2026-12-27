@@ -189,3 +189,13 @@ test('a save from before several sets a day still loads, with what was said and 
   progress.run.verdicts = [{ request: 'wendy1', answer: 'before', sent: '', day: 1 }]
   assert.deepEqual(parseSave(JSON.stringify(old))!.progress, progress)
 })
+
+test('a real failure says that it is not part of the story, and nothing about itself', async () => {
+  const { error } = console, broken = { create: async () => { throw new Error('secret-path') }, count: async () => 1 } as unknown as FileStore
+  console.error = () => {}
+  try {
+    const res = await createApp(createEngine(fixture()), broken).request('/api/hire', { method: 'POST', body: '{}', headers: { 'Content-Type': 'application/json' } }), text = await res.text()
+    assert.equal(res.status, 500)
+    assert.match(text, /not part of the story/); assert.doesNotMatch(text, /secret-path/)
+  } finally { console.error = error }
+})

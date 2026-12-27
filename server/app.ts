@@ -18,6 +18,8 @@ const LIMITS = {
   loginsFrom: [40, 900], // per visitor
   loginsTo: [15, 900], // per employee number, whoever tries
 } as const
+/** In a game about a strange portal, a real failure has to say that it is one. */
+const BROKEN = 'The game has a technical problem. This is not part of the story. Please try again in a few minutes.'
 const SLOW = 'The portal is busy. Please wait a few minutes and try again.'
 
 export type Options = {
@@ -97,7 +99,7 @@ export function createApp(engine: Engine, store: Store, { origins = [], visitor 
   }))
   app.onError((e, c) => {
     console.error(e)
-    return c.json({ error: 'The portal is having a problem. Please try again.' }, 500)
+    return c.json({ error: BROKEN }, 500)
   })
 
   app.get('/api/health', (c) => c.json({ ok: true, database: true, ai: !!writer }))
