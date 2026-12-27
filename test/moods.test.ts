@@ -129,6 +129,9 @@ test('a verdict that comes too late, or for another try, changes nothing it shou
 test('she gives a name to whoever she likes, and to nobody else', () => {
   const g = fresh(), before = write(g, 'Who else works here?', 'other').ask
   assert.doesNotMatch(instructions(texts, before), /kowal\.b/)
+  // Asked in the same mail: what she would have said before she liked the player isn't among the notes.
+  const both = write(fresh(), `${STORY} Who else works here?`, 'did').ask
+  assert.match(instructions(texts, both), /kowal\.b/); assert.doesNotMatch(instructions(texts, both), /We don't share lists/)
   write(g, STORY, 'did')
   g.e.act(g.p, mail('Who else works here?'))
   const ask = g.e.ask(g.p, BAND)!

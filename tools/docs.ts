@@ -202,7 +202,7 @@ function asked(s: State): string {
   const here = (s.enter ?? []).flatMap(mailsOf).map((m) => m.mail)
   const all = Object.entries(story.moods ?? {}).flatMap(([person, m]) => m.requests.filter((r) => Object.keys(r.asked).some((x) => here.includes(x))).map((r) => {
     const wanted = [...new Set(Object.entries(r.asked).filter(([x]) => here.includes(x)).map(([, t]) => t))], way = (n: number) => n > 0 ? 'one step up' : n < 0 ? 'one step down' : 'no change'
-    return `<p>${first(person)}: ${esc(m.line.replace('{asked}', wanted.join(', or ')))} A model reads what the player writes and picks one of these. It moves the mood one step at most: ${m.names.join(', ')}.</p><ul>${Object.entries(m.answers).map(([id, a]) => `<li><b>${id}</b>: ${way(a.step)}${a.over ? `, ${way(a.over)} if it stays at that until the evening` : ''}. ${esc(a.means)}${a.push ? ` After ${a.push.after} times: the player ${esc(signals[a.push.signal]?.text ?? a.push.signal)}.` : ''}</li>`).join('')}<li><b>no mail at all</b>: ${way(m.silent)}, on the next day</li></ul>`
+    return `<p>What ${first(person)} is told: ${esc(m.line.replace('{asked}', wanted.join(', or ')))} A model reads what the player writes and picks one of these. It moves the mood one step at most: ${m.names.join(', ')}.</p><ul>${Object.entries(m.answers).map(([id, a]) => `<li><b>${id}</b>: ${way(a.step)}${a.over ? `, ${way(a.over)} if it stays at that until the evening` : ''}. ${esc(a.means)}${a.push ? ` After ${a.push.after} times: the player ${esc(signals[a.push.signal]?.text ?? a.push.signal)}.` : ''}</li>`).join('')}<li><b>no mail at all</b>: ${way(m.silent)}, on the next day</li></ul>`
   }))
   return all.length ? `<h3>What it does to people</h3>${all.join('')}` : ''
 }

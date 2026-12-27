@@ -1,7 +1,7 @@
 // The state machine. The story is data (story.ts); this file only knows how to run it.
 import { DOMAIN, MAIL_LIMITS, type Action, type Floor, type Mail, type Opened, type SentMail, type View, type Work } from '../shared/types.ts'
 import { count, darkRooms, dropNumber, isBusy, isDone, moveSomebody, safeRoom, stepPorter, around, apart, closeIn, type FloorMap } from '../shared/floor.ts'
-import { choose, join, SIGNATURE } from './answers.ts'
+import { choose, join, SIGNATURE, type Answer } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
 import { answer as machine, isWord } from './terminal.ts'
 import type { Question } from './judge.ts'
@@ -518,11 +518,12 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const unsure = open ? Object.values(open.signals ?? {}) : [], done = here && run.verdicts[here.id]?.sent === re ? run.verdicts[here.id] : undefined, react = done && mood!.answers[done.answer]?.now
     const news = done ? [Array.isArray(react) ? react[Math.min(done.times, react.length) - 1] : react, here!.now?.[done.answer]].filter(Boolean).join(' ') : ''
     // A block that moves the story is no example: a model that likes it would say it when nothing has happened.
-    const known = voices(run, person).slice(-1).flatMap((f) => story.answers[f]).filter((a) => a.kind !== 'always' && !a.signals.length && a.needs.every((n) => !moodNames.includes(n.replace('-', '')) || moodFacts(run).includes(n.replace('-', '')) !== n.startsWith('-'))), all = Object.values(story.answers).flat().filter((a) => w.mail.said.includes(a.id))
+    const feelings = moodFacts(run), inMood = (a: Answer) => a.needs.every((n) => !moodNames.includes(n.replace('-', '')) || feelings.includes(n.replace('-', '')) !== n.startsWith('-'))
+    const known = voices(run, person).slice(-1).flatMap((f) => story.answers[f]).filter((a) => a.kind !== 'always' && !a.signals.length && inMood(a)), all = Object.values(story.answers).flat().filter((a) => w.mail.said.includes(a.id))
     // The mail was for somebody else, who didn't get to answer it.
-    const now = isNew && sent.day < story.replaced[person] ? [] : all.filter((a) => !a.signals.some((s) => unsure.includes(s) || !run.signals.includes(s)))
+    const now = isNew && sent.day < story.replaced[person] ? [] : all.filter((a) => inMood(a) && !a.signals.some((s) => unsure.includes(s) || !run.signals.includes(s)))
     // For what the character knows: signals, finished sets, and what became of people. What this mail sets off hasn't happened yet for them.
-    const facts = [...moodFacts(run), ...run.signals.filter((x) => !now.some((a) => a.signals.includes(x))), ...Object.keys(story.sets).filter((id) => finished(run, id)).map((id) => `done_${id}`), ...Object.keys(story.people).filter((x) => fate(run, x) !== 'here').map((x) => `${x}_${fate(run, x)}`)]
+    const facts = [...feelings, ...run.signals.filter((x) => !now.some((a) => a.signals.includes(x))), ...Object.keys(story.sets).filter((id) => finished(run, id)).map((id) => `done_${id}`), ...Object.keys(story.people).filter((x) => fate(run, x) !== 'here').map((x) => `${x}_${fate(run, x)}`)]
     const knows = (story.knows?.[voice] ?? []).filter((f) => f.from <= run.day && run.day <= f.to && f.needs.every((n) => n.startsWith('-') ? !facts.includes(n.slice(1)) : facts.includes(n))).map((f) => f.text)
     if (mood) for (const r of requestsOf(run, person)) knows.push(`${r.day === run.day ? 'Today' : `On day ${r.day}`} ${mood.line.replace('{asked}', r.text)} ${mood.answers[run.verdicts[r.id]?.answer]?.knows ?? mood.open[r.day === run.day ? 0 : 1]}`.trim())
     // The subject of a reply is somebody else's words.
