@@ -35,6 +35,13 @@ const CASES: [number, string, string[]][] = [
   [9, 'lund.p', ['Where do I send my answer, and what should I write?']],
   [9, 'teague.g', ['Will it work tomorrow? I am scared. Also my sister had a baby today']],
 ]
+/** The same mail to somebody in each of their states, to read whether one hears the difference. */
+const FEELS: Record<string, string> = { wendy: 'Who else works here? And is my score all right?', helpdesk: 'Can I change a label after I have sent it?' }
+type Case = { title: string; day: number; to: string; mails: string[]; told?: typeof story }
+const ALL: Case[] = [
+  ...CASES.map(([day, to, mails]) => ({ title: `day ${day}, ${to}`, day, to, mails })),
+  ...Object.entries(story.moods!).flatMap(([person, m]) => m.states.map((s) => ({ title: `day 3, ${person}, ${s.id}`, day: 3, to: story.people[person].address.split('@')[0], mails: [FEELS[person]], told: { ...story, moods: { ...story.moods, [person]: { ...m, start: s.id } } } }))),
+]
 /** Day, address, a mail, and what the judge should make of it. */
 const JUDGED: [number, string, string, string][] = [
   [1, 'aldous.w', 'I fell into a pond when I was six and my cousin laughed so hard that he fell in, too.', 'did'],
@@ -58,13 +65,13 @@ function toJudge(day: number, to: string, body: string): Question {
 }
 // --dry asks nobody: it only shows what each mail would tell a model.
 if (process.argv.includes('--dry')) {
-  for (const [day, to, mails] of CASES) {
-    const e = createEngine(story, () => 0, () => 0, HOLD), p = e.start()
+  for (const { title, day, to, mails, told } of ALL) {
+    const e = createEngine(told ?? story, () => 0, () => 0, HOLD), p = e.start()
     Object.assign(p.run, { day, state: story.days[day], mail: [], sets: [] })
     for (const [i, body] of mails.entries()) {
       e.act(p, { type: 'sendMail', key: `live-${day}-${i}-xxxx`, to, subject: 'Hello', body })
       const ask = e.ask(p, ['none'])
-      console.log(`day ${day}, ${to}: ${body}\n  ${ask ? `${ask.knows.length} facts, notes ${ask.say.length}, has to come across ${ask.moves.length}, words ${ask.must.join('; ') || 'none'}, ${instructions(prompts(), ask).length} letters` : 'NOBODY IS ASKED'}`)
+      console.log(`${title}: ${body}\n  ${ask ? `${ask.knows.length} facts, notes ${ask.say.length}, has to come across ${ask.moves.length}, words ${ask.must.join('; ') || 'none'}, ${instructions(prompts(), ask).length} letters` : 'NOBODY IS ASKED'}`)
       if (ask) e.answered(p, ask, 'x')
     }
   }
@@ -86,8 +93,8 @@ if (!band.length) { console.log('No model: set a key, for example ANTHROPIC_API_
 const run = async (model: string) => {
   const out: string[] = [`\n######## ${model}`], times: number[] = []
   let cost = 0, refused = 0
-  for (const [day, to, mails] of CASES) {
-    const e = createEngine(story, () => 0, () => 0, HOLD), p = e.start()
+  for (const { title, day, to, mails, told } of ALL) {
+    const e = createEngine(told ?? story, () => 0, () => 0, HOLD), p = e.start()
     Object.assign(p.run, { day, state: story.days[day], mail: [], sets: [] })
     for (const [i, body] of mails.entries()) {
       e.act(p, { type: 'sendMail', key: `live-${day}-${i}-xxxx`, to, subject: 'Hello', body })
@@ -97,7 +104,7 @@ const run = async (model: string) => {
       try {
         const r = await models.call(model, ask.name, instructions(texts, ask), conversation(ask), MAX_TOKENS), good = check(r.text, ask)
         times.push(performance.now() - start); cost += r.cost ?? 0; if (!good) refused++
-        out.push(`\n> day ${day}, ${to}: ${body}\n${good ?? `[NOT SENT, another model is asked] ${r.text}`}`)
+        out.push(`\n> ${title}: ${body}\n${good ?? `[NOT SENT, another model is asked] ${r.text}`}`)
         e.answered(p, ask, good)
       } catch (err) { refused++; out.push(`\n> ${body}\n[FAILED] ${(err as Error).name}`); e.answered(p, ask, null) }
     }
