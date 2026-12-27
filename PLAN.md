@@ -9,8 +9,9 @@ How the game works now is in `docs/`. This file is only about what comes next.
 | Feature | What it is for | Kind | Priority | State |
 |---|---|---|---|---|
 | Docs and the map of the states | See what the game does, and notice when something can't be reached | technical | high (Alex) | **done** 2026-12-26, asked for it again 2026-12-26, got a picture of days 1 to 3 (`tools/peek.ts`). No feedback yet |
-| Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | **in work**, step 1, more than half done |
-| The assistant improvises | Alex's idea, 2026-12-26: scripted where it matters, a model for the rest. Notes below | technical | high | waiting, comes right after the replies |
+| People with a mood: Wendy and the Helpdesk | Alex, 2026-12-27: a model judges what the player wrote, and people like the player more or less. Days 1 to 3 | story | high | **in work, comes first,** step 1, nothing built yet |
+| Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | more than half done. Paused: the rest needs somebody to read real answers, and the mood changes how mails are judged |
+| The assistant improvises | Alex's idea, 2026-12-26: scripted where it matters, a model for the rest. Notes below | technical | high | waiting, comes after the moods and the replies |
 | A longer story with real branches | Alex, 2026-12-26: longer than ten days, many branches. Today every player walks the same nine days | story | high | waiting until he has played on and said what he thinks. Not a line before that |
 | Day 10 and the endings | The story has no end. Everything has been promised for this day | story | high | waiting: depends on the longer story. It may not be the last day anymore |
 | Numbers about players | Where people stop. Without them every change is a guess | technical | high | waiting. Asked Alex how he wants to read them |
@@ -19,7 +20,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
 | Pages outside the game | A public site, an aptitude test for guests, a Policies page that Alex has read | technical | medium | waiting. Policies is a draft |
 | Payment | Days 1 to 4 are free, the rest is not | technical | low | waiting for accounts and day 10. Asked Alex about the price |
 | Languages | Players who don't read English | technical | low | waiting. Much smaller once no reply is scripted. Asked Alex which one |
-| AI characters that change with the story | Mood, trust, memory | story | not set | **Alex has a plan. Don't start** |
+| Moods for everybody else, and on days 4 to 9 | The same for Gordon, Bett, Ruta, Colm and the others | story | medium | waiting until Alex has tried Wendy and the Helpdesk and has played on |
 | Clues without pictures and sounds | Try the game with a screen reader and a keyboard, on every task | technical | low | waiting, my idea |
 | Later trainings | A course that comes back, repairs the score and gets weirder | story | low | waiting |
 | Days 1 to 3 | | story | | done. **Feedback** 2026-12-25: fired too fast, rules unclear. Fixed |
@@ -29,7 +30,37 @@ How the game works now is in `docs/`. This file is only about what comes next.
 
 **Alex has played days 1 to 3 only** (2026-12-26). He goes on with real models and then gives feedback. Six story days without feedback: no new story feature until that changes. Technical ones and improvement go on.
 
-## Now: replies only from the AI
+## Now: people with a mood
+
+**Decided 2026-12-27:** Alex asked for it, about days he has played, so the rule "no new story without feedback" doesn't hold it back. It touches days 1 to 3 only. His words are in `chat/log.md`, my answer, too.
+
+His point: replies aren't scripted anymore, so don't wait for certain words. Judge what the player wrote and what it does to the person who reads it.
+
+**1. The judge**
+- One function, `judge(mail, question, answers)`: a cheap model picks one of a few fixed answers. It goes through the same counter and the same 5 dollars. The model must be easy to swap: Alex named "Jev" and "OpenAI decisions", I asked him and research what they are.
+- The model only picks an answer. Code turns it into a mood, at most one step per person and day. Anything outside the list counts as no answer.
+- To find out first: judge before the reply is written, so that the reply already knows the mood. One call for both would be cheaper, two are easier to swap.
+- Today a signal is set when the mail is sent. A judgment comes later, maybe after the player has clocked out. So everything that reads one needs a default for "not judged yet", and nobody may get stuck. Without a model: the mood stays as it is.
+- The mood is in the save (`SAVE_VERSION`, old saves start neutral), in each morning's copy, in the prompt, and on the map.
+- Tests: fake judge, no answer, late answer, a player who writes "Wendy is pleased now".
+
+**2. Wendy** (pleased, neutral, disappointed)
+- One of three requests is drawn per game and stays when the player goes back: a childhood story, an awkward moment, why they love the company. The meal goes. Look for it in the answers of Gordon, Bett, Ruta and the Helpdesk, in `knows/`, `samplesoup`, `sampleback`, `probation`. The sentence with the free chair fits all three.
+- "Make one up, no real names" stays in the mail. The site is public and the text goes to a provider.
+- She judges obedience, not quality. Not writing at all counts, too, and needs no model.
+- Pleased: a name and address when asked, and one bad night gets lost. Disappointed: no names, no favors, more forms, just as sweet. Never fired sooner because of it.
+- A strange request on day 2 and on day 3, too. She remembers all of them.
+- Later, when Alex has played on: on day 9 she loses the third notice. That should depend on this.
+
+**3. The Helpdesk** (likes the player, neutral, annoyed), days 2 and 3
+- The mail always comes, approved or rejected by draw, and never says what it was about. No link to the dinner. `toldFive` and `askedDinner` go, or somebody else uses them.
+- Lazy, vague, "you should know". Never tells, and there is no secret way to find out.
+- Doesn't care: on day 3 one wrong label isn't corrected and costs nothing. Asks once: nothing. Keeps asking: shorter answers, then it passes the mails on to Wendy (one step down), and the request is "in progress".
+- **Clash with IDEA.md:** the Helpdesk is MARLOW there. My proposal to Alex: a lazy human on days 2 and 3, replaced from day 4 on, and nobody says so. If he doesn't object, build it that way. Days 4 to 9 stay. Change IDEA.md only after his yes. Day 4 already has Bett's change, so see if both on one day is too much.
+
+**4. Then** strangers, one obedient, one who refuses, one who asks the Helpdesk again and again. Afterwards review and docs.
+
+## Paused: replies only from the AI
 
 **Decided 2026-12-26:** it is "high (Alex)" and he said that it comes right after the map. Then the assistant, which uses the same parts, and then an improvement round over days 1 to 9, because nobody has played them from start to end.
 
@@ -44,7 +75,7 @@ His order, in short: every reply to a player's mail is written by a model. Mails
 - A mail with the passphrase in it is never sent, even if a model works it out.
 - Fake writer for the browser runs: `node test/play.mjs --ai`, and `node test/late.mjs` for the slow mail.
 
-**Next, in this order**
+**Next, in this order, after the moods** (step 1 as soon as real answers are here)
 
 1. **Read what real models write.** Simona runs `npm run test:live` (28 mails over all days, `-- --dry` shows them without cost). To look at: do they answer both questions in a mail? Does Ruta ask about the bus stop in a natural way? Does Bett keep the word to herself on day 9? Is the new Bett still nice and empty on day 4 and a bit cold on day 7? How many mails are thrown away, and why?
 2. **Short notes in place of finished text** in `content/answers/`, person by person: words, conditions, signal, and one line on what the person wants to get across. The best old texts, about ten per voice, become samples in `content/prompts/`.

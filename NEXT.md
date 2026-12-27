@@ -2,13 +2,14 @@
 
 State (2026-12-26, evening): **mode active.** Days 1 to 9 can be played, day 10 waits. `PLAN.md` starts with the list of features now. How everything works is in `docs/`, read `docs/architecture.md` if something is unclear.
 
-**The current feature is "Replies only from the AI" (high, Alex).** What is done and the next steps in order are in PLAN under "Now".
+**The current feature is "People with a mood": Wendy and the Helpdesk, days 1 to 3** (Alex, 2026-12-27). Nothing is built yet. The plan is in PLAN under "Now", start with the judge. "Replies only from the AI" is paused, not dropped.
 - First: `chat/new/` and `handoffs/in/`. Has Simona sent what real models wrote (`npm run test:live`)? Then read that before anything else and fix the prompts, `content/prompts/`, and the facts, `content/knows/`.
-- If not: step 2, notes in place of finished texts, one person at a time. Begin with Wendy or Martin, they have the fewest signals. The scripted answers stay until somebody has read real ones.
+- Has Alex answered about the Helpdesk (a lazy human first, replaced later) or about "Jev" and "OpenAI decisions"? If he says nothing against the first, build it. For the second, a cheap text model will do until then.
+- The scripted answers stay until somebody has read real ones.
 
-After that: the assistant improvises (Alex's idea, notes in PLAN), then an improvement round over days 1 to 9, with strangers who play from the start.
+After that: the rest of the replies, then the assistant improvises (Alex's idea, notes in PLAN), then an improvement round over days 1 to 9, with strangers who play from the start.
 
-**Alex, 2026-12-26 evening:** he has played days 1 to 3 only and goes on with real models. Don't tell him anything about days 4 to 9 outside spoiler bars. He wants the story longer than ten days, with many branches, but gives feedback first: no new story, and no day 10. He passes my logger spec to Simona.
+**Alex, 2026-12-26 evening:** he has played days 1 to 3 only and goes on with real models. Don't tell him anything about days 4 to 9 outside spoiler bars. He wants the story longer than ten days, with many branches, but gives feedback first: no new story, and no day 10. Wendy and the Helpdesk are his own wish and the exception. He passes my logger spec to Simona.
 
 **The map:** `npm run docs` writes `docs/states.html`. Run it after every change in the story, in a mail, a set or a training, or the check fails. A new state needs `title` and `about` in `server/story.ts`, a new signal a line in `tools/meanings.ts`. `tools/walk.ts` plays 38 whole games in 7 seconds and is good for more than the map: `walk(plan, seed, hold)`.
 
