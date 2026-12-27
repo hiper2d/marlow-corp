@@ -109,7 +109,7 @@ Fixed 2026-12-26: the four things from day 9 (Gordon on the toaster, Bett's "som
 ## Tech debt
 
 - ai-agents logs mails to the console, silenced in `server/models.ts`. Alex has the spec (channel, 2026-12-26). When a new version is out: update, use `content: false`, remove the workaround, keep the test.
-- `engine.ts` has 1000 lines (the moods are out since 2026-12-27). The tasks could be one file each, with the same four functions.
+- `engine.ts` still has 800 lines (moods and types have their own files since 2026-12-27). The tasks could be one file each, with the same four functions.
 - The map is generated in one long file (`tools/docs.ts`), fine for now.
 - Slow mail (`pace`) is built, tested and switched off. When only models answer, it can go.
 

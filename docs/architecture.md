@@ -13,6 +13,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `shared/floor.ts` | The rules of Lights out |
 | `server/app.ts` | The API: login, limits, checking what comes in |
 | `server/engine.ts` | The state machine. Runs any story, knows none |
+| `server/types.ts` | What a story is made of, and what a save holds |
 | `server/moods.ts` | How people feel about the player, worked out from what the judge said |
 | `server/story.ts` | The story as data: states, conditions, who answers when |
 | `server/content.ts`, `content/` | The handwritten files and the code that loads them |
@@ -36,7 +37,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 
 ## A save
 
-`Progress` in `server/engine.ts`: the current run, a copy of it for every morning, the drawn tasks, and which model writes for whom. When its shape changes, raise `SAVE_VERSION` in `server/store.ts` and add the step to `parseSave`.
+`Progress` in `server/types.ts`: the current run, a copy of it for every morning, the drawn tasks, and which model writes for whom. When its shape changes, raise `SAVE_VERSION` in `server/store.ts` and add the step to `parseSave`.
 
 ## Running it
 

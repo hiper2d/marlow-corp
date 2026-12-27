@@ -1,6 +1,6 @@
 // How people feel about the player (content/moods.json). Nothing here is saved: it is all worked out from the verdicts in the run.
 import { moodFacts, type Motive } from './content.ts'
-import type { Run, SavedSent, Story, Verdict } from './engine.ts'
+import type { Run, SavedSent, Story, Verdict } from './types.ts'
 
 /** One thing that somebody has asked for, and why they want it. */
 export type Request = Motive['requests'][number] & { motive: Motive }

@@ -1,0 +1,204 @@
+// What a story is made of, and what a save holds. Only types; engine.ts does the work.
+import type { FloorMap } from '../shared/floor.ts'
+import type { Question } from './judge.ts'
+import type { Content, TaskType } from './content.ts'
+
+export type Condition =
+  | { read: string } // a mail from content/mails, by file name
+  | { setDone: string } // the survey included, if the set has one
+  | { workDone: true } // all of today's sets
+  | { sets: number } // so many of today's sets
+  /** Raised by a character's reply. Never the only way out of a state. */
+  | { signal: string }
+  | { wroteTo: string } // a person
+  | { picked: string; as: string[] } // a picture, and descriptions of it
+  | { got: string } // a mail from content/mails, read or not
+  | { chose: string; as: string[] } // a pair of messages, and which one the player took for a person's
+  | { mood: string; from?: string; to?: string } // a person, and how they feel about the player: this or better, this or worse
+  | { held: string } // a picture whose label could not be corrected
+  | { loose: string } // a picture that has its label, and nothing holds it
+  | { not: Condition }
+  | { all: Condition[] }
+  | { any: Condition[] }
+
+export type Effect =
+  | { mail: string; when?: Condition }
+  | { oneOf: { when?: Condition; mail: string }[] } // the first mail that fits
+  | { drawn: string[] } // one of these mails, another one in every game
+  | { assign: string } // a set, by id. Several make several sets for the day.
+  /** A set of the type drawn for this slot. The next level the player hasn't finished, but not above `level`. */
+  | { draw: string; level: number }
+  | { train: string } // a training, by id. It has to be done before the set.
+  | { course: string } // a training that is suddenly on the list of finished ones
+  /** Something the company minds. Counts as a bad day in tonight's review. */
+  | { report: true }
+  | { white: true; when?: Condition } // the portal doesn't load, until the player reloads it or types the right word
+  | { end: Ending }
+
+export type Ending = 'fired' | 'promoted' | 'stopped'
+
+export type State = {
+  day: number
+  /** For docs/states.html only: a name, and what this state means to the player. */
+  title?: string
+  about?: string
+  enter?: Effect[]
+  /** The first one whose condition holds is taken. */
+  next?: { when: Condition; to: string }[]
+  /** Any one of these lets the player end the day. An empty list means nothing does: the state must lead on. */
+  clockOut: Condition[]
+  /** What the portal says until then. */
+  blocked: string
+}
+
+export type Story = Content & {
+  /** Day number to the state it starts in. */
+  days: Record<number, string>
+  states: Record<string, State>
+  /** By day: what the portal says after clocking out. */
+  goodbyes: Record<number, string>
+  /** Mails for the first and second notice. The third notice is being fired. */
+  notices: [string, string]
+  /** The first bad night is forgiven if this person feels like this or better. The mail comes in place of the notice. */
+  favor?: { person: string; from: string; mail: string }
+  /** On this day one wrong label costs nothing and isn't corrected, if this person feels like this or better. */
+  mercy?: { person: string; from: string; day: number }
+  /** People whose letters are in the machine from the beginning. */
+  kept?: string[]
+  /** Pictures and their only line, for whoever was promoted. */
+  easy?: [string, string][]
+  /** Whoever is never written by a model: what they answer is a rule of the game. */
+  scripted?: string[]
+  /** Task types that can be drawn. */
+  pool: TaskType[]
+  /** Who answers mail, by day: person to a file in content/answers. The latest one speaks; from earlier ones a person still knows the answers to questions. The rest stay silent. */
+  voices: Record<number, Record<string, string>>
+  /** How long somebody takes to answer, by day: person to a number of finished tasks. The latest one counts. Whoever isn't named answers at once; empty means that nobody waits. */
+  pace: Record<number, Record<string, number>>
+  /** Person to the day somebody else took over the address. Nothing the first one would have said is said after that. */
+  replaced: Record<string, number>
+  /** Only if this is true. The new voice is then `person-new` in `voices`, because the old one may speak on the same day. */
+  replacedWhen?: Record<string, Condition>
+  /** Person to when they are gone: mail bounces, the address is forgotten, and their old mails are from nobody. */
+  gone: Record<string, Condition>
+  rules: {
+    right: number
+    wrong: number
+    /** Switched off the light on somebody. */
+    startled: number
+    /** How much a mail teaches MARLOW. */
+    mail: number
+    /** A night with a quality score below this brings a notice. */
+    noticeBelow: number
+    /** Unless this share of the day's pictures was right. */
+    goodDay: number
+    /** MARLOW knows the player well enough to do without the staff. */
+    promotedAt: number
+  }
+}
+
+/** A text from content/mails, an answer to the sent mail `re`, or the bounce of a sent mail. */
+export type SavedMail = { id: string; read: boolean; day?: number } & SavedText
+/** `said` are the ids of the scripted answers in it. */
+export type SavedText = { text: string } | { from: string; re: string; body: string; said: string[] } | { bounce: string }
+/** An answer that is chosen but not there yet. `step` and `since` (milliseconds) are when the player wrote. */
+export type Waiting = {
+  mail: Extract<SavedText, { re: string }>; pace: number; step: number; since: number
+  /** A model writes this mail, and `mail` is only what the script would say. Without a model that one is sent after all. The next try is not before this time (milliseconds). */
+  held?: number
+  /** Somebody is asking a model. `held` is then when they are given up on. */
+  asked?: boolean
+  /** How often it was handed out, so that a late failure isn't taken for the current one. */
+  turn?: number
+  /** Models that couldn't, since the last pause. */
+  failed?: string[]
+  /** How often all of them couldn't. */
+  pauses?: number
+}
+/** Everything a model needs to write one mail. `key` is the key of the player's mail. */
+export type Ask = {
+  key: string; turn: number; model: string; name: string
+  /** Whose prompt: the person, or `person-new` after somebody else took over the address. */
+  voice: string
+  day: number; met: boolean
+  mails: { mine: boolean; text: string }[]
+  examples: string[]
+  /** What is true today and the character knows. */
+  knows: string[]
+  /** What the script would say now, found by a few words in the player's mail, so it may miss the point. */
+  say: string[]
+  /** What has to come across, because it moves the story. */
+  moves: string[]
+  /** Words that have to be in the mail. */
+  must: string[]
+  /** How they feel about the player. */
+  mood?: string
+  /** To be judged before the mail is written, see `judged`. */
+  question?: Question
+  /** After this one the person is silent for today. */
+  last: boolean
+  /** All the mail may mention. */
+  addresses: string[]
+}
+export type SavedSent = { id: string; key: string; day: number; to: string; subject: string; body: string }
+/** `map` is there once somebody has changed rooms or is gone. `fell` is the room whose number fell. */
+export type SavedFloor = { off: number[]; busy: number[]; map?: FloorMap; fell?: number; hint?: number; porter?: number; /** Where the letters go, and how many are there. */ letters?: { rooms: number[]; shown: number } }
+export type Verdict = { request: string; answer: string; sent: string; day: number }
+export type Pick = { day: number; set: string; picture: string; description: string }
+
+/** Everything that happened to one player so far. A checkpoint is a copy of this. */
+export type Run = {
+  /** Drawn when somebody is hired, so that a new game looks different. 0 is the game as it is written. */
+  seed: number
+  day: number
+  state: string
+  clockedOut: boolean
+  ending: Ending | null
+  mail: SavedMail[]
+  sent: SavedSent[]
+  waiting: Waiting[]
+  /** Work finished so far, to time the answers. */
+  steps: number
+  /** Today's sets. */
+  sets: string[]
+  picks: Pick[]
+  /** By floor: rooms the player switched off, and rooms where that woke somebody up. */
+  floors: Record<string, SavedFloor>
+  /** The training that is open now. `right`: questions answered so far. */
+  training: { id: string; right: number; missed: boolean } | null
+  /** The answers given, by set. */
+  surveys: Record<string, string[]>
+  /** By sentence: how the player ended it. */
+  endings: Record<string, string>
+  /** By pair of messages: which one the player took for a person's. */
+  choices: Record<string, string>
+  /** By telephone call: the speaker the player gave to each line. */
+  calls: Record<string, (1 | 2)[]>
+  signals: string[]
+  /** What the judge said, mail by mail. `day` is the day of the mail. The moods follow from this, they are never saved. What somebody else was told is here, too, with the signal as `request`. */
+  verdicts: Verdict[]
+  /** The wrong picture that nobody felt like correcting. */
+  spared?: string
+  /** Somebody has lost a notice for the player. */
+  favor?: true
+  /** Lines of the assistant that the player has read. */
+  heard: string[]
+  addresses: string[]
+  /** While the portal isn't there: what is on the screen instead. */
+  screen?: { open: boolean; lines: string[]; /** Wrong words on the white page. */ tries?: number }
+  quality: number
+  /** How well MARLOW knows the player. Never leaves the server. */
+  closeness: number
+  notices: number
+  reported: boolean
+}
+
+/** `mornings[n]` is the run as day n + 1 began. */
+export type Progress = {
+  run: Run
+  mornings: Run[]
+  /** Slot to task type. Outside the run, so that going back to a morning keeps it. */
+  draw: Record<string, TaskType>
+  /** Which model writes for whom, by voice. Kept like the draw. */
+  models?: Record<string, string>
+}
