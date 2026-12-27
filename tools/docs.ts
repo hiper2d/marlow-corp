@@ -228,7 +228,39 @@ function dayView(day: number): string {
 <button class="big" data-state="${id}"><b>${esc(s.title ?? id)}</b><span>${esc(s.about ?? '')}</span></button>${(s.next ?? []).map((n) => `<p class="then">when ${esc(say(n.when))}</p>`).join('')}${s.clockOut.length ? `<p class="home">The player can go home from here${s.next?.length ? ', or go on' : ''}</p>` : ''}`).join('')}</div></section>`
 }
 
-const CSS = `
+export const TREE_CSS = `
+.tree{background:#fff;border:1px solid #cdd3d1;border-radius:6px;padding:14px 16px;margin:10px 0}.tree h3{margin:0 0 10px;font-size:16px}.tree h3 span{font-weight:400;color:#59605f}
+.steps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:26px}.steps>div{position:relative;background:#e9f2f1;border:1px solid #5f8f8c;border-radius:4px;padding:8px 10px;font-size:13px}.steps>div.start{border-width:2px}
+.steps b{display:block;font-size:14px}.steps>div+div:before{content:"\\2194";position:absolute;left:-23px;top:3px;font-size:19px;color:#5d6968}.steps ul{padding-left:15px;margin:4px 0 0}
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:26px;font-size:14px;margin-top:10px}.moves ul{padding-left:18px;margin:4px 0}`
+/** What somebody does while they feel like this, as far as the story knows about it. Up to `upTo`. */
+function favors(person: string, at: number, upTo: number): string[] {
+  const { states } = story.moods![person], rank = (id: string) => states.findIndex((s) => s.id === id), { favor, mercy } = story
+  const fits = (n: string) => { const m = n.match(/^(-?)(\w+?)_(\w+?)(_up|_down)?$/); if (!m || m[2] !== person || rank(m[3]) < 0) return null; const r = rank(m[3]), yes = m[4] === '_up' ? at >= r : m[4] === '_down' ? at <= r : at === r; return yes !== (m[1] === '-') }
+  return [
+    ...Object.values(story.states).filter((s) => s.day <= upTo).flatMap((s) => (s.enter ?? []).flatMap(mailsOf).flatMap(({ mail, when }) => when && 'mood' in when && when.mood === person && (!when.from || at >= rank(when.from)) && (!when.to || at <= rank(when.to)) ? [`Day ${s.day}: sends ${subject(mail)}`] : [])),
+    ...Object.values(story.answers).flat().filter((a) => a.file.startsWith(`${person}-`) && Number(a.file.split('-')[1]) <= upTo && a.needs.some((n) => fits(n) === true)).map((a) => a.must.length ? 'Tells a name and an address when asked' : "Doesn't share names"),
+    ...(mercy?.person === person && at >= rank(mercy.from) ? [`Day ${mercy.day}: leaves one wrong label alone, and it costs nothing`] : []),
+    ...(favor?.person === person && at >= rank(favor.from) ? ['Loses one notice, once'] : []),
+  ]
+}
+/** Everybody who feels something about the player: the states, what moves them, and what they change. */
+export function trees(upTo: number): string {
+  return Object.entries(story.moods ?? {}).map(([person, mood]) => {
+    const ways = (up: boolean) => [
+      ...mood.motives.flatMap((m) => [
+        ...Object.values(m.answers).flatMap((a) => [...(up ? a.step > 0 : a.step < 0) ? [`${a.brief}${up ? ', once for each request' : ', every time'}`] : [], ...(a.over && a.over > 0 === up ? [`The next morning, if it stayed at: ${a.brief[0].toLowerCase()}${a.brief.slice(1)}`] : [])]),
+        ...(m.silent > 0 === up ? ['The next morning, if the player never wrote'] : []),
+      ]),
+      ...(mood.also ?? []).filter((x) => x.step > 0 === up).map((x) => `The player ${signals[x.signal]?.text ?? x.signal}`),
+    ]
+    return `<section class="tree"><h3>${esc(story.people[person].name)} <span>${mood.motives.map((m) => esc(m.wants)).join('. ')}.</span></h3>
+<div class="steps" style="--n:${mood.states.length}">${mood.states.map((s, i) => `<div${s.id === mood.start ? ' class="start"' : ''}><b>${plain(s.id)}${s.id === mood.start ? ' (start)' : ''}</b><ul>${favors(person, i, upTo).map((x) => `<li>${esc(x)}</li>`).join('') || '<li>Only the tone of the mails</li>'}</ul></div>`).join('')}</div>
+<div class="moves">${[false, true].map((up) => `<div><b>${up ? 'One step up &rarr;' : '&larr; One step down'}</b><ul>${ways(up).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></section>`
+  }).join('')
+}
+
+const CSS = `${TREE_CSS}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;color:#1d2526;background:#f4f5f3}main{max-width:1270px;margin:auto;padding:24px 16px 80px}
 h1{margin:0;font-size:26px}h2{font-size:21px;margin:0 0 6px}h3{font-size:15px;margin:20px 0 6px}.warn{background:#fff3c9;border:1px solid #d8bd5c;padding:8px 12px;border-radius:4px;max-width:820px}
 .wide{overflow-x:auto;background:#fff;border:1px solid #cdd3d1;border-radius:6px;padding:12px;margin:10px 0 26px}svg{display:block;font:12px system-ui,sans-serif}svg text{fill:#1d2526}
@@ -264,6 +296,8 @@ export function page(all: Walk[]): string {
 <div class="split"><div>${days.map(dayView).join('')}</div><div>${states.map(([id, s]) => detail(id, s, all)).join('')}</div></div>
 <h2 style="margin-top:34px">Who is left</h2><p>The big branch of the story. A label that can't be corrected keeps somebody, and there is only room for one. The words on an arrow say whose label held that day.</p>
 <div class="wide">${people(all)}</div>
+<h2>How people feel about the player</h2><p>A decision model reads the player's mails and answers one question about what this person wants. The answer moves the state by one step. No clear answer, no step.</p>
+<div class="wide" style="border:0;padding:0;background:none"><div style="min-width:820px">${trees(lastDay)}</div></div>
 <h2>Everything the story remembers</h2><p>In the order in which the player can decide it.</p><ul class="all">${decisions.map(card).join('')}</ul>
 </main><script>${JS}</script></body></html>
 `

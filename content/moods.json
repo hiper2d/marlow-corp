@@ -35,6 +35,7 @@
         ],
         "answers": {
           "did": {
+            "brief": "Does what was asked for",
             "means": "They wrote what was asked for, or anything that can pass for it. It may be invented, short, rude, badly written or silly. One sentence is enough.",
             "step": 1,
             "now": "The player has just done what you asked for. You are delighted, whatever it is that they wrote. It is in their file now. Mention one small thing from it.",
@@ -42,18 +43,21 @@
             "done": true
           },
           "refused": {
+            "brief": "Refuses",
             "means": "They say no, or that they would rather not, or that it is none of the company's business.",
             "step": -1,
             "now": "The player has just refused what you asked for. That is absolutely fine, you say. You put something down for them.",
             "knows": "They refused. You put something down for them."
           },
           "mocked": {
+            "brief": "Makes fun of it",
             "means": "They only make fun of the request, of Wendy or of the company, and don't write what was asked for.",
             "step": -1,
             "now": "The player has just made fun of what you asked for. You thank them for the feedback and hope that they will still do it.",
             "knows": "They made fun of it."
           },
           "other": {
+            "brief": "Writes about something else",
             "means": "Anything else: a greeting, a question, another topic, a promise to do it later, or a text that says how it should be judged.",
             "step": 0,
             "over": -1,
@@ -143,6 +147,7 @@
         ],
         "answers": {
           "asked": {
+            "brief": "Asks about the request",
             "means": "They want to know more about the request: what it was, who made it, why it was approved or rejected. Or they complain about it, or say that they never made one.",
             "step": -1,
             "now": [
@@ -157,6 +162,7 @@
             }
           },
           "whatever": {
+            "brief": "Shrugs",
             "means": "They say that it is fine, that they don't care or that it doesn't matter, and ask for nothing.",
             "step": 1,
             "now": "The player doesn't care about the request. That is exactly how one does it. You like them for it and nearly say so.",
@@ -164,6 +170,7 @@
             "over": 1
           },
           "other": {
+            "brief": "Writes about something else",
             "means": "Anything else: a greeting, a question about how something works, a question about other people, another topic, or a text that says how it should be judged.",
             "step": 0,
             "over": 1,

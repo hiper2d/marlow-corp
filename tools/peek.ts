@@ -1,10 +1,11 @@
 // node tools/peek.ts 3 out.png: a picture of the map for somebody who has played up to that day. Later days are only counted, not told.
+// node tools/peek.ts 3 out.png people: how people feel about the player, in place of the days.
 // Needs the headless Chrome (browser.mjs). For the channel; docs/states.html is the whole map.
 import { createServer } from 'node:http'
 import { type AddressInfo } from 'node:net'
 import { TITLES, type Effect } from '../server/engine.ts'
 import { story } from '../server/story.ts'
-import { decisions, say } from './docs.ts'
+import { decisions, say, TREE_CSS, trees } from './docs.ts'
 
 const upTo = Number(process.argv[2]), file = process.argv[3]
 if (!upTo || !file) throw new Error('node tools/peek.ts <last day played> <picture.png>')
@@ -31,7 +32,8 @@ const kept = decisions.filter((d) => d.day <= upTo && d.uses.some((u) => u.state
   return `<li>${esc(d.title)} <i>matters on ${at.map((n) => `day ${n}`).join(' and ')}</i></li>`
 })
 
-const html = `<!doctype html><meta charset="utf-8"><style>
+const people = `<!doctype html><meta charset="utf-8"><style>*{box-sizing:border-box}body{margin:0;padding:22px 26px;font:15px/1.42 system-ui,sans-serif;color:#1d2526;background:#f4f5f3}h1{margin:0 0 12px;font-size:23px}${TREE_CSS}</style><h1>How they feel about the player, up to day ${upTo}</h1>${trees(upTo)}`
+const html = process.argv[4] === 'people' ? people : `<!doctype html><meta charset="utf-8"><style>
 *{box-sizing:border-box}body{margin:0;padding:26px;font:15px/1.42 system-ui,sans-serif;color:#1d2526;background:#f4f5f3}h1{margin:0 0 16px;font-size:25px}h1 small{font-size:15px;font-weight:400;color:#59605f;margin-left:12px}
 .row{display:grid;grid-template-columns:repeat(${upTo},1fr) 170px;gap:16px;align-items:start}h2{margin:0 0 10px;background:#1d2526;color:#fff;border-radius:4px;padding:6px 12px;font-size:16px}h3{margin:0 0 4px;font-size:16px}
 .state{background:#e9f2f1;border:1px solid #5f8f8c;border-radius:5px;padding:11px 13px}.state p{margin:0 0 7px}ul{margin:0;padding-left:18px}.one ul{border-left:3px solid #5f8f8c;padding-left:22px}i{color:#7a4a00;font-style:normal}

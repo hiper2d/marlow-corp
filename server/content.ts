@@ -76,7 +76,7 @@ export type Motive = {
    * What the player can do about a request. `means` is for the judge, `now` for the model that answers this mail, `knows` for later ones.
    * `step` is for each mail, but a step up counts once per request, so nobody can collect points. `over` is one more step on the next morning, if it stayed at that.
    * `done`: after this the judge isn't asked again. A list in `now` is for the first time, the second, and so on. `push`: a signal, once the player has done it so often in a row. */
-  answers: Record<string, { means: string; step: number; over?: number; done?: true; now?: string | string[]; knows: string; push?: { after: number; signal: string } }>
+  answers: Record<string, { /** For people who read the map. */ brief: string; means: string; step: number; over?: number; done?: true; now?: string | string[]; knows: string; push?: { after: number; signal: string } }>
   /** The step on the next morning, if the player never wrote on the day of a request. */
   silent: number
   /** `asked`: the mails that ask, and for what. `signals`: what the story remembers, by answer. `now`: added to the one of the answer. One person never has two of them open on the same day: a mail is judged once. */

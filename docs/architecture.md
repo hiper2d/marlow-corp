@@ -45,6 +45,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `npm run check` | Types, content, all tests, and whether the map is up to date. Vercel runs it before every build |
 | `npm run docs` | Writes `docs/states.html` |
 | `node tools/peek.ts 3 shots/x.png` | A picture of the map for somebody who has played up to day 3. Later days are only counted |
+| `node tools/peek.ts 3 shots/x.png people` | What people feel about the player up to day 3, and what moves it |
 | `npm run play` | Plays all days in a real browser, on desktop and phone. `node test/play.mjs --part=1` to `6` plays a part |
 | `node test/play.mjs --ai` | The same with a fake writer that fails every third time, and a fake judge (`test/ai-server.ts`). Takes `--part`, too |
 | `npm run play:built` | The same with the finished build |
