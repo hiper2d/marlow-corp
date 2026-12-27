@@ -277,6 +277,19 @@ test('the Helpdesk: leaving it alone is the best answer', () => {
   assert.ok(curious.p.run.signals.includes('passedOn'), 'but it is in progress now')
 })
 
+test('whoever asks the Helpdesk for the third time gets the second mail once, on day 3 or on the morning after', () => {
+  for (const late of [false, true]) {
+    const g = fresh(), { e, p } = g, times = () => got(p).filter((m) => m === 'ticketopen').length
+    Object.assign(p.run, { day: 3, state: late ? 'day3cardigan' : 'day3', sets: ['set03', 'sentence01'], training: null, quality: 100 })
+    p.run.mail.push({ id: 'm96', text: 'ticketno', read: true, day: 2 }, { id: 'm95', text: 'day3', read: true, day: 3 }, ...(late ? [{ id: 'm94', text: 'cardigan', read: true, day: 3 }] : []))
+    for (let i = 0; i < 3; i++) { e.act(p, mail('What request?', 'helpdesk')); const a = e.ask(p, BAND)!; e.answered(p, e.judged(p, a, 'asked')!, 'Closed.') }
+    assert.ok(p.run.signals.includes('passedOn')); assert.equal(times(), 0)
+    assert.ok(workDay(e, p, () => 'a')); assert.equal(times(), late ? 0 : 1)
+    e.act(p, { type: 'clockIn' })
+    assert.deepEqual([p.run.day, times()], [4, 1])
+  }
+})
+
 test('on day 3 one wrong label is left alone if the Helpdesk likes the player, and only one', () => {
   for (const likes of [true, false]) {
     const { e, p } = fresh()

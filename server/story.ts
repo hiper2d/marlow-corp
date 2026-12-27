@@ -71,7 +71,8 @@ export const story: Story = {
     day4: {
       title: 'Bett is lovely today', about: 'Somebody else answers from her address and nobody says so. The first game with messages starts.',
       day: 4,
-      enter: [{ mail: 'day4' }, { mail: 'goodmorning' }, { assign: 'set04' }, { assign: 'person01' }, { draw: 'A', level: 2 }],
+      // Whoever asked for the third time only after the cardigan hears about it now.
+      enter: [{ mail: 'ticketopen', when: { all: [{ signal: 'passedOn' }, { not: { got: 'ticketopen' } }] } }, { mail: 'day4' }, { mail: 'goodmorning' }, { assign: 'set04' }, { assign: 'person01' }, { draw: 'A', level: 2 }],
       // The drawn task can stay open today. Gordon hints at it.
       next: [{ when: { all: [{ setDone: 'set04' }, { setDone: 'person01' }] }, to: 'day4evening' }],
       clockOut: [],

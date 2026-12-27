@@ -17,7 +17,7 @@ export type Plan = {
   /** Does whatever people ask for in a mail, and the judge says so. */
   obeys?: true
   /** Asks about whatever nobody explains, again and again. */
-  pesters?: true
+  pesters?: 'early' | 'late'
 }
 /** The people at the end of a day: "gone", "replaced" or "here". */
 export type Evening = { day: number; held: string[]; people: Record<string, string> }
@@ -86,7 +86,7 @@ export function walk(plan: Plan, seed: number, hold = 0): Walk {
       engine.decide(p, person, r.id, good, p.run.sent.at(-1)!.id); note(from); return true
     }
     if (plan.pesters) for (const [person, mood] of Object.entries(story.moods ?? {})) for (const motive of mood.motives) for (const r of motive.requests) for (const [answer, a] of Object.entries(motive.answers)) {
-      if (!a.push || r.day !== p.run.day || p.run.signals.includes(a.push.signal) || !Object.keys(r.asked).some((m) => p.run.mail.some((x) => 'text' in x && x.text === m))) continue
+      if (!a.push || (plan.pesters === 'early' ? r.day : r.until ?? r.day) !== p.run.day || (plan.pesters === 'late' && p.run.state === story.days[p.run.day]) || p.run.signals.includes(a.push.signal) || !Object.keys(r.asked).some((m) => p.run.mail.some((x) => 'text' in x && x.text === m))) continue
       const from = p.run.state
       write(story.people[person].address, 'What request was that?')
       engine.decide(p, person, r.id, answer, p.run.sent.at(-1)!.id); note(from); return true
@@ -145,7 +145,7 @@ export function walks(): Walk[] {
       const asks: Record<string, number> = {}
       // The first game asks for everything as early as possible, the second for some things, sometimes a day later.
       for (const [s, days] of Object.entries(homes)) if (k === 0 || random() < .5) asks[s] = k === 0 ? days[0] : days[Math.floor(random() * days.length)] + (random() < .3 ? 1 : 0)
-      all.push(walk({ name: `${hold.join('+') || 'nobody kept'} ${k + 1}`, hold, asks, pairs: { y08: k % 2 ? 'a' : 'b' }, style: 'good', ...(k === 0 ? { obeys: true as const } : { pesters: true as const }) }, i * 10 + k + 1))
+      all.push(walk({ name: `${hold.join('+') || 'nobody kept'} ${k + 1}`, hold, asks, pairs: { y08: k % 2 ? 'a' : 'b' }, style: 'good', ...(k === 0 ? { obeys: true as const } : { pesters: i % 2 ? 'late' as const : 'early' as const }) }, i * 10 + k + 1))
     }
   })
   for (const style of ['wrong', 'writer'] as const) all.push(walk({ name: style, hold: [], asks: {}, pairs: {}, style }, 999))
