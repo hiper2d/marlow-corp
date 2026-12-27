@@ -56,6 +56,9 @@ Three strangers. The fake judge was too simple, so moods went wrong for some of 
 - Fixed: the assistant read a mail to it, and then said that it would have loved to read it and that nobody writes to it.
 - Declined: "being rude to Wendy felt free". This player was taken for an obedient one by the fake judge. The second round looks at it.
 - Declined: "I only saw the score drop, never which answer was wrong". On days 1 and 2 that is how it is meant, from day 3 on the portal shows it.
+- Fixed: two of Wendy's sentences said that the player hadn't written or hadn't obeyed. If the judge misreads a mail, that looks like a bug. They fit both ways now.
+- For later: reloading the login page loses the starting slip with its password. Tapping the assistant silences it without saying so.
+- Liked: the chair, the door that is gone, Bett, the dry Helpdesk.
 - Dull: the third floor of Lights out, and the training. For the improvement round.
 
 ## Paused: replies only from the AI
