@@ -64,6 +64,10 @@ Three strangers. The fake judge was too simple, so moods went wrong for some of 
 - Noticed and understood: the Helpdesk "quietly left one of my labels alone".
 - Liked: the chair, the door that is gone, Bett, the dry Helpdesk.
 - Round 2, one stubborn player: Wendy's forms on day 3 were noticed as displeasure. Fixed: a notice in the morning was filed under the day before. Fixed 2026-12-27: Bett "got your number off the remarks page" when the player left no remark. To look at: long rows of the same mail when somebody asks again and again.
+- Round 3, 2026-12-27, a stubborn and an obedient player (two more got a broken server, my mistake). Both want day 4 at once, and both know on its first morning that Bett isn't Bett. The obedient one lost a notice in Wendy's drawer ("likes me, but in an owning way") and had a label left alone. The stubborn one got the forms.
+  - Fixed: the label that is left alone didn't say that it costs nothing. "Your request (2)" never came if the third question was late on day 3. The stand-in writer answered refusals with a thank you.
+  - Not played by a stranger: asking the Helpdesk three times. The stubborn one asked once and let go, like the one in round 2. Tests and scripted games play it.
+  - For later: on day 3 the plain line is often the shortest, so nobody has to look at the picture. Whoever ends sentences with nonsense wins every time. Bett says "three!! you saw it" to a player who said something else about the house.
 - Dull: the third floor of Lights out, and the training. The first round has two floors since 2026-12-27. The training is for the improvement round.
 
 ## Next: replies only from the AI

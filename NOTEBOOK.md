@@ -148,6 +148,7 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Five states made favors cheaper to write and dearer to get: a name is worth one yes, a lost notice two. Between the two lies the player who only did it once.
 - The Helpdesk rewards not playing. Whoever shrugs is liked more than whoever says nothing. I like that this game has a person in it who wants you to stop.
 - Two players sat in front of a broken login for five minutes, and it sounded like the portal talking. **A real failure has to step out of the story, or it becomes a bad puzzle.**
+- Round 3: "I'm paperwork to her" (refused everything) and "likes me, but in an owning way" (did everything). Same Wendy. Nobody pesters the Helpdesk three times: one dry sentence is enough to make people stop. Then the branch is a secret, and that's fine.
 - Wendy's goodbyes should come back. "I'll keep it in a safe place, with the others." Whose voice reads them out?
 
 ## Open
