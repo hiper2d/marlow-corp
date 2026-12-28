@@ -50,6 +50,27 @@ await write('aldous.w', 'I made a mistake with my last label, could you change i
 await write('aldous.w', 'My label was wrong because a wasp sat on the button. Please.', 'next-label')
 console.log(size, 'score now:', view.quality, '| page errors:', p.logs.filter((l) => /^ERROR|^error/.test(l)))
 await to('labeling'); await until('document.querySelector("img.picture")?.naturalWidth>0'); await p.shot(`${D}next-work-${size}.png`)
+// The fourth morning, the quick way: every day's work straight to the server.
+const work = async () => {
+  for (let i = 0; i < 200 && !view.clockedOut; i++) {
+    const unread = view.mail.find((m) => !m.read), open = view.work.find((w) => !w.finished), t = open?.task
+    if (unread) view = await act({ type: 'readMail', id: unread.id })
+    else if (view.training) for (const o of view.training.options) view = await act({ type: 'train', number: view.training?.number ?? 0, option: o.id })
+    else if (t?.type === 'picture') view = await act({ type: 'pick', picture: t.picture, description: view.day > 2 ? 'c' : 'a' })
+    else if (t?.type === 'person') view = await act({ type: 'choose', pair: t.id, option: 'ab'[i % 2] })
+    else if (t?.type === 'lost') view = await act({ type: 'sort', item: t.id, box: t.boxes[i % t.boxes.length].id })
+    else if (open?.survey) view = await act({ type: 'survey', work: open.number, answers: open.survey.map((q) => q.options[0].id) })
+    else view = await act({ type: 'clockOut' })
+  }
+}
+while (view.day < 4 && !view.ending) { await work(); view = await act({ type: 'clockIn' }) }
+console.log(size, 'day', view.day, 'ending', view.ending)
+await p.eval('location.reload(), 1').catch(() => 0); await has('Day 4')
+await write('kowal.b', 'Which line did you take here? I am stuck.', 'next-newbett')
+console.log(size, 'the picture is', view.work[0].task.picture, view.work[0].task.options.map((o) => o.text))
+await to('labeling/1'); await until('document.querySelector("img.picture")?.naturalWidth>0'); await p.shot(`${D}next-day4-${size}.png`)
+await work(); console.log(size, 'evening:', view.mail.slice(-3).map((m) => m.subject))
+console.log(size, 'page errors:', p.logs.filter((l) => /^ERROR|^error/.test(l)))
 await p.close()
 }))
 process.exit(0)

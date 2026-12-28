@@ -10,6 +10,7 @@ import { createEngine } from '../server/engine.ts'
 import { next } from '../server/next.ts'
 import { FileStore } from '../server/store.ts'
 import { story } from '../server/story.ts'
+import type { State, Story } from '../server/types.ts'
 import { check, instructions, type Writer } from '../server/writer.ts'
 import type { View } from '../shared/types.ts'
 import { workDay } from './bot.ts'
@@ -31,6 +32,8 @@ function write({ e, p }: Game, person: string, body: string, verdict: string | n
 const any = (from: number) => (i: number) => 'abcd'[(i + from) % 4]
 const feels = ({ e, p }: Game, person: string) => e.feels(p.run, person)
 const nextDay = ({ e, p }: Game, from = 0) => { assert.ok(workDay(e, p, any(from)), `day ${p.run.day} can be finished`); e.act(p, { type: 'clockIn' }) }
+/** To the morning of that day, without ever being fired for the wrong labels. */
+const toDay = (g: Game, day: number, from = 0) => { while (g.p.run.day < day) { g.p.run.notices = 0; nextDay(g, from) } }
 /** The line that is wanted for the open picture. */
 const lineNow = (g: Game) => { const v = g.e.view('1', g.p).work.find((w) => w.task?.type === 'picture')!.task as { picture: string }, t = Object.values(next.sets).flatMap((s) => s.type === 'picture' ? s.tasks : []).find((t) => t.picture === v.picture)!; return t.descriptions[t.right[0]] }
 /** To the pictures of today: reads the mails and does the training. */
@@ -44,11 +47,11 @@ const label = ({ e, p }: Game, right: boolean) => {
 /** Somebody who is a friend (very good) or liked, on day 1. */
 const liked = (person: string, very = false) => { const g = fresh(); write(g, person, 'How are you today?', person === 'wendy' ? 'warm' : 'friend'); if (very) g.p.run.verdicts.push({ ...g.p.run.verdicts[0], day: 1, request: person === 'wendy' ? 'wendy1' : 'helpdesk2', answer: person === 'wendy' ? 'did' : 'whatever' }); return g }
 
-test('three days can be played, and then the story waits', () => {
+test('four days can be played, and then the story waits', () => {
   for (const from of [0, 1, 2, 3]) {
     const g = fresh()
-    nextDay(g, from); nextDay(g, from)
-    assert.ok(workDay(g.e, g.p, any(from))); assert.equal(g.p.run.day, 3)
+    toDay(g, 4, from)
+    assert.ok(workDay(g.e, g.p, any(from))); assert.equal(g.p.run.day, 4)
     assert.equal(g.e.view('1', g.p).nextDay, false)
     assert.deepEqual(g.e.view('1', g.p).work.map((w) => w.title), ['Pictures', 'Sounds like a person'])
   }
@@ -179,6 +182,84 @@ test('Ruta can be found in the remarks on day 2', () => {
   assert.ok(g.e.view('1', g.p).addresses.includes('sandell.r@marlow.corp'))
 })
 
+/** The same people on more days than are written, with nothing to do on them. */
+const longer = (() => {
+  const more = [5, 6, 7, 8, 9, 10], quiet = (day: number): State => ({ day, clockOut: [{ all: [] }], blocked: '' })
+  const s: Story = { ...next, days: { 1: 'x1', 2: 'x2', 3: 'x3', 4: 'x4', ...Object.fromEntries(more.map((d) => [d, `x${d}`])) }, states: Object.fromEntries([1, 2, 3, 4, ...more].map((d) => [`x${d}`, quiet(d)])), voices: { ...next.voices, 1: { ...next.voices[2], ...next.voices[1] }, 5: { 'ruta-new': 'bett-4', 'colm-new': 'bett-4' } } }
+  return () => { const e = createEngine(s, () => 0.3, () => 0, HOLD); return { e, p: e.start() } }
+})()
+const sleep = ({ e, p }: Game) => { const { day } = p.run; e.act(p, { type: 'clockOut' }); e.act(p, { type: 'clockIn' }); assert.equal(p.run.day, day + 1) }
+/** Plays so many days. `does` is what happens on each of them. */
+const live = (days: number, does: (g: Game, day: number) => void) => { const g = longer(); while (g.p.run.day < days) { does(g, g.p.run.day); sleep(g) } return g }
+
+test('whoever is alone with their fear is somebody else on day 6, whoever is hurt on day 5, and a friend stays', () => {
+  const kind = { ruta: 'believes', colm: 'agrees' }, bad = { ruta: 'doubts', colm: 'laughs' }
+  for (const who of ['ruta', 'colm'] as const) {
+    assert.equal(live(8, () => {}).p.run.taken?.[who], 6)
+    assert.equal(live(8, (g, d) => { if (d === 1) for (const _ of [1, 2]) write(g, who, 'You are mad.', bad[who]) }).p.run.taken?.[who], 5)
+    assert.equal(live(8, (g) => { write(g, who, 'I think so, too.', kind[who]) }).p.run.taken?.[who], undefined)
+    // Every second day is enough. Once and never again isn't.
+    assert.equal(live(10, (g, d) => { if (d % 2) write(g, who, 'I think so, too.', kind[who]) }).p.run.taken?.[who], undefined)
+    assert.equal(live(10, (g, d) => { if (d === 1) write(g, who, 'I think so, too.', kind[who]) }).p.run.taken?.[who], 9, 'one kind mail is worth three days')
+  }
+})
+
+test('one can see it coming the day before, and it is not too late then', () => {
+  const g = live(5, () => {}), warned = write(g, 'ruta', 'Hello', 'chat')
+  assert.match(warned.told, /it has gone quiet/)
+  assert.doesNotMatch(write(live(4, () => {}), 'ruta', 'Hello', 'chat').told, /it has gone quiet/, 'not two days before')
+  assert.doesNotMatch(write(g, 'ruta', 'I believe you.', 'believes').told, /it has gone quiet/)
+  sleep(g); assert.deepEqual(g.p.run.taken, { bett: 4, colm: 6 })
+  assert.equal(g.e.fate(g.p.run, 'ruta'), 'here')
+})
+
+test('nobody changes in the middle of a day, and going back brings them back', () => {
+  const g = live(5, () => {})
+  for (const _ of [1, 2, 3]) write(g, 'ruta', 'You are mad.', 'doubts')
+  assert.equal(g.e.fate(g.p.run, 'ruta'), 'here')
+  sleep(g); assert.equal(g.e.fate(g.p.run, 'ruta'), 'replaced')
+  assert.equal(write(g, 'ruta', 'Hello?', null).ask.voice, 'ruta-new')
+  g.e.act(g.p, { type: 'goBack', day: 5 })
+  assert.equal(g.e.fate(g.p.run, 'ruta'), 'here')
+})
+
+test('Bett cannot be saved, and she is herself until day 3', () => {
+  for (const verdict of ['sees', 'chat', 'doubts']) {
+    const g = live(3, (g) => { write(g, 'bett', 'Hm.', verdict) })
+    const last = write(g, 'bett', 'How are you?', 'chat')
+    assert.equal(last.ask.voice, 'bett'); assert.match(last.told, /don't remember writing it/)
+    sleep(g); assert.deepEqual(g.p.run.taken, { bett: 4 })
+  }
+})
+
+test('the new Bett helps everybody with every picture, and her lines are wrong', () => {
+  const g = fresh(); toDay(g, 3); write(g, 'bett', 'Hm', 'doubts'); write(g, 'bett', 'Hm', 'doubts'); toDay(g, 4)
+  g.p.run.closeness = 0
+  for (let i = 0; i < 8; i++) {
+    const { ask, first, told, outcome } = write(g, 'bett', 'Which line did you take here?', null, 'hint')
+    assert.equal(ask.voice, 'bett-new'); assert.equal(first.question, undefined, 'nobody judges how she is treated'); assert.equal(ask.mood, undefined)
+    assert.equal(outcome, 'given')
+    const open = g.e.view('1', g.p).work.find((w) => w.task?.type === 'picture')!.task as { options: { id: string; text: string }[] }, said = open.options.filter((o) => told.includes(`"${o.text}"`))
+    assert.ok(said.some((o) => o.text === g.p.run.wishes!.at(-1)!.what)); assert.notEqual(g.p.run.wishes!.at(-1)!.what, lineNow(g))
+    label(g, true)
+  }
+  assert.ok(g.p.run.closeness >= 8 * next.rules.taught!, 'and every mail to her teaches it')
+  assert.equal(write(g, 'bett', 'And now?', null, 'hint').outcome, 'nothing')
+  assert.match(write(g, 'bett', 'Help?', null, null).told, /Never guess an answer/)
+})
+
+test('on the evening of day 4 one can see how it stands with Ruta and Colm', () => {
+  const evening = (does: (g: Game) => void) => { const g = fresh(); toDay(g, 4); does(g); const before = g.p.run.mail.length; assert.ok(workDay(g.e, g.p, any(0))); return g.p.run.mail.slice(before).flatMap((m) => 'text' in m ? [m.text] : []) }
+  assert.deepEqual(evening(() => {}), ['probation', 'rutabettnew'])
+  assert.deepEqual(evening((g) => { write(g, 'ruta', 'Hello', 'chat') }), ['probation', 'rutabett'])
+  assert.deepEqual(evening((g) => { for (const _ of [1, 2]) { write(g, 'ruta', 'No.', 'doubts'); write(g, 'colm', 'Ha.', 'laughs') } }), ['probation', 'rutaquiet', 'colmquiet'])
+})
+
+test('whoever can be taken over by the last day has somebody who takes over', () => {
+  const last = Math.max(...Object.keys(next.days).map(Number)), knows = Object.keys(next.knows!)
+  for (const [who, { fear }] of Object.entries(next.moods!)) if (fear && (last >= 5 || fear.always)) assert.ok(texts[`${who}-new`] && knows.includes(`${who}-new`) && Object.values(next.voices).some((v) => v[`${who}-new`]), who)
+})
+
 test('an address is given word for word: whoever was named, or somebody new', () => {
   const g = liked('helpdesk'), { ask, told } = write(g, 'helpdesk', 'Who is Bett?', 'work', 'address')
   assert.deepEqual(ask.must, ['kowal.b@marlow.corp']); assert.match(told, /Bett Kowal/)
@@ -233,7 +314,7 @@ test('nobody runs out of answers, and writing teaches the machine nothing', () =
 
 test('the new texts are plain, and every picture has four different lines that fit on a button', async () => {
   const root = new URL('../content/next/', import.meta.url)
-  for (const f of await readdir(root, { recursive: true })) if (/\.\w+$/.test(f)) assert.doesNotMatch(await readFile(new URL(f, root), 'utf8'), /[^\x20-\x7e\n]/, f)
+  for (const f of await readdir(root, { recursive: true })) if (/\w\.\w+$/.test(f)) assert.doesNotMatch(await readFile(new URL(f, root), 'utf8'), /[^\x20-\x7e\n]/, f)
   for (const s of Object.values(next.sets)) if (s.type === 'picture') for (const t of s.tasks) { assert.equal(new Set(Object.values(t.descriptions)).size, 4); for (const d of Object.values(t.descriptions)) assert.ok(d.length <= 75, d) }
 })
 

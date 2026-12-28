@@ -10,6 +10,8 @@ export type SetTask = {
   picture: string
   descriptions: Record<string, string>
   right: string[]
+  /** What somebody who was taken over says that it is. Without it, the first wrong one. */
+  lie?: string
   /** A picture that comes back changed. If the player's pick for `from` is in `echo`, that text replaces the right one. */
   from?: string
   echo?: Record<string, string>
@@ -65,6 +67,9 @@ export type Mood = {
   also?: { signal: string; step: number }[]
   /** Overnight the two ends of `states` move one step to the middle, and nothing that happens in the morning leads to the best one. */
   fades?: true
+  /** After so many days without a mail, somebody who likes the player likes them one step less every morning, down to where they began. */
+  cools?: number
+  fear?: Fear
   talk?: Talk
   favors?: Favors
 }
@@ -89,8 +94,14 @@ export type Favors = {
   /** Nobody could say whether the mail asks for something, so nothing has happened. */
   unsure: string
   /** {what} in `given` is what was done: the label before and after, the line, the address. `nothing`: there is nothing to do. `once`: once a day, however much they like the player. */
-  wishes: Record<string, { does: 'label' | 'score' | 'notices' | 'address' | 'hint'; means: string; given: string; nothing: string; once?: true; /** Whose address. The first one the player doesn't have, if they name nobody. */ who?: string[] }>
+  wishes: Record<string, { does: 'label' | 'score' | 'notices' | 'address' | 'hint' | 'lie'; means: string; given: string; nothing: string; once?: true; /** Whose address. The first one the player doesn't have, if they name nobody. */ who?: string[] }>
 }
+/**
+ * What somebody is afraid of, from 0 to 5. At 5 somebody else answers from their address. It grows overnight by how they feel about the player, and friendship stops it.
+ * `about` is for people who read the map. `tells` is what the model is told on the last day before it happens, so that the player can see it coming.
+ * `always`: it grows by this much whatever the player does, and nothing can stop it.
+ */
+export type Fear = { about: string; tells: string; start?: number; always?: number }
 export type Motive = {
   id: string
   /** For people who read the map. */
@@ -168,11 +179,12 @@ export function loadContent(): Content {
 }
 
 /** The second version of the game (content/next/). What has the same name takes the place of the old one. */
-export function loadNext(old: Content): Content {
+export function loadNext(old: Content): Content & { impostor: Favors } {
   const named = <T>(dir: string, read: (name: string, raw: string) => T) => Object.fromEntries(files(`next/${dir}/`).map((f) => { const name = f.replace(/\.\w+$/, ''); return [name, read(name, text(`next/${dir}/${f}`))] }))
   const moods = JSON.parse(text('next/moods.json')) as Record<string, Partial<Mood>>
   return {
     ...old,
+    impostor: JSON.parse(text('next/impostor.json')) as Favors,
     moods: Object.fromEntries(Object.entries({ ...old.moods, ...moods }).map(([x, m]) => [x, { ...old.moods?.[x], ...m } as Mood])),
     mails: { ...old.mails, ...named('mails', parseMail) },
     knows: { ...old.knows, ...named('knows', parseFacts) },

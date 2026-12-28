@@ -9,6 +9,11 @@ export type Request = Motive['requests'][number] & { motive: Motive }
 /** Under this name the verdicts on small talk are saved. */
 export const talkOf = (person: string) => `${person}:talk`
 
+/** How far a fear can go, and the first day on which it can go that far. Bett's doesn't wait for it. */
+const TAKEN = 5, NOT_BEFORE = 5
+/** What a night adds to it, by how somebody feels about the player: the worst state first. */
+const NIGHT = [2, 2, 1, 0, -1]
+
 export function createMoods(story: Story) {
   const got = (run: Run, mail: string) => run.mail.some((m) => 'text' in m && m.text === mail)
   const allRequests = (person: string): Request[] => (story.moods?.[person]?.motives ?? []).flatMap((motive) => motive.requests.map((r) => ({ ...r, motive })))
@@ -28,12 +33,12 @@ export function createMoods(story: Story) {
     return at
   }
   /** Always counted again from what the player did, day by day, so it can't get lost or run away. Without an answer from the judge nothing moves. */
-  function moodAt(run: Run, person: string): number {
+  function moodAt(run: Run, person: string, until = run.day): number {
     const mood = story.moods![person], { address } = story.people[person], mine = requestsOf(run, person), liked = new Set<string>()
     let at = rank(person, mood.start)
     const move = (by = 0) => { at = Math.max(0, Math.min(mood.states.length - 1, at + by)) }
     const top = mood.states.length - 1, talk = talkOf(person)
-    for (let day = 1; day <= run.day; day++) {
+    for (let day = 1; day <= until; day++) {
       if (mood.fades && day > 1) at = Math.max(1, Math.min(top - 1, at))
       // The morning after: did it stay at that, or did nothing come at all?
       for (const r of mine) if (r.day === day - 1) {
@@ -42,6 +47,7 @@ export function createMoods(story: Story) {
         else if (!run.sent.some((s) => s.to === address && s.day === r.day)) move(r.motive.silent)
       }
       if (mood.fades && day > 1) at = Math.min(top - 1, at)
+      if (mood.cools && day > mood.cools && at > rank(person, mood.start) && !run.sent.some((s) => s.to === address && s.day < day && s.day >= day - mood.cools!)) move(-1)
       for (const v of run.verdicts) if (v.day === day) {
         const said = v.request === talk ? mood.talk?.answers[v.answer] : undefined, once = said ? `${talk} ${day}` : v.request
         const step = said?.step ?? mine.find((r) => r.id === v.request)?.motive.answers[v.answer]?.step ?? mood.also?.find((x) => x.signal === v.request)?.step ?? 0
@@ -52,6 +58,22 @@ export function createMoods(story: Story) {
     }
     return at
   }
+  /** The night after `day`. */
+  function grown(run: Run, person: string, at: number, day: number): number {
+    const { always } = story.moods![person].fear!
+    if (always) return Math.min(TAKEN, at + always)
+    return Math.max(0, Math.min(day + 1 < NOT_BEFORE ? TAKEN - 1 : TAKEN, at + NIGHT[moodAt(run, person, day)]))
+  }
+  /** How far the fear of this person has gone by this morning. */
+  function fearAt(run: Run, person: string): number {
+    const fear = story.moods?.[person]?.fear
+    let at = fear?.start ?? 0
+    if (fear) for (let day = 1; day < run.day; day++) at = grown(run, person, at, day)
+    return at
+  }
+  const isLost = (run: Run, person: string) => fearAt(run, person) >= TAKEN
+  /** Whether it will happen tonight, if nothing changes today. */
+  const slipping = (run: Run, person: string) => !!story.moods?.[person]?.fear && !run.taken?.[person] && grown(run, person, fearAt(run, person), run.day) >= TAKEN
   const feels = (run: Run, person: string) => story.moods![person].states[moodAt(run, person)].id
   const feelsLike = (run: Run, person: string, from: string) => moodAt(run, person) >= rank(person, from)
   const feelings = (run: Run) => Object.entries(story.moods ?? {}).flatMap(([x, m]) => moodFacts(x, m, moodAt(run, x)))
@@ -69,5 +91,5 @@ export function createMoods(story: Story) {
     const { other, ...asked } = means(r.motive.answers)
     return { text: r.motive.judge.replace('{asked}', r.text), answers: talk ? { ...asked, ...means(talk.answers) } : { ...asked, ...(other && { other }) } }
   }
-  return { questionFor, allRequests, requestsOf, standing, moodAt, rank, feels, feelsLike, feelings, requestFor }
+  return { questionFor, allRequests, requestsOf, standing, moodAt, rank, feels, feelsLike, feelings, requestFor, fearAt, isLost, slipping }
 }

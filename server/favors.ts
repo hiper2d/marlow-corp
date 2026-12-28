@@ -15,10 +15,12 @@ type Needs = {
   best: (run: Run) => number
   /** Whether this person would answer a mail by now. */
   voiced: (run: Run, person: string) => boolean
+  /** Whether somebody else answers from this address. */
+  replaced: (run: Run, person: string) => boolean
 }
 
-export function createFavors(story: Story, { moodAt, rank }: ReturnType<typeof createMoods>, tasks: ReturnType<typeof createTasks>, { score, best, voiced }: Needs) {
-  const of = (person: string): Favors | undefined => story.moods?.[person]?.favors
+export function createFavors(story: Story, { moodAt, rank }: ReturnType<typeof createMoods>, tasks: ReturnType<typeof createTasks>, { score, best, voiced, replaced }: Needs) {
+  const of = (run: Run, person: string): Favors | undefined => replaced(run, person) ? story.impostor : story.moods?.[person]?.favors
   const wishes = (run: Run, person: string) => (run.wishes ?? []).filter((w) => w.person === person)
 
   /** Does it, and says what was done in words. Null: there is nothing to do. */
@@ -46,15 +48,20 @@ export function createFavors(story: Story, { moodAt, rank }: ReturnType<typeof c
       return who ? `${story.people[who].name}, ${story.people[who].address}` : null
     }
     const open = tasks.currentTasks(run).find((t) => t.type === 'picture'), set = open && tasks.setOf(run, open.set)
-    return open?.type === 'picture' && set?.type === 'picture' ? tasks.pictures.answerTo(run, set, open.task) : null
+    return open?.type === 'picture' && set?.type === 'picture' ? tasks.pictures[wish.does === 'lie' ? 'lieTo' : 'answerTo'](run, set, open.task) : null
   }
 
   /** `before`: how they felt before this mail. Whoever flatters and asks in one breath has to ask again, and whoever is rude has lost it at once. */
   function decide(run: Run, person: string, sent: SavedSent, wish: string, before: number): void {
-    const favors = of(person), asked = favors?.wishes[wish]
+    const favors = of(run, person), asked = favors?.wishes[wish]
     if (!favors || wishes(run, person).some((w) => w.sent === sent.id) || wish !== NONE && !asked) return
     const note = (outcome: Wish['outcome'], what?: string) => { run.wishes = [...run.wishes ?? [], { person, wish, sent: sent.id, day: run.day, outcome, ...(what && { what }) }] }
     if (!asked) return note('none')
+    if (replaced(run, person)) {
+      // No mood, no reason, no limit. That is how one can tell.
+      const what = grant(run, asked, sent)
+      return note(what ? 'given' : 'nothing', what ?? undefined)
+    }
     const at = Math.min(before, moodAt(run, person)), today = wishes(run, person).filter((w) => w.day === run.day), given = today.filter((w) => w.outcome === 'given'), last = today.findLast((w) => w.outcome !== 'none')
     if (at < rank(person, favors.from)) return note('cold')
     const friend = at === story.moods![person].states.length - 1
@@ -67,7 +74,7 @@ export function createFavors(story: Story, { moodAt, rank }: ReturnType<typeof c
 
   /** For the model that answers this mail: what became of the wish in it, or what the judge has to be asked. */
   function told(run: Run, person: string, sent: string): { news?: string; address?: string; unsure?: string; question?: Omit<Question, 'mail'> } | undefined {
-    const favors = of(person), w = wishes(run, person).find((x) => x.sent === sent)
+    const favors = of(run, person), w = wishes(run, person).find((x) => x.sent === sent)
     if (!favors) return
     if (!w) return { unsure: favors.unsure, question: { text: favors.judge, answers: { ...Object.fromEntries(Object.entries(favors.wishes).map(([id, x]) => [id, x.means])), [NONE]: 'Anything else. They only talk, ask a question, or ask for something that is not on this list.' } } }
     if (w.outcome === 'none') return {}

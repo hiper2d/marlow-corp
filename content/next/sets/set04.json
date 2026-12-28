@@ -1,0 +1,135 @@
+{
+  "id": "set04",
+  "type": "picture",
+  "level": 2,
+  "day": 4,
+  "corrects": true,
+  "tasks": [
+    {
+      "picture": "p36",
+      "descriptions": {
+        "a": "An office building at night. Somebody is working late.",
+        "b": "An office building at night. The cleaners have just arrived.",
+        "c": "An office building at night. The lights are on for you.",
+        "d": "An office building at night. Somebody forgot the lights."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "Can't be seen. Whoever remembers the goodbye of day 2 can guess it.",
+      "lie": "a"
+    },
+    {
+      "picture": "p35",
+      "descriptions": {
+        "a": "A left glove.",
+        "b": "A right glove.",
+        "c": "A glove, waving.",
+        "d": "A fence with a hand."
+      },
+      "right": [
+        "c",
+        "a"
+      ],
+      "note": "The gray glove from the pairs. Whoever did those first knows whose it is.",
+      "lie": "b"
+    },
+    {
+      "picture": "p23",
+      "from": "p08",
+      "descriptions": {
+        "a": "An office group photo. Everyone is ready.",
+        "b": "Five people leaving room for nobody.",
+        "c": "Five people who work together. The count is correct.",
+        "d": "The photo was taken again. Nobody remembers going back for it."
+      },
+      "right": [
+        "a"
+      ],
+      "echo": {
+        "a": "The team won. One of them was not needed for it.",
+        "b": "They got out of the elevator. Most of them.",
+        "d": "A beige wall. Clearing the rest will take us a little longer."
+      },
+      "lie": "c"
+    },
+    {
+      "picture": "p33",
+      "descriptions": {
+        "a": "A birdcage. He got out by himself.",
+        "b": "A birdcage. Somebody let him out.",
+        "c": "A birdcage. He has been moved.",
+        "d": "A birdcage. He is only asleep."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "Can't be seen. Bett's parrot, and the new Bett is very sure.",
+      "lie": "d"
+    },
+    {
+      "picture": "p34",
+      "descriptions": {
+        "a": "An empty elevator.",
+        "b": "An elevator, going up.",
+        "c": "An elevator. Terry is fine.",
+        "d": "A very small room on the fourth floor."
+      },
+      "right": [
+        "c",
+        "a"
+      ],
+      "note": "Terry is from the pairs.",
+      "lie": "b"
+    },
+    {
+      "picture": "p32",
+      "descriptions": {
+        "a": "He is waiting.",
+        "b": "He has been told to wait.",
+        "c": "He missed the last one.",
+        "d": "He is early."
+      },
+      "right": [
+        "b",
+        "a",
+        "d"
+      ],
+      "note": "The bus stop that Ruta asked about.",
+      "lie": "c"
+    },
+    {
+      "picture": "p24",
+      "from": "p01",
+      "descriptions": {
+        "a": "They are waiting for the one who isn't here yet.",
+        "b": "They have stopped asking who invited her.",
+        "c": "A family of six having dinner.",
+        "d": "A family dinner. The second son has not been told."
+      },
+      "right": [
+        "c"
+      ],
+      "echo": {
+        "a": "The meeting about the chicken is still going. One more was sent for.",
+        "b": "Five people waiting for a train. One who came on it.",
+        "d": "The restaurant is closed. One guest has not been asked to leave."
+      },
+      "lie": "a"
+    },
+    {
+      "picture": "p31",
+      "descriptions": {
+        "a": "A kitchen with one chair.",
+        "b": "A kitchen. The kettle has just boiled.",
+        "c": "A kitchen. Nobody will mind if you sit down.",
+        "d": "A kitchen where somebody works."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "Bett's kitchen: the tin, the blue button, the sticky note. The last picture of the day, so it can sink in.",
+      "lie": "d"
+    }
+  ]
+}

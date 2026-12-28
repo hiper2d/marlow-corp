@@ -72,6 +72,11 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
 
   /** The line that is wanted for a picture of an open set, in words. */
   const answerTo = (run: Run, set: PictureSet, t: SetTask) => texts(run, t)[wanted(run, set, t)[0]]
+  /** One of the others, said with the same certainty. */
+  function lieTo(run: Run, set: PictureSet, t: SetTask): string {
+    const said = texts(run, t), right = wanted(run, set, t)
+    return said[t.lie && !right.includes(t.lie) ? t.lie : Object.keys(said).find((d) => !right.includes(d))!]
+  }
   /** Puts today's last wrong label right, as if the player had said it. Null if there is none. */
   function mend(run: Run): { before: string; after: string } | null {
     const pick = run.picks.findLast((p) => p.day === run.day && !isRight(run, p) && !isHeld(run, p.picture) && run.spared !== p.picture), set = pick && story.sets[pick.set]
@@ -96,5 +101,5 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
     },
     after: (run, set) => ({ corrected: corrected(run, set), guessed: guessed(run, set) }),
   }
-  return { kind, isHeld, isRight, picked, corrected, answerTo, mend }
+  return { kind, isHeld, isRight, picked, corrected, answerTo, lieTo, mend }
 }

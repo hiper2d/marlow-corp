@@ -1,7 +1,7 @@
 // What a story is made of, and what a save holds. Only types; engine.ts does the work.
 import type { FloorMap } from '../shared/floor.ts'
 import type { Question } from './judge.ts'
-import type { Content, TaskType } from './content.ts'
+import type { Content, Favors, TaskType } from './content.ts'
 
 export type Condition =
   | { read: string } // a mail from content/mails, by file name
@@ -17,6 +17,7 @@ export type Condition =
   | { mood: string; from?: string; to?: string } // a person, and how they feel about the player: this or better, this or worse
   | { held: string } // a picture whose label could not be corrected
   | { loose: string } // a picture that has its label, and nothing holds it
+  | { slipping: string } // a person who will be somebody else tomorrow, if nothing changes today
   | { not: Condition }
   | { all: Condition[] }
   | { any: Condition[] }
@@ -84,6 +85,8 @@ export type Story = Content & {
   replacedWhen?: Record<string, Condition>
   /** Person to when they are gone: mail bounces, the address is forgotten, and their old mails are from nobody. */
   gone: Record<string, Condition>
+  /** What somebody who was taken over does when they are asked for help: always, at once, and not well. */
+  impostor?: Favors
   rules: {
     right: number
     wrong: number
@@ -91,6 +94,8 @@ export type Story = Content & {
     startled: number
     /** How much a mail teaches MARLOW. */
     mail: number
+    /** How much more, if somebody else has taken over the address. */
+    taught?: number
     /** A night with a quality score below this brings a notice. */
     noticeBelow: number
     /** Unless this share of the day's pictures was right. */
@@ -188,6 +193,8 @@ export type Run = {
   verdicts: Verdict[]
   /** Only in games of the second version. */
   wishes?: Wish[]
+  /** Who was taken over by their fear, and on which morning. Saved, so that nobody changes in the middle of a day. How far the others are is worked out, see `fearAt` in moods.ts. */
+  taken?: Record<string, number>
   /** The wrong picture that nobody felt like correcting. */
   spared?: string
   /** Somebody has lost a notice for the player. */

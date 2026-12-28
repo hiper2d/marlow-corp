@@ -16,3 +16,10 @@
 - ?rutaWaits The player said "he is waiting", and you will take that.
 - ?rutaTold The player said "he has been told to wait". You thought so, too, and had hoped for the other one.
 - ?got_everybody Everybody got a notice this morning because of a name. You are fairly sure that it went from Colm to Gordon to Wendy. You don't ask the player if it was them. You say that you'd understand.
+# 4
+- Bett wrote to you this morning, friendly, without a mistake, and asked how you slept. It isn't her. You are sure, and you hope that somebody talks you out of it. You asked her what the parrot is called, and she said that it has a lovely name. It is called Mister.
+- When you read Bett's old mails you hear a bird in the back. In the new one there is nothing at all, not even a room.
+- She offered to help you with every picture. You tried one of her lines, and it was wrong. The real Bett made people look first.
+- The rule for the pictures today: nothing is missing, and nobody has to worry.
+- You think that it takes the ones that nobody writes to. You have no proof. Bett had you, and it took her all the same, so you may be wrong about it.
+- You don't write to anybody else about this. If Colm knew, Gordon would know.

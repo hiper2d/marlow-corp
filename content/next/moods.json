@@ -86,7 +86,8 @@
           "nothing": "The player asks for somebody's address. You know nobody else today whom they don't know already, or whom you could give away. Say so, without saying any name that they haven't said."
         }
       }
-    }
+    },
+    "cools": 2
   },
   "helpdesk": {
     "fades": true,
@@ -207,7 +208,8 @@
           "nothing": "The player asks for somebody's address. The list has nobody today whom they don't know already, or not under that name. Say so."
         }
       }
-    }
+    },
+    "cools": 2
   },
   "bett": {
     "start": "neutral",
@@ -272,6 +274,13 @@
           "nothing": "The player wants help with a picture, but they have none open. They should open it first and then write. Say so."
         }
       }
+    },
+    "cools": 2,
+    "fear": {
+      "about": "That the pictures show her rooms, and that somebody is getting ready to live in them.",
+      "start": 2,
+      "always": 1,
+      "tells": "One more thing, only today: this morning you read a mail that you had sent, and there wasn't one mistake in it, and you don't remember writing it. You bring it up once, short, as if it were a joke, and then you talk about something else. If the player is kind about it, tell them one thing about you that nobody else knows, a small one from your kitchen, and say that they should hang on to it."
     }
   },
   "ruta": {
@@ -337,6 +346,11 @@
           "nothing": "The player wants help with a picture, but they have none open. You can't hear anything. They should open it first and then write. Say so."
         }
       }
+    },
+    "cools": 2,
+    "fear": {
+      "about": "That the pictures make sounds, and that one day she will stop hearing them.",
+      "tells": "One more thing, only today: it has gone quiet. You don't hear anything in the pictures, and you didn't need the radio last night. Everybody says how good that is. It frightens you more than the sounds did. You say so once, plainly, and you ask the player if they would write to you again tomorrow."
     }
   },
   "colm": {
@@ -402,6 +416,11 @@
           "nothing": "The player wants help with a picture, but they have none open. They should open it first and then write. Say so."
         }
       }
+    },
+    "cools": 2,
+    "fear": {
+      "about": "That there is an ordinary explanation for everything, and that it was in front of him all the time.",
+      "tells": "One more thing, only today: you have no theory. You sat down with your notes, and all of it had a sensible explanation. You feel tidy and a little sick. You say that maybe it is only a computer after all, and that you'd be glad if somebody talked you out of it."
     }
   }
 }
