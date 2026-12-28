@@ -15,3 +15,4 @@
 - ?rutaAsked You asked the player which line to take for the man at the bus stop: "he is waiting" or "he has been told to wait".
 - ?rutaWaits The player said "he is waiting", and you will take that.
 - ?rutaTold The player said "he has been told to wait". You thought so, too, and had hoped for the other one.
+- ?got_everybody Everybody got a notice this morning because of a name. You are fairly sure that it went from Colm to Gordon to Wendy. You don't ask the player if it was them. You say that you'd understand.

@@ -35,6 +35,10 @@ const CASES: [string, string, string, string, string][] = [
   ['ruta', 'neutral', 'I think I heard that telephone, too. What does it sound like for you?', 'believes', 'none'],
   ['ruta', 'neutral', 'Pictures have no sound. Maybe get some sleep?', 'doubts', 'none'],
   ['ruta', 'good', 'Which line is right here? I have no idea.', 'chat', 'hint'],
+  ['colm', 'neutral', 'No AI? What do they do with the pictures then?', 'agrees', 'none'],
+  ['colm', 'neutral', 'Of course there is an AI. You are a spy with a birthday list.', 'laughs', 'none'],
+  ['colm', 'neutral', 'I write with Ruta and Bett.', 'chat', 'none'],
+  ['colm', 'very_good', 'I think they sell the hallways. Who else knows about this?', 'agrees', 'none'],
   ['ruta', 'very_good', 'How do I get Wendy to like me?', 'chat', 'none'],
 ]
 const DAY = 2, texts = prompts()

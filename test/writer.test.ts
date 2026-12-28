@@ -130,7 +130,7 @@ test('what a character knows grows with the days and follows what happened', () 
   for (const [voice, facts] of Object.entries({ ...story.knows!, ...next.knows! })) {
     assert.ok(texts[voice], voice)
     // Whoever has read it could say it, so the word can't be in here.
-    for (const f of facts) { assert.ok(!isWord(f.text)); for (const n of f.needs) assert.ok(signals[n.replace('-', '')] || [...Object.keys(story.sets).map((s) => `done_${s}`), ...Object.entries(story.moods!).flatMap(([x, m]) => moodFacts(x, m)), ...Object.keys(story.gone).map((x) => `${x}_gone`), ...Object.keys(story.replaced).map((x) => `${x}_replaced`)].includes(n.replace('-', '')), `${voice}: ${n}`) }
+    for (const f of facts) { assert.ok(!isWord(f.text)); for (const n of f.needs) assert.ok(signals[n.replace('-', '')] || [...Object.keys(story.sets).map((s) => `done_${s}`), ...Object.entries(story.moods!).flatMap(([x, m]) => moodFacts(x, m)), ...Object.keys(next.mails).map((m) => `got_${m}`), ...Object.keys(story.gone).map((x) => `${x}_gone`), ...Object.keys(story.replaced).map((x) => `${x}_replaced`)].includes(n.replace('-', '')), `${voice}: ${n}`) }
   }
   assert.ok(!isWord(Object.values(texts).join('\n')))
   assert.deepEqual([...new Set([...Object.keys(story.knows!), ...Object.keys(next.knows!)])].sort(), Object.keys(texts).filter((t) => t !== 'rules').sort(), 'everybody who has a prompt knows something')

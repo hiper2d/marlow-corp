@@ -200,7 +200,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     // The mail was for somebody else, who didn't get to answer it.
     const now = isNew && sent.day < story.replaced[person] ? [] : all.filter((a) => inMood(a) && !a.signals.some((s) => unsure.includes(s) || !run.signals.includes(s)))
     // For what the character knows: signals, finished sets, and what became of people. What this mail sets off hasn't happened yet for them.
-    const facts = [...felt, ...run.signals.filter((x) => !now.some((a) => a.signals.includes(x))), ...Object.keys(story.sets).filter((id) => finished(run, id)).map((id) => `done_${id}`), ...Object.keys(story.people).filter((x) => fate(run, x) !== 'here').map((x) => `${x}_${fate(run, x)}`)]
+    const facts = [...felt, ...run.mail.flatMap((m) => 'text' in m ? [`got_${m.text}`] : []), ...run.signals.filter((x) => !now.some((a) => a.signals.includes(x))), ...Object.keys(story.sets).filter((id) => finished(run, id)).map((id) => `done_${id}`), ...Object.keys(story.people).filter((x) => fate(run, x) !== 'here').map((x) => `${x}_${fate(run, x)}`)]
     const knows = (story.knows?.[story.as?.[voice] ?? voice] ?? []).filter((f) => f.from <= run.day && run.day <= f.to && f.needs.every((n) => n.startsWith('-') ? !facts.includes(n.slice(1)) : facts.includes(n))).map((f) => f.text)
     if (mood) for (const r of requestsOf(run, person)) knows.push(`${r.day === run.day ? 'Today' : `On day ${r.day}`} ${r.motive.line.replace('{asked}', r.text)} ${r.motive.answers[standing(run, r)?.answer ?? '']?.knows ?? r.motive.open[r.day === run.day ? 0 : 1]}`.trim())
     if (wish?.unsure) knows.push(wish.unsure)
@@ -247,11 +247,10 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   function judged(p: Progress, { key, turn }: { key: string; turn: number }, answer: string | null, wish: string | null = null): Ask | null {
     const w = waitingFor(p.run, key), sent = w && p.run.sent.find((s) => s.id === w.mail.re)!
     if (!w || !w.asked || w.turn !== turn) return null
-    const { run } = p, { from: person } = w.mail, mood = isReplaced(run, person) ? undefined : story.moods?.[person], r = requestFor(run, person, sent!)
+    const { run } = p, { from: person } = w.mail, mood = isReplaced(run, person) ? undefined : story.moods?.[person], r = requestFor(run, person, sent!), before = mood ? moodAt(run, person) : 0
     if (answer && r && Object.hasOwn(r.motive.answers, answer)) decide(p, person, r.id, answer, sent!.id)
     else if (answer && mood?.talk && Object.hasOwn(mood.talk.answers, answer) && !run.verdicts.some((v) => v.sent === sent!.id)) run.verdicts.push({ request: talkOf(person), answer, sent: sent!.id, day: sent!.day })
-    // After the verdict: whoever is rude and asks for something gets nothing.
-    if (wish && mood && !run.ending && !run.clockedOut) favors.decide(run, person, sent!, wish)
+    if (wish && mood && !run.ending && !run.clockedOut) favors.decide(run, person, sent!, wish, before)
     return brief(p, w)
   }
 

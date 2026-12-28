@@ -81,7 +81,7 @@ A save with `edition: 2` belongs to the second version and always goes on in it.
 |---|---|
 | `npm run dev:next` | As `dev`, with the second version switched on: http://localhost:5173/?next |
 | `npm run play:next` | Its first day in a real browser, with the fake writer |
-| `npm run test:live:next` | Real models and the real judge, 27 mails. Needs keys and costs money. `-- --dry` costs nothing |
+| `npm run test:live:next` | Real models and the real judge, 31 mails. Needs keys and costs money. `-- --dry` costs nothing |
 
 ## The map of the states
 

@@ -11,12 +11,12 @@ How the game works now is in `docs/`. This file is only about what comes next.
 - [ ] 0. A new one-page `IDEA.md` out of his file. The draft is in `content/drafts/idea2.md`, the short version went to him on 2026-12-28. Into `IDEA.md` after his yes.
 - [ ] 1. **Wendy and the Helpdesk guy, days 1 to 3.** Built 2026-12-28, switched off, see "The second version" in `docs/design.md`: the fade, days in what the model knows, every mail judged, favors, two pictures a day that need a hint. Left:
   - [ ] Somebody reads real answers and real verdicts (`npm run test:live:next`). Until then nobody knows if it feels like friendship.
-  - [ ] Is it too easy? One kind mail makes "good", and the same mail may already ask for a favor. Four people make four hints a day. Idea: a favor needs the mood from before this mail.
+  - [ ] Is it too easy? One kind mail makes "good", and the next one may ask for a favor (not the same one, since 2026-12-28). Four people make four hints a day, and only two pictures need one. Look at it with real answers.
   - [ ] How strongly a mail says it: so far only as an answer of its own ("only polite", no step). A second question if that isn't enough.
   - [ ] Wendy on days 1 to 3 still has her old scripted notes about not sharing names (`content/answers/wendy-1` to `3`). Read them against her new facts.
   - [ ] Strangers, once a real model answers them. The fake one can't be befriended.
   - [ ] The map of the states for the second version. Before it is opened to anybody.
-- [ ] 2. Colleagues. Built 2026-12-28 for Bett and Ruta: moods and hints, and Ruta is there on day 2. Left: Colm by day 2 and his leak, paranoia and replacement by it, people behind the sane remarks, the secret coworker.
+- [ ] 2. Colleagues. Built 2026-12-28 for Bett, Ruta and Colm: moods and hints, Ruta and Colm are there on day 2, a name for Colm becomes a notice for everybody. Left: paranoia and replacement by it, people behind the sane remarks, the secret coworker.
 - [ ] 3. The assistant as a channel: first the Helpdesk guy, later the machine.
 - [ ] 4. Human against machine with better messages, then the train.
 - [ ] 5. Days 4 to 9 with the new people, then the ending.

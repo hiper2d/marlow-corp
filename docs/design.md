@@ -83,7 +83,7 @@ A game is saved online after every action. The login is an employee number and a
 
 The rework from `design_v2.md`. Days 1 to 3 can be played, and only where it is switched on. Everything above is the first version, which stays online until the second one is better. What is different so far:
 
-- **Four people like the player more or less:** Wendy, Nev (the Helpdesk), Bett and Ruta. Same five states.
+- **Five people like the player more or less:** Wendy, Nev (the Helpdesk), Bett, Ruta and Colm. Same five states. Ruta and Colm turn up on day 2.
 - **Every mail to them is judged,** not only answers to a request. Kindness to the person counts as one step up, once a day. Unkindness is a step down every time. A greeting or a question about work changes nothing.
 - **Very good and very bad last until the next morning.** Then they are only good and bad.
 - **Favors.** A second question to the judge, asked at the same time: what does the mail ask for? The game decides whether it happens, and the model only tells the player.
@@ -94,8 +94,11 @@ The rework from `design_v2.md`. Days 1 to 3 can be played, and only where it is 
 | Nev | Talk that isn't about work, jokes about the company | Questions about requests, praise for the company | A hint for the picture that is open, an address |
 | Bett | Somebody who sees what is wrong in the pictures | Doubt, remarks about her spelling | A hint |
 | Ruta | Being believed | Being told that pictures have no sound | A hint |
+| Colm | Thinking along with his theories | Being laughed at, or called a spy | A hint |
 
 - Good: one favor a day from each. Very good: no limit, except for the score and the notices, once a day each. Below good: none.
+- What counts for a favor is the mood before the mail that asks for it. Flattering and asking in one mail isn't enough.
+- Whoever gives Colm a name causes a notice to everybody, on the next morning. It doesn't count.
 - At good, Wendy wants a reason first. Any reason will do.
 - On day 2 and on day 3, two pictures can't be solved by looking.
 - Mails don't teach the machine anything. Finish the sentence, Lights out and the telephone calls aren't in it.

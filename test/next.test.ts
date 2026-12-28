@@ -19,7 +19,7 @@ let n = 0
 const mail = (to: string, body: string) => ({ type: 'sendMail' as const, key: `next-${++n}-xxxxxx`, to, subject: 'Hello', body })
 const fresh = () => { const e = createEngine(next, () => 0.3, () => 0, HOLD), p = e.start(); return { e, p } }
 type Game = ReturnType<typeof fresh>
-const ADDRESS: Record<string, string> = { wendy: 'aldous.w', helpdesk: 'helpdesk', bett: 'kowal.b', ruta: 'sandell.r' }
+const ADDRESS: Record<string, string> = { wendy: 'aldous.w', helpdesk: 'helpdesk', bett: 'kowal.b', ruta: 'sandell.r', colm: 'fairley.c' }
 /** Writes to somebody. The judge says how it is meant, and what is asked for. */
 function write({ e, p }: Game, person: string, body: string, verdict: string | null, wish: string | null = 'none') {
   e.act(p, mail(ADDRESS[person], body))
@@ -140,13 +140,14 @@ test('Nev knows the line for the picture that is open: one a day for somebody he
   for (let i = 0; i < 4; i++) { const { outcome, told } = write(friend, 'helpdesk', 'This one?', 'work', 'hint'); assert.equal(outcome, 'given'); assert.ok(told.includes(lineNow(friend))); label(friend, true) }
 })
 
-test('Bett and Ruta help whoever believes them, once a day, and nobody else', () => {
-  for (const [person, yes, no] of [['bett', 'sees', 'doubts'], ['ruta', 'believes', 'doubts']]) {
+test('Bett, Ruta and Colm help whoever believes them, once a day, and nobody else', () => {
+  for (const [person, yes, no] of [['bett', 'sees', 'doubts'], ['ruta', 'believes', 'doubts'], ['colm', 'agrees', 'laughs']]) {
     const g = fresh(); nextDay(g); toWork(g)
     assert.equal(feels(g, person), 'neutral')
     const cold = write(g, person, 'Which line did you take here?', 'chat', 'hint')
     assert.equal(cold.outcome, 'cold'); assert.ok(!cold.told.includes(lineNow(g)))
-    const { outcome, told } = write(g, person, 'I believe you. Which line did you take here?', yes, 'hint')
+    assert.equal(write(g, person, 'I believe you. Which line did you take here?', yes, 'hint').outcome, 'cold', 'not in the same breath')
+    const { outcome, told } = write(g, person, 'Which line did you take here?', 'chat', 'hint')
     assert.equal(outcome, 'given', person); assert.ok(told.includes(lineNow(g)))
     label(g, true)
     assert.equal(write(g, person, 'And here?', 'chat', 'hint').outcome, 'spent')
@@ -154,6 +155,23 @@ test('Bett and Ruta help whoever believes them, once a day, and nobody else', ()
     assert.equal(feels(g, person), 'bad')
     assert.equal(write(g, person, 'And here?', 'chat', 'hint').outcome, 'cold')
   }
+})
+
+test('a name for Colm comes back to everybody as a notice that does not count', () => {
+  const got = (g: Game) => g.p.run.mail.filter((m) => 'text' in m && m.text === 'everybody').map((m) => m.day)
+  const tells = fresh(); nextDay(tells); const before = tells.p.run.notices
+  assert.match(write(tells, 'colm', 'I write with Ruta, mostly.', 'chat').told, /put that down/)
+  assert.deepEqual(got(tells), [])
+  tells.p.run.reported = false; nextDay(tells); const after = tells.p.run.notices
+  assert.deepEqual(got(tells), [3])
+  const same = fresh(); nextDay(same); nextDay(same)
+  assert.deepEqual([same.p.run.notices, before <= after], [after, true], 'as many notices as without the name')
+  assert.match(write(tells, 'bett', 'Morning.', 'chat').told, /who passes names on: Colm/)
+  const late = fresh(); nextDay(late); nextDay(late); write(late, 'colm', 'Bett is nice.', 'chat'); assert.deepEqual(got(late), [])
+  assert.ok(workDay(late.e, late.p, any(0))); assert.deepEqual(got(late), [3])
+  const silent = fresh(); nextDay(silent); write(silent, 'colm', 'Not telling.', 'chat'); nextDay(silent)
+  assert.deepEqual(got(silent), [])
+  assert.doesNotMatch(write(silent, 'bett', 'Morning.', 'chat').told, /who passes names on/)
 })
 
 test('Ruta can be found in the remarks on day 2', () => {

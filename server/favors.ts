@@ -49,12 +49,13 @@ export function createFavors(story: Story, { moodAt, rank }: ReturnType<typeof c
     return open?.type === 'picture' && set?.type === 'picture' ? tasks.pictures.answerTo(run, set, open.task) : null
   }
 
-  function decide(run: Run, person: string, sent: SavedSent, wish: string): void {
+  /** `before`: how they felt before this mail. Whoever flatters and asks in one breath has to ask again, and whoever is rude has lost it at once. */
+  function decide(run: Run, person: string, sent: SavedSent, wish: string, before: number): void {
     const favors = of(person), asked = favors?.wishes[wish]
     if (!favors || wishes(run, person).some((w) => w.sent === sent.id) || wish !== NONE && !asked) return
     const note = (outcome: Wish['outcome'], what?: string) => { run.wishes = [...run.wishes ?? [], { person, wish, sent: sent.id, day: run.day, outcome, ...(what && { what }) }] }
     if (!asked) return note('none')
-    const at = moodAt(run, person), today = wishes(run, person).filter((w) => w.day === run.day), given = today.filter((w) => w.outcome === 'given'), last = today.findLast((w) => w.outcome !== 'none')
+    const at = Math.min(before, moodAt(run, person)), today = wishes(run, person).filter((w) => w.day === run.day), given = today.filter((w) => w.outcome === 'given'), last = today.findLast((w) => w.outcome !== 'none')
     if (at < rank(person, favors.from)) return note('cold')
     const friend = at === story.moods![person].states.length - 1
     if (friend ? asked.once && given.some((w) => w.wish === wish) : given.length) return note('spent')
