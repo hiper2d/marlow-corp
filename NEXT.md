@@ -4,19 +4,19 @@ State (2026-12-27, early morning): **mode active.** Days 1 to 9 can be played, d
 
 **"People with a mood" is built the way Alex described it:** five states, a named motivation, one step for each judged mail. The third round of strangers has played it, see PLAN under "Now". What is left of it needs real models.
 
-**First:** `chat/new/` and `handoffs/in/`. Has Simona run `npm run test:live`? It asks each judge nineteen questions, then shows 42 mails per model, ten of them the same two mails to Wendy and the Helpdesk in each of their five states. If the judge gets some wrong, change `means` and `judge` in `content/moods.json`, not the code. If one can't hear the difference between two states, change their `tells`.
+**Alex has played all nine days and wants a rework (2026-12-27). Don't build it yet:** he is writing a feedback file and says when it is ready. What he said, and what to do until then, is at the top of PLAN. `docs/design_v2.md` is his unfinished draft, and it is already staged in git: commit with paths (`git commit -- PLAN.md ...`), or it goes public with your commit.
 
-**Then: "Replies only from the AI",** high (Alex), step 2 in PLAN: short notes in place of finished text, person by person, Wendy and the Helpdesk first. The scripted answers stay in the game until somebody has read real ones.
+**First:** `chat/new/` and `handoffs/in/`. If the file is ready, read it, ask, and write a new `IDEA.md` for his yes before any code. If not, take the list "Until the file is here" in PLAN.
 
-After that the assistant improvises (Alex's idea, notes in PLAN), then an improvement round over days 1 to 9, with strangers who play from the start.
+"Replies only from the AI" and the improvising assistant are paused. If Simona has run `npm run test:live`, read the judge's answers anyway: the rework leans on the judge even more.
 
 **Test players:** a folder for the saves has to be made with `mkdir -p "$TMPDIR/x"`. `mktemp -d` fails in the sandbox, and then nobody can be hired: two players sat in front of a broken login for five minutes. Check with one `POST /api/hire` before sending anybody. Start: `FAKE_JUDGE=refused,asked PORT=8987 DATA_DIR=... node test/ai-server.ts`, and one `vite client` for each player with its own `CLIENT_PORT`.
 
-**Alex, 2026-12-26 evening:** he has played days 1 to 3 only and goes on with real models. Don't tell him anything about days 4 to 9 outside spoiler bars. He wants the story longer than ten days, with many branches, but gives feedback first: no new story, and no day 10. Wendy and the Helpdesk are his own wish and the exception. He passes my logger spec to Simona.
+**Spoilers:** he knows days 1 to 9 now. Bars stay for the other readers of the channel, and day 10 is still a secret to him.
 
 **The map:** `npm run docs` writes `docs/states.html`. Run it after every change in the story, in a mail, a set or a training, or the check fails. A new state needs `title` and `about` in `server/story.ts`, a new signal a line in `tools/meanings.ts`. `tools/walk.ts` plays 39 whole games in 7 seconds and is good for more than the map: `walk(plan, seed, hold)`.
 
-`node tools/peek.ts 3 shots/x.png` makes a picture of the map for somebody who has played up to day 3. Useful when he gets further. With `people` at the end it draws what Wendy and the Helpdesk feel and what moves it.
+`node tools/peek.ts 3 shots/x.png` makes a picture of the map for somebody who has played up to day 3. With `people` at the end it draws what Wendy and the Helpdesk feel and what moves it.
 
 **Running it:** `npm run check` (10 seconds). `node test/play.mjs --part=1` to `6`, all at once, with `--ai` for the fake writer or `--built` after `npm run build`. `node test/late.mjs`: no model answers. In the sandbox nothing notices file changes, so a running server is always stale.
 

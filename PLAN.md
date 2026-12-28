@@ -2,6 +2,26 @@
 
 How the game works now is in `docs/`. This file is only about what comes next.
 
+## First: Alex has played everything and wants a rework (2026-12-27)
+
+**Don't build the rework yet.** He is writing a detailed feedback file and says when it is ready. `docs/design_v2.md` is his, in work and not committed: don't edit it, don't commit it, don't act on it before he says so. His three messages of 2026-12-27 are in `chat/log.md`, my answers and ideas in `chat/sent/`.
+
+What he said about days 1 to 9:
+
+- [ ] Everybody went mad, and it got boring and lonely. He wants normal colleagues to team up with. Wendy and the Helpdesk stay normal to the end, one can befriend them, and they help against the machine.
+- [ ] Being close to Wendy or talking to the Helpdesk changed nothing. The Helpdesk should like talk that isn't about work, and hate talk about requests.
+- [ ] The assistant is boring. Wendy or the Helpdesk could help through it, or the machine speaks through it and threatens.
+- [ ] Finish the sentence has no point: "your mom" always wins on levels 1 and 2. A decision model could check sense and sameness. Who is speaking didn't work. Finding the human message was interesting at first.
+- [ ] Real images instead of the drawings. Asked him if he means generated photos. No money without his yes.
+- [ ] Very bad and very good fade by one step the next morning. A weak push changes nothing.
+- [ ] Moods for everybody, each with their own motivation. Bett gets calmer and types cleaner when she likes the player.
+- [ ] People can wait for a mail, are displeased the next day, and may write first. Asked him for a yes to model-written first mails. The history needs days: `brief` in `engine.ts` gives the model the last mails without dates.
+- [ ] Gordon doesn't answer. Measured: on days 1 and 2 he answers five small-talk mails, then nothing that day, and the portal says only "Opened". Whether he saw this or something else is open, I asked. His idea: rare answers, one mail the next day.
+- [ ] "Show me an empty room" costs nothing. My proposal: one free per floor, then a point each.
+- Liked: how Bett changed, Colm asking for names, Ruta as the one who shows it, Gordon's disappearing, the Helpdesk that avoids talking about requests, the anonymous mail (but it leads nowhere).
+
+**Until the file is here,** in this order: 1. a list of the pictures the game needs, with what has to change between versions (for the price), 2. a design on paper for "waiting for a mail", the fading and the strength of a push, 3. tech debt that helps the rework: the tasks out of `engine.ts`, one file each. "Replies only from the AI" stops at what is built: the notes per person would be written for people who are about to change.
+
 ## The features
 
 "high (Alex)" is his priority and stays. "Feedback" means that he has reacted to the feature itself.
@@ -10,9 +30,9 @@ How the game works now is in `docs/`. This file is only about what comes next.
 |---|---|---|---|---|
 | Docs and the map of the states | See what the game does, and notice when something can't be reached | technical | high (Alex) | **done** 2026-12-26, asked for it again 2026-12-26, got a picture of days 1 to 3 (`tools/peek.ts`). No feedback yet |
 | People with a mood: Wendy and the Helpdesk | Alex, 2026-12-27: a model judges what the player wrote, and people like the player more or less. Days 1 to 3 | story | high | **done** 2026-12-27 except for reading real answers. Three rounds of strangers. No feedback on the built version yet |
-| Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | **comes next.** More than half done. Step 1 needs somebody to read real answers |
+| Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | paused for the rework. More than half done. Step 1 needs somebody to read real answers |
 | The assistant improvises | Alex's idea, 2026-12-26: scripted where it matters, a model for the rest. Notes below | technical | high | waiting, comes after the moods and the replies |
-| A longer story with real branches | Alex, 2026-12-26: longer than ten days, many branches. Today every player walks the same nine days | story | high | waiting until he has played on and said what he thinks. Not a line before that |
+| A longer story with real branches | Alex, 2026-12-26: longer than ten days, many branches. Today every player walks the same nine days | story | high | waiting for his feedback file. Not a line before that |
 | Day 10 and the endings | The story has no end. Everything has been promised for this day | story | high | waiting: depends on the longer story. It may not be the last day anymore |
 | Numbers about players | Where people stop. Without them every change is a guess | technical | high | waiting. Asked Alex how he wants to read them |
 | Accounts | Keep a game, open it on another device. Limits per player and payment need it | technical | medium | waiting. Asked Alex which sign-in |
@@ -20,15 +40,15 @@ How the game works now is in `docs/`. This file is only about what comes next.
 | Pages outside the game | A public site, an aptitude test for guests, a Policies page that Alex has read | technical | medium | waiting. Policies is a draft |
 | Payment | Days 1 to 4 are free, the rest is not | technical | low | waiting for accounts and day 10. Asked Alex about the price |
 | Languages | Players who don't read English | technical | low | waiting. Much smaller once no reply is scripted. Asked Alex which one |
-| Moods for everybody else, and on days 4 to 9 | The same for Gordon, Bett, Ruta, Colm and the others | story | medium | waiting until Alex has tried Wendy and the Helpdesk and has played on |
+| Moods for everybody else, and on days 4 to 9 | The same for Gordon, Bett, Ruta, Colm and the others | story | medium | waiting for his feedback file. He asked for it 2026-12-27, ideas sent |
 | Clues without pictures and sounds | Try the game with a screen reader and a keyboard, on every task | technical | low | waiting, my idea |
 | Later trainings | A course that comes back, repairs the score and gets weirder | story | low | waiting |
 | Days 1 to 3 | | story | | done. **Feedback** 2026-12-25: fired too fast, rules unclear. Fixed |
 | Night porter, levels 2 to 4 | His idea | story | | done, no feedback |
 | The assistant | His idea | story | | done. **Feedback** 2026-12-26: has to speak up when it matters. Fixed |
-| Day 4 / day 5 / day 6 / day 7 / day 8 / day 9 | | story | | done, **no feedback on any of the six** |
+| Day 4 / day 5 / day 6 / day 7 / day 8 / day 9 | | story | | done. **Feedback** 2026-12-27 on all of them: see the top of this file |
 
-**Alex has played days 1 to 3 only** (2026-12-26). He goes on with real models and then gives feedback. Seven story features without feedback: no new story feature until that changes. Technical ones and improvement go on.
+**Alex has played all nine days** (2026-12-27). What exists has feedback now, and the rework comes before any new story.
 
 ## Now: people with a mood
 
@@ -47,7 +67,7 @@ Alex asked for it on 2026-12-27, about days he has played, so the rule "no new s
 1. Read what the real judge says, and the real Wendy and Helpdesk in each of their five states (`npm run test:live`, Simona). The two judges may need different limits for "sure".
 2. Alex's reaction.
 
-**What comes next** (decided 2026-12-27): "Replies only from the AI", because it is high (Alex) and waits. Seven story features have no feedback from him, so no new story. If no real answers are here by then, begin with step 2 for Wendy and the Helpdesk and keep the scripted texts beside the notes.
+**What was to come next** (decided before his feedback, now paused): "Replies only from the AI", because it is high (Alex) and waits. Seven story features have no feedback from him, so no new story. If no real answers are here by then, begin with step 2 for Wendy and the Helpdesk and keep the scripted texts beside the notes.
 
 **For later, when Alex has played on:** on day 9 Wendy loses the third notice. That should depend on her mood. The Helpdesk knows where the AI server is and how to get to the console: if it likes the player, it just says so. If not, there is a form. The other ways to the console stay.
 
@@ -70,7 +90,7 @@ Three strangers. The fake judge was too simple, so moods went wrong for some of 
   - For later: on day 3 the plain line is often the shortest, so nobody has to look at the picture. Whoever ends sentences with nonsense wins every time. Bett says "three!! you saw it" to a player who said something else about the house.
 - Dull: the third floor of Lights out, and the training. The first round has two floors since 2026-12-27. The training is for the improvement round.
 
-## Next: replies only from the AI
+## Paused: replies only from the AI
 
 **Decided 2026-12-26:** it is "high (Alex)" and he said that it comes right after the map. Then the assistant, which uses the same parts, and then an improvement round over days 1 to 9, because nobody has played them from start to end.
 
