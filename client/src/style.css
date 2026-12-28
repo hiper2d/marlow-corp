@@ -137,7 +137,7 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .left { align-self: center; }
 .pair { max-width: 900px; }
 .train { max-width: 700px; }
-.train .signals { display: block; width: 100%; height: auto; margin: 10px 0; background: #c8d0c0; }
+.train .signals { display: block; width: 100%; height: auto; margin: 10px 0; padding: 2px; background: #000; }
 .train .boxes { margin-bottom: 12px; }
 .lost { max-width: 720px; }
 .lost h3 { margin: 18px 0 6px; font-size: 16px; }

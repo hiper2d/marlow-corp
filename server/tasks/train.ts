@@ -20,7 +20,7 @@ export function train({ story, holds }: Tools, { moodAt }: ReturnType<typeof cre
     isDone: (run, _, t) => isDone(run, t),
     show: (run, set, t) => ({
       type: 'train', id: t.id, intro: set.intro,
-      tracks: Object.entries(t.tracks).map(([id, text]) => { const who = onTrack(run, set, t, id); return { id, text: who ? text.replace(SIGN, () => set.signs[who]) : text } }),
+      tracks: Object.entries(t.tracks).map(([id, text]) => { const who = onTrack(run, set, t, id); return { id, text: who ? text.replace(SIGN, () => set.signs[who]) : text, on: who ?? t.on?.[id] } }),
       lamps: set.tasks.filter((x) => x.out && !isDone(run, x)).length,
     }),
     act(run, a, find) {

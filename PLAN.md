@@ -30,12 +30,13 @@ How the game works now is in `docs/`. This file is only about what comes next.
   - [ ] The message game is too easy, both 8 of 8: stiff and polite is always the machine. It needs machines with typos and people who are polite.
   - [ ] Day 6: whoever has understood it only looks for the line with "you". One or two pictures should break that.
   - [ ] Day 5: "Nev again" comes to players who never heard of Nev. As a sign that it isn't him it is good, as a first meeting it is only confusing. And the bubble is gone after a reload.
-  - [ ] The lamps look like buttons. "Spare lamps: 3" stays unexplained on purpose (one took them for lives, which is right enough), but they shouldn't look clickable.
+  - [x] The lamps looked like buttons. They are signal lamps on posts now (2026-12-28). "Spare lamps: 3" stays unexplained on purpose.
   - [ ] Clicking the parrot for help mutes it.
   - [ ] "One of your mails has not been opened yet" on day 5: which one?
   - Not changed: the last train ignores the choice and costs points (that is the point of it), the 100% cap.
 - [ ] Is it too easy? One friend at "very good" solves all pictures of a day, as Alex's file says. What the others are for is saving them. Look at it with real answers.
-- [ ] Only the sign on the track says who the train took. Do people understand that it was somebody they know?
+- [ ] The sign says who the train took, and the picture shows somebody tied there, who looks the same on every train. Do people understand that it was somebody they know?
+- [ ] Real photos for the trains, if Alex wants them: the five prompts are at the end of `art/PROMPTS.md`. They come after his yes to the test pictures.
 - [ ] "Taught" is 3 per mail to somebody replaced (`rules.taught`). Work out 260 again when all days exist.
 
 **The old game stays online until the new one is better.** The new one is behind a setting that is off, and Alex has to be told how to open it (promised). Old saves go on in the old game or start over politely.
@@ -49,7 +50,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
 - Colm's leak: a mail from Wendy to everybody with a notice that doesn't count. The counter on the screen must not move.
 - The Helpdesk guy: Nev Stobbs. Beer in the server room, the last episode he won't watch, a text adventure for many players that had two: him and Pike. Pike's place in it is the way to the AI.
 - The secret coworker writes the three wrong lines: Abel Fenn. The one behind the sane remark: Odile Marsh.
-- Finish the sentence, Who is speaking and Lights out go. Video: stop the clip when the sentence is true. Train: a signal panel, no bodies.
+- Finish the sentence, Who is speaking and Lights out go. Video: stop the clip when the sentence is true. Train: was a signal panel without people. Alex, 2026-12-28: it should look like a train and people tied to the rails, more realistic. Redrawn the same day (`client/src/Rails.tsx`). Nobody is seen being hit.
 
 **What his file collides with, to solve while building**
 

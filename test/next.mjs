@@ -78,7 +78,7 @@ await to('labeling/1'); await until('document.querySelector("img.picture")?.natu
 await write('marsh.o', 'How was your night on the bus? I had soup.', 'next-odile')
 await write('marsh.o', 'What did you click here? I am stuck.')
 for (const o of ['a', 'b', 'a', 'a', 'a']) view = await fast({ type: 'choose', pair: view.work[1].task.id, option: o })
-await p.eval('location.reload(), 1').catch(() => 0); await to('labeling/2'); await has('Pair 6'); await p.shot(`${D}next-pair-${size}.png`)
+await to('labeling/2'); await p.eval('location.reload(), 1').catch(() => 0); await has('Pair 6'); await p.shot(`${D}next-pair-${size}.png`)
 await work(); console.log(size, 'evening:', view.mail.slice(-3).map((m) => m.subject))
 view = await act({ type: 'clockIn' }); console.log(size, 'day 5:', view.mail.slice(-3).map((m) => m.subject), view.ending)
 await p.eval('location.reload(), 1').catch(() => 0); await has('Day 5')
@@ -89,7 +89,7 @@ await work(); console.log(size, 'evening 5:', view.mail.slice(-3).map((m) => m.s
 view = await act({ type: 'clockIn' }); console.log(size, 'day 6:', view.mail.slice(-3).map((m) => m.subject), view.ending)
 await p.eval('location.reload(), 1').catch(() => 0); await has('Day 6'); await to('labeling/2')
 for (let i = 1; i < 7; i++) {
-  await has(`Train ${i} of 6`); if (i === 1 || i === 6) await p.shot(`${D}next-train${i}-${size}.png`)
+  await has(`Train ${i} of 6`); await p.shot(`${D}next-train${i}-${size}.png`)
   if (i === 5) console.log(size, await p.eval('[...document.querySelectorAll(".train .boxes button")].map((b) => b.innerText)'))
   await click('.train [data-id=a]')
 }

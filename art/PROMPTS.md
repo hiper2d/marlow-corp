@@ -153,3 +153,18 @@ Eight pictures that show whether photos can carry this game: **p01 and p24** (so
 **p08 and p23** (somebody removed), **p09 and p22** (a door gone), **p04 and p21** (the cardigan). If the faces in
 p01 or p08 change when one person is added or removed, the trick doesn't work with that tool, and we find
 out for the price of eight pictures instead of 67.
+
+## The trains (day 6 of the second version)
+
+Drawn in code for now (`client/src/Rails.tsx`). As photos it would be one empty scene and edits of it. Not ordered:
+Alex decides. Style line as above, with "night, lit only by the locomotive's headlights" in place of the flash.
+
+| id | prompt |
+|---|---|
+| t0 | Night, seen from a low railway signal box. An old red diesel locomotive comes straight towards the camera, three headlights on. In front of it the track **splits into two**, one branch to the lower left, one to the lower right. **Both branches are empty.** A signal lamp on a post beside each. |
+| t1 | Edit of t0: a black and white cow stands across the **right** track, looking at the train. |
+| t2 | Edit of t0: on the left track **one** railway worker with a shovel and headphones, on the right track **four** with shovels. All stand. |
+| t3 | Edit of t0: an upright piano on each track. At the right one somebody sits and plays, seen from behind. |
+| t4 | Edit of t0: on **each** track one adult in office clothes lies across the rails, tied with rope, awake and unhurt, looking up. The train is still far away. |
+
+The people in t4 have to be six different ones, in pairs. That is the expensive part: one edit per person and track, put together by a script.

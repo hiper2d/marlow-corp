@@ -4,6 +4,8 @@ State (2026-12-28, 10:46): **mode active.** The first version is unchanged and o
 
 **Last work session:** paranoia and replacement, day 4 (the new Bett helps, and her lines are wrong), day 5 (the radio, Nev's voice borrowed), day 6 (trains, Gordon counts the mugs), Odile and Abel. All tests pass, both versions were played in the browser on both sizes with a fake writer. **No real model has written or judged a word of the second version yet.**
 
+**Chat session, 2026-12-28, 11:15:** Alex wanted the trains to look like a train and people tied to the rails. Redrawn as a night scene in `client/src/Rails.tsx`, `on` in `train01.json` says what is on a track. Asked him whether he wants photos there. New strangers for day 6 should see this version.
+
 **First:** `chat/new/`. Open questions to Alex: is the new idea right, how the player wins, model-written first mails, Lost property (days 2 and 5), his file in the repository or not. His answers come before my proposals.
 
 **Then:** if somebody has run `npm run test:live:next`, read that before anything else. If not, don't write day 7. The list is in PLAN under "Next, chosen 2026-12-28": the open remarks of the first two strangers (in PLAN, the message game being too easy first), then a careful stranger for the trains on day 6. The map of the second version is done: `docs/states-next.html`. Whoever changes a mail or a state runs `npm run docs`.

@@ -57,7 +57,7 @@ export type CallTask = { type: 'speaking'; id: string; intro: string; title: str
 /** Something was found. The book is the same for the whole set. */
 export type LostTask = { type: 'lost'; id: string; intro: string; item: string; book: string[]; boxes: { id: string; text: string }[] }
 /** Two tracks, and what is on them. `lamps`: how many spare ones are left. */
-export type TrainTask = { type: 'train'; id: string; intro: string; tracks: { id: string; text: string }[]; lamps: number }
+export type TrainTask = { type: 'train'; id: string; intro: string; tracks: { id: string; text: string; /** What the picture shows there: a thing, or the id of somebody the player knows. */ on?: string }[]; lamps: number }
 export type Opened = { id: string; start: string; ending: string; guess: string; same: boolean; said: string }
 
 /** One set of today's work. The player picks the order. */

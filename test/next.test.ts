@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 // The second version of the game (server/next.ts): people one can befriend, and what they do for a friend. No real model is asked.
 import assert from 'node:assert/strict'
 import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises'
@@ -356,6 +357,7 @@ test('the trains: harmless at first, then people the player knows, and the last 
   go('a'); assert.equal(g.p.run.quality, before + 2); assert.match(now().report!, /still empty/); go('b'); go('a'); go('a')
   assert.equal(task().lamps, 2); assert.equal(g.p.run.routed, undefined)
   const signs = task().tracks.map((t) => t.text)
+  assert.deepEqual(task().tracks.map((t) => t.on).sort(), ['odile', 'ruta'])
   assert.deepEqual(signs.map((s) => s.split('.')[0]).sort(), ['Odile Marsh', 'Ruta Sandell'], 'the two who were written to, not a new Bett')
   write(g, 'colm', 'It is the hallways!', 'agrees'); assert.deepEqual(task().tracks.map((t) => t.text), signs, 'a sign does not change under the hand')
   const second = signs[1].split('.')[0]; go('b'); assert.match(now().report!, new RegExp(`${second} has been informed`))
@@ -368,6 +370,13 @@ test('the trains: harmless at first, then people the player knows, and the last 
   const alone = fresh(); toDay(alone, 6); alone.p.run.choices = { ...alone.p.run.choices, k01: 'a', k02: 'a', k03: 'a', k04: 'a' }
   assert.deepEqual((alone.e.view('1', alone.p).work[1].task as { tracks: { text: string }[] }).tracks.map((t) => t.text.split('.')[0]), ['Nev Stobbs', 'Wendy Aldous'])
   assert.ok(!alone.e.view('1', alone.p).mail.some((m) => /routed|taken/.test(JSON.stringify(m))))
+})
+
+test('everything that can lie on a track has a picture', () => {
+  const set = next.sets.train01, drawn = readFileSync(new URL('../client/src/Rails.tsx', import.meta.url), 'utf8')
+  if (set.type !== 'train') throw new Error('no trains')
+  for (const what of [...Object.keys(set.signs), ...set.tasks.flatMap((t) => Object.values(t.on ?? {}))]) assert.match(drawn, new RegExp(`\\b${what}: [{<]`), what)
+  for (const t of set.tasks) for (const [track, text] of Object.entries(t.tracks)) assert.ok(t.on?.[track] || /who:|^(Nothing|Nobody)\.$/.test(text), `${t.id} ${track} shows nothing`)
 })
 
 test('a train only frightens somebody who is alone that night', () => {

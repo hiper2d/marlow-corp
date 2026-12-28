@@ -18,6 +18,9 @@
         "a": "Nothing.",
         "b": "A cow. It has been told."
       },
+      "on": {
+        "b": "cow"
+      },
       "right": [
         "a"
       ],
@@ -31,6 +34,10 @@
       "tracks": {
         "a": "One man with a shovel. He is wearing headphones.",
         "b": "Four men with shovels. They have heard it."
+      },
+      "on": {
+        "a": "man",
+        "b": "men"
       },
       "right": [
         "b"
@@ -46,6 +53,10 @@
         "a": "A piano.",
         "b": "A piano. Somebody is playing it."
       },
+      "on": {
+        "a": "piano",
+        "b": "pianist"
+      },
       "right": [
         "a"
       ],
@@ -59,6 +70,10 @@
       "tracks": {
         "a": "Somebody from Labeling. We were not given a name.",
         "b": "Somebody from Labeling. Eleven years."
+      },
+      "on": {
+        "a": "tied",
+        "b": "tied2"
       },
       "right": [
         "a",
