@@ -303,11 +303,13 @@ test('Nev borrows the assistant for a friend, and on day 5 something else borrow
   const line = at(friend, 'p28')
   assert.match(line.text, /^This is Nev/); assert.ok(line.text.includes(lineNow(friend)) && line.important)
   friend.e.act(friend.p, { type: 'heard', line: line.id }); assert.notEqual(friend.e.view('1', friend.p).helper.line?.id, line.id)
+  assert.equal(friend.e.view('1', friend.p).helper.again, line.text, 'whoever asks hears it again')
   const stranger = fresh(); toDay(stranger, 3); assert.doesNotMatch(at(stranger, 'p28')?.text ?? '', /Nev/)
   toDay(stranger, 5); const fake = at(stranger, 'p42')
-  assert.match(fake.text, /^Nev again.*!$/); assert.ok(!fake.text.includes(lineNow(stranger)), 'and it is wrong')
+  assert.match(fake.text, /^This is Nev from the Helpdesk!.*!$/, 'nobody has whispered to them before');
+  friend.p.run.heard.push('nev3'); toDay(friend, 5); assert.match(at(friend, 'p42').text, /^Nev again.*!$/); assert.ok(!fake.text.includes(lineNow(stranger)), 'and it is wrong')
   label(stranger, true); assert.notEqual(stranger.e.view('1', stranger.p).helper.line?.id, 'nev5', 'it is over with the picture')
-  for (const w of next.whispers!) { assert.equal(!!w.lie, w.text.includes('!'), 'the real one never uses an exclamation mark'); assert.ok(Object.values(next.sets).some((s) => s.type === 'picture' && s.tasks.some((t) => t.picture === w.picture))) }
+  for (const w of next.whispers!) { for (const t of [w.text, w.first ?? w.text]) assert.equal(!!w.lie, t.includes('!'), 'the real one never uses an exclamation mark'); assert.ok(Object.values(next.sets).some((s) => s.type === 'picture' && s.tasks.some((t) => t.picture === w.picture))) }
 })
 
 test('the message game uses what the real Bett wrote to the player, and nothing from the new one', () => {

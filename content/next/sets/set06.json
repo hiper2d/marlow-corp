@@ -10,13 +10,13 @@
       "descriptions": {
         "a": "An empty elevator.",
         "b": "An elevator. It came for you.",
-        "c": "An elevator that stops on every floor.",
+        "c": "An elevator. You are standing in it.",
         "d": "An elevator. Somebody has just got out."
       },
       "right": [
         "b"
       ],
-      "note": "The rule of the day: the line with the player in it. Nobody says so.",
+      "note": "The rule of the day: the line with the player in it. Nobody says so. Two lines have one, and the picture says that the elevator is empty.",
       "lie": "a"
     },
     {
@@ -55,13 +55,13 @@
       "descriptions": {
         "a": "What is left of a snowman.",
         "b": "Somebody dropped a scarf in the rain.",
-        "c": "The first warm day of the year.",
+        "c": "You are building a snowman.",
         "d": "A snowman. It was fine until you looked."
       },
       "right": [
         "d"
       ],
-      "note": "The snowman from day 2.",
+      "note": "The snowman from day 2. It has melted, so nobody is building it.",
       "lie": "a"
     },
     {
@@ -70,12 +70,12 @@
         "a": "The television is on for nobody.",
         "b": "An empty armchair. It's your turn.",
         "c": "He went to bed and forgot the television.",
-        "d": "An armchair in front of a television."
+        "d": "You are asleep in front of the television."
       },
       "right": [
         "b"
       ],
-      "note": "The man from day 1.",
+      "note": "The man from day 1. The chair is empty.",
       "lie": "c"
     },
     {
@@ -113,14 +113,14 @@
       "picture": "p51",
       "descriptions": {
         "a": "A desk with one drawer open.",
-        "b": "The drawer sticks. Somebody lifted it.",
+        "b": "You closed the drawer in time.",
         "c": "Martin's desk.",
         "d": "You left the drawer open."
       },
       "right": [
         "d"
       ],
-      "note": "Martin told whoever wrote to him not to open it.",
+      "note": "Martin told whoever wrote to him not to open it. The drawer is open.",
       "lie": "a"
     }
   ]

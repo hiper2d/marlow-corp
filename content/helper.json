@@ -1,5 +1,6 @@
 {
   "shapedBy": "p07",
+  "idle": "I'm here! I don't have anything to say. I just like it when you click.",
   "lines": [
     { "id": "hello", "day": 1, "when": "start", "text": "Hi! I'm your assistant! I don't look like anything yet, but I'm very glad that you're here. Shall we read the mail?" },
     { "id": "training", "day": 1, "when": "training", "text": "There's a training waiting for you! It's in the menu, under Training. You're going to be so good at it!" },

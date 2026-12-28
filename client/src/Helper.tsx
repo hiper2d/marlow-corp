@@ -9,24 +9,27 @@ export function Helper({ helper, day, act }: { helper: View['helper']; day: numb
   const [quietOn, setQuietOn] = useState(localStorage.getItem(AWAY)), [busy, setBusy] = useState(false)
   const keep = (value: string) => { localStorage.setItem(AWAY, value); setQuietOn(value) }
   const quiet = quietOn === String(day), line = quiet && !helper.line?.important ? null : helper.line, away = quiet && !line
-  // Whoever only touches it doesn't know yet what that does.
+  // Whoever clicks on it wants help, so it says its last line once more. Only a button silences it.
+  const [asked, setAsked] = useState<string | null>(null), again = !line && !away && asked === helper.again
+  // Whoever has silenced it should know how to get it back.
   const [told, setTold] = useState(false)
   useEffect(() => { if (told) { const t = setTimeout(() => setTold(false), 5000); return () => clearTimeout(t) } }, [told])
   const heard = () => { if (line) { setBusy(true); act({ type: 'heard', line: line.id }).finally(() => setBusy(false)) } }
   // An important line would stay where it is, so it has to be over as well.
-  const hush = () => { keep(String(day)); if (line?.important) heard() }
+  const hush = () => { keep(String(day)); setAsked(null); setTold(true); if (line?.important) heard() }
+  const poke = () => { if (line) return heard(); if (quiet) { keep('here'); setTold(false) } setAsked(again ? null : helper.again) }
   return (
     <div className={`helper ${away ? 'away' : ''}`}>
       <div role="status">
-        {line && (
-          <div className="bubble">
-            <p>{line.text}</p>
-            <div className="row"><button disabled={busy} onClick={heard}>OK</button><button disabled={busy} onClick={hush}>Be quiet</button></div>
+        {(line || again) && (
+          <div className={`bubble ${again ? 'again' : ''}`}>
+            <p>{line?.text ?? helper.again}</p>
+            <div className="row"><button disabled={busy} onClick={line ? heard : () => setAsked(null)}>OK</button><button disabled={busy} onClick={hush}>Be quiet</button></div>
           </div>
         )}
         {told && away && <p className="told">Quiet until tomorrow. Click again to undo.</p>}
       </div>
-      <button className="face" aria-label={away ? 'Assistant: come back' : 'Assistant'} onClick={() => line ? heard() : quiet ? keep('here') : (hush(), setTold(true))}><Shape shape={helper.shape} /></button>
+      <button className="face" aria-label={away ? 'Assistant: come back' : 'Assistant'} onClick={poke}><Shape shape={helper.shape} /></button>
     </div>
   )
 }

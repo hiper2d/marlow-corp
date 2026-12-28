@@ -214,7 +214,7 @@ function Portal({ view, error, act }: PageProps) {
           : current === 'clock-out' ? <ClockOut view={view} act={act} news={news} />
           : page === 'write' ? <Write key={id} view={view} act={act} to={id} answer={view.mail.find((m) => m.id === id)} />
             : sent ? <SentPage mail={sent} /> : page === 'sent' ? <Sent mail={view.sent} />
-              : open ? <MailPage key={open.id} mail={open} act={act} /> : <Inbox mail={view.mail} late={view.late} />}
+              : open ? <MailPage key={open.id} mail={open} act={act} /> : <Inbox mail={view.mail} late={view.late ? view.sent.filter((s) => s.state === 'Not opened yet').map((s) => s.to) : []} />}
       </main>
       <Helper helper={view.helper} day={view.day} act={act} />
       <footer className="panel">
@@ -227,12 +227,12 @@ function Portal({ view, error, act }: PageProps) {
   )
 }
 
-function Inbox({ mail, late }: { mail: Mail[]; late: number }) {
+function Inbox({ mail, late }: { mail: Mail[]; late: string[] }) {
   return (
     <>
       <h2>Inbox</h2>
       <p className="row"><a className="button" href="#write">Write a mail</a><a className="button" href="#sent">Sent mail</a></p>
-      {late > 0 && <p role="status">The mail is slow today. {late === 1 ? 'One of your mails has' : `${late} of your mails have`} not been opened yet. You don't need to send {late === 1 ? 'it' : 'them'} again.</p>}
+      {late.length > 0 && <p role="status">The mail is slow today. Not opened yet: {late.length === 1 ? 'your mail' : 'your mails'} to {[...new Set(late)].join(', ')}. You don't need to send {late.length === 1 ? 'it' : 'them'} again.</p>}
       <ul className="well list">
         {[...mail].reverse().map((m, i, all) => (
           <li key={m.id}>

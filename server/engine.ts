@@ -529,19 +529,23 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     }
   }
   /** Somebody uses the assistant to say which line to take. */
-  function whisper(run: Run) {
+  function whisper(run: Run, heard = false) {
     for (const t of run.training ? [] : currentTasks(run)) {
-      const w = t.type === 'picture' && story.whispers?.find((x) => x.picture === t.task.picture && !run.heard.includes(x.id) && (!x.person || !isReplaced(run, x.person) && feelsLike(run, x.person, x.from!))), set = setOf(run, t.set)
-      if (w && t.type === 'picture' && set.type === 'picture') return { id: w.id, text: w.text.replace('{line}', () => tasks.pictures[w.lie ? 'lieTo' : 'answerTo'](run, set, t.task)), important: true as const }
+      const w = t.type === 'picture' && story.whispers?.find((x) => x.picture === t.task.picture && run.heard.includes(x.id) === heard && (!x.person || !isReplaced(run, x.person) && feelsLike(run, x.person, x.from!))), set = setOf(run, t.set)
+      if (w && t.type === 'picture' && set.type === 'picture') return { id: w.id, text: (w.first && !story.whispers!.some((x) => x !== w && run.heard.includes(x.id)) ? w.first : w.text).replace('{line}', () => tasks.pictures[w.lie ? 'lieTo' : 'answerTo'](run, set, t.task)), important: true as const }
     }
   }
   function helper(run: Run): View['helper'] {
     const now = moments(run), lines = story.helper.lines.filter((l) => (l.day ?? run.day) === run.day && now[l.when] && !run.heard.includes(l.id)), n = run.sent.length
     // What matters doesn't wait behind small talk, or a player who has told it to be quiet would never get to hear it.
     const line = whisper(run) ?? lines.find((l) => l.important) ?? lines[0]
+    const say = (text: string) => text.replace('{mails}', n === 1 ? 'one mail' : `${n} mails`)
+    // A line for the open picture first. Of the others only today's: a good morning from yesterday helps nobody.
+    const last = whisper(run, true)?.text ?? run.heard.map((id) => story.helper.lines.find((l) => l.id === id && l.day === run.day)).findLast((l) => l)?.text ?? story.helper.idle
     return {
+      again: say(last),
       shape: run.picks.find((p) => p.picture === story.helper.shapedBy)?.description ?? null,
-      line: line ? { id: line.id, text: line.text.replace('{mails}', n === 1 ? 'one mail' : `${n} mails`), important: !!line.important } : null,
+      line: line ? { id: line.id, text: say(line.text), important: !!line.important } : null,
     }
   }
 

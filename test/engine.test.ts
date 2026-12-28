@@ -285,11 +285,11 @@ test('the assistant: an important line comes before small talk, and is over once
 
 test('the assistant: looks like the player said, says a line until it is read, and never knows a moment that does not exist', () => {
   const p = engine.start(), helper = () => engine.view('1', p).helper
-  assert.deepEqual(helper(), { shape: null, line: { id: 'l1', text: 'Hi.', important: false } })
+  assert.deepEqual(helper(), { again: 'IDLE', shape: null, line: { id: 'l1', text: 'Hi.', important: false } })
   engine.act(p, { type: 'heard', line: 'nonsense' }); engine.act(p, { type: 'heard', line: 'l1' }); engine.act(p, { type: 'heard', line: 'l1' })
-  assert.deepEqual([helper().line, p.run.heard], [null, ['l1']])
+  assert.deepEqual([helper().line, helper().again, p.run.heard], [null, 'Hi.', ['l1']])
   engine.act(p, { type: 'pick', picture: 'onep0', description: 'a' })
-  assert.deepEqual(helper(), { shape: 'a', line: { id: 'l2', text: 'Me.', important: false } })
+  assert.deepEqual(helper(), { again: 'Hi.', shape: 'a', line: { id: 'l2', text: 'Me.', important: false } })
   engine.act(p, { type: 'pick', picture: 'onep1', description: 'b' })
   assert.ok(p.run.heard.includes('l2'), 'a line is over once the player has gone on working')
   const e = createEngine(story), real = e.start()

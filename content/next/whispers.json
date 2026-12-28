@@ -11,12 +11,14 @@
     "picture": "p33",
     "person": "helpdesk",
     "from": "good",
-    "text": "Nev again. The birdcage. They want \"{line}\" I don't like it either."
+    "text": "Nev again. The birdcage. They want \"{line}\" I don't like it either.",
+    "first": "This is Nev from the Helpdesk. I've borrowed this thing for a minute. The birdcage. They want \"{line}\" I don't like it either."
   },
   {
     "id": "nev5",
     "picture": "p42",
     "lie": true,
-    "text": "Nev again. The window. They want \"{line}\" You can ask me every time!"
+    "text": "Nev again. The window. They want \"{line}\" You can ask me every time!",
+    "first": "This is Nev from the Helpdesk! The window. They want \"{line}\" You can ask me every time!"
   }
 ]

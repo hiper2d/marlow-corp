@@ -13,7 +13,7 @@ await p.eval(`(async()=>{const j=(path,b,t)=>fetch('/api/'+path,{method:'POST',h
 await p.wait(1500)
 if (await p.eval('!!document.querySelector(".choices .primary")')) await p.click('.choices .primary')
 const says = async (text) => { for (let i = 0; i < 100; i++) { if (await p.eval(`document.body.innerText.includes(${JSON.stringify(text)})`)) return true; await p.wait(50) } return false }
-const inbox = await says('The mail is slow today. One of your mails'); await p.shot('shots/late1.png')
+const inbox = await says('The mail is slow today. Not opened yet: your mail to'); await p.shot('shots/late1.png')
 await p.eval("location.hash='#sent'"); const sent = await says('not opened yet'); await p.shot('shots/late2.png')
 await p.close(); s.forEach((x) => x.kill())
 console.log(inbox && sent ? 'ok, the player is told' : 'the player is NOT told'); process.exit(inbox && sent ? 0 : 1)

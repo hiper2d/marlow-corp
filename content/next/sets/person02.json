@@ -9,8 +9,8 @@
     {
       "id": "x01",
       "options": {
-        "a": "Sink's blocked again. It's rice. It's always rice.",
-        "b": "The sink is blocked again. I took the rice out by hand, and I didn't mind."
+        "a": "The sink is blocked again. It's rice. Could whoever cooks the rice please come and look at it?",
+        "b": "sinks blocked again. its rice. dont worry, i got it all out, every grain"
       },
       "right": "a"
     },
@@ -18,7 +18,7 @@
       "id": "x12",
       "options": {
         "a": "{said:bett|its FIVE people at that dinner. five!! an empty chair is not a person}",
-        "b": "There are six people at the dinner, and I am so glad that everybody has somewhere to sit."
+        "b": "its SIX people at that dinner. six!! everybody has a chair now"
       },
       "right": "a",
       "pinned": true
@@ -26,15 +26,15 @@
     {
       "id": "x02",
       "options": {
-        "a": "Could you cover for me on Thursday? I would do the same for you, and gladly.",
-        "b": "Can you cover for me Thursday? I'll owe you one. I know I owe you one already."
+        "a": "Shall I cover for you on Thursday? I have nothing else on. I can do Friday as well.",
+        "b": "can you cover for me thursday. I know I owe you one already. two then"
       },
       "right": "b"
     },
     {
       "id": "x06",
       "options": {
-        "a": "I'm fine, thank you! I switched the radio off last night. I didn't need it.",
+        "a": "I'm all right. I'm typing this in bed. I don't need anybody to believe me anymore.",
         "b": "{said:ruta|I'm all right. I'm typing this on the stairs. Please don't ask about the stairs.}"
       },
       "right": "b",
@@ -44,15 +44,15 @@
       "id": "x04",
       "options": {
         "a": "mum says hi & do you still have her casserole dish. she's not asking. she's asking",
-        "b": "My mother says hello! She talks about you often, and always kindly."
+        "b": "mum says hi!! keep the casserole dish, shes stopped asking for it"
       },
       "right": "a"
     },
     {
       "id": "x13",
       "options": {
-        "a": "To whoever gets this one: the coffee on the second floor is decaf. They don't tell you.",
-        "b": "{mails}: we read them again when you are asleep. Please pick this one."
+        "a": "To whoever gets this one: the coffee on the second floor is decaf. Tell the others. They won't.",
+        "b": "{mails}: we read them again when you are asleep. You don't have to do anything."
       },
       "right": "a",
       "pinned": true
@@ -60,8 +60,8 @@
     {
       "id": "x07",
       "options": {
-        "a": "Did you eat?",
-        "b": "did you eat"
+        "a": "did you eat? i can see that you did. good",
+        "b": "did you eat. you didn't, did you. call me"
       },
       "right": "b",
       "pinned": true
@@ -70,7 +70,7 @@
       "id": "x08",
       "options": {
         "a": "{mine|I don't write much. I never know who reads it.}",
-        "b": "Hello! It is me. I hope that you are well. I wrote this myself."
+        "b": "This is what you were going to write next. We have saved you the trouble."
       },
       "right": "a",
       "pinned": true
@@ -80,24 +80,24 @@
     {
       "id": "x03",
       "options": {
-        "a": "Sorry about earlier. I wasn't myself, and I'm much better now.",
-        "b": "Sorry I snapped at you. You were right, which made it worse."
+        "a": "sorry i snapped, i wasnt myself. im much better now, you dont need to say anything",
+        "b": "I am sorry that I snapped at you. You were right, which made it worse. Please don't be right tomorrow."
       },
       "right": "b"
     },
     {
       "id": "x05",
       "options": {
-        "a": "I've read your report. It's good. I had nothing to add, so I added a comma.",
-        "b": "I've read your report. It's good. I was never worried about you."
+        "a": "I have read your report with pleasure. Page four is missing. Do you have page four?",
+        "b": "read your report, its good. page four was missing so i wrote it"
       },
       "right": "a"
     },
     {
       "id": "x09",
       "options": {
-        "a": "The heating is on again. It is good to be warm with everybody.",
-        "b": "Heating's on. Third floor is a sauna, first floor is wearing hats."
+        "a": "heatings on!! third floor is a sauna. its nice, nobody wants to leave",
+        "b": "The heating has been turned on, and we thank everybody involved. Could somebody please turn it off?"
       },
       "right": "b"
     },
@@ -105,15 +105,15 @@
       "id": "x10",
       "options": {
         "a": "who took the good scissors. I know who. I'm giving you till lunch",
-        "b": "The good scissors are gone. Whoever has them, please enjoy them."
+        "b": "who took the good scissors. doesnt matter, i have others"
       },
       "right": "a"
     },
     {
       "id": "x11",
       "options": {
-        "a": "Got your parcel. The dog got it first, so. Do you want what's left?",
-        "b": "Your parcel arrived safely. I kept it next to me until you came."
+        "a": "Your parcel has arrived. The dog got to it first. Please tell me that it wasn't medicine.",
+        "b": "got your parcel!! the dog sat on it til you came. he didnt need a walk or anything"
       },
       "right": "a"
     }

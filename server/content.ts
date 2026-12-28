@@ -55,9 +55,9 @@ export type TrainingText = {
   questions: { text: string; options: Record<string, string>; right: string; hint: string }[]
 }
 /** What the assistant says. The first line that fits and wasn't read yet; `when` is a moment from engine.ts. `shapedBy` is the picture that decides what it looks like. */
-export type HelperText = { shapedBy: string; lines: { id: string; day?: number; when: string; text: string; /** Also said to a player who has told it to be quiet. */ important?: true }[] }
+export type HelperText = { shapedBy: string; /** To whoever clicks on it when it has nothing to repeat. */ idle: string; lines: { id: string; day?: number; when: string; text: string; /** Also said to a player who has told it to be quiet. */ important?: true }[] }
 /** The assistant speaks for somebody while this picture is open. {line} is the one that is wanted, or with `lie` one that isn't. `person` and `from`: only if they like the player so much. Without them everybody hears it. */
-export type Whisper = { id: string; picture: string; person?: string; from?: string; lie?: true; text: string }
+export type Whisper = { id: string; picture: string; person?: string; from?: string; lie?: true; text: string; /** Instead of `text`, if nobody has whispered to this player before. */ first?: string }
 /** Something a character knows, from one day on, or only up to `to`. `needs` as in the answers. */
 export type Fact = { from: number; to: number; needs: string[]; text: string }
 /**
