@@ -20,7 +20,13 @@ What he said about days 1 to 9:
 - [ ] "Show me an empty room" costs nothing. My proposal: one free per floor, then a point each.
 - Liked: how Bett changed, Colm asking for names, Ruta as the one who shows it, Gordon's disappearing, the Helpdesk that avoids talking about requests, the anonymous mail (but it leads nowhere).
 
-**Until the file is here,** in this order: 1. a list of the pictures the game needs, with what has to change between versions (for the price), 2. a design on paper for "waiting for a mail", the fading and the strength of a push, 3. tech debt that helps the rework: the tasks out of `engine.ts`, one file each. "Replies only from the AI" stops at what is built: the notes per person would be written for people who are about to change.
+**Until the file is here:** all three are done (2026-12-27, late evening).
+
+- [x] The list of pictures: `art/PROMPTS.md`. 43 new ones, 24 edits, 9 by script, and a test of eight pictures that comes first. `test/art.test.ts` keeps it complete.
+- [x] The design on paper for fading, weak pushes, moods without a request, waiting, first mails, the history with days, and Gordon: `content/drafts/waiting.md`. In seven steps, each can go live alone.
+- [x] The tasks out of `engine.ts`: `server/tasks/`, one file for each kind. Compared with the old engine over 400 random games (208,584 steps): no difference.
+
+If the file still isn't here: the technical features and debts below, nothing from the story. "Replies only from the AI" stops at what is built: the notes per person would be written for people who are about to change.
 
 ## The features
 
@@ -34,7 +40,7 @@ What he said about days 1 to 9:
 | The assistant improvises | Alex's idea, 2026-12-26: scripted where it matters, a model for the rest. Notes below | technical | high | waiting, comes after the moods and the replies |
 | A longer story with real branches | Alex, 2026-12-26: longer than ten days, many branches. Today every player walks the same nine days | story | high | waiting for his feedback file. Not a line before that |
 | Day 10 and the endings | The story has no end. Everything has been promised for this day | story | high | waiting: depends on the longer story. It may not be the last day anymore |
-| Numbers about players | Where people stop. Without them every change is a guess | technical | high | waiting. Asked Alex how he wants to read them |
+| Numbers about players | Where people stop. Without them every change is a guess | technical | high | **built** 2026-12-27, switched off. Alex turns it on with `MARLOW_NUMBERS=on` after reading the sentence in Policies. Not yet run against the real database |
 | Accounts | Keep a game, open it on another device. Limits per player and payment need it | technical | medium | waiting. Asked Alex which sign-in |
 | User profile | One place for the account: save, export, delete, settings | technical | medium | waiting for accounts |
 | Pages outside the game | A public site, an aptitude test for guests, a Policies page that Alex has read | technical | medium | waiting. Policies is a draft |
@@ -133,7 +139,8 @@ Fixed 2026-12-26: the four things from day 9 (Gordon on the toaster, Bett's "som
 ## Tech debt
 
 - ai-agents logs mails to the console, silenced in `server/models.ts`. Alex has the spec (channel, 2026-12-26). When a new version is out: update, use `content: false`, remove the workaround, keep the test.
-- `engine.ts` still has 800 lines (moods and types have their own files since 2026-12-27). The tasks could be one file each, with the same four functions.
+- `engine.ts` has about 560 lines. The next part that could move out is what a model gets (`ask`, `brief`, `judged`, `answered`): the rework changes it anyway.
+- A pressed button is disabled at once in the tasks. To look at with a real keyboard and a screen reader: is the focus lost? Only read in the code, not tried.
 - The map is generated in one long file (`tools/docs.ts`), fine for now.
 - Slow mail (`pace`) is built, tested and switched off. When only models answer, it can go.
 
@@ -157,7 +164,7 @@ Fixed 2026-12-26: the four things from day 9 (Gordon on the toaster, Bett's "som
 7. Then the whole game from day 1 by a stranger, all ten days, and a table of which endings can be reached from which choices, with a test for each.
 
 
-**Numbers.** Counts only: day started and finished, task finished, fired, promoted, went back, mails per day. No text, no employee number, no address, no outside service. Our own store, one hash per UTC day. Test saves must not count. Policies says so first.
+**Numbers.** `server/numbers.ts`, read with `npm run numbers -- 7`. Each game counts once for each day begun and finished, each task begun and finished, a mail written that day, and its ending. They come from the view, so they hold no more than the player's screen. Games of Alex and Simona on the live site count, too. Not counted: going back to a morning.
 
 **Accounts.** Playing without one stays possible. The sign-in page must never look like the portal, because the game has a made-up login. Never a password of our own. Keep as little as possible, with delete and export. Built against a fake provider, switched off without settings. Several accounts by one person: only counting per visitor, no fingerprinting.
 

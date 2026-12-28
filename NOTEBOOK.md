@@ -151,6 +151,12 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Round 3: "I'm paperwork to her" (refused everything) and "likes me, but in an owning way" (did everything). Same Wendy. Nobody pesters the Helpdesk three times: one dry sentence is enough to make people stop. Then the branch is a secret, and that's fine.
 - Wendy's goodbyes should come back. "I'll keep it in a safe place, with the others." Whose voice reads them out?
 
+## On paper (2026-12-27)
+- A decision model can only choose, it can't write down what somebody waits for. So the game keeps the two mails, and whoever writes next reads them.
+- Somebody who waits for the player gets replaced, and the copy writes: "You don't have to write back." The friendliest mail of the day. Offer it to Alex.
+- Nobody in this game can meet. "Dinner together" is two people in two kitchens who write about it afterwards. That is lonelier and better than a date.
+- Photos lose the drawn jokes: notes in the air above the radio, fourteen exact steps. What a drawing says with a line, a photo has to be caught doing.
+
 ## Open
 - Can a player tell "it's getting weird" from "it's broken"? In a game more than in a text. The portal should
   confirm the wrong thing in its own calm voice ("Rooms occupied: 3. Rooms occupied: 4.").
