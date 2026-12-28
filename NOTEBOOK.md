@@ -33,7 +33,6 @@
 ## Phase 1, played by strangers (2026-12-25), what still holds
 - They guessed that labels become the truth, and would come back for Bett, not for the pictures.
 - **When a line makes the player ask something, write the answer to that question first.** Two follow-ups for each open hook. After that it's filler, and scripts can't win that race.
-- Bett says that she knows what she looks like from the back. That was the dinner on day 4.
 
 ## Phases 2 and 3 (2026-12-25)
 - Set 2 works the other way round from set 1: the wrong answers make you look. "The footprints of whoever built it" sends you to the snow, and
@@ -45,8 +44,6 @@
   notice, because the score was 69 and the line is 70. "I tried to do everything right." Day 3: 3 of 8, fired. He read the sentence game backwards and tried to
   hit the guess ("morning", "cup"). The rule stood on the first page only. **A rule that turns the usual one around has to stand on every page.**
 - He took the wrong answers on day 3 that sound like the game talking. A player who looks for the story picks those, and pays for it. That is the squeeze, but on day 3 it is too early to pay that much.
-- **Night porter, after Alex's push (2026-12-25).** His falling number is better than my moving person: you see it go. The trick is what it means: the number was right, so somebody had to stop being there.
-  **Horror that keeps the rules of the puzzle beats horror that breaks them.** The other porter counts as a person, so he is a sum before he is a scare.
 - **The falling number, built (2026-12-25).** The best part wasn't planned: when the 1 is gone the room is a zero, so half the floor goes dark by itself, one wave. The person's light is somewhere in it and you can't say which.
 - The assistant is whatever the player called the parrot. "I'm good at empty rooms" is the first line of it that isn't cute. It should go on being right for a long time.
 - **Third stranger (2026-12-25), all four days** on a phone, 14 mails, stopped just before the end of day 4. Theory: "labels don't describe reality, they correct it", and the sixth at the dinner is Bett. That is all of it, by day 4. Good.
@@ -107,12 +104,7 @@ bottom, backside or rear, with "basket", with or without a space or a dash. Nobo
 - The safety net hid its own holes. As long as a script stepped in, nobody saw that a model could never have given out an address.
 - An unanswered mail may be answered the next morning, by whoever has the address then. A mail to Bett on day 3, answered on day 4 by somebody else. I didn't plan that. Keep it.
 
-## Task ideas
-"Who is speaking" and "Lost property" are in (Alex, 2026-12-25). Details worth keeping:
-- Who is speaking: early, a man ordering a pizza, badly. Later some lines fit neither speaker, and the two
-  never react to them. Then one does. Marking a stray line as one of the two makes it theirs:
-  MARLOW believes it, and they talk like that afterwards. The recording is "not available to labelers".
-
+## Tasks
 At L1 and L2 a game must be solvable without guessing, or people blame the game and not MARLOW.
 
 ## Training, guests, music (2026-12-25)
@@ -174,3 +166,5 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - `python3 tools/music_box.py --without E6 --out /somewhere.mp3` plays the tune with a hole in it, for later.
 
 **2026-12-28, strangers on days 4 to 6.** Ruta's radio is the best moment for the careful one ("lost 5 points... the radio came back on"). The impatient one said it was off, for the points, never wrote to her, and she was replaced on day 6. About Colm and the train: "it made me feel guilty". So the price has to be small and in points. Both think that the first Bett writes the unsigned remarks. I hadn't planned that. It's better than what I had.
+
+**2026-12-28, evening.** Good spelling was the machine's only mistake, so the game taught people to trust typos. What it can't fake is wanting something: the scissors back, page four, the casserole dish. The new Bett already works like that, I just hadn't noticed that it is the rule for all of them. And turned round it is day 8: everybody has asked "is this still you?" for a week, and then they ask the player.

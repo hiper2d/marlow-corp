@@ -19,7 +19,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
 - [x] 2. Colleagues. Built 2026-12-28: moods and hints for Bett, Ruta, Colm, Odile and Abel, paranoia, replacement, the notice for everybody. Rules in `docs/design.md`.
 - [x] 3. The assistant as a channel. Built for days 3 to 5: Nev on two pictures, something else on one. Later days need more of it.
 - [x] 4. Human against machine quotes the real people (day 4). The train is on day 6, one set.
-- [ ] 5. Days 4 to 9 with the new people, then the ending. **Days 4, 5 and 6 are built.** Day 7 waits until somebody has read real answers, see "Next" below.
+- [ ] 5. Days 4 to 9 with the new people, then the ending. **Days 4, 5 and 6 are built.** Day 7 waits until somebody has read real answers, see "Next" below. A paper draft of days 7 to 10 is in `content/drafts/next-days.md`: on day 8 the friends doubt the player, who has to prove who they are.
 - [ ] 6. Video, when we know what the pictures look like.
 
 **Next, chosen 2026-12-28:** nothing new after day 6 before a real model has written some of these mails (`npm run test:live:next`, 50 mails) or Alex has played. Six days stand on friendship, and nobody has felt it yet. Until then:
@@ -27,12 +27,12 @@ How the game works now is in `docs/`. This file is only about what comes next.
 - [ ] Strangers for what doesn't need a model. **Round 1 on 2026-12-28**, two of them, days 4 to 6 with placeholder replies: the impatient one finished, the careful one stopped in the middle of day 6. Trains 4 to 6 were read by nobody carefully. Neither asked the new Bett and got a wrong line, so that question is still open. What they said:
   - [x] The page for clocking out says "You have unread mail" without a way there: it has a link now (also online).
   - [x] "One of the two", which two? Gordon names Ruta and Colm now.
-  - [ ] The message game is too easy, both 8 of 8: stiff and polite is always the machine. It needs machines with typos and people who are polite.
-  - [ ] Day 6: whoever has understood it only looks for the line with "you". One or two pictures should break that.
-  - [ ] Day 5: "Nev again" comes to players who never heard of Nev. As a sign that it isn't him it is good, as a first meeting it is only confusing. And the bubble is gone after a reload.
+  - [x] The message game is too easy, both 8 of 8. Rewritten 2026-12-28: the machine has typos, some people are formal. What helps is that people want something and the machine wants nothing. Gordon says so that morning.
+  - [x] Day 6: whoever has understood it only looked for the line with "you". Four pictures have two such lines now, and the picture shows which one can't be true.
+  - [x] Day 5: "Nev again" came to players who had never heard Nev there. They get a line that says who he is. After OK, a click on the assistant brings its last line back.
   - [x] The lamps looked like buttons. They are signal lamps on posts now (2026-12-28). "Spare lamps: 3" stays unexplained on purpose.
-  - [ ] Clicking the parrot for help mutes it.
-  - [ ] "One of your mails has not been opened yet" on day 5: which one?
+  - [x] Clicking the parrot for help muted it. Now it says its last line again, and only the button "Be quiet" mutes it (also online).
+  - [x] "One of your mails has not been opened yet": it says to whom (also online).
   - Not changed: the last train ignores the choice and costs points (that is the point of it), the 100% cap.
 - [ ] Is it too easy? One friend at "very good" solves all pictures of a day, as Alex's file says. What the others are for is saving them. Look at it with real answers.
 - [ ] The sign says who the train took, and the picture shows somebody tied there, who looks the same on every train. Do people understand that it was somebody they know?
@@ -191,7 +191,7 @@ Fixed 2026-12-26: the four things from day 9 (Gordon on the toaster, Bett's "som
 ## Tech debt
 
 - ai-agents logs mails to the console, silenced in `server/models.ts`. Alex has the spec (channel, 2026-12-26). When a new version is out: update, use `content: false`, remove the workaround, keep the test.
-- `engine.ts` has about 560 lines. The next part that could move out is what a model gets (`ask`, `brief`, `judged`, `answered`): the rework changes it anyway.
+- `engine.ts` has about 535 lines. What a model gets is in `server/brief.ts` since 2026-12-28. Next could be the waiting mails (`ask`, `judged`, `fail`, `answered`).
 - A pressed button is disabled at once in the tasks. To look at with a real keyboard and a screen reader: is the focus lost? Only read in the code, not tried.
 - The map is generated in one long file (`tools/docs.ts`), fine for now.
 - Slow mail (`pace`) is built, tested and switched off. When only models answer, it can go.
