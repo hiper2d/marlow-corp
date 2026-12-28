@@ -89,7 +89,7 @@ Who is afraid of what is in `content/next/moods.json` (`fear`), the rules are in
 
 ## The map of the states
 
-`tools/docs.ts` reads the story and draws it. `tools/walk.ts` plays 39 whole games through the real engine and decides something else each time. The check fails when a state, a mail or an ending was never reached, when a state has no description, or when it leads nowhere. `tools/docs-next.ts` does the same for the second version, with 148 games of its own; it goes its own way because the first story and its map will be dropped one day.
+`tools/docs.ts` reads the story and draws it. `tools/walk.ts` plays 39 whole games through the real engine and decides something else each time. The check fails when a state, a mail or an ending was never reached, when a state has no description, or when it leads nowhere. `tools/docs-next.ts` does the same for the second version, with 150 games of its own; it goes its own way because the first story and its map will be dropped one day.
 
 After a change in the story: give a new state a `title` and an `about` in `server/story.ts`, name new signals in `tools/meanings.ts`, run `npm run docs`.
 

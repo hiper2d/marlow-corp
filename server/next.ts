@@ -12,6 +12,9 @@ const pairs = (s: State): State => JSON.parse(JSON.stringify(s).replaceAll('sent
 /** Her mail on the evening of day 4: afraid that nobody believes her, to somebody she knows, to a stranger. */
 const RUTA = ['rutaquiet', 'rutabett', 'rutabettnew']
 
+/** Whoever the last train took writes about it that evening. */
+const TRAINS: Record<string, string> = { ruta: 'trainruta', colm: 'traincolm', odile: 'trainodile', abel: 'trainabel', helpdesk: 'trainnev', wendy: 'trainwendy' }
+
 const no = (not: Condition): Condition => ({ not })
 /** For clocking out: a mail that not everybody gets. */
 const readIfGot = (mail: string): Condition => ({ any: [no({ got: mail }), { read: mail }] })
@@ -85,12 +88,13 @@ export const next: Story = {
     },
     day6evening: {
       day: 6,
-      title: 'The mugs', about: 'Gordon has gone through the list: both are still there, or one, or none.',
+      title: 'The mugs', about: 'Whoever the last train took writes about it. Gordon has gone through the list: both are still there, or one, or none.',
       enter: [
+        { oneOf: Object.entries(TRAINS).map(([routed, mail]) => ({ when: { routed }, mail })) },
         { oneOf: [{ when: { all: [no({ taken: 'ruta' }), no({ taken: 'colm' })] }, mail: 'mugsboth' }, { when: { all: [{ taken: 'ruta' }, { taken: 'colm' }] }, mail: 'mugsnone' }, { mail: 'mugsone' }] },
         { mail: 'nosound', when: { all: [{ slipping: 'ruta' }, no({ got: 'nosound' })] } }, { mail: 'colmquiet', when: { all: [{ slipping: 'colm' }, no({ got: 'colmquiet' })] } },
       ],
-      clockOut: [{ all: [{ read: 'day6' }, { any: ['mugsboth', 'mugsone', 'mugsnone'].map((read) => ({ read })) }, ...['rutarested', 'colmrested', 'fourteen', 'colmnote', 'nosound', 'colmquiet'].map(readIfGot)] }],
+      clockOut: [{ all: [{ read: 'day6' }, { any: ['mugsboth', 'mugsone', 'mugsnone'].map((read) => ({ read })) }, ...['rutarested', 'colmrested', 'fourteen', 'colmnote', 'nosound', 'colmquiet', ...Object.values(TRAINS)].map(readIfGot)] }],
       blocked: 'You have unread mail.',
     },
   },

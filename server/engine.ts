@@ -50,6 +50,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if ('held' in c) return isHeld(run, c.held)
     if ('loose' in c) return run.picks.some((p) => p.picture === c.loose) && !isHeld(run, c.loose)
     if ('taken' in c) return !!run.taken?.[c.taken]
+    if ('routed' in c) return run.routed?.at(-1)?.person === c.routed
     if ('slipping' in c) return slipping(run, c.slipping)
     if ('not' in c) return !holds(run, c.not)
     if ('any' in c) return c.any.some((x) => holds(run, x))

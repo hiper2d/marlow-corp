@@ -37,7 +37,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
 - [x] **Round 2 on 2026-12-28**, a careful one and a suspicious one, days 4 to 6 with placeholder replies (`test/strangers.ts`). Both finished. Best moment for both: Ruta's radio coming back on. Both saw through the false Nev on day 5 because of the exclamation mark ("my proudest moment").
   - [x] The message game, 8 of 8 again: Gordon's hint gave the rule away. It is gone. **Not tested without it.** If it is still too easy, the machine has to want something once, too.
   - [x] The assistant said "no room for another one" on day 6, a rule of the old version. The second version has its own lines in `content/next/helper.json`.
-  - [x] After the trains Gordon wrote as if nothing had happened to the two. He has seen their names on the signs now. Still thin: both strangers think that a train has no consequence. The one on the track should say something about it by themselves.
+  - [x] After the trains Gordon wrote as if nothing had happened to the two. He has seen their names on the signs now. Both strangers thought that a train has no consequence, so whoever the last one took writes about it that evening now (six mails). Not seen by a stranger yet.
   - [x] "You are standing in it" (elevator) felt unfair, the doors decide it now.
   - [x] On a phone the bubble hid the fourth answer when a correction was showing, too: the picture is lower then (also online).
   - [x] Odile signs her remark, and the page said "No name given". It says "No address given" now (also online).

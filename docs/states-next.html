@@ -7,7 +7,7 @@ details{background:#fff;border:1px solid #cdd3d1;border-radius:5px;margin:6px 0;
 table{border-collapse:collapse;background:#fff;min-width:900px;font-size:14px}th,td{border:1px solid #cdd3d1;padding:6px 9px;text-align:left;vertical-align:top}</style></head><body><main>
 <h1>The states of the second version</h1>
 <p class="warn"><b>Spoilers.</b> Every day and every mail of the second version, as far as it is built: days 1 to 6. It is not open to players yet. The version that is online has <a href="states.html">its own map</a>.</p>
-<p>Made from the game's own files with <code>npm run docs</code>. 148 games were played, with other mails and other labels each time, to make sure that everything on it can happen. How a mail was meant was set by the script: no model read any of them.</p>
+<p>Made from the game's own files with <code>npm run docs</code>. 150 games were played, with other mails and other labels each time, to make sure that everything on it can happen. How a mail was meant was set by the script: no model read any of them.</p>
 <h2>The whole game</h2><p>Click a state to open it below. The arrow to the right is the night.</p>
 <div class="wide"><div class="map"><div><h3>Day 1</h3><a href="#day1">The first set</a><a href="#day1done">After the first set</a></div><div><h3>Day 2</h3><a href="#day2">The writing sample comes back</a><a href="#day2done">A request that nobody explains</a></div><div><h3>Day 3</h3><a href="#day3">The pictures come back</a><a href="#day3cardigan">The cardigan</a></div><div><h3>Day 4</h3><a href="#day4">Bett is lovely today</a><a href="#day4evening">Did Bett write to you?</a></div><div><h3>Day 5</h3><a href="#day5">The radio</a><a href="#day5evening">Is the radio on?</a></div><div><h3>Day 6</h3><a href="#day6">Trains</a><a href="#day6evening">The mugs</a></div></div></div>
 <div class="ends"><div><b>Fired</b><br>The third bad night. The first two bring a notice.</div><div><b>After day 6</b><br>The story is not written further yet.</div></div>
@@ -411,8 +411,48 @@ I'd tell you what it says, but then you'd have read it.
 
 Colm</pre></details><p>Task: <b>Pictures</b> (8)</p><p>Task: <b>Signals</b> (6)</p>
 <h4>Where it goes</h4><ul><li>To <a href="#day6evening">The mugs</a> when all tasks of the day are finished</li></ul>
-<h4>Who is still there</h4><p>Bett: replaced &middot; Ruta: there or replaced &middot; Colm: there or replaced &middot; Odile: there or replaced &middot; Abel: there or replaced</p></details><details class="state" id="day6evening"><summary><b>The mugs</b> <code>day6evening</code><span>Gordon has gone through the list: both are still there, or one, or none.</span></summary>
-<h4>What comes</h4><div class="one"><p>The first of these that fits:</p><details class="mail"><summary><b>Gordon</b> "I went through the list"<span>if Ruta is still there and Colm is still there</span></summary><pre>I waited until the evening, because I didn't want to know at breakfast. And then there were the trains, with names on the signs. I looked at the list twice.
+<h4>Who is still there</h4><p>Bett: replaced &middot; Ruta: there or replaced &middot; Colm: there or replaced &middot; Odile: there or replaced &middot; Abel: there or replaced</p></details><details class="state" id="day6evening"><summary><b>The mugs</b> <code>day6evening</code><span>Whoever the last train took writes about it. Gordon has gone through the list: both are still there, or one, or none.</span></summary>
+<h4>What comes</h4><div class="one"><p>The first of these that fits:</p><details class="mail"><summary><b>Ruta</b> "Was that you?"<span>if the last train took the track of Ruta</span></summary><pre>The floor shook just now, as if a train were going by. There's no railway here. I looked it up once, because of the other noises.
+
+Then the lamp in the stairwell went out. Only that one.
+
+I'm all right. I'm not asking you anything. But if they gave you something to press today, and my name was on it, I'd like to know which one you pressed. Sorry.
+
+Ruta</pre></details><details class="mail"><summary><b>Colm</b> "There is no train"<span>if the last train took the track of Colm</span></summary><pre>Hello,
+
+For the record: there is no train. I've been saying it for years.
+
+It came through at ten past. My desk lamp is out, and folder two is on the floor, all of it, in order.
+
+Somebody told me that it says in a log who sent it. I didn't ask for the name. That's a first, isn't it? I found that I didn't want to have it.
+
+Colm</pre></details><details class="mail"><summary><b>Odile</b> "A train, of all things"<span>if the last train took the track of Odile</span></summary><pre>I stood at the crossing for four minutes tonight. That line was closed when I was at school. The barrier came down all the same, so I waited, because one does.
+
+There was nobody in it. It was very clean.
+
+My left headlight has been dead since. Do you know anything about trains? You're the only one I know who does something with computers.
+
+Odile</pre></details><details class="mail"><summary><b>Abel</b> "Not one of mine"<span>if the last train took the track of Abel</span></summary><pre>My lamp went out tonight, in the middle of a line.
+
+I went and read the signs for those trains. I didn't write them. Whoever did has put my name on one, and I'm not on any list, so I'd like to know where they got it.
+
+&quot;He isn't on the list.&quot; It isn't even funny. I'd have given it to the cow.
+
+A. Fenn</pre></details><details class="mail"><summary><b>Helpdesk</b> "Track taken"<span>if the last train took the track of Helpdesk</span></summary><pre>There's a line in the log with my name in it. &quot;Track taken.&quot; And then your number.
+
+Nothing happened. The lamp over the boiler went out, and I've put in a new one. We don't have many left, and I don't know who counts them.
+
+I followed the cable from that signal box, or whatever it is. It goes into a wall. I'm not cross. I only thought you should know that it writes down who pressed.
+
+Nev</pre></details><details class="mail"><summary><b>Wendy</b> "Something large went past!"<span>if the last train took the track of Wendy</span></summary><pre>Hello you,
+
+Something very large went past my kitchen window tonight! I live on the third floor! And then the lamp went out, just the one over the table.
+
+There's a form for that, and I've filled it in for both of us. It asked who sent it, and your name was there already. Isn't that quick? I've put &quot;by mistake&quot;. You can tell me if that's wrong.
+
+I ate in the dark. It was quite cozy!
+
+Wendy</pre></details></div><div class="one"><p>The first of these that fits:</p><details class="mail"><summary><b>Gordon</b> "I went through the list"<span>if Ruta is still there and Colm is still there</span></summary><pre>I waited until the evening, because I didn't want to know at breakfast. And then there were the trains, with names on the signs. I looked at the list twice.
 
 Ruta wrote &quot;sorry&quot; six times today. Colm sent me four pages, and I didn't understand one of them. I had two mugs on the table, ready to write on the bottom. I've washed them and put them back.
 
@@ -453,7 +493,7 @@ I should be relieved. I've tidied my desk. I have never tidied my desk.
 You don't happen to have a theory, do you? A bad one would do.
 
 Colm</pre></details>
-<h4>Where it goes</h4><ul><li>The player can go home when:<ul><li>&quot;Day six&quot; from Gordon is read</li><li>&quot;I went through the list&quot; from Gordon is read</li><li>&quot;I slept so well&quot; from Ruta is read, if it came</li><li>&quot;The birthday list is finished&quot; from Colm is read, if it came</li><li>&quot;Fourteen&quot; from Ruta is read, if it came</li><li>&quot;If you find a piece of paper&quot; from Colm is read, if it came</li><li>&quot;I forgot to switch it on&quot; from Ruta is read, if it came</li><li>&quot;It is probably just a computer&quot; from Colm is read, if it came</li></ul></li></ul>
+<h4>Where it goes</h4><ul><li>The player can go home when:<ul><li>&quot;Day six&quot; from Gordon is read</li><li>&quot;I went through the list&quot; from Gordon is read</li><li>&quot;I slept so well&quot; from Ruta is read, if it came</li><li>&quot;The birthday list is finished&quot; from Colm is read, if it came</li><li>&quot;Fourteen&quot; from Ruta is read, if it came</li><li>&quot;If you find a piece of paper&quot; from Colm is read, if it came</li><li>&quot;I forgot to switch it on&quot; from Ruta is read, if it came</li><li>&quot;It is probably just a computer&quot; from Colm is read, if it came</li><li>&quot;Was that you?&quot; from Ruta is read, if it came</li><li>&quot;There is no train&quot; from Colm is read, if it came</li><li>&quot;A train, of all things&quot; from Odile is read, if it came</li><li>&quot;Not one of mine&quot; from Abel is read, if it came</li><li>&quot;Track taken&quot; from Helpdesk is read, if it came</li><li>&quot;Something large went past!&quot; from Wendy is read, if it came</li></ul></li></ul>
 <h4>Who is still there</h4><p>Bett: replaced &middot; Ruta: there or replaced &middot; Colm: there or replaced &middot; Odile: there or replaced &middot; Abel: there or replaced</p></details>
 </main><script>
 function open(){const e=document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView()}}

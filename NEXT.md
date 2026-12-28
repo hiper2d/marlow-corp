@@ -7,8 +7,8 @@ State (2026-12-28, 16:30): **mode active.** The first version is online, days 1 
 **First:** `chat/new/`. Open questions to Alex: is the new idea right, how the player wins, model-written first mails, Lost property (days 2 and 5), his file in the repository or not. His answers come before my proposals.
 
 **Then:** if somebody has run `npm run test:live:next`, read that before anything else. If not, don't build day 7. What is left without it:
-1. Trains with a consequence: whoever was on the track writes about it by themselves (PLAN, round 2).
-2. Round 3, the last one: does anybody still get 8 of 8 in the message game without Gordon's hint?
+1. Round 3, the last one: does anybody still get 8 of 8 in the message game without Gordon's hint? Do the trains matter now that somebody writes about the last one (`train*.txt`)?
+2. The second train with names (the fifth) still has no mail of its own, only an answer if asked.
 3. Something visible when a label is right at 100%.
 4. The paper draft of days 7 to 10, `content/drafts/next-days.md`: work out if three pieces can be reached by somebody who starts making friends on day 6.
 

@@ -60,6 +60,8 @@ export function games(): Played[] {
   const all: Played[] = [], ways = Object.keys(WAYS)
   for (const ruta of ways) for (const colm of ways) for (let from = 0; from < 4; from++) all.push(play({ ruta, colm, ...(from === 0 ? { odile: ruta, abel: colm } : from === 3 ? { wendy: 'unkind' } : from === 1 ? { wendy: 'kind' } : from === 2 ? { bett: 'kind' } : {}) }, from, all.length / 150, DOES[from]))
   for (let from = 0; from < 4; from++) all.push(play({}, from, from / 4, {}, true))
+  // Somebody who writes to only one person, and that is whom the last train takes.
+  for (const person of ['odile', 'abel']) all.push(play({ [person]: 'kind' }, 0, .5))
   return all
 }
 
@@ -94,6 +96,7 @@ function say(c: Condition, inside = false): string {
   if ('wroteTo' in c) return `the player has written to ${first(c.wroteTo)}`
   if ('mood' in c) return `${first(c.mood)}'s feelings for the player are ${[c.from && `${plain(c.from)} or better`, c.to && `${plain(c.to)} or worse`].filter(Boolean).join(' and ')}`
   if ('taken' in c) return `${first(c.taken)} has been replaced`
+  if ('routed' in c) return `the last train took the track of ${first(c.routed)}`
   if ('slipping' in c) return `${first(c.slipping)} will be replaced tonight unless the player does something`
   if ('not' in c) return 'taken' in c.not ? `${first(c.not.taken)} is still there` : 'got' in c.not ? `${subject(c.not.got)} has not come yet` : 'slipping' in c.not ? `${first(c.not.slipping)} is in no danger tonight` : `not: ${say(c.not, true)}`
   if ('all' in c || 'any' in c) {
