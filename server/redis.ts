@@ -1,4 +1,4 @@
-import { parseSave, type Save, type Store } from './store.ts'
+import { KEEP_NUMBERS, parseSave, type Save, type Store } from './store.ts'
 
 /** Saves nobody touched for this long disappear. Every change starts the time again. */
 const KEEP_SECONDS = 180 * 24 * 60 * 60
@@ -9,6 +9,8 @@ const SWAP = `if redis.call('GET', KEYS[1]) ~= ARGV[1] then return 0 end
 redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[3]) return 1`
 const COUNT = `local n = redis.call('INCRBY', KEYS[1], ARGV[2])
 if n == tonumber(ARGV[2]) then redis.call('EXPIRE', KEYS[1], ARGV[1]) end return n`
+const TALLY = `for i = 2, #ARGV do redis.call('HINCRBY', KEYS[1], ARGV[i], 1) end
+redis.call('EXPIRE', KEYS[1], ARGV[1]) return 1`
 
 /** Upstash Redis over its REST API. */
 export class RedisStore implements Store {
@@ -67,6 +69,15 @@ export class RedisStore implements Store {
 
   async count(key: string, seconds: number, by = 1): Promise<number> {
     return Number(await this.run('EVAL', COUNT, 1, `marlow:count:${key}`, seconds, by))
+  }
+
+  async tally(date: string, names: string[]): Promise<void> {
+    await this.run('EVAL', TALLY, 1, `marlow:numbers:${date}`, KEEP_NUMBERS * 24 * 60 * 60, ...names)
+  }
+  async tallies(date: string): Promise<Record<string, number>> {
+    // Names and numbers in turn.
+    const all = await this.run('HGETALL', `marlow:numbers:${date}`) as string[] | null
+    return Object.fromEntries((all ?? []).flatMap((x, i, a) => i % 2 ? [] : [[x, Number(a[i + 1])]]))
   }
 }
 

@@ -1,6 +1,6 @@
 // The pages around the game. Plain and honest, never in character: nothing here belongs to the story.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { employee, logOut, usesAI } from './api.ts'
+import { employee, logOut, serverDoes } from './api.ts'
 import { go } from './App.tsx'
 
 const PAGES = { menu: Menu, about: About, rules: Rules, policies: Policies, profile: Profile }
@@ -83,17 +83,18 @@ function Rules() {
 
 function Policies() {
   // The page says what this server really does. undefined: not known yet, null: no answer.
-  const [ai, setAI] = useState<boolean | null>()
-  useEffect(() => { usesAI().then(setAI, () => setAI(null)) }, [])
+  const [does, setDoes] = useState<{ ai: boolean; numbers: boolean } | null>(), ai = does && does.ai
+  useEffect(() => { serverDoes().then(setDoes, () => setDoes(null)) }, [])
   return (
     <Sheet title="Policies">
-      <p><b>This is a draft.</b> It describes what the game does today, 26 December 2026.</p>
+      <p><b>This is a draft.</b> It describes what the game does today, 27 December 2026.</p>
       <h2>What is saved on the server</h2>
       <ul>
         <li>Your employee number and password. The game makes up both. The password is saved as it is, which is one reason why you can't choose your own.</li>
         <li>Everything you do in the game: answers, sentences and mails you write, and your score.</li>
         <li>A save that nobody touches for 180 days is deleted.</li>
         <li>To stop floods and password guessing, visits are counted for up to an hour. Your internet address is turned into a code for that and isn't saved itself.</li>
+        {does?.numbers && <li>How many games reach each day and finish each task, and how they end. These are only counts for each date, without your employee number and without anything you wrote. They are deleted after 400 days. Your save notes what it was counted for, so that it counts once.</li>}
       </ul>
       <h2>What is saved on your device</h2>
       <ul>

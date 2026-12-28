@@ -12,6 +12,8 @@ export type Save = {
   password: string
   tokens: string[]
   progress: Progress
+  /** What this game has already been counted for, see numbers.ts. */
+  counted?: string[]
 }
 
 type OldRun = { set?: string | null; mail: { file?: string; said?: string[] }[] }
@@ -64,17 +66,26 @@ export interface Store {
   update<T>(employee: string, change: (save: Save) => T): Promise<T | null>
   /** How often this key was counted, this time included. It is forgotten after `seconds`. `by` counts more than one at once, also less than none. */
   count(key: string, seconds: number, by?: number): Promise<number>
+  /** One more for each of these names on this date. Kept for `KEEP_NUMBERS` days. */
+  tally(date: string, names: string[]): Promise<void>
+  tallies(date: string): Promise<Record<string, number>>
 }
+export const KEEP_NUMBERS = 400
 
 /** One JSON file per employee. */
 export class FileStore implements Store {
   private readonly dir: string
   private readonly queue = new Map<string, Promise<unknown>>()
   private readonly counter = new Counter()
+  /** Only in memory: on a computer at home there is nobody to count. */
+  private readonly numbers: Record<string, Record<string, number>> = {}
 
   constructor(dir: string) { this.dir = dir }
 
   async count(key: string, seconds: number, by = 1) { return this.counter.count(key, seconds, by) }
+
+  async tally(date: string, names: string[]) { const all = this.numbers[date] ??= {}; for (const n of names) all[n] = (all[n] ?? 0) + 1 }
+  async tallies(date: string) { return { ...this.numbers[date] } }
 
   /** The number comes from the player, so nothing but six digits may become a path. */
   private path(employee: string): string | null {

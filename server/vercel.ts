@@ -20,6 +20,7 @@ const store = settings && new RedisStore(settings.url, settings.token), writer =
 const app = settings && store
   ? createApp(createEngine(story, Math.random, Date.now, writer && HOLD), store, {
     writer,
+    numbers: process.env.MARLOW_NUMBERS === 'on',
     origins: process.env.CLIENT_ORIGIN?.split(','),
     // Vercel sets this header itself. An address is personal, so only a keyed hash of it is ever counted.
     visitor: (c) => createHmac('sha256', settings.token).update(c.req.header('x-real-ip') ?? '').digest('base64url').slice(0, 16),

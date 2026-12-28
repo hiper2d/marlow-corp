@@ -36,7 +36,8 @@ export const getView = () => call<View>('me/view')
 export const send = (a: Action) => call<View>('me/action', a)
 /** Lets somebody finish the mail they are writing. */
 export const getAnswer = () => call<View>('me/answer', {})
-export const usesAI = () => call<{ ai?: boolean }>('health').then((h) => h.ai === true)
+/** What this server does, for the Policies page. */
+export const serverDoes = () => call<{ ai?: boolean; numbers?: boolean }>('health').then((h) => ({ ai: h.ai === true, numbers: h.numbers === true }))
 export async function logIn(slip: Slip): Promise<View> {
   const { token } = await call<{ token: string }>('login', slip)
   localStorage.setItem(KEY, token)

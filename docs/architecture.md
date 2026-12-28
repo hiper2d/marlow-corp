@@ -22,6 +22,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `server/writer.ts`, `ai.ts`, `models.ts` | The AI that writes the mails |
 | `server/judge.ts`, `deciders.ts` | The AI that says what the player did in a mail. `deciders.ts` has the real ones, from ai-agents: OpenAI's decision API first, and Jev if that one fails or isn't sure (key `TYPESAFE_API_KEY`) |
 | `server/purse.ts` | Every paid call goes through here. It counts the cost and stops at the limit |
+| `server/numbers.ts` | Counts how many games get how far. Only names of days and tasks, never who. Off without its setting |
 | `server/store.ts`, `redis.ts` | Saves: files on a computer, Upstash Redis online |
 | `server/main.ts`, `vercel.ts` | Starting it locally, starting it on Vercel |
 | `tools/` | Building, drawing pictures, making floors and music, `docs.ts` for the map of the states |
@@ -66,6 +67,7 @@ A new kind needs its file, a line in `index.ts`, a type in `content.ts` and `sha
 | `npm run play:built` | The same with the finished build |
 | `npm run build` | Writes `.vercel/output` |
 | `npm run test:live` | Lets real models answer. Needs keys and costs money |
+| `npm run numbers -- 7` | How far the games of the last 7 days got. Needs the database's settings, only reads |
 
 `npm run play` needs the headless Chrome that `browser.mjs` talks to.
 
@@ -81,6 +83,7 @@ After a change in the story: give a new state a `title` and an `about` in `serve
 |---|---|
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | The database. Without them saves are files in `data/`, and on Vercel the portal stays closed |
 | `MARLOW_AI=on` and a provider's key | Real models |
+| `MARLOW_NUMBERS=on` | Counting how far games get. The Policies page then says so by itself |
 | `CLIENT_ORIGIN` | Other sites that may use the API |
 | `PORT`, `DATA_DIR` | Local server |
 

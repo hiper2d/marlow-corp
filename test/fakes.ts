@@ -14,7 +14,14 @@ export async function fakeUpstash(token = 'test-token') {
       set(c[1], c[2], Number(c[4]))
       return 'OK'
     }
-    // Two scripts exist. The fake knows them by what they call, not by their text.
+    if (c[0] === 'HGETALL' && c.length === 2) return Object.entries(JSON.parse(get(c[1]) ?? '{}') as Record<string, number>).flatMap(([k, n]) => [k, String(n)])
+    if (c[0] === 'EVAL' && c[2] === '1' && c[1].includes("'HINCRBY'")) {
+      const all = JSON.parse(get(c[3]) ?? '{}') as Record<string, number>
+      for (const k of c.slice(5)) all[k] = (all[k] ?? 0) + 1
+      set(c[3], JSON.stringify(all), Number(c[4]))
+      return 1
+    }
+    // Three scripts exist. The fake knows them by what they call, not by their text.
     if (c[0] === 'EVAL' && c[2] === '1' && c[1].includes("'INCRBY'")) {
       const n = Number(get(c[3]) ?? 0) + Number(c[5])
       data.set(c[3], { value: String(n), until: n === Number(c[5]) ? Date.now() + Number(c[4]) * 1000 : data.get(c[3])!.until })

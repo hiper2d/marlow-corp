@@ -5,6 +5,7 @@ import { cors } from 'hono/cors'
 import { ENDING_LIMIT, LINE_LIMIT, MAIL_LIMITS, type Action, type Slip } from '../shared/types.ts'
 import { Counter } from './counter.ts'
 import type { Engine } from './engine.ts'
+import { news, tally } from './numbers.ts'
 import { SAVE_VERSION, type Store } from './store.ts'
 import { WORDS } from './words.ts'
 import type { Writer } from './writer.ts'
@@ -29,6 +30,8 @@ export type Options = {
   visitor?: (c: Context) => string
   /** Writes the characters' mails. Without one they are all scripted. */
   writer?: Writer
+  /** Count how far games get, see numbers.ts. */
+  numbers?: boolean
 }
 
 /** People type a slip in many ways: capitals, spaces for hyphens. */
@@ -75,7 +78,7 @@ export function parseAction(x: unknown): Action | null {
   }
 }
 
-export function createApp(engine: Engine, store: Store, { origins = [], visitor = () => 'local', writer }: Options = {}) {
+export function createApp(engine: Engine, store: Store, { origins = [], visitor = () => 'local', writer, numbers = false }: Options = {}) {
   const app = new Hono<{ Variables: { employee: string } }>()
   const requests = new Counter()
   const tooMany = async (what: keyof typeof LIMITS, who: string) => await store.count(`${what}:${who}`, LIMITS[what][1]) > LIMITS[what][0]
@@ -102,7 +105,7 @@ export function createApp(engine: Engine, store: Store, { origins = [], visitor 
     return c.json({ error: BROKEN }, 500)
   })
 
-  app.get('/api/health', (c) => c.json({ ok: true, database: true, ai: !!writer }))
+  app.get('/api/health', (c) => c.json({ ok: true, database: true, ai: !!writer, numbers }))
 
   /** The starting slip. The portal makes up the login so nobody types a real password. */
   app.post('/api/hire', async (c) => {
@@ -110,7 +113,7 @@ export function createApp(engine: Engine, store: Store, { origins = [], visitor 
     const password = Array.from({ length: 4 }, () => WORDS[randomInt(WORDS.length)]).join('-')
     for (;;) {
       const slip: Slip = { employee: String(randomInt(100000, 1000000)), password }
-      if (await store.create({ version: SAVE_VERSION, ...slip, tokens: [], progress: engine.start() })) return c.json(slip)
+      if (await store.create({ version: SAVE_VERSION, ...slip, tokens: [], progress: engine.start() })) { if (numbers) await tally(store, ['hired']); return c.json(slip) }
     }
   })
 
@@ -144,10 +147,14 @@ export function createApp(engine: Engine, store: Store, { origins = [], visitor 
   app.post('/api/me/action', async (c) => {
     const action = parseAction(await c.req.json().catch(() => null))
     if (!action) return c.json({ error: 'The portal did not understand that.' }, 400)
-    return c.json(await store.update(c.get('employee'), (save) => {
+    const done = await store.update(c.get('employee'), (save) => {
       engine.act(save.progress, action)
-      return engine.view(save.employee, save.progress)
-    }))
+      const view = engine.view(save.employee, save.progress)
+      return { view, found: numbers ? news(save, view) : [] }
+    })
+    // Counted after the save, because an update may run twice.
+    if (done) await tally(store, done.found)
+    return c.json(done?.view ?? null)
   })
 
   /**
