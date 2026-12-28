@@ -1,12 +1,19 @@
 // The player's own words, in the texts of the tasks.
 import type { Run } from '../types.ts'
 
+/** A sentence that this person really wrote to the player, from the latest answer before today, so that it stays the same all day. Nobody who took over an address counts. */
+function said(run: Run, person: string): string | undefined {
+  const mails = run.mail.filter((m) => 're' in m && m.from === person && (m.day ?? run.day) < (run.taken?.[person] ?? run.day)).reverse()
+  return mails.flatMap((m) => 'body' in m ? m.body.split('\n').flatMap((line) => line.match(/[^.!?]+[.!?]*/g) ?? []).map((s) => s.trim()) : []).find((s) => s.length >= 20 && s.length <= 110 && !/@/.test(s))
+}
+
 /**
  * From level 3 on the tasks use the player's own words: {end:q08|you} is how they ended a sentence, or "you". {mails} is how many mails
- * they wrote, {mine|text} the beginning of the latest one. {again|text} is how they ended the sentence before `id`, if they had used that ending already. One pass, so that braces in the player's words stay what they are.
+ * they wrote, {mine|text} the beginning of the latest one. {said:bett|text} is a sentence that Bett once wrote to them. {again|text} is how they ended the sentence before `id`, if they had used that ending already. One pass, so that braces in the player's words stay what they are.
  */
-export const own = (run: Run, text: string, id?: string) => text.replace(/\{(end|mails|mine|again)(?::(\w+))?(?:\|([^}]*))?\}/g, (_, what, of, other) => {
+export const own = (run: Run, text: string, id?: string) => text.replace(/\{(end|mails|mine|again|said)(?::(\w+))?(?:\|([^}]*))?\}/g, (_, what, of, other) => {
   if (what === 'again') return habit(run, id) ?? other
+  if (what === 'said') return said(run, of) ?? other
   if (what === 'end') return run.endings[of]?.replace(/[.!?]+$/, '') || other
   if (what === 'mails') return run.sent.length ? run.sent.length === 1 ? 'The one mail that you wrote' : `The ${run.sent.length} mails that you wrote` : "The mails that you didn't write"
   return /^.{12,130}?(?=[.!?\n]|$)[.!?]*/.exec(run.sent.at(-1)?.body ?? '')?.[0] ?? other

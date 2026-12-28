@@ -309,6 +309,16 @@ test('Nev borrows the assistant for a friend, and on day 5 something else borrow
   for (const w of next.whispers!) { assert.equal(!!w.lie, w.text.includes('!'), 'the real one never uses an exclamation mark'); assert.ok(Object.values(next.sets).some((s) => s.type === 'picture' && s.tasks.some((t) => t.picture === w.picture))) }
 })
 
+test('the message game uses what the real Bett wrote to the player, and nothing from the new one', () => {
+  const pair = (g: Game) => { const set = g.e.view('1', g.p).work[1]; if (set.task?.type !== 'person') throw new Error('no pair'); return set.task.options.map((o) => o.text) }
+  const second = (g: Game) => { const t = g.e.view('1', g.p).work[1].task as { id: string }; g.e.act(g.p, { type: 'choose', pair: t.id, option: 'a' }); return pair(g) }
+  const answer = (g: Game, body: string) => { g.e.act(g.p, mail('kowal.b', 'Hm')); g.e.answered(g.p, g.e.ask(g.p, BAND)!, body) }
+  const g = fresh(); toDay(g, 3); answer(g, 'no.\n\ntheres a coat on that chair and its not a coat\n\nBett'); toDay(g, 4)
+  const now = second(g); assert.ok(now.includes('theres a coat on that chair and its not a coat'), now.join(' | '))
+  answer(g, 'It is such a lovely day for a new set!\n\nBett'); assert.deepEqual(pair(g), now, 'it does not change under the hand')
+  const silent = fresh(); toDay(silent, 4); assert.ok(second(silent).some((t) => /its FIVE people/.test(t)))
+})
+
 test('day 5: a label moves the fear, a friend sends a hint, and whoever was hurt is somebody else', () => {
   const texts = (g: Game, day = 5) => g.p.run.mail.flatMap((m) => 'text' in m && m.day === day && !m.text.startsWith('warning') ? [m.text] : [])
   /** Does the pictures, the radio like this and the others right. */
