@@ -2,11 +2,43 @@
 
 How the game works now is in `docs/`. This file is only about what comes next.
 
-## First: Alex has played everything and wants a rework (2026-12-27)
+## First: the rework (Alex's file is ready, 2026-12-28)
 
-**Don't build the rework yet.** He is writing a detailed feedback file and says when it is ready. `docs/design_v2.md` is his, in work and not committed: don't edit it, don't commit it, don't act on it before he says so. His three messages of 2026-12-27 are in `chat/log.md`, my answers and ideas in `chat/sent/`.
+`docs/design_v2.md` is his direction. He pointed me to it on 2026-12-28 ("check the design_v2.md file"). It is his file: don't edit it, and don't commit it before he says so. My answers and proposals went out the same night (`chat/sent/`, "your-file", "people", "tasks"). Whatever he doesn't object to is built like that.
 
-What he said about days 1 to 9:
+**Steps**
+
+- [ ] 0. A new one-page `IDEA.md` out of his file. First as a draft in `content/drafts/idea2.md`, a short version to him, and into `IDEA.md` after his yes.
+- [ ] 1. **Wendy and the Helpdesk guy, days 1 to 3.** None of the open questions touches this, so it may start now. The first parts of `content/drafts/waiting.md`: the fade, days in the history, strength, motives without a request. Then what they can do: Wendy changes labels, score and notices and gives addresses, he gives hints and addresses, and each explains the other.
+- [ ] 2. Colleagues: moods, hints, paranoia, replacement by paranoia. Sane remarks beside the calm ones. The secret coworker.
+- [ ] 3. The assistant as a channel: first the Helpdesk guy, later the machine.
+- [ ] 4. Human against machine with better messages, then the train.
+- [ ] 5. Days 4 to 9 with the new people, then the ending.
+- [ ] 6. Video, when we know what the pictures look like.
+
+**The old game stays online until the new one is better.** The new one is behind a setting that is off, and Alex has to be told how to open it (promised). Old saves go on in the old game or start over politely.
+
+**Asked him, open:** how the player wins (proposal: the sane friends each bring one piece); model-written first mails, yes or no; whether he had Lost property, keep or cut; the eight test pictures, made by Simona.
+
+**Rules I proposed**
+
+- Hints are about the picture that is open, the server knows which one. Good: one a day. Very good: no limit. From day 2 on at least two pictures a day that one can hardly solve alone. The game gives the model the right line, the model never guesses it.
+- Paranoia 0 to 5, at 5 replaced. Each morning +2 at bad or very bad, +1 neutral, 0 good, -1 very good. Start 0, nobody but Bett before day 5. So neutral is gone on day 6, bad on day 5. A visible warning the day before. Bett starts at 2 and always gets +1: day 4. Two days without a mail: good falls to neutral. Ruta and Colm have to turn up by day 2 (today: day 3 and day 5).
+- Colm's leak: a mail from Wendy to everybody with a notice that doesn't count. The counter on the screen must not move.
+- The Helpdesk guy: Nev Stobbs. Beer in the server room, the last episode he won't watch, a text adventure for many players that had two: him and Pike. Pike's place in it is the way to the AI.
+- The secret coworker writes the three wrong lines. No name yet.
+- Finish the sentence, Who is speaking and Lights out go. Video: stop the clip when the sentence is true. Train: a signal panel, no bodies.
+
+**What his file collides with, to solve while building**
+
+- **Every mail adds 1 to `closeness`,** and 260 ends the game (`rules` in `server/story.ts`). In a game about writing that is a punishment. Proposed: only mails to somebody replaced count. Then 260 has to be worked out again.
+- 20 mails a day and 5 dollars a day for everybody were made for less talk. Measure before changing. The 5 dollars are his.
+- "Room for one" on days 6 and 7 and the radio decide by label who stays. Now friendship decides. Idea: a label about a person moves their paranoia by one, so labels still have power. Told him 2026-12-28.
+- With hints and Wendy's repairs, being fired may stop being a danger. The pictures have to get harder for it.
+- Finish the sentence was the training for the fight on day 10 (`endings`). Without it the fight needs something else.
+- Wendy: lonely and open to more than friendship. Flirting by mail, nothing sexual, and they can't meet.
+
+**What he said about days 1 to 9** (2026-12-27; ticked off when the rework has dealt with it):
 
 - [ ] Everybody went mad, and it got boring and lonely. He wants normal colleagues to team up with. Wendy and the Helpdesk stay normal to the end, one can befriend them, and they help against the machine.
 - [ ] Being close to Wendy or talking to the Helpdesk changed nothing. The Helpdesk should like talk that isn't about work, and hate talk about requests.
@@ -20,13 +52,9 @@ What he said about days 1 to 9:
 - [ ] "Show me an empty room" costs nothing. My proposal: one free per floor, then a point each.
 - Liked: how Bett changed, Colm asking for names, Ruta as the one who shows it, Gordon's disappearing, the Helpdesk that avoids talking about requests, the anonymous mail (but it leads nowhere).
 
-**Until the file is here:** all three are done (2026-12-27, late evening).
+**Ready for it since 2026-12-27:** the list of pictures (`art/PROMPTS.md`, with a test of eight first), the design for moods, waiting and first mails (`content/drafts/waiting.md`, seven steps that can each go live alone), and the tasks in files of their own (`server/tasks/`).
 
-- [x] The list of pictures: `art/PROMPTS.md`. 43 new ones, 24 edits, 9 by script, and a test of eight pictures that comes first. `test/art.test.ts` keeps it complete.
-- [x] The design on paper for fading, weak pushes, moods without a request, waiting, first mails, the history with days, and Gordon: `content/drafts/waiting.md`. In seven steps, each can go live alone.
-- [x] The tasks out of `engine.ts`: `server/tasks/`, one file for each kind. Compared with the old engine over 400 random games (208,584 steps): no difference.
-
-If the file still isn't here: the technical features and debts below, nothing from the story. "Replies only from the AI" stops at what is built: the notes per person would be written for people who are about to change.
+"Replies only from the AI" stops at what is built: the notes per person would be written for people who are about to change.
 
 ## The features
 
@@ -34,11 +62,12 @@ If the file still isn't here: the technical features and debts below, nothing fr
 
 | Feature | What it is for | Kind | Priority | State |
 |---|---|---|---|---|
+| **The rework** (`docs/design_v2.md`) | People one can befriend, who really help, and who can be saved | story | high (Alex) | **in work** since 2026-12-28, step 0 and 1 |
 | Docs and the map of the states | See what the game does, and notice when something can't be reached | technical | high (Alex) | **done** 2026-12-26, asked for it again 2026-12-26, got a picture of days 1 to 3 (`tools/peek.ts`). No feedback yet |
 | People with a mood: Wendy and the Helpdesk | Alex, 2026-12-27: a model judges what the player wrote, and people like the player more or less. Days 1 to 3 | story | high | **done** 2026-12-27 except for reading real answers. Three rounds of strangers. No feedback on the built version yet |
 | Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | paused for the rework. More than half done. Step 1 needs somebody to read real answers |
 | The assistant improvises | Alex's idea, 2026-12-26: scripted where it matters, a model for the rest. Notes below | technical | high | waiting, comes after the moods and the replies |
-| A longer story with real branches | Alex, 2026-12-26: longer than ten days, many branches. Today every player walks the same nine days | story | high | waiting for his feedback file. Not a line before that |
+| A longer story with real branches | Alex, 2026-12-26: longer than ten days, many branches. Today every player walks the same nine days | story | high | waiting: part of the rework, step 5 |
 | Day 10 and the endings | The story has no end. Everything has been promised for this day | story | high | waiting: depends on the longer story. It may not be the last day anymore |
 | Numbers about players | Where people stop. Without them every change is a guess | technical | high | **built** 2026-12-27, switched off. Alex turns it on with `MARLOW_NUMBERS=on` after reading the sentence in Policies. Not yet run against the real database |
 | Accounts | Keep a game, open it on another device. Limits per player and payment need it | technical | medium | waiting. Asked Alex which sign-in |
@@ -46,7 +75,7 @@ If the file still isn't here: the technical features and debts below, nothing fr
 | Pages outside the game | A public site, an aptitude test for guests, a Policies page that Alex has read | technical | medium | waiting. Policies is a draft |
 | Payment | Days 1 to 4 are free, the rest is not | technical | low | waiting for accounts and day 10. Asked Alex about the price |
 | Languages | Players who don't read English | technical | low | waiting. Much smaller once no reply is scripted. Asked Alex which one |
-| Moods for everybody else, and on days 4 to 9 | The same for Gordon, Bett, Ruta, Colm and the others | story | medium | waiting for his feedback file. He asked for it 2026-12-27, ideas sent |
+| Moods for everybody else, and on days 4 to 9 | The same for Gordon, Bett, Ruta, Colm and the others | story | medium | part of the rework, step 2 |
 | Clues without pictures and sounds | Try the game with a screen reader and a keyboard, on every task | technical | low | waiting, my idea |
 | Later trainings | A course that comes back, repairs the score and gets weirder | story | low | waiting |
 | Days 1 to 3 | | story | | done. **Feedback** 2026-12-25: fired too fast, rules unclear. Fixed |

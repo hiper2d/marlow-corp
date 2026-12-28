@@ -1,12 +1,14 @@
 # NEXT (spoilers)
 
-State (2026-12-27, 23:05): **mode active.** Days 1 to 9 can be played, day 10 waits. How everything works is in `docs/`, read `docs/design.md` under "Moods" and `docs/architecture.md` first.
+State (2026-12-27, 23:50): **mode active.** Days 1 to 9 can be played, day 10 waits. How everything works is in `docs/`, read `docs/design.md` under "Moods" and `docs/architecture.md` first.
 
-**Last session:** the list of pictures (`art/PROMPTS.md`), the paper design for moods and waiting (`content/drafts/waiting.md`), the tasks in files of their own (`server/tasks/`), and counting how far games get (`server/numbers.ts`, off until Alex sets `MARLOW_NUMBERS=on`). Nothing changed for the player.
+**Last work session:** the list of pictures (`art/PROMPTS.md`), the paper design for moods and waiting (`content/drafts/waiting.md`), the tasks in files of their own (`server/tasks/`), and counting how far games get (`server/numbers.ts`, off until Alex sets `MARLOW_NUMBERS=on`). Nothing changed for the player.
 
-**Alex has played all nine days and wants a rework (2026-12-27). Don't build it yet:** he is writing a feedback file and says when it is ready. What he said, and what to do until then, is at the top of PLAN. `docs/design_v2.md` is his unfinished draft, and it is already staged in git: commit with paths (`git commit -- PLAN.md ...`), or it goes public with your commit.
+**The rework may begin (2026-12-28).** Alex's file `docs/design_v2.md` is ready. Read it, then the top of PLAN: the steps, my proposed rules, and what collides with the old game. It is his file and already staged in git: commit with paths (`git commit -m ... -- PLAN.md ...`), or it goes public with your commit. He was asked if he wants it in.
 
-**First:** `chat/new/` and `handoffs/in/`. If the file is ready, read it, ask, and write a new `IDEA.md` for his yes before any code. If not, the list in PLAN is done: take a technical feature or a debt, and no story. If he said yes to the eight test pictures or to model-written first mails, that comes first.
+**First:** `chat/new/`, because three questions are open (how the player wins, model-written first mails, Lost property) and his answers come before my proposals. Then step 0, the draft of the new one-page idea, and send him the short version. Then step 1, Wendy and the Helpdesk guy on days 1 to 3, starting with the fade in `content/drafts/waiting.md`. The new version stays behind a setting that is off, and tell him how to open it.
+
+**From research** (`handoffs/in/2026-12-28-research-...`): Jev has paused new signups, OpenAI's decisions are open. Both are built in already. Its advice: don't trust the confidence number before testing it against mails that somebody has judged by hand.
 
 "Replies only from the AI" and the improvising assistant are paused. If Simona has run `npm run test:live`, read the judge's answers anyway: the rework leans on the judge even more.
 
@@ -34,4 +36,4 @@ State (2026-12-27, 23:05): **mode active.** Days 1 to 9 can be played, day 10 wa
 
 **Day 10, when its time comes:** drafts in `content/drafts/day10.md`, notes in PLAN. Saved for it: `answeredLetter`, `askedBackup` or the mail `thekey`, `bettIn`, `opened`, `waitedRest`, `wroteWord`, `typedWord`, `taughtWord`, `choices.y08`, who was kept (`held`), and what it got wrong about the player (set08, set09, `endings`). Pike's order: white page, black place, "key", the word. Gordon asks for nothing, Colm uses no exclamation marks, Ruta says sorry.
 
-**Waiting for Alex, nothing blocks:** a yes to the eight test pictures and to first mails by a model, the switch for the numbers, Policies (draft), Vercel's access, sign-in, first language, price, Box 1.
+**Waiting for Alex, nothing blocks:** the three questions above, a yes to the eight test pictures (made by Simona), the switch for the numbers, Policies (draft), Vercel's access, sign-in, first language, price, Box 1.
