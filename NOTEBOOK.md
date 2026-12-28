@@ -41,13 +41,10 @@
 - The house picture turns the dinner around. There the company saw one too many, here it refuses to see one.
 - The best line of day 2 is the player's own label coming back as "your writing sample". No writing needed, just their pick.
 - Martin is the lad before the player. He couldn't spell, and then one day he could. That is what "replaced" looks like, told on day 2, shown on day 4.
-- **First two strangers:** remembered their own meal with the chair in it, "dont write to him. somebody will answer", Gordon's "very smooth wall", and the sample made from their own pick. Bored in day 1 from picture 3 to 7.
-  **"Give me a sign that my choices matter."** Three floors of Lights out are one too many when nothing strange happens.
 - **Alex plays (2026-12-25), three days, the first human.** Day 1: 8 of 10 wrong, probably on purpose, for the jokes. Day 2: 8 of 10 right, and still the second
   notice, because the score was 69 and the line is 70. "I tried to do everything right." Day 3: 3 of 8, fired. He read the sentence game backwards and tried to
   hit the guess ("morning", "cup"). The rule stood on the first page only. **A rule that turns the usual one around has to stand on every page.**
 - He took the wrong answers on day 3 that sound like the game talking. A player who looks for the story picks those, and pays for it. That is the squeeze, but on day 3 it is too early to pay that much.
-- Same model for everybody would make all voices cousins. A random band helps, and a replaced person on another model is the replacement done for real.
 - **Night porter, after Alex's push (2026-12-25).** His falling number is better than my moving person: you see it go. The trick is what it means: the number was right, so somebody had to stop being there.
   **Horror that keeps the rules of the puzzle beats horror that breaks them.** The other porter counts as a person, so he is a sum before he is a scare.
 - **The falling number, built (2026-12-25).** The best part wasn't planned: when the 1 is gone the room is a zero, so half the floor goes dark by itself, one wave. The person's light is somewhere in it and you can't say which.
@@ -142,7 +139,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
   That needs single notes played by code, not one finished track. Suno can't do it.
 
 ## Moods (2026-12-26)
-- Four strangers, days 1 to 3. All four fear for Bett on their own, and all four say that the chair is theirs. The Helpdesk is "dry, wants to be left alone" to everybody after one mail.
 - A misjudged mail reads like a bug, not like a mood. Sentences that depend on a verdict must also be true if the verdict is wrong.
 - Bett's "lovely to hear from you" is what she would never say, and on day 4 she says it. Wait for somebody to notice.
 - Five states made favors cheaper to write and dearer to get: a name is worth one yes, a lost notice two. Between the two lies the player who only did it once.
