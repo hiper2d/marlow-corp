@@ -12,7 +12,8 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `shared/types.ts` | What client and server say to each other: `View` and `Action` |
 | `shared/floor.ts` | The rules of Lights out |
 | `server/app.ts` | The API: login, limits, checking what comes in |
-| `server/engine.ts` | The state machine. Runs any story, knows none |
+| `server/engine.ts` | The state machine: days, mails, conditions, the view. Runs any story, knows none |
+| `server/tasks/` | The tasks. One file for each kind, `index.ts` puts them together, `kind.ts` says what each has to be able to do |
 | `server/types.ts` | What a story is made of, and what a save holds |
 | `server/moods.ts` | How people feel about the player, worked out from what the judge said |
 | `server/story.ts` | The story as data: states, conditions, who answers when |
@@ -34,6 +35,18 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 5. `engine.view` builds the answer field by field. Nothing reaches the browser unless it is named there.
 
 **A mail, with AI switched on:** the action saves the mail, moves the story and notes what the character might say. The client then calls `POST /api/me/answer`. The server hands the mail out once, asks the models outside of the save, and stores the result. If the mail may be an answer to somebody's request, the judge comes first (`engine.judged`), so the writer already knows the new mood. The judge has three seconds, and without a verdict the mail is written all the same. After a failure the client asks again and gets another model, or a pause. If nobody comes back within 45 seconds, the mail is handed out again.
+
+## A task
+
+The engine knows sets and how far they are. What is done in them is in `server/tasks/`. Every kind can do the same few things:
+
+- `inGame`: the set as it is in this game, drawn from the pile and with the player's own words in it.
+- `isDone`: whether one task of it is finished.
+- `show`: what the browser may see of it.
+- `act`: saves the player's answer and says what it does, in points for the quality score and in how much MARLOW learns. The engine adds both up.
+- `after`: what the portal says about the last answer, if this kind has anything to say.
+
+A new kind needs its file, a line in `index.ts`, a type in `content.ts` and `shared/types.ts`, a check in `content/check.mjs`, a page in the client, and a move in `tools/walk.ts`. To cut one, take it out of `pool` in the story first. Games that have already drawn it still need its file.
 
 ## A save
 

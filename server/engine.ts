@@ -1,84 +1,34 @@
 // The state machine. The story is data (story.ts); this file only knows how to run it.
-import { DOMAIN, MAIL_LIMITS, type Action, type Floor, type Mail, type Opened, type SentMail, type View, type Work } from '../shared/types.ts'
-import { count, darkRooms, dropNumber, isBusy, isDone, moveSomebody, safeRoom, stepPorter, around, apart, closeIn, type FloorMap } from '../shared/floor.ts'
+import { DOMAIN, MAIL_LIMITS, type Action, type Mail, type SentMail, type View, type Work } from '../shared/types.ts'
 import { choose, join, SIGNATURE, type Answer } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
 import { answer as machine, isWord } from './terminal.ts'
-import { moodFacts, type CallText, type FloorText, type LightsSet, type LostText, type PairText, type PictureSet, type SentenceText, type SetTask, type TaskSet, type TaskType } from './content.ts'
+import { moodFacts, type LightsSet } from './content.ts'
 import { createMoods } from './moods.ts'
-import type { Condition, State, Story, SavedMail, SavedText, Waiting, Ask, SavedSent, SavedFloor, Pick, Run, Progress } from './types.ts'
+import { createTasks, TITLES } from './tasks/index.ts'
+import { shuffled } from './tasks/draw.ts'
+import { layout, lying } from './tasks/lights.ts'
+import type { Condition, State, Story, SavedMail, SavedText, Waiting, Ask, SavedSent, Run, Progress } from './types.ts'
 
 export type * from './types.ts'
+export { TITLES, layout }
+export { drawTasks } from './tasks/draw.ts'
 
 const ADDRESS = /[a-z0-9.]+@marlow\.corp/g
 /** How many old answers a model sees, how many models are tried in a row, and how long the mail then waits for the next try (milliseconds). The last one is repeated. */
 const EXAMPLES = 10, TRIES = 3, PAUSES = [60_000, 5 * 60_000, 15 * 60_000]
 
 export function createEngine(story: Story, random: () => number = Math.random, clock: () => number = Date.now, /** How long one try of a model may take, in milliseconds. 0: there is no model, and the script answers. */ hold = 0) {
-  const { allRequests, requestsOf, standing, moodAt, rank, feels, feelsLike, feelings, requestFor } = createMoods(story)
+  const moods = createMoods(story), { allRequests, requestsOf, standing, moodAt, rank, feels, feelsLike, feelings, requestFor } = moods
+  const tasks = createTasks({ story, holds }, moods), { setOf, doneIn, labeled, currentTasks } = tasks, { isHeld, isRight, picked, corrected } = tasks.pictures
   const moodNames = Object.entries(story.moods ?? {}).flatMap(([x, m]) => moodFacts(x, m))
   const stateOf = (run: Run): State => {
     const state = story.states[run.state]
     if (!state) throw new Error(`no state ${run.state}`)
     return state
   }
-  const floorOf = (run: Run, f: FloorText) => {
-    const { id } = f, map = layout(f, run.seed)
-    const saved: SavedFloor = run.floors[id] ?? { off: [], busy: [] }
-    return { off: saved.off, busy: saved.busy, map: saved.map ?? map }
-  }
-  /** Nothing goes dark by itself on the player's own floor. */
-  const darkOf = (f: FloorText, map: FloorMap, off: number[]) => f.closing ? new Set(off) : darkRooms(map, off)
-  /** The last word the player ended a sentence with. Short enough for a floor, or another one. */
-  function lastWord(run: Run): string {
-    const word = Object.values(run.endings).at(-1)?.match(/[a-z]+(?=[^a-z]*$)/i)?.[0].toUpperCase() ?? ''
-    return word.length >= 3 && word.length <= 8 ? word : 'STAY'
-  }
-  /** After every press: the other porter takes a step, and one more letter is there. */
-  function follow(run: Run, f: FloorText, room: number) {
-    const { off, busy, map } = floorOf(run, f), saved = run.floors[f.id], dark = darkRooms(map, off)
-    if (f.porter && dark.size >= f.porter) saved.porter = stepPorter(map, off, busy, saved.porter ?? null, room)
-    if (!f.letters) return
-    const blank = [...dark].filter((r) => count(map, r) === 0).sort((a, b) => a - b), word = lastWord(run)
-    if (saved.letters) saved.letters = { ...saved.letters, shown: Math.min(saved.letters.shown + 1, saved.letters.rooms.length) }
-    else if (blank.length >= word.length) saved.letters = { rooms: blank.slice(0, word.length), shown: 1 }
-  }
-  const floorDone = (run: Run, f: FloorText) => { const { map, off } = floorOf(run, f); return f.closing ? off.length === map.join('').length - 1 : isDone(map, off) }
-  /**
-   * From level 3 on the tasks use the player's own words: {end:q08|you} is how they ended a sentence, or "you". {mails} is how many mails
-   * they wrote, {mine|text} the beginning of the latest one. {again|text} is how they ended the sentence before `id`, if they had used that ending already. One pass, so that braces in the player's words stay what they are.
-   */
-  const own = (run: Run, text: string, id?: string) => text.replace(/\{(end|mails|mine|again)(?::(\w+))?(?:\|([^}]*))?\}/g, (_, what, of, other) => {
-    if (what === 'again') return habit(run, id) ?? other
-    if (what === 'end') return run.endings[of]?.replace(/[.!?]+$/, '') || other
-    if (what === 'mails') return run.sent.length ? run.sent.length === 1 ? 'The one mail that you wrote' : `The ${run.sent.length} mails that you wrote` : "The mails that you didn't write"
-    return /^.{12,130}?(?=[.!?\n]|$)[.!?]*/.exec(run.sent.at(-1)?.body ?? '')?.[0] ?? other
-  })
-  /** Whoever ends every sentence with the same words is easy to guess. The ending right before this sentence, if it wasn't the first time. Whoever thinks of something new is free again. */
-  function habit(run: Run, before?: string): string | undefined {
-    const ids = Object.keys(run.endings), said = ids.slice(0, before && ids.includes(before) ? ids.indexOf(before) : ids.length).map((id) => run.endings[id])
-    const last = said.pop()
-    return last !== undefined && said.some((x) => sameEnding(x, last)) ? last : undefined
-  }
-  const ownAll = (run: Run, all: Record<string, string>) => Object.fromEntries(Object.entries(all).map(([id, text]) => [id, own(run, text)]))
   const isReplaced = (run: Run, person: string) => story.replaced[person] <= run.day && (!story.replacedWhen?.[person] || holds(run, story.replacedWhen[person]))
   const isGone = (run: Run, person: string) => !!story.gone[person] && holds(run, story.gone[person])
-  /** A set as it is in this game. */
-  const setOf = (run: Run, id: string): TaskSet => {
-    const set = story.sets[id]
-    return set.type === 'sentence' ? { ...set, tasks: drawTasks(set, run.seed).map((t) => ({ ...t, guess: own(run, t.guess, t.id) })) }
-      : set.type === 'person' ? { ...set, tasks: drawTasks(set, run.seed).map((t) => ({ ...t, options: ownAll(run, t.options) })) } : set.type === 'lost' ? { ...set, tasks: drawTasks(set, run.seed).map((t) => ({ ...t, item: own(run, t.item) })) } : set.type === 'speaking' ? { ...set, tasks: drawTasks(set, run.seed).map((t) => ({ ...t, lines: t.lines.map(([who, line]): [0 | 1 | 2, string] => [who, own(run, line)]) })) } : set
-  }
-  /** How many pictures or floors of a set are done. */
-  function doneIn(run: Run, set: TaskSet): number {
-    if (set.type === 'picture') return run.picks.filter((p) => p.set === set.id).length
-    if (set.type === 'sentence') return set.tasks.filter((t) => Object.hasOwn(run.endings, t.id)).length
-    if (set.type === 'person') return set.tasks.filter((t) => Object.hasOwn(run.choices, t.id)).length
-    if (set.type === 'lost') return set.tasks.filter((t) => Object.hasOwn(run.choices, t.id)).length
-    if (set.type === 'speaking') return set.tasks.filter((t) => Object.hasOwn(run.calls, t.id)).length
-    return set.tasks.filter((f) => floorDone(run, f)).length
-  }
-  const labeled = (run: Run, id: string) => doneIn(run, setOf(run, id)) >= story.sets[id].tasks.length
   const finished = (run: Run, id: string) => labeled(run, id) && (!story.surveys[id] || !!run.surveys[id])
 
   function holds(run: Run, c: Condition): boolean {
@@ -124,65 +74,6 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const mail = [...run.mail, ...run.waiting.map((w) => w.mail)].find((m) => 'said' in m && m.said.some((id) => answers.find((a) => a.id === id)?.signals.includes(name)))
     const id = judged?.sent ?? (mail && 're' in mail ? mail.re : ''), body = run.sent.find((s) => s.id === id)?.body ?? ''
     return /[.!?"')]$/.test(body) ? body : `${body}.`
-  }
-  /** Whether the label the player gave can't be corrected. In a `single` set only the first one of those holds. */
-  function isHeld(run: Run, picture: string): boolean {
-    const set = story.sets[run.picks.find((p) => p.picture === picture)?.set ?? '']
-    if (set?.type !== 'picture') return false
-    const stuck = run.picks.filter((p) => p.set === set.id && set.tasks.find((t) => t.picture === p.picture)?.stays?.includes(p.description)).map((p) => p.picture)
-    return set.single ? stuck[0] === picture : stuck.includes(picture)
-  }
-  /** The descriptions of a picture. One that came back remembers what the player said about it. */
-  function texts(run: Run, t: SetTask): Record<string, string> {
-    // Asked again: the lines as they were the first time.
-    const old = t.from && !t.echo && Object.values(story.sets).flatMap((s) => s.type === 'picture' ? s.tasks : []).find((o) => o.picture === t.from)
-    if (old) return texts(run, old)
-    const before = t.from && run.picks.find((p) => p.picture === t.from)?.description, echo = before && t.echo?.[before]
-    const other = t.instead?.find((x) => holds(run, 'held' in x ? { held: x.held } : { picked: x.picked, as: x.as }))
-    return ownAll(run, other ? other.descriptions : echo ? { ...t.descriptions, [t.right[0]]: echo } : t.descriptions)
-  }
-  /** Which line the player would take, by what they have taken so far. Whoever stays the same is known after two pictures, whoever changes every time is not. */
-  function habitOf(run: Run, set: PictureSet, picture: string): string {
-    const old = run.picks.filter((p) => p.set !== set.id), good = (from: number, to: number) => old.filter((p) => p.day >= from && p.day <= to).map((p) => isRight(run, p))
-    const share = (all: boolean[]) => all.filter(Boolean).length / (all.length || 1)
-    const first = old.filter((p) => isHeld(run, p.picture)).length > 1 ? 'c' : share(good(5, 7)) >= .8 ? 'd' : share(good(1, 2)) < .8 ? 'b' : 'a'
-    const at = run.picks.findIndex((p) => p.set === set.id && p.picture === picture), today = (at < 0 ? run.picks : run.picks.slice(0, at)).filter((p) => p.set === set.id)
-    const weight: Record<string, number> = { [first]: 1.5 }
-    today.forEach((p, i) => { weight[p.description] = (weight[p.description] ?? 0) + (i === today.length - 1 ? 1.6 : 1) })
-    return Object.keys(weight).sort((a, b) => weight[b] - weight[a])[0]
-  }
-  const wanted = (run: Run, set: PictureSet, t: SetTask): string[] => set.guesses ? [habitOf(run, set, t.picture)] : set.recalls ? [run.picks.find((p) => p.picture === t.from)?.description ?? 'a'] : t.right
-  function isRight(run: Run, p: Pick): boolean {
-    const set = story.sets[p.set], task = set?.type === 'picture' && set.tasks.find((t) => t.picture === p.picture)
-    return !!task && wanted(run, set as PictureSet, task).includes(p.description)
-  }
-  /** What it had written down about the last picture, on level 4. */
-  function guessed(run: Run, set: TaskSet): Work['guessed'] {
-    const picks = run.picks.filter((p) => p.set === set.id), last = picks.at(-1)
-    if (set.type !== 'picture' || !set.guesses || !last) return null
-    const task = set.tasks.find((t) => t.picture === last.picture)!, id = habitOf(run, set, last.picture)
-    return { text: texts(run, task)[id], same: id === last.description, why: set.guesses[id], known: picks.filter((p) => isRight(run, p)).length }
-  }
-  /** From day 3 on a wrong label is put right in front of the player, so that they can learn what is wanted. */
-  function corrected(run: Run, set: TaskSet): Work['corrected'] {
-    if (set.type !== 'picture' || !set.corrects) return null
-    const pick = run.picks.filter((p) => p.set === set.id).at(-1), task = set.tasks.find((t) => t.picture === pick?.picture)
-    if (pick && task && run.spared === pick.picture) return { text: texts(run, task)[pick.description], stuck: false, full: false, left: true }
-    if (!pick || !task || isRight(run, pick)) return null
-    const { mercy } = story, minds = mercy?.day === run.day && moodAt(run, mercy.person) <= rank(mercy.person, mercy.grudge)
-    return isHeld(run, pick.picture) ? { text: texts(run, task)[pick.description], stuck: true, full: false } : { text: texts(run, task)[wanted(run, set, task)[0]], stuck: false, full: !!task.stays?.includes(pick.description), ...(minds && { sigh: run.picks.filter((p) => p.set === set.id && !isRight(run, p)).length > 1 ? 2 as const : 1 as const }) }
-  }
-  function result(run: Run, set: TaskSet): Work['result'] {
-    if (set.type !== 'person' || !labeled(run, set.id)) return null
-    return { found: set.tasks.filter((t) => run.choices[t.id] === t.right).length, text: set.outro }
-  }
-  function why(run: Run, set: TaskSet): string | null {
-    const last = set.type === 'lost' ? set.tasks[doneIn(run, set) - 1] : undefined
-    return last && !last.right.includes(run.choices[last.id]) ? last.why : null
-  }
-  function picked(run: Run, picture: string): string {
-    const pick = run.picks.find((p) => p.picture === picture), set = pick && story.sets[pick.set]
-    return set?.type === 'picture' ? texts(run, set.tasks.find((t) => t.picture === picture)!)[pick!.description] : ''
   }
   /** {wrote:signal} and {pick:picture} put the player's own words into a mail. */
   const fill = (run: Run, body: string) => body.replace(/\{(wrote|pick):(\w+)\}/g, (_, what, id) => what === 'wrote' ? wrote(run, id) : picked(run, id))
@@ -404,21 +295,6 @@ export function createEngine(story: Story, random: () => number = Math.random, c
 
   const canClockOut = (run: Run) => stateOf(run).clockOut.some((c) => holds(run, c))
 
-  /** The next thing to do in each of today's sets. */
-  type Current = { type: 'lost'; set: string; task: LostText } | { type: 'picture'; set: string; task: SetTask } | { type: 'lights'; set: string; task: FloorText } | { type: 'sentence'; set: string; task: SentenceText } | { type: 'person'; set: string; task: PairText } | { type: 'speaking'; set: string; task: CallText }
-  function currentTasks(run: Run): Current[] {
-    if (run.training) return []
-    return run.sets.flatMap((id): Current[] => {
-      const set = setOf(run, id)
-      if (set.type === 'picture') { const task = set.tasks.find((t) => !run.picks.some((p) => p.set === id && p.picture === t.picture)); return task ? [{ type: set.type, set: id, task }] : [] }
-      if (set.type === 'sentence') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
-      if (set.type === 'person') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
-      if (set.type === 'lost') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
-      if (set.type === 'speaking') { const task = set.tasks[doneIn(run, set)]; return task ? [{ type: set.type, set: id, task }] : [] }
-      const task = set.tasks.find((f) => !floorDone(run, f))
-      return task ? [{ type: set.type, set: id, task }] : []
-    })
-  }
   /** A label that can't be corrected is never made good again: each one takes its price off the best score there is. */
   const best = (run: Run) => 100 + story.rules.wrong * run.picks.filter((p) => isHeld(run, p.picture)).length
   const score = (run: Run, change: number) => { run.quality = Math.max(0, Math.min(best(run), run.quality + change)) }
@@ -535,76 +411,6 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       }
     } else if (a.type === 'sendMail') {
       send(run, a)
-    } else if (a.type === 'pick') {
-      const current = currentTasks(run).find((t) => t.type === 'picture' && t.task.picture === a.picture)
-      if (current?.type !== 'picture' || !Object.hasOwn(current.task.descriptions, a.description)) return
-      const pick: Pick = { day: run.day, set: current.set, picture: a.picture, description: a.description }
-      run.picks.push(pick)
-      const right = isRight(run, pick)
-      const { mercy } = story
-      if (!right && mercy?.day === run.day && !run.spared && !isHeld(run, pick.picture) && feelsLike(run, mercy.person, mercy.from)) { run.spared = pick.picture; return settle(p) }
-      if (right) run.closeness++
-      score(run, right ? story.rules.right : story.rules.wrong)
-    } else if (a.type === 'mark') {
-      const current = currentTasks(run).find((t) => t.type === 'speaking' && t.task.id === a.call)
-      if (current?.type !== 'speaking' || a.marks.length !== current.task.lines.length) return
-      run.calls[a.call] = a.marks
-      const right = current.task.lines.every(([who], i) => who === 0 || who === a.marks[i])
-      if (right) run.closeness++
-      score(run, right ? story.rules.right : story.rules.wrong)
-    } else if (a.type === 'sort') {
-      const current = currentTasks(run).find((t) => t.type === 'lost' && t.task.id === a.item), set = current && story.sets[current.set]
-      if (current?.type !== 'lost' || set?.type !== 'lost' || !Object.hasOwn(set.boxes, a.box)) return
-      run.choices[a.item] = a.box
-      const right = current.task.right.includes(a.box)
-      if (right) run.closeness++
-      score(run, right ? story.rules.right : story.rules.wrong)
-    } else if (a.type === 'choose') {
-      const current = currentTasks(run).find((t) => t.type === 'person' && t.task.id === a.pair)
-      if (current?.type !== 'person' || !Object.hasOwn(current.task.options, a.option)) return
-      run.choices[a.pair] = a.option
-      const right = a.option === current.task.right
-      if (!right) run.closeness++ // here it learns from being taken for a person
-      score(run, right ? story.rules.right : story.rules.wrong)
-    } else if (a.type === 'finish') {
-      const current = currentTasks(run).find((t) => t.type === 'sentence' && t.task.id === a.sentence)
-      if (current?.type !== 'sentence') return
-      run.endings[a.sentence] = a.ending
-      run.closeness++ // every ending teaches it, a surprising one most of all
-      if (!sameEnding(a.ending, current.task.guess)) score(run, story.rules.right)
-    } else if (a.type === 'switch') {
-      const current = currentTasks(run).find((t) => t.type === 'lights' && t.task.id === a.floor)
-      if (current?.type !== 'lights') return
-      const { id, moves, falls } = current.task, saved = run.floors[id], { off, busy, map } = floorOf(run, current.task)
-      if (a.room < 0 || a.room >= map.join('').length || busy.includes(a.room) || darkOf(current.task, map, off).has(a.room)) return
-      if (isBusy(map, a.room)) {
-        run.floors[id] = { ...saved, hint: undefined, off, busy: [...busy, a.room] }
-        // It is the player's own light, so it costs nothing.
-        if (current.task.closing) return
-        follow(run, current.task, a.room)
-        score(run, story.rules.startled)
-      } else if (current.task.closing) {
-        run.floors[id] = { ...saved, hint: undefined, busy, ...closeIn(map, off, a.room, saved?.porter ?? null) }
-        if (floorDone(run, current.task)) { run.closeness++; score(run, story.rules.right) }
-      } else {
-        const now: SavedFloor = run.floors[id] = { ...saved, hint: undefined, off: [...off, a.room], busy }
-        const dark = darkRooms(map, now.off)
-        if (moves && !now.map && dark.size >= moves && !isDone(map, now.off)) {
-          const moved = moveSomebody(map, now.off, busy)
-          if (moved) Object.assign(now, { map: moved, off: [...dark] })
-        }
-        if (falls && !now.map && dark.size >= falls && !isDone(map, now.off)) {
-          const fallen = dropNumber(map, now.off, busy)
-          if (fallen) Object.assign(now, { map: fallen.map, off: [...dark], fell: fallen.room })
-        }
-        follow(run, current.task, a.room)
-        if (isDone(map, now.off)) { run.closeness++; score(run, story.rules.right) }
-      }
-    } else if (a.type === 'hint') {
-      const current = currentTasks(run).find((t) => t.type === 'lights' && t.task.id === a.floor)
-      if (current?.type !== 'lights') return
-      const { off, busy, map } = floorOf(run, current.task), hint = current.task.closing ? [...map.join('')].findIndex((c, i) => c !== 'P' && !off.includes(i)) : safeRoom(map, off, busy)
-      if (hint !== null) run.floors[a.floor] = { ...run.floors[a.floor], off, busy, hint }
     } else if (a.type === 'heard') {
       if (story.helper.lines.some((l) => l.id === a.line) && !run.heard.includes(a.line)) run.heard.push(a.line)
     } else if (a.type === 'train') {
@@ -632,6 +438,9 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       if (run.waiting.some((w) => !(hold && w.held !== undefined))) arrive(run, true)
       else run.clockedOut = true
       return
+    } else {
+      const done = tasks.answer(run, a)
+      if (done) { run.closeness += done.learned; score(run, done.points) }
     }
     settle(p)
   }
@@ -658,78 +467,39 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     return given.filter((id) => id !== run.training?.id).map((id) => ({ title: story.trainings[id].title, slides: story.trainings[id].slides }))
   }
 
-  const farthest = (map: FloorMap) => { const all = [...map.join('')], you = all.indexOf('P'); return Math.max(...all.map((_, i) => apart(map, i, you))) }
-  /** Where people sit stays on the server, except where the player has been. */
-  function floor(run: Run, set: LightsSet, f: FloorText): Floor {
-    const { id, name } = f, at = set.tasks.indexOf(f), last = at === set.tasks.length - 1
-    // Everybody met in this set so far. Each line is said once.
-    const met = set.tasks.slice(0, at + 1).reduce((n, t) => n + (run.floors[t.id]?.busy.length ?? 0), 0)
-    const above = set.tasks.slice(0, at).find((t) => run.floors[t.id]?.fell !== undefined)
-    const { off, busy, map } = floorOf(run, f), dark = darkOf(f, map, off), rooms = [...map.join('')], saved = run.floors[id]
-    // He has gone on ahead once a floor is done.
-    const porter = isDone(map, off) && !f.closing ? null : saved?.porter ?? null, close = porter === null ? [] : around(map, porter)
-    return {
-      id, name, moved: !!run.floors[id]?.map && run.floors[id].fell === undefined, width: map[0].length, people: rooms.filter((r) => r === 'P').length,
-      rooms: rooms.map((_, i) => dark.has(i) ? count(map, i) + (close.includes(i) ? 1 : 0) : busy.includes(i) ? 'busy' : 'lit'),
-      fell: run.floors[id]?.fell ?? null,
-      lying: last && above ? run.floors[above.id].fell! % above.map[0].length : null,
-      porter, letters: saved?.letters ? saved.letters.rooms.slice(0, saved.letters.shown).map((room, i) => ({ room, letter: lastWord(run)[i] ?? '' })) : [],
-      hint: run.floors[id]?.hint ?? null,
-      note: f.closing && porter !== null ? f.closing[farthest(map) - apart(map, porter, rooms.indexOf('P'))] ?? null : null,
-      said: busy.length ? set.startled?.[met - 1] ?? null : null,
-    }
-  }
-
   function work(run: Run, employee: string): Work[] {
-    const tasks = currentTasks(run)
     return run.sets.map((id, i): Work => {
-      const set = setOf(run, id), now = tasks.find((t) => t.set === id), done = doneIn(run, set)
       const survey = labeled(run, id) ? story.surveys[id] : undefined, asked = survey && !run.surveys[id]
-      const last = set.type === 'lights' ? set.tasks.filter((f) => floorDone(run, f)).at(-1) : undefined, lastFloor = set.type === 'lights' && last ? floor(run, set, last) : null
-      const ended: Opened[] = set.type !== 'sentence' ? [] : set.tasks.filter((t) => Object.hasOwn(run.endings, t.id)).map((t) => {
-        const ending = run.endings[t.id], same = sameEnding(ending, t.guess)
-        return { id: t.id, start: t.start, ending, guess: t.guess, same, said: same ? t.same : t.differs }
-      })
       return {
-        number: i + 1, title: TITLES[set.type], done, total: set.tasks.length, finished: finished(run, id),
-        task: now?.type === 'picture' ? {
-          type: 'picture', picture: now.task.picture, again: set.type === 'picture' && !!set.recalls, alt: story.pictures[now.task.picture],
-          options: shuffled(employee + now.task.picture, Object.entries(texts(run, now.task))).map(([id, text]) => ({ id, text })),
-        } : now?.type === 'lights' && set.type === 'lights' ? { type: 'lights', intro: set.intro, floor: floor(run, set, now.task) }
-          : now?.type === 'sentence' && set.type === 'sentence' ? { type: 'sentence', id: now.task.id, intro: set.intro, start: now.task.start }
-          : now?.type === 'person' && set.type === 'person' ? { type: 'person', id: now.task.id, intro: set.intro, options: shuffled(employee + now.task.id, Object.entries(now.task.options)).map(([id, text]) => ({ id, text })) }
-          : now?.type === 'lost' && set.type === 'lost' ? { type: 'lost', id: now.task.id, intro: set.intro, item: now.task.item, book: set.book, boxes: Object.entries(set.boxes).map(([id, text]) => ({ id, text })) }
-          : now?.type === 'speaking' && set.type === 'speaking' ? { type: 'speaking', id: now.task.id, intro: set.intro, title: now.task.title, lines: now.task.lines.map(([, text]) => text) } : null,
+        number: i + 1, finished: finished(run, id), ...tasks.show(run, id, employee),
         survey: asked ? survey.questions.map(({ id, text, options }) => ({ id, text, options: Object.entries(options).map(([id, text]) => ({ id, text })) })) : null,
         feedback: survey && !asked ? survey.feedback.map(({ from, text }) => {
           const person = from ? story.people[from] : null
           return { from: person?.name ?? null, address: person?.address ?? null, text }
         }) : null,
-        corrected: corrected(run, set), guessed: guessed(run, set), result: result(run, set), why: why(run, set),
-        lastFloor,
-        opened: ended.at(-1) ?? null, surprises: ended.filter((e) => !e.same).length,
       }
     })
   }
 
   /** The moments the assistant can speak at. */
   function moments(run: Run): Record<string, boolean> {
-    const pick = run.picks.at(-1), set = pick && story.sets[pick.set], tasks = currentTasks(run)
+    const pick = run.picks.at(-1), set = pick && story.sets[pick.set], open = currentTasks(run)
+    const labels = run.sets.map((id) => story.sets[id]).map((s) => s.type === 'picture' ? corrected(run, s) : null)
     // It has no address, but it reads what comes back.
     const toIt = (s: SavedSent) => /^(assistant|helper|parrot)@/.test(s.to)
-    const seen = (type: string) => tasks.some((t) => t.type === type && doneIn(run, setOf(run, t.set)) === 0)
+    const seen = (type: string) => open.some((t) => t.type === type && doneIn(run, setOf(run, t.set)) === 0)
     return {
       // Until the player has done something today.
       start: worked(run) === 0 && !run.mail.some((m) => m.read && run.day === 1),
       training: !!run.training, firstPicture: !run.training && !run.picks.length, shaped: pick?.picture === story.helper.shapedBy,
       wrong: !!pick && pick.day === run.day && set?.type === 'picture' && !isRight(run, pick) && run.spared !== pick.picture,
-      waiting: run.waiting.length > 0 && tasks.length > 0, bounced: run.mail.some((m) => 'bounce' in m && m.day === run.day && !run.sent.some((s) => s.id === m.bounce && toIt(s))), setDone: run.sets.some((id) => finished(run, id)), addresses: run.addresses.length >= 3,
-      canLeave: canClockOut(run), notice: run.notices > 0, lights: tasks.some((t) => t.type === 'lights' && !!run.floors[t.task.id]), sentence: seen('sentence'),
+      waiting: run.waiting.length > 0 && open.length > 0, bounced: run.mail.some((m) => 'bounce' in m && m.day === run.day && !run.sent.some((s) => s.id === m.bounce && toIt(s))), setDone: run.sets.some((id) => finished(run, id)), addresses: run.addresses.length >= 3,
+      canLeave: canClockOut(run), notice: run.notices > 0, lights: open.some((t) => t.type === 'lights' && !!run.floors[t.task.id]), sentence: seen('sentence'),
       wroteToIt: run.sent.some(toIt), neverWrote: !run.sent.length, wrote: run.sent.length > 0 && !run.sent.some(toIt), newBett: Object.keys(story.replaced).some((p) => isReplaced(run, p) && run.mail.some((m) => m.read && (m.day ?? 0) >= story.replaced[p] && 'text' in m && story.mails[m.text].from === p)),
-      stuck: run.sets.some((id) => corrected(run, story.sets[id])?.stuck), full: run.sets.some((id) => corrected(run, story.sets[id])?.full), opened: run.signals.includes('opened') && !run.screen,
+      stuck: labels.some((l) => l?.stuck), full: labels.some((l) => l?.full), opened: run.signals.includes('opened') && !run.screen,
       // The only signs there are that writing teaches it.
       known: run.sent.length > 0 && run.closeness >= story.rules.promotedAt * .55, nearlyKnown: run.closeness >= story.rules.promotedAt * .8, gone: Object.keys(story.gone).some((x) => run.addresses.includes(story.people[x].address) && isGone(run, x)),
-      fell: tasks.some((t) => t.type === 'lights' && floor(run, story.sets[t.set] as LightsSet, t.task).lying !== null),
+      fell: open.some((t) => t.type === 'lights' && lying(run, setOf(run, t.set) as LightsSet, t.task) !== null),
     }
   }
   function helper(run: Run): View['helper'] {
@@ -777,34 +547,6 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   return { start, act, ask, judged, decide, requestFor, feels, answered, signal, view, moments, fate, isHeld }
 }
 export type Engine = ReturnType<typeof createEngine>
-
-export const TITLES: Record<TaskType, string> = { picture: 'Pictures', lights: 'Lights out', sentence: 'Finish the sentence', person: 'Sounds like a person', lost: 'Lost property', speaking: 'Who is speaking?' }
-
-/** One of the floors written for this place, maybe mirrored. */
-export function layout(f: FloorText, seed: number): FloorMap {
-  const all = [f.map, ...f.more ?? []], map = all[(seed >>> 2) % all.length]
-  const wide = seed & 1 ? map.map((row) => [...row].reverse().join('')) : map
-  return seed & 2 ? [...wide].reverse() : wide
-}
-
-/** As many tasks as the set has, some of them from its pile. Seed 0 is the set as it is written. */
-export function drawTasks<T extends { id: string; pinned?: true }>({ tasks, more = [] }: { tasks: T[]; more?: T[] }, seed: number): T[] {
-  if (!seed || !more.length) return tasks
-  const free = shuffled(String(seed), [...tasks.filter((t) => !t.pinned), ...more].map((t): [string, T] => [t.id, t]))
-  return tasks.map((t) => t.pinned ? t : free.shift()![1])
-}
-
-/** The order of the answers: another one in every game, and always the same in one game. */
-function shuffled<T>(seed: string, options: [string, T][]): [string, T][] {
-  const place = ([id]: [string, T]) => { let h = 2166136261; for (const c of `${id}${seed}${id}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h ^ h >>> 15) >>> 0 }
-  return [...options].sort((a, b) => place(a) - place(b))
-}
-
-/** "A door." is the same as "the door". */
-const sameEnding = (a: string, b: string) => {
-  const plain = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').replace(/^(a|an|the) /, '').trim()
-  return plain(a) === plain(b)
-}
 
 const reply = (subject: string) => /^re:/i.test(subject) ? subject : `Re: ${subject}`
 
