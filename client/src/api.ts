@@ -31,7 +31,8 @@ export const hasToken = () => localStorage.getItem(KEY) !== null
 /** The number this device plays as. It is the first part of the token. */
 export const employee = () => localStorage.getItem(KEY)?.split('.')[0] ?? null
 export const logOut = () => localStorage.removeItem(KEY)
-export const hire = () => call<Slip>('hire', {})
+/** With ?next in the address the second version of the game begins, if this server has it switched on. */
+export const hire = () => call<Slip>('hire', { next: new URLSearchParams(location.search).has('next') })
 export const getView = () => call<View>('me/view')
 export const send = (a: Action) => call<View>('me/action', a)
 /** Lets somebody finish the mail they are writing. */

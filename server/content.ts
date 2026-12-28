@@ -63,6 +63,33 @@ export type Mood = {
   motives: Motive[]
   /** Steps that come from what somebody else was told: a signal that was pushed. */
   also?: { signal: string; step: number }[]
+  /** Overnight the two ends of `states` move one step to the middle, and nothing that happens in the morning leads to the best one. */
+  fades?: true
+  talk?: Talk
+  favors?: Favors
+}
+/** What every mail is judged by, whatever was asked for: how the player talks to this person. If something was asked for, its answers are on the same list, and one is picked out of both. A step up counts once a day, a step down every time. */
+export type Talk = {
+  /** For people who read the map. */
+  wants: string
+  /** The question for the judge, if nothing else was asked for. */
+  judge: string
+  answers: Record<string, { brief: string; means: string; step: number; now?: string }>
+}
+/** What this person can really do for the player. The judge says what a mail asks for, the game decides whether it happens, and the model only tells it. */
+export type Favors = {
+  /** From this state on they do one a day, and want to hear a reason first if there is a `why`. In the best state they do whatever they are asked for, at once. */
+  from: string
+  judge: string
+  why?: string
+  /** Not today anymore. */
+  spent: string
+  /** Not for this player. */
+  cold: string
+  /** Nobody could say whether the mail asks for something, so nothing has happened. */
+  unsure: string
+  /** {what} in `given` is what was done: the label before and after, the line, the address. `nothing`: there is nothing to do. `once`: once a day, however much they like the player. */
+  wishes: Record<string, { does: 'label' | 'score' | 'notices' | 'address' | 'hint'; means: string; given: string; nothing: string; once?: true; /** Whose address. The first one the player doesn't have, if they name nobody. */ who?: string[] }>
 }
 export type Motive = {
   id: string
@@ -137,5 +164,19 @@ export function loadContent(): Content {
     trainings: Object.fromEntries(files('trainings/').map((f) => [f.replace('.json', ''), JSON.parse(text(`trainings/${f}`)) as TrainingText])),
     surveys: Object.fromEntries(files('surveys/').map((f) => [f.replace('.json', ''), JSON.parse(text(`surveys/${f}`)) as Survey])),
     sets: Object.fromEntries(sets.map((s) => [s.id, s])),
+  }
+}
+
+/** The second version of the game (content/next/). What has the same name takes the place of the old one. */
+export function loadNext(old: Content): Content {
+  const named = <T>(dir: string, read: (name: string, raw: string) => T) => Object.fromEntries(files(`next/${dir}/`).map((f) => { const name = f.replace(/\.\w+$/, ''); return [name, read(name, text(`next/${dir}/${f}`))] }))
+  const moods = JSON.parse(text('next/moods.json')) as Record<string, Partial<Mood>>
+  return {
+    ...old,
+    moods: Object.fromEntries(Object.entries({ ...old.moods, ...moods }).map(([x, m]) => [x, { ...old.moods?.[x], ...m } as Mood])),
+    mails: { ...old.mails, ...named('mails', parseMail) },
+    knows: { ...old.knows, ...named('knows', parseFacts) },
+    answers: { ...old.answers, ...named('answers', parseAnswers) },
+    sets: { ...old.sets, ...named('sets', (_, raw) => JSON.parse(raw) as TaskSet) },
   }
 }

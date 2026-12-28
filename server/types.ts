@@ -52,6 +52,9 @@ export type State = {
 }
 
 export type Story = Content & {
+  edition?: 2
+  /** Voice to the name of the prompt and the facts that it has in this version. */
+  as?: Record<string, string>
   /** Day number to the state it starts in. */
   days: Record<number, string>
   states: Record<string, State>
@@ -135,6 +138,8 @@ export type Ask = {
   mood?: string
   /** To be judged before the mail is written, see `judged`. */
   question?: Question
+  /** What the player asks for. Judged at the same time. */
+  wish?: Question
   /** After this one the person is silent for today. */
   last: boolean
   /** All the mail may mention. */
@@ -144,6 +149,8 @@ export type SavedSent = { id: string; key: string; day: number; to: string; subj
 /** `map` is there once somebody has changed rooms or is gone. `fell` is the room whose number fell. */
 export type SavedFloor = { off: number[]; busy: number[]; map?: FloorMap; fell?: number; hint?: number; porter?: number; /** Where the letters go, and how many are there. */ letters?: { rooms: number[]; shown: number } }
 export type Verdict = { request: string; answer: string; sent: string; day: number }
+/** What the player asked somebody for in a mail, and what came of it. `none`: nothing was asked for. `what`: see `Favors`. */
+export type Wish = { person: string; wish: string; sent: string; day: number; outcome: 'none' | 'given' | 'nothing' | 'why' | 'spent' | 'cold'; what?: string }
 export type Pick = { day: number; set: string; picture: string; description: string }
 
 /** Everything that happened to one player so far. A checkpoint is a copy of this. */
@@ -177,6 +184,8 @@ export type Run = {
   signals: string[]
   /** What the judge said, mail by mail. `day` is the day of the mail. The moods follow from this, they are never saved. What somebody else was told is here, too, with the signal as `request`. */
   verdicts: Verdict[]
+  /** Only in games of the second version. */
+  wishes?: Wish[]
   /** The wrong picture that nobody felt like correcting. */
   spared?: string
   /** Somebody has lost a notice for the player. */
@@ -195,6 +204,8 @@ export type Run = {
 
 /** `mornings[n]` is the run as day n + 1 began. */
 export type Progress = {
+  /** Missing: the first version of the game. A game stays in the version it began in. */
+  edition?: 2
   run: Run
   mornings: Run[]
   /** Slot to task type. Outside the run, so that going back to a morning keeps it. */

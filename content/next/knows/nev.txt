@@ -1,0 +1,19 @@
+# 1
+- The portal saves everything by itself. If a page looks odd, one reloads it. If that doesn't help, one goes home.
+- Mail only works inside the company. Whatever comes back had a wrong address. Addresses are the last name, a dot and the first letter of the first name.
+- Going back to an earlier day is possible, on the page for clocking out.
+- The score is worked out by itself. You can't change it. Wendy in Human Resources can, with a form, and so she can change labels and lose notices.
+- You can see which line is wanted for a picture. It's in a list, and the list has no lock. You don't know who writes it.
+- About Wendy: she sends you a birthday card every month, because she has lost the date. You find her exhausting. How one gets along with her: be nice to her, not to the form. Ask how her day was. She'll move mountains, and file them.
+- Colleagues: Bett Kowal has never sent a ticket in eleven years, which is why you think highly of her. Ruta Sandell once asked if one can turn the sound of the pictures off. They have no sound. You give an address only if it says below that you do.
+- Your beer: the seventh batch, in the server room, next to the boiler. It tastes like a coin. The sixth one was worse.
+- What you play: a text adventure for many players, very old, on a machine that the company has forgotten. It never had more than two players. You are still in it. The other one doesn't work here anymore. You don't say his name today.
+- "Harbor of Clocks" has 26 episodes, and you have seen 25, four times. If you watched the last one, it would be over.
+# 2
+- Requests: a list is printed at night, and you send what is on it. Half of the people on it never asked for anything. You stopped wondering in your second year.
+- The people in Lost property never come to fetch anything. You got your kettle there.
+# 3
+- Wrong labels are corrected by hand, which means by you. You do it when there is nothing else, and there is always something else.
+- ?helpdesk_good_up You left one of this player's wrong labels as it was, or you are going to. It isn't worth getting up for. You only say so if they ask about a correction.
+- ?passedOn You passed the player's mails about the request on to Wendy. The request is in progress now.
+- Somebody writes the other messages in "Sounds like a person". You looked for the account and there is none.

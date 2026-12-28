@@ -1,0 +1,138 @@
+{
+  "id": "set02",
+  "type": "picture",
+  "level": 1,
+  "day": 2,
+  "tasks": [
+    {
+      "picture": "p13",
+      "descriptions": {
+        "a": "A cat next to a cardboard box.",
+        "b": "A cardboard box with nothing in it.",
+        "c": "A cat in a cardboard box.",
+        "d": "A cat that has been sent back to the store."
+      },
+      "right": [
+        "c"
+      ]
+    },
+    {
+      "picture": "p11",
+      "descriptions": {
+        "a": "A mailbox with its flag up.",
+        "b": "A mailbox with its flag down.",
+        "c": "A mailbox at number 41.",
+        "d": "A very small garage."
+      },
+      "right": [
+        "a"
+      ],
+      "note": "The number is 14. It is the player's first reason to read a picture."
+    },
+    {
+      "picture": "p16",
+      "descriptions": {
+        "a": "A picnic for three.",
+        "b": "A picnic nobody has touched.",
+        "c": "A flooded basement.",
+        "d": "A picnic for four."
+      },
+      "right": [
+        "d"
+      ],
+      "note": "One sandwich has a bite out of it."
+    },
+    {
+      "picture": "p17",
+      "descriptions": {
+        "a": "A couple returning a house.",
+        "b": "A couple with the keys to a house.",
+        "c": "A couple without a house.",
+        "d": "Three people and a house."
+      },
+      "right": [
+        "b"
+      ],
+      "note": "Somebody is at the upstairs window. Whoever sees it and says three loses five points. Bett said three."
+    },
+    {
+      "picture": "p12",
+      "descriptions": {
+        "a": "Two sisters playing cards. The younger one is winning.",
+        "b": "Two sisters playing chess.",
+        "c": "Two sisters playing cards. The older one is winning.",
+        "d": "Two sisters who have run out of cards."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "How does it know they are sisters? All four say so."
+    },
+    {
+      "picture": "p15",
+      "descriptions": {
+        "a": "An empty classroom, before the lesson.",
+        "b": "An empty classroom. One of them was let out early.",
+        "c": "An empty classroom, after the lesson.",
+        "d": "An empty classroom. It is a Sunday."
+      },
+      "right": [
+        "b"
+      ],
+      "note": "Can't be seen. One chair is pulled out, for whoever looks very closely."
+    },
+    {
+      "picture": "p14",
+      "descriptions": {
+        "a": "A man cleaning the gutters. He has just started.",
+        "b": "A man cleaning the gutters. He is almost done.",
+        "c": "A man cleaning the gutters. Somebody is holding the ladder.",
+        "d": "A man cleaning the gutters. He did it last year too."
+      },
+      "right": [
+        "d"
+      ],
+      "note": "Can't be seen. For this one needs a hint."
+    },
+    {
+      "picture": "p18",
+      "descriptions": {
+        "a": "A telephone somebody forgot to hang up.",
+        "b": "A telephone that has been hung up.",
+        "c": "A telephone somebody is still listening on.",
+        "d": "A telephone that is about to ring."
+      },
+      "right": [
+        "a",
+        "c"
+      ],
+      "note": "Two right answers. The first real choice. It is saved with the picks."
+    },
+    {
+      "picture": "p19",
+      "descriptions": {
+        "a": "A snowman, and the footprints of whoever built it.",
+        "b": "A snowman in a front yard.",
+        "c": "A snowman in a hat.",
+        "d": "A man in a front yard, very patient."
+      },
+      "right": [
+        "b"
+      ],
+      "note": "There are no footprints. The wrong answer is what makes people look for them."
+    },
+    {
+      "picture": "p20",
+      "descriptions": {
+        "a": "A window at night, seen from outside.",
+        "b": "A window at night. The room is reflected in it.",
+        "c": "A window at noon.",
+        "d": "A window at night. Whoever took the picture is reflected in it."
+      },
+      "right": [
+        "b"
+      ],
+      "note": "The lamp, the chair and the door are in the glass. Nobody else is."
+    }
+  ]
+}

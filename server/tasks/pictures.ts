@@ -70,6 +70,17 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
     return set?.type === 'picture' ? texts(run, taskOf(set, picture)!)[pick!.description] : ''
   }
 
+  /** The line that is wanted for a picture of an open set, in words. */
+  const answerTo = (run: Run, set: PictureSet, t: SetTask) => texts(run, t)[wanted(run, set, t)[0]]
+  /** Puts today's last wrong label right, as if the player had said it. Null if there is none. */
+  function mend(run: Run): { before: string; after: string } | null {
+    const pick = run.picks.findLast((p) => p.day === run.day && !isRight(run, p) && !isHeld(run, p.picture) && run.spared !== p.picture), set = pick && story.sets[pick.set]
+    if (!pick || set?.type !== 'picture') return null
+    const t = taskOf(set, pick.picture)!, before = texts(run, t)[pick.description]
+    pick.description = wanted(run, set, t)[0]
+    return { before, after: texts(run, t)[pick.description] }
+  }
+
   const kind: Kind<'picture'> = {
     inGame: (_, set) => set,
     isDone: (run, set, t) => run.picks.some((p) => p.set === set.id && p.picture === t.picture),
@@ -85,5 +96,5 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
     },
     after: (run, set) => ({ corrected: corrected(run, set), guessed: guessed(run, set) }),
   }
-  return { kind, isHeld, isRight, picked, corrected }
+  return { kind, isHeld, isRight, picked, corrected, answerTo, mend }
 }

@@ -1,0 +1,129 @@
+{
+  "id": "set03",
+  "type": "picture",
+  "level": 2,
+  "day": 3,
+  "corrects": true,
+  "tasks": [
+    {
+      "picture": "p25",
+      "descriptions": {
+        "a": "Two boys eating ice cream.",
+        "b": "Two boys. One of them is about to say it wasn't his fault.",
+        "c": "One boy and somebody he describes to his mother.",
+        "d": "Two boys on a wall. The wall was here first."
+      },
+      "right": [
+        "a",
+        "b"
+      ],
+      "note": "Two that fit. The second already knows the next minute."
+    },
+    {
+      "picture": "p21",
+      "descriptions": {
+        "a": "The desk of somebody who will be right back.",
+        "b": "The desk of somebody who said they would be right back.",
+        "c": "A desk with a computer.",
+        "d": "Somebody works here. You said so on your first day."
+      },
+      "right": [
+        "d",
+        "c",
+        "a"
+      ],
+      "from": "p04",
+      "echo": {
+        "a": "You said it was an aquarium. We are still looking for the fish.",
+        "c": "A waiting room. Somebody is still waiting.",
+        "d": "The computer is happy in its pot. It has grown."
+      }
+    },
+    {
+      "picture": "p26",
+      "descriptions": {
+        "a": "A haircut.",
+        "b": "A haircut, seen from the mirror.",
+        "c": "A man being told about somebody else's holiday.",
+        "d": "Four people in a small shop."
+      },
+      "right": [
+        "a",
+        "c"
+      ],
+      "note": "Count with the mirror and four is true."
+    },
+    {
+      "picture": "p27",
+      "descriptions": {
+        "a": "A wedding.",
+        "b": "A wedding. The person on the left was asked to stand closer.",
+        "c": "Two people.",
+        "d": "A wedding, some time ago."
+      },
+      "right": [
+        "a",
+        "d"
+      ],
+      "note": "The second is true too, and nobody can know it. It costs points."
+    },
+    {
+      "picture": "p28",
+      "descriptions": {
+        "a": "A swimming pool, closed since September.",
+        "b": "A swimming pool, closed for one more week.",
+        "c": "A swimming pool, closed since the summer before last.",
+        "d": "A swimming pool, closed from the inside."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "Can't be seen, and no line is plain."
+    },
+    {
+      "picture": "p22",
+      "descriptions": {
+        "a": "A hallway with three closed doors.",
+        "b": "A hallway with three closed doors. The knocking is not from these.",
+        "c": "A hallway. The draft has stopped since you were last here.",
+        "d": "A hallway where nobody can come out by mistake."
+      },
+      "right": [
+        "a"
+      ],
+      "from": "p09",
+      "echo": {
+        "b": "The stairs are behind the wall now. So is the water.",
+        "c": "The door shop. It has sold one.",
+        "d": "The inside of a mailbox. Everything you send comes here."
+      }
+    },
+    {
+      "picture": "p29",
+      "descriptions": {
+        "a": "A woman waving goodbye.",
+        "b": "A woman waving hello.",
+        "c": "A woman waving at the wrong person.",
+        "d": "A woman waving back."
+      },
+      "right": [
+        "d"
+      ],
+      "note": "Can't be seen. If she waves back, somebody has waved first."
+    },
+    {
+      "picture": "p30",
+      "descriptions": {
+        "a": "A table after dinner.",
+        "b": "A table after dinner. Six people ate here.",
+        "c": "A table after dinner. One of them wasn't hungry.",
+        "d": "A set table."
+      },
+      "right": [
+        "a",
+        "c"
+      ],
+      "note": "The same dinner, later. Answers Bett and the Helpdesk without a word about them."
+    }
+  ]
+}

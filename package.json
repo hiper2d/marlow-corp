@@ -7,12 +7,15 @@
   },
   "scripts": {
     "dev": "concurrently -k -n server,client \"node --import ./tools/local.mjs server/main.ts\" \"vite client\"",
+    "dev:next": "MARLOW_NEXT=on npm run dev",
     "build": "node tools/build.mjs",
     "play": "node test/play.mjs",
+    "play:next": "node test/next.mjs",
     "play:built": "npm run build && node test/play.mjs --built",
     "docs": "node tools/docs.ts",
     "numbers": "node tools/numbers.ts",
     "test:live": "node test/live.ts",
+    "test:live:next": "node test/live-next.ts",
     "check": "tsc --noEmit && node content/check.mjs && node --test \"test/*.test.ts\""
   },
   "dependencies": {

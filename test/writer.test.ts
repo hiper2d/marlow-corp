@@ -14,6 +14,7 @@ import { moodFacts, parseFacts } from '../server/content.ts'
 import { FileStore } from '../server/store.ts'
 import { isWord } from '../server/terminal.ts'
 import { signals } from '../tools/meanings.ts'
+import { next } from '../server/next.ts'
 import { story } from '../server/story.ts'
 import { SPENDING, Unpaid } from '../server/purse.ts'
 import { check, conversation, createWriter, instructions, type Models } from '../server/writer.ts'
@@ -126,13 +127,13 @@ test('what a character knows grows with the days and follows what happened', () 
   assert.match(knows(9, 'teague.g'), /called Martin/, 'nobody forgets')
   assert.match(knows(1, 'aldous.w'), /has not sent a writing sample/); assert.match(knows(1, 'aldous.w', ['refused']), /had soup/)
   assert.match(knows(4, 'sandell.r', ['rutaTold']), /your number went up/); assert.doesNotMatch(knows(4, 'sandell.r'), /your number went up/)
-  for (const [voice, facts] of Object.entries(story.knows!)) {
+  for (const [voice, facts] of Object.entries({ ...story.knows!, ...next.knows! })) {
     assert.ok(texts[voice], voice)
     // Whoever has read it could say it, so the word can't be in here.
     for (const f of facts) { assert.ok(!isWord(f.text)); for (const n of f.needs) assert.ok(signals[n.replace('-', '')] || [...Object.keys(story.sets).map((s) => `done_${s}`), ...Object.entries(story.moods!).flatMap(([x, m]) => moodFacts(x, m)), ...Object.keys(story.gone).map((x) => `${x}_gone`), ...Object.keys(story.replaced).map((x) => `${x}_replaced`)].includes(n.replace('-', '')), `${voice}: ${n}`) }
   }
   assert.ok(!isWord(Object.values(texts).join('\n')))
-  assert.deepEqual(Object.keys(story.knows!).sort(), Object.keys(texts).filter((t) => t !== 'rules').sort(), 'everybody who has a prompt knows something')
+  assert.deepEqual([...new Set([...Object.keys(story.knows!), ...Object.keys(next.knows!)])].sort(), Object.keys(texts).filter((t) => t !== 'rules').sort(), 'everybody who has a prompt knows something')
   assert.throws(() => parseFacts('x', '# 1\nno dash')); assert.throws(() => parseFacts('x', '- too early'))
 })
 

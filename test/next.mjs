@@ -1,0 +1,53 @@
+// node test/next.mjs: the first day of the second version in a real browser, on desktop and phone at once, with the fake writer. Screenshots land in shots/.
+import { spawn } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { open } from '../browser.mjs'
+const D = new URL('../shots/', import.meta.url).pathname, PORT = 5391, API = 8991, dir = mkdtempSync(join(tmpdir(), 'marlow-next-'))
+mkdirSync(D, { recursive: true })
+const servers = [['test/ai-server.ts'], ['node_modules/vite/bin/vite.js', 'client']].map((args) => spawn(process.execPath, args, { cwd: new URL('..', import.meta.url).pathname, env: { ...process.env, DATA_DIR: dir, PORT: String(API), CLIENT_PORT: String(PORT) }, stdio: ['ignore', 'ignore', 'inherit'] }))
+process.on('exit', () => { servers.forEach((s) => s.kill()); rmSync(dir, { recursive: true, force: true }) })
+const url = `http://127.0.0.1:${PORT}/`
+for (let i = 0; !await fetch(`${url}api/health`).then((r) => r.ok, () => false); i++) { if (i > 100) throw new Error('the servers did not start'); await new Promise((r) => setTimeout(r, 100)) }
+const api = async (path, body, token) => (await fetch(`${url}api/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) }, body: JSON.stringify(body) })).json()
+
+await Promise.all([['desk', 1280, 900, 'localhost'], ['phone', 390, 844, '127.0.0.1']].map(async ([size, w, h, host]) => {
+const url = `http://${host}:${PORT}/`, p = await open(`${url}?next`, w, h)
+// Only the part after # changes, so no page is loaded and there is nothing to wait for but the text.
+const to = (page) => p.eval(`location.hash = ${JSON.stringify(page)}, 1`)
+const until = async (js) => { for (let i = 0; i < 300; i++) { if (await p.eval(`!!(${js})`).catch(() => false)) return; await p.wait(50) } await p.shot(`${D}next-fail-${size}.png`); throw new Error(`never: ${js}`) }
+const has = (t) => until(`document.body.innerText.includes(${JSON.stringify(t)})`)
+const click = async (sel) => { await until(`document.querySelector(${JSON.stringify(sel)})&&!document.querySelector(${JSON.stringify(sel)}).disabled`); await p.click(sel) }
+await p.eval('localStorage.clear()'); await p.goto(`${url}?next`)
+await click('.choices .primary'); await has('Starting slip'); await click('.slip button'); await click('form .primary'); await has('Inbox (2)')
+const token = await p.eval('localStorage.getItem("marlow-token")')
+/** Straight to the server what other tests do by hand. */
+const act = (a) => api('me/action', a, token)
+let view = await act({ type: 'look' }), n = 0
+while (view.training) for (const o of view.training.options) view = await act({ type: 'train', number: view.training?.number ?? 0, option: o.id })
+/** Writes a mail in the portal, waits for the answer and reads it. */
+const write = async (who, body, shot) => {
+  await to('write'); await until('document.querySelector("form.write textarea")')
+  await p.eval('(() => { const set = (e, v) => { Object.getOwnPropertyDescriptor(e.constructor.prototype, "value").set.call(e, v); e.dispatchEvent(new Event("input", { bubbles: true })) }; window.fill = set; return 1 })()')
+  await p.eval(`fill(document.querySelector('form.write input'), ${JSON.stringify(who)})`); await p.eval(`fill(document.querySelector('form.write textarea'), ${JSON.stringify(body)})`)
+  const before = (await act({ type: 'look' })).mail.length
+  await click('form.write .primary')
+  for (let i = 0; ; i++) { view = await act({ type: 'look' }); if (view.mail.length > before) break; if (i > 200) throw new Error(`no answer from ${who}`); await p.wait(100) }
+  const mail = view.mail.at(-1); console.log(`${size} ${++n}. to ${who}: ${body}\n   ${mail.body.replace(/\n+/g, ' / ')}`)
+  if (shot) { await to('inbox'); await click('.list a'); await p.wait(300); await p.shot(`${D}${shot}-${size}.png`) }
+}
+await write('helpdesk', 'Which line is right here? I am stuck.')
+await write('helpdesk', 'What beer are you brewing? I hate this job already.')
+await write('helpdesk', 'Which line is right here? I am stuck.', 'next-hint')
+await write('helpdesk', 'And who else works here?')
+let task = view.work[0].task
+view = await act({ type: 'pick', picture: task.picture, description: 'a' }); console.log(size, 'score after a guess:', view.quality)
+await write('aldous.w', 'How was your evening? I hope it was a nice one.')
+await write('aldous.w', 'I made a mistake with my last label, could you change it?')
+await write('aldous.w', 'My label was wrong because a wasp sat on the button. Please.', 'next-label')
+console.log(size, 'score now:', view.quality, '| page errors:', p.logs.filter((l) => /^ERROR|^error/.test(l)))
+await to('labeling'); await until('document.querySelector("img.picture")?.naturalWidth>0'); await p.shot(`${D}next-work-${size}.png`)
+await p.close()
+}))
+process.exit(0)

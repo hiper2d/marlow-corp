@@ -6,9 +6,9 @@ import { createWriter, type Writer } from './writer.ts'
 /** After this long, whoever is asking a model for an answer is given up on, and the mail is handed out again. Longer than a function on Vercel may run. */
 export const HOLD = 45_000
 
-const root = new URL('../content/prompts/', import.meta.url)
-export const prompts = (): Record<string, string> =>
-  Object.fromEntries(readdirSync(root).filter((f) => f.endsWith('.txt')).map((f) => [f.replace('.txt', ''), readFileSync(new URL(f, root), 'utf8').trim()]))
+/** The voices of both versions of the game. Those of the second one have names of their own. */
+export const prompts = (): Record<string, string> => Object.fromEntries(['../content/prompts/', '../content/next/prompts/'].map((dir) => new URL(dir, import.meta.url)).flatMap((root) =>
+  readdirSync(root).filter((f) => f.endsWith('.txt')).map((f) => [f.replace('.txt', ''), readFileSync(new URL(f, root), 'utf8').trim()])))
 
 export async function writerFor(env: NodeJS.ProcessEnv, store: Store): Promise<Writer | undefined> {
   if (env.MARLOW_AI !== 'on') return undefined

@@ -6,6 +6,7 @@ import { HOLD, writerFor } from './ai.ts'
 import { createApp } from './app.ts'
 import { createEngine } from './engine.ts'
 import { RedisStore, redisSettings } from './redis.ts'
+import { next } from './next.ts'
 import { story } from './story.ts'
 
 function closed() {
@@ -20,6 +21,7 @@ const store = settings && new RedisStore(settings.url, settings.token), writer =
 const app = settings && store
   ? createApp(createEngine(story, Math.random, Date.now, writer && HOLD), store, {
     writer,
+    next: { engine: createEngine(next, Math.random, Date.now, writer && HOLD), open: process.env.MARLOW_NEXT === 'on' },
     numbers: process.env.MARLOW_NUMBERS === 'on',
     origins: process.env.CLIENT_ORIGIN?.split(','),
     // Vercel sets this header itself. An address is personal, so only a keyed hash of it is ever counted.

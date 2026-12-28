@@ -1,9 +1,13 @@
 // How people feel about the player (content/moods.json). Nothing here is saved: it is all worked out from the verdicts in the run.
 import { moodFacts, type Motive } from './content.ts'
+import type { Question } from './judge.ts'
 import type { Run, SavedSent, Story, Verdict } from './types.ts'
 
 /** One thing that somebody has asked for, and why they want it. */
 export type Request = Motive['requests'][number] & { motive: Motive }
+
+/** Under this name the verdicts on small talk are saved. */
+export const talkOf = (person: string) => `${person}:talk`
 
 export function createMoods(story: Story) {
   const got = (run: Run, mail: string) => run.mail.some((m) => 'text' in m && m.text === mail)
@@ -28,17 +32,21 @@ export function createMoods(story: Story) {
     const mood = story.moods![person], { address } = story.people[person], mine = requestsOf(run, person), liked = new Set<string>()
     let at = rank(person, mood.start)
     const move = (by = 0) => { at = Math.max(0, Math.min(mood.states.length - 1, at + by)) }
+    const top = mood.states.length - 1, talk = talkOf(person)
     for (let day = 1; day <= run.day; day++) {
+      if (mood.fades && day > 1) at = Math.max(1, Math.min(top - 1, at))
       // The morning after: did it stay at that, or did nothing come at all?
       for (const r of mine) if (r.day === day - 1) {
         const last = standing(run, r, run.verdicts.filter((v) => v.day < day))
         if (last) move(r.motive.answers[last.answer]?.over)
         else if (!run.sent.some((s) => s.to === address && s.day === r.day)) move(r.motive.silent)
       }
+      if (mood.fades && day > 1) at = Math.min(top - 1, at)
       for (const v of run.verdicts) if (v.day === day) {
-        const step = mine.find((r) => r.id === v.request)?.motive.answers[v.answer]?.step ?? mood.also?.find((x) => x.signal === v.request)?.step ?? 0
-        if (step > 0 && liked.has(v.request)) continue
-        if (step > 0) liked.add(v.request)
+        const said = v.request === talk ? mood.talk?.answers[v.answer] : undefined, once = said ? `${talk} ${day}` : v.request
+        const step = said?.step ?? mine.find((r) => r.id === v.request)?.motive.answers[v.answer]?.step ?? mood.also?.find((x) => x.signal === v.request)?.step ?? 0
+        if (step > 0 && liked.has(once)) continue
+        if (step > 0) liked.add(once)
         move(step)
       }
     }
@@ -51,5 +59,15 @@ export function createMoods(story: Story) {
   function requestFor(run: Run, person: string, sent: SavedSent): (Request & { text: string }) | undefined {
     return requestsOf(run, person).find((r) => r.day <= sent.day && sent.day <= (r.until ?? r.day) && !run.verdicts.some((v) => v.request === r.id && (v.sent === sent.id || r.motive.answers[v.answer]?.done)))
   }
-  return { allRequests, requestsOf, standing, moodAt, rank, feels, feelsLike, feelings, requestFor }
+  /** What a mail is judged by: what was asked for, how the player talks, or both on one list. */
+  function questionFor(run: Run, person: string, sent: SavedSent): Omit<Question, 'mail'> | undefined {
+    const r = requestFor(run, person, sent), talk = story.moods?.[person]?.talk
+    if (!r && !talk || run.verdicts.some((v) => v.sent === sent.id)) return
+    const means = (all: Record<string, { means: string }>) => Object.fromEntries(Object.entries(all).map(([id, a]) => [id, a.means]))
+    if (!r) return { text: talk!.judge, answers: means(talk!.answers) }
+    // Small talk isn't "something else" anymore, it is what the player and this person have.
+    const { other, ...asked } = means(r.motive.answers)
+    return { text: r.motive.judge.replace('{asked}', r.text), answers: talk ? { ...asked, ...means(talk.answers) } : { ...asked, ...(other && { other }) } }
+  }
+  return { questionFor, allRequests, requestsOf, standing, moodAt, rank, feels, feelsLike, feelings, requestFor }
 }

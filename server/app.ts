@@ -6,7 +6,7 @@ import { ENDING_LIMIT, LINE_LIMIT, MAIL_LIMITS, type Action, type Slip } from '.
 import { Counter } from './counter.ts'
 import type { Engine } from './engine.ts'
 import { news, tally } from './numbers.ts'
-import { SAVE_VERSION, type Store } from './store.ts'
+import { SAVE_VERSION, type Save, type Store } from './store.ts'
 import { WORDS } from './words.ts'
 import type { Writer } from './writer.ts'
 
@@ -30,6 +30,8 @@ export type Options = {
   visitor?: (c: Context) => string
   /** Writes the characters' mails. Without one they are all scripted. */
   writer?: Writer
+  /** The second version of the game. A game that began in it goes on in it. `open`: whoever asks for it can begin one. */
+  next?: { engine: Engine; open: boolean }
   /** Count how far games get, see numbers.ts. */
   numbers?: boolean
 }
@@ -78,7 +80,8 @@ export function parseAction(x: unknown): Action | null {
   }
 }
 
-export function createApp(engine: Engine, store: Store, { origins = [], visitor = () => 'local', writer, numbers = false }: Options = {}) {
+export function createApp(engine: Engine, store: Store, { origins = [], visitor = () => 'local', writer, next: second, numbers = false }: Options = {}) {
+  const engineOf = (save: Save) => save.progress.edition === 2 && second ? second.engine : engine
   const app = new Hono<{ Variables: { employee: string } }>()
   const requests = new Counter()
   const tooMany = async (what: keyof typeof LIMITS, who: string) => await store.count(`${what}:${who}`, LIMITS[what][1]) > LIMITS[what][0]
@@ -110,10 +113,11 @@ export function createApp(engine: Engine, store: Store, { origins = [], visitor 
   /** The starting slip. The portal makes up the login so nobody types a real password. */
   app.post('/api/hire', async (c) => {
     if (await tooMany('slips', visitor(c)) || await tooMany('allSlips', 'today')) return c.json({ error: SLOW }, 429)
+    const wanted = await c.req.json().catch(() => null) as { next?: unknown } | null, first = second?.open && wanted?.next === true ? second.engine : engine
     const password = Array.from({ length: 4 }, () => WORDS[randomInt(WORDS.length)]).join('-')
     for (;;) {
       const slip: Slip = { employee: String(randomInt(100000, 1000000)), password }
-      if (await store.create({ version: SAVE_VERSION, ...slip, tokens: [], progress: engine.start() })) { if (numbers) await tally(store, ['hired']); return c.json(slip) }
+      if (await store.create({ version: SAVE_VERSION, ...slip, tokens: [], progress: first.start() })) { if (numbers && first === engine) await tally(store, ['hired']); return c.json(slip) }
     }
   })
 
@@ -141,16 +145,17 @@ export function createApp(engine: Engine, store: Store, { origins = [], visitor 
 
   app.get('/api/me/view', async (c) => {
     const save = await store.read(c.get('employee'))
-    return c.json(engine.view(save!.employee, save!.progress))
+    return c.json(engineOf(save!).view(save!.employee, save!.progress))
   })
 
   app.post('/api/me/action', async (c) => {
     const action = parseAction(await c.req.json().catch(() => null))
     if (!action) return c.json({ error: 'The portal did not understand that.' }, 400)
     const done = await store.update(c.get('employee'), (save) => {
+      const engine = engineOf(save)
       engine.act(save.progress, action)
       const view = engine.view(save.employee, save.progress)
-      return { view, found: numbers ? news(save, view) : [] }
+      return { view, found: numbers && !save.progress.edition ? news(save, view) : [] }
     })
     // Counted after the save, because an update may run twice.
     if (done) await tally(store, done.found)
@@ -163,12 +168,13 @@ export function createApp(engine: Engine, store: Store, { origins = [], visitor 
    */
   app.post('/api/me/answer', async (c) => {
     const employee = c.get('employee')
-    let ask = writer && await store.update(employee, (save) => engine.ask(save.progress, writer.band))
+    let ask = writer && await store.update(employee, (save) => engineOf(save).ask(save.progress, writer.band))
     // First what the player did, so that the character can already react to it. Without a verdict the mail is written all the same.
-    const verdict = ask?.question ? await writer!.judge(ask.question) : null, first = ask
-    if (first && verdict) ask = await store.update(employee, (save) => engine.judged(save.progress, first, verdict))
+    const first = ask, [verdict, wish] = await Promise.all([ask?.question, ask?.wish].map((q) => q ? writer!.judge(q) : null))
+    if (first && (verdict || wish)) ask = await store.update(employee, (save) => engineOf(save).judged(save.progress, first, verdict, wish))
     const text = ask ? await writer!.write(ask) : null
     return c.json(await store.update(employee, (save) => {
+      const engine = engineOf(save)
       if (ask) engine.answered(save.progress, ask, text)
       return engine.view(save.employee, save.progress)
     }))
