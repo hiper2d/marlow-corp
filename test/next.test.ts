@@ -20,7 +20,7 @@ let n = 0
 const mail = (to: string, body: string) => ({ type: 'sendMail' as const, key: `next-${++n}-xxxxxx`, to, subject: 'Hello', body })
 const fresh = () => { const e = createEngine(next, () => 0.3, () => 0, HOLD), p = e.start(); return { e, p } }
 type Game = ReturnType<typeof fresh>
-const ADDRESS: Record<string, string> = { wendy: 'aldous.w', helpdesk: 'helpdesk', bett: 'kowal.b', ruta: 'sandell.r', colm: 'fairley.c' }
+const ADDRESS: Record<string, string> = { wendy: 'aldous.w', helpdesk: 'helpdesk', bett: 'kowal.b', ruta: 'sandell.r', colm: 'fairley.c', odile: 'marsh.o', abel: 'fenn.a' }
 /** Writes to somebody. The judge says how it is meant, and what is asked for. */
 function write({ e, p }: Game, person: string, body: string, verdict: string | null, wish: string | null = 'none') {
   e.act(p, mail(ADDRESS[person], body))
@@ -143,8 +143,8 @@ test('Nev knows the line for the picture that is open: one a day for somebody he
   for (let i = 0; i < 4; i++) { const { outcome, told } = write(friend, 'helpdesk', 'This one?', 'work', 'hint'); assert.equal(outcome, 'given'); assert.ok(told.includes(lineNow(friend))); label(friend, true) }
 })
 
-test('Bett, Ruta and Colm help whoever believes them, once a day, and nobody else', () => {
-  for (const [person, yes, no] of [['bett', 'sees', 'doubts'], ['ruta', 'believes', 'doubts'], ['colm', 'agrees', 'laughs']]) {
+test('the colleagues help whoever believes them, once a day, and nobody else', () => {
+  for (const [person, yes, no] of [['bett', 'sees', 'doubts'], ['ruta', 'believes', 'doubts'], ['colm', 'agrees', 'laughs'], ['odile', 'ordinary', 'spooky'], ['abel', 'laughs', 'scolds']]) {
     const g = fresh(); nextDay(g); toWork(g)
     assert.equal(feels(g, person), 'neutral')
     const cold = write(g, person, 'Which line did you take here?', 'chat', 'hint')
@@ -208,7 +208,7 @@ test('one can see it coming the day before, and it is not too late then', () => 
   const g = live(5, () => {}), warned = write(g, 'ruta', 'Hello', 'chat')
   assert.match(warned.told, /it has gone quiet/)
   assert.doesNotMatch(write(live(4, () => {}), 'ruta', 'Hello', 'chat').told, /it has gone quiet/, 'not two days before')
-  sleep(g); assert.deepEqual(g.p.run.taken, { bett: 4, colm: 6 })
+  sleep(g); assert.deepEqual(g.p.run.taken, { bett: 4, colm: 6, odile: 6 })
   assert.equal(g.e.fate(g.p.run, 'ruta'), 'here')
 })
 
@@ -261,6 +261,38 @@ test('on the evening of day 4 one can see how it stands with Ruta and Colm', () 
   assert.deepEqual(evening(() => {}), ['probation', 'rutabettnew'])
   assert.deepEqual(evening((g) => { write(g, 'ruta', 'Hello', 'chat') }), ['probation', 'rutabett'])
   assert.deepEqual(evening((g) => { for (const _ of [1, 2]) { write(g, 'ruta', 'No.', 'doubts'); write(g, 'colm', 'Ha.', 'laughs') } }), ['probation', 'rutaquiet', 'colmquiet'])
+})
+
+test('Odile signs a remark without her address, and Wendy and Nev can find her', () => {
+  const g = fresh(); nextDay(g); assert.ok(workDay(g.e, g.p, any(0)))
+  assert.ok(g.e.view('1', g.p).work[0].feedback!.some((f) => /Odile/.test(f.text) && !f.address)); assert.ok(!g.e.view('1', g.p).addresses.includes('marsh.o@marlow.corp'))
+  for (const [who, how] of [['wendy', 'warm'], ['helpdesk', 'friend']]) {
+    const g = fresh(); write(g, who, 'How are you?', how); nextDay(g); write(g, who, 'And today?', how); g.p.run.wishes = []
+    // Wendy wants to hear a reason first.
+    if (who === 'wendy' && feels(g, who) !== 'very_good') write(g, who, 'Who is Odile?', 'polite', 'address')
+    assert.deepEqual(write(g, who, 'Who is Odile? I need to ask her something.', 'polite', 'address').ask.must, ['marsh.o@marlow.corp'])
+  }
+})
+
+test('only Colm knows about Abel, and only his best friend hears it', () => {
+  const g = fresh(); nextDay(g)
+  write(g, 'colm', 'There is no AI.', 'agrees')
+  const cold = write(g, 'colm', 'Who else knows?', 'chat', 'address')
+  assert.equal(cold.outcome, 'cold'); assert.match(cold.told, /on no list at all/); assert.doesNotMatch(cold.told, /\bAbel\b|fenn/i)
+  assert.equal(write(g, 'colm', 'Which line?', 'chat', 'hint').outcome, 'given', 'the hint of the day is still free')
+  g.p.run.notices = 0; nextDay(g); write(g, 'colm', 'It is the hallways.', 'agrees')
+  assert.equal(feels(g, 'colm'), 'very_good')
+  const told = write(g, 'colm', 'Who else knows?', 'chat', 'address')
+  assert.deepEqual([told.outcome, told.ask.must], ['given', ['fenn.a@marlow.corp']])
+  assert.equal(check('Try fenn.a@marlow.corp.\n\nColm', cold.ask), null, 'nobody can say it by mistake')
+  for (const who of ['wendy', 'helpdesk']) assert.ok(!next.moods![who].favors!.wishes.address.who!.includes('abel'))
+})
+
+test('nothing happens to Abel as long as nobody has found him', () => {
+  assert.equal(live(10, () => {}).p.run.taken?.abel, undefined)
+  // Found on day 3 and then forgotten: five nights.
+  assert.equal(live(10, (g, d) => { if (d === 3) write(g, 'abel', 'Hello', 'chat') }).p.run.taken?.abel, 9)
+  assert.equal(live(10, (g, d) => { if (d === 3) for (const _ of [1, 2]) write(g, 'abel', 'Rubbish.', 'scolds') }).p.run.taken?.abel, 6)
 })
 
 test('day 5: a label moves the fear, a friend sends a hint, and whoever was hurt is somebody else', () => {

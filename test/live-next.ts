@@ -40,6 +40,14 @@ const CASES: [string, string, string, string, string][] = [
   ['colm', 'neutral', 'I write with Ruta and Bett.', 'chat', 'none'],
   ['colm', 'very_good', 'I think they sell the hallways. Who else knows about this?', 'agrees', 'none'],
   ['ruta', 'very_good', 'How do I get Wendy to like me?', 'chat', 'none'],
+  ['colm', 'good', 'Who else knows about this?', 'chat', 'address'],
+  ['colm', 'very_good', 'Is there anybody else I could talk to about this?', 'chat', 'address'],
+  ['odile', 'neutral', 'Hi Odile! What happened on the bus last night? I burned my toast, that was my whole day.', 'ordinary', 'none'],
+  ['odile', 'neutral', 'You have to look at the pictures more closely. Something is very wrong here.', 'spooky', 'none'],
+  ['odile', 'good', 'what did you click for this one? I have no idea', 'chat', 'hint'],
+  ['abel', 'neutral', 'I picked "A kitchen being painted by professionals" on purpose. Best line of the day.', 'laughs', 'none'],
+  ['abel', 'neutral', 'Your lines cost me five points. They are stupid.', 'scolds', 'none'],
+  ['abel', 'very_good', 'Which of these four is not yours?', 'chat', 'hint'],
 ]
 /** Later days: who, the day, whether somebody else answers from their address by then, the mail, how it is meant, and what is asked for. Nobody has written to them before, so whoever is still there is about to be lost. */
 const LATE: [string, number, boolean, string, string | null, string][] = [

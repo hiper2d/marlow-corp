@@ -63,7 +63,7 @@ export function createFavors(story: Story, { moodAt, rank }: ReturnType<typeof c
       return note(what ? 'given' : 'nothing', what ?? undefined)
     }
     const at = Math.min(before, moodAt(run, person)), today = wishes(run, person).filter((w) => w.day === run.day), given = today.filter((w) => w.outcome === 'given'), last = today.findLast((w) => w.outcome !== 'none')
-    if (at < rank(person, favors.from)) return note('cold')
+    if (at < rank(person, asked.from ?? favors.from)) return note('cold')
     const friend = at === story.moods![person].states.length - 1
     if (friend ? asked.once && given.some((w) => w.wish === wish) : given.length) return note('spent')
     // Whoever asks for the same thing again has said why, or that they mean it.
@@ -78,7 +78,7 @@ export function createFavors(story: Story, { moodAt, rank }: ReturnType<typeof c
     if (!favors) return
     if (!w) return { unsure: favors.unsure, question: { text: favors.judge, answers: { ...Object.fromEntries(Object.entries(favors.wishes).map(([id, x]) => [id, x.means])), [NONE]: 'Anything else. They only talk, ask a question, or ask for something that is not on this list.' } } }
     if (w.outcome === 'none') return {}
-    const wish = favors.wishes[w.wish], news = { given: wish.given.replace('{what}', () => w.what ?? ''), nothing: wish.nothing, why: favors.why, spent: favors.spent, cold: favors.cold }[w.outcome]
+    const wish = favors.wishes[w.wish], news = { given: wish.given.replace('{what}', () => w.what ?? ''), nothing: wish.nothing, why: favors.why, spent: favors.spent, cold: wish.cold ?? favors.cold }[w.outcome]
     return { news, address: w.outcome === 'given' && wish.does === 'address' ? w.what!.split(', ')[1] : undefined }
   }
   return { decide, told }

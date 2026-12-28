@@ -72,7 +72,8 @@ export function createMoods(story: Story) {
   function fearAt(run: Run, person: string): number {
     const fear = story.moods?.[person]?.fear
     let at = fear?.start ?? 0
-    if (fear) for (let day = 1; day < run.day; day++) at = grown(run, person, at, day)
+    const met = fear?.hidden ? Math.min(Infinity, ...run.sent.filter((s) => s.to === story.people[person].address).map((s) => s.day)) : 1
+    if (fear) for (let day = met; day < run.day; day++) at = grown(run, person, at, day)
     return at
   }
   const isLost = (run: Run, person: string) => fearAt(run, person) >= TAKEN

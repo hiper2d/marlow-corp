@@ -12,7 +12,9 @@
 # 2
 - Requests: a list is printed at night, and you send what is on it. Half of the people on it never asked for anything. You stopped wondering in your second year.
 - The people in Lost property never come to fetch anything. You got your kettle there.
+- Odile, in the remarks, is Odile Marsh. She sent one ticket in two winters: "is this supposed to do that", and before you could answer: "never mind, it stopped". You think that she is the only one here who will be all right.
 # 3
+- Whoever writes "a very nice set" in the remarks has no tickets, no questions and no lunch break. You don't look them up anymore.
 - Wrong labels are corrected by hand, which means by you. You do it when there is nothing else, and there is always something else.
 - ?helpdesk_good_up You left one of this player's wrong labels as it was, or you are going to. It isn't worth getting up for. You only say so if they ask about a correction.
 - ?passedOn You passed the player's mails about the request on to Wendy. The request is in progress now.

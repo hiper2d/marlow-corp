@@ -74,9 +74,9 @@ export const next: Story = {
   },
   voices: {
     // Whoever is taken over on a later day speaks like this, too.
-    5: { gordon: 'gordon-5', 'bett-new': 'bett-5', ruta: 'ruta-4', 'ruta-new': 'rutanew-5', colm: 'colm-4', 'colm-new': 'colmnew-5' },
+    5: { gordon: 'gordon-5', 'bett-new': 'bett-5', ruta: 'ruta-4', 'ruta-new': 'rutanew-5', colm: 'colm-4', 'colm-new': 'colmnew-5', 'odile-new': 'odilenew-5', 'abel-new': 'abelnew-5' },
     1: { ...story.voices[1], helpdesk: 'nev-1' },
-    2: { ...story.voices[2], helpdesk: 'nev-1', ruta: 'ruta-2', colm: 'colm-2' },
+    2: { ...story.voices[2], helpdesk: 'nev-1', ruta: 'ruta-2', colm: 'colm-2', odile: 'odile-2', abel: 'abel-2' },
     3: { ...story.voices[3], helpdesk: 'nev-1' },
     // Bett's fear has got her by now, whatever the player did.
     4: { gordon: 'gordon-4', wendy: 'wendy-4', 'bett-new': 'bett-4', helpdesk: 'nev-4', ruta: 'ruta-4', colm: 'colm-4' },
