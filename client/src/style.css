@@ -202,6 +202,8 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
   .messages button { min-height: 110px; }
   .picture, .choices { grid-column: 1 / -1; }
   .picture { aspect-ratio: 3 / 2; }
+  /* A correction takes room, and the last answer should stay in sight. */
+  .question:has(.corrected) .picture { aspect-ratio: 13 / 7; }
 }
 
 /* The portal hasn't loaded. No panels here, so that it looks meant. */

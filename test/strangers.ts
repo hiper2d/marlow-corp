@@ -10,7 +10,7 @@ import { next } from '../server/next.ts'
 import { FileStore, SAVE_VERSION } from '../server/store.ts'
 import { workDay } from './bot.ts'
 
-const day = Number(process.argv[2] ?? 4), many = Number(process.argv[3] ?? 2), PORT = 5470, dir = mkdtempSync(join(tmpdir(), 'marlow-strangers-'))
+const day = Number(process.argv[2] ?? 4), many = Number(process.argv[3] ?? 2), PORT = Number(process.env.STRANGERS_PORT ?? 5470), dir = mkdtempSync(join(tmpdir(), 'marlow-strangers-'))
 /** What they wrote on which day, how it was taken, and what came back. */
 const MAILS: [number, string, string, string, string][] = [
   [1, 'bett', 'I counted five people at that dinner as well.', 'sees', 'five!! thank you. i asked two people and they said six and went back to there desk\n\nlook at the chair when it comes back\n\nBett'],

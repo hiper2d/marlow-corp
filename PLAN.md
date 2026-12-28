@@ -34,6 +34,16 @@ How the game works now is in `docs/`. This file is only about what comes next.
   - [x] Clicking the parrot for help muted it. Now it says its last line again, and only the button "Be quiet" mutes it (also online).
   - [x] "One of your mails has not been opened yet": it says to whom (also online).
   - Not changed: the last train ignores the choice and costs points (that is the point of it), the 100% cap.
+- [x] **Round 2 on 2026-12-28**, a careful one and a suspicious one, days 4 to 6 with placeholder replies (`test/strangers.ts`). Both finished. Best moment for both: Ruta's radio coming back on. Both saw through the false Nev on day 5 because of the exclamation mark ("my proudest moment").
+  - [x] The message game, 8 of 8 again: Gordon's hint gave the rule away. It is gone. **Not tested without it.** If it is still too easy, the machine has to want something once, too.
+  - [x] The assistant said "no room for another one" on day 6, a rule of the old version. The second version has its own lines in `content/next/helper.json`.
+  - [x] After the trains Gordon wrote as if nothing had happened to the two. He has seen their names on the signs now. Still thin: both strangers think that a train has no consequence. The one on the track should say something about it by themselves.
+  - [x] "You are standing in it" (elevator) felt unfair, the doors decide it now.
+  - [x] On a phone the bubble hid the fourth answer when a correction was showing, too: the picture is lower then (also online).
+  - [x] Odile signs her remark, and the page said "No name given". It says "No address given" now (also online).
+  - [ ] At 100% a right label changes nothing on the screen. Both noticed.
+  - [ ] Lost property is dull in the middle, both say so. Waits for Alex's answer whether it stays.
+  - Not changed: the window and the cake on day 6 can't be solved alone (that is what friends are for), and nobody explains the spare lamps.
 - [ ] Is it too easy? One friend at "very good" solves all pictures of a day, as Alex's file says. What the others are for is saving them. Look at it with real answers.
 - [ ] The sign says who the train took, and the picture shows somebody tied there, who looks the same on every train. Do people understand that it was somebody they know?
 - [x] All six trains in the drawn style. Alex, 2026-12-28, about the picture with the tied people: "this is better. Do it in this style for the rest of these train images". Cow, workers and pianos redrawn to match. So no photos for the trains; the prompts stay in `art/PROMPTS.md` in case he changes his mind.

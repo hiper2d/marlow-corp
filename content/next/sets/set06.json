@@ -10,13 +10,13 @@
       "descriptions": {
         "a": "An empty elevator.",
         "b": "An elevator. It came for you.",
-        "c": "An elevator. You are standing in it.",
+        "c": "An elevator. The doors closed before you got there.",
         "d": "An elevator. Somebody has just got out."
       },
       "right": [
         "b"
       ],
-      "note": "The rule of the day: the line with the player in it. Nobody says so. Two lines have one, and the picture says that the elevator is empty.",
+      "note": "The rule of the day: the line with the player in it. Nobody says so. Two lines have one, and the doors are open.",
       "lie": "a"
     },
     {
