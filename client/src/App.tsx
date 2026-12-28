@@ -362,6 +362,7 @@ function ClockOut({ view, act, news }: { view: View; act: PageProps['act']; news
     <>
       <h2>Clock out</h2>
       <p>{view.clockOutBlocked ?? 'Your work for today is done.'}</p>
+      {view.clockOutBlocked && view.mail.some((m) => !m.read) && <p><a href="#inbox">Go to the inbox</a></p>}
       {news && !view.clockOutBlocked && <p>A mail from {news} has just come in. You can <a href="#inbox">read it</a> or clock out.</p>}
       <button className="primary" disabled={!!view.clockOutBlocked} onClick={() => act({ type: 'clockOut' })}>
         Clock out

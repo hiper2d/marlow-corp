@@ -172,3 +172,5 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
   at the same time. Don't rebuild while something is being played from `.vercel/output`.
 - Tabs in the shared headless Chrome hide each other; music is silent in a hidden one. The play test turns that off.
 - `python3 tools/music_box.py --without E6 --out /somewhere.mp3` plays the tune with a hole in it, for later.
+
+**2026-12-28, strangers on days 4 to 6.** Ruta's radio is the best moment for the careful one ("lost 5 points... the radio came back on"). The impatient one said it was off, for the points, never wrote to her, and she was replaced on day 6. About Colm and the train: "it made me feel guilty". So the price has to be small and in points. Both think that the first Bett writes the unsigned remarks. I hadn't planned that. It's better than what I had.

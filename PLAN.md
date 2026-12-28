@@ -24,7 +24,16 @@ How the game works now is in `docs/`. This file is only about what comes next.
 
 **Next, chosen 2026-12-28:** nothing new after day 6 before a real model has written some of these mails (`npm run test:live:next`, 50 mails) or Alex has played. Six days stand on friendship, and nobody has felt it yet. Until then:
 - [x] The map of the states for the second version. A page of its own, `tools/docs-next.ts`, made from 148 played games. `npm run check` fails when it is out of date or a mail can't be reached.
-- [ ] Strangers for what doesn't need a model: the trains, the message game, the hard pictures without help. Can they tell on day 4 that Bett's lines are wrong?
+- [ ] Strangers for what doesn't need a model. **Round 1 on 2026-12-28**, two of them, days 4 to 6 with placeholder replies: the impatient one finished, the careful one stopped in the middle of day 6. Trains 4 to 6 were read by nobody carefully. Neither asked the new Bett and got a wrong line, so that question is still open. What they said:
+  - [x] The page for clocking out says "You have unread mail" without a way there: it has a link now (also online).
+  - [x] "One of the two", which two? Gordon names Ruta and Colm now.
+  - [ ] The message game is too easy, both 8 of 8: stiff and polite is always the machine. It needs machines with typos and people who are polite.
+  - [ ] Day 6: whoever has understood it only looks for the line with "you". One or two pictures should break that.
+  - [ ] Day 5: "Nev again" comes to players who never heard of Nev. As a sign that it isn't him it is good, as a first meeting it is only confusing. And the bubble is gone after a reload.
+  - [ ] The lamps look like buttons. "Spare lamps: 3" stays unexplained on purpose (one took them for lives, which is right enough), but they shouldn't look clickable.
+  - [ ] Clicking the parrot for help mutes it.
+  - [ ] "One of your mails has not been opened yet" on day 5: which one?
+  - Not changed: the last train ignores the choice and costs points (that is the point of it), the 100% cap.
 - [ ] Is it too easy? One friend at "very good" solves all pictures of a day, as Alex's file says. What the others are for is saving them. Look at it with real answers.
 - [ ] Only the sign on the track says who the train took. Do people understand that it was somebody they know?
 - [ ] "Taught" is 3 per mail to somebody replaced (`rules.taught`). Work out 260 again when all days exist.
