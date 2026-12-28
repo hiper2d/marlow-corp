@@ -156,8 +156,8 @@ out for the price of eight pictures instead of 67.
 
 ## The trains (day 6 of the second version)
 
-Drawn in code for now (`client/src/Rails.tsx`). As photos it would be one empty scene and edits of it. Not ordered:
-Alex decides. Style line as above, with "night, lit only by the locomotive's headlights" in place of the flash.
+Drawn in code for now (`client/src/Rails.tsx`). As photos it would be one empty scene and edits of it. Not needed:
+Alex likes the drawn style and wants it for all of them (2026-12-28). Kept in case that changes. Style line as above, with "night, lit only by the locomotive's headlights" in place of the flash.
 
 | id | prompt |
 |---|---|

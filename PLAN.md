@@ -36,7 +36,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
   - Not changed: the last train ignores the choice and costs points (that is the point of it), the 100% cap.
 - [ ] Is it too easy? One friend at "very good" solves all pictures of a day, as Alex's file says. What the others are for is saving them. Look at it with real answers.
 - [ ] The sign says who the train took, and the picture shows somebody tied there, who looks the same on every train. Do people understand that it was somebody they know?
-- [ ] Real photos for the trains, if Alex wants them: the five prompts are at the end of `art/PROMPTS.md`. They come after his yes to the test pictures.
+- [x] All six trains in the drawn style. Alex, 2026-12-28, about the picture with the tied people: "this is better. Do it in this style for the rest of these train images". Cow, workers and pianos redrawn to match. So no photos for the trains; the prompts stay in `art/PROMPTS.md` in case he changes his mind.
 - [ ] "Taught" is 3 per mail to somebody replaced (`rules.taught`). Work out 260 again when all days exist.
 
 **The old game stays online until the new one is better.** The new one is behind a setting that is off, and Alex has to be told how to open it (promised). Old saves go on in the old game or start over politely.
