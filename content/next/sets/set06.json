@@ -1,0 +1,127 @@
+{
+  "id": "set06",
+  "type": "picture",
+  "level": 3,
+  "day": 6,
+  "corrects": true,
+  "tasks": [
+    {
+      "picture": "p50",
+      "descriptions": {
+        "a": "An empty elevator.",
+        "b": "An elevator. It came for you.",
+        "c": "An elevator that stops on every floor.",
+        "d": "An elevator. Somebody has just got out."
+      },
+      "right": [
+        "b"
+      ],
+      "note": "The rule of the day: the line with the player in it. Nobody says so.",
+      "lie": "a"
+    },
+    {
+      "picture": "p48",
+      "descriptions": {
+        "a": "A window. You can be seen from here.",
+        "b": "A window. You were seen from here.",
+        "c": "A window. You will be seen from here.",
+        "d": "A window. You have been in this room."
+      },
+      "right": [
+        "d"
+      ],
+      "note": "Can't be seen, all four have the player in them.",
+      "lie": "a"
+    },
+    {
+      "picture": "p46",
+      "descriptions": {
+        "a": "A note on the stairs. You know what it says.",
+        "b": "A note on the stairs. Nobody has picked it up.",
+        "c": "A note on the stairs. It has been read.",
+        "d": "A note that fell out of somebody's pocket."
+      },
+      "right": [
+        "a"
+      ],
+      "note": "Colm. Whoever says that nobody picked it up loses five points and takes a step off his fear.",
+      "stays": [
+        "b"
+      ],
+      "lie": "a"
+    },
+    {
+      "picture": "p49",
+      "descriptions": {
+        "a": "What is left of a snowman.",
+        "b": "Somebody dropped a scarf in the rain.",
+        "c": "The first warm day of the year.",
+        "d": "A snowman. It was fine until you looked."
+      },
+      "right": [
+        "d"
+      ],
+      "note": "The snowman from day 2.",
+      "lie": "a"
+    },
+    {
+      "picture": "p45",
+      "descriptions": {
+        "a": "The television is on for nobody.",
+        "b": "An empty armchair. It's your turn.",
+        "c": "He went to bed and forgot the television.",
+        "d": "An armchair in front of a television."
+      },
+      "right": [
+        "b"
+      ],
+      "note": "The man from day 1.",
+      "lie": "c"
+    },
+    {
+      "picture": "p47",
+      "descriptions": {
+        "a": "A radio on the stairs. You don't need to count.",
+        "b": "Fourteen steps. Somebody is still sitting on one of them.",
+        "c": "Fifteen steps and a radio.",
+        "d": "A radio that somebody has thrown out."
+      },
+      "right": [
+        "a"
+      ],
+      "note": "Ruta. The same for her.",
+      "stays": [
+        "b"
+      ],
+      "lie": "a"
+    },
+    {
+      "picture": "p52",
+      "descriptions": {
+        "a": "A cake. You brought it.",
+        "b": "A cake. You are late.",
+        "c": "A cake. You were not told about it.",
+        "d": "A cake. They all know that it isn't your birthday."
+      },
+      "right": [
+        "d"
+      ],
+      "note": "Can't be seen. Colm's list.",
+      "lie": "c"
+    },
+    {
+      "picture": "p51",
+      "descriptions": {
+        "a": "A desk with one drawer open.",
+        "b": "The drawer sticks. Somebody lifted it.",
+        "c": "Martin's desk.",
+        "d": "You left the drawer open."
+      },
+      "right": [
+        "d"
+      ],
+      "note": "Martin told whoever wrote to him not to open it.",
+      "lie": "a"
+    }
+  ]
+}

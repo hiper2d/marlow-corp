@@ -63,6 +63,8 @@ export function parseAction(x: unknown): Action | null {
       return short(a.call) && Array.isArray(a.marks) && a.marks.length <= 40 && a.marks.every((m) => m === 1 || m === 2) ? { type: 'mark', call: a.call, marks: a.marks } : null
     case 'sort':
       return short(a.item) && short(a.box) ? { type: 'sort', item: a.item, box: a.box } : null
+    case 'route':
+      return short(a.train) && short(a.track) ? { type: 'route', train: a.train, track: a.track } : null
     case 'choose':
       return short(a.pair) && short(a.option) ? { type: 'choose', pair: a.pair, option: a.option } : null
     case 'finish': {

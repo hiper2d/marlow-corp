@@ -10,7 +10,7 @@ export type SetTask = {
   picture: string
   descriptions: Record<string, string>
   right: string[]
-  /** What somebody who was taken over says that it is. Without it, the first wrong one. */
+  /** What somebody who was taken over says that it is. Without it, the first wrong one. It is the right one where that hurts a colleague. */
   lie?: string
   /** A picture that comes back changed. If the player's pick for `from` is in `echo`, that text replaces the right one. */
   from?: string
@@ -39,7 +39,10 @@ export type CallSet = { id: string; type: 'speaking'; level: number; intro: stri
 /** Found things. `book` is what people have asked for, `boxes` where a thing can go. `why` is said after a mistake. */
 export type LostText = { id: string; item: string; right: string[]; why: string; pinned?: true }
 export type LostSet = { id: string; type: 'lost'; level: number; intro: string; book: string[]; boxes: Record<string, string>; tasks: LostText[]; more?: LostText[] }
-export type TaskSet = LostSet | PictureSet | LightsSet | SentenceSet | PersonSet | CallSet
+/** One train. {who:1} and {who:2} are signs for two people the player knows, whoever likes them best first. `after` is said when it has passed, by track. `out`: a lamp goes out. `takes`: it goes there, whatever the player says. */
+export type TrainText = { id: string; tracks: Record<string, string>; right: string[]; after: Record<string, string>; out?: true; takes?: string }
+export type TrainSet = { id: string; type: 'train'; level: number; intro: string; /** By person. */ signs: Record<string, string>; tasks: TrainText[] }
+export type TaskSet = TrainSet | LostSet | PictureSet | LightsSet | SentenceSet | PersonSet | CallSet
 export type TaskType = TaskSet['type']
 export type Survey = {
   questions: { id: string; text: string; options: Record<string, string> }[]

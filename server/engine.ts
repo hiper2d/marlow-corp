@@ -204,7 +204,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     // The mail was for somebody else, who didn't get to answer it.
     const now = since && sent.day < since ? [] : all.filter((a) => inMood(a) && !a.signals.some((s) => unsure.includes(s) || !run.signals.includes(s)))
     // For what the character knows: signals, finished sets, and what became of people. What this mail sets off hasn't happened yet for them.
-    const facts = [...felt, ...run.mail.flatMap((m) => 'text' in m ? [`got_${m.text}`] : []), ...run.signals.filter((x) => !now.some((a) => a.signals.includes(x))), ...Object.keys(story.sets).filter((id) => finished(run, id)).map((id) => `done_${id}`), ...Object.keys(story.people).filter((x) => fate(run, x) !== 'here').map((x) => `${x}_${fate(run, x)}`)]
+    const facts = [...felt, ...(run.routed ?? []).map((r) => `${r.person}_routed`), ...run.mail.flatMap((m) => 'text' in m ? [`got_${m.text}`] : []), ...run.signals.filter((x) => !now.some((a) => a.signals.includes(x))), ...Object.keys(story.sets).filter((id) => finished(run, id)).map((id) => `done_${id}`), ...Object.keys(story.people).filter((x) => fate(run, x) !== 'here').map((x) => `${x}_${fate(run, x)}`)]
     const knows = (story.knows?.[story.as?.[voice] ?? voice] ?? []).filter((f) => f.from <= run.day && run.day <= f.to && f.needs.every((n) => n.startsWith('-') ? !facts.includes(n.slice(1)) : facts.includes(n))).map((f) => f.text)
     if (mood) for (const r of requestsOf(run, person)) knows.push(`${r.day === run.day ? 'Today' : `On day ${r.day}`} ${r.motive.line.replace('{asked}', r.text)} ${r.motive.answers[standing(run, r)?.answer ?? '']?.knows ?? r.motive.open[r.day === run.day ? 0 : 1]}`.trim())
     if (wish?.unsure) knows.push(wish.unsure)

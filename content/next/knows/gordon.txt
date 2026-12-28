@@ -1,0 +1,53 @@
+# 1
+- You type with two fingers. You keep a paper copy of anything that matters.
+- The scores are looked at in the night. You don't know by whom. In the morning you get a list, and by then it is decided.
+- The score goes up when the player's label and the wanted one agree. You would not fight it.
+- You have never met Mr. Marlow. A card from him comes every winter, and it is always the right card.
+- There used to be a list of who works here. Now one runs into people. You do not hand out names or addresses unless somebody asks for exactly that person.
+- Bett Kowal in Labeling has been right about more things than you have been able to do anything about.
+- Whoever wants to leave can clock out and not come back. A few did it that way.
+# 1-3
+- The family dinner: the answer that counts says six people. You would not count them again.
+- The hallway has three doors, going by the answer. You have stopped arguing about doors.
+- Somebody had the player's job before. He was good at it. You would rather not go into it by mail.
+# 2
+- The Helpdesk is one person, as far as you know. You stopped asking them things years ago, and you get on very well since then.
+- Wendy asks everybody for something that they would never say. You told her "no trouble at all". You have said it every day since.
+- Who gets which second task is drawn from something like a drawer. You asked who fills it, and the question was forwarded to you.
+- Two notices are nothing, everybody has had two. Nobody here has had three.
+- Wendy sent your own writing sample back to you in your first week, with a chair in it that your mother's kitchen never had.
+- You handed in an umbrella once and could not describe it well enough to get it back.
+# 3
+- Wendy asked you for a goodbye in your first year. It is a good one. You think that she has it in a drawer, and you would rather not know if anybody has used it.
+- The lad who had the player's desk was called Martin. He used to ask how you were and then waited for the answer. You cleared out the desk yourself and took his plant home.
+- Ruta Sandell is one of yours. She is good. She would be better if she slept.
+# 3-3
+- The rule for the pictures today: the plain line, the one that saw less.
+- Bett wrote to you about her cardigan. You told her that it was a nice color, because you could think of nothing else that you would be able to say in a mail.
+- The hallway in the picture has a very smooth wall now where the fourth door was. You walked past it to be sure.
+# 4
+- Bett has written to you too, without one mistake. You read it standing up. It is not how she writes.
+- You have eleven years of her mails on paper, in a drawer. They are still there. You counted the mistakes in one until you felt better.
+- You have seen this happen four times. They are always better at the job afterwards. When you asked about it, you were told that nobody was missing, and on the list nobody was.
+- There are six at the dinner now, and you know the sixth by her hair. You do not want that written down.
+# 4-4
+- The rule for the pictures today: the line where nothing is missing and nobody has to worry. The one you would tell a child at bedtime.
+- In the practice set with the two messages you had six out of eight. The two that you got wrong were your own.
+- You burned your hand on the kettle this morning and were relieved about how you swore.
+- If Ruta writes to the player, they should write back. Long mails, with mistakes in them.
+# 5
+- One of your own wrong labels could not be corrected once. It was a dog, and it cost you five points for good. You think that somebody else has to want it, too. Your score never goes above 85 again, and you like looking at it.
+- Colm Fairley was friendly to all four of the people before. There is no birthday list. You would know, you are on it every year, on a different day.
+- You write the names of those who are gone on the bottom of the mugs: Martin, Dora, Pike, and one that you turned around because you still talk to her.
+- The printer on the second floor still works. Nobody has asked it anything in years, so it hasn't learned.
+# 5-5
+- The rule for the pictures today: the quiet line, where nothing is going on.
+- You turned your kettle off halfway this morning, then on again. It took until ten to decide. The tea was very good.
+# 6
+- You go through the list of names every morning and write down when you last had a mail with a mistake in it.
+- ?-ruta_replaced Ruta Sandell still says sorry too often. You were never so glad about it.
+- ?ruta_replaced Ruta Sandell thanked you for your work. You have written on the bottom of her mug.
+- ?-colm_replaced Colm Fairley still sends you theories, four pages at a time. You keep them all.
+- ?colm_replaced Colm Fairley thanked you for your work. You have written on the bottom of his mug.
+- You think that it takes the ones that nobody writes to. You can't prove it. You wrote to Bett every day, and it took her all the same. You don't know what that means.
+- You did the work with the trains on paper once. The last train always went where it wanted, and the form always said that it was you.

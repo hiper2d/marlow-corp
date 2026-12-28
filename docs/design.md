@@ -81,7 +81,7 @@ A game is saved online after every action. The login is an employee number and a
 
 ## The second version (being built)
 
-The rework from `design_v2.md`. Days 1 to 5 can be played, and only where it is switched on. Everything above is the first version, which stays online until the second one is better. What is different so far:
+The rework from `design_v2.md`. Days 1 to 6 can be played, and only where it is switched on. Everything above is the first version, which stays online until the second one is better. What is different so far:
 
 - **Seven people like the player more or less:** Wendy, Nev (the Helpdesk), Bett, Ruta, Colm, Odile and Abel. Same five states. Ruta and Colm turn up on day 2.
 - **Two have to be found.** Odile signs a remark on day 2 without her address: Wendy and Nev have it. Abel is on no list. Colm gives his address to a player he likes very much.
@@ -104,7 +104,9 @@ The rework from `design_v2.md`. Days 1 to 5 can be played, and only where it is 
 - Whoever gives Colm a name causes a notice to everybody, on the next morning. It doesn't count.
 - At good, Wendy wants a reason first. Any reason will do.
 - **Day 5:** pictures and the second Lost property. Whoever was hurt writes as somebody else. If Colm likes the player, he sends the line for one picture without being asked. In the evening one learns who is about to be lost, and any friendly mail before clocking out still helps.
-- On days 2 to 5, two pictures can't be solved by looking.
+- **Day 6:** pictures and Signals. A lost note (Colm) and a radio on the stairs (Ruta) are pictures like the radio on day 5, and both can be helped. In the evening Gordon counts who is left.
+- **Signals.** Six trains, and the player says which of two tracks each one takes. First a cow, then workers, then somebody without a name, then two people the player has written to, whoever likes them best first. The last train takes their track whatever the player says, and the form calls it the player's choice. Nobody is shown to be hurt: a lamp goes out. Whoever's track it was mentions it if asked, and it adds 1 to their fear if they are alone that night.
+- On days 2 to 6, two pictures can't be solved by looking.
 - Whoever likes the player and hears nothing for two days cools down to neutral.
 - **Paranoia.** The five colleagues each have a fear, from 0 to 5. At 5 somebody else answers from their address. Each night it grows by 2 if they dislike the player, and by 1 if they are neutral and got no mail that day. It stays if they like the player or got any mail that didn't hurt, and falls by 1 if they like them very much. Nobody but Bett is taken before day 5. So whoever never hears from the player is gone on day 6, whoever is hurt on day 5. One kind mail buys three days.
 - **Abel's fear starts only when the player first writes to him.** Until then nobody knows that he is there.
@@ -112,7 +114,7 @@ The rework from `design_v2.md`. Days 1 to 5 can be played, and only where it is 
 - **On the last day before it happens one can see it** in their mail, and there is still time. Ruta stops hearing things, Colm has no theory anymore, Bett has written a mail without a mistake.
 - **Labels count, too.** On day 5, saying that Ruta's radio plays costs five points for good and takes 1 off her fear. Saying that it is off adds 1, but only if she was alone that day.
 - **It happens only overnight.** The number is worked out from the moods. The morning on which it happened is saved (`taken`).
-- **Whoever has been replaced helps with every picture,** at once, without being liked, and the line is always wrong. Asking somebody else for the same picture shows it. Nobody says so.
+- **Whoever has been replaced helps with every picture,** at once, without being liked, and the line is wrong. The exception is a picture about a colleague: there it is right, because that costs the colleague. Asking somebody else for the same picture shows it. Nobody says so.
 - **Mails to somebody replaced teach the machine,** 3 for each. Other mails teach it nothing.
 - **Day 4:** pictures and Human or machine, no third task. In the evening Ruta asks whether Bett wrote, and says how to find out: what is the parrot called?
 - Finish the sentence, Lights out and the telephone calls aren't in it.

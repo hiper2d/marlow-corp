@@ -201,6 +201,8 @@ export type Run = {
   spared?: string
   /** Somebody has lost a notice for the player. */
   favor?: true
+  /** Whose track the train took, and when. */
+  routed?: { person: string; day: number }[]
   /** Lines of the assistant that the player has read. */
   heard: string[]
   addresses: string[]

@@ -62,7 +62,7 @@ export function createMoods(story: Story) {
   function grown(run: Run, person: string, at: number, day: number): number {
     const { always, labels } = story.moods![person].fear!
     if (always) return Math.min(TAKEN, at + always)
-    const said = run.picks.filter((p) => p.day === day).flatMap((p) => (labels ?? []).filter((l) => l.picture === p.picture && l.as.includes(p.description))).reduce((n, l) => n + l.step, 0)
+    const said = run.picks.filter((p) => p.day === day).flatMap((p) => (labels ?? []).filter((l) => l.picture === p.picture && l.as.includes(p.description))).reduce((n, l) => n + l.step, 0) + (run.routed ?? []).filter((r) => r.person === person && r.day === day).length
     const mood = moodAt(run, person, day), start = rank(person, story.moods![person].start), wrote = run.sent.some((s) => s.day === day && s.to === story.people[person].address)
     // Nobody gets worse on a day on which they weren't alone: liked, or at least written to and not hurt.
     const more = NIGHT[mood] + said, by = mood > start || mood === start && wrote ? Math.min(0, more) : more

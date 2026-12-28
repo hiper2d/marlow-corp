@@ -72,10 +72,10 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
 
   /** The line that is wanted for a picture of an open set, in words. */
   const answerTo = (run: Run, set: PictureSet, t: SetTask) => texts(run, t)[wanted(run, set, t)[0]]
-  /** One of the others, said with the same certainty. */
+  /** What suits whoever has taken over, said with the same certainty. */
   function lieTo(run: Run, set: PictureSet, t: SetTask): string {
     const said = texts(run, t), right = wanted(run, set, t)
-    return said[t.lie && !right.includes(t.lie) ? t.lie : Object.keys(said).find((d) => !right.includes(d))!]
+    return said[t.lie ?? Object.keys(said).find((d) => !right.includes(d))!]
   }
   /** Puts today's last wrong label right, as if the player had said it. Null if there is none. */
   function mend(run: Run): { before: string; after: string } | null {

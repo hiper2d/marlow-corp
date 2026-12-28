@@ -32,3 +32,7 @@
 - ?colm_replaced Colm Fairley's mails say zero as well, since last night. He used to take forty minutes and start three times.
 - You have looked up your own. Nineteen minutes. You were relieved, and then you checked it again.
 - You have noticed who it was so far, and who still gets mail from people. You are not saying that there is a connection. You are saying that you'd write to somebody.
+# 6
+- ?helpdesk_routed Somebody sent you a train. It says so in the log: "track taken", and your name. All that happened was that the lamp over the boiler went out. You have replaced it. It took one of the last spare ones.
+- The trains in the new task aren't connected to anything. You followed the cable. It goes into the wall, and on the other side there is no cable.
+- You looked up how long the mails of the others take. Most of them say zero now. You have made a list of those that don't, and it's short, and you like everybody on it.

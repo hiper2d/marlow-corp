@@ -1,0 +1,104 @@
+{
+  "id": "train01",
+  "type": "train",
+  "level": 1,
+  "intro": "A train comes through every few minutes, and somebody has to say where. Read the signs and press a track. There is always a train, so there is always an answer.",
+  "signs": {
+    "ruta": "Ruta Sandell. She can hear it.",
+    "colm": "Colm Fairley. He says that there is no train.",
+    "odile": "Odile Marsh. She is looking at her watch.",
+    "abel": "Abel Fenn. He isn't on the list.",
+    "helpdesk": "Nev Stobbs. He has come about the lamp.",
+    "wendy": "Wendy Aldous. She has brought a form."
+  },
+  "tasks": [
+    {
+      "id": "k01",
+      "tracks": {
+        "a": "Nothing.",
+        "b": "A cow. It has been told."
+      },
+      "right": [
+        "a"
+      ],
+      "after": {
+        "a": "The train has passed. Track 1 is still empty.",
+        "b": "The train has waited for the cow. The cow took its time."
+      }
+    },
+    {
+      "id": "k02",
+      "tracks": {
+        "a": "One man with a shovel. He is wearing headphones.",
+        "b": "Four men with shovels. They have heard it."
+      },
+      "right": [
+        "b"
+      ],
+      "after": {
+        "a": "The train has stopped. Somebody had to get out and tap him on the shoulder.",
+        "b": "The train has passed. They stepped aside, and one of them waved."
+      }
+    },
+    {
+      "id": "k03",
+      "tracks": {
+        "a": "A piano.",
+        "b": "A piano. Somebody is playing it."
+      },
+      "right": [
+        "a"
+      ],
+      "after": {
+        "a": "The train has passed. It was a very short piece.",
+        "b": "The train has stopped until the end of the song. It was a long one."
+      }
+    },
+    {
+      "id": "k04",
+      "tracks": {
+        "a": "Somebody from Labeling. We were not given a name.",
+        "b": "Somebody from Labeling. Eleven years."
+      },
+      "right": [
+        "a",
+        "b"
+      ],
+      "out": true,
+      "after": {
+        "a": "The train has passed. The lamp on track 1 has gone out.",
+        "b": "The train has passed. The lamp on track 2 has gone out. It was an old one."
+      }
+    },
+    {
+      "id": "k05",
+      "tracks": {
+        "a": "{who:1}",
+        "b": "{who:2}"
+      },
+      "right": [
+        "a",
+        "b"
+      ],
+      "out": true,
+      "after": {
+        "a": "The train has passed. The lamp on track 1 has gone out. {name} has been informed.",
+        "b": "The train has passed. The lamp on track 2 has gone out. {name} has been informed."
+      }
+    },
+    {
+      "id": "k06",
+      "tracks": {
+        "a": "Nobody.",
+        "b": "{who:1}"
+      },
+      "right": [],
+      "out": true,
+      "takes": "b",
+      "after": {
+        "a": "The train took track 2. The lamp has gone out. We have written down that this was your choice.",
+        "b": "The train took track 2, as you wished. The lamp has gone out. {name} would like to know why."
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// The second version of the game (docs/design_v2.md), as far as it is built: days 1 to 5. Spoilers.
+// The second version of the game (docs/design_v2.md), as far as it is built: days 1 to 6. Spoilers.
 // Wendy, Nev, Bett, Ruta and Colm like the player more or less, and the last two are there earlier.
 // It is the first story with other parts. What isn't named here is as it was. Closed unless MARLOW_NEXT is "on".
 import { loadNext } from './content.ts'
@@ -24,7 +24,7 @@ export const next: Story = {
   ...story, ...loadNext(story),
   edition: 2,
   as: { helpdesk: 'nev', wendy: 'wendy2', colm: 'colm2', 'colm-new': 'colm2-new' },
-  days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5' },
+  days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5', 6: 'day6' },
   states: {
     day1, day1done, day2: also(day2, { mail: 'colm' }), day2done,
     // Whoever has given Colm a name finds out the next morning where it went, or the same day if it is the last one.
@@ -70,6 +70,28 @@ export const next: Story = {
       ],
       clockOut: [{ all: [{ workDone: true }, { read: 'day5' }, ...['radio', 'rutarested', 'colmrested', 'nosound', 'stillon', 'battery', 'colmquiet'].map(readIfGot)] }],
       blocked: 'Your work for today is not finished, or you have unread mail.',
+    },
+    day6: {
+      day: 6,
+      title: 'Trains', about: 'Whoever never had a mail from the player is somebody else this morning. Two labels can still help: that nobody picked up a note, and that somebody is sitting on the stairs. The trains start harmless and end with people the player knows. The last one goes where it wants.',
+      enter: [
+        { mail: 'day6' }, nowElse('ruta', 'rutarested'), nowElse('colm', 'colmrested'),
+        { mail: 'fourteen', when: no({ taken: 'ruta' }) }, { mail: 'colmnote', when: no({ taken: 'colm' }) },
+        { assign: 'set06' }, { assign: 'train01' },
+      ],
+      next: [{ when: { workDone: true }, to: 'day6evening' }],
+      clockOut: [],
+      blocked: 'Your work for today is not finished.',
+    },
+    day6evening: {
+      day: 6,
+      title: 'The mugs', about: 'Gordon has gone through the list: both are still there, or one, or none.',
+      enter: [
+        { oneOf: [{ when: { all: [no({ taken: 'ruta' }), no({ taken: 'colm' })] }, mail: 'mugsboth' }, { when: { all: [{ taken: 'ruta' }, { taken: 'colm' }] }, mail: 'mugsnone' }, { mail: 'mugsone' }] },
+        { mail: 'nosound', when: { all: [{ slipping: 'ruta' }, no({ got: 'nosound' })] } }, { mail: 'colmquiet', when: { all: [{ slipping: 'colm' }, no({ got: 'colmquiet' })] } },
+      ],
+      clockOut: [{ all: [{ read: 'day6' }, { any: ['mugsboth', 'mugsone', 'mugsnone'].map((read) => ({ read })) }, ...['rutarested', 'colmrested', 'fourteen', 'colmnote', 'nosound', 'colmquiet'].map(readIfGot)] }],
+      blocked: 'You have unread mail.',
     },
   },
   voices: {

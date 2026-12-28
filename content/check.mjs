@@ -22,8 +22,11 @@ function task(where, t) {
     for (const [k, s] of Object.entries(x.descriptions)) text(`${where} instead ${k}`, s)
   }
 }
-for (const f of readdirSync(new URL('sets/', import.meta.url)).sort()) {
-  const set = read('sets/' + f)
+const names = (dir) => readdirSync(new URL(dir, import.meta.url)).filter((f) => f.endsWith('.json')).sort()
+function sets(all) {
+used.clear(); first.clear()
+for (const [f, path] of all) {
+  const set = read(path)
   if (![1, 2, 3, 4].includes(set.level)) bad(f, 'needs a level from 1 to 4')
   if (set.type === 'lights') {
     for (const s of set.startled ?? []) if (/[^\x20-\x7e]/.test(s)) bad(f, `use plain ASCII: ${s}`)
@@ -39,6 +42,11 @@ for (const f of readdirSync(new URL('sets/', import.meta.url)).sort()) {
       if (t.lines[0][0] !== 1 || t.lines[1][0] !== 2) bad(`${f} ${t.id}`, 'must begin with speaker 1, then 2')
       for (const [who, s] of t.lines) if (![0, 1, 2].includes(who) || (who === 0 && set.level === 1) || /[^\x20-\x7e]/.test(s)) bad(`${f} ${t.id}`, `bad line: ${s}`)
     }
+    continue
+  }
+  if (set.type === 'train') {
+    for (const s of [set.intro, ...Object.values(set.signs)]) if (/[^\x20-\x7e]/.test(s)) bad(f, `use plain ASCII: ${s}`)
+    for (const t of set.tasks) if (Object.keys(t.tracks).join('') !== 'ab' || Object.keys(t.after).join('') !== 'ab' || t.right.some((x) => !t.tracks[x])) bad(`${f} ${t.id}`, 'needs tracks a and b, and what is said after each')
     continue
   }
   if (set.type === 'lost') {
@@ -63,6 +71,9 @@ for (const f of readdirSync(new URL('sets/', import.meta.url)).sort()) {
     first.set(t.picture, t)
   }
 }
+for (const t of first.values()) if (t.from && t.echo) echoFits(t.picture, t)
+for (const t of first.values()) if (t.lie && !t.descriptions[t.lie]) bad(t.picture, '`lie` has to be one of the lines')
+}
 const echoFits = (where, r) => {
   const from = first.get(r.from)
   if (!from) return bad(where, `original ${r.from} is in no set`)
@@ -70,7 +81,10 @@ const echoFits = (where, r) => {
   if (Object.keys(r.echo).join('') !== wrong) bad(where, `echo needs exactly the wrong picks of ${r.from}: ${wrong}`)
   for (const [k, s] of Object.entries(r.echo)) text(`${where} echo ${k}`, s)
 }
-for (const t of first.values()) if (t.from && t.echo) echoFits(t.picture, t)
+const old = names('sets/').map((f) => [f, 'sets/' + f])
+// The second version: the same sets, except where it has its own.
+sets([...new Map([...old, ...names('next/sets/').map((f) => [f, 'next/sets/' + f])])])
+sets(old)
 for (const r of read('returns.json')) {
   const where = `returns ${r.picture}`
   task(where, r)
@@ -78,7 +92,7 @@ for (const r of read('returns.json')) {
   echoFits(where, r)
 }
 for (const l of read('helper.json').lines) if (/[^\x20-\x7e]/.test(l.text) || l.text.length > 125) bad(`helper ${l.id}`, 'plain ASCII, 125 characters at most')
-for (const f of ['mails/', 'answers/', 'knows/', 'surveys/', 'trainings/'].flatMap((d) => readdirSync(new URL(d, import.meta.url)).filter((f) => !f.startsWith('.')).map((f) => d + f))) {
+for (const f of ['mails/', 'answers/', 'knows/', 'surveys/', 'trainings/', 'next/mails/', 'next/answers/', 'next/knows/', 'next/prompts/', 'next/surveys/'].flatMap((d) => readdirSync(new URL(d, import.meta.url)).filter((f) => !f.startsWith('.')).map((f) => d + f))) {
   if (/[^\x20-\x7e\n]/.test(readFileSync(new URL(f, import.meta.url), 'utf8'))) bad(f, 'use plain ASCII: straight quotes, no em-dash')
 }
 for (const id of Object.keys(pictures)) if (!used.has(id)) bad(id, 'in pictures.json but never used')

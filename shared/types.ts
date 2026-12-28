@@ -56,6 +56,8 @@ export type PersonTask = { type: 'person'; id: string; intro: string; options: {
 export type CallTask = { type: 'speaking'; id: string; intro: string; title: string; lines: string[] }
 /** Something was found. The book is the same for the whole set. */
 export type LostTask = { type: 'lost'; id: string; intro: string; item: string; book: string[]; boxes: { id: string; text: string }[] }
+/** Two tracks, and what is on them. `lamps`: how many spare ones are left. */
+export type TrainTask = { type: 'train'; id: string; intro: string; tracks: { id: string; text: string }[]; lamps: number }
 export type Opened = { id: string; start: string; ending: string; guess: string; same: boolean; said: string }
 
 /** One set of today's work. The player picks the order. */
@@ -67,7 +69,7 @@ export type Work = {
   total: number
   /** Nothing is left to do here, the survey included. */
   finished: boolean
-  task: PictureTask | LightsTask | SentenceTask | PersonTask | CallTask | LostTask | null
+  task: PictureTask | LightsTask | SentenceTask | PersonTask | CallTask | LostTask | TrainTask | null
   /** Asked once, when everything is labeled. */
   survey: Question[] | null
   /** Shown after the survey. */
@@ -78,6 +80,8 @@ export type Work = {
   guessed: { text: string; same: boolean; why: string; known: number } | null
   /** After the message pairs: how many people the player recognized. */
   result: { found: number; text: string } | null
+  /** What became of the last train. */
+  report: string | null
   /** Why the last found thing should have gone somewhere else. */
   why: string | null
   /** The last floor the player finished. */
@@ -158,6 +162,8 @@ export type Action =
   | { type: 'choose'; pair: string; option: string }
   /** Put a found thing into a box. */
   | { type: 'sort'; item: string; box: string }
+  /** Send the train down a track. */
+  | { type: 'route'; train: string; track: string }
   /** One speaker per line. */
   | { type: 'mark'; call: string; marks: (1 | 2)[] }
   | { type: 'finish'; sentence: string; ending: string }

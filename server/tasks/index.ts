@@ -10,6 +10,7 @@ import { person } from './person.ts'
 import { createPictures } from './pictures.ts'
 import { sentence } from './sentence.ts'
 import { speaking } from './speaking.ts'
+import { train } from './train.ts'
 
 type Any = Kind<TaskType>
 /** The next thing to do in one of today's sets. */
@@ -19,7 +20,7 @@ const idOf = (t: Current) => t.type === 'picture' ? t.task.picture : t.task.id
 
 export function createTasks(tools: Tools, moods: ReturnType<typeof createMoods>) {
   const { story } = tools, pictures = createPictures(tools, moods)
-  const kinds: { [T in TaskType]: Kind<T> } = { picture: pictures.kind, lights: lights(tools), sentence: sentence(tools), person: person(tools), lost: lost(tools), speaking: speaking(tools) }
+  const kinds: { [T in TaskType]: Kind<T> } = { picture: pictures.kind, lights: lights(tools), sentence: sentence(tools), person: person(tools), lost: lost(tools), speaking: speaking(tools), train: train(tools, moods) }
   // A set always meets the kind of its own type. TypeScript can't see that, so it is said once, here.
   const kindOf = (type: TaskType) => kinds[type] as unknown as Any
 
@@ -44,16 +45,16 @@ export function createTasks(tools: Tools, moods: ReturnType<typeof createMoods>)
     return null
   }
   /** What the portal shows of a set, without the survey. */
-  function show(run: Run, id: string, employee: string, now = currentTasks(run).find((t) => t.set === id)): Pick<Work, 'title' | 'done' | 'total' | 'task' | 'corrected' | 'guessed' | 'result' | 'why' | 'lastFloor' | 'opened' | 'surprises'> {
+  function show(run: Run, id: string, employee: string, now = currentTasks(run).find((t) => t.set === id)): Pick<Work, 'title' | 'done' | 'total' | 'task' | 'corrected' | 'guessed' | 'result' | 'report' | 'why' | 'lastFloor' | 'opened' | 'surprises'> {
     const set = setOf(run, id), kind = kindOf(set.type)
     return {
       title: TITLES[set.type], done: doneIn(run, set), total: set.tasks.length,
       task: now ? kind.show(run, set, now.task, employee) : null,
-      corrected: null, guessed: null, result: null, why: null, lastFloor: null, opened: null, surprises: 0,
+      corrected: null, guessed: null, result: null, report: null, why: null, lastFloor: null, opened: null, surprises: 0,
       ...kind.after?.(run, set),
     }
   }
   return { setOf, doneIn, labeled, currentTasks, answer, show, pictures }
 }
 
-export const TITLES: Record<TaskType, string> = { picture: 'Pictures', lights: 'Lights out', sentence: 'Finish the sentence', person: 'Sounds like a person', lost: 'Lost property', speaking: 'Who is speaking?' }
+export const TITLES: Record<TaskType, string> = { picture: 'Pictures', lights: 'Lights out', sentence: 'Finish the sentence', person: 'Sounds like a person', lost: 'Lost property', speaking: 'Who is speaking?', train: 'Signals' }

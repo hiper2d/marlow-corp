@@ -29,3 +29,6 @@
 - ?ruta_replaced Ruta Sandell has asked for her goodbye back for two years. This morning she wrote that you may keep it. You put it back in the drawer very quickly.
 - ?colm_replaced Colm Fairley has handed in the birthday list. Everybody has the same birthday on it. You had already bought cards.
 - You wrote yourself a mail last night, to see if it would arrive. It did, and it was nice to get one.
+# 6
+- ?wendy_routed Your kitchen lamp went out last night, and something large went past the window. You live on the third floor. You have filled in a form about it and gave yourself the best of wishes.
+- You have ordered cards for everybody. The shop asked how many, and you didn't know what to say, so you said "the same as always".

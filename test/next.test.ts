@@ -47,13 +47,13 @@ const label = ({ e, p }: Game, right: boolean) => {
 /** Somebody who is a friend (very good) or liked, on day 1. */
 const liked = (person: string, very = false) => { const g = fresh(); write(g, person, 'How are you today?', person === 'wendy' ? 'warm' : 'friend'); if (very) g.p.run.verdicts.push({ ...g.p.run.verdicts[0], day: 1, request: person === 'wendy' ? 'wendy1' : 'helpdesk2', answer: person === 'wendy' ? 'did' : 'whatever' }); return g }
 
-test('five days can be played, and then the story waits', () => {
+test('six days can be played, and then the story waits', () => {
   for (const from of [0, 1, 2, 3]) {
     const g = fresh()
-    toDay(g, 5, from)
-    assert.ok(workDay(g.e, g.p, any(from))); assert.equal(g.p.run.day, 5)
+    toDay(g, 6, from)
+    assert.ok(workDay(g.e, g.p, any(from))); assert.equal(g.p.run.day, 6)
     assert.equal(g.e.view('1', g.p).nextDay, false)
-    assert.deepEqual(g.e.view('1', g.p).work.map((w) => w.title), ['Pictures', 'Lost property'])
+    assert.deepEqual(g.e.view('1', g.p).work.map((w) => w.title), ['Pictures', 'Signals'])
   }
 })
 
@@ -344,6 +344,51 @@ test('day 5: a label moves the fear, a friend sends a hint, and whoever was hurt
   assert.equal(hurt.p.run.wishes!.at(-1)!.outcome, 'given')
   assert.match(write(hurt, 'helpdesk', 'Hm', 'work').told, /Ruta Sandell's mails say zero[^]*Colm Fairley's mails say zero/)
   pictures(hurt, 'a'); assert.deepEqual(texts(hurt), ['day5', 'rutarested', 'colmrested'])
+})
+
+test('the trains: harmless at first, then people the player knows, and the last one goes where it wants', () => {
+  const g = fresh(); toDay(g, 4); write(g, 'ruta', 'I hear it, too.', 'believes'); toDay(g, 5); write(g, 'ruta', 'And today?', 'believes'); write(g, 'odile', 'How was the bus?', 'ordinary'); toDay(g, 6)
+  const now = () => g.e.view('1', g.p).work[1], task = () => { const t = now().task; if (t?.type !== 'train') throw new Error('no train'); return t }
+  const go = (track: string) => g.e.act(g.p, { type: 'route', train: task().id, track })
+  assert.equal(now().report, null); assert.equal(task().lamps, 3)
+  g.e.act(g.p, { type: 'route', train: task().id, track: 'c' }); g.e.act(g.p, { type: 'route', train: 'k06', track: 'a' }); assert.equal(now().done, 0)
+  const before = g.p.run.quality = 80
+  go('a'); assert.equal(g.p.run.quality, before + 2); assert.match(now().report!, /still empty/); go('b'); go('a'); go('a')
+  assert.equal(task().lamps, 2); assert.equal(g.p.run.routed, undefined)
+  const signs = task().tracks.map((t) => t.text)
+  assert.deepEqual(signs.map((s) => s.split('.')[0]).sort(), ['Odile Marsh', 'Ruta Sandell'], 'the two who were written to, not a new Bett')
+  write(g, 'colm', 'It is the hallways!', 'agrees'); assert.deepEqual(task().tracks.map((t) => t.text), signs, 'a sign does not change under the hand')
+  const second = signs[1].split('.')[0]; go('b'); assert.match(now().report!, new RegExp(`${second} has been informed`))
+  const quality = g.p.run.quality, first = signs[0].split('.')[0]
+  assert.deepEqual(task().tracks.map((t) => t.text), ['Nobody.', signs[0]])
+  go('a'); assert.match(now().report!, /took track 2.*your choice/); assert.equal(g.p.run.quality, quality - 5)
+  assert.deepEqual(g.p.run.routed!.map((r) => next.people[r.person].name), [second, first]); assert.ok(now().finished)
+  assert.match(write(g, 'ruta', 'Hello?', 'chat').told, /There is no railway near you/)
+  // Nobody to write to: then it is those who are always there.
+  const alone = fresh(); toDay(alone, 6); alone.p.run.choices = { ...alone.p.run.choices, k01: 'a', k02: 'a', k03: 'a', k04: 'a' }
+  assert.deepEqual((alone.e.view('1', alone.p).work[1].task as { tracks: { text: string }[] }).tracks.map((t) => t.text.split('.')[0]), ['Nev Stobbs', 'Wendy Aldous'])
+  assert.ok(!alone.e.view('1', alone.p).mail.some((m) => /routed|taken/.test(JSON.stringify(m))))
+})
+
+test('a train only frightens somebody who is alone that night', () => {
+  const night = (mail: boolean) => { const g = live(5, (g, d) => { if (d === 3) write(g, 'ruta', 'I hear it.', 'believes') }); if (mail) write(g, 'ruta', 'Hello', 'chat'); g.p.run.routed = [{ person: 'ruta', day: 5 }]; let n = 0; while (!g.p.run.taken?.ruta && g.p.run.day < 10) { sleep(g); n++ } return n }
+  assert.ok(night(true) > night(false))
+})
+
+test('day 6: Gordon counts who is left', () => {
+  const evening = (keep: string[]) => { const g = fresh(); while (g.p.run.day < 6) { if (g.p.run.day > 1) for (const x of keep) write(g, x, 'Hello', 'chat'); toDay(g, g.p.run.day + 1) } for (const x of keep) write(g, x, 'Hello', 'chat'); assert.ok(workDay(g.e, g.p, any(0))); return g.p.run.mail.flatMap((m) => 'text' in m && m.day === 6 && !m.text.startsWith('warning') ? [m.text] : []) }
+  assert.deepEqual(evening([]), ['day6', 'rutarested', 'colmrested', 'mugsnone'])
+  assert.deepEqual(evening(['ruta']), ['day6', 'colmrested', 'fourteen', 'mugsone'])
+  assert.deepEqual(evening(['ruta', 'colm']), ['day6', 'fourteen', 'colmnote', 'mugsboth'])
+})
+
+test('whoever was taken over lies, except where the truth costs a colleague', () => {
+  const about = Object.values(next.moods!).flatMap((m) => m.fear?.labels ?? []).filter((l) => l.step > 0)
+  for (const s of Object.values(next.sets)) if (s.type === 'picture') for (const t of s.tasks) if (t.lie) {
+    const hurts = about.filter((l) => l.picture === t.picture)
+    if (hurts.length) assert.ok(hurts.some((l) => l.as.includes(t.lie!)), t.picture); else assert.ok(!t.right.includes(t.lie), t.picture)
+  }
+  assert.equal(about.length, 3)
 })
 
 test('whoever can be taken over by the last day has somebody who takes over', () => {

@@ -4,6 +4,9 @@ import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { open } from '../browser.mjs'
+import { next } from '../server/next.ts'
+/** So that nobody is fired on the way. */
+const right = Object.fromEntries(Object.values(next.sets).flatMap((s) => s.type === 'picture' ? s.tasks.map((t) => [t.picture, t.right[0]]) : []))
 const D = new URL('../shots/', import.meta.url).pathname, PORT = 5391, API = 8991, dir = mkdtempSync(join(tmpdir(), 'marlow-next-'))
 mkdirSync(D, { recursive: true })
 const servers = [['test/ai-server.ts'], ['node_modules/vite/bin/vite.js', 'client']].map((args) => spawn(process.execPath, args, { cwd: new URL('..', import.meta.url).pathname, env: { ...process.env, DATA_DIR: dir, PORT: String(API), CLIENT_PORT: String(PORT) }, stdio: ['ignore', 'ignore', 'inherit'] }))
@@ -58,9 +61,10 @@ const work = async () => {
     const unread = view.mail.find((m) => !m.read), open = view.work.find((w) => !w.finished), t = open?.task
     if (unread) view = await fast({ type: 'readMail', id: unread.id })
     else if (view.training) for (const o of view.training.options) view = await fast({ type: 'train', number: view.training?.number ?? 0, option: o.id })
-    else if (t?.type === 'picture') view = await fast({ type: 'pick', picture: t.picture, description: view.day > 2 ? 'c' : 'a' })
+    else if (t?.type === 'picture') view = await fast({ type: 'pick', picture: t.picture, description: right[t.picture] })
     else if (t?.type === 'person') view = await fast({ type: 'choose', pair: t.id, option: 'ab'[i % 2] })
     else if (t?.type === 'lost') view = await fast({ type: 'sort', item: t.id, box: t.boxes[i % t.boxes.length].id })
+    else if (t?.type === 'train') view = await fast({ type: 'route', train: t.id, track: 'a' })
     else if (open?.survey) view = await fast({ type: 'survey', work: open.number, answers: open.survey.map((q) => q.options[0].id) })
     else view = await fast({ type: 'clockOut' })
   }
@@ -79,9 +83,18 @@ await work(); console.log(size, 'evening:', view.mail.slice(-3).map((m) => m.sub
 view = await act({ type: 'clockIn' }); console.log(size, 'day 5:', view.mail.slice(-3).map((m) => m.subject), view.ending)
 await p.eval('location.reload(), 1').catch(() => 0); await has('Day 5')
 await to('inbox'); await until('document.querySelector(".list a")'); await p.shot(`${D}next-day5-${size}.png`)
-while (view.work[0].task.picture !== 'p42') view = await fast({ type: 'pick', picture: view.work[0].task.picture, description: 'b' })
+while (view.work[0].task.picture !== 'p42') view = await fast({ type: 'pick', picture: view.work[0].task.picture, description: right[view.work[0].task.picture] })
 await p.eval('location.reload(), 1').catch(() => 0); await to('labeling/1'); await has('Nev again'); await until('document.querySelector("img.picture")?.naturalWidth>0'); await p.shot(`${D}next-whisper-${size}.png`)
 await work(); console.log(size, 'evening 5:', view.mail.slice(-3).map((m) => m.subject), 'can go home:', view.clockedOut)
+view = await act({ type: 'clockIn' }); console.log(size, 'day 6:', view.mail.slice(-3).map((m) => m.subject), view.ending)
+await p.eval('location.reload(), 1').catch(() => 0); await has('Day 6'); await to('labeling/2')
+for (let i = 1; i < 7; i++) {
+  await has(`Train ${i} of 6`); if (i === 1 || i === 6) await p.shot(`${D}next-train${i}-${size}.png`)
+  if (i === 5) console.log(size, await p.eval('[...document.querySelectorAll(".train .boxes button")].map((b) => b.innerText)'))
+  await click('.train [data-id=a]')
+}
+await has('We have written down that this was your choice'); await p.shot(`${D}next-train7-${size}.png`)
+view = await fast({ type: 'look' }); await work(); console.log(size, 'evening 6:', view.mail.slice(-2).map((m) => m.subject), 'can go home:', view.clockedOut)
 console.log(size, 'page errors:', p.logs.filter((l) => /^ERROR|^error/.test(l)))
 await p.close()
 }))

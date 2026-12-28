@@ -82,7 +82,7 @@ Who is afraid of what is in `content/next/moods.json` (`fear`), the rules are in
 | Command | What it does |
 |---|---|
 | `npm run dev:next` | As `dev`, with the second version switched on: http://localhost:5173/?next |
-| `npm run play:next` | Its first day and the mornings of days 4 and 5 in a real browser, with the fake writer |
+| `npm run play:next` | Its first day and days 4 to 6 in a real browser, with the fake writer |
 | `npm run test:live:next` | Real models and the real judge, 50 mails, the last 11 about days 3 to 5. Needs keys and costs money. `-- --dry` costs nothing |
 
 ## The map of the states

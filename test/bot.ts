@@ -12,6 +12,7 @@ export function workDay(engine: Engine, p: Progress, choose: (n: number) => stri
     else if (view.training) for (const o of view.training.options) engine.act(p, { type: 'train', number: view.training.number, option: o.id })
     else if (task?.type === 'picture') engine.act(p, { type: 'pick', picture: task.picture, description: choose(i) })
     else if (task?.type === 'lost') engine.act(p, { type: 'sort', item: task.id, box: task.boxes[i % task.boxes.length].id })
+    else if (task?.type === 'train') engine.act(p, { type: 'route', train: task.id, track: task.tracks[i % 2].id })
     else if (task?.type === 'speaking') engine.act(p, { type: 'mark', call: task.id, marks: task.lines.map((_, i) => i % 2 ? 2 : 1) })
     else if (task?.type === 'person') engine.act(p, { type: 'choose', pair: task.id, option: choose(i) })
     else if (task?.type === 'sentence') engine.act(p, { type: 'finish', sentence: task.id, ending: `x${i}` })
