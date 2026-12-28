@@ -1,9 +1,10 @@
 // The state machine. The story is data (story.ts); this file only knows how to run it.
 import { DOMAIN, MAIL_LIMITS, type Action, type Mail, type SentMail, type View, type Work } from '../shared/types.ts'
-import { choose, join, SIGNATURE, type Answer } from './answers.ts'
+import { choose, join } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
 import { answer as machine, isWord } from './terminal.ts'
-import { moodFacts, type LightsSet } from './content.ts'
+import type { LightsSet } from './content.ts'
+import { createBrief } from './brief.ts'
 import { createFavors } from './favors.ts'
 import { createMoods, talkOf } from './moods.ts'
 import { createTasks, TITLES } from './tasks/index.ts'
@@ -16,14 +17,14 @@ export { TITLES, layout }
 export { drawTasks } from './tasks/draw.ts'
 
 const ADDRESS = /[a-z0-9.]+@marlow\.corp/g
-/** How many old answers a model sees, how many models are tried in a row, and how long the mail then waits for the next try (milliseconds). The last one is repeated. */
-const EXAMPLES = 10, TRIES = 3, PAUSES = [60_000, 5 * 60_000, 15 * 60_000]
+/** How many models are tried in a row, and how long the mail then waits for the next try (milliseconds). The last one is repeated. */
+const TRIES = 3, PAUSES = [60_000, 5 * 60_000, 15 * 60_000]
 
 export function createEngine(story: Story, random: () => number = Math.random, clock: () => number = Date.now, /** How long one try of a model may take, in milliseconds. 0: there is no model, and the script answers. */ hold = 0) {
-  const moods = createMoods(story), { allRequests, requestsOf, standing, moodAt, rank, feels, feelsLike, feelings, requestFor, questionFor, isLost, slipping, wasSlipping } = moods
+  const moods = createMoods(story), { allRequests, standing, moodAt, rank, feels, feelsLike, feelings, requestFor, isLost, slipping } = moods
   const tasks = createTasks({ story, holds }, moods), { setOf, doneIn, labeled, currentTasks } = tasks, { isHeld, isRight, picked, corrected } = tasks.pictures
   const favors = createFavors(story, moods, tasks, { score, best, voiced: (run, person) => voices(run, person).length > 0, replaced: isReplaced })
-  const moodNames = Object.entries(story.moods ?? {}).flatMap(([x, m]) => moodFacts(x, m))
+  const brief = createBrief(story, moods, favors, { replacedOn: (run, person) => replacedOn(run, person), fate: (run, person) => fate(run, person), finished: (run, id) => finished(run, id), voices, fill: (run, text) => fill(run, text) })
   const stateOf = (run: Run): State => {
     const state = story.states[run.state]
     if (!state) throw new Error(`no state ${run.state}`)
@@ -178,7 +179,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if (w.asked) fail(p, w)
     if (!open(w)) return null
     Object.assign(w, { asked: true, held: clock() + hold, turn: (w.turn ?? 0) + 1 })
-    const { from: person, re } = w.mail, sent = run.sent.find((s) => s.id === re)!, isNew = isReplaced(run, person), voice = isNew ? `${person}-new` : person
+    const { from: person } = w.mail, isNew = isReplaced(run, person), voice = isNew ? `${person}-new` : person
     p.models ??= {}
     const failed = w.failed ?? []
     if (!band.includes(p.models[voice]) || failed.includes(p.models[voice])) {
@@ -188,64 +189,6 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     }
     return brief(p, w)
   }
-  /** What the model gets. */
-  function brief(p: Progress, w: Waiting): Ask {
-    const { run } = p, { from: person, re } = w.mail, sent = run.sent.find((s) => s.id === re)!, isNew = isReplaced(run, person), voice = isNew ? `${person}-new` : person
-    const since = replacedOn(run, person), mood = isNew ? undefined : story.moods?.[person], open = mood && requestFor(run, person, sent), asks = mood && questionFor(run, person, sent), here = mood && requestsOf(run, person).find((r) => r.day <= sent.day && sent.day <= (r.until ?? r.day))
-    // Nobody has judged this mail (yet), so what the script made of it isn't worth telling.
-    const said = here && run.verdicts.findIndex((v) => v.request === here.id && v.sent === re), done = said !== undefined && said >= 0 ? { answer: run.verdicts[said].answer, times: standing(run, here!, run.verdicts.slice(0, said + 1))!.times } : undefined
-    const unsure = open || done ? Object.values(here!.signals ?? {}) : [], react = done && here!.motive.answers[done.answer]?.now
-    const news = done ? [Array.isArray(react) ? react[Math.min(done.times, react.length) - 1] : react, here!.now?.[done.answer]].filter(Boolean).join(' ') : ''
-    // A block that moves the story is no example: a model that likes it would say it when nothing has happened.
-    // How they were spoken to, and what became of what the player asked for.
-    const wish = favors.told(run, person, sent.id), small = run.verdicts.find((v) => v.sent === re && v.request === talkOf(person)), tone = small && mood?.talk?.answers[small.answer]?.now
-    const felt = feelings(run), inMood = (a: Answer) => a.needs.every((n) => !moodNames.includes(n.replace('-', '')) || felt.includes(n.replace('-', '')) !== n.startsWith('-'))
-    const known = voices(run, person).slice(-1).flatMap((f) => story.answers[f]).filter((a) => a.kind !== 'always' && !a.signals.length && inMood(a)), all = Object.values(story.answers).flat().filter((a) => w.mail.said.includes(a.id))
-    // The mail was for somebody else, who didn't get to answer it.
-    const now = since && sent.day < since ? [] : all.filter((a) => inMood(a) && !a.signals.some((s) => unsure.includes(s) || !run.signals.includes(s)))
-    // For what the character knows: signals, finished sets, and what became of people. What this mail sets off hasn't happened yet for them.
-    const facts = [...felt, ...(run.routed ?? []).map((r) => `${r.person}_routed`), ...run.mail.flatMap((m) => 'text' in m ? [`got_${m.text}`] : []), ...run.signals.filter((x) => !now.some((a) => a.signals.includes(x))), ...Object.keys(story.sets).filter((id) => finished(run, id)).map((id) => `done_${id}`), ...Object.keys(story.people).filter((x) => fate(run, x) !== 'here').map((x) => `${x}_${fate(run, x)}`)]
-    const knows = (story.knows?.[story.as?.[voice] ?? voice] ?? []).filter((f) => f.from <= run.day && run.day <= f.to && f.needs.every((n) => n.startsWith('-') ? !facts.includes(n.slice(1)) : facts.includes(n))).map((f) => f.text)
-    if (mood) for (const r of requestsOf(run, person)) knows.push(`${r.day === run.day ? 'Today' : `On day ${r.day}`} ${r.motive.line.replace('{asked}', r.text)} ${r.motive.answers[standing(run, r)?.answer ?? '']?.knows ?? r.motive.open[r.day === run.day ? 0 : 1]}`.trim())
-    if (wish?.unsure) knows.push(wish.unsure)
-    // The subject of a reply is somebody else's words.
-    const whole = /^(re:|\(no subject\)$)/i.test(sent.subject) ? sent.body : `${sent.subject}\n\n${sent.body}`
-    const earlier = run.sent.filter((s) => s.to === sent.to && s.id !== re && Number(s.id.slice(1)) < Number(re.slice(1))).slice(-8)
-    // Mails the story sent count as said, too.
-    const letters = run.mail.filter((m) => 'text' in m && story.mails[m.text].from === person && !(since && (story.replacedWhen?.[person] || m.day! < since))).slice(-2).map((m) => fill(run, story.mails[(m as { text: string }).text].body))
-    return {
-      key: sent.key, turn: w.turn!, model: p.models![voice], name: story.people[person].name.split(' ')[0], voice: story.as?.[voice] ?? voice, day: run.day, met: earlier.length > 0,
-      ...(story.edition && { days: diary(run, person, sent) }),
-      mails: [
-        ...earlier.flatMap((s) => { const back = run.mail.find((m) => 're' in m && m.re === s.id); return [{ mine: true, text: s.body }, ...(back && 'body' in back ? [{ mine: false, text: back.body }] : [])] }),
-        { mine: true, text: whole },
-      ],
-      knows,
-      // Only for the voice, so a few from all over the list are enough.
-      examples: [...letters, ...known.filter((_, i) => i % Math.ceil(known.length / EXAMPLES) === 0).map((a) => a.body)],
-      // What has just been decided is worth more than a guess by a few words.
-      say: wish?.news ? [] : now.filter((a) => a.kind !== 'default' && a.kind !== 'always' && !a.signals.length).map((a) => a.body.replace(SIGNATURE, '')),
-      moves: [...(news ? [news] : now.filter((a) => a.signals.length > 0).map((a) => a.body.replace(SIGNATURE, ''))), ...(tone ? [tone] : []), ...(wish?.news ? [wish.news] : [])],
-      ...(mood && { mood: [mood.states[moodAt(run, person)].tells, ...(slipping(run, person) || wasSlipping(run, person) ? [mood.fear!.tells] : [])].join('\n\n') }),
-      ...(asks && { question: { mail: whole, ...asks } }),
-      ...(wish?.question && { wish: { mail: whole, ...wish.question } }),
-      must: [...now.flatMap((a) => a.must), ...(wish?.address ? [wish.address] : [])],
-      last: !mood?.talk && now.some((a) => a.kind === 'always'),
-      addresses: [...run.addresses, ...knows.flatMap((k) => k.match(ADDRESS) ?? []), ...now.flatMap((a) => a.must.filter((m) => m.includes('@'))), ...(wish?.address ? [wish.address] : [])],
-    }
-  }
-
-  /** For the instructions, not between the mails: there a player could write such a note, too. */
-  function diary(run: Run, person: string, sent: SavedSent): string {
-    const { address } = story.people[person], often = (n: number) => n === 1 ? 'one mail' : `${n} mails`
-    return Array.from({ length: run.day }, (_, i) => i + 1).map((day) => {
-      const first = run.mail.filter((m) => 'text' in m && m.day === day && story.mails[m.text].from === person).map((m) => `"${story.mails[(m as { text: string }).text].subject}"`)
-      const theirs = run.sent.filter((s) => s.to === address && s.day === day && Number(s.id.slice(1)) <= Number(sent.id.slice(1))).length
-      const you = first.length ? `you wrote first (${first.join(', ')}), and ` : ''
-      return `- ${day === run.day ? 'Today' : `Day ${day}`}: ${you}${theirs ? `they wrote you ${often(theirs)}${day === sent.day ? ', with the one that you are answering now' : ''}` : day === run.day ? "they haven't written today" : "they didn't write to you"}.`
-    }).join('\n')
-  }
-
   const waitingFor = (run: Run, key: string) => run.waiting.find((w) => w.held !== undefined && run.sent.find((s) => s.id === w.mail.re)?.key === key)
   /** The judge is done, and the character may know it when they answer. Null if the mail isn't waiting anymore, or somebody else has taken over. */
   function judged(p: Progress, { key, turn }: { key: string; turn: number }, answer: string | null, wish: string | null = null): Ask | null {
