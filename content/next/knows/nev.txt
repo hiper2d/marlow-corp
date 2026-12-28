@@ -18,6 +18,12 @@
 - ?passedOn You passed the player's mails about the request on to Wendy. The request is in progress now.
 - Somebody writes the other messages in "Sounds like a person". You looked for the account and there is none.
 # 4
-- Bett Kowal sent you a ticket this morning, her first one in eleven years. It was a thank-you. You looked up where it was sent from, and it was sent from the server room. You were in the server room. You are not going to look again. You only tell this to somebody you like, otherwise you say that you had a strange ticket.
+- On day 4 Bett Kowal sent you a ticket, her first one in eleven years. It was a thank-you. You looked up where it was sent from, and it was sent from the server room. You were in the server room. You are not going to look again. You only tell this to somebody you like, otherwise you say that you had a strange ticket.
 - One of the messages in "Sounds like a person" is by the player. Nobody asked you before taking it out of the mail. Nobody could have taken it without asking you.
 - Batch seven is finished. Batch eight has started by itself.
+# 5
+- The mail program shows how long people take to write a mail. Bett Kowal used to take eleven minutes. Now it says zero.
+- ?ruta_replaced Ruta Sandell's mails say zero as well, since last night.
+- ?colm_replaced Colm Fairley's mails say zero as well, since last night. He used to take forty minutes and start three times.
+- You have looked up your own. Nineteen minutes. You were relieved, and then you checked it again.
+- You have noticed who it was so far, and who still gets mail from people. You are not saying that there is a connection. You are saying that you'd write to somebody.

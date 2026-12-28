@@ -99,9 +99,10 @@ export type Favors = {
 /**
  * What somebody is afraid of, from 0 to 5. At 5 somebody else answers from their address. It grows overnight by how they feel about the player, and friendship stops it.
  * `about` is for people who read the map. `tells` is what the model is told on the last day before it happens, so that the player can see it coming.
+ * `labels`: what the player says about a picture moves it, too, on the night of that day.
  * `always`: it grows by this much whatever the player does, and nothing can stop it.
  */
-export type Fear = { about: string; tells: string; start?: number; always?: number }
+export type Fear = { about: string; tells: string; start?: number; always?: number; labels?: { picture: string; as: string[]; step: number }[] }
 export type Motive = {
   id: string
   /** For people who read the map. */

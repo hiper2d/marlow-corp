@@ -20,7 +20,7 @@ const ADDRESS = /[a-z0-9.]+@marlow\.corp/g
 const EXAMPLES = 10, TRIES = 3, PAUSES = [60_000, 5 * 60_000, 15 * 60_000]
 
 export function createEngine(story: Story, random: () => number = Math.random, clock: () => number = Date.now, /** How long one try of a model may take, in milliseconds. 0: there is no model, and the script answers. */ hold = 0) {
-  const moods = createMoods(story), { allRequests, requestsOf, standing, moodAt, rank, feels, feelsLike, feelings, requestFor, questionFor, isLost, slipping } = moods
+  const moods = createMoods(story), { allRequests, requestsOf, standing, moodAt, rank, feels, feelsLike, feelings, requestFor, questionFor, isLost, slipping, wasSlipping } = moods
   const tasks = createTasks({ story, holds }, moods), { setOf, doneIn, labeled, currentTasks } = tasks, { isHeld, isRight, picked, corrected } = tasks.pictures
   const favors = createFavors(story, moods, tasks, { score, best, voiced: (run, person) => voices(run, person).length > 0, replaced: isReplaced })
   const moodNames = Object.entries(story.moods ?? {}).flatMap(([x, m]) => moodFacts(x, m))
@@ -48,6 +48,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if ('mood' in c) return (!c.from || feelsLike(run, c.mood, c.from)) && (!c.to || moodAt(run, c.mood) <= rank(c.mood, c.to))
     if ('held' in c) return isHeld(run, c.held)
     if ('loose' in c) return run.picks.some((p) => p.picture === c.loose) && !isHeld(run, c.loose)
+    if ('taken' in c) return !!run.taken?.[c.taken]
     if ('slipping' in c) return slipping(run, c.slipping)
     if ('not' in c) return !holds(run, c.not)
     if ('any' in c) return c.any.some((x) => holds(run, x))
@@ -225,7 +226,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       // What has just been decided is worth more than a guess by a few words.
       say: wish?.news ? [] : now.filter((a) => a.kind !== 'default' && a.kind !== 'always' && !a.signals.length).map((a) => a.body.replace(SIGNATURE, '')),
       moves: [...(news ? [news] : now.filter((a) => a.signals.length > 0).map((a) => a.body.replace(SIGNATURE, ''))), ...(tone ? [tone] : []), ...(wish?.news ? [wish.news] : [])],
-      ...(mood && { mood: [mood.states[moodAt(run, person)].tells, ...(slipping(run, person) ? [mood.fear!.tells] : [])].join('\n\n') }),
+      ...(mood && { mood: [mood.states[moodAt(run, person)].tells, ...(slipping(run, person) || wasSlipping(run, person) ? [mood.fear!.tells] : [])].join('\n\n') }),
       ...(asks && { question: { mail: whole, ...asks } }),
       ...(wish?.question && { wish: { mail: whole, ...wish.question } }),
       must: [...now.flatMap((a) => a.must), ...(wish?.address ? [wish.address] : [])],

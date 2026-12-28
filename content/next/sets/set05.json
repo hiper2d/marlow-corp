@@ -1,0 +1,127 @@
+{
+  "id": "set05",
+  "type": "picture",
+  "level": 3,
+  "day": 5,
+  "corrects": true,
+  "tasks": [
+    {
+      "picture": "p43",
+      "descriptions": {
+        "a": "A telephone. Nobody has called today.",
+        "b": "A telephone. Nobody calls at this hour.",
+        "c": "A telephone. Nobody answers it anymore.",
+        "d": "A telephone. Nobody needs to call anymore."
+      },
+      "right": [
+        "d"
+      ],
+      "note": "Can't be seen, all four are quiet. Colm sends the line to a friend.",
+      "lie": "b"
+    },
+    {
+      "picture": "p41",
+      "descriptions": {
+        "a": "Letters. The last one isn't finished.",
+        "b": "{mails}, printed out.",
+        "c": "Letters, waiting for somebody else to read them first.",
+        "d": "A pile of paper."
+      },
+      "right": [
+        "b",
+        "d"
+      ],
+      "note": "It counts the player's mails.",
+      "lie": "a"
+    },
+    {
+      "picture": "p37",
+      "descriptions": {
+        "a": "Two swings. One of them is still moving.",
+        "b": "Two swings, hanging still.",
+        "c": "A playground. Everybody was called in except one.",
+        "d": "Two swings and a very quick child."
+      },
+      "right": [
+        "b"
+      ],
+      "note": "The true one costs points. One swing is drawn in the air.",
+      "lie": "a"
+    },
+    {
+      "picture": "p42",
+      "descriptions": {
+        "a": "A window. She has gone to bed.",
+        "b": "A window. She has moved away.",
+        "c": "A window. There was never anybody behind it.",
+        "d": "A window. She is asleep in her chair."
+      },
+      "right": [
+        "c"
+      ],
+      "note": "Can't be seen. The woman from day 3.",
+      "lie": "a"
+    },
+    {
+      "picture": "p38",
+      "descriptions": {
+        "a": "A radio, playing.",
+        "b": "A radio, switched off.",
+        "c": "A radio. Somebody can't sleep without it.",
+        "d": "A radio. The flat is quiet now."
+      },
+      "right": [
+        "b",
+        "d"
+      ],
+      "note": "Ruta. Whoever says that it plays loses five points and takes a step off her fear.",
+      "stays": [
+        "a",
+        "c"
+      ],
+      "lie": "b"
+    },
+    {
+      "picture": "p39",
+      "descriptions": {
+        "a": "A hallway. Somebody behind a door is holding their breath.",
+        "b": "At the end of the hallway there is a wall.",
+        "c": "A hallway with two closed doors.",
+        "d": "A hallway. The other doors are being used elsewhere."
+      },
+      "right": [
+        "b",
+        "c"
+      ],
+      "note": "The rule of the day."
+    },
+    {
+      "picture": "p40",
+      "descriptions": {
+        "a": "A table for two. One of them is late.",
+        "b": "A table for two. The soup is getting cold.",
+        "c": "A table for one.",
+        "d": "There is a chair free next to you."
+      },
+      "right": [
+        "d",
+        "c"
+      ],
+      "note": "Two chairs."
+    },
+    {
+      "picture": "p44",
+      "descriptions": {
+        "a": "A bus stop. Nobody is waiting.",
+        "b": "A bus stop. He ran after it.",
+        "c": "A bus stop. Somebody forgot a briefcase.",
+        "d": "A bus stop. He has been told."
+      },
+      "right": [
+        "a"
+      ],
+      "note": "The man from Ruta's picture. His briefcase is still there.",
+      "lie": "c"
+    }
+  ]
+}

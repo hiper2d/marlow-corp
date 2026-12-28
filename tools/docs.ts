@@ -44,6 +44,7 @@ export function say(c: Condition, inside = false): string {
   if ('mood' in c) return `${first(c.mood)}'s feelings for the player are ${[c.from && `${plain(c.from)} or better`, c.to && `${plain(c.to)} or worse`].filter(Boolean).join(' and ')}`
   if ('held' in c) return `the label on ${choices[c.held]?.name} holds`
   if ('loose' in c) return `the label on ${choices[c.loose]?.name} does not hold`
+  if ('taken' in c) return `somebody else answers for ${first(c.taken)} now`
   if ('slipping' in c) return `${first(c.slipping)} will be somebody else tomorrow, if nothing changes`
   if ('not' in c) return `not: ${say(c.not, true)}`
   // Two mails can have the same subject, and once is enough.

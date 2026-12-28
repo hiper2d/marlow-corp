@@ -81,7 +81,7 @@ A game is saved online after every action. The login is an employee number and a
 
 ## The second version (being built)
 
-The rework from `design_v2.md`. Days 1 to 4 can be played, and only where it is switched on. Everything above is the first version, which stays online until the second one is better. What is different so far:
+The rework from `design_v2.md`. Days 1 to 5 can be played, and only where it is switched on. Everything above is the first version, which stays online until the second one is better. What is different so far:
 
 - **Five people like the player more or less:** Wendy, Nev (the Helpdesk), Bett, Ruta and Colm. Same five states. Ruta and Colm turn up on day 2.
 - **Every mail to them is judged,** not only answers to a request. Kindness to the person counts as one step up, once a day. Unkindness is a step down every time. A greeting or a question about work changes nothing.
@@ -100,11 +100,13 @@ The rework from `design_v2.md`. Days 1 to 4 can be played, and only where it is 
 - What counts for a favor is the mood before the mail that asks for it. Flattering and asking in one mail isn't enough.
 - Whoever gives Colm a name causes a notice to everybody, on the next morning. It doesn't count.
 - At good, Wendy wants a reason first. Any reason will do.
-- On days 2, 3 and 4, two pictures can't be solved by looking.
+- **Day 5:** pictures and the second Lost property. Whoever was hurt writes as somebody else. If Colm likes the player, he sends the line for one picture without being asked. In the evening one learns who is about to be lost, and any friendly mail before clocking out still helps.
+- On days 2 to 5, two pictures can't be solved by looking.
 - Whoever likes the player and hears nothing for two days cools down to neutral.
-- **Paranoia.** Bett, Ruta and Colm each have a fear, from 0 to 5. At 5 somebody else answers from their address. Each night it grows by 2 if they dislike the player and by 1 if they are neutral. It stays if they like the player and falls by 1 if they like them very much. Nobody but Bett is taken before day 5. So whoever never hears from the player is gone on day 6, whoever is hurt on day 5. One kind mail buys three days.
+- **Paranoia.** Bett, Ruta and Colm each have a fear, from 0 to 5. At 5 somebody else answers from their address. Each night it grows by 2 if they dislike the player, and by 1 if they are neutral and got no mail that day. It stays if they like the player or got any mail that didn't hurt, and falls by 1 if they like them very much. Nobody but Bett is taken before day 5. So whoever never hears from the player is gone on day 6, whoever is hurt on day 5. One kind mail buys three days.
 - **Bett starts at 2 and always gets one more:** she is gone on day 4, whatever the player does.
 - **On the last day before it happens one can see it** in their mail, and there is still time. Ruta stops hearing things, Colm has no theory anymore, Bett has written a mail without a mistake.
+- **Labels count, too.** On day 5, saying that Ruta's radio plays costs five points for good and takes 1 off her fear. Saying that it is off adds 1, but only if she was alone that day.
 - **It happens only overnight.** The number is worked out from the moods. The morning on which it happened is saved (`taken`).
 - **Whoever has been replaced helps with every picture,** at once, without being liked, and the line is always wrong. Asking somebody else for the same picture shows it. Nobody says so.
 - **Mails to somebody replaced teach the machine,** 3 for each. Other mails teach it nothing.

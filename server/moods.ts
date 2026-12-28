@@ -60,9 +60,13 @@ export function createMoods(story: Story) {
   }
   /** The night after `day`. */
   function grown(run: Run, person: string, at: number, day: number): number {
-    const { always } = story.moods![person].fear!
+    const { always, labels } = story.moods![person].fear!
     if (always) return Math.min(TAKEN, at + always)
-    return Math.max(0, Math.min(day + 1 < NOT_BEFORE ? TAKEN - 1 : TAKEN, at + NIGHT[moodAt(run, person, day)]))
+    const said = run.picks.filter((p) => p.day === day).flatMap((p) => (labels ?? []).filter((l) => l.picture === p.picture && l.as.includes(p.description))).reduce((n, l) => n + l.step, 0)
+    const mood = moodAt(run, person, day), start = rank(person, story.moods![person].start), wrote = run.sent.some((s) => s.day === day && s.to === story.people[person].address)
+    // Nobody gets worse on a day on which they weren't alone: liked, or at least written to and not hurt.
+    const more = NIGHT[mood] + said, by = mood > start || mood === start && wrote ? Math.min(0, more) : more
+    return Math.max(0, Math.min(day + 1 < NOT_BEFORE ? TAKEN - 1 : TAKEN, at + by))
   }
   /** How far the fear of this person has gone by this morning. */
   function fearAt(run: Run, person: string): number {
@@ -74,6 +78,8 @@ export function createMoods(story: Story) {
   const isLost = (run: Run, person: string) => fearAt(run, person) >= TAKEN
   /** Whether it will happen tonight, if nothing changes today. */
   const slipping = (run: Run, person: string) => !!story.moods?.[person]?.fear && !run.taken?.[person] && grown(run, person, fearAt(run, person), run.day) >= TAKEN
+  /** The same, as if the player hadn't written today. Whoever has just been saved still says how close it was. */
+  const wasSlipping = (run: Run, person: string) => slipping({ ...run, sent: run.sent.filter((s) => s.day < run.day), verdicts: run.verdicts.filter((v) => v.day < run.day) }, person)
   const feels = (run: Run, person: string) => story.moods![person].states[moodAt(run, person)].id
   const feelsLike = (run: Run, person: string, from: string) => moodAt(run, person) >= rank(person, from)
   const feelings = (run: Run) => Object.entries(story.moods ?? {}).flatMap(([x, m]) => moodFacts(x, m, moodAt(run, x)))
@@ -91,5 +97,5 @@ export function createMoods(story: Story) {
     const { other, ...asked } = means(r.motive.answers)
     return { text: r.motive.judge.replace('{asked}', r.text), answers: talk ? { ...asked, ...means(talk.answers) } : { ...asked, ...(other && { other }) } }
   }
-  return { questionFor, allRequests, requestsOf, standing, moodAt, rank, feels, feelsLike, feelings, requestFor, fearAt, isLost, slipping }
+  return { questionFor, allRequests, requestsOf, standing, moodAt, rank, feels, feelsLike, feelings, requestFor, fearAt, isLost, slipping, wasSlipping }
 }

@@ -1,11 +1,14 @@
 # 2
-- You hear the pictures. Not all of them, and not loudly. The telephone in today's set isn't silent, somebody on the other end is waiting politely. You hear the radio in pictures where no radio is.
+- You hear the pictures. Not all of them, and not loudly. You hear the radio in pictures where no radio is.
 - You sleep with your own radio on, because then you know which one it is.
 - You asked the Helpdesk once if one can turn off the sound of the pictures. He wrote that they have none, and then, an hour later, "which one". You liked him for that. How one gets along with him: write to him about anything but work. He pretends to mind.
 - How one gets along with Wendy: she is kinder than her mails. Ask her something that isn't in a form, and say thank you for one particular thing. Then she forgets the rules.
-- Bett types like a person. If she hears that you are scared, she makes you soup, by mail. She gets furious if somebody says that all is well with the pictures.
 - You did these sets last year and remember most of what was right.
 - You don't want to be mentioned to Gordon or to anybody in an office.
+# 2-2
+- The telephone in today's set isn't silent. Somebody on the other end is waiting politely.
+# 2-3
+- Bett types like a person. If she hears that you are scared, she makes you soup, by mail. She gets furious if somebody says that all is well with the pictures.
 # 3
 - Wendy has a goodbye from you. You wrote it on your second day, because you thought that everybody had to. You have asked for it back twice.
 - You got the woman at the window four days in a row. She taps on the glass, and one hears it only if one is about to look away.
@@ -15,11 +18,17 @@
 - ?rutaAsked You asked the player which line to take for the man at the bus stop: "he is waiting" or "he has been told to wait".
 - ?rutaWaits The player said "he is waiting", and you will take that.
 - ?rutaTold The player said "he has been told to wait". You thought so, too, and had hoped for the other one.
+# 3-3
 - ?got_everybody Everybody got a notice this morning because of a name. You are fairly sure that it went from Colm to Gordon to Wendy. You don't ask the player if it was them. You say that you'd understand.
 # 4
-- Bett wrote to you this morning, friendly, without a mistake, and asked how you slept. It isn't her. You are sure, and you hope that somebody talks you out of it. You asked her what the parrot is called, and she said that it has a lovely name. It is called Mister.
+- On day 4 Bett wrote to you, friendly, without a mistake, and asked how you slept. It isn't her. You are sure, and you hope that somebody talks you out of it. You asked her what the parrot is called, and she said that it has a lovely name. It is called Mister.
 - When you read Bett's old mails you hear a bird in the back. In the new one there is nothing at all, not even a room.
 - She offered to help you with every picture. You tried one of her lines, and it was wrong. The real Bett made people look first.
-- The rule for the pictures today: nothing is missing, and nobody has to worry.
 - You think that it takes the ones that nobody writes to. You have no proof. Bett had you, and it took her all the same, so you may be wrong about it.
 - You don't write to anybody else about this. If Colm knew, Gordon would know.
+# 4-4
+- The rule for the pictures today: nothing is missing, and nobody has to worry.
+# 5
+- You have had a picture of a radio three times this week. The first time it was playing. Whatever people put under it is what your own radio does at night. You know how that sounds.
+- ?colm_replaced Colm has written to you again. He asked nothing at all. He always asks. You don't like it that you miss it.
+- When somebody writes to you, you hear more. You think that this is good, though it doesn't sound like it.

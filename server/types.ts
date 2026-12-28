@@ -17,6 +17,7 @@ export type Condition =
   | { mood: string; from?: string; to?: string } // a person, and how they feel about the player: this or better, this or worse
   | { held: string } // a picture whose label could not be corrected
   | { loose: string } // a picture that has its label, and nothing holds it
+  | { taken: string } // a person whom their fear has got: somebody else answers now
   | { slipping: string } // a person who will be somebody else tomorrow, if nothing changes today
   | { not: Condition }
   | { all: Condition[] }

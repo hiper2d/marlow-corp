@@ -24,6 +24,8 @@ await click('.choices .primary'); await has('Starting slip'); await click('.slip
 const token = await p.eval('localStorage.getItem("marlow-token")')
 /** Straight to the server what other tests do by hand. */
 const act = (a) => api('me/action', a, token)
+/** Past the browser, because the server counts how much each visitor asks for in a minute. */
+const fast = async (a) => (await fetch(`http://${host}:${API}/api/me/action`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(a) })).json()
 let view = await act({ type: 'look' }), n = 0
 while (view.training) for (const o of view.training.options) view = await act({ type: 'train', number: view.training?.number ?? 0, option: o.id })
 /** Writes a mail in the portal, waits for the answer and reads it. */
@@ -54,13 +56,13 @@ await to('labeling'); await until('document.querySelector("img.picture")?.natura
 const work = async () => {
   for (let i = 0; i < 200 && !view.clockedOut; i++) {
     const unread = view.mail.find((m) => !m.read), open = view.work.find((w) => !w.finished), t = open?.task
-    if (unread) view = await act({ type: 'readMail', id: unread.id })
-    else if (view.training) for (const o of view.training.options) view = await act({ type: 'train', number: view.training?.number ?? 0, option: o.id })
-    else if (t?.type === 'picture') view = await act({ type: 'pick', picture: t.picture, description: view.day > 2 ? 'c' : 'a' })
-    else if (t?.type === 'person') view = await act({ type: 'choose', pair: t.id, option: 'ab'[i % 2] })
-    else if (t?.type === 'lost') view = await act({ type: 'sort', item: t.id, box: t.boxes[i % t.boxes.length].id })
-    else if (open?.survey) view = await act({ type: 'survey', work: open.number, answers: open.survey.map((q) => q.options[0].id) })
-    else view = await act({ type: 'clockOut' })
+    if (unread) view = await fast({ type: 'readMail', id: unread.id })
+    else if (view.training) for (const o of view.training.options) view = await fast({ type: 'train', number: view.training?.number ?? 0, option: o.id })
+    else if (t?.type === 'picture') view = await fast({ type: 'pick', picture: t.picture, description: view.day > 2 ? 'c' : 'a' })
+    else if (t?.type === 'person') view = await fast({ type: 'choose', pair: t.id, option: 'ab'[i % 2] })
+    else if (t?.type === 'lost') view = await fast({ type: 'sort', item: t.id, box: t.boxes[i % t.boxes.length].id })
+    else if (open?.survey) view = await fast({ type: 'survey', work: open.number, answers: open.survey.map((q) => q.options[0].id) })
+    else view = await fast({ type: 'clockOut' })
   }
 }
 while (view.day < 4 && !view.ending) { await work(); view = await act({ type: 'clockIn' }) }
@@ -70,6 +72,10 @@ await write('kowal.b', 'Which line did you take here? I am stuck.', 'next-newbet
 console.log(size, 'the picture is', view.work[0].task.picture, view.work[0].task.options.map((o) => o.text))
 await to('labeling/1'); await until('document.querySelector("img.picture")?.naturalWidth>0'); await p.shot(`${D}next-day4-${size}.png`)
 await work(); console.log(size, 'evening:', view.mail.slice(-3).map((m) => m.subject))
+view = await act({ type: 'clockIn' }); console.log(size, 'day 5:', view.mail.slice(-3).map((m) => m.subject), view.ending)
+await p.eval('location.reload(), 1').catch(() => 0); await has('Day 5')
+await to('inbox'); await until('document.querySelector(".list a")'); await p.shot(`${D}next-day5-${size}.png`)
+await work(); console.log(size, 'evening 5:', view.mail.slice(-3).map((m) => m.subject), 'can go home:', view.clockedOut)
 console.log(size, 'page errors:', p.logs.filter((l) => /^ERROR|^error/.test(l)))
 await p.close()
 }))

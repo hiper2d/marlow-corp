@@ -47,13 +47,13 @@ const label = ({ e, p }: Game, right: boolean) => {
 /** Somebody who is a friend (very good) or liked, on day 1. */
 const liked = (person: string, very = false) => { const g = fresh(); write(g, person, 'How are you today?', person === 'wendy' ? 'warm' : 'friend'); if (very) g.p.run.verdicts.push({ ...g.p.run.verdicts[0], day: 1, request: person === 'wendy' ? 'wendy1' : 'helpdesk2', answer: person === 'wendy' ? 'did' : 'whatever' }); return g }
 
-test('four days can be played, and then the story waits', () => {
+test('five days can be played, and then the story waits', () => {
   for (const from of [0, 1, 2, 3]) {
     const g = fresh()
-    toDay(g, 4, from)
-    assert.ok(workDay(g.e, g.p, any(from))); assert.equal(g.p.run.day, 4)
+    toDay(g, 5, from)
+    assert.ok(workDay(g.e, g.p, any(from))); assert.equal(g.p.run.day, 5)
     assert.equal(g.e.view('1', g.p).nextDay, false)
-    assert.deepEqual(g.e.view('1', g.p).work.map((w) => w.title), ['Pictures', 'Sounds like a person'])
+    assert.deepEqual(g.e.view('1', g.p).work.map((w) => w.title), ['Pictures', 'Lost property'])
   }
 })
 
@@ -208,9 +208,17 @@ test('one can see it coming the day before, and it is not too late then', () => 
   const g = live(5, () => {}), warned = write(g, 'ruta', 'Hello', 'chat')
   assert.match(warned.told, /it has gone quiet/)
   assert.doesNotMatch(write(live(4, () => {}), 'ruta', 'Hello', 'chat').told, /it has gone quiet/, 'not two days before')
-  assert.doesNotMatch(write(g, 'ruta', 'I believe you.', 'believes').told, /it has gone quiet/)
   sleep(g); assert.deepEqual(g.p.run.taken, { bett: 4, colm: 6 })
   assert.equal(g.e.fate(g.p.run, 'ruta'), 'here')
+})
+
+test('on that day any mail that does not hurt is enough, also if nobody could judge it or the radio was said to be off', () => {
+  const night = (body: string | null, verdict: string | null, radio?: string) => { const g = live(5, () => {}); if (radio) g.p.run.picks.push({ day: 5, set: 'set05', picture: 'p38', description: radio }); if (body) write(g, 'ruta', body, verdict); sleep(g); return g.e.fate(g.p.run, 'ruta') }
+  for (const radio of [undefined, 'a', 'b']) {
+    assert.equal(night('Hello', 'chat', radio), 'here'); assert.equal(night('Hello', null, radio), 'here'); assert.equal(night('I hear it, too.', 'believes', radio), 'here')
+  }
+  assert.equal(night('You are mad.', 'doubts', 'a'), 'replaced')
+  assert.deepEqual([night(null, null), night(null, null, 'b'), night(null, null, 'a')], ['replaced', 'replaced', 'here'], 'saying that the radio plays buys a day')
 })
 
 test('nobody changes in the middle of a day, and going back brings them back', () => {
@@ -255,9 +263,36 @@ test('on the evening of day 4 one can see how it stands with Ruta and Colm', () 
   assert.deepEqual(evening((g) => { for (const _ of [1, 2]) { write(g, 'ruta', 'No.', 'doubts'); write(g, 'colm', 'Ha.', 'laughs') } }), ['probation', 'rutaquiet', 'colmquiet'])
 })
 
+test('day 5: a label moves the fear, a friend sends a hint, and whoever was hurt is somebody else', () => {
+  const texts = (g: Game, day = 5) => g.p.run.mail.flatMap((m) => 'text' in m && m.day === day && !m.text.startsWith('warning') ? [m.text] : [])
+  /** Does the pictures, the radio like this and the others right. */
+  const pictures = (g: Game, radio: string) => { for (let i = 0; i < 8; i++) { const now = g.e.view('1', g.p).work[0].task as { picture: string }; if (now.picture === 'p38') g.e.act(g.p, { type: 'pick', picture: 'p38', description: radio }); else label(g, true) } const survey = g.e.view('1', g.p).work[0].survey!; g.e.act(g.p, { type: 'survey', work: 1, answers: survey.map((q) => q.options[0].id) }) }
+  const alone = fresh(); toDay(alone, 5); assert.deepEqual(texts(alone), ['day5', 'radio'])
+  const on = structuredClone(alone.p), off = structuredClone(alone.p)
+  pictures({ e: alone.e, p: on }, 'a'); assert.deepEqual(texts({ e: alone.e, p: on }), ['day5', 'radio', 'stillon', 'colmquiet'])
+  pictures({ e: alone.e, p: off }, 'b'); assert.deepEqual(texts({ e: alone.e, p: off }), ['day5', 'radio', 'nosound', 'colmquiet'])
+  // One mail that evening is enough.
+  const saved = { e: alone.e, p: off }; write(saved, 'ruta', 'Here is a mail. I believe you.', 'believes'); assert.ok(!alone.e.view('1', off).mail.at(-1)!.read)
+  assert.ok(!on.run.taken?.ruta && !off.run.taken?.ruta)
+  toDay(saved, 5); assert.ok(workDay(saved.e, saved.p, any(0)))
+
+  const friend = fresh(); toDay(friend, 4); write(friend, 'ruta', 'I believe you.', 'believes'); write(friend, 'colm', 'It is all a lie!', 'agrees'); toDay(friend, 5)
+  assert.deepEqual(texts(friend), ['day5', 'radio', 'colmtip'])
+  const tip = next.mails.colmtip.body, phone = Object.values(next.sets).flatMap((s) => s.type === 'picture' && s.id === 'set05' ? s.tasks : []).find((t) => t.picture === 'p43')!
+  assert.ok(tip.includes(phone.descriptions[phone.right[0]].replace('A telephone. ', '')), 'the hint is true')
+  pictures(friend, 'b'); assert.deepEqual(texts(friend), ['day5', 'radio', 'colmtip', 'battery'])
+
+  const hurt = fresh(); toDay(hurt, 4); for (const _ of [1, 2]) { write(hurt, 'ruta', 'No.', 'doubts'); write(hurt, 'colm', 'Ha.', 'laughs') } toDay(hurt, 5)
+  assert.deepEqual(texts(hurt), ['day5', 'rutarested', 'colmrested'])
+  assert.equal(write(hurt, 'colm', 'Which line is right?', null, 'hint').ask.voice, 'colm2-new')
+  assert.equal(hurt.p.run.wishes!.at(-1)!.outcome, 'given')
+  assert.match(write(hurt, 'helpdesk', 'Hm', 'work').told, /Ruta Sandell's mails say zero[^]*Colm Fairley's mails say zero/)
+  pictures(hurt, 'a'); assert.deepEqual(texts(hurt), ['day5', 'rutarested', 'colmrested'])
+})
+
 test('whoever can be taken over by the last day has somebody who takes over', () => {
   const last = Math.max(...Object.keys(next.days).map(Number)), knows = Object.keys(next.knows!)
-  for (const [who, { fear }] of Object.entries(next.moods!)) if (fear && (last >= 5 || fear.always)) assert.ok(texts[`${who}-new`] && knows.includes(`${who}-new`) && Object.values(next.voices).some((v) => v[`${who}-new`]), who)
+  for (const [who, { fear }] of Object.entries(next.moods!)) { const voice = next.as?.[`${who}-new`] ?? `${who}-new`; if (fear && (last >= 5 || fear.always)) assert.ok(texts[voice] && knows.includes(voice) && Object.values(next.voices).some((v) => v[`${who}-new`]), who) }
 })
 
 test('an address is given word for word: whoever was named, or somebody new', () => {

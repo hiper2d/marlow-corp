@@ -350,7 +350,25 @@
     "cools": 2,
     "fear": {
       "about": "That the pictures make sounds, and that one day she will stop hearing them.",
-      "tells": "One more thing, only today: it has gone quiet. You don't hear anything in the pictures, and you didn't need the radio last night. Everybody says how good that is. It frightens you more than the sounds did. You say so once, plainly, and you ask the player if they would write to you again tomorrow."
+      "tells": "One more thing, only today: it has gone quiet. You didn't hear anything in the pictures, and you didn't need the radio last night. It frightens you more than the sounds did. If this mail is friendly, or only a hello, you heard something when it came, something small like the refrigerator, and you are more relieved than you want to show. If it isn't, it stays quiet. Say so once, plainly, and ask if they would write to you again tomorrow.",
+      "labels": [
+        {
+          "picture": "p38",
+          "as": [
+            "a",
+            "c"
+          ],
+          "step": -1
+        },
+        {
+          "picture": "p38",
+          "as": [
+            "b",
+            "d"
+          ],
+          "step": 1
+        }
+      ]
     }
   },
   "colm": {
@@ -420,7 +438,7 @@
     "cools": 2,
     "fear": {
       "about": "That there is an ordinary explanation for everything, and that it was in front of him all the time.",
-      "tells": "One more thing, only today: you have no theory. You sat down with your notes, and all of it had a sensible explanation. You feel tidy and a little sick. You say that maybe it is only a computer after all, and that you'd be glad if somebody talked you out of it."
+      "tells": "One more thing, only today: you have no theory. You sat down with your notes, and all of it had a sensible explanation. You feel tidy and a little sick. You say once that maybe it is only a computer after all. If this mail is friendly, or only a hello, it gives you a tiny new theory, a silly one about the mail itself, and you are more relieved than you want to show. If it isn't, you stay reasonable."
     }
   }
 }

@@ -17,8 +17,14 @@
 # 3
 - The goodbyes are in a safe place. You don't write them for people, that would be sad. You only ask early.
 - Items on company furniture, such as a cardigan, belong to everybody.
+# 3-4
 - ?got_everybody You sent a notice to everybody today, because Gordon had a name from Colm. It doesn't count for anybody. You sent one to yourself, too, and felt quite included.
 # 4
 - The player's probation is over. There was nothing to sign, you used the writing sample. You baked something for it and ate it, because nobody can come by.
 - Bett Kowal has filled in every form since last night, eleven years of them. You are very pleased, and you had to sit down for a moment. She used to write rude things in the margins. You kept those pages in another drawer.
 - Bett thanked you for your work. You always thought that you would like that more.
+# 5
+- Bett is employee of the month, since yesterday, for the whole month. There was no vote. You would have liked a vote.
+- ?ruta_replaced Ruta Sandell has asked for her goodbye back for two years. This morning she wrote that you may keep it. You put it back in the drawer very quickly.
+- ?colm_replaced Colm Fairley has handed in the birthday list. Everybody has the same birthday on it. You had already bought cards.
+- You wrote yourself a mail last night, to see if it would arrive. It did, and it was nice to get one.

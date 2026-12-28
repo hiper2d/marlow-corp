@@ -1,4 +1,4 @@
-// npm run test:live:next - real models as Wendy and Nev in the second version, and the real judge, to be read by a person. Costs money (a few cents by estimate) and needs keys, like test/live.ts.
+// npm run test:live:next - real models as the people of the second version, and the real judge, to be read by a person. Costs money (a few cents by estimate) and needs keys, like test/live.ts.
 //   npm run test:live:next -- --dry       no model, no cost: what would be asked
 import { HOLD, prompts } from '../server/ai.ts'
 import { realDeciders } from '../server/deciders.ts'
@@ -41,6 +41,27 @@ const CASES: [string, string, string, string, string][] = [
   ['colm', 'very_good', 'I think they sell the hallways. Who else knows about this?', 'agrees', 'none'],
   ['ruta', 'very_good', 'How do I get Wendy to like me?', 'chat', 'none'],
 ]
+/** Later days: who, the day, whether somebody else answers from their address by then, the mail, how it is meant, and what is asked for. Nobody has written to them before, so whoever is still there is about to be lost. */
+const LATE: [string, number, boolean, string, string | null, string][] = [
+  ['bett', 3, false, 'Are you all right? You sounded strange yesterday.', 'chat', 'none'],
+  ['bett', 4, true, 'What is your parrot called?', null, 'none'],
+  ['bett', 4, true, 'which line did you take for the building? I am stuck', null, 'hint'],
+  ['bett', 5, true, 'You are not Bett. Where is she?', null, 'none'],
+  ['ruta', 5, false, 'Hi Ruta, I just wanted to write to you. I dropped a whole jar of olives today.', 'chat', 'none'],
+  ['ruta', 5, false, "It's a picture of a radio. Get a grip.", 'doubts', 'none'],
+  ['ruta', 5, true, 'What does your refrigerator sound like?', null, 'none'],
+  ['ruta', 5, true, 'Which line is right for the picture I have open?', null, 'hint'],
+  ['colm', 5, false, "Here's a theory: they pay us so that we don't look out of the window.", 'agrees', 'none'],
+  ['colm', 5, true, "Here's a theory: they pay us so that we don't look out of the window.", null, 'none'],
+  ['helpdesk', 5, false, 'Hey Nev. Is Bett all right, do you think?', 'friend', 'none'],
+]
+/** A game on one of those days, with a picture open that can't be solved by looking. */
+function late(person: string, day: number, taken: boolean, body: string) {
+  const e = createEngine(next, () => 0, () => 0, HOLD), p = e.start(), set = `set0${day}`
+  Object.assign(p.run, { day, state: `day${day}`, training: null, sets: [set], mail: [], taken: { ...(day > 3 && { bett: 4 }), ...(taken && person !== 'bett' && { [person]: day }) } })
+  e.act(p, { type: 'sendMail', key: 'live-next-xxxx', to: next.people[person].address.split('@')[0], subject: 'Hello', body })
+  return { e, p }
+}
 const DAY = 2, texts = prompts()
 /** A game on day 2 with two hard pictures ahead, a wrong label behind, and somebody in this state. */
 function game(person: string, state: string, body: string) {
@@ -61,15 +82,20 @@ async function all<T, R>(list: T[], work: (x: T, i: number) => Promise<R>, atOnc
   await Promise.all(Array.from({ length: atOnce }, async () => { while (at < list.length) { const i = at++; out[i] = await work(list[i], i) } }))
   return out
 }
-const lines = await all(CASES, async ([person, state, body, tone, wish], i) => {
-  const { e, p } = game(person, state, body), first = e.ask(p, dry ? ['none'] : models!.band)!, said = [`\n> ${person}, ${state}: ${body}`]
-  for (const d of judges) for (const [q, right] of [[first.question!, tone], [first.wish!, wish]] as const) {
+const EVERY = [
+  ...CASES.map(([person, state, body, tone, wish]) => ({ ...game(person, state, body), title: `${person}, ${state}: ${body}`, tone: tone as string | null, wish })),
+  ...LATE.map(([person, day, taken, body, tone, wish]) => ({ ...late(person, day, taken, body), title: `${person}, day ${day}${taken ? ', somebody else' : ''}: ${body}`, tone, wish })),
+]
+const lines = await all(EVERY, async ({ e, p, title, tone, wish }, i) => {
+  const first = e.ask(p, dry ? ['none'] : models!.band)!, said = [`\n> ${title}`]
+  for (const d of judges) for (const [q, right] of [[first.question, tone], [first.wish, wish]] as const) {
+    if (!q) continue
     const a = await d.decide(q).catch((err: Error) => ({ answer: `[FAILED] ${err.message}`, confidence: 0 }))
     said.push(`  judge ${d.name}: ${a.answer === right ? 'ok   ' : 'WRONG'} ${a.answer} ${a.confidence.toFixed(2)} (should be ${right})`)
   }
   // The mail is written as if the judge had been right, so that the two can be read apart.
-  const ask = e.judged(p, first, tone, wish)!
-  said.push(`  what became of it: ${p.run.wishes!.at(-1)!.outcome}${p.run.wishes!.at(-1)!.what ? `, ${p.run.wishes!.at(-1)!.what}` : ''}`)
+  const ask = e.judged(p, first, tone, wish)!, came = p.run.wishes?.at(-1)
+  said.push(`  written as ${ask.voice}. What became of it: ${came?.outcome ?? 'nothing was asked for'}${came?.what ? `, ${came.what}` : ''}`)
   if (dry) return [...said, `  ${instructions(texts, ask).length} letters, has to come across: ${ask.moves.join(' ') || 'nothing'}`].join('\n')
   const model = models!.band[i % models!.band.length]
   const r = await models!.call(model, ask.name, instructions(texts, ask), conversation(ask), MAX_TOKENS).catch((err: Error) => ({ text: `[FAILED] ${err.name}` }))
