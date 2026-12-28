@@ -494,6 +494,11 @@ test('it can only be begun where it is open, and both versions live side by side
   } finally { await rm(dir, { recursive: true }) }
 })
 
+test('the assistant says nothing about the old rule that only one can be kept', () => {
+  assert.ok(next.helper.lines.some((l) => l.id === 'stuck6' && !/room/.test(l.text)))
+  for (const id of Object.keys(JSON.parse(readFileSync(new URL('../content/next/helper.json', import.meta.url), 'utf8')))) assert.ok(story.helper.lines.some((l) => l.id === id), id)
+})
+
 test('what Abel says about his lines is about lines that are really there', () => {
   const facts = readFileSync(new URL('../content/next/knows/abel.txt', import.meta.url), 'utf8'), quoted = [...facts.matchAll(/"([^"]+)"/g)].map((m) => m[1].replace(/[.,]$/, ''))
   const lines = Object.values(next.sets).flatMap((s) => s.type === 'picture' ? s.tasks.flatMap((t) => Object.values(t.descriptions)) : [])

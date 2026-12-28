@@ -188,9 +188,12 @@ export function loadContent(): Content {
 /** The second version of the game (content/next/). What has the same name takes the place of the old one. */
 export function loadNext(old: Content): Content & { impostor: Favors; whispers: Whisper[] } {
   const named = <T>(dir: string, read: (name: string, raw: string) => T) => Object.fromEntries(files(`next/${dir}/`).map((f) => { const name = f.replace(/\.\w+$/, ''); return [name, read(name, text(`next/${dir}/${f}`))] }))
+  const helper = JSON.parse(text('next/helper.json')) as Record<string, string>
   const moods = JSON.parse(text('next/moods.json')) as Record<string, Partial<Mood>>
   return {
     ...old,
+    // Only the lines that say something else here, by their id.
+    helper: { ...old.helper, lines: old.helper.lines.map((l) => ({ ...l, text: helper[l.id] ?? l.text })) },
     people: { ...old.people, ...JSON.parse(text('next/people.json')) as Record<string, Person> },
     whispers: JSON.parse(text('next/whispers.json')) as Whisper[],
     impostor: JSON.parse(text('next/impostor.json')) as Favors,

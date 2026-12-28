@@ -40,7 +40,7 @@ export function Feedback({ comments, more }: { comments: Comment[]; more: boolea
         <article key={i} className="well comment">
           {c.text}
           <footer>
-            {c.address ? <><span>{c.from}, {c.address}</span><a className="button" href={`#write/${c.address.replace(DOMAIN, '')}`}>Write</a></> : <span>No name given</span>}
+            {c.address ? <><span>{c.from}, {c.address}</span><a className="button" href={`#write/${c.address.replace(DOMAIN, '')}`}>Write</a></> : <span>No address given</span>}
           </footer>
         </article>
       ))}

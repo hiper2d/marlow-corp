@@ -27,7 +27,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
 - [ ] Strangers for what doesn't need a model. **Round 1 on 2026-12-28**, two of them, days 4 to 6 with placeholder replies: the impatient one finished, the careful one stopped in the middle of day 6. Trains 4 to 6 were read by nobody carefully. Neither asked the new Bett and got a wrong line, so that question is still open. What they said:
   - [x] The page for clocking out says "You have unread mail" without a way there: it has a link now (also online).
   - [x] "One of the two", which two? Gordon names Ruta and Colm now.
-  - [x] The message game is too easy, both 8 of 8. Rewritten 2026-12-28: the machine has typos, some people are formal. What helps is that people want something and the machine wants nothing. Gordon says so that morning.
+  - [x] The message game is too easy, both 8 of 8. Rewritten 2026-12-28: the machine has typos, some people are formal. What helps is that people want something and the machine wants nothing. Round 2: with Gordon's hint about it still 8 of 8, so the hint is gone.
   - [x] Day 6: whoever has understood it only looked for the line with "you". Four pictures have two such lines now, and the picture shows which one can't be true.
   - [x] Day 5: "Nev again" came to players who had never heard Nev there. They get a line that says who he is. After OK, a click on the assistant brings its last line back.
   - [x] The lamps looked like buttons. They are signal lamps on posts now (2026-12-28). "Spare lamps: 3" stays unexplained on purpose.
