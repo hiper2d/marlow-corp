@@ -77,6 +77,8 @@ await work(); console.log(size, 'evening:', view.mail.slice(-3).map((m) => m.sub
 view = await act({ type: 'clockIn' }); console.log(size, 'day 5:', view.mail.slice(-3).map((m) => m.subject), view.ending)
 await p.eval('location.reload(), 1').catch(() => 0); await has('Day 5')
 await to('inbox'); await until('document.querySelector(".list a")'); await p.shot(`${D}next-day5-${size}.png`)
+while (view.work[0].task.picture !== 'p42') view = await fast({ type: 'pick', picture: view.work[0].task.picture, description: 'b' })
+await p.eval('location.reload(), 1').catch(() => 0); await to('labeling/1'); await has('Nev again'); await until('document.querySelector("img.picture")?.naturalWidth>0'); await p.shot(`${D}next-whisper-${size}.png`)
 await work(); console.log(size, 'evening 5:', view.mail.slice(-3).map((m) => m.subject), 'can go home:', view.clockedOut)
 console.log(size, 'page errors:', p.logs.filter((l) => /^ERROR|^error/.test(l)))
 await p.close()

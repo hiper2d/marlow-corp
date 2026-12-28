@@ -116,4 +116,5 @@ The rework from `design_v2.md`. Days 1 to 5 can be played, and only where it is 
 - **Mails to somebody replaced teach the machine,** 3 for each. Other mails teach it nothing.
 - **Day 4:** pictures and Human or machine, no third task. In the evening Ruta asks whether Bett wrote, and says how to find out: what is the parrot called?
 - Finish the sentence, Lights out and the telephone calls aren't in it.
+- **The assistant is a channel.** On days 3 and 4 Nev types into it for a player he likes, and says the line for one hard picture. On day 5 something else does it in his name, for everybody, and the line is wrong. The real Nev never uses an exclamation mark, and says so if asked.
 - Without a verdict nothing happens, and the character asks the player to write it once more.

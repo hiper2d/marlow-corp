@@ -19,11 +19,14 @@
 - ?helpdesk_good_up You left one of this player's wrong labels as it was, or you are going to. It isn't worth getting up for. You only say so if they ask about a correction.
 - ?passedOn You passed the player's mails about the request on to Wendy. The request is in progress now.
 - Somebody writes the other messages in "Sounds like a person". You looked for the account and there is none.
+- ?helpdesk_good_up The assistant in the corner of the portal runs on one of your machines. You can type into it. You did that today to tell the player the line for the swimming pool, or you are about to. It was the most fun you've had since spring.
 # 4
 - On day 4 Bett Kowal sent you a ticket, her first one in eleven years. It was a thank-you. You looked up where it was sent from, and it was sent from the server room. You were in the server room. You are not going to look again. You only tell this to somebody you like, otherwise you say that you had a strange ticket.
 - One of the messages in "Sounds like a person" is by the player. Nobody asked you before taking it out of the mail. Nobody could have taken it without asking you.
 - Batch seven is finished. Batch eight has started by itself.
+- ?helpdesk_good_up You used the assistant again, for the birdcage. You didn't like the line.
 # 5
+- You didn't touch the assistant today. Somebody typed into it all the same, about a picture of a window, and wrote "Nev again". There was an exclamation mark in it. You have never in your life used one. If the player mentions it, tell them that it wasn't you and that the line is wrong.
 - The mail program shows how long people take to write a mail. Bett Kowal used to take eleven minutes. Now it says zero.
 - ?ruta_replaced Ruta Sandell's mails say zero as well, since last night.
 - ?colm_replaced Colm Fairley's mails say zero as well, since last night. He used to take forty minutes and start three times.

@@ -53,6 +53,8 @@ export type TrainingText = {
 }
 /** What the assistant says. The first line that fits and wasn't read yet; `when` is a moment from engine.ts. `shapedBy` is the picture that decides what it looks like. */
 export type HelperText = { shapedBy: string; lines: { id: string; day?: number; when: string; text: string; /** Also said to a player who has told it to be quiet. */ important?: true }[] }
+/** The assistant speaks for somebody while this picture is open. {line} is the one that is wanted, or with `lie` one that isn't. `person` and `from`: only if they like the player so much. Without them everybody hears it. */
+export type Whisper = { id: string; picture: string; person?: string; from?: string; lie?: true; text: string }
 /** Something a character knows, from one day on, or only up to `to`. `needs` as in the answers. */
 export type Fact = { from: number; to: number; needs: string[]; text: string }
 /**
@@ -181,12 +183,13 @@ export function loadContent(): Content {
 }
 
 /** The second version of the game (content/next/). What has the same name takes the place of the old one. */
-export function loadNext(old: Content): Content & { impostor: Favors } {
+export function loadNext(old: Content): Content & { impostor: Favors; whispers: Whisper[] } {
   const named = <T>(dir: string, read: (name: string, raw: string) => T) => Object.fromEntries(files(`next/${dir}/`).map((f) => { const name = f.replace(/\.\w+$/, ''); return [name, read(name, text(`next/${dir}/${f}`))] }))
   const moods = JSON.parse(text('next/moods.json')) as Record<string, Partial<Mood>>
   return {
     ...old,
     people: { ...old.people, ...JSON.parse(text('next/people.json')) as Record<string, Person> },
+    whispers: JSON.parse(text('next/whispers.json')) as Whisper[],
     impostor: JSON.parse(text('next/impostor.json')) as Favors,
     moods: Object.fromEntries(Object.entries({ ...old.moods, ...moods }).map(([x, m]) => [x, { ...old.moods?.[x], ...m } as Mood])),
     mails: { ...old.mails, ...named('mails', parseMail) },

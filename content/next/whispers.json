@@ -1,0 +1,22 @@
+[
+  {
+    "id": "nev3",
+    "picture": "p28",
+    "person": "helpdesk",
+    "from": "good",
+    "text": "This is Nev. I've borrowed this thing for a minute. The swimming pool: take \"{line}\" Now press OK and look busy."
+  },
+  {
+    "id": "nev4",
+    "picture": "p33",
+    "person": "helpdesk",
+    "from": "good",
+    "text": "Nev again. The birdcage. They want \"{line}\" I don't like it either."
+  },
+  {
+    "id": "nev5",
+    "picture": "p42",
+    "lie": true,
+    "text": "Nev again. The window. They want \"{line}\" You can ask me every time!"
+  }
+]

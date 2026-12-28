@@ -295,6 +295,20 @@ test('nothing happens to Abel as long as nobody has found him', () => {
   assert.equal(live(10, (g, d) => { if (d === 3) for (const _ of [1, 2]) write(g, 'abel', 'Rubbish.', 'scolds') }).p.run.taken?.abel, 6)
 })
 
+test('Nev borrows the assistant for a friend, and on day 5 something else borrows Nev', () => {
+  /** Labels until this picture is open, and says what the assistant says then. */
+  const at = (g: Game, picture: string) => { for (let i = 0; i < 9; i++) { const now = g.e.view('1', g.p).work[0].task as { picture: string }; if (now.picture === picture) return g.e.view('1', g.p).helper.line!; label(g, true) } throw new Error(picture) }
+  const friend = fresh(); write(friend, 'helpdesk', 'What are you playing?', 'friend'); toDay(friend, 3)
+  const line = at(friend, 'p28')
+  assert.match(line.text, /^This is Nev/); assert.ok(line.text.includes(lineNow(friend)) && line.important)
+  friend.e.act(friend.p, { type: 'heard', line: line.id }); assert.notEqual(friend.e.view('1', friend.p).helper.line?.id, line.id)
+  const stranger = fresh(); toDay(stranger, 3); assert.doesNotMatch(at(stranger, 'p28')?.text ?? '', /Nev/)
+  toDay(stranger, 5); const fake = at(stranger, 'p42')
+  assert.match(fake.text, /^Nev again.*!$/); assert.ok(!fake.text.includes(lineNow(stranger)), 'and it is wrong')
+  label(stranger, true); assert.notEqual(stranger.e.view('1', stranger.p).helper.line?.id, 'nev5', 'it is over with the picture')
+  for (const w of next.whispers!) { assert.equal(!!w.lie, w.text.includes('!'), 'the real one never uses an exclamation mark'); assert.ok(Object.values(next.sets).some((s) => s.type === 'picture' && s.tasks.some((t) => t.picture === w.picture))) }
+})
+
 test('day 5: a label moves the fear, a friend sends a hint, and whoever was hurt is somebody else', () => {
   const texts = (g: Game, day = 5) => g.p.run.mail.flatMap((m) => 'text' in m && m.day === day && !m.text.startsWith('warning') ? [m.text] : [])
   /** Does the pictures, the radio like this and the others right. */

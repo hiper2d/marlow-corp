@@ -77,7 +77,7 @@ A new kind needs its file, a line in `index.ts`, a type in `content.ts` and `sha
 
 A save with `edition: 2` belongs to the second version and always goes on in it. `app.ts` picks the engine for each save. A new game of the second version needs both `MARLOW_NEXT=on` on the server and `?next` in the address. The map of the states and the counting know only the first one.
 
-Who is afraid of what is in `content/next/moods.json` (`fear`), the rules are in `server/moods.ts` (`fearAt`, `slipping`). What somebody replaced does when asked for help is in `content/next/impostor.json`. A picture can name the wrong line they give (`lie`).
+Who is afraid of what is in `content/next/moods.json` (`fear`), the rules are in `server/moods.ts` (`fearAt`, `slipping`). What somebody replaced does when asked for help is in `content/next/impostor.json`. What the assistant says for others is in `content/next/whispers.json`. A picture can name the wrong line they give (`lie`).
 
 | Command | What it does |
 |---|---|

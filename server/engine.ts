@@ -438,7 +438,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     } else if (a.type === 'sendMail') {
       send(run, a)
     } else if (a.type === 'heard') {
-      if (story.helper.lines.some((l) => l.id === a.line) && !run.heard.includes(a.line)) run.heard.push(a.line)
+      if ([...story.helper.lines, ...story.whispers ?? []].some((l) => l.id === a.line) && !run.heard.includes(a.line)) run.heard.push(a.line)
     } else if (a.type === 'train') {
       if (!run.training || a.number !== run.training.right + 1) return
       const { questions } = story.trainings[run.training.id], q = questions[run.training.right]
@@ -528,10 +528,17 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       fell: open.some((t) => t.type === 'lights' && lying(run, setOf(run, t.set) as LightsSet, t.task) !== null),
     }
   }
+  /** Somebody uses the assistant to say which line to take. */
+  function whisper(run: Run) {
+    for (const t of run.training ? [] : currentTasks(run)) {
+      const w = t.type === 'picture' && story.whispers?.find((x) => x.picture === t.task.picture && !run.heard.includes(x.id) && (!x.person || !isReplaced(run, x.person) && feelsLike(run, x.person, x.from!))), set = setOf(run, t.set)
+      if (w && t.type === 'picture' && set.type === 'picture') return { id: w.id, text: w.text.replace('{line}', () => tasks.pictures[w.lie ? 'lieTo' : 'answerTo'](run, set, t.task)), important: true as const }
+    }
+  }
   function helper(run: Run): View['helper'] {
     const now = moments(run), lines = story.helper.lines.filter((l) => (l.day ?? run.day) === run.day && now[l.when] && !run.heard.includes(l.id)), n = run.sent.length
     // What matters doesn't wait behind small talk, or a player who has told it to be quiet would never get to hear it.
-    const line = lines.find((l) => l.important) ?? lines[0]
+    const line = whisper(run) ?? lines.find((l) => l.important) ?? lines[0]
     return {
       shape: run.picks.find((p) => p.picture === story.helper.shapedBy)?.description ?? null,
       line: line ? { id: line.id, text: line.text.replace('{mails}', n === 1 ? 'one mail' : `${n} mails`), important: !!line.important } : null,

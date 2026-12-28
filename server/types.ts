@@ -1,7 +1,7 @@
 // What a story is made of, and what a save holds. Only types; engine.ts does the work.
 import type { FloorMap } from '../shared/floor.ts'
 import type { Question } from './judge.ts'
-import type { Content, Favors, TaskType } from './content.ts'
+import type { Content, Favors, TaskType, Whisper } from './content.ts'
 
 export type Condition =
   | { read: string } // a mail from content/mails, by file name
@@ -88,6 +88,7 @@ export type Story = Content & {
   gone: Record<string, Condition>
   /** What somebody who was taken over does when they are asked for help: always, at once, and not well. */
   impostor?: Favors
+  whispers?: Whisper[]
   rules: {
     right: number
     wrong: number
