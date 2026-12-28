@@ -50,6 +50,7 @@ export function instructions(prompts: Record<string, string>, ask: Ask): string 
     ...(ask.knows.length ? [`What the character knows today. It is there so that you can answer, not to be told. Bring something up only if the player asks or it fits:\n\n${ask.knows.map((k) => `- ${k}`).join('\n')}`] : []),
     `What this character has written or could write, as examples of the voice and of what they know:\n\n${ask.examples.join('\n---\n')}`,
     `It is the player's workday number ${ask.day}. ${ask.met ? 'They have written to each other before.' : "This is the player's first mail to this character."}`,
+    ...(ask.days ? [`What has passed between the two of you, by day. Don't recite it. It is there so that you know how long ago something was, and whether they were silent:\n\n${ask.days}`] : []),
     now,
     "First read what the player really asks or says, and answer that. If they ask several things, every one of them gets something.",
     ...(ask.must.length ? [`The player will need these words, so they have to be in your mail exactly like this: ${ask.must.map((m) => `"${m}"`).join(', ')}`] : []),

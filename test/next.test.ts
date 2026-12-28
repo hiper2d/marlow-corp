@@ -170,6 +170,20 @@ test('a favor happens once, however often the mail is tried, and going back take
   assert.deepEqual([g.p.run.quality, g.p.run.wishes, feels(g, 'wendy')], [100, undefined, 'neutral'])
 })
 
+test('the character knows what came on which day, and when the player was silent', () => {
+  const g = fresh()
+  write(g, 'wendy', 'Hello', 'polite'); write(g, 'wendy', 'Hello again', 'polite')
+  nextDay(g); nextDay(g)
+  const { ask, told } = write(g, 'wendy', 'I am back', 'polite')
+  const [one, two, three] = ask.days!.split('\n')
+  assert.match(one, /^- Day 1: you wrote first \(".+"\), and they wrote you 2 mails\.$/)
+  assert.match(two, /^- Day 2: you wrote first \(.+\), and they didn't write to you\.$/)
+  assert.match(three, /^- Today: you wrote first .* and they wrote you one mail, with the one that you are answering now\.$/)
+  assert.ok(told.includes(ask.days!))
+  const old = createEngine(story, () => 0.3, () => 0, HOLD), p = old.start(); old.act(p, mail('aldous.w', 'Hello'))
+  assert.equal(old.ask(p, BAND)!.days, undefined, 'the first version stays as it is')
+})
+
 test('nobody runs out of answers, and writing teaches the machine nothing', () => {
   const g = fresh()
   for (let i = 0; i < 18; i++) assert.ok(write(g, 'helpdesk', `hm ${i}`, 'work').told, `mail ${i}`)

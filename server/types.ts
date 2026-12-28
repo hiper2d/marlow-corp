@@ -124,6 +124,8 @@ export type Ask = {
   /** Whose prompt: the person, or `person-new` after somebody else took over the address. */
   voice: string
   day: number; met: boolean
+  /** What has passed between the two, day by day. Only in the second version. */
+  days?: string
   mails: { mine: boolean; text: string }[]
   examples: string[]
   /** What is true today and the character knows. */

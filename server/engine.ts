@@ -211,6 +211,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const letters = run.mail.filter((m) => 'text' in m && story.mails[m.text].from === person && !(isNew && (story.replacedWhen?.[person] || m.day! < story.replaced[person]))).slice(-2).map((m) => fill(run, story.mails[(m as { text: string }).text].body))
     return {
       key: sent.key, turn: w.turn!, model: p.models![voice], name: story.people[person].name.split(' ')[0], voice: story.as?.[voice] ?? voice, day: run.day, met: earlier.length > 0,
+      ...(story.edition && { days: diary(run, person, sent) }),
       mails: [
         ...earlier.flatMap((s) => { const back = run.mail.find((m) => 're' in m && m.re === s.id); return [{ mine: true, text: s.body }, ...(back && 'body' in back ? [{ mine: false, text: back.body }] : [])] }),
         { mine: true, text: whole },
@@ -228,6 +229,17 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       last: !mood?.talk && now.some((a) => a.kind === 'always'),
       addresses: [...run.addresses, ...knows.flatMap((k) => k.match(ADDRESS) ?? []), ...now.flatMap((a) => a.must.filter((m) => m.includes('@'))), ...(wish?.address ? [wish.address] : [])],
     }
+  }
+
+  /** For the instructions, not between the mails: there a player could write such a note, too. */
+  function diary(run: Run, person: string, sent: SavedSent): string {
+    const { address } = story.people[person], often = (n: number) => n === 1 ? 'one mail' : `${n} mails`
+    return Array.from({ length: run.day }, (_, i) => i + 1).map((day) => {
+      const first = run.mail.filter((m) => 'text' in m && m.day === day && story.mails[m.text].from === person).map((m) => `"${story.mails[(m as { text: string }).text].subject}"`)
+      const theirs = run.sent.filter((s) => s.to === address && s.day === day && Number(s.id.slice(1)) <= Number(sent.id.slice(1))).length
+      const you = first.length ? `you wrote first (${first.join(', ')}), and ` : ''
+      return `- ${day === run.day ? 'Today' : `Day ${day}`}: ${you}${theirs ? `they wrote you ${often(theirs)}${day === sent.day ? ', with the one that you are answering now' : ''}` : day === run.day ? "they haven't written today" : "they didn't write to you"}.`
+    }).join('\n')
   }
 
   const waitingFor = (run: Run, key: string) => run.waiting.find((w) => w.held !== undefined && run.sent.find((s) => s.id === w.mail.re)?.key === key)
