@@ -493,3 +493,15 @@ test('it can only be begun where it is open, and both versions live side by side
     assert.equal(engines[1].feels((await store.read(slip.employee))!.progress.run, 'helpdesk'), 'good')
   } finally { await rm(dir, { recursive: true }) }
 })
+
+test('what Abel says about his lines is about lines that are really there', () => {
+  const facts = readFileSync(new URL('../content/next/knows/abel.txt', import.meta.url), 'utf8'), quoted = [...facts.matchAll(/"([^"]+)"/g)].map((m) => m[1].replace(/[.,]$/, ''))
+  const lines = Object.values(next.sets).flatMap((s) => s.type === 'picture' ? s.tasks.flatMap((t) => Object.values(t.descriptions)) : [])
+  assert.ok(quoted.length >= 5)
+  for (const q of quoted) assert.ok(lines.some((l) => l.toLowerCase().includes(q.toLowerCase())), q)
+  // The two that he is ashamed of are the ones that count now.
+  for (const [picture, line] of [['p33', 'He has been moved'], ['p42', 'There was never anybody behind it']]) {
+    const t = Object.values(next.sets).flatMap((s) => s.type === 'picture' ? s.tasks : []).findLast((t) => t.picture === picture)!
+    assert.ok(t.descriptions[t.right[0]].includes(line), picture)
+  }
+})
