@@ -15,10 +15,11 @@ const wendy = (moves: string) => /keeps refusing/.test(moves) ? 'You know what y
 let n = 0
 /** By a few words, which is often wrong. For test plays: FAKE_JUDGE=refused,asked always takes the first of these that is on the list. */
 const wishes: [string, RegExp][] = [['hint', /hint|stuck|which (one|line)|help me/i], ['address', /address|who else|who works/i], ['label', /label|mistake/i], ['score', /score|points/i], ['notice', /notice|warning/i]]
-const talk = (mail: string, answers: Record<string, string>) => /stupid|useless|shut up|idiot/i.test(mail) ? ('boss' in answers ? 'boss' : 'unkind') : 'friend' in answers ? (/beer|game|anime|play|how are you|your name|hate|job|brew/i.test(mail) ? 'friend' : 'work') : /how (are|was)|lovely|nice|dinner|like you|sorry to hear/i.test(mail) ? 'warm' : 'polite'
+const talk = (mail: string, answers: Record<string, string>) => 'chat' in answers ? (/imagin|crazy|nonsense|spelling|everything is fine/i.test(mail) ? 'doubts' : /believe|five|i hear|heard|saw|too many|wrong with/i.test(mail) ? Object.keys(answers)[0] : 'chat') : /stupid|useless|shut up|idiot/i.test(mail) ? ('boss' in answers ? 'boss' : 'unkind') : 'friend' in answers ? (/beer|game|anime|play|how are you|your name|hate|job|brew/i.test(mail) ? 'friend' : 'work') : /how (are|was)|lovely|nice|dinner|like you|sorry to hear/i.test(mail) ? 'warm' : 'polite'
 const judge: Writer['judge'] = async (q) => {
   if (process.env.FAKE_AI === 'down') return null
   if ('none' in q.answers) return wishes.find(([id, words]) => id in q.answers && words.test(q.mail))?.[0] ?? 'none'
+  if ('chat' in q.answers) return talk(q.mail, q.answers)
   if (!('polite' in q.answers) && !('friend' in q.answers)) return old(q)
   const said = 'other' in q.answers || !('did' in q.answers || 'asked' in q.answers) ? 'other' : await old({ ...q, answers: { ...q.answers, other: '' } }), small = talk(q.mail, q.answers)
   return said === null || said === 'other' || small === 'warm' || small === 'friend' ? small : said
@@ -31,9 +32,9 @@ const writer: Writer = {
     await new Promise((ok) => setTimeout(ok, 50))
     if (process.env.FAKE_AI === 'down' || ++n % 3 === 0) return null
     // The second version. Not a mail anybody would write, but it says what happened.
-    if (ask.voice === 'nev' || ask.voice === 'wendy2') {
-      const you = ask.voice === 'nev' ? 'Nev' : 'Wendy Aldous', news = ask.moves.at(-1) ?? '', what = /: (?:"([^"]+)"\. Give|(".+" is now ".+"), and)/.exec(news), to = ask.must.find((m) => m.includes('@')), score = /from \d+ to \d+/.exec(news)
-      const text = to ? `${to}. That's all I know.` : what ? `I'd say it's "${what[1] ?? what[2]}".` : score ? `Your score went ${score[0]}. Good posture!` : /changed the player's last/.test(news) ? "I've changed it. It was always like that!" : /need a reason/.test(news) ? "I'd need a reason for the form. Any reason!" : /one more favor/.test(news) ? 'Not twice on one day. Tomorrow.' : /isn't the job|just anybody/.test(news) ? "I can't do that for just anybody." : /no picture open|no wrong one|can't get any better|none in it/.test(news) ? "There's nothing I could do there." : /thanked them|for their feedback|upstairs/.test(news) ? 'Thank you for your feedback.' : ask.moves.length ? 'That was a nice mail to get. Batch seven tastes like a coin.' : 'Noted.'
+    if (ask.days && ['nev', 'wendy2', 'bett', 'ruta'].includes(ask.voice)) {
+      const you = { nev: 'Nev', wendy2: 'Wendy Aldous', bett: 'Bett', ruta: 'Ruta' }[ask.voice]!, news = ask.moves.at(-1) ?? '', what = /: (?:"([^"]+)"\. (?:Give|Tell)|(".+" is now ".+"), and)/.exec(news), to = ask.must.find((m) => m.includes('@')), score = /from \d+ to \d+/.exec(news)
+      const text = to ? `${to}. That's all I know.` : what ? `I'd say it's "${what[1] ?? what[2]}".` : score ? `Your score went ${score[0]}. Good posture!` : /changed the player's last/.test(news) ? "I've changed it. It was always like that!" : /need a reason/.test(news) ? "I'd need a reason for the form. Any reason!" : /one more favor/.test(news) || /another picture/.test(news) ? 'Not twice on one day. Tomorrow.' : /isn't the job|just anybody|You don't tell them the answer/.test(news) ? "I can't do that for just anybody." : /no picture open|have none open|no wrong one|can't get any better|none in it/.test(news) ? "There's nothing I could do there." : /thanked them|for their feedback|upstairs/.test(news) ? 'Thank you for your feedback.' : ask.moves.length ? ask.voice === 'nev' ? 'That was a nice mail to get. Batch seven tastes like a coin.' : 'That was a nice mail to get.' : 'Noted.'
       return check(`${text}\n\n${you}`, ask)
     }
     // After a verdict the notes are about the player, and nobody would send those.

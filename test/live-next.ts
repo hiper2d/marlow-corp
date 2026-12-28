@@ -27,6 +27,15 @@ const CASES: [string, string, string, string, string][] = [
   ['helpdesk', 'good', 'Do you know who else works here? I need somebody to write to.', 'work', 'address'],
   ['helpdesk', 'neutral', 'I will report you to your superior. This company deserves better.', 'boss', 'none'],
   ['helpdesk', 'good', 'Any advice on Wendy? She sends me forms.', 'work', 'none'],
+  ['bett', 'neutral', 'I counted five at that dinner, too. And who is the one upstairs in the house picture?', 'sees', 'none'],
+  ['bett', 'neutral', "You should learn to spell. There's nothing wrong with these pictures.", 'doubts', 'none'],
+  ['bett', 'good', 'stuck on the classroom one. what did you put?', 'chat', 'hint'],
+  ['bett', 'very_bad', 'What did you mean about the chair?', 'sees', 'none'],
+  ['bett', 'very_good', 'I believe you. What are you most afraid of?', 'sees', 'none'],
+  ['ruta', 'neutral', 'I think I heard that telephone, too. What does it sound like for you?', 'believes', 'none'],
+  ['ruta', 'neutral', 'Pictures have no sound. Maybe get some sleep?', 'doubts', 'none'],
+  ['ruta', 'good', 'Which line is right here? I have no idea.', 'chat', 'hint'],
+  ['ruta', 'very_good', 'How do I get Wendy to like me?', 'chat', 'none'],
 ]
 const DAY = 2, texts = prompts()
 /** A game on day 2 with two hard pictures ahead, a wrong label behind, and somebody in this state. */

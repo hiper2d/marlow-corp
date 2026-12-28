@@ -78,3 +78,25 @@ It sits in the corner and comments. "Be quiet" lasts until the next workday, and
 ## Saves
 
 A game is saved online after every action. The login is an employee number and a password that the portal makes up. Nobody is asked for a real one. Older saves are brought up to date when they are loaded.
+
+## The second version (being built)
+
+The rework from `design_v2.md`. Days 1 to 3 can be played, and only where it is switched on. Everything above is the first version, which stays online until the second one is better. What is different so far:
+
+- **Four people like the player more or less:** Wendy, Nev (the Helpdesk), Bett and Ruta. Same five states.
+- **Every mail to them is judged,** not only answers to a request. Kindness to the person counts as one step up, once a day. Unkindness is a step down every time. A greeting or a question about work changes nothing.
+- **Very good and very bad last until the next morning.** Then they are only good and bad.
+- **Favors.** A second question to the judge, asked at the same time: what does the mail ask for? The game decides whether it happens, and the model only tells the player.
+
+| Who | Likes | Doesn't like | Does |
+|---|---|---|---|
+| Wendy | Kindness to her, doing what she asks | Insults, refusing, silence after a request | Changes today's last wrong label, adds 15 to the score, clears the notices, gives an address |
+| Nev | Talk that isn't about work, jokes about the company | Questions about requests, praise for the company | A hint for the picture that is open, an address |
+| Bett | Somebody who sees what is wrong in the pictures | Doubt, remarks about her spelling | A hint |
+| Ruta | Being believed | Being told that pictures have no sound | A hint |
+
+- Good: one favor a day from each. Very good: no limit, except for the score and the notices, once a day each. Below good: none.
+- At good, Wendy wants a reason first. Any reason will do.
+- On day 2 and on day 3, two pictures can't be solved by looking.
+- Mails don't teach the machine anything. Finish the sentence, Lights out and the telephone calls aren't in it.
+- Without a verdict nothing happens, and the character asks the player to write it once more.

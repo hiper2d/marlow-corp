@@ -41,6 +41,7 @@ await write('helpdesk', 'Which line is right here? I am stuck.')
 await write('helpdesk', 'What beer are you brewing? I hate this job already.')
 await write('helpdesk', 'Which line is right here? I am stuck.', 'next-hint')
 await write('helpdesk', 'And who else works here?')
+await write('kowal.b', 'I believe you, I counted five as well. Which line did you take here?')
 let task = view.work[0].task
 view = await act({ type: 'pick', picture: task.picture, description: 'a' }); console.log(size, 'score after a guess:', view.quality)
 await write('aldous.w', 'How was your evening? I hope it was a nice one.')

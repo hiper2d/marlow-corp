@@ -19,7 +19,7 @@ let n = 0
 const mail = (to: string, body: string) => ({ type: 'sendMail' as const, key: `next-${++n}-xxxxxx`, to, subject: 'Hello', body })
 const fresh = () => { const e = createEngine(next, () => 0.3, () => 0, HOLD), p = e.start(); return { e, p } }
 type Game = ReturnType<typeof fresh>
-const ADDRESS: Record<string, string> = { wendy: 'aldous.w', helpdesk: 'helpdesk' }
+const ADDRESS: Record<string, string> = { wendy: 'aldous.w', helpdesk: 'helpdesk', bett: 'kowal.b', ruta: 'sandell.r' }
 /** Writes to somebody. The judge says how it is meant, and what is asked for. */
 function write({ e, p }: Game, person: string, body: string, verdict: string | null, wish: string | null = 'none') {
   e.act(p, mail(ADDRESS[person], body))
@@ -140,6 +140,27 @@ test('Nev knows the line for the picture that is open: one a day for somebody he
   for (let i = 0; i < 4; i++) { const { outcome, told } = write(friend, 'helpdesk', 'This one?', 'work', 'hint'); assert.equal(outcome, 'given'); assert.ok(told.includes(lineNow(friend))); label(friend, true) }
 })
 
+test('Bett and Ruta help whoever believes them, once a day, and nobody else', () => {
+  for (const [person, yes, no] of [['bett', 'sees', 'doubts'], ['ruta', 'believes', 'doubts']]) {
+    const g = fresh(); nextDay(g); toWork(g)
+    assert.equal(feels(g, person), 'neutral')
+    const cold = write(g, person, 'Which line did you take here?', 'chat', 'hint')
+    assert.equal(cold.outcome, 'cold'); assert.ok(!cold.told.includes(lineNow(g)))
+    const { outcome, told } = write(g, person, 'I believe you. Which line did you take here?', yes, 'hint')
+    assert.equal(outcome, 'given', person); assert.ok(told.includes(lineNow(g)))
+    label(g, true)
+    assert.equal(write(g, person, 'And here?', 'chat', 'hint').outcome, 'spent')
+    write(g, person, 'You imagine things.', no); write(g, person, 'Really.', no)
+    assert.equal(feels(g, person), 'bad')
+    assert.equal(write(g, person, 'And here?', 'chat', 'hint').outcome, 'cold')
+  }
+})
+
+test('Ruta can be found in the remarks on day 2', () => {
+  const g = fresh(); nextDay(g); assert.ok(workDay(g.e, g.p, any(0)))
+  assert.ok(g.e.view('1', g.p).addresses.includes('sandell.r@marlow.corp'))
+})
+
 test('an address is given word for word: whoever was named, or somebody new', () => {
   const g = liked('helpdesk'), { ask, told } = write(g, 'helpdesk', 'Who is Bett?', 'work', 'address')
   assert.deepEqual(ask.must, ['kowal.b@marlow.corp']); assert.match(told, /Bett Kowal/)
@@ -147,6 +168,8 @@ test('an address is given word for word: whoever was named, or somebody new', ()
   assert.ok(check('kowal.b@marlow.corp. She sends no tickets.\n\nNev', ask))
   const early = liked('helpdesk'); early.p.run.addresses.push('kowal.b@marlow.corp')
   assert.equal(write(early, 'helpdesk', 'Who else is there?', 'work', 'address').outcome, 'nothing', 'Ruta is not here on day 1')
+  nextDay(early); write(early, 'helpdesk', 'How is the beer?', 'friend'); early.p.run.addresses = ['kowal.b@marlow.corp']
+  assert.deepEqual(write(early, 'helpdesk', 'Who else is there?', 'work', 'address').ask.must, ['sandell.r@marlow.corp'])
 })
 
 test('without a verdict nothing is done, and the character does not say that it was', () => {

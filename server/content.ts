@@ -177,6 +177,7 @@ export function loadNext(old: Content): Content {
     mails: { ...old.mails, ...named('mails', parseMail) },
     knows: { ...old.knows, ...named('knows', parseFacts) },
     answers: { ...old.answers, ...named('answers', parseAnswers) },
+    surveys: { ...old.surveys, ...named('surveys', (_, raw) => JSON.parse(raw) as Survey) },
     sets: { ...old.sets, ...named('sets', (_, raw) => JSON.parse(raw) as TaskSet) },
   }
 }

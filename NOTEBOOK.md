@@ -113,7 +113,6 @@ bottom, backside or rear, with "basket", with or without a space or a dash. Nobo
 
 ## The map, and real models (2026-12-26)
 - While making the map I noticed a broken promise: the Helpdesk says "until tomorrow" on day 8, and nothing came. **Every "tomorrow" somebody says is an arrow.** Look for them.
-- Seen from above, the story is a straight line with one real branch: who is left. Everything else changes words, not ways. I think that is right for nine days, but day 10 has to pay for it with endings that differ a lot.
 - Writing down what each person knows, day by day, was the best reading of the story so far. Wendy has the quietest story: she takes a day off from 1998, sits next to a dog, and loses the third notice on purpose.
 - The safety net hid its own holes. As long as a script stepped in, nobody saw that a model could never have given out an address.
 - An unanswered mail may be answered the next morning, by whoever has the address then. A mail to Bett on day 3, answered on day 4 by somebody else. I didn't plan that. Keep it.
@@ -124,11 +123,6 @@ bottom, backside or rear, with "basket", with or without a space or a dash. Nobo
   never react to them. Then one does. Marking a stray line as one of the two makes it theirs:
   MARLOW believes it, and they talk like that afterwards. The recording is "not available to labelers".
 
-Small games, offered to Alex 2026-12-25. He asked for simple JS games, the choice is open:
-- **Seating plan.** Put people at desks by rules ("Mr. Oar can't sit by the window"). L2 a rule about
-  someone not on the list. L3 a rule about you. L4 one desk too many, and it may not stay empty.
-  Made-up names early, or it becomes the staff page we don't have.
-  Why games at all: everything else is reading. A player needs one thing to do with their hands.
 At L1 and L2 a game must be solvable without guessing, or people blame the game and not MARLOW.
 
 ## Training, guests, music (2026-12-25)
@@ -144,7 +138,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Five states made favors cheaper to write and dearer to get: a name is worth one yes, a lost notice two. Between the two lies the player who only did it once.
 - The Helpdesk rewards not playing. Whoever shrugs is liked more than whoever says nothing. I like that this game has a person in it who wants you to stop.
 - Two players sat in front of a broken login for five minutes, and it sounded like the portal talking. **A real failure has to step out of the story, or it becomes a bad puzzle.**
-- Round 3: "I'm paperwork to her" (refused everything) and "likes me, but in an owning way" (did everything). Same Wendy. Nobody pesters the Helpdesk three times: one dry sentence is enough to make people stop. Then the branch is a secret, and that's fine.
 - Wendy's goodbyes should come back. "I'll keep it in a safe place, with the others." Whose voice reads them out?
 
 ## On paper (2026-12-27)
@@ -152,6 +145,13 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Somebody who waits for the player gets replaced, and the copy writes: "You don't have to write back." The friendliest mail of the day. Offer it to Alex.
 - Nobody in this game can meet. "Dinner together" is two people in two kitchens who write about it afterwards. That is lonelier and better than a date.
 - Photos lose the drawn jokes: notes in the air above the radio, fourteen exact steps. What a drawing says with a line, a photo has to be caught doing.
+
+## The second version (2026-12-28)
+- A favor that a model only promises is a lie, and players find lies at once. So the game does it first and the model reports it. If nobody understood the wish, the character was "just called away".
+- Wendy wants a reason, and any reason will do. "A wasp sat on the button." Writing the excuse is the fun, not getting the favor.
+- The hard pictures: four lines that all fit, and one is right for no reason one can see. Alone that is unfair. With a friend it is a reason to write. "A woman waving back" means that somebody waved first.
+- Ruta knows which line is right because of what she hears. The hint is the scare.
+- The Helpdesk hated mail, now he is lonely. The same dry sentences work for both, one only has to give him a kettle.
 
 ## Open
 - Can a player tell "it's getting weird" from "it's broken"? In a game more than in a text. The portal should

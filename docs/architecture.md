@@ -16,6 +16,8 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `server/tasks/` | The tasks. One file for each kind, `index.ts` puts them together, `kind.ts` says what each has to be able to do |
 | `server/types.ts` | What a story is made of, and what a save holds |
 | `server/moods.ts` | How people feel about the player, worked out from what the judge said |
+| `server/favors.ts` | What people do for a player they like. Only in the second version |
+| `server/next.ts`, `content/next/` | The second version of the game: the first story with other parts. A file with the same name takes the place of the old one |
 | `server/story.ts` | The story as data: states, conditions, who answers when |
 | `server/content.ts`, `content/` | The handwritten files and the code that loads them |
 | `server/answers.ts` | Picks the handwritten answer to a mail |
@@ -71,6 +73,16 @@ A new kind needs its file, a line in `index.ts`, a type in `content.ts` and `sha
 
 `npm run play` needs the headless Chrome that `browser.mjs` talks to.
 
+## Two versions
+
+A save with `edition: 2` belongs to the second version and always goes on in it. `app.ts` picks the engine for each save. A new game of the second version needs both `MARLOW_NEXT=on` on the server and `?next` in the address. The map of the states and the counting know only the first one.
+
+| Command | What it does |
+|---|---|
+| `npm run dev:next` | As `dev`, with the second version switched on: http://localhost:5173/?next |
+| `npm run play:next` | Its first day in a real browser, with the fake writer |
+| `npm run test:live:next` | Real models and the real judge, 27 mails. Needs keys and costs money. `-- --dry` costs nothing |
+
 ## The map of the states
 
 `tools/docs.ts` reads the story and draws it. `tools/walk.ts` plays 39 whole games through the real engine and decides something else each time. The check fails when a state, a mail or an ending was never reached, when a state has no description, or when it leads nowhere.
@@ -84,6 +96,7 @@ After a change in the story: give a new state a `title` and an `about` in `serve
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | The database. Without them saves are files in `data/`, and on Vercel the portal stays closed |
 | `MARLOW_AI=on` and a provider's key | Real models |
 | `MARLOW_NUMBERS=on` | Counting how far games get. The Policies page then says so by itself |
+| `MARLOW_NEXT=on` | The second version can be begun with `?next` in the address |
 | `CLIENT_ORIGIN` | Other sites that may use the API |
 | `PORT`, `DATA_DIR` | Local server |
 
