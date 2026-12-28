@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marlow Corp: the states of the second version</title><style>*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;color:#1d2526;background:#f4f5f3}main{max-width:1100px;margin:auto;padding:24px 16px 80px}h1{margin:0;font-size:26px}h2{margin:30px 0 8px;font-size:20px}h4{margin:14px 0 4px}a{color:#0b5f5b}
+.warn{background:#fff3c9;border:1px solid #d8bd5c;padding:8px 12px;border-radius:4px}.wide{overflow-x:auto}.map{display:grid;grid-template-columns:repeat(6,minmax(140px,1fr));gap:22px;min-width:900px}.map>div{position:relative}.map>div+div:before{content:"\2192";position:absolute;left:-19px;top:46px}
+.map h3{margin:0 0 8px;background:#1d2526;color:#fff;text-align:center;border-radius:4px;font-size:14px;padding:3px}.map a{display:block;background:#e9f2f1;border:1px solid #5f8f8c;border-radius:4px;padding:10px 8px;text-align:center;text-decoration:none;color:inherit}.map a:hover{background:#cfe5e2}.map a+a{margin-top:26px;position:relative}.map a+a:before{content:"\2193";position:absolute;top:-25px;left:0;right:0}
+.ends{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:16px}.ends div{border:1px solid #b56a5b;background:#f7dfda;border-radius:4px;padding:8px 12px}.ends div+div{background:#fff;border:1px dashed #8a9391}
+details{background:#fff;border:1px solid #cdd3d1;border-radius:5px;margin:6px 0;padding:8px 12px}summary{cursor:pointer}summary span{display:block;color:#59605f;font-size:14px}.state[open]{border-color:#0b6e69}.one{border-left:3px solid #5f8f8c;padding-left:10px}p{margin:6px 0}ul{margin:4px 0;padding-left:20px}pre{white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif}
+table{border-collapse:collapse;background:#fff;min-width:900px;font-size:14px}th,td{border:1px solid #cdd3d1;padding:6px 9px;text-align:left;vertical-align:top}</style></head><body><main>
+<h1>The states of the second version</h1>
+<p class="warn"><b>Spoilers.</b> Every day and every mail of the second version, as far as it is built: days 1 to 6. It is not open to players yet. The version that is online has <a href="states.html">its own map</a>.</p>
+<p>Made from the game's own files with <code>npm run docs</code>. 148 games were played, with other mails and other labels each time, to make sure that everything on it can happen. How a mail was meant was set by the script: no model read any of them.</p>
+<h2>The whole game</h2><p>Click a state to open it below. The arrow to the right is the night.</p>
+<div class="wide"><div class="map"><div><h3>Day 1</h3><a href="#day1">The first set</a><a href="#day1done">After the first set</a></div><div><h3>Day 2</h3><a href="#day2">The writing sample comes back</a><a href="#day2done">A request that nobody explains</a></div><div><h3>Day 3</h3><a href="#day3">The pictures come back</a><a href="#day3cardigan">The cardigan</a></div><div><h3>Day 4</h3><a href="#day4">Bett is lovely today</a><a href="#day4evening">Did Bett write to you?</a></div><div><h3>Day 5</h3><a href="#day5">The radio</a><a href="#day5evening">Is the radio on?</a></div><div><h3>Day 6</h3><a href="#day6">Trains</a><a href="#day6evening">The mugs</a></div></div></div>
+<div class="ends"><div><b>Fired</b><br>The third bad night. The first two bring a notice.</div><div><b>After day 6</b><br>The story is not written further yet.</div></div>
+<h2>Who gets replaced, and when</h2><p>Bett, Ruta, Colm, Odile, Abel each have a fear from 0 to 5. At 5 somebody else answers from their address the next morning, for good. The game never shows the number.</p>
+<ul><li>A night adds 2 if they feel bad about the player, 1 if they feel neutral and had no mail that day.</li><li>It adds nothing if they like the player, or had a mail that day that didn't hurt. If they like the player very much, it takes 1 away.</li><li>Some labels, and the track a train takes, move it by 1.</li><li>Nobody is replaced before day 5, except Bett, who is lost whatever the player does.</li><li>Abel's fear starts with the first mail from the player.</li></ul>
+<h2>What people want</h2><div class="wide"><table><tr><th></th><th>Wants</th><th>One step up</th><th>One step down</th><th>Does for a friend</th><th>Is afraid</th></tr><tr><th>Wendy</th><td>Wendy is lonely and wants somebody who is kind to her</td><td>Is kind to her as a person</td><td>Is unkind to her</td><td>corrects a label, lifts the score, loses a notice, gives an address</td><td></td></tr><tr><th>Helpdesk</th><td>Nev is lonely, hates his job and wants a friend</td><td>Talks to him as to a person</td><td>Is rude, or defends the company</td><td>a hint, gives an address</td><td></td></tr><tr><th>Bett</th><td>Bett wants somebody who sees what she sees</td><td>Sees it, too</td><td>Doubts her, or corrects her spelling</td><td>a hint</td><td>That the pictures show her rooms, and that somebody is getting ready to live in them.</td></tr><tr><th>Ruta</th><td>Ruta wants to be believed</td><td>Believes her, or comforts her</td><td>Doesn't believe her</td><td>a hint</td><td>That the pictures make sounds, and that one day she will stop hearing them.</td></tr><tr><th>Colm</th><td>Colm wants somebody who shares his theories</td><td>Thinks along</td><td>Rejects it, or calls him a spy</td><td>a hint, gives an address</td><td>That there is an ordinary explanation for everything, and that it was in front of him all the time.</td></tr><tr><th>Odile</th><td>Odile wants somebody who talks about ordinary things</td><td>Talks about ordinary life</td><td>Wants her to see that something is wrong, or is rude</td><td>a hint</td><td>That the stops on her route are the ones in the pictures, and that she drives past somebody every night who doesn't get on.</td></tr><tr><th>Abel</th><td>Abel wants somebody who laughs at his lines</td><td>Likes his jokes, or makes one</td><td>Complains about the wrong lines, or is rude</td><td>a hint</td><td>That the jokes come true: more and more often the line that counts is one of his.</td></tr></table></div>
+<h2>Day by day</h2><h3>Day 1</h3><details class="state" id="day1"><summary><b>The first set</b> <code>day1</code><span>The player reads two welcome mails, does the training and labels ten easy pictures. One right answer is false: it says six people, and there are five. Wendy asks for one of three strange texts, and whether the player obeys decides how much she likes them.</span></summary>
+<h4>What comes</h4><div class="one"><p>One of these by chance:</p><details class="mail"><summary><b>Wendy</b> "One last form!"</summary><pre>Good morning and welcome!
+
+I'm Wendy from Human Resources. You have already filled in most of your forms. Thank you for that!
+
+One is left. We need a short writing sample, so that we know how you sound. Please answer this mail with a story from your childhood. Somebody should be in it, and something should go a little wrong.
+
+Three or four sentences are plenty! It stays here with us.
+
+Wendy Aldous
+Human Resources</pre></details><details class="mail"><summary><b>Wendy</b> "One last form!"</summary><pre>Good morning and welcome!
+
+I'm Wendy from Human Resources. You have already filled in most of your forms. Thank you for that!
+
+One is left. We need a short writing sample, so that we know how you sound. Please answer this mail with an awkward moment from your life. One that you still think of in bed. Somebody should have seen it.
+
+Three or four sentences are plenty! It stays here with us.
+
+Wendy Aldous
+Human Resources</pre></details><details class="mail"><summary><b>Wendy</b> "One last form!"</summary><pre>Good morning and welcome!
+
+I'm Wendy from Human Resources. You have already filled in most of your forms. Thank you for that!
+
+One is left. We need a short writing sample, so that we know how you sound. Please answer this mail and tell us why you love this company. I know that it's your first hour! That is when people say it best.
+
+Three or four sentences are plenty! It stays here with us.
+
+Wendy Aldous
+Human Resources</pre></details></div><details class="mail"><summary><b>Gordon</b> "Welcome"</summary><pre>Hello,
+
+Welcome to Marlow Corp. I'm Gordon. I'm your manager, though mostly you won't notice.
+
+The work is simple. You get a picture and four descriptions, and you pick the one that fits. Ten pictures make a set. Go with your first thought, that's usually what we're after.
+
+Your first set is under Labeling. There's a short training first, it has its own page. I've seen it so often that I could do it in my sleep, and I think I have. When it's finished you can clock out. There's no need to do more than one a day. People have tried and it didn't help.
+
+We're glad somebody took the position.
+
+Gordon Teague
+Labeling</pre></details><p>Training: Welcome to labeling</p><p>Task: <b>Pictures</b> (10)</p>
+<h4>Where it goes</h4><ul><li>To <a href="#day1done">After the first set</a> when the task &quot;Pictures&quot; is finished</li></ul>
+<h4>Who is still there</h4><p>Bett: there &middot; Ruta: there &middot; Colm: there &middot; Odile: there &middot; Abel: there</p></details><details class="state" id="day1done"><summary><b>After the first set</b> <code>day1done</code><span>Gordon thanks the player. Bett can be found in the remarks about the set, and whoever writes to her has met the first real person.</span></summary>
+<h4>What comes</h4><details class="mail"><summary><b>Gordon</b> "Your first set"</summary><pre>Hello again,
+
+That's your first set in. Thank you. It has already been used.
+
+New people often ask who takes the pictures. I asked too, when I started. They just arrive.
+
+People leave remarks about the sets. You'll have seen them. Some of them don't get many answers.
+
+That's all I need today. Clock out whenever you like.
+
+Gordon Teague
+Labeling</pre></details>
+<h4>Where it goes</h4><ul><li>The player can go home when:<ul><li>&quot;Welcome&quot; from Gordon is read</li><li>&quot;One last form!&quot; from Wendy is read</li><li>&quot;Your first set&quot; from Gordon is read</li></ul></li></ul>
+<h4>Who is still there</h4><p>Bett: there &middot; Ruta: there &middot; Colm: there &middot; Odile: there &middot; Abel: there</p></details><h3>Day 2</h3><details class="state" id="day2"><summary><b>The writing sample comes back</b> <code>day2</code><span>Wendy returns the sample with one sentence more in it. Whoever wrote none gets one anyway, made from their own label. She also asks for something that the player would never say, and remembers whether they answer. The first drawn task starts.</span></summary>
+<h4>What comes</h4><div class="one"><p>The first of these that fits:</p><details class="mail"><summary><b>Wendy</b> "Your writing sample"<span>if the player sent Wendy a writing sample</span></summary><pre>Good morning!
+
+Here is your writing sample back. It's a lovely one! We only made it a little more complete.
+
+&quot;{wrote:sample} There was a chair free next to you.&quot;
+
+This is how it is in your file now. In a day or two you'll remember it this way!
+
+One small thing for today: please write to me and tell me something that you would never say. We keep a list, so that nobody says it by accident.
+
+Wendy Aldous
+Human Resources</pre></details><details class="mail"><summary><b>Wendy</b> "Your writing sample"<span>if the player refused to send Wendy a writing sample</span></summary><pre>Good morning!
+
+You preferred not to write a sample, and that's absolutely fine. We've written it for you!
+
+&quot;We had soup. It was good soup, and nobody came late. There was a chair free next to you.&quot;
+
+Does it sound like you? It will!
+
+One small thing for today: please write to me and tell me something that you would never say. We keep a list, so that nobody says it by accident.
+
+Wendy Aldous
+Human Resources</pre></details><details class="mail"><summary><b>Wendy</b> "Thank you for your writing sample!"<span>otherwise</span></summary><pre>Good morning!
+
+Thank you so much for your writing sample. We enjoyed it! Here is a copy for you:
+
+&quot;{pick:p01} The dog was asleep on the kitchen floor. There was a cake too, but nobody had lit the candles. There was a chair free next to you.&quot;
+
+It's wonderful how much one learns about you from a single label!
+
+One small thing for today: please write to me and tell me something that you would never say. We keep a list, so that nobody says it by accident.
+
+Wendy Aldous
+Human Resources</pre></details></div><details class="mail"><summary><b>Gordon</b> "Day two"</summary><pre>Good morning,
+
+You came back. I'm glad. I don't say that to everybody, because not everybody does.
+
+There are two things for you today, both under Labeling. One is a set of pictures. Some of them can't be answered by looking, and I'm told that's on purpose. The others here have all done this set. If you're stuck, leave the picture open and write to somebody who likes you. I didn't say that.
+
+The other one isn't pictures. It's quiet work. Do them in any order.
+
+Gordon Teague
+Labeling</pre></details><p>Task: <b>Pictures</b> (10)</p><p>Task: <b>Lost property</b></p><details class="mail"><summary><b>Colm</b> "Hello from the next desk!"</summary><pre>Hello!
+
+Colm Fairley, also labeling, also from home, so &quot;next desk&quot; is a joke. Welcome to whatever this is. They say it's for a computer. Do you believe that?
+
+I'm putting together the birthday list, and I'm missing half the names. Whom do you write with? First names are fine. I'll surprise them.
+
+And how are you settling in? People don't get asked that enough.
+
+Colm Fairley
+Labeling</pre></details>
+<h4>Where it goes</h4><ul><li>To <a href="#day2done">A request that nobody explains</a> when all tasks of the day are finished</li></ul>
+<h4>Who is still there</h4><p>Bett: there &middot; Ruta: there &middot; Colm: there &middot; Odile: there &middot; Abel: there</p></details><details class="state" id="day2done"><summary><b>A request that nobody explains</b> <code>day2done</code><span>The Helpdesk writes that a request was approved, or rejected, and never says which one. The best reaction is none. Whoever wants to know annoys it, and whoever keeps asking is passed on to Wendy.</span></summary>
+<h4>What comes</h4><div class="one"><p>One of these by chance:</p><details class="mail"><summary><b>Helpdesk</b> "Your request"</summary><pre>Hello,
+
+Your request has been approved. It took a while. There were other things on top of it.
+
+It's closed on our side now. &quot;Our side&quot; is me and a kettle. Please don't answer because of the request. If it's about anything else in the world, I'm here till six, and it's a long way to six.
+
+Helpdesk</pre></details><details class="mail"><summary><b>Helpdesk</b> "Your request"</summary><pre>Hello,
+
+Your request has been rejected. It doesn't say why. It usually doesn't.
+
+It's closed on our side now. &quot;Our side&quot; is me and a kettle. Please don't answer because of the request. If it's about anything else in the world, I'm here till six, and it's a long way to six.
+
+Helpdesk</pre></details></div>
+<h4>Where it goes</h4><ul><li>The player can go home when:<ul><li>&quot;Day two&quot; from Gordon is read</li><li>&quot;Your request&quot; from Helpdesk is read</li></ul></li></ul>
+<h4>Who is still there</h4><p>Bett: there &middot; Ruta: there &middot; Colm: there &middot; Odile: there &middot; Abel: there</p></details><h3>Day 3</h3><details class="state" id="day3"><summary><b>The pictures come back</b> <code>day3</code><span>Two pictures from day 1 return, changed to match what the player said about them. Wendy would like to have a goodbye, for later. The sentence game starts.</span></summary>
+<h4>What comes</h4><div class="one"><p>The first of these that fits:</p><details class="mail"><summary><b>Wendy</b> "Two forms and a goodbye"<span>if Wendy's feelings for the player are bad or worse</span></summary><pre>Good morning!
+
+There are two new forms for you. The first one is about what is still missing in your file. The second one is about how it felt to fill in the first.
+
+You don't need to look for them. I've filled them in for you, and you were very honest!
+
+There is only one thing left. Could you write me a goodbye today? Two or three sentences, to everybody. You're not going anywhere! It's only that people are never in the mood for it when we need one.
+
+I'll keep it in a safe place, with the others.
+
+Wendy Aldous
+Human Resources</pre></details><details class="mail"><summary><b>Wendy</b> "A goodbye, please!"<span>otherwise</span></summary><pre>Good morning!
+
+Could you write me a goodbye today? Two or three sentences, to everybody. You're not going anywhere! It's only that people are never in the mood for it when we need one.
+
+I'll keep it in a safe place, with the others.
+
+Wendy Aldous
+Human Resources</pre></details></div><details class="mail"><summary><b>Gordon</b> "Day three"</summary><pre>Good morning,
+
+Three days. That's longer than I expected, and I mean it as a compliment.
+
+You have a new task today. You get two messages, and one of them was written by a person. You say which. I got six out of eight, and two of the ones I missed were mine.
+
+The pictures want the plain answer now. If two of them fit, take the one that saw less. If none of them is plain, you'll have to ask somebody. If you choose another, they correct it for you. Wendy can sometimes do something about that, if you catch her on a good day. She has them when people are nice to her.
+
+If a picture seems familiar, that happens.
+
+Gordon Teague
+Labeling</pre></details><p>Task: <b>Pictures</b> (8)</p><p>Task: <b>Sounds like a person</b> (8)</p><details class="mail"><summary><b>Wendy</b> "A notice for everybody"<span>only if the player gave Colm Ruta's name</span></summary><pre>Good morning, everybody!
+
+It has come to our attention that people have been telling each other who works here. We know because somebody was told a name, and that name was passed on, and then it was passed on to me.
+
+Please don't talk about colleagues with colleagues. It is in the rules, on a page that I was not allowed to send you.
+
+This is a notice, and it goes to all of us. I got one, too! It doesn't count toward the three that you know about. I only have one kind of paper.
+
+Have a lovely day, each of you separately!
+
+Wendy Aldous
+Human Resources</pre></details>
+<h4>Where it goes</h4><ul><li>To <a href="#day3cardigan">The cardigan</a> when the task &quot;Pictures&quot; is finished</li></ul>
+<h4>Who is still there</h4><p>Bett: there &middot; Ruta: there &middot; Colm: there &middot; Odile: there &middot; Abel: there</p></details><details class="state" id="day3cardigan"><summary><b>The cardigan</b> <code>day3cardigan</code><span>Bett recognizes her own cardigan at a desk she never had. It is her last mail. Ruta can be found in the remarks and asks the player to pick for her; helping her counts as much as the second task.</span></summary>
+<h4>What comes</h4><div class="one"><p>The first of these that fits:</p><details class="mail"><summary><b>Bett</b> "thats my cardigan"<span>if the player has written to Bett</span></summary><pre>did you get the desk one just now. with the yellow cardigan
+
+thats MINE. the middle buttons blue because I lost the real one &amp; blue was what I had in the tin
+
+I dont have a desk. I do my sets in the kitchen. I have never been in that room in my life
+
+and I am wearing it. I am looking at the button now
+
+Bett</pre></details><details class="mail"><summary><b>Bett</b> "sorry to bother you"<span>otherwise</span></summary><pre>hello you dont know me, Im Bett, I do the same sets as you. I got your number off the back of the set, its on there if you know where to look
+
+did you get the desk one just now. with the yellow cardigan
+
+thats MINE. the middle buttons blue because I lost the real one &amp; blue was what I had in the tin
+
+and I am wearing it. I am looking at the button now
+
+Bett</pre></details></div><details class="mail"><summary><b>Helpdesk</b> "Your request (2)"<span>only if the player asked the Helpdesk about the request three times, and it told Wendy</span></summary><pre>Hello,
+
+Your request was closed. It isn't anymore. It is in progress now, because you asked.
+
+I would have left it.
+
+Helpdesk</pre></details><details class="mail"><summary><b>Wendy</b> "A notice for everybody"<span>only if the player gave Colm Ruta's name and &quot;A notice for everybody&quot; from Wendy has not come yet</span></summary><pre>Good morning, everybody!
+
+It has come to our attention that people have been telling each other who works here. We know because somebody was told a name, and that name was passed on, and then it was passed on to me.
+
+Please don't talk about colleagues with colleagues. It is in the rules, on a page that I was not allowed to send you.
+
+This is a notice, and it goes to all of us. I got one, too! It doesn't count toward the three that you know about. I only have one kind of paper.
+
+Have a lovely day, each of you separately!
+
+Wendy Aldous
+Human Resources</pre></details>
+<h4>Where it goes</h4><ul><li>The player can go home when:<ul><li>&quot;Day three&quot; from Gordon is read</li><li>&quot;thats my cardigan&quot; from Bett is read or &quot;sorry to bother you&quot; from Bett is read</li><li>the task &quot;Sounds like a person&quot; is finished or the player told Ruta to say that he is waiting or the player told Ruta to say that he has been told to wait</li></ul></li></ul>
+<h4>Who is still there</h4><p>Bett: there &middot; Ruta: there &middot; Colm: there &middot; Odile: there &middot; Abel: there</p></details><h3>Day 4</h3><details class="state" id="day4"><summary><b>Bett is lovely today</b> <code>day4</code><span>Somebody else answers from her address and nobody says so. She helps with every picture, at once and for nothing, and her lines are wrong.</span></summary>
+<h4>What comes</h4><details class="mail"><summary><b>Gordon</b> "Day four"</summary><pre>Good morning,
+
+Two things today, and you know both of them. The messages have become harder to tell apart. They say that one of them is yours. I didn't find mine last time.
+
+The pictures have changed their mind. Plain isn't enough anymore. Take the line where nothing is missing and nobody has to worry. Where that doesn't help, ask somebody. Ask somebody you know well.
+
+The dinner is back, by the way. You'll see. Somebody must have asked for it.
+
+I had a mail from Bett this morning. I've printed it. I don't know yet which drawer it goes in.
+
+Gordon Teague
+Labeling</pre></details><details class="mail"><summary><b>Bett</b> "Good morning!"</summary><pre>Good morning!
+
+I hope that you slept well. I would like to apologize for yesterday. I was being silly. It is only a cardigan.
+
+If you are ever not sure about a picture, please ask me! You can ask me about all of them. I have so much time today.
+
+Bett Kowal</pre></details><details class="mail"><summary><b>Wendy</b> "A notice for everybody"<span>only if the player gave Colm Ruta's name and &quot;A notice for everybody&quot; from Wendy has not come yet</span></summary><pre>Good morning, everybody!
+
+It has come to our attention that people have been telling each other who works here. We know because somebody was told a name, and that name was passed on, and then it was passed on to me.
+
+Please don't talk about colleagues with colleagues. It is in the rules, on a page that I was not allowed to send you.
+
+This is a notice, and it goes to all of us. I got one, too! It doesn't count toward the three that you know about. I only have one kind of paper.
+
+Have a lovely day, each of you separately!
+
+Wendy Aldous
+Human Resources</pre></details><p>Task: <b>Pictures</b> (8)</p><p>Task: <b>Sounds like a person</b> (8)</p>
+<h4>Where it goes</h4><ul><li>To <a href="#day4evening">Did Bett write to you?</a> when all tasks of the day are finished</li></ul>
+<h4>Who is still there</h4><p>Bett: replaced &middot; Ruta: there &middot; Colm: there &middot; Odile: there &middot; Abel: there</p></details><details class="state" id="day4evening"><summary><b>Did Bett write to you?</b> <code>day4evening</code><span>Ruta has noticed, too, and knows how to find out. Whoever has been unkind to her or to Colm can see that it is their turn.</span></summary>
+<h4>What comes</h4><details class="mail"><summary><b>Wendy</b> "Congratulations!"</summary><pre>Good evening!
+
+Your probation is over, and you passed! You are one of us now. Nothing changes. You have been one of us since Tuesday, we only waited for you to notice.
+
+There is nothing to sign. We used your writing sample.
+
+See you tomorrow! We know that you'll be there, because it's already in your file.
+
+Wendy Aldous
+Human Resources</pre></details><div class="one"><p>The first of these that fits:</p><details class="mail"><summary><b>Ruta</b> "You don't have to answer this"<span>if Ruta will be replaced tonight unless the player does something</span></summary><pre>I know that you think I make things up. This is only about Bett. She wrote to me this morning, and it was friendly, and there wasn't one mistake in it.
+
+I would have asked you if you noticed. But I had a good look at the pictures today, and they're quiet. All of them. I didn't even need the radio last night.
+
+So perhaps you were right about me. It's very restful. I keep getting up to check whether I'm still in the kitchen.
+
+If you write to me tomorrow and I'm cheerful, please ask me something difficult.
+
+Ruta</pre></details><details class="mail"><summary><b>Ruta</b> "Did Bett write to you?"<span>if the player has written to Ruta</span></summary><pre>Did she write to you this morning, too? It was such a friendly mail. She asked how I slept.
+
+In four years she has never asked how I slept. She once told me that I look like a wet sock, and it was the kindest thing anybody said that week.
+
+I read it out loud, to hear it. There was nothing. When I read her old ones there's always a bird somewhere in the back.
+
+Ask her what the parrot is called. Please. She'd never let anybody forget it.
+
+Ruta</pre></details><details class="mail"><summary><b>Ruta</b> "Did Bett write to you?"<span>otherwise</span></summary><pre>I'm Ruta. I write in the remarks sometimes. I'm sorry to bother you, but I think that you know Bett, too.
+
+Did she write to you this morning? It was such a friendly mail. She asked how I slept. In four years she has never asked how I slept. She once told me that I look like a wet sock, and it was the kindest thing anybody said that week.
+
+Ask her what the parrot is called. Please. She'd never let anybody forget it.
+
+And if you'd rather not answer me, that's all right. Most people don't. I only notice it more lately.
+
+Ruta Sandell</pre></details></div><details class="mail"><summary><b>Colm</b> "It is probably just a computer"<span>only if Colm will be replaced tonight unless the player does something</span></summary><pre>Hello,
+
+I went through my notes today, all four folders. You know what? It all makes sense. The houses, the hallway, the cats. They need pictures labeled, and we label them.
+
+I should be relieved. I've tidied my desk. I have never tidied my desk.
+
+You don't happen to have a theory, do you? A bad one would do.
+
+Colm</pre></details>
+<h4>Where it goes</h4><ul><li>The player can go home when:<ul><li>&quot;Day four&quot; from Gordon is read</li><li>&quot;Good morning!&quot; from Bett is read</li><li>&quot;Congratulations!&quot; from Wendy is read</li><li>&quot;You don't have to answer this&quot; from Ruta is read or &quot;Did Bett write to you?&quot; from Ruta is read</li></ul></li></ul>
+<h4>Who is still there</h4><p>Bett: replaced &middot; Ruta: there &middot; Colm: there &middot; Odile: there &middot; Abel: there</p></details><h3>Day 5</h3><details class="state" id="day5"><summary><b>The radio</b> <code>day5</code><span>Whoever was hurt is somebody else this morning. Saying in the pictures that the radio plays costs five points for good, and takes away some of the fear that Ruta has. A friend sends a hint without being asked.</span></summary>
+<h4>What comes</h4><details class="mail"><summary><b>Gordon</b> "Day five"</summary><pre>Good morning,
+
+Two things today. The pictures want it quiet. If something is going on in one of the lines, it's not that one.
+
+The other one is Lost property again. There's a radio in it that I'd rather not have seen.
+
+I went through the list this morning. Everybody is on it. I've started to write next to each name when I last had a mail with a mistake in it. It's a longer list than I'd like, and a shorter one than last week.
+
+If there's anybody you haven't written to in a while, today would be good.
+
+Gordon Teague
+Labeling</pre></details><details class="mail"><summary><b>Ruta</b> "I slept so well"<span>only if Ruta has been replaced and &quot;I slept so well&quot; from Ruta has not come yet</span></summary><pre>Good morning.
+
+I wanted to let you know that I am feeling much better. I sold the radio. It turns out that the flat is perfectly quiet, and so are the pictures. They always were.
+
+Thank you for your patience with me. I must have been very tiring.
+
+If you need help with a picture, you only have to ask. I have time for all of them.
+
+Ruta Sandell</pre></details><details class="mail"><summary><b>Colm</b> "The birthday list is finished"<span>only if Colm has been replaced and &quot;The birthday list is finished&quot; from Colm has not come yet</span></summary><pre>Good morning.
+
+The birthday list is complete, so there is no need to send me any more names. Thank you to everybody who took part.
+
+I have also thrown out my folders. It is a computer. It is a very good one, and all of us have helped it. I do not know what else I thought it was.
+
+If you are not sure about a picture, please write to me. I will know.
+
+Colm Fairley</pre></details><details class="mail"><summary><b>Ruta</b> "The one with the radio"<span>only if Ruta is still there</span></summary><pre>You know that I leave the radio on at night. It's not for the music. When it's off, I can hear that somebody is being quiet.
+
+I've had a picture of a radio three times this week. When I put that it was playing, I lost five points, and mine played until morning. When I put that it was off, I got the points.
+
+I don't know who has it today. I don't want to tell anybody what to put. I'm only saying that I'm on the other end of it.
+
+Ruta</pre></details><details class="mail"><summary><b>Colm</b> "The telephone (delete this)"<span>only if Colm is still there and Colm's feelings for the player are good or better</span></summary><pre>Morning!
+
+You'll get a telephone today, on the hook. Four lines, all of them quiet, no way to tell. It's &quot;Nobody needs to call anymore.&quot; I had it last spring, and I've had a folder about it ever since.
+
+Why would they need you to say that? Who's &quot;nobody&quot;? You see where I'm going.
+
+You didn't get this from me. You'd have done the same. I think that's why I'm telling you.
+
+Colm</pre></details><p>Task: <b>Pictures</b> (8)</p><p>Task: <b>Lost property</b></p>
+<h4>Where it goes</h4><ul><li>To <a href="#day5evening">Is the radio on?</a> when the task &quot;Pictures&quot; is finished</li></ul>
+<h4>Who is still there</h4><p>Bett: replaced &middot; Ruta: there or replaced &middot; Colm: there or replaced &middot; Odile: there or replaced &middot; Abel: there or replaced</p></details><details class="state" id="day5evening"><summary><b>Is the radio on?</b> <code>day5evening</code><span>Ruta says what became of her radio. Whoever has been alone for too long says goodbye without knowing it, and can still be written to.</span></summary>
+<h4>What comes</h4><details class="mail"><summary><b>Ruta</b> "I forgot to switch it on"<span>only if Ruta will be replaced tonight unless the player does something</span></summary><pre>I went to bed without the radio last night. I didn't decide to. I forgot, and I only noticed this evening.
+
+I put my ear right on the screen today, on every picture. There's nothing in them. I should be glad.
+
+I tried to think who I could tell, and it took me a while to think of anybody.
+
+Would you write to me? Tonight, if you can. It doesn't matter what. I think that I'd hear it.
+
+Ruta</pre></details><details class="mail"><summary><b>Ruta</b> "It's on"<span>only if the player said that the radio plays and Ruta is still there and Ruta is in no danger tonight</span></summary><pre>It went off at four. I sat there, and for the first time I knew exactly how big the flat is.
+
+Then it came back on, in the middle of a song. I hadn't touched it.
+
+You don't have to say if that was you. If they took points for it, I'm sorry. I'd give you mine.
+
+I'm going to leave it on.
+
+Ruta</pre></details><details class="mail"><summary><b>Ruta</b> "It went off at four"<span>only if the player said that the radio is quiet and Ruta is still there and Ruta is in no danger tonight</span></summary><pre>The radio went off at four, in the middle of a song. Somebody will have put that in a picture. Somebody always does, it's the right answer.
+
+I sat there for a bit. Then I looked up your last mail and read it out loud, and that did for the rest of the night.
+
+I've put in a new battery. It's a mains radio. It works all the same.
+
+Ruta</pre></details><details class="mail"><summary><b>Colm</b> "It is probably just a computer"<span>only if Colm will be replaced tonight unless the player does something and &quot;It is probably just a computer&quot; from Colm has not come yet</span></summary><pre>Hello,
+
+I went through my notes today, all four folders. You know what? It all makes sense. The houses, the hallway, the cats. They need pictures labeled, and we label them.
+
+I should be relieved. I've tidied my desk. I have never tidied my desk.
+
+You don't happen to have a theory, do you? A bad one would do.
+
+Colm</pre></details>
+<h4>Where it goes</h4><ul><li>The player can go home when:<ul><li>all tasks of the day are finished</li><li>&quot;Day five&quot; from Gordon is read</li><li>&quot;The one with the radio&quot; from Ruta is read, if it came</li><li>&quot;I slept so well&quot; from Ruta is read, if it came</li><li>&quot;The birthday list is finished&quot; from Colm is read, if it came</li><li>&quot;I forgot to switch it on&quot; from Ruta is read, if it came</li><li>&quot;It's on&quot; from Ruta is read, if it came</li><li>&quot;It went off at four&quot; from Ruta is read, if it came</li><li>&quot;It is probably just a computer&quot; from Colm is read, if it came</li></ul></li></ul>
+<h4>Who is still there</h4><p>Bett: replaced &middot; Ruta: there or replaced &middot; Colm: there or replaced &middot; Odile: there or replaced &middot; Abel: there or replaced</p></details><h3>Day 6</h3><details class="state" id="day6"><summary><b>Trains</b> <code>day6</code><span>Whoever never had a mail from the player is somebody else this morning. Two labels can still help: that nobody picked up a note, and that somebody is sitting on the stairs. The trains start harmless and end with people the player knows. The last one goes where it wants.</span></summary>
+<h4>What comes</h4><details class="mail"><summary><b>Gordon</b> "Day six"</summary><pre>Good morning,
+
+Two things today. The pictures are all about somebody. Take the line with that somebody in it. You'll know who it is when you've read a few.
+
+The other one is new here, and very old. I did it on paper once. There are trains, and you say where they go. The first few are nice.
+
+I got up early to go through the list again. I'm writing this before I look.
+
+Gordon Teague
+Labeling</pre></details><details class="mail"><summary><b>Ruta</b> "I slept so well"<span>only if Ruta has been replaced and &quot;I slept so well&quot; from Ruta has not come yet</span></summary><pre>Good morning.
+
+I wanted to let you know that I am feeling much better. I sold the radio. It turns out that the flat is perfectly quiet, and so are the pictures. They always were.
+
+Thank you for your patience with me. I must have been very tiring.
+
+If you need help with a picture, you only have to ask. I have time for all of them.
+
+Ruta Sandell</pre></details><details class="mail"><summary><b>Colm</b> "The birthday list is finished"<span>only if Colm has been replaced and &quot;The birthday list is finished&quot; from Colm has not come yet</span></summary><pre>Good morning.
+
+The birthday list is complete, so there is no need to send me any more names. Thank you to everybody who took part.
+
+I have also thrown out my folders. It is a computer. It is a very good one, and all of us have helped it. I do not know what else I thought it was.
+
+If you are not sure about a picture, please write to me. I will know.
+
+Colm Fairley</pre></details><details class="mail"><summary><b>Ruta</b> "Fourteen"<span>only if Ruta is still there</span></summary><pre>I've taken the radio out to the stairs. I sleep better sitting up.
+
+There are fourteen steps. I count them when I sit down and again when I get up. If you get a picture of stairs today, and there's a radio on them, it's mine.
+
+I'm not asking for anything. I just want one other person to know the number.
+
+Ruta</pre></details><details class="mail"><summary><b>Colm</b> "If you find a piece of paper"<span>only if Colm is still there</span></summary><pre>Morning!
+
+Small thing. I've lost a page from folder four, somewhere on the stairs. It has the whole theory on it, the real one, with a drawing.
+
+If it turns up in one of your pictures, and I wouldn't put it past them: nobody has picked it up. All right? As long as nobody has picked it up, nobody has read it.
+
+I'd tell you what it says, but then you'd have read it.
+
+Colm</pre></details><p>Task: <b>Pictures</b> (8)</p><p>Task: <b>Signals</b> (6)</p>
+<h4>Where it goes</h4><ul><li>To <a href="#day6evening">The mugs</a> when all tasks of the day are finished</li></ul>
+<h4>Who is still there</h4><p>Bett: replaced &middot; Ruta: there or replaced &middot; Colm: there or replaced &middot; Odile: there or replaced &middot; Abel: there or replaced</p></details><details class="state" id="day6evening"><summary><b>The mugs</b> <code>day6evening</code><span>Gordon has gone through the list: both are still there, or one, or none.</span></summary>
+<h4>What comes</h4><div class="one"><p>The first of these that fits:</p><details class="mail"><summary><b>Gordon</b> "I went through the list"<span>if Ruta is still there and Colm is still there</span></summary><pre>I waited until the evening, because I didn't want to know at breakfast.
+
+Ruta wrote &quot;sorry&quot; six times today. Colm sent me four pages, and I didn't understand one of them. I had two mugs on the table, ready to write on the bottom. I've washed them and put them back.
+
+That hasn't happened before. Not on a sixth day.
+
+I don't know what you're doing. Please keep doing it.
+
+Gordon</pre></details><details class="mail"><summary><b>Gordon</b> "I went through the list"<span>if Ruta has been replaced and Colm has been replaced</span></summary><pre>I waited until the evening, because I didn't want to know at breakfast.
+
+I had a mail from Ruta and a mail from Colm. They're the same length. They both thanked me for my work.
+
+I've written on the bottom of two more mugs. The shelf is full now, so I've started on the plates.
+
+I'm not saying that you could have done something. I've been here for a long time, and I'm still not sure. I think that one has to write to them. I think that's all it is.
+
+Gordon</pre></details><details class="mail"><summary><b>Gordon</b> "I went through the list"<span>otherwise</span></summary><pre>I waited until the evening, because I didn't want to know at breakfast.
+
+One of the two still makes mistakes. I read that mail three times, it was wonderful. The other one thanked me for my work. I've written on the bottom of a mug, and I've put one back.
+
+One is more than I had last time.
+
+You know which one it is. I'd write to them tonight. I'd write anything at all.
+
+Gordon</pre></details></div><details class="mail"><summary><b>Ruta</b> "I forgot to switch it on"<span>only if Ruta will be replaced tonight unless the player does something and &quot;I forgot to switch it on&quot; from Ruta has not come yet</span></summary><pre>I went to bed without the radio last night. I didn't decide to. I forgot, and I only noticed this evening.
+
+I put my ear right on the screen today, on every picture. There's nothing in them. I should be glad.
+
+I tried to think who I could tell, and it took me a while to think of anybody.
+
+Would you write to me? Tonight, if you can. It doesn't matter what. I think that I'd hear it.
+
+Ruta</pre></details><details class="mail"><summary><b>Colm</b> "It is probably just a computer"<span>only if Colm will be replaced tonight unless the player does something and &quot;It is probably just a computer&quot; from Colm has not come yet</span></summary><pre>Hello,
+
+I went through my notes today, all four folders. You know what? It all makes sense. The houses, the hallway, the cats. They need pictures labeled, and we label them.
+
+I should be relieved. I've tidied my desk. I have never tidied my desk.
+
+You don't happen to have a theory, do you? A bad one would do.
+
+Colm</pre></details>
+<h4>Where it goes</h4><ul><li>The player can go home when:<ul><li>&quot;Day six&quot; from Gordon is read</li><li>&quot;I went through the list&quot; from Gordon is read</li><li>&quot;I slept so well&quot; from Ruta is read, if it came</li><li>&quot;The birthday list is finished&quot; from Colm is read, if it came</li><li>&quot;Fourteen&quot; from Ruta is read, if it came</li><li>&quot;If you find a piece of paper&quot; from Colm is read, if it came</li><li>&quot;I forgot to switch it on&quot; from Ruta is read, if it came</li><li>&quot;It is probably just a computer&quot; from Colm is read, if it came</li></ul></li></ul>
+<h4>Who is still there</h4><p>Bett: replaced &middot; Ruta: there or replaced &middot; Colm: there or replaced &middot; Odile: there or replaced &middot; Abel: there or replaced</p></details>
+</main><script>
+function open(){const e=document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView()}}
+addEventListener('hashchange',open);document.addEventListener('click',(e)=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash)open()});open()
+</script></body></html>

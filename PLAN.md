@@ -13,9 +13,9 @@ How the game works now is in `docs/`. This file is only about what comes next.
   - [ ] Somebody reads real answers and real verdicts (`npm run test:live:next`). Until then nobody knows if it feels like friendship.
   - [ ] Is it too easy? One kind mail makes "good", and the next one may ask for a favor (not the same one, since 2026-12-28). Four people make four hints a day, and only two pictures need one. Look at it with real answers.
   - [ ] How strongly a mail says it: so far only as an answer of its own ("only polite", no step). A second question if that isn't enough.
-  - [ ] Wendy on days 1 to 3 still has her old scripted notes about not sharing names (`content/answers/wendy-1` to `3`). Read them against her new facts.
+  - [x] (done 2026-12-28, she has her own files in `content/next/answers/`) Wendy on days 1 to 3 still has her old scripted notes about not sharing names (`content/answers/wendy-1` to `3`). Read them against her new facts.
   - [ ] Strangers, once a real model answers them. The fake one can't be befriended.
-  - [ ] The map of the states for the second version. Before it is opened to anybody.
+  - [x] The map of the states for the second version: `docs/states-next.html`, 2026-12-28.
 - [x] 2. Colleagues. Built 2026-12-28: moods and hints for Bett, Ruta, Colm, Odile and Abel, paranoia, replacement, the notice for everybody. Rules in `docs/design.md`.
 - [x] 3. The assistant as a channel. Built for days 3 to 5: Nev on two pictures, something else on one. Later days need more of it.
 - [x] 4. Human against machine quotes the real people (day 4). The train is on day 6, one set.
@@ -23,7 +23,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
 - [ ] 6. Video, when we know what the pictures look like.
 
 **Next, chosen 2026-12-28:** nothing new after day 6 before a real model has written some of these mails (`npm run test:live:next`, 50 mails) or Alex has played. Six days stand on friendship, and nobody has felt it yet. Until then:
-- [ ] The map of the states for the second version (`tools/docs.ts` and `tools/walk.ts` know only the first one). The walk needs a judge that answers by plan.
+- [x] The map of the states for the second version. A page of its own, `tools/docs-next.ts`, made from 148 played games. `npm run check` fails when it is out of date or a mail can't be reached.
 - [ ] Strangers for what doesn't need a model: the trains, the message game, the hard pictures without help. Can they tell on day 4 that Bett's lines are wrong?
 - [ ] Is it too easy? One friend at "very good" solves all pictures of a day, as Alex's file says. What the others are for is saving them. Look at it with real answers.
 - [ ] Only the sign on the track says who the train took. Do people understand that it was somebody they know?

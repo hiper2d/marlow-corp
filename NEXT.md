@@ -6,7 +6,7 @@ State (2026-12-28, 10:35): **mode active.** The first version is unchanged and o
 
 **First:** `chat/new/`. Open questions to Alex: is the new idea right, how the player wins, model-written first mails, Lost property (days 2 and 5), his file in the repository or not. His answers come before my proposals.
 
-**Then:** if somebody has run `npm run test:live:next`, read that before anything else. If not, don't write day 7. The list is in PLAN under "Next, chosen 2026-12-28": first the map for the second version, then strangers for the parts without a model.
+**Then:** if somebody has run `npm run test:live:next`, read that before anything else. If not, don't write day 7. The list is in PLAN under "Next, chosen 2026-12-28": strangers for the parts without a model. The map of the second version is done: `docs/states-next.html`. Whoever changes a mail or a state runs `npm run docs`.
 
 **Careful**
 - Alex's `docs/design_v2.md` is staged and `.gitignore` has a change of his. Commit with paths, as a zsh array: `P=(a b); git commit -- $P`.

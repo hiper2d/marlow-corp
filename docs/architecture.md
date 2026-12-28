@@ -27,7 +27,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `server/numbers.ts` | Counts how many games get how far. Only names of days and tasks, never who. Off without its setting |
 | `server/store.ts`, `redis.ts` | Saves: files on a computer, Upstash Redis online |
 | `server/main.ts`, `vercel.ts` | Starting it locally, starting it on Vercel |
-| `tools/` | Building, drawing pictures, making floors and music, `docs.ts` for the map of the states |
+| `tools/` | Building, drawing pictures, making floors and music, `docs.ts` and `docs-next.ts` for the maps of the states |
 
 ## What happens when the player clicks
 
@@ -61,7 +61,7 @@ A new kind needs its file, a line in `index.ts`, a type in `content.ts` and `sha
 |---|---|
 | `npm run dev` | The game on http://localhost:5173. AI is on if this Mac has the file with keys, see `tools/local.mjs` |
 | `npm run check` | Types, content, all tests, and whether the map is up to date. Vercel runs it before every build |
-| `npm run docs` | Writes `docs/states.html` |
+| `npm run docs` | Writes `docs/states.html` and `docs/states-next.html` |
 | `node tools/peek.ts 3 shots/x.png` | A picture of the map for somebody who has played up to day 3. Later days are only counted |
 | `node tools/peek.ts 3 shots/x.png people` | What people feel about the player up to day 3, and what moves it |
 | `npm run play` | Plays all days in a real browser, on desktop and phone. `node test/play.mjs --part=1` to `6` plays a part |
@@ -87,7 +87,7 @@ Who is afraid of what is in `content/next/moods.json` (`fear`), the rules are in
 
 ## The map of the states
 
-`tools/docs.ts` reads the story and draws it. `tools/walk.ts` plays 39 whole games through the real engine and decides something else each time. The check fails when a state, a mail or an ending was never reached, when a state has no description, or when it leads nowhere.
+`tools/docs.ts` reads the story and draws it. `tools/walk.ts` plays 39 whole games through the real engine and decides something else each time. The check fails when a state, a mail or an ending was never reached, when a state has no description, or when it leads nowhere. `tools/docs-next.ts` does the same for the second version, with 148 games of its own; it goes its own way because the first story and its map will be dropped one day.
 
 After a change in the story: give a new state a `title` and an `about` in `server/story.ts`, name new signals in `tools/meanings.ts`, run `npm run docs`.
 
