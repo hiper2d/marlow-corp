@@ -391,6 +391,14 @@ test('whoever was taken over lies, except where the truth costs a colleague', ()
   assert.equal(about.length, 3)
 })
 
+test('every state is described and can be reached, and no mail lies around unused', async () => {
+  const starts = Object.values(next.days), reached = new Set(starts); for (const id of reached) for (const n of next.states[id].next ?? []) reached.add(n.to)
+  assert.deepEqual(Object.keys(next.states).filter((id) => !reached.has(id)), [])
+  for (const [id, s] of Object.entries(next.states)) assert.ok(s.title && s.about, id)
+  const all = JSON.stringify(next.states) + JSON.stringify([next.notices, next.favor])
+  for (const f of await readdir(new URL('../content/next/mails/', import.meta.url))) if (f.endsWith('.txt')) assert.ok(all.includes(`"${f.replace('.txt', '')}"`), f)
+})
+
 test('whoever can be taken over by the last day has somebody who takes over', () => {
   const last = Math.max(...Object.keys(next.days).map(Number)), knows = Object.keys(next.knows!)
   for (const [who, { fear }] of Object.entries(next.moods!)) { const voice = next.as?.[`${who}-new`] ?? `${who}-new`; if (fear && (last >= 5 || fear.always)) assert.ok(texts[voice] && knows.includes(voice) && Object.values(next.voices).some((v) => v[`${who}-new`]), who) }

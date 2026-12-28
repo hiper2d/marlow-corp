@@ -16,11 +16,18 @@ How the game works now is in `docs/`. This file is only about what comes next.
   - [ ] Wendy on days 1 to 3 still has her old scripted notes about not sharing names (`content/answers/wendy-1` to `3`). Read them against her new facts.
   - [ ] Strangers, once a real model answers them. The fake one can't be befriended.
   - [ ] The map of the states for the second version. Before it is opened to anybody.
-- [ ] 2. Colleagues. Built 2026-12-28 for Bett, Ruta and Colm: moods and hints, Ruta and Colm are there on day 2, a name for Colm becomes a notice for everybody. Left: paranoia and replacement by it, people behind the sane remarks, the secret coworker.
-- [ ] 3. The assistant as a channel: first the Helpdesk guy, later the machine.
-- [ ] 4. Human against machine with better messages, then the train.
-- [ ] 5. Days 4 to 9 with the new people, then the ending.
+- [x] 2. Colleagues. Built 2026-12-28: moods and hints for Bett, Ruta, Colm, Odile and Abel, paranoia, replacement, the notice for everybody. Rules in `docs/design.md`.
+- [x] 3. The assistant as a channel. Built for days 3 to 5: Nev on two pictures, something else on one. Later days need more of it.
+- [x] 4. Human against machine quotes the real people (day 4). The train is on day 6, one set.
+- [ ] 5. Days 4 to 9 with the new people, then the ending. **Days 4, 5 and 6 are built.** Day 7 waits until somebody has read real answers, see "Next" below.
 - [ ] 6. Video, when we know what the pictures look like.
+
+**Next, chosen 2026-12-28:** nothing new after day 6 before a real model has written some of these mails (`npm run test:live:next`, 50 mails) or Alex has played. Six days stand on friendship, and nobody has felt it yet. Until then:
+- [ ] The map of the states for the second version (`tools/docs.ts` and `tools/walk.ts` know only the first one). The walk needs a judge that answers by plan.
+- [ ] Strangers for what doesn't need a model: the trains, the message game, the hard pictures without help. Can they tell on day 4 that Bett's lines are wrong?
+- [ ] Is it too easy? One friend at "very good" solves all pictures of a day, as Alex's file says. What the others are for is saving them. Look at it with real answers.
+- [ ] Only the sign on the track says who the train took. Do people understand that it was somebody they know?
+- [ ] "Taught" is 3 per mail to somebody replaced (`rules.taught`). Work out 260 again when all days exist.
 
 **The old game stays online until the new one is better.** The new one is behind a setting that is off, and Alex has to be told how to open it (promised). Old saves go on in the old game or start over politely.
 
@@ -29,15 +36,15 @@ How the game works now is in `docs/`. This file is only about what comes next.
 **Rules I proposed**
 
 - Hints are about the picture that is open, the server knows which one. Good: one a day. Very good: no limit. From day 2 on at least two pictures a day that one can hardly solve alone. The game gives the model the right line, the model never guesses it.
-- Paranoia 0 to 5, at 5 replaced. Each morning +2 at bad or very bad, +1 neutral, 0 good, -1 very good. Start 0, nobody but Bett before day 5. So neutral is gone on day 6, bad on day 5. A visible warning the day before. Bett starts at 2 and always gets +1: day 4. Two days without a mail: good falls to neutral. Ruta and Colm have to turn up by day 2 (today: day 3 and day 5).
+- Paranoia 0 to 5, at 5 replaced. Each morning +2 at bad or very bad, +1 neutral, 0 good, -1 very good. Start 0, nobody but Bett before day 5. So neutral is gone on day 6, bad on day 5. Built with one change: any mail that doesn't hurt stops it for that night. A visible warning the day before. Bett starts at 2 and always gets +1: day 4. Two days without a mail: good falls to neutral. Ruta and Colm have to turn up by day 2 (today: day 3 and day 5).
 - Colm's leak: a mail from Wendy to everybody with a notice that doesn't count. The counter on the screen must not move.
 - The Helpdesk guy: Nev Stobbs. Beer in the server room, the last episode he won't watch, a text adventure for many players that had two: him and Pike. Pike's place in it is the way to the AI.
-- The secret coworker writes the three wrong lines. No name yet.
+- The secret coworker writes the three wrong lines: Abel Fenn. The one behind the sane remark: Odile Marsh.
 - Finish the sentence, Who is speaking and Lights out go. Video: stop the clip when the sentence is true. Train: a signal panel, no bodies.
 
 **What his file collides with, to solve while building**
 
-- **Every mail adds 1 to `closeness`,** and 260 ends the game (`rules` in `server/story.ts`). In a game about writing that is a punishment. Proposed: only mails to somebody replaced count. Then 260 has to be worked out again.
+- **Every mail adds 1 to `closeness`,** and 260 ends the game (`rules` in `server/story.ts`). In a game about writing that is a punishment. Built: only mails to somebody replaced count.
 - 20 mails a day and 5 dollars a day for everybody were made for less talk. Measure before changing. The 5 dollars are his.
 - "Room for one" on days 6 and 7 and the radio decide by label who stays. Now friendship decides. Idea: a label about a person moves their paranoia by one, so labels still have power. Told him 2026-12-28.
 - With hints and Wendy's repairs, being fired may stop being a danger. The pictures have to get harder for it.
@@ -68,7 +75,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
 
 | Feature | What it is for | Kind | Priority | State |
 |---|---|---|---|---|
-| **The rework** (`docs/design_v2.md`) | People one can befriend, who really help, and who can be saved | story | high (Alex) | **in work** since 2026-12-28, step 0 and 1 |
+| **The rework** (`docs/design_v2.md`) | People one can befriend, who really help, and who can be saved | story | high (Alex) | **in work** since 2026-12-28, days 1 to 6 can be played, switched off |
 | Docs and the map of the states | See what the game does, and notice when something can't be reached | technical | high (Alex) | **done** 2026-12-26, asked for it again 2026-12-26, got a picture of days 1 to 3 (`tools/peek.ts`). No feedback yet |
 | People with a mood: Wendy and the Helpdesk | Alex, 2026-12-27: a model judges what the player wrote, and people like the player more or less. Days 1 to 3 | story | high | **done** 2026-12-27 except for reading real answers. Three rounds of strangers. No feedback on the built version yet |
 | Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | paused for the rework. More than half done. Step 1 needs somebody to read real answers |

@@ -75,15 +75,7 @@
 - The other porter: he isn't a threat, he's company, and he walks over the letters while you try to read them. That came by itself.
 - Writing teaches MARLOW, and the player can't know. A player with 16 mails a day would have been "promoted" after day 6 without any sign. **It needs a sign before it needs a number.** Counted again with nine days: 260 now, because ten mails a day would have ended the game one evening before the last day.
 
-- **Sixth stranger, day 6,** phone, 16 mails. Knew that the note was Colm's, guessed that a label would hold him, read "room for one" and kept it for Ruta. "I knew what I was risking, but not that it was certain." That is the right amount of knowing.
-  Remembered first what Colm answered when they told him that they could have hidden his note: "Please don't be sorry! You labeled it correctly." Read the rule off the first correction, and after that the other pictures were automatic. **When the rule is
-  known, only the two that matter are interesting.** Level 4 fixes that, or a set gets shorter. Lost property at level 1 on day 6: "dull, only Neil's lunch felt like a choice" (they gave him the sandwich, for five points. I love them for it).
-  Wanted a place to type "open", and to spend the next label on Gordon. Both are on day 7 now.
-
-- **Seventh stranger, day 7,** phone. Had seen my commit titles, so what it said about knowing the choice and the white page counts half. Kept Gordon without knowing that this spent the only place, lost Ruta: "a real shock, followed by guilt".
-  Now Ruta's or Colm's mail comes after the first picture and says that there is room for one. Remembered first: "everybody's called ruta". Refused the "we" line from picture 3 on and paid for it, 90 to 57.
-  Pressed the big button on the white page and never saw the machine. The button is a small link now, **untested**. Sentences guessed "the window" eight times: my bug, fixed. Lights out after losing Ruta: "homework".
-  Next time: strangers get no project folder with a readable git log.
+- Strangers 6 and 7: **when the rule is known, only the pictures that matter are interesting.** "I knew what I was risking, but not that it was certain" is the right amount of knowing. Strangers get no project folder with a readable git log.
 
 ## Days 8 and 9 (2026-12-26)
 - **After days of holding others, it turns around and looks at the player.** Nobody has to be kept, "they're busy with you". That is the relief that isn't one.
@@ -98,9 +90,7 @@
 - Ruta's grandmother wrote back: "You're not him, but sit down." That is the ending with the letter, in seven words.
 - The new Bett: decided. She is getting warmer, for real, because somebody asks her things. It isn't a trick. If the old one comes back there are two and one kitchen.
 - The Helpdesk is afraid of an answer: "If we were asking, then somebody was. We have never had to be somebody."
-- **Ninth stranger** (day 9, phone, prepared save, clocked out). Has the whole plan for tomorrow: choose nothing, ignore any Gordon who asks, "open", "key", the word. Remembered first: "Your floor", with the porter coming one row at a time. Would play on, "very much".
-  **Doesn't have the word, and can't tell if they missed it or will still get it.** Asked three people. Their save started on this day, so earlier hints may be missing, but the last day must not fail on that: the hints need a second chance on day 10.
-  Wrote to the box, and the machine still said "1, not written yet" about their own letter. Tapped the parrot because everybody points at the bird: nothing there. Didn't get why Gordon answered "what does he say when the toaster is on?" with "when?", or whose "some" Bett meant.
+- Ninth stranger, day 9: has the whole plan for tomorrow, but not the word, and can't tell if they missed it. The hints need a second chance on day 10.
 
 **The passphrase is ARSEBASKET.** Bett made it up for the toaster. Hints, never the word: two halves, what one sits on and what one carries bread home in, rude, not in the dictionary, the parrot says it when the toast is late. The machine should take arse, ass, bum, butt,
 bottom, backside or rear, with "basket", with or without a space or a dash. Nobody in the game ever writes it down, and no model may ever get to know it (so it can't be in a prompt).
@@ -152,6 +142,14 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - The hard pictures: four lines that all fit, and one is right for no reason one can see. Alone that is unfair. With a friend it is a reason to write. "A woman waving back" means that somebody waved first.
 - Ruta knows which line is right because of what she hears. The hint is the scare.
 - The Helpdesk hated mail, now he is lonely. The same dry sentences work for both, one only has to give him a kettle.
+
+- **The kindest rule came out of a failed test.** Ruta writes "Would you write to me? It doesn't matter what", the player does, and she was lost all the same, because the numbers said so. If somebody in the game asks for something, the rules have to keep their word.
+- The new Bett isn't scary because she is cold. She is scary because she helps with everything, at once, and wants nothing. The real one made people look first.
+- She lies, except where the truth costs a colleague. The checker found the hole, and the hole was the better idea.
+- Nev has never used an exclamation mark. That is the whole clue on day 5.
+- Odile is there so that being nice isn't one button. What wins Bett and Ruta over puts her off.
+- Abel is safe as long as nobody finds him. Finding him is a present and a danger, and Colm can't keep a secret. That should come back.
+- "There is always a train, so there is always an answer." The cow is the important round: without it the last one would only be a trick.
 
 ## Open
 - Can a player tell "it's getting weird" from "it's broken"? In a game more than in a text. The portal should

@@ -1,13 +1,15 @@
 # NEXT (spoilers)
 
-State (2026-12-28, 04:20): **mode active.** The first version is unchanged and online, days 1 to 9. **The second version** can be played on days 1 to 3, switched off for everybody (`MARLOW_NEXT`). What it does: `docs/design.md`, last chapter. How it is built: `docs/architecture.md`, "Two versions".
+State (2026-12-28, 10:35): **mode active.** The first version is unchanged and online, days 1 to 9. **The second version** can be played on days 1 to 6, switched off for everybody (`MARLOW_NEXT`). What it does: `docs/design.md`, last chapter. How it is built: `docs/architecture.md`, "Two versions".
 
-**Last work session:** the draft of the new idea (`content/drafts/idea2.md`), and step 1 of the rework: Wendy, Nev, Bett, Ruta and Colm like whoever treats them right and do favors for it. A name for Colm becomes a notice for everybody. All tests pass, and day 1 was played in the browser on both sizes with a fake writer. **No real model has written or judged a word of it yet.**
+**Last work session:** paranoia and replacement, day 4 (the new Bett helps, and her lines are wrong), day 5 (the radio, Nev's voice borrowed), day 6 (trains, Gordon counts the mugs), Odile and Abel. All tests pass, both versions were played in the browser on both sizes with a fake writer. **No real model has written or judged a word of the second version yet.**
 
-**First:** `chat/new/`. Open questions to Alex: is the new idea right, how the player wins, model-written first mails, Lost property, his file in the repository or not. His answers come before my proposals.
+**First:** `chat/new/`. Open questions to Alex: is the new idea right, how the player wins, model-written first mails, Lost property (days 2 and 5), his file in the repository or not. His answers come before my proposals.
 
-**Then:** if somebody has run `npm run test:live:next`, read that before building more. If not, go on with step 2 in PLAN: paranoia 0 to 5 as a number worked out from the moods like them, never saved. It can't be felt before day 4 (Bett) and day 6, so it needs day 4 of the second version, too. Then the people behind the sane remarks and the secret one. Moods, talk and hints for somebody new are only data: `content/next/moods.json`.
+**Then:** if somebody has run `npm run test:live:next`, read that before anything else. If not, don't write day 7. The list is in PLAN under "Next, chosen 2026-12-28": first the map for the second version, then strangers for the parts without a model.
 
 **Careful**
-- Alex's `docs/design_v2.md` is staged and `.gitignore` has a change of his. Commit with paths, spelled out one by one: zsh doesn't split a variable.
-- `node test/next.mjs`, the tests and `tsc` can run at the same time, together about ten seconds. In the browser change `location.hash` and don't use `goto` for a page of the portal: it waits ten seconds for a load that never comes.
+- Alex's `docs/design_v2.md` is staged and `.gitignore` has a change of his. Commit with paths, as a zsh array: `P=(a b); git commit -- $P`.
+- A new CSS class can hit the whole portal (`.panel` did). No test sees that, only a screenshot does. Put new rules under the task's own class.
+- `node test/next.mjs`, `node test/play.mjs` and `npm run check` can run at the same time. More than 300 requests a minute from one visitor are refused, so scripts go past the browser (`fast` in `next.mjs`).
+- A mail or rule that names a picture depends on its line: Colm's tip and the whispers are tested, the texts in `knows/abel.txt` are not.
