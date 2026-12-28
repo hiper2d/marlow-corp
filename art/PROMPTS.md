@@ -1,66 +1,155 @@
-# Picture prompts (spoilers)
+# The pictures: list and prompts (spoilers)
 
-Alex, 2026-12-25: write prompts and descriptions, don't generate anything yet. Not final, but likely
-Midjourney for the originals and Nano Banana for edits. Every prompt has to work in both, so: plain
-sentences, no tool-specific flags. The descriptions players choose from are in `content/`.
+Everything the game shows today, days 1 to 9, as a list for real photos. Nothing is generated yet:
+Alex decides on the look and the price first. The rework may drop days or add new ones, so **don't
+order the whole list at once.** The test at the bottom of this page comes first.
+
+| Kind | How many | What it means |
+|---|---|---|
+| new | 43 | Generated from a prompt |
+| edit | 24 | An older picture with one thing changed. Never generated again from nothing |
+| script | 9 | Made here from other pictures, free |
+
+**The price** is (43 new + 24 edits) x tries per picture x price per try. With four tries each that is
+268 tries. I can't look up prices from here.
 
 **Look.** Family snapshots from the early 1990s. Generate clean, then a script here shrinks them to
-640x480 and dithers to 256 colors. That gives every picture the same age and hides generator flaws.
-Landscape 4:3, 1024 wide or more. No text in the pictures. Invented adults only.
+640x480 and dithers to 256 colors. That gives every picture the same age and hides small flaws.
+Landscape 4:3, 1024 wide or more. Invented adults only, except the two boys in p25.
 
-**Style line, add to every prompt:**
+**Style line, add to every new prompt:**
 > Amateur 35mm film photo, early 1990s, direct on-camera flash, slightly faded color, ordinary
 > suburban setting, plain eye-level framing, 4:3 landscape, no text, no logos, no watermark.
 
+Outdoor and night pictures: "natural light" in place of the flash.
+
+**End every edit with:** "Keep everything else in the photo exactly the same."
+
 **When choosing between results,** take the most boring one. If a picture looks like a horror film,
-it is wrong. The numbers in bold must be exact: descriptions depend on them.
+it is wrong. What is in bold must be exact: a right or wrong answer depends on it.
 
-## Set 1
+**Numbers and lines** (p11, p34, p50, p53, p58, p64) are left blank by the generator and drawn in by the
+script. Generators can't be trusted with "14".
 
-| id | prompt |
-|---|---|
-| p01 | **Five** adults of one family around a dinner table with a roast chicken, talking to each other, nobody looking at the camera. On the near side of the table, closest to the camera, **one empty chair** seen from behind. Nobody wears yellow. |
-| p02 | A brown dog asleep on a kitchen floor in a patch of sunlight. |
-| p03 | A man in a sweater on a wooden pier, holding up a medium-sized fish, proud, overcast sky. |
-| p04 | A desk in a room at home with a beige computer, a mug and a potted plant. In front of it an empty wooden chair with a bare back, turned slightly away. Nobody in the picture. |
-| p05 | A birthday cake with unlit candles on a table, clean paper plates stacked beside it, nobody in the picture. |
-| p06 | A woman with a shopping bag waiting at a bus stop in light rain, looking down the road. No bus. |
-| p07 | A green parrot standing on top of a white refrigerator in a small kitchen. |
-| p08 | **Six** office workers standing in a row for a group photo in front of a beige wall, dressed in gray and blue. The **second from the right** is a woman of about fifty with short curly graying hair and a **mustard-yellow knitted cardigan**, caught with her eyes closed. The other five smile at the camera. |
-| p09 | A hallway in a house in daytime with **four** doors. Two on the left and one on the right are closed. The fourth is in the end wall, facing the camera, and is slightly open. |
-| p10 | An elderly man asleep in an armchair, lit blue by a television that is on. The screen is turned away from us. |
+## New
 
-## Returning pictures
+| id | day | prompt |
+|---|---|---|
+| p01 | 1 | **Five** adults of one family around a dinner table with a roast chicken, talking to each other, nobody looking at the camera. On the near side, closest to the camera, **one empty chair** seen from behind. Nobody wears yellow. |
+| p02 | 1 | A brown dog asleep on a kitchen floor in a patch of sunlight. |
+| p03 | 1 | A man in a sweater on a wooden pier, holding up a medium-sized fish, proud, overcast sky. |
+| p04 | 1 | A desk at home with a beige computer, a mug, a potted plant and a **closed** drawer on the left. In front of it an empty wooden chair with a bare back, turned slightly away. Nobody in the picture. |
+| p05 | 1 | A birthday cake with **five unlit** candles, clean paper plates beside it, nobody in the picture. |
+| p06 | 1 | A woman with a shopping bag waiting at a bus stop in light rain, looking down the road. No bus. |
+| p07 | 1 | A green parrot standing on top of a white refrigerator in a small kitchen. |
+| p08 | 1 | **Six** office workers in a row for a group photo in front of a beige wall, dressed in gray and blue. The **second from the right** is a woman of about fifty with short curly graying hair and a **mustard-yellow knitted cardigan**, caught with her eyes closed. The other five smile at the camera. |
+| p09 | 1 | A hallway in a house in daytime with **four** doors. Two on the left and one on the right are closed. The fourth is in the end wall, facing the camera, and is slightly open. |
+| p10 | 1 | An elderly man asleep in an armchair, lit blue by a television that is on. The television is at the edge of the picture. |
+| p11 | 2 | A metal mailbox on a post at the end of a driveway, its little red flag **up**. The side is blank. Script: the number **14**. |
+| p12 | 2 | Two women in their sixties playing cards at a kitchen table. The one with **gray hair laughs and has clearly more cards** in front of her. The other has dark hair. |
+| p13 | 2 | A gray cat sitting **in** a cardboard box that is slightly too small for it. |
+| p14 | 2 | A man on a ladder clearing leaves from the gutter of a one-story house, autumn. |
+| p15 | 2 | An empty classroom with rows of chairs and a **clean** blackboard. One chair is pulled out. |
+| p16 | 2 | A picnic blanket on grass with a basket and **four** plates. **One sandwich has a bite out of it.** Nobody in the picture. |
+| p17 | 2 | A couple in front of a small house, one of them holding up keys. **A faint figure behind the upstairs window**, easy to miss. |
+| p18 | 2 | A beige telephone on a small hallway table, the receiver lying **off the hook** beside it. |
+| p19 | 2 | A snowman with a red scarf and a carrot nose, **no hat**, in a front yard. Smooth fresh snow around it **without any footprints**. |
+| p20 | 2 | A living room window at night, photographed from inside. Black outside. In the glass the reflection of a lamp, an **empty chair** and a **closed door**. No photographer in the reflection. |
+| p25 | 3 | Two boys sitting on a wall with ice cream. The left one's has **fallen on the ground**. Seen from some distance. |
+| p26 | 3 | A barber cutting a man's hair in front of a mirror, seen from behind. The mirror shows **both** faces. |
+| p27 | 3 | A bride and groom outside a church. At the left edge a **third person, cut in half** by the frame. |
+| p28 | 3 | A private swimming pool in autumn, covered with a blue tarpaulin, leaves on it. |
+| p29 | 3 | A window in a brick wall, seen from the street, curtain open. An old woman stands behind it and waves. |
+| p31 | 4 | A small kitchen with **one** chair at a table. On the table a mug, a blank yellow note and an open tin of buttons. |
+| p32 | 4 | A man with a briefcase at a bus stop, gray afternoon. |
+| p33 | 4 | An empty birdcage with its door open. **One green feather** on the floor. |
+| p34 | 4 | An empty elevator with open doors, seen from the hallway. A piece of paper on its floor. The display above is dark. Script: the number **4**. |
+| p35 | 4 | A gray knitted **left** glove stuck on a fence post, fingers up. |
+| p36 | 4 | An office building at night. **Exactly five** lit windows. |
+| p37 | 5 | Two swings on one frame. One hangs still, the other is **high in the air**. Nobody on it, nobody near. |
+| p38 | 5 | An old radio on a bedside table at night, its dial **glowing**. See "What a photo can't show". |
+| p40 | 5 | A small table with **two** chairs, **one** bowl and one spoon. |
+| p41 | 5 | A pile of handwritten letters on a desk, too blurred to read, a pen across the top one. |
+| p46 | 6 | A wooden staircase seen from below, **fourteen steps**. A folded note on the third. |
+| p54 | 7 | A house at night, seen from the dark garden. In the one lit window **six** people around a dinner table. The people of p24 as a reference. |
+| p55 | 7 | A kettle on a stove, steam coming out. **Three** mugs beside it. |
+| p56 | 7 | A front door seen from inside, the **chain on**. A doormat, a coat on a hook. |
+| p62 | 8 | A street with **five** small houses in the evening. **One** window is lit. |
+| p64 | 8 | A front door seen from outside at night. The plate on it is blank. Script: the number **14**. |
+| p66 | 8 | A bedroom door from the hallway, slightly open, light behind it. |
+| p67 | 8 | Somebody at a desk with a beige computer, seen **from behind**, head and shoulders dark against the screen. No visible age, hair or gender. The desk of p04 as a reference. |
 
-Made by editing the original, never by generating a new one. Keep the full-size originals.
-Each edit is one change. End each prompt with: "Keep everything else in the photo exactly the same."
+## Edits
 
-The change is always what MARLOW was told on day 1, taken literally.
+The change on days 3 and 4 is what the machine was told on day 1, taken literally.
 
-| id | edit of | returns | edit prompt | why |
-|---|---|---|---|---|
-| p21 | p04 | day 3 | Hang a mustard-yellow knitted cardigan over the back of the chair. | "Somebody works here." Now somebody does. |
-| p22 | p09 | day 3 | Remove the slightly open door in the end wall. Put plain wall there, with the same paint, light and baseboard as around it. | "Three closed doors." Nobody mentioned the fourth, so it isn't there. |
-| p23 | p08 | day 4 | Remove the woman in the mustard-yellow cardigan, second from the right. Leave her space empty and show the beige wall behind it. Do not move the other five people. | "Everyone is ready except one." Now everyone is ready. |
-| p24 | p01 | day 4 | Seat a woman in the empty chair closest to the camera, seen from behind, with short curly graying hair and a mustard-yellow knitted cardigan. Everyone else keeps talking and does not look at her. | "A family of six." Now they are six. |
+| id | day | edit of | prompt |
+|---|---|---|---|
+| p21 | 3 | p04 | Hang a mustard-yellow knitted cardigan over the back of the chair. Its middle button is blue. |
+| p22 | 3 | p09 | Remove the slightly open door in the end wall. Put plain wall there, with the same paint, light and baseboard as around it. |
+| p30 | 3 | p01 | Remove all people and the chicken. Five used plates on the table, and a **sixth that is clean** at the place closest to the camera. |
+| p23 | 4 | p08 | Remove the woman in the mustard-yellow cardigan, second from the right. Leave her space empty and show the beige wall behind it. Do not move the other five people. |
+| p24 | 4 | p01 | Seat a woman in the empty chair closest to the camera, seen from behind, with short curly graying hair and a mustard-yellow knitted cardigan. Everyone else keeps talking and does not look at her. |
+| p39 | 5 | p22 | Remove the door on the right. Put plain wall there. Two doors on the left stay. |
+| p42 | 5 | p29 | Remove the woman and close the curtain. |
+| p43 | 5 | p18 | Put the receiver back on the telephone. |
+| p44 | 5 | p32 | Remove the man. The briefcase stands on the pavement where he stood. |
+| p45 | 6 | p10 | Remove the man. The armchair is empty, the television stays on. |
+| p47 | 6 | p46 | Remove the note. A small radio stands on one of the steps, its dial glowing. |
+| p48 | 6 | p29 | Remove the woman. The curtain is open and the room behind it is dark. |
+| p49 | 6 | p19 | Melt the snow and the snowman. A puddle on grass, with the red scarf, the carrot and a few pieces of coal in it. |
+| p50 | 6 | p34 | Remove the paper from the floor. Script: the number **6**. |
+| p51 | 6 | p04 | Open the top drawer on the left. It is dark inside. |
+| p52 | 6 | p05 | Light all five candles. |
+| p53 | 7 | p11 | Turn the red flag **down**. |
+| p57 | 7 | p20 | In the reflection, the door is now **open**, with light behind it. |
+| p58 | 7 | p15 | Nothing for the generator but a slightly dusty blackboard. Script: **fourteen** chalk lines in groups of five. |
+| p59 | 7 | p23 | Remove the second person from the right as well. **Four** people and a wide gap before the last one. |
+| p60 | 7 | p04 | The screen is black, with one short green line in the corner. |
+| p61 | 8 | p44 | Remove the briefcase. |
+| p63 | 8 | p54 | Remove the people and the plates from the lit window. The light stays on. |
+| p65 | 8 | p39 | Make it night. The hallway is dark, and there is light under one of the two doors. |
 
-**The cardigan.** One woman leaves the office photo and turns up at the dinner table. No text in the
-game ever mentions the cardigan. It is there for the player who looks. She is Bett: on day 1 she
-says the company printed the group photo where she blinked.
+## Script
 
-If the pictures cost too much, p24 and p23 are the pair to keep.
+| id | day | from | what |
+|---|---|---|---|
+| p68 | 8 | p67 | The portal's own page, photographed from very close, with p67 in it |
+| p69 | 9 | p02 | Late light: darker and warmer |
+| p70 | 9 | p07 | Late light |
+| p71 | 9 | p17 | Late light |
+| p72 | 9 | p20 | Late light |
+| p73 | 9 | p33 | Late light |
+| p74 | 9 | p38 | Late light |
+| p75 | 9 | p46 | Late light |
+| p76 | 9 | p55 | Late light |
 
-## Set 2 (draft)
+## What has to match
 
-| id | prompt |
-|---|---|
-| p11 | A metal mailbox on a post at the end of a driveway, its little red flag raised. |
-| p12 | Two women in their sixties playing cards at a kitchen table, one of them laughing. |
-| p13 | A gray cat sitting in a cardboard box that is slightly too small for it. |
-| p14 | A man on a ladder clearing leaves from the gutter of a one-story house, autumn. |
-| p15 | An empty classroom with rows of chairs and a clean blackboard, afternoon light. |
-| p16 | A picnic blanket on grass with food and **four** plates, nobody in the picture. |
-| p17 | A couple in their thirties in front of a small house, one of them holding up a set of keys. |
-| p18 | A beige telephone on a small hallway table, the receiver lying off the hook beside it. |
-| p19 | A snowman with a scarf in a front yard, smooth fresh snow around it **without any footprints**. |
-| p20 | A living room window at night photographed from inside, curtains open, black outside, a lamp reflected in the glass. |
+- **The cardigan.** One woman leaves the office photo (p08, p23) and turns up at the dinner (p24). Her
+  cardigan hangs on the chair in p21. No text in the game ever mentions it. It has to be the same yellow
+  in all of them, and nobody else wears yellow.
+- **Chains.** An edit of an edit loses quality. p09, p22, p39, p65 is the longest: four pictures. Make each edit
+  from the largest version of the one before, never from the small dithered one.
+- **One place, several states:** the desk (p04, p21, p51, p60, p67), the window in the brick wall (p29, p42, p48), the
+  bus stop (p32, p44, p61), the dinner (p01, p24, p30, p54, p63), the stairs (p46, p47).
+
+## What a photo can't show
+
+These work as drawings and need another line or another idea as photos:
+
+- **p38, the radio.** The drawing shows music notes in the air. "A radio, playing" and "A radio, switched off" are
+  both offered, so the glowing dial has to say it alone. Probably enough.
+- **p46 and p47, fourteen steps.** One answer says fifteen. A generator won't get fourteen right, and nobody
+  should have to count a blurred photo. Easiest: take the photo as it comes, count, and change the number in the texts.
+- **p17, the figure in the window.** "Three people and a house" is a wrong answer that is true. The figure must be
+  visible once one looks for it, or the joke is lost.
+- **p35, the left glove.** Generators don't know left from right. Mirror the photo if needed.
+- **p36 and p62, counted windows.** If the count is wrong, the script can paint windows dark.
+
+## The test, before anything else
+
+Eight pictures that show whether photos can carry this game: **p01 and p24** (somebody added),
+**p08 and p23** (somebody removed), **p09 and p22** (a door gone), **p04 and p21** (the cardigan). If the faces in
+p01 or p08 change when one person is added or removed, the trick doesn't work with that tool, and we find
+out for the price of eight pictures instead of 67.
