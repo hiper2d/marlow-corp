@@ -41,7 +41,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
   - [x] "You are standing in it" (elevator) felt unfair, the doors decide it now.
   - [x] On a phone the bubble hid the fourth answer when a correction was showing, too: the picture is lower then (also online).
   - [x] Odile signs her remark, and the page said "No name given". It says "No address given" now (also online).
-  - [ ] At 100% a right label changes nothing on the screen. Both noticed.
+  - [x] At 100% a right label changes nothing on the screen. Since 2026-12-28 the squares above a set say it, from day 3 on: blue stands, yellow was changed, black could not be changed (also online).
   - [ ] Lost property is dull in the middle, both say so. Waits for Alex's answer whether it stays.
   - Not changed: the window and the cake on day 6 can't be solved alone (that is what friends are for), and nobody explains the spare lamps.
 - [ ] Is it too easy? One friend at "very good" solves all pictures of a day, as Alex's file says. What the others are for is saving them. Look at it with real answers.
@@ -139,24 +139,11 @@ Alex asked for it on 2026-12-27, about days he has played, so the rule "no new s
 
 **For later, when Alex has played on:** on day 9 Wendy loses the third notice. That should depend on her mood. The Helpdesk knows where the AI server is and how to get to the console: if it likes the player, it just says so. If not, there is a form. The other ways to the console stay.
 
-**What the test plays said** (round 1, 2026-12-26)
-
-Three strangers. The fake judge was too simple, so moods went wrong for some of them. Only what they said about the rest counts.
-
-- Fixed: the assistant read a mail to it, and then said that it would have loved to read it and that nobody writes to it.
-- Declined: "being rude to Wendy felt free". This player was taken for an obedient one by the fake judge. The second round looks at it.
-- Declined: "I only saw the score drop, never which answer was wrong". On days 1 and 2 that is how it is meant, from day 3 on the portal shows it.
-- Fixed: two of Wendy's sentences said that the player hadn't written or hadn't obeyed. If the judge misreads a mail, that looks like a bug. They fit both ways now.
-- For later: reloading the login page loses the starting slip with its password. Tapping the assistant silences it without saying so. (Both fixed 2026-12-27.)
-- Declined: on day 3 the plain line is wanted, and a player got points for "One of them wasn't hungry". Day 3 was too hard for Alex, so some second-best lines count there on purpose. Finishing sentences gets predictable, because any nonsense wins.
-- Noticed and understood: the Helpdesk "quietly left one of my labels alone".
-- Liked: the chair, the door that is gone, Bett, the dry Helpdesk.
-- Round 2, one stubborn player: Wendy's forms on day 3 were noticed as displeasure. Fixed: a notice in the morning was filed under the day before. Fixed 2026-12-27: Bett "got your number off the remarks page" when the player left no remark. To look at: long rows of the same mail when somebody asks again and again.
-- Round 3, 2026-12-27, a stubborn and an obedient player (two more got a broken server, my mistake). Both want day 4 at once, and both know on its first morning that Bett isn't Bett. The obedient one lost a notice in Wendy's drawer ("likes me, but in an owning way") and had a label left alone. The stubborn one got the forms.
-  - Fixed: the label that is left alone didn't say that it costs nothing. "Your request (2)" never came if the third question was late on day 3. The stand-in writer answered refusals with a thank you.
-  - Not played by a stranger: asking the Helpdesk three times. The stubborn one asked once and let go, like the one in round 2. Tests and scripted games play it.
-  - For later: on day 3 the plain line is often the shortest, so nobody has to look at the picture. Whoever ends sentences with nonsense wins every time. Bett says "three!! you saw it" to a player who said something else about the house.
-- Dull: the third floor of Lights out, and the training. The first round has two floors since 2026-12-27. The training is for the improvement round.
+**Still open from the test plays of the first version** (three rounds, 2026-12-26 and 27; the rest is fixed or declined, see version control):
+- Long rows of the same mail when somebody asks again and again.
+- On day 3 the plain line is often the shortest, so nobody has to look at the picture. Bett says "three!! you saw it" to a player who said something else about the house.
+- The training is dull. For the improvement round.
+- Asking the Helpdesk three times was never played by a stranger, only by tests.
 
 ## Paused: replies only from the AI
 
@@ -202,7 +189,7 @@ Fixed 2026-12-26: the four things from day 9 (Gordon on the toaster, Bett's "som
 
 - ai-agents logs mails to the console, silenced in `server/models.ts`. Alex has the spec (channel, 2026-12-26). When a new version is out: update, use `content: false`, remove the workaround, keep the test.
 - `engine.ts` has about 535 lines. What a model gets is in `server/brief.ts` since 2026-12-28. Next could be the waiting mails (`ask`, `judged`, `fail`, `answered`).
-- A pressed button is disabled at once in the tasks. To look at with a real keyboard and a screen reader: is the focus lost? Only read in the code, not tried.
+- A pressed button is disabled at once in the tasks. Tried with a keyboard on 2026-12-28: nothing has the focus then, but Tab goes on inside the new task, so one can play. What a screen reader says is still untested (feature "Clues without pictures and sounds").
 - The map is generated in one long file (`tools/docs.ts`), fine for now.
 - Slow mail (`pace`) is built, tested and switched off. When only models answer, it can go.
 

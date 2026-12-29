@@ -4,13 +4,13 @@
   "level": 2,
   "day": 4,
   "intro": "Two messages again. One was written by a person. The other one was written by something that has been reading a lot of mail lately. Some of it may be yours.",
-  "outro": "One of the messages was yours. We hope that you recognized yourself. The others are asking what people want, and whether they always do.",
+  "outro": "One of the messages was yours. We hope that you recognized yourself. Some of the others would only like to know what that is like.",
   "tasks": [
     {
       "id": "x01",
       "options": {
         "a": "The sink is blocked again. It's rice. Could whoever cooks the rice please come and look at it?",
-        "b": "sinks blocked again. its rice. dont worry, i got it all out, every grain"
+        "b": "sinks blocked again!! its rice. can whoever it was tell me what the rice was for"
       },
       "right": "a"
     },
@@ -26,7 +26,7 @@
     {
       "id": "x02",
       "options": {
-        "a": "Shall I cover for you on Thursday? I have nothing else on. I can do Friday as well.",
+        "a": "Could you cover for me on Thursday? You only have to say what I would say. I have written it down.",
         "b": "can you cover for me thursday. I know I owe you one already. two then"
       },
       "right": "b"
@@ -89,15 +89,15 @@
       "id": "x05",
       "options": {
         "a": "I have read your report with pleasure. Page four is missing. Do you have page four?",
-        "b": "read your report, its good. page four was missing so i wrote it"
+        "b": "read your report, its good. what was it like to write page four? one line is enough"
       },
       "right": "a"
     },
     {
       "id": "x09",
       "options": {
-        "a": "heatings on!! third floor is a sauna. its nice, nobody wants to leave",
-        "b": "The heating has been turned on, and we thank everybody involved. Could somebody please turn it off?"
+        "a": "is the third floor warm? how warm? somebody should write down how warm it is",
+        "b": "The heating works again. It was the pump. Nobody has to thank me, and so far nobody has."
       },
       "right": "b"
     },
@@ -105,15 +105,15 @@
       "id": "x10",
       "options": {
         "a": "who took the good scissors. I know who. I'm giving you till lunch",
-        "b": "who took the good scissors. doesnt matter, i have others"
+        "b": "who took the good scissors. keep them!! i only want to know what its like to have them"
       },
       "right": "a"
     },
     {
       "id": "x11",
       "options": {
-        "a": "Your parcel has arrived. The dog got to it first. Please tell me that it wasn't medicine.",
-        "b": "got your parcel!! the dog sat on it til you came. he didnt need a walk or anything"
+        "a": "Your parcel has arrived. The dog got to it first. He's fine, don't worry. It was only the cheese.",
+        "b": "got your parcel!! i didnt open it. i would like you to tell me what is in it and how you feel about it"
       },
       "right": "a"
     }

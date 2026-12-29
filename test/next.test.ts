@@ -404,6 +404,12 @@ test('a hint that clearly means another line is not sent', () => {
   assert.ok(check(`Take "${ask.hint!.line}"`, ask)); assert.equal(check(`Take "${ask.hint!.others[0]}"`, ask), null)
 })
 
+test('no remark points to a page that this version does not have, and the old Colm is not in it', () => {
+  const said = Object.values(next.sets).filter((x) => 'day' in x && Number(x.day) <= 6).flatMap((x) => next.surveys[x.id]?.feedback ?? [])
+  assert.ok(said.length > 10)
+  for (const f of said) { assert.doesNotMatch(f.text, /goes white|with the trainings/); assert.doesNotMatch(f.text, /Names help/) }
+})
+
 test('the squares above a set say which labels stood, from the day on which they are corrected', () => {
   const g = fresh(), marks = () => g.e.view('1', g.p).work[0].marks
   toDay(g, 2); assert.equal(marks(), null); toDay(g, 5); assert.deepEqual(marks(), [])
