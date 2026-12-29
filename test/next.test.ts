@@ -470,8 +470,8 @@ test('the squares above a set say which labels stood, from the day on which they
 test('day 6: whoever a train took writes about it, and Gordon counts who is left', () => {
   const evening = (keep: string[]) => { const g = fresh(); while (g.p.run.day < 6) { if (g.p.run.day > 1) for (const x of keep) write(g, x, 'Hello', 'chat'); toDay(g, g.p.run.day + 1) } for (const x of keep) write(g, x, 'Hello', 'chat'); assert.ok(workDay(g.e, g.p, any(0))); return g.p.run.mail.flatMap((m) => 'text' in m && m.day === 6 && !m.text.startsWith('warning') ? [m.text] : []) }
   assert.deepEqual(evening([]), ['day6', 'rutarested', 'colmrested', 'bettseat', 'trainnev', 'trainwendy', 'mugsnone'])
-  assert.deepEqual(evening(['ruta']), ['day6', 'colmrested', 'fourteen', 'bettback', 'trainruta', 'mugsone'])
-  assert.deepEqual(evening(['ruta', 'colm']), ['day6', 'fourteen', 'colmnote', 'bettseat', 'trainruta', 'traincolm', 'mugsboth'])
+  assert.deepEqual(evening(['ruta']), ['day6', 'colmrested', 'fourteen', 'bettback', 'rutaseven', 'trainruta', 'mugsone'])
+  assert.deepEqual(evening(['ruta', 'colm']), ['day6', 'fourteen', 'colmnote', 'bettseat', 'rutachair', 'trainruta', 'traincolm', 'mugsboth'])
 })
 
 test('whoever was taken over lies, except where the truth costs a colleague', () => {

@@ -31,6 +31,52 @@ it is wrong. What is in bold must be exact: a right or wrong answer depends on i
 **Numbers and lines** (p11, p34, p50, p53, p58, p64) are left blank by the generator and drawn in by the
 script. Generators can't be trusted with "14".
 
+## Photos of the second version
+
+This is what the game really uses. Files `f..` are in `client/public/p/`, badges `k..` in `client/public/b/`. `f01` to `f04` (the dinner on days 1 to 4; `f02` isn't shown yet, it waits for day 2) and `k01` (Bett) come from the first set that was there already. Every dinner of day 6 is an edit of the same picture, with Bett's badge as the second image.
+
+**k03** (edit)
+> Edit this staff ID portrait photograph. The same woman, the same curly hair, the same mustard yellow cardigan, the same framing, light and grey backdrop. Her hair is neatly combed now and she smiles very happily into the camera, a wide, perfect, slightly too long smile showing her teeth, with wide open calm eyes. Photorealistic, the same photograph.
+
+**k04** (edit)
+> Edit this staff ID portrait photograph. The same woman, the same clothes, the same framing and grey backdrop. She is scared now: tired, with red rimmed eyes and messy hair, and she looks sideways over her shoulder, away from the camera, as if she had heard something behind her. Photorealistic, the same photograph.
+
+**k02** (midjourney)
+> amateur 35mm staff ID portrait photo from the early 1990s, plain grey backdrop, soft flash, head and shoulders, slightly faded color, film grain, a friendly man of 41, reddish curly hair, round glasses, checked shirt buttoned up to the top, bright curious eyes, leaning slightly forward --ar 4:5 --v 8.2 --raw
+
+**f09** (midjourney)
+> amateur 35mm film photo from the early 1990s, an empty office desk with a beige CRT computer that is switched off, a wooden office chair, a chunky mustard yellow cable knit cardigan hanging over the back of the chair, no people, fluorescent light, dull office at night, slightly faded color, film grain --ar 4:3 --v 8.2 --raw
+
+**f07** (edit)
+> Edit this photograph. The older woman in the yellow cardigan (the second image shows her face) no longer sits at the table. She stands at the door in the back wall with her hand on the handle and looks back over her shoulder, frightened. Her chair in front is empty. The other five no longer smile, they all look at her. On the right front side of the table, closest to the camera, there is one more wooden chair, empty, with a small old portable radio standing on its seat. Keep the same room, the same framing, candlelight, clothes, food and table, and the same five other people. Photorealistic, the same photograph.
+
+**f08** (edit)
+> Edit this photograph. The older woman in the yellow cardigan is gone. Her chair in front is empty and pushed back from the table, and the door in the back wall stands open into a dark hallway. Exactly five people are left at the table. They no longer smile, they all look at the open door. On the right front side of the table, closest to the camera, there is one more wooden chair, empty, with a small old portable radio standing on its seat. Keep the same room, the same framing, candlelight, clothes, food and table, and the same five other people. Photorealistic, the same photograph.
+
+**f06** (edit)
+> Edit this photograph. The older woman in the yellow cardigan stays on her chair and looks at the camera, frightened. On the right front side of the table, closest to the camera, there is one more wooden chair, empty, with a small old portable radio standing on its seat. Keep the same room, the same framing, candlelight, clothes, food and table, and the same five other people. Photorealistic, the same photograph.
+
+**f05** (edit)
+> Edit this photograph. The older woman in the yellow cardigan stays on her chair and now smiles at the camera with exactly the same calm, content smile as the other five. On the right front side of the table, closest to the camera, there is one more wooden chair, empty, with a small old portable radio standing on its seat. Keep the same room, the same framing, candlelight, clothes, food and table, and the same five other people. Photorealistic, the same photograph.
+
+**k05** (midjourney)
+> amateur 35mm staff ID portrait photo from the early 1990s, plain grey backdrop, soft flash, head and shoulders, slightly faded color, film grain, a kind tired man of 59, thin grey hair, beige cardigan over shirt and tie, heavy eyelids, polite half smile --ar 4:5 --v 8.2 --raw
+
+**k08** (midjourney)
+> amateur 35mm staff ID portrait photo from the early 1990s, plain grey backdrop, soft flash, head and shoulders, slightly faded color, film grain, a heavy unshaven man of 38 with long brown hair in a ponytail, black t-shirt under an open flannel shirt, bored deadpan look --ar 4:5 --v 8.2 --raw
+
+**(only for f10)** (midjourney)
+> amateur 35mm film photo from the early 1990s, a deserted small office at night, rows of empty desks with beige computers, a closed door with a large frosted glass pane in the back wall, nobody there, fluorescent light, slightly faded color, film grain --ar 4:3 --v 8.2 --raw
+
+**f10** (edit)
+> Edit this photograph of an empty office at night. Behind the large frosted glass pane in the back wall, next to the door, there now stands the woman from the second image, in her yellow cardigan. Her face and both flat hands are pressed against the glass from the other side, her mouth is open, she is scared and calls for help. She is slightly blurred by the glass, but one can recognize her gray curls and the yellow cardigan clearly. Nobody else is in the office. Keep everything else exactly the same: the room, the framing, the desks, computers and light. Photorealistic, the same photograph.
+
+**k06** (midjourney)
+> amateur 35mm staff ID portrait photo from the early 1990s, plain grey backdrop, soft flash, head and shoulders, slightly faded color, film grain, a tired thin woman of 34, pale, dark hair tied back loosely, shadows under her eyes, grey turtleneck, a small apologetic smile --ar 4:5 --v 8.2 --raw
+
+**k07** (midjourney)
+> amateur 35mm staff ID portrait photo from the early 1990s, plain grey backdrop, soft flash, head and shoulders, slightly faded color, film grain, a cheerful woman of 46, permed blonde hair, peach blouse with a bow, large earrings, very wide smile, lonely eyes --ar 4:5 --v 8.2 --raw
+
 ## New
 
 | id | day | prompt |

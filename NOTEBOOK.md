@@ -111,7 +111,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Wendy's goodbyes should come back. "I'll keep it in a safe place, with the others." Whose voice reads them out?
 
 ## On paper (2026-12-27)
-- A decision model can only choose, it can't write down what somebody waits for. So the game keeps the two mails, and whoever writes next reads them.
 - Somebody who waits for the player gets replaced, and the copy writes: "You don't have to write back." The friendliest mail of the day. Offer it to Alex.
 - Nobody in this game can meet. "Dinner together" is two people in two kitchens who write about it afterwards. That is lonelier and better than a date.
 - Photos lose the drawn jokes: notes in the air above the radio, fourteen exact steps. What a drawing says with a line, a photo has to be caught doing.
@@ -127,24 +126,23 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - The new Bett isn't scary because she is cold. She is scary because she helps with everything, at once, and wants nothing. The real one made people look first.
 - She lies, except where the truth costs a colleague. The checker found the hole, and the hole was the better idea.
 - Nev has never used an exclamation mark. That is the whole clue on day 5.
-- Odile is there so that being nice isn't one button. What wins Bett and Ruta over puts her off.
 - Abel is safe as long as nobody finds him. Finding him is a present and a danger, and Colm can't keep a secret. That should come back.
 - "There is always a train, so there is always an answer." The cow is the important round: without it the last one would only be a trick.
+
+## The dinner in photos (2026-12-29)
+- A photo of five people and a chair does in one second what three mails couldn't. I wrote less and it got clearer.
+- The wrong Bett: "likes you very much". The real one, back from three days at that table: "doesn't know you well". I didn't plan it, two rules met. It is the truest thing in the game. Don't fix it.
+- "Five people. Bett has left." is a correct description of a photo, and it is a victory. That is what this game's victories should look like: a line on a grey button.
+- The office photo is loud, a woman screaming behind glass, and the task under it stays quiet. The quiet does it.
+- Whoever comes back should complain about something small first. The cup.
 
 ## Open
 - Can a player tell "it's getting weird" from "it's broken"? In a game more than in a text. The portal should
   confirm the wrong thing in its own calm voice ("Rooms occupied: 3. Rooms occupied: 4.").
 - Too much of a pattern: every task 1, 2, 3, 4. One of them should stay normal to the end, and that should bother you.
-- Are the pictures all from staff homes? The parrot and the group photo are Bett's. If yes, who does
-  the fish belong to? Gordon, I think. Would be found out in the second week, not said.
-- Does MARLOW remember a day the player undid? One line from it, once, would be enough. Tempting.
-- Quality score is visible, the other number isn't. How does a player ever suspect it exists?
 - Being fired must feel earned, never like a parser misread a mail. Warnings come first, always.
 
 ## Tech notes
-- The sandbox blocks file watchers and tsx's socket, so the server is plain `node server/main.ts`
-  (Node 22.18+ runs TypeScript as is: no enums, imports need the .ts ending). Restart after server edits.
-- `test/play.mjs` plays desktop and phone at once, on localhost and 127.0.0.1 so saves don't mix.
 - A mail is a text file in `content/mails/` (From, Subject, empty line, body). The browser gets a number, not the file name.
 - `SAVE_VERSION` in `server/store.ts`: raise it when the save's shape changes, and add the step to `parseSave`. Mornings
   are saved runs too, so change them as well. Players online keep their saves.

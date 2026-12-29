@@ -9,6 +9,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | Where | What |
 |---|---|
 | `client/src/` | The portal. It draws what the server sends and keeps no game state. `App.tsx` holds the pages, one file per task |
+| `client/src/Desktop.tsx`, `Outside.tsx`, `Login.tsx` | Everything before the game: the computer that starts, the desktop with its windows, the login. `Badge.tsx` is the photo next to a mail |
 | `shared/types.ts` | What client and server say to each other: `View` and `Action` |
 | `shared/floor.ts` | The rules of Lights out |
 | `shared/apply.ts`, `client/src/Apply.tsx` | The aptitude test for guests. It runs in the browser alone, the server knows nothing about it |
@@ -83,10 +84,13 @@ A save with `edition: 2` belongs to the second version and always goes on in it.
 
 Who is afraid of what is in `content/next/moods.json` (`fear`), the rules are in `server/moods.ts` (`fearAt`, `slipping`). What somebody replaced does when asked for help is in `content/next/impostor.json`. What the assistant says for others is in `content/next/whispers.json`. A picture can name the wrong line they give (`lie`).
 
+Photos: `photo` in a picture task is a file in `client/public/p/`, `content/next/badges.json` names the files in `client/public/b/`. `tools/photo.py` makes the small versions. In a picture task, `names` says which line names whom, `looks` gives another photo and other lines by how often somebody was named. The condition is `{ named, from }`, the effect that brings somebody back is `{ free }`. It moves them from `run.taken` to `run.back`.
+
 | Command | What it does |
 |---|---|
 | `npm run dev:next` | As `dev`, with the second version switched on: http://localhost:5173/?next |
 | `npm run play:next` | Its first day and days 4 to 6 in a real browser, with the fake writer |
+| `npm run play:dinner` | Days 1 to 6 in a real browser: one player says Bett's name four times and gets her back, the other one twice and doesn't |
 | `node test/strangers.ts 4 2` | For test plays of the second version: starts it with the fake writer and prints two logins on the morning of day 4. One player per host name (`127.0.0.1`, `localhost`), because the browser shares the login |
 | `npm run test:live:next` | Real models and the real judge, 71 mails, the last 12 about days 3 to 5. Needs keys and costs money. `-- --dry` costs nothing |
 

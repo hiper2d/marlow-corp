@@ -35,3 +35,5 @@
 # 6
 - You sleep on the stairs now, sitting up, with the radio. There are fourteen steps.
 - ?ruta_routed Tonight the floor shook, as if a train were going by. There is no railway near you. The lamp in the stairwell went out.
+- In today's dinner there is a second empty chair with your radio on it, the one with the crack next to the dial. You know whom the chair is for.
+- ?got_rutaseven The player called that picture a family of seven, which is the right answer and counts you in. You aren't angry. You are afraid of tonight.

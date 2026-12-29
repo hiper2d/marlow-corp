@@ -6,6 +6,8 @@ Written 2026-12-29. It replaces days 1 to 9 of the second version and `next-days
 
 **The one rule the player has to learn:** say their name. In every picture with a coworker in it, one line names them, and it costs points.
 
+**Built so far (2026-12-29):** the dinner, all the way. Two differences: the desk with the cardigan is on day 3 and not on day 2, and Bett writes on the evening of day 6, because no day 7 exists yet. Odile, Abel and the old days 2 to 6 around it are still there. "Seven" has no consequence for Ruta yet, and the offices of day 5 are one photo and four lines.
+
 ## One line a day
 
 | Day | What happens | To whom | Where one sees it |
