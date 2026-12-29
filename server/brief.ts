@@ -9,6 +9,8 @@ import type { Ask, Progress, Run, SavedSent, Story, Waiting } from './types.ts'
 const ADDRESS = /[a-z0-9.]+@marlow\.corp/g
 /** How many old answers a model sees. */
 const EXAMPLES = 10
+/** How much of the mail before the judge gets to see. */
+const CONTEXT = 600
 
 type Needs = {
   /** The day somebody else took over the address. */
@@ -35,6 +37,15 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
     }).join('\n')
   }
 
+  /** For the judge: what the player is answering. "And this one?" or "A wasp sat on it." means nothing alone. Only a mail that they had read, from today or yesterday. */
+  function context(run: Run, person: string, sent: SavedSent): string {
+    const since = replacedOn(run, person) ?? 0, n = Number(sent.id.slice(1))
+    const last = run.mail.findLast((m) => !('bounce' in m) && m.read && (m.day ?? 0) >= Math.max(since, sent.day - 1) && (m.day ?? 0) <= sent.day && ('text' in m ? story.mails[m.text].from === person : m.from === person && Number(m.re.slice(1)) < n))
+    if (!last || 'bounce' in last) return ''
+    const body = 'text' in last ? fill(run, story.mails[last.text].body) : last.body
+    return `\n\nBefore that, the writer had got the mail below. It is only there so that you understand what they are answering. Judge the writer's own mail, never this one:\n\n${body.length > CONTEXT ? `...${body.slice(-CONTEXT)}` : body}`
+  }
+
   /** What the model gets. */
   return function brief(p: Progress, w: Waiting): Ask {
     const { run } = p, { from: person, re } = w.mail, sent = run.sent.find((s) => s.id === re)!, isNew = isReplaced(run, person), voice = isNew ? `${person}-new` : person
@@ -55,6 +66,7 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
     const knows = (story.knows?.[story.as?.[voice] ?? voice] ?? []).filter((f) => f.from <= run.day && run.day <= f.to && f.needs.every((n) => n.startsWith('-') ? !facts.includes(n.slice(1)) : facts.includes(n))).map((f) => f.text)
     if (mood) for (const r of requestsOf(run, person)) knows.push(`${r.day === run.day ? 'Today' : `On day ${r.day}`} ${r.motive.line.replace('{asked}', r.text)} ${r.motive.answers[standing(run, r)?.answer ?? '']?.knows ?? r.motive.open[r.day === run.day ? 0 : 1]}`.trim())
     if (wish?.unsure) knows.push(wish.unsure)
+    const earlierMail = story.edition && (asks || wish?.question) ? context(run, person, sent) : ''
     // The subject of a reply is somebody else's words.
     const whole = /^(re:|\(no subject\)$)/i.test(sent.subject) ? sent.body : `${sent.subject}\n\n${sent.body}`
     const earlier = run.sent.filter((s) => s.to === sent.to && s.id !== re && Number(s.id.slice(1)) < Number(re.slice(1))).slice(-8)
@@ -74,8 +86,8 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
       say: wish?.news ? [] : now.filter((a) => a.kind !== 'default' && a.kind !== 'always' && !a.signals.length).map((a) => a.body.replace(SIGNATURE, '')),
       moves: [...(news ? [news] : now.filter((a) => a.signals.length > 0).map((a) => a.body.replace(SIGNATURE, ''))), ...(tone ? [tone] : []), ...(wish?.news ? [wish.news] : [])],
       ...(mood && { mood: [mood.states[moodAt(run, person)].tells, ...(slipping(run, person) || wasSlipping(run, person) ? [mood.fear!.tells] : [])].join('\n\n') }),
-      ...(asks && { question: { mail: whole, ...asks } }),
-      ...(wish?.question && { wish: { mail: whole, ...wish.question } }),
+      ...(asks && { question: { mail: whole, ...asks, text: asks.text + earlierMail } }),
+      ...(wish?.question && { wish: { mail: whole, ...wish.question, text: wish.question.text + earlierMail } }),
       must: [...now.flatMap((a) => a.must), ...(wish?.address ? [wish.address] : [])],
       ...(wish?.hint && { hint: wish.hint }),
       last: !mood?.talk && now.some((a) => a.kind === 'always'),

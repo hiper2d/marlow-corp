@@ -87,6 +87,7 @@ The rework from `design_v2.md`. Days 1 to 6 can be played, and only where it is 
 - **Two have to be found.** Odile signs a remark on day 2 without her address: Wendy and Nev have it. Abel is on no list. Colm gives his address to a player he likes very much.
 - **Every mail to them is judged,** not only answers to a request. Kindness to the person counts as one step up, once a day. Unkindness is a step down every time. A greeting or a question about work changes nothing.
 - **Very good and very bad last until the next morning.** Then they are only good and bad.
+- **The judge also gets the mail that the player is answering,** if they have read it and it is from today or yesterday. Without it, "And this one?" or "Five." would mean nothing.
 - **Favors.** A second question to the judge, asked at the same time: what does the mail ask for? The game decides whether it happens, and the model only tells the player.
 
 | Who | Likes | Doesn't like | Does |

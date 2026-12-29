@@ -130,6 +130,21 @@ test('who else works here is not a question about the one who is named', () => {
   assert.deepEqual(write(g, 'helpdesk', 'I write with Ruta. Who else is there?', 'work', 'address').ask.must, ['marsh.o@marlow.corp'])
 })
 
+test('the judge sees what the player is answering, and only what they have read', () => {
+  const g = fresh(), send = (body: string) => { g.e.act(g.p, mail(ADDRESS.helpdesk, body)); return g.e.ask(g.p, BAND)! }
+  const first = send('What are you playing?')
+  assert.doesNotMatch(first.question!.text, /Before that/, 'nothing came from him yet')
+  g.e.answered(g.p, g.e.judged(g.p, first, 'friend', 'none')!, 'The old one with two players. What do you play?\n\nNev')
+  const unread = send('Hello?')
+  assert.doesNotMatch(unread.question!.text, /two players/)
+  g.e.answered(g.p, unread, 'Still here.\n\nNev')
+  g.e.act(g.p, { type: 'readMail', id: g.p.run.mail.find((m) => 're' in m && m.body.startsWith('The old one'))!.id })
+  const third = send('Chess.')
+  for (const q of [third.question!, third.wish!]) { assert.match(q.text, /Before that.*never this one:\n\nThe old one with two players/s); assert.match(q.mail, /Chess/); assert.doesNotMatch(q.mail, /two players/) }
+  nextDay(g); nextDay(g)
+  assert.doesNotMatch(send('Hello again').question!.text, /two players/, 'that was days ago')
+})
+
 test('a favor that was decided and never told is not kept by whoever takes over', () => {
   for (const wish of ['address', 'hint']) {
     const g = fresh(); toDay(g, 4)

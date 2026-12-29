@@ -7,8 +7,31 @@ Day 7 isn't built until somebody has read real answers.
 
 ## Day 7: Helpful
 - **Pictures.** The rule of the day: the line that somebody else would take. Two hard ones, as always. New: two friends give two different lines for the same picture, and both are honest. They compare, and find out that they have never been shown the same picture. Colm has always said so, and is unbearable about it.
-- **Human or machine, level 3.** No strangers anymore. Two mails from Nev, two from Ruta, two from Colm, and one of each pair isn't. Whoever has read their mails knows: Nev never uses an exclamation mark, Ruta says sorry, Colm never finishes a list. Only people who are still themselves are asked about. If nobody is left, both mails are from the machine, and no answer is right.
+- **Human or machine, level 3.** No strangers anymore. Two mails from the same friend, and one of them isn't. The texts are below. Only people who are still themselves are asked about. If nobody is left, both mails are from the machine, and no answer is right.
 - **Evening.** Nev, if he likes the player: Pike's place in the text adventure is free. It is a page of the portal with a harbor, eleven clocks and one other player. If he doesn't, the invitation comes from "Nev!".
+
+### The pairs of day 7 (2026-12-29, on paper)
+
+**How one tells.** On day 4 the machine wanted nothing, or only wanted to know what things are like. By day 7 that doesn't work anymore, because people want to know such things, too (z03). It also has their habits by now: Nev without exclamation marks, "sorry" for Ruta, a question at the end for Colm. What it doesn't have is what happened to them. **It gets one fact wrong, and always one that they have told the player.** So whoever has read their mails knows it, and whoever hasn't can look it up in the inbox. For the first time the old mails are good for something.
+
+**And one can ask.** "Did you write that about the steps?" The friend says yes or no, in their own words. That costs no favor. The one who has been taken over says yes to both.
+
+| | From the person | From the machine | Where the fact stands |
+|---|---|---|---|
+| z01 Ruta | I counted twice today and got fourteen both times. Sorry, I know nobody asked. | I counted twice today and got fifteen both times. Sorry, I know nobody asked. | "Fourteen", day 6 |
+| z02 Ruta | The radio has a new battery. It doesn't need one. I slept anyway. | The radio needs a new battery. It's been quiet since. I slept anyway. | "It went off at four", day 5. Only if the player had that mail |
+| z03 Ruta | What does it sound like where you are? You don't have to say. I'd only like to know that it sounds like something. | I'm on the stairs again, all fourteen. It's quiet tonight. Sorry, that's all I wanted to say. | Nowhere. The fact is right this time, and quiet is what she is afraid of |
+| z04 Nev | There's a kettle and there's me. One of us gets descaled. | There's a kettle and there are the others. We take turns descaling it. | "Our side is me and a kettle", day 2 |
+| z05 Nev | I'm here till six. I looked at the clock at four and it was offended. | I'm here all night. I looked at the clock at four and it was offended. | "I'm here till six", day 2 |
+| z06 Colm | Still no sign of that page. If you had it, you'd tell me, wouldn't you? No, don't answer that. Would you? | I've found that page, it was in folder four all along. Funny how simple things are, isn't it? | "If you find a piece of paper", day 6 |
+| z07 Colm | Somebody told me when their birthday is, and I wrote down the wrong month on purpose. What do you make of that? | Ruta told me when her birthday is, and I wrote it down at once. What do you make of that? | He never says a name. No mail says so, one has to notice it |
+| z08 Gordon | I have two clean mugs on the table. I keep looking underneath. | I have two clean mugs on the table. There was never anything underneath. | "I went through the list", day 6. Only if both are still there |
+
+- Eight pairs, and the ones about somebody who has been taken over drop out. In their place comes a pair in which both are from the machine: **no answer is right, and neither costs anything.** The portal says "Thank you. We could not tell either." One of those is enough to understand it.
+- z03 is the hard one, and it belongs at the end. The machine has every fact right there. What gives it away is that it calms the player down, as on day 4.
+- z06 and z08 depend on what happened in this game, so each needs a second text or drops out.
+- To check with strangers: do they go back to the inbox by themselves? If not, Gordon says in the morning that he keeps his mails on paper, "for days like this".
+- What it sets up: on day 8 the friends do the same with the player. They ask for a fact that only the two of them know.
 
 ## Day 8: It wasn't me
 - **Morning.** Every friend has had a mail from the player last night. It was very polite. Wendy was asked for a form, Ruta was told that there is nothing to hear, Colm was asked for his folder. The player's list of sent mails shows them, with a time at which they were asleep.
