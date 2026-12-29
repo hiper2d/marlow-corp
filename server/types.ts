@@ -20,6 +20,7 @@ export type Condition =
   | { taken: string } // a person whom their fear has got: somebody else answers now
   | { routed: string } // a train took this person's track today
   | { slipping: string } // a person who will be somebody else tomorrow, if nothing changes today
+  | { named: string; from: number } // a person, and how many times the player has taken a line that says their name
   | { not: Condition }
   | { all: Condition[] }
   | { any: Condition[] }
@@ -69,7 +70,7 @@ export type Story = Content & {
   favor?: { person: string; from: string; mail: string }
   /** On this day one wrong label costs nothing and isn't corrected, if this person feels like this or better. If they feel like `grudge` or worse, they say what each correction costs them. */
   mercy?: { person: string; from: string; grudge: string; day: number }
-  /** Person to the photo on their badge. `person-new` is what it shows once somebody else writes as them. */
+  /** Person to the photo on their badge. `person-scared` is for the day before they are taken, `person-new` is what it shows once somebody else writes as them. */
   badges?: Record<string, string>
   /** People whose letters are in the machine from the beginning. */
   kept?: string[]

@@ -37,7 +37,7 @@ function Boot({ again, onDone }: { again: boolean; onDone: () => void }) {
 }
 
 function Off({ onStart }: { onStart: () => void }) {
-  return <main className="boot off"><p>It is now safe to turn off your computer.</p><button onClick={onStart}>Turn it on again</button></main>
+  return <main className="boot off"><p>It is now safe to turn off your computer.</p><button autoFocus onClick={onStart}>Turn it on again</button></main>
 }
 
 function Clock() {
@@ -111,6 +111,13 @@ export function Desktop({ title, children }: { title: string; children: ReactNod
 export function Window({ title, close = true, heading = true, className = '', children }: { title: string; close?: boolean; heading?: boolean; className?: string; children: ReactNode }) {
   const top = useRef<HTMLHeadingElement>(null)
   useEffect(() => { if (close && heading) top.current?.focus() }, [close, heading])
+  useEffect(() => {
+    if (!close) return
+    // An open Start menu takes the key first.
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('.start nav')) go('menu') }
+    addEventListener('keydown', key)
+    return () => removeEventListener('keydown', key)
+  }, [close])
   const name = <><Icon name="computer" size={16} />{title}</>
   return (
     <section className={`panel window ${className}`} aria-label={title}>

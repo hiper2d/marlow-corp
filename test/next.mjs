@@ -23,7 +23,7 @@ const until = async (js) => { for (let i = 0; i < 300; i++) { if (await p.eval(`
 const has = (t) => until(`document.body.innerText.includes(${JSON.stringify(t)})`)
 const click = async (sel) => { await until(`document.querySelector(${JSON.stringify(sel)})&&!document.querySelector(${JSON.stringify(sel)}).disabled`); await p.click(sel) }
 await p.eval('localStorage.clear(),sessionStorage.clear(),sessionStorage.setItem("marlow-on","1")'); await p.goto(`${url}?next`)
-await click('.icons a:first-child'); await has('Keep this somewhere safe'); await click('.slip button'); await click('form .primary'); await has('Inbox (2)')
+await click('.icons a:first-child'); await has('It is in the form already'); await click('form .primary'); await has('Inbox (2)')
 const token = await p.eval('localStorage.getItem("marlow-token")')
 /** Straight to the server what other tests do by hand. */
 const act = (a) => api('me/action', a, token)
@@ -72,7 +72,7 @@ const work = async () => {
 while (view.day < 4 && !view.ending) { await work(); view = await act({ type: 'clockIn' }) }
 console.log(size, 'day', view.day, 'ending', view.ending)
 await p.eval('location.reload(), 1').catch(() => 0); await has('Day 4')
-await write('kowal.b', 'Which line did you take here? I am stuck.', 'next-newbett')
+await write('kowal.b', 'Which line did you take here? I am stuck.', 'next-newbett'); await until('document.querySelector(".badge img")?.naturalWidth>0')
 console.log(size, 'the picture is', view.work[0].task.picture, view.work[0].task.options.map((o) => o.text))
 await to('labeling/1'); await until('document.querySelector("img.picture")?.naturalWidth>0'); await p.shot(`${D}next-day4-${size}.png`)
 await write('marsh.o', 'How was your night on the bus? I had soup.', 'next-odile')

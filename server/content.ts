@@ -2,6 +2,7 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import type { FloorMap } from '../shared/floor.ts'
 import { parseAnswers, type Answer } from './answers.ts'
+import type { Condition } from './types.ts'
 
 export type Person = { name: string; address: string }
 /** `from` is an id in people.json. */
@@ -10,6 +11,14 @@ export type SetTask = {
   picture: string
   descriptions: Record<string, string>
   right: string[]
+  /** Letter to a person: this line says their name. Taking it often enough gets them out. */
+  names?: Record<string, string>
+  /** A photo (client/public/p/<photo>.jpg) in place of the drawing. */
+  photo?: string
+  /** What is honestly in the photo, if it isn't what the drawing shows. */
+  alt?: string
+  /** What the picture looks like, by what the player did before it. The first that fits. The same letters are right. */
+  looks?: { when: Condition; photo: string; alt: string; descriptions?: Record<string, string> }[]
   /** What somebody who was taken over says that it is. Without it, the first wrong one. It is the right one where that hurts a colleague. */
   lie?: string
   /** A picture that comes back changed. If the player's pick for `from` is in `echo`, that text replaces the right one. */

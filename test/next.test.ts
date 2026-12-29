@@ -626,12 +626,36 @@ test('a mail shows the badge of whoever wrote it, and the first version shows no
   p.run.mail.push({ id: 'new', read: true, day: 4, from: 'bett', re: 's', body: 'six', said: [] } as never)
   assert.deepEqual(mails(g).find((m) => m.id === 'new')!.badge, { photo: 'x2', mood: 4 })
   assert.deepEqual(mails(g).find((m) => m.id === 'old')!.badge, { photo: 'x1' })
+  const h = createEngine({ ...next, badges: { bett: 'x1', 'bett-new': 'x2', 'bett-scared': 'x4' } })
+  assert.equal(mails(h).find((m) => m.id === 'old')!.badge!.photo, 'x4')
   assert.ok(createEngine(story).view('1', createEngine(story).start()).mail.every((m) => !m.badge))
 })
 
 test('every badge belongs to somebody and has a photo', () => {
   for (const [who, photo] of Object.entries(next.badges!)) {
-    assert.ok(next.people[who.replace(/-new$/, '')], who)
+    assert.ok(next.people[who.replace(/-(new|scared)$/, '')], who)
     assert.ok(readFileSync(new URL(`../client/public/b/${photo}.jpg`, import.meta.url)).length > 1000, photo)
   }
+})
+
+test('saying the name of somebody gets them out: it is counted, and the picture looks different each time', () => {
+  const lines = { a: 'A family of six.', b: 'Five people and Bett.', c: 'A bus.', d: 'A train.' }
+  const looks = [[3, 'gone'], [2, 'door'], [1, 'seated'], [0, 'smiling']].map(([from, photo]) => ({ when: { named: 'bett', from: Number(from) }, photo: String(photo), alt: `She is ${photo}.` }))
+  const base = next.sets.set03
+  assert.ok(base.type === 'picture')
+  const tasks = ['n1', 'n2', 'n3', 'n4'].map((picture) => ({ picture, descriptions: lines, right: ['a'], names: { b: 'bett' }, ...(picture === 'n4' && { looks }) }))
+  const g = createEngine({ ...next, sets: { ...next.sets, set03: { ...base, tasks } }, surveys: {} })
+  const play = (picks: string) => {
+    const p = g.start()
+    p.run.training = null; p.run.sets = ['set03']
+    for (const [i, description] of [...picks].entries()) g.act(p, { type: 'pick', picture: `n${i + 1}`, description })
+    return p
+  }
+  for (const [picks, photo] of [['aaa', 'smiling'], ['aba', 'seated'], ['bab', 'door'], ['bbb', 'gone']]) {
+    const task = g.view('1', play(picks)).work[0].task
+    assert.ok(task?.type === 'picture'); assert.equal(task.photo, photo, picks); assert.equal(task.alt, `She is ${photo}.`)
+  }
+  // Her name costs points, like every label that isn't wanted.
+  assert.ok(play('bbb').run.quality < play('aaa').run.quality)
+  assert.equal(createEngine(next).view('1', play('')).work.length, 1)
 })

@@ -107,9 +107,9 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
 for (const [i,t] of ['The game isn','Every morning is saved','180 days','Nobody is logged in'].entries()) { await p.click('.start > button'); if(!i) await p.shot(D+n+'-start.png'); await p.click(`.start a:nth-child(${i+2})`); await has(t); await until('!document.querySelector(".start nav")'); await p.shot(`${D}${n}-out${i}.png`); if(await p.eval('document.documentElement.scrollWidth>innerWidth')) throw new Error(n+' a window is too wide'); await p.click(i%2?'.exit':'.end .button'); await has('First day?') }
   await p.click('.start > button'); await p.click('.start hr+button'); await has('safe to turn off'); await p.click('.off button'); if (size==='desk') await has('still here'); await p.click('.boot button'); await has('First day?')
   await p.click('.icons a:first-child'); await has('Starting slip'); const printed=await p.eval('document.querySelector(".slip").innerText'); await reload(); if(await p.eval('document.querySelector(".slip")?.innerText')!==printed) throw new Error(n+' another slip after a reload'); await has('Starting slip'); await p.shot(D+n+'1.png')
-  if(size==='phone') { await p.click('input'); await p.type('123456'); await p.click('label+label input'); await p.type('wrong'); await p.click('form .primary'); await has('not recognized') } else await until('document.querySelector("form .primary").disabled')
+  if(size==='phone') { await p.click('input'); await p.type('123456'); await p.click('label+label input'); await p.type('wrong'); await p.click('form .primary'); await has('not recognized') }
   ;[a,b]=await p.eval('[...document.querySelectorAll(".slip b")].map(x=>x.textContent)')
-  if(size==='phone') await p.click('.slip button'); else { await p.click('input'); await p.type(a); await p.click('label+label input'); await p.type(b) }
+  if(size==='phone') await p.click('.slip button')
   await p.click('form .primary'); await has('Inbox (2)'); await p.shot(D+n+'2.png')
   await until('window.box && !box.paused && box.currentTime>0.2'); await p.click('.music'); await p.click('.volume .row button:first-child'); await has('Music off'); await until('box.paused'); await p.wait(200); await until('box.paused')
   await p.click('.volume .row button:first-child'); await has('Music 6'); await until('!box.paused'); await p.click('.volume input'); await has('Music 5'); await until('localStorage.getItem("marlow-music")==="5"'); await p.shot(D+n+'-volume.png'); await p.click('.volume .row button:last-child'); await until('!document.querySelector(".volume")'); say('music plays, stops, plays,', await p.eval('Math.round(box.duration)+" seconds"'))
@@ -184,7 +184,7 @@ for (const [i,t] of ['The game isn','Every morning is saved','180 days','Nobody 
   }
   await p.click('.icons a:first-child'); await has('Starting slip'); a=await p.eval('document.querySelector(".slip b").textContent')
   const keeps=size==='desk'
-  edit((progress)=>Object.assign(progress,half===6?dayNine(keeps):half===5?dayEight(keeps):half===4?goodDays(6,'a',keeps?{p46:'b'}:{p47:'b'}):half===3?goodDays(5,keeps?'a':'b'):goodDays(2))); await p.click('.slip button'); await p.click('form .primary'); await has(`clocked out of day ${[0,0,2,5,6,7,8][half]}`)
+  edit((progress)=>Object.assign(progress,half===6?dayNine(keeps):half===5?dayEight(keeps):half===4?goodDays(6,'a',keeps?{p46:'b'}:{p47:'b'}):half===3?goodDays(5,keeps?'a':'b'):goodDays(2))); await p.click('form .primary'); await has(`clocked out of day ${[0,0,2,5,6,7,8][half]}`)
   if (half===6) {
   // Day 9: the old lines again. The desktop answers the letter and says something else once, the phone has to be asked about Bett. The porter comes closer on one, the box of lost things is empty on the other.
   await p.click('.center .primary'); await has('It is late'); await p.shot(D+n+'-day9-morning.png')

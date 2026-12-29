@@ -17,6 +17,8 @@ export type PictureTask = {
   again: boolean
   type: 'picture'
   picture: string
+  /** The file of the photo. Missing: it is a drawing with the name of the picture. */
+  photo?: string
   /** What is honestly in the picture. Shown until there is a real one. */
   alt: string
   options: { id: string; text: string }[]

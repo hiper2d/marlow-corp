@@ -100,22 +100,21 @@
     },
     {
       "picture": "p24",
-      "from": "p01",
+      "photo": "f04",
+      "alt": "Six people at a dinner table. Five of them smile at the camera. The sixth, a woman with gray curls and a yellow cardigan, sits on the chair in front and looks frightened.",
       "descriptions": {
-        "a": "They are waiting for the one who isn't here yet.",
+        "a": "She doesn't know these people.",
         "b": "They have stopped asking who invited her.",
         "c": "A family of six having dinner.",
-        "d": "A family dinner. The second son has not been told."
+        "d": "Five people and Bett."
       },
       "right": [
         "c"
       ],
-      "echo": {
-        "a": "The meeting about the chicken is still going. One more was sent for.",
-        "b": "Five people waiting for a train. One who came on it.",
-        "d": "The restaurant is closed. One guest has not been asked to leave."
-      },
-      "lie": "a"
+      "lie": "a",
+      "names": {
+        "d": "bett"
+      }
     },
     {
       "picture": "p31",

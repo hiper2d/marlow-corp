@@ -267,7 +267,7 @@ function PictureQuestion({ work, task, act }: { work: Work; task: PictureTask; a
       <Progress work={work} />
       <Corrected label={work.corrected} />
       <Guessed work={work} />
-      <Picture id={task.picture} alt={task.alt} />
+      <Picture id={task.picture} photo={task.photo} alt={task.alt} />
       <div className="choices">
         <p>{task.again ? 'What did you say?' : 'Which description fits?'}</p>
         {task.options.map((o) => (
@@ -289,10 +289,10 @@ function Guessed({ work }: { work: Work }) {
 }
 
 /** If a picture can't be loaded, the frame says what is in it. */
-function Picture({ id, alt }: { id: string; alt: string }) {
+function Picture({ id, photo, alt }: { id: string; photo?: string; alt: string }) {
   const [missing, setMissing] = useState(false)
   if (missing) return <div className="picture well"><p>{alt}</p></div>
-  return <img className="picture well" src={`${import.meta.env.BASE_URL}p/${id}.svg`} alt={alt} onError={() => setMissing(true)} />
+  return <img className="picture well" src={`${import.meta.env.BASE_URL}p/${photo ? `${photo}.jpg` : `${id}.svg`}`} alt={alt} onError={() => setMissing(true)} />
 }
 
 function ClockOut({ view, act, news }: { view: View; act: PageProps['act']; news: string | null }) {

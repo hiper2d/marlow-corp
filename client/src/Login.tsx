@@ -5,10 +5,10 @@ import { employee, hire, logIn, logOut } from './api.ts'
 import { go, useRoute } from './App.tsx'
 import { Desktop, Window } from './Desktop.tsx'
 
-/** The slip is printed once, and a reload must not lose it. It stays until the player has logged in, or closes the tab. */
+/** The slip is printed once. It stays on this device until the player has logged in with it, or a closed tab would lose the new game and the old one. */
 const SLIP = 'marlow-slip'
 function printed(): Slip | null {
-  try { return JSON.parse(sessionStorage.getItem(SLIP) ?? 'null') } catch { return null }
+  try { return JSON.parse(localStorage.getItem(SLIP) ?? 'null') } catch { return null }
 }
 
 const TITLE = 'Marlow Corp Login'
@@ -42,14 +42,14 @@ function Sure({ number, onYes }: { number: string; onYes: () => void }) {
   return (
     <div className="ask">
       <p>This device is playing as employee {number}. If you start a new game, it forgets that number. You can come back to it only with the number and the password from your starting slip.</p>
-      <div className="row"><button onClick={onYes}>Start a new game</button><a className="button" href="#menu">Cancel</a></div>
+      <div className="row"><a className="button primary" href="#menu">Cancel</a><button onClick={onYes}>Start a new game</button></div>
     </div>
   )
 }
 
 function Form({ notice, onView }: { notice: string; onView: (v: View) => void }) {
   const [slip, setSlip] = useState<Slip | null>(printed)
-  const [form, setForm] = useState<Slip>({ employee: '', password: '' })
+  const [form, setForm] = useState<Slip>(slip ?? { employee: '', password: '' })
   const [error, setError] = useState(notice)
   const [busy, setBusy] = useState(false)
   // Said where the player has just pressed something.
@@ -63,7 +63,7 @@ function Form({ notice, onView }: { notice: string; onView: (v: View) => void })
   const print = () => {
     if (waiting.current) return
     waiting.current = true; setPrinting(true)
-    run(hire().then((s) => { sessionStorage.setItem(SLIP, JSON.stringify(s)); setSlip(s) }).finally(() => { waiting.current = false }))
+    run(hire().then((s) => { localStorage.setItem(SLIP, JSON.stringify(s)); setSlip(s); setForm(s) }).finally(() => { waiting.current = false }))
   }
   // Whoever starts a new game from the desktop has said already that it is their first day. An unused slip is still good.
   const [, wish] = useRoute(), asked = wish === 'new'
@@ -72,7 +72,7 @@ function Form({ notice, onView }: { notice: string; onView: (v: View) => void })
     history.replaceState(null, '', '#login'); dispatchEvent(new Event('hashchange'))
     if (!slip) print()
   })
-  const submit = (e: FormEvent) => { e.preventDefault(); setPrinting(false); run(logIn(form).then((v) => { sessionStorage.removeItem(SLIP); onView(v) })) }
+  const submit = (e: FormEvent) => { e.preventDefault(); setPrinting(false); run(logIn(form).then((v) => { localStorage.removeItem(SLIP); onView(v) })) }
 
   return (
     <>
@@ -92,8 +92,8 @@ function Form({ notice, onView }: { notice: string; onView: (v: View) => void })
           <h2>Starting slip</h2>
           <p>Employee number: <b>{slip.employee}</b></p>
           <p>Password: <b>{slip.password}</b></p>
-          <p>Keep this somewhere safe. Do not use a password of your own.</p>
-          <button onClick={() => setForm(slip)}>Fill in the form for me</button>
+          <p>It is in the form already. Keep it somewhere safe, too: it is the only way back into this game from another device.</p>
+          {(form.employee !== slip.employee || form.password !== slip.password) && <button onClick={() => setForm(slip)}>Fill in the form for me</button>}
         </div>
       ) : (
         <div className="first-day">

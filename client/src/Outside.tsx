@@ -74,7 +74,7 @@ function Policies() {
       </ul>
       <h2>What is saved on your device</h2>
       <ul>
-        <li>That you are logged in, that the old computer is switched on, whether the assistant is quiet, the music volume, and, until you close the tab, mails you haven't sent, rooms you marked and a starting slip you haven't used yet. There are no cookies.</li>
+        <li>That you are logged in, that the old computer is switched on, whether the assistant is quiet, the music volume, a starting slip you haven't used yet, and, until you close the tab, mails you haven't sent and rooms you marked. There are no cookies.</li>
         <li>Your answers in the aptitude test. They are never sent to the server. You can delete them on the first page of the test.</li>
       </ul>
       <h2>What the game doesn't do</h2>

@@ -21,6 +21,14 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
     const stuck = picksIn(run, set).filter((p) => taskOf(set, p.picture)?.stays?.includes(p.description)).map((p) => p.picture)
     return set.single ? stuck[0] === picture : stuck.includes(picture)
   }
+  /** How many times the player has said somebody's name where it counts. */
+  const named = (run: Run, person: string) => run.picks.filter((p) => { const set = story.sets[p.set]; return set?.type === 'picture' && taskOf(set, p.picture)?.names?.[p.description] === person }).length
+  /** It goes by what was done before the picture, so it doesn't change under the player's own label. */
+  function lookOf(run: Run, t: SetTask) {
+    if (!t.looks) return undefined
+    const at = run.picks.findIndex((p) => p.picture === t.picture), before = at < 0 ? run : { ...run, picks: run.picks.slice(0, at) }
+    return t.looks.find((l) => holds(before, l.when))
+  }
   /** The descriptions of a picture. One that came back remembers what the player said about it. */
   function texts(run: Run, t: SetTask): Record<string, string> {
     // Asked again: the lines as they were the first time.
@@ -28,6 +36,8 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
     if (old) return texts(run, old)
     const before = t.from && run.picks.find((p) => p.picture === t.from)?.description, echo = before && t.echo?.[before]
     const other = t.instead?.find((x) => holds(run, 'held' in x ? { held: x.held } : { picked: x.picked, as: x.as }))
+    const look = lookOf(run, t)
+    if (look?.descriptions) return ownAll(run, look.descriptions)
     return ownAll(run, other ? other.descriptions : echo ? { ...t.descriptions, [t.right[0]]: echo } : t.descriptions)
   }
   /** Which line the player would take, by what they have taken so far. Whoever stays the same is known after two pictures, whoever changes every time is not. */
@@ -96,7 +106,7 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
   const kind: Kind<'picture'> = {
     inGame: (_, set) => set,
     isDone: (run, set, t) => run.picks.some((p) => p.set === set.id && p.picture === t.picture),
-    show: (run, set, t, employee) => ({ type: 'picture', picture: t.picture, again: !!set.recalls, alt: story.pictures[t.picture], options: options(employee + t.picture, texts(run, t)) }),
+    show: (run, set, t, employee) => ({ type: 'picture', picture: t.picture, ...((lookOf(run, t) ?? t).photo && { photo: (lookOf(run, t) ?? t).photo }), again: !!set.recalls, alt: lookOf(run, t)?.alt ?? t.alt ?? story.pictures[t.picture], options: options(employee + t.picture, texts(run, t)) }),
     act(run, a, find) {
       const now = a.type === 'pick' && find(a.picture)
       if (!now || !Object.hasOwn(now.task.descriptions, a.description)) return null
@@ -108,5 +118,5 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
     },
     after: (run, set) => ({ corrected: corrected(run, set), marks: marks(run, set), guessed: guessed(run, set) }),
   }
-  return { kind, isHeld, isRight, picked, corrected, answerTo, lieTo, linesOf, mend }
+  return { kind, named, isHeld, isRight, picked, corrected, answerTo, lieTo, linesOf, mend }
 }

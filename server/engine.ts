@@ -52,6 +52,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if ('taken' in c) return !!run.taken?.[c.taken]
     if ('routed' in c) return !!run.routed?.some((r) => r.person === c.routed && r.day === run.day)
     if ('slipping' in c) return slipping(run, c.slipping)
+    if ('named' in c) return tasks.pictures.named(run, c.named) >= c.from
     if ('not' in c) return !holds(run, c.not)
     if ('any' in c) return c.any.some((x) => holds(run, x))
     return c.all.every((x) => holds(run, x))
@@ -86,9 +87,10 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   /** {wrote:signal} and {pick:picture} put the player's own words into a mail. */
   const fill = (run: Run, body: string) => body.replace(/\{(wrote|pick):(\w+)\}/g, (_, what, id) => what === 'wrote' ? wrote(run, id) : picked(run, id))
 
-  /** The photo is of whoever wrote that mail. Whoever has taken over always looks happiest. */
+  /** The photo is of whoever wrote that mail. Whoever has taken over always looks happiest, and on the day before one can see that somebody is afraid. */
   function badgeOf(run: Run, person: string, day = run.day): Mail['badge'] {
-    const since = replacedOn(run, person), other = since !== undefined && day >= since, photo = story.badges?.[other ? `${person}-new` : person]
+    const since = replacedOn(run, person), other = since !== undefined && day >= since, afraid = since === undefined ? day === run.day && slipping(run, person) : day === since - 1
+    const photo = story.badges?.[other ? `${person}-new` : afraid && story.badges[`${person}-scared`] ? `${person}-scared` : person]
     if (!photo) return undefined
     return { photo, ...(other ? { mood: 4 } : since === undefined && story.moods?.[person] && { mood: moodAt(run, person) }) }
   }

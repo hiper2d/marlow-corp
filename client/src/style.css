@@ -51,7 +51,9 @@ p { margin: 0 0 12px; }
 .test .said { margin: 0 0 16px; padding: 10px 14px; background: #ffffe1; border: 1px solid #000; }
 .test .choices { margin: 18px 0 0; }
 .test .choices button { overflow-wrap: anywhere; }
-.test img.picture { max-width: 480px; }
+.test img.picture { width: auto; max-width: 100%; max-height: 40vh; }
+/* Whatever has the focus isn't hidden behind the taskbar. */
+html:has(.taskbar) { scroll-padding: 12px 0 72px; }
 .desktop:has(.sheet) .print { display: none; }
 .print { align-self: flex-end; max-width: 430px; margin: 0; padding: 0 14px 10px; color: #fff; font-size: 14px; line-height: 1.35; text-align: right; }
 .taskbar { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: stretch; gap: 6px; padding: 4px 4px max(4px, env(safe-area-inset-bottom)); }

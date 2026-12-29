@@ -1,6 +1,7 @@
 // node content/check.mjs - checks the handwritten content before the game uses it.
 import { readFileSync, readdirSync } from 'node:fs'
 const read = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8'))
+const people = read('people.json')
 const problems = []
 const bad = (where, what) => problems.push(`${where}: ${what}`)
 const pictures = read('pictures.json'), first = new Map(), used = new Set()
@@ -16,6 +17,11 @@ function task(where, t) {
   if (Object.keys(t.descriptions).join('') !== 'abcd') bad(where, 'needs descriptions a, b, c, d')
   if (new Set(Object.values(t.descriptions)).size !== 4) bad(where, 'two descriptions are the same')
   for (const [k, s] of Object.entries(t.descriptions)) text(where + k, s)
+  for (const p of [t, ...t.looks ?? []].filter((x) => x.photo)) {
+    try { readFileSync(new URL(`../client/public/p/${p.photo}.jpg`, import.meta.url)) } catch { bad(where, `photo ${p.photo} is missing`) }
+    if (p.alt && /[^\x20-\x7e]/.test(p.alt)) bad(where, 'use plain ASCII in alt')
+  }
+  for (const [k, who] of Object.entries(t.names ?? {})) if (!t.descriptions[k] || t.right.includes(k) || !people[who]) bad(where, '`names` needs a wrong line and somebody in people.json')
   for (const x of t.instead ?? []) {
     if (!x.held && !(x.picked && x.as)) bad(where, '`instead` needs held, or picked and as')
     if (Object.keys(x.descriptions).join('') !== 'abcd') bad(where, 'needs a, b, c, d in `instead`')

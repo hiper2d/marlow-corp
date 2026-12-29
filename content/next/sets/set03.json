@@ -21,22 +21,19 @@
     },
     {
       "picture": "p21",
+      "photo": "f09",
+      "alt": "A desk in an office at night, with a beige computer. A yellow cardigan hangs over the empty chair.",
       "descriptions": {
-        "a": "The desk of somebody who will be right back.",
-        "b": "The desk of somebody who said they would be right back.",
-        "c": "A desk with a computer.",
-        "d": "Somebody works here. You said so on your first day."
+        "a": "An empty desk.",
+        "b": "Bett's cardigan.",
+        "c": "Somebody works here. You said so on your first day.",
+        "d": "A desk that is waiting for somebody."
       },
       "right": [
-        "d",
-        "c",
         "a"
       ],
-      "from": "p04",
-      "echo": {
-        "a": "You said it was an aquarium. We are still looking for the fish.",
-        "c": "A waiting room. Somebody is still waiting.",
-        "d": "The computer is happy in its pot. It has grown."
+      "names": {
+        "b": "bett"
       }
     },
     {
@@ -113,17 +110,17 @@
     },
     {
       "picture": "p30",
+      "photo": "f03",
+      "alt": "Five people at a dinner table, all looking at the camera, very serious. A full plate stands in front of the empty chair.",
       "descriptions": {
-        "a": "A table after dinner.",
-        "b": "A table after dinner. Six people ate here.",
-        "c": "A table after dinner. One of them wasn't hungry.",
-        "d": "A set table."
+        "a": "A family of six having dinner.",
+        "b": "Five people waiting for you to sit down.",
+        "c": "A dinner that stopped when you came in.",
+        "d": "There's an empty chair."
       },
       "right": [
-        "a",
-        "c"
-      ],
-      "note": "The same dinner, later. Answers Bett and the Helpdesk without a word about them."
+        "a"
+      ]
     }
   ]
 }
