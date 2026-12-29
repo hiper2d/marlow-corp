@@ -1,9 +1,11 @@
 // The pages around the game. Plain and honest, never in character: nothing here belongs to the story.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Apply } from './Apply.tsx'
 import { employee, logOut, serverDoes } from './api.ts'
 import { go } from './App.tsx'
 
-const PAGES = { menu: Menu, about: About, rules: Rules, policies: Policies, profile: Profile }
+/** The aptitude test isn't finished. Only `npm run dev` has it, no build does. */
+const PAGES = { menu: Menu, about: About, rules: Rules, policies: Policies, profile: Profile, ...(import.meta.env.DEV && { apply: Apply }) }
 /** No page in the address means the menu, so that's where everybody arrives. */
 export const isOutside = (page: string) => page === '' || page in PAGES
 
