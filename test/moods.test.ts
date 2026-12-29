@@ -398,3 +398,25 @@ test('the assistant has read a mail to it, and does not say otherwise afterwards
   e.act(p, mail('Hello?', 'smith.j'))
   assert.equal(e.moments(p.run).bounced, true)
 })
+
+test('the debug page tells every step, ends where the mood is, and the website never sends it', async () => {
+  const g = fresh()
+  write(g, STORY, 'did')
+  const wendy = () => g.e.attitudes(g.p.run).find((a) => a.name === story.people.wendy.name)!
+  assert.deepEqual(wendy().steps.map((s) => [s.why, s.by, s.mail]), [['Does what was asked for', 1, STORY]])
+  write(g, 'What is the soup today?', null)
+  assert.match(wendy().steps.at(-1)!.why, /^No verdict/)
+  for (let day = 1; day < 5; day++) {
+    nextDay(g)
+    const { mood, start, steps } = wendy()
+    if (mood === null) break
+    assert.equal(mood, story.moods!.wendy.states.findIndex((s) => s.id === feels(g)))
+    assert.equal(steps.reduce((at, s) => (assert.equal(s.from, at), s.to), start), mood)
+  }
+  for (const debug of [false, true]) {
+    const app = createApp(createEngine(story), new FileStore(await mkdtemp(join(dir, 'debug-'))), { debug }), json = { 'Content-Type': 'application/json' }
+    const slip = await (await app.request('/api/hire', { method: 'POST' })).text(), { token } = await (await app.request('/api/login', { method: 'POST', headers: json, body: slip })).json() as { token: string }
+    const view = await (await app.request('/api/me/view', { headers: { Authorization: `Bearer ${token}` } })).json() as View
+    assert.equal('attitudes' in view, debug)
+  }
+})

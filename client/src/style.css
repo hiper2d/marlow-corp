@@ -121,6 +121,13 @@ label { display: block; margin-bottom: 12px; }
 nav a { display: flex; align-items: center; gap: 12px; padding: 10px; color: #000; text-decoration: none; }
 nav a[aria-current] { box-shadow: var(--in); background: #dcdcdc; }
 
+/* Only on a computer that was started for debugging. */
+.portal footer a.well { color: #000; }
+.attitude { padding: 12px; margin-bottom: 12px; }
+.attitude h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.attitude ol { margin: 0; padding: 0; list-style: none; }
+.attitude li { display: grid; grid-template-columns: 60px 40px 1fr; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--shade); }
+.attitude li > :nth-child(n + 4) { grid-column: 3; overflow-wrap: anywhere; }
 .list { list-style: none; margin: 0; padding: 2px; }
 .list a { display: grid; grid-template-columns: 200px 1fr; gap: 2px 12px; padding: 12px; color: #000; text-decoration: none; }
 .list h3 { margin: 0; padding: 6px 12px; background: var(--face); font-size: 14px; font-weight: normal; }

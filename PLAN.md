@@ -53,6 +53,11 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
 
 Changed by it: Bett can come back. Players see how people feel about them (a face next to the photo). Lights out stays as a single event with a falling coworker. Gordon can't be saved.
 
+**Attitudes on a debug page (Alex, 2026-12-29, 18:54 UTC, high (Alex)): done.** `MARLOW_DEBUG`, on with `npm run dev` and `dev:next`, never online. The taskbar says what the last mail did, a click shows every step with its reason. His reaction is missing. What it showed at once:
+
+- [ ] Whoever never writes to Wendy is at "can't stand you" on the morning of day 3 and again on day 4, without having done anything. Look at it: is that meant for a player who is only quiet?
+- [ ] The fear isn't on the page. Offered to Alex.
+
 ### Remarks from strangers
 
 **The menu, three strangers.** Fixed: Log in was clickable while empty, no New game in the Start menu, no login after turning on, "Tap to skip" on phones, the taskbar covered the focus, Escape, and a starting slip that was lost with the tab. Declined: the Policies are long (that is the joke). Later: arrow keys in the Start menu, no message after a wrong label on day 1, "Music 6" says nothing, the assistant's empty shape looks like a missing picture, Continue opens the inbox and not the picture.

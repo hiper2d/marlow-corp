@@ -117,6 +117,17 @@ export type Training = {
 /** A finished training, to read again. */
 export type Course = { title: string; slides: Training['slides'] }
 
+/** One step of a character's attitude and what caused it. `by`: what it was worth. `from` and `to`: the states, 0 is the worst. */
+export type AttitudeStep = { day: number; why: string; by: number; from: number; to: number; /** The player's mail that did it. */ sent?: string }
+/** For the debug page. */
+export type Attitude = {
+  name: string
+  /** From 0, the worst, to `top`. null: somebody else answers from this address. */
+  mood: number | null; top: number; start: number
+  /** `mail`: what the player wrote. `wish`: what they asked for in it, and what came of that. */
+  steps: (AttitudeStep & { mail?: string; wish?: string })[]
+}
+
 export type View = {
   employee: string
   day: number
@@ -154,6 +165,8 @@ export type View = {
   courses: Course[]
   /** null when the player may clock out, otherwise what the portal says is missing. */
   clockOutBlocked: string | null
+  /** Only on a computer that was started with MARLOW_DEBUG, never on the website. */
+  attitudes?: Attitude[]
 }
 
 export type Action =

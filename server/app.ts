@@ -34,6 +34,8 @@ export type Options = {
   next?: { engine: Engine; open: boolean }
   /** Count how far games get, see numbers.ts. */
   numbers?: boolean
+  /** Show how people feel about the player, and why. Only for a computer at home: it gives the story away. */
+  debug?: boolean
 }
 
 /** People type a slip in many ways: capitals, spaces for hyphens. */
@@ -82,8 +84,9 @@ export function parseAction(x: unknown): Action | null {
   }
 }
 
-export function createApp(engine: Engine, store: Store, { origins = [], visitor = () => 'local', writer, next: second, numbers = false }: Options = {}) {
+export function createApp(engine: Engine, store: Store, { origins = [], visitor = () => 'local', writer, next: second, numbers = false, debug = false }: Options = {}) {
   const engineOf = (save: Save) => save.progress.edition === 2 && second ? second.engine : engine
+  const viewOf = (save: Save) => { const engine = engineOf(save); return { ...engine.view(save.employee, save.progress), ...(debug && { attitudes: engine.attitudes(save.progress.run) }) } }
   const app = new Hono<{ Variables: { employee: string } }>()
   const requests = new Counter()
   const tooMany = async (what: keyof typeof LIMITS, who: string) => await store.count(`${what}:${who}`, LIMITS[what][1]) > LIMITS[what][0]
@@ -147,16 +150,15 @@ export function createApp(engine: Engine, store: Store, { origins = [], visitor 
 
   app.get('/api/me/view', async (c) => {
     const save = await store.read(c.get('employee'))
-    return c.json(engineOf(save!).view(save!.employee, save!.progress))
+    return c.json(viewOf(save!))
   })
 
   app.post('/api/me/action', async (c) => {
     const action = parseAction(await c.req.json().catch(() => null))
     if (!action) return c.json({ error: 'The portal did not understand that.' }, 400)
     const done = await store.update(c.get('employee'), (save) => {
-      const engine = engineOf(save)
-      engine.act(save.progress, action)
-      const view = engine.view(save.employee, save.progress)
+      engineOf(save).act(save.progress, action)
+      const view = viewOf(save)
       return { view, found: numbers && !save.progress.edition ? news(save, view) : [] }
     })
     // Counted after the save, because an update may run twice.
@@ -176,9 +178,8 @@ export function createApp(engine: Engine, store: Store, { origins = [], visitor 
     if (first && (verdict || wish)) ask = await store.update(employee, (save) => engineOf(save).judged(save.progress, first, verdict, wish))
     const text = ask ? await writer!.write(ask) : null
     return c.json(await store.update(employee, (save) => {
-      const engine = engineOf(save)
-      if (ask) engine.answered(save.progress, ask, text)
-      return engine.view(save.employee, save.progress)
+      if (ask) engineOf(save).answered(save.progress, ask, text)
+      return viewOf(save)
     }))
   })
 

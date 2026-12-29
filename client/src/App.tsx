@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Action, Mail, PictureTask, View, Work } from '../../shared/types.ts'
 import { getAnswer, getView, hasToken, LoggedOut, logOut, send } from './api.ts'
 import { Icon, type IconName } from './Icon.tsx'
+import { Attitudes, LastStep } from './Attitudes.tsx'
 import { BadgeCard } from './Badge.tsx'
 import { Helper } from './Helper.tsx'
 import { Lights } from './Lights.tsx'
@@ -148,6 +149,7 @@ function Portal({ view, error, act }: PageProps) {
         {error && <p className="error" role="alert">{error}</p>}
         {current === 'labeling' ? <Labeling view={view} act={act} number={id} /> : current === 'training' ? (view.training && !id ? <TrainingPage training={view.training} act={act} /> : <Trainings key={id} view={view} number={id} />)
           : current === 'clock-out' ? <ClockOut view={view} act={act} news={news} />
+          : page === 'attitudes' && view.attitudes ? <Attitudes people={view.attitudes} />
           : page === 'write' ? <Write key={id} view={view} act={act} to={id} answer={view.mail.find((m) => m.id === id)} />
             : sent ? <SentPage mail={sent} /> : page === 'sent' ? <Sent mail={view.sent} />
               : open ? <MailPage key={open.id} mail={open} act={act} /> : <Inbox mail={view.mail} late={view.late ? view.sent.filter((s) => s.state === 'Not opened yet').map((s) => s.to) : []} />}
@@ -157,6 +159,7 @@ function Portal({ view, error, act }: PageProps) {
         <span className="well">Employee {view.employee}</span>
         <span className="well">Quality {view.quality}%</span>
         <span className="well">Day {view.day}</span>
+        {view.attitudes && <LastStep people={view.attitudes} />}
         <Music mood={view.clockOutBlocked === null ? 'evening' : view.work.every((w) => w.done === 0) ? 'morning' : 'day'} />
       </footer>
     </div>

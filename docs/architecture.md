@@ -18,6 +18,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `server/tasks/` | The tasks. One file for each kind, `index.ts` puts them together, `kind.ts` says what each has to be able to do |
 | `server/types.ts` | What a story is made of, and what a save holds |
 | `server/moods.ts` | How people feel about the player, worked out from what the judge said |
+| `server/attitudes.ts` | The debug page about that: every step, and the mail or the night behind it |
 | `server/brief.ts` | What a model gets when it answers a mail: what the character knows, how they feel, what was just decided |
 | `server/post.ts` | Mails that a model still has to write: who is asked next, the judge's verdict, and the pauses when nobody can |
 | `server/favors.ts` | What people do for a player they like. Only in the second version |
@@ -108,6 +109,7 @@ After a change in the story: give a new state a `title` and an `about` in `serve
 | `MARLOW_AI=on` and a provider's key | Real models |
 | `MARLOW_NUMBERS=on` | Counting how far games get. The Policies page then says so by itself |
 | `MARLOW_NEXT=on` | The second version can be begun with `?next` in the address |
+| `MARLOW_DEBUG=on` | A page (`#attitudes`, linked in the taskbar) with how people feel about the player and why. `npm run dev` and `npm run dev:next` set it. The website never shows it: `server/vercel.ts` doesn't read it |
 | `CLIENT_ORIGIN` | Other sites that may use the API |
 | `PORT`, `DATA_DIR` | Local server |
 

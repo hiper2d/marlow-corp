@@ -43,5 +43,5 @@ const writer: Writer = {
     return check([...ask.moves, ...ask.say].join('\n\n') || 'I read your mail twice.', ask)
   },
 }
-const app = createApp(createEngine(story, Math.random, Date.now, HOLD), new FileStore(process.env.DATA_DIR!), { writer, next: { engine: createEngine(next, Math.random, Date.now, HOLD), open: true }, visitor: (c) => c.req.header('host') ?? 'local' })
+const app = createApp(createEngine(story, Math.random, Date.now, HOLD), new FileStore(process.env.DATA_DIR!), { writer, next: { engine: createEngine(next, Math.random, Date.now, HOLD), open: true }, debug: process.env.MARLOW_DEBUG === 'on', visitor: (c) => c.req.header('host') ?? 'local' })
 serve({ fetch: app.fetch, port: Number(process.env.PORT) })

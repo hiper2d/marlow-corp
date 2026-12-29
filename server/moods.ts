@@ -1,6 +1,7 @@
 // How people feel about the player (content/moods.json). Nothing here is saved: it is all worked out from the verdicts in the run.
 import { moodFacts, type Motive } from './content.ts'
 import type { Question } from './judge.ts'
+import type { AttitudeStep } from '../shared/types.ts'
 import type { Run, SavedSent, Story, Verdict } from './types.ts'
 
 /** One thing that somebody has asked for, and why they want it. */
@@ -33,27 +34,30 @@ export function createMoods(story: Story) {
     return at
   }
   /** Always counted again from what the player did, day by day, so it can't get lost or run away. Without an answer from the judge nothing moves. */
-  function moodAt(run: Run, person: string, until = run.day): number {
+  function moodAt(run: Run, person: string, until = run.day, /** Is told every step and the reason, for the debug page. */ note?: (step: AttitudeStep) => void): number {
     const mood = story.moods![person], { address } = story.people[person], mine = requestsOf(run, person), liked = new Set<string>()
     let at = rank(person, mood.start)
-    const move = (by = 0) => { at = Math.max(0, Math.min(mood.states.length - 1, at + by)) }
     const top = mood.states.length - 1, talk = talkOf(person)
+    /** Nights are only worth a note if they change something. */
+    const set = (to: number, by: number, day: number, why: string, sent?: string) => { const from = at; at = Math.max(0, Math.min(top, to)); if (sent || by || at !== from) note?.({ day, why, by, from, to: at, ...(sent && { sent }) }) }
+    const move = (by = 0, day: number, why: string, sent?: string) => set(at + by, by, day, why, sent)
     for (let day = 1; day <= until; day++) {
-      if (mood.fades && day > 1) at = Math.max(1, Math.min(top - 1, at))
+      if (mood.fades && day > 1) set(Math.max(1, Math.min(top - 1, at)), 0, day, 'Overnight: the strongest feelings fade')
       // The morning after: did it stay at that, or did nothing come at all?
       for (const r of mine) if (r.day === day - 1) {
         const last = standing(run, r, run.verdicts.filter((v) => v.day < day))
-        if (last) move(r.motive.answers[last.answer]?.over)
-        else if (!run.sent.some((s) => s.to === address && s.day === r.day)) move(r.motive.silent)
+        if (last) move(r.motive.answers[last.answer]?.over, day, `Overnight: it stayed at "${r.motive.answers[last.answer]?.brief}"`)
+        else if (!run.sent.some((s) => s.to === address && s.day === r.day)) move(r.motive.silent, day, 'Overnight: no answer to what they had written')
       }
-      if (mood.fades && day > 1) at = Math.min(top - 1, at)
-      if (mood.cools && day > mood.cools && at > rank(person, mood.start) && !run.sent.some((s) => s.to === address && s.day < day && s.day >= day - mood.cools!)) move(-1)
+      if (mood.fades && day > 1) set(Math.min(top - 1, at), 0, day, 'Overnight: the strongest feelings fade')
+      if (mood.cools && day > mood.cools && at > rank(person, mood.start) && !run.sent.some((s) => s.to === address && s.day < day && s.day >= day - mood.cools!)) move(-1, day, `Overnight: no mail for ${mood.cools} days`)
       for (const v of run.verdicts) if (v.day === day) {
         const said = v.request === talk ? mood.talk?.answers[v.answer] : undefined, once = said ? `${talk} ${day}` : v.request
-        const step = said?.step ?? mine.find((r) => r.id === v.request)?.motive.answers[v.answer]?.step ?? mood.also?.find((x) => x.signal === v.request)?.step ?? 0
-        if (step > 0 && liked.has(once)) continue
+        const answer = said ?? mine.find((r) => r.id === v.request)?.motive.answers[v.answer], also = mood.also?.find((x) => x.signal === v.request), step = answer?.step ?? also?.step ?? 0
+        if (!answer && !also) continue
+        const again = step > 0 && liked.has(once), why = answer?.brief ?? 'Somebody else told them about a mail'
         if (step > 0) liked.add(once)
-        move(step)
+        move(again ? 0 : step, day, again ? `${why} (it has counted ${said ? 'today' : ''} already)`.replace('  ', ' ') : why, v.sent)
       }
     }
     return at

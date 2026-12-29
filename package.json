@@ -6,7 +6,7 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "concurrently -k -n server,client \"node --import ./tools/local.mjs server/main.ts\" \"vite client\"",
+    "dev": "MARLOW_DEBUG=on concurrently -k -n server,client \"node --import ./tools/local.mjs server/main.ts\" \"vite client\"",
     "dev:next": "MARLOW_NEXT=on npm run dev",
     "build": "node tools/build.mjs",
     "play": "node test/play.mjs",

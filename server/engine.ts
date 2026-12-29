@@ -6,6 +6,7 @@ import { answer as machine, isWord } from './terminal.ts'
 import type { LightsSet } from './content.ts'
 import { createBrief } from './brief.ts'
 import { createFavors } from './favors.ts'
+import { createAttitudes } from './attitudes.ts'
 import { createMoods } from './moods.ts'
 import { createPost } from './post.ts'
 import { createTasks, TITLES } from './tasks/index.ts'
@@ -491,7 +492,9 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   /** Whether a person is still who they were. For the map of the states. */
   const fate = (run: Run, person: string): 'here' | 'gone' | 'replaced' => isGone(run, person) ? 'gone' : isReplaced(run, person) ? 'replaced' : 'here'
 
-  return { start, act, ask, judged, decide, requestFor, feels, answered, signal, view, moments, fate, isHeld }
+  const attitudes = createAttitudes(story, moods, replacedOn)
+
+  return { attitudes, start, act, ask, judged, decide, requestFor, feels, answered, signal, view, moments, fate, isHeld }
 }
 export type Engine = ReturnType<typeof createEngine>
 

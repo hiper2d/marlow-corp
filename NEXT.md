@@ -4,6 +4,8 @@ State (2026-12-29, 10:45): **mode active.** The first version is online, days 1 
 
 **Done in the last work session:** ai-agents 0.56. The menu (starting computer, desktop, login window). The design of part one on paper (`content/drafts/part-one.md`). In the second version the dinner goes all the way: photos, badges with moods, a line with Bett's name in four pictures, and she comes back on the evening of day 6 if it was said three times. Ruta reacts to the seventh chair. All tests pass, on both sizes, also with the fake writer and as Vercel gets it. **No real model has written or judged a word of the second version yet.**
 
+**Chat session, 13:55:** Alex asked to see how his mails change people's attitude. There is a debug page now: `npm run dev:next`, click on the well next to "Day" in the taskbar (`#attitudes`, `server/attitudes.ts`). Only with `MARLOW_DEBUG=on`. **Never start strangers with it.** It notes the real steps inside `moodAt`, so a new rule there needs a reason text, too.
+
 **First:** `chat/new/`. Alex has the design in short and knows how to open the dinner. What he says about either comes before everything below.
 
 **Then:** PLAN, "Newest", step 5. The remarks of the first two strangers who played the dinner are listed right under the steps. Fix those, then the open points of step 5 from top to bottom, then new strangers.
