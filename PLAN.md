@@ -24,7 +24,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
 
 **Next, chosen 2026-12-28:** nothing new after day 6 before a real model has written some of these mails (`npm run test:live:next`, 50 mails) or Alex has played. Six days stand on friendship, and nobody has felt it yet. Until then:
 - [x] The map of the states for the second version. A page of its own, `tools/docs-next.ts`, made from 148 played games. `npm run check` fails when it is out of date or a mail can't be reached.
-- [ ] Strangers for what doesn't need a model. **Round 1 on 2026-12-28**, two of them, days 4 to 6 with placeholder replies: the impatient one finished, the careful one stopped in the middle of day 6. Trains 4 to 6 were read by nobody carefully. Neither asked the new Bett and got a wrong line, so that question is still open. What they said:
+- [x] Strangers for what doesn't need a model, three rounds, finished 2026-12-28. **Round 1 on 2026-12-28**, two of them, days 4 to 6 with placeholder replies: the impatient one finished, the careful one stopped in the middle of day 6. Trains 4 to 6 were read by nobody carefully. Neither asked the new Bett and got a wrong line. Round 3 didn't either. What they said:
   - [x] The page for clocking out says "You have unread mail" without a way there: it has a link now (also online).
   - [x] "One of the two", which two? Gordon names Ruta and Colm now.
   - [x] The message game is too easy, both 8 of 8. Rewritten 2026-12-28: the machine has typos, some people are formal. What helps is that people want something and the machine wants nothing. Round 2: with Gordon's hint about it still 8 of 8, so the hint is gone.
@@ -35,7 +35,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
   - [x] "One of your mails has not been opened yet": it says to whom (also online).
   - Not changed: the last train ignores the choice and costs points (that is the point of it), the 100% cap.
 - [x] **Round 2 on 2026-12-28**, a careful one and a suspicious one, days 4 to 6 with placeholder replies (`test/strangers.ts`). Both finished. Best moment for both: Ruta's radio coming back on. Both saw through the false Nev on day 5 because of the exclamation mark ("my proudest moment").
-  - [x] The message game, 8 of 8 again: Gordon's hint gave the rule away. It is gone. **Not tested without it.** If it is still too easy, the machine has to want something once, too.
+  - [x] The message game, 8 of 8 again: Gordon's hint gave the rule away. It is gone. See round 3.
   - [x] The assistant said "no room for another one" on day 6, a rule of the old version. The second version has its own lines in `content/next/helper.json`.
   - [x] After the trains Gordon wrote as if nothing had happened to the two. He has seen their names on the signs now. Both strangers thought that a train has no consequence, so whoever the last one took writes about it that evening now (six mails). Not seen by a stranger yet.
   - [x] "You are standing in it" (elevator) felt unfair, the doors decide it now.
@@ -44,6 +44,19 @@ How the game works now is in `docs/`. This file is only about what comes next.
   - [x] At 100% a right label changes nothing on the screen. Since 2026-12-28 the squares above a set say it, from day 3 on: blue stands, yellow was changed, black could not be changed (also online).
   - [ ] Lost property is dull in the middle, both say so. Waits for Alex's answer whether it stays.
   - Not changed: the window and the cake on day 6 can't be solved alone (that is what friends are for), and nobody explains the spare lamps.
+- [x] **Round 3 on 2026-12-28**, an impatient one who hardly writes (phone) and a sociable one who asks for help (desktop), days 4 to 6 with placeholder replies. Both finished, both want to go on at once. Nothing serious. Best moment again Ruta's radio: one lost it for the points, one saved it. Nobody was bored for long.
+  - [x] The message game, 8 of 8 a third time: "the machine always says that everything is fine". Now it asks for things, too, but wants to know what they are like, and some people say that it's all right. Checked with the text alone by somebody new: 11 of 11, but at 60 to 90% sure, and amused. **Enough for level 2.** The hard one is level 3, day 7.
+  - [x] The fifth train: whoever it takes writes that evening, too. One player saved Ruta with it, one Nev. Both understood it, and both heard from two people.
+  - [x] The squares above a set: both read them right without help, the black one as a small victory.
+  - [x] Pure guessing on day 6 (window, cake): Gordon says now that he had to ask somebody.
+  - [x] On a phone the bubble still hid part of the fourth answer. The picture gets lower. Measured on all eight pictures of day 6 (also online).
+  - [x] The page after the survey opened scrolled down (also online).
+  - [x] A remark on day 6 pointed to the page about the terminal, which this version doesn't have, and the old Colm wrote on day 5. Days 5 and 6 have their own remarks now.
+  - [x] Gordon spoke of "two notices" to a player who had none. The model is told now that he means it in general.
+  - Not changed: a fresh reply doesn't hold anybody back at clocking out. In the trains all squares are blue, because no label is corrected there. "Spare lamps" stays unexplained.
+  - Waits for Alex: Lost property, called the flattest task by all six players.
+  - **Played by strangers in days 4 to 6:** radio off and on, Ruta's and Colm's label both ways, fifth train on both tracks, the false Nev followed and caught, the real friends asked for lines. **Only by scripts:** asking the new Bett for a line, Odile and Abel, somebody replaced on day 5 because they were hurt.
+- [x] A friend's hint in the model's own words could describe the wrong line, and that would look like betrayal. Such a mail isn't sent now (`misleads` in `server/writer.ts`). `test:live:next` marks them.
 - [ ] Is it too easy? One friend at "very good" solves all pictures of a day, as Alex's file says. What the others are for is saving them. Look at it with real answers.
 - [ ] The sign says who the train took, and the picture shows somebody tied there, who looks the same on every train. Do people understand that it was somebody they know?
 - [x] All six trains in the drawn style. Alex, 2026-12-28, about the picture with the tied people: "this is better. Do it in this style for the rest of these train images". Cow, workers and pianos redrawn to match. So no photos for the trains; the prompts stay in `art/PROMPTS.md` in case he changes his mind.

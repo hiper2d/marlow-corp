@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { DOMAIN, type Comment, type Question } from '../../shared/types.ts'
 import type { PageProps } from './App.tsx'
 
@@ -32,9 +32,12 @@ export function Survey({ questions, work, act }: { questions: Question[]; work: 
 }
 
 export function Feedback({ comments, more }: { comments: Comment[]; more: boolean }) {
+  // The questions were long, and the button was at their end.
+  const top = useRef<HTMLHeadingElement>(null)
+  useEffect(() => { top.current?.closest('.page')?.scrollTo(0, 0) }, [])
   return (
     <>
-      <h2>Thank you. Your set is finished.</h2>
+      <h2 ref={top}>Thank you. Your set is finished.</h2>
       <p>This is what others wrote about it.</p>
       {comments.map((c, i) => (
         <article key={i} className="well comment">

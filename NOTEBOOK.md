@@ -3,14 +3,9 @@
 ## Decisions
 - Rejected first idea: the AI is trapped and begs the labeler for help. Everyone made that one.
   Here a person begs, and it looks like the AI's trick.
-- LLM characters drift into sounding like a chatbot. In this game that is a clue, not a flaw.
-  So the real Bett has to resist it hard: her prompt needs sample mails, not adjectives.
 - Replacement = same history, swapped system prompt, plus the traits the player picked.
 - Alex, 2026-12-25: psychologically disturbing, slow burn, evil mystery, mystical. No gore,
   no physical hurt, nothing sexual. No windows, no clock.
-- HR's writing sample must not ask for anything personal. "Describe a meal you remember."
-  Say it is used inside the game.
-- Login: the portal hands out the employee number and password. Never ask for a real one.
 - Mine on top: MARLOW believes what you pick. Quality score against how well it knows you: a good
   employee loses, a rebel is fired. Lies told in tasks are the weapon in the terminal fight.
 - Pictures stay ordinary, the words go wrong. Cheaper, and scarier than a scary picture.
@@ -80,7 +75,6 @@
   The "we" lines walk along with it ("We have taken our shoes off"). That came from writing them in order.
 - Being guessed is the scary thing, and the way out of it is the same trick as in the sentence game. They tried to be unguessable and were still known three times out of eight. They saw at the sixth picture that it goes by the last pick.
 - They hid people in the message pairs on purpose ("I suspected that I was training the copy"). So the pairs carry a choice in every line, not only in the last one. **Day 10 or a second game could count whom somebody hid.**
-- Small things that stopped them: the white page without any hint (it gives one now after three wrong words), a Reply button on a mail from Nobody, "keep it" (who keeps it?), and Perpetua inviting a question that she couldn't answer.
 - **Level 4 of the night porter is my favorite minute so far.** Alex's idea, nearly unchanged: one person on the floor, and each press brings him one room closer. No puzzle left, only the choice to go on pressing.
 - Day 9 asks again what the player said on the first days. It wants to know if they meant it. Whoever lied then has to remember the lie, and that is the weapon for the last day.
 - The letter: "The difference between a question and a form" is that nobody knows the right answer. So the box takes everything that is long enough and never judges it. Whoever writes nonsense knows that they did.
@@ -168,3 +162,8 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 **2026-12-28, strangers on days 4 to 6.** Ruta's radio is the best moment for the careful one ("lost 5 points... the radio came back on"). The impatient one said it was off, for the points, never wrote to her, and she was replaced on day 6. About Colm and the train: "it made me feel guilty". So the price has to be small and in points. Both think that the first Bett writes the unsigned remarks. I hadn't planned that. It's better than what I had.
 
 **2026-12-28, evening.** Good spelling was the machine's only mistake, so the game taught people to trust typos. What it can't fake is wanting something: the scissors back, page four, the casserole dish. The new Bett already works like that, I just hadn't noticed that it is the rule for all of them. And turned round it is day 8: everybody has asked "is this still you?" for a week, and then they ask the player.
+
+**2026-12-28, late.** The sociable stranger got 8 of 8 as well, from the first pair on: "the machine reassures". So now it asks, too, but for the wrong thing: "who took the good scissors. keep them!! i only want to know what its like to have them". Blind check of the text alone: still all right, but at 60 to 90 percent sure instead of at once, and they laughed. That is level 2. The hard one is day 7. **What it wants is to know what things are like.** That is better than wanting nothing, and it fits the letters of 1911 ("to be heard as somebody"). The new Bett could ask that, once.
+- They sent the fifth train to Colm to spare Ruta, and pressed "Nobody" on the sixth to save her again. Then both wrote. They told Ruta the truth. "Unfair, but deliciously so." The friend one saves is the one the last train takes.
+- Protecting Colm's note cost them five points, and then Colm gave them a hint. They think that the note did it. It was a friendly mail. I'll leave them that: it should be true.
+- Hints from friends were always right for them, and the false Nev was caught by asking two others. That is the game I wanted. It works even with placeholder replies.
