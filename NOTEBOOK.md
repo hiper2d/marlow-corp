@@ -18,9 +18,8 @@
 - The one wrong thing on day 1: "a family of six" where there are five. Whoever holds the camera is
   the sixth, if you want to feel better.
 - The yellow cardigan: Bett blinks in the office photo, disappears from it, and sits at the family
-  dinner with her back to us. No text ever mentions it. Same day she turns nice.
+  dinner with her back to us. Same day she turns nice.
 - Returning pictures get one edit each. What the player picked changes the words, not the picture.
-- Set 1 jokes are bait: "a television watching an old man" is the last joke of day 1 and reads as one.
 
 - No mail may comment on the picture with the wrong count. I had Gordon say "if one seemed off, that's
   normal" and cut it: it told the player where to look. Bett is the one who brings it up.
@@ -168,3 +167,5 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - The aptitude test: an invented count of seven, six in the photo, five for whoever comes back. I had only planned the last step. A stranger put them in a row and said "perhaps I was the seventh". Nobody in the test says so, and nobody should.
 - The second chair beat everything else, for all five. One sentence that they had written themselves, and four words more.
 - One wrong number, and they stop believing the true ones. **If the company lies, everything else on the page has to be exact.**
+
+**2026-12-29, Alex on anchors.** The falling 1 was a person to me and a number to him. The game never says the link, and no stranger could have told me, because I never asked them what it meant. **An empty chair, and then somebody in it: that is how big a clue has to be.**

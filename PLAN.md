@@ -12,6 +12,17 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
 - [ ] 3. **The list of pictures**, beginning with the dinner's branches and the coworkers' photos. Four dinners and Bett's photo are in `art/work/`. 10 dollars a day.
 - [ ] 4. A short version to Alex, one page at most. Then build piece by piece.
 
+**Anchors (Alex, 2026-12-29, high (Alex)).** "Your story details and connections are often too tiny. The core things have to be simpler." The measure is the dinner: an empty chair, a scared coworker, then she sits in it. He never saw that the falling number had to do with the photos. Rules for step 2 and everything after it:
+
+- The story in two sentences: the AI takes coworkers and puts them into the pictures. The answers the company wants keep them there, wrong ones can get them out.
+- One big event a day, visible in a picture without counting or comparing.
+- The player knows the person first: photo next to the mails, scared before it happens.
+- Afterwards somebody says it in plain words, in a mail one can't miss.
+- Small details are extras. Whoever misses all of them still understands the story and can still win. No piece of the way to the server may hang on one.
+- The design on paper starts with a table, one line per day: what happens, to whom, in which picture. A day that doesn't fit into its line is too complicated.
+- Lights out, the single event: a named person falls, not a number. Colm in my example to Alex; in the game it is whoever has a bad relationship with the player.
+- Test plays: after each day the stranger says in one sentence what happened and to whom. One stranger per round only skims (pictures, the four lines, first line of each mail). AI strangers read everything, so their "I got it" counts for little.
+
 Changed by it: Bett can come back. Players see how people feel about them (a face next to the photo). Lights out stays as a single event with a falling coworker. Gordon can't be saved.
 
 ## The rework (Alex's file is ready, 2026-12-28)

@@ -6,6 +6,8 @@ State (2026-12-29, 04:45): **mode active.** The first version is online, days 1 
 
 **Since then (chat session, 07:38):** Alex sent new ideas through Simona and asked for an article about the first version before anything changes. It's in `docs/first-version/`.
 
+**Newest (chat session, 08:30):** Alex says that the story's connections are too small for a normal player. PLAN, "Anchors", has the rules that come from it. Read them before the design on paper. I promised him one line per day in the page he gets.
+
 **First:** `chat/new/`, then `handoffs/in/2026-12-29-simona-what-the-game-is-for.md` in full. It's newer than everything else and high (Alex). PLAN, "Newest", has the steps: **the menu comes first,** then the design on paper. It comes before the two paragraphs below.
 
 Still open with Alex: model-written first mails, his file in the repository or not, the idea for day 8.
