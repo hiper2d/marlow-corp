@@ -85,7 +85,7 @@ Who is afraid of what is in `content/next/moods.json` (`fear`), the rules are in
 | `npm run dev:next` | As `dev`, with the second version switched on: http://localhost:5173/?next |
 | `npm run play:next` | Its first day and days 4 to 6 in a real browser, with the fake writer |
 | `node test/strangers.ts 4 2` | For test plays of the second version: starts it with the fake writer and prints two logins on the morning of day 4. One player per host name (`127.0.0.1`, `localhost`), because the browser shares the login |
-| `npm run test:live:next` | Real models and the real judge, 50 mails, the last 11 about days 3 to 5. Needs keys and costs money. `-- --dry` costs nothing |
+| `npm run test:live:next` | Real models and the real judge, 55 mails, the last 12 about days 3 to 5. Needs keys and costs money. `-- --dry` costs nothing |
 
 ## The map of the states
 

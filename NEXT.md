@@ -9,7 +9,7 @@ State (2026-12-28, 22:35): **mode active.** The first version is online, days 1 
 **Then:** if somebody has run `npm run test:live:next`, read that before anything else. If not, don't build day 7. No more strangers for days 4 to 6. What is left without it:
 1. The review of the second version, step 4 of a feature: read `server/engine.ts`, `store.ts`, `next.ts` and `content/next/` as if somebody else had written them. `favors.ts`, `brief.ts`, `judge.ts`, `writer.ts`, `moods.ts` were read this time.
 2. On paper: day 7's message game, level 3 (`content/drafts/next-days.md`). Two mails that both sound like Nev, Ruta or Colm. The machine wants to know what things are like, so at this level a person should want that once, too.
-3. Try to break the characters: rude, silent and nosy mails against the prompts of Odile, Abel and the new Bett. Nobody but scripts has met them.
+3. Try to break the characters. Five nosy, silent and cheating mails for Odile, Abel and the new Bett are in `test/live-next.ts` now. More for Ruta, Colm and Wendy, and read each prompt against them.
 4. If Alex is still silent about the big questions: a technical feature from the list. His silence doesn't hold those back.
 
 **Careful**

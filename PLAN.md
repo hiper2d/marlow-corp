@@ -22,7 +22,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
 - [ ] 5. Days 4 to 9 with the new people, then the ending. **Days 4, 5 and 6 are built.** Day 7 waits until somebody has read real answers, see "Next" below. A paper draft of days 7 to 10 is in `content/drafts/next-days.md`: on day 8 the friends doubt the player, who has to prove who they are.
 - [ ] 6. Video, when we know what the pictures look like.
 
-**Next, chosen 2026-12-28:** nothing new after day 6 before a real model has written some of these mails (`npm run test:live:next`, 50 mails) or Alex has played. Six days stand on friendship, and nobody has felt it yet. Until then:
+**Next, chosen 2026-12-28:** nothing new after day 6 before a real model has written some of these mails (`npm run test:live:next`, 55 mails) or Alex has played. Six days stand on friendship, and nobody has felt it yet. Until then:
 - [x] The map of the states for the second version. A page of its own, `tools/docs-next.ts`, made from 148 played games. `npm run check` fails when it is out of date or a mail can't be reached.
 - [x] Strangers for what doesn't need a model, three rounds, finished 2026-12-28. **Round 1 on 2026-12-28**, two of them, days 4 to 6 with placeholder replies: the impatient one finished, the careful one stopped in the middle of day 6. Trains 4 to 6 were read by nobody carefully. Neither asked the new Bett and got a wrong line. Round 3 didn't either. What they said:
   - [x] The page for clocking out says "You have unread mail" without a way there: it has a link now (also online).
@@ -54,7 +54,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
   - [x] A remark on day 6 pointed to the page about the terminal, which this version doesn't have, and the old Colm wrote on day 5. Days 5 and 6 have their own remarks now.
   - [x] Gordon spoke of "two notices" to a player who had none. The model is told now that he means it in general.
   - Not changed: a fresh reply doesn't hold anybody back at clocking out. In the trains all squares are blue, because no label is corrected there. "Spare lamps" stays unexplained.
-  - Waits for Alex: Lost property, called the flattest task by all six players.
+  - Waits for Alex: Lost property, called dull or flat by all four players of rounds 2 and 3.
   - **Played by strangers in days 4 to 6:** radio off and on, Ruta's and Colm's label both ways, fifth train on both tracks, the false Nev followed and caught, the real friends asked for lines. **Only by scripts:** asking the new Bett for a line, Odile and Abel, somebody replaced on day 5 because they were hurt.
 - [x] A friend's hint in the model's own words could describe the wrong line, and that would look like betrayal. Such a mail isn't sent now (`misleads` in `server/writer.ts`). `test:live:next` marks them.
 - [ ] Is it too easy? One friend at "very good" solves all pictures of a day, as Alex's file says. What the others are for is saving them. Look at it with real answers.
