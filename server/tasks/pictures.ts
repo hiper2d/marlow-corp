@@ -64,6 +64,8 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
     const { mercy } = story, minds = mercy?.day === run.day && moodAt(run, mercy.person) <= rank(mercy.person, mercy.grudge)
     return { text: said[wanted(run, set, task)[0]], stuck: false, full: !!task.stays?.includes(pick.description), ...(minds && { sigh: picksIn(run, set).filter((p) => !isRight(run, p)).length > 1 ? 2 as const : 1 as const }) }
   }
+  /** The same for the whole set, for the squares above the picture. At 100% it is the only sign that a label was right. */
+  const marks = (run: Run, set: PictureSet): Work['marks'] => set.corrects ? picksIn(run, set).map((p) => isRight(run, p) || run.spared === p.picture ? 'kept' : isHeld(run, p.picture) ? 'stuck' : 'changed') : null
   /** The line the player gave to a picture, in words. */
   function picked(run: Run, picture: string): string {
     const pick = run.picks.find((p) => p.picture === picture), set = pick && story.sets[pick.set]
@@ -99,7 +101,7 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
       if (!right && mercy?.day === run.day && !run.spared && !isHeld(run, pick.picture) && feelsLike(run, mercy.person, mercy.from)) { run.spared = pick.picture; return { points: 0, learned: 0 } }
       return marked(story, right)
     },
-    after: (run, set) => ({ corrected: corrected(run, set), guessed: guessed(run, set) }),
+    after: (run, set) => ({ corrected: corrected(run, set), marks: marks(run, set), guessed: guessed(run, set) }),
   }
   return { kind, isHeld, isRight, picked, corrected, answerTo, lieTo, mend }
 }

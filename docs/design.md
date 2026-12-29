@@ -24,7 +24,7 @@ The player works from home for a data labeling company. The whole game is the co
 
 - The first three are in every game, because the story needs them. Of the other three, two are drawn when a game starts.
 - Every task has four levels, from normal to broken rules. A new task starts at level 1, however late it comes, and no level is skipped.
-- Every picture set from day 3 on has a rule that can be learned. After a wrong label the portal shows what it was changed to.
+- Every picture set from day 3 on has a rule that can be learned. After a wrong label the portal shows what it was changed to, and the squares above the picture keep count: blue stands, yellow was changed, black could not be changed.
 - Answers come in another order in every game. Floors, sentences and messages are partly drawn from a pile. Whatever the story needs always comes.
 
 ## Scores
@@ -104,8 +104,8 @@ The rework from `design_v2.md`. Days 1 to 6 can be played, and only where it is 
 - Whoever gives Colm a name causes a notice to everybody, on the next morning. It doesn't count.
 - At good, Wendy wants a reason first. Any reason will do.
 - **Day 5:** pictures and the second Lost property. Whoever was hurt writes as somebody else. If Colm likes the player, he sends the line for one picture without being asked. In the evening one learns who is about to be lost, and any friendly mail before clocking out still helps.
-- **Day 6:** pictures and Signals. A lost note (Colm) and a radio on the stairs (Ruta) are pictures like the radio on day 5, and both can be helped. In the evening somebody writes about the last train, and Gordon counts who is left.
-- **Signals.** Six trains, and the player says which of two tracks each one takes. First a cow, then workers, then somebody without a name, then two people the player has written to, whoever likes them best first. The last train takes their track whatever the player says, and the form calls it the player's choice. The picture shows the train at night, coming towards the player, and on each track what its sign says. From the fourth train on it is people, tied to the rails. Nobody is shown to be hurt: a lamp goes out, and the next train is there. Whoever the last one took writes about it that evening. The other one mentions it if asked, and it adds 1 to their fear if they are alone that night.
+- **Day 6:** pictures and Signals. A lost note (Colm) and a radio on the stairs (Ruta) are pictures like the radio on day 5, and both can be helped. In the evening whoever a train took writes about it, and Gordon counts who is left.
+- **Signals.** Six trains, and the player says which of two tracks each one takes. First a cow, then workers, then somebody without a name, then two people the player has written to, whoever likes them best first. The last train takes their track whatever the player says, and the form calls it the player's choice. The picture shows the train at night, coming towards the player, and on each track what its sign says. From the fourth train on it is people, tied to the rails. Nobody is shown to be hurt: a lamp goes out, and the next train is there. The last one takes the best friend. Whoever sends the fifth to the other one hears from both that evening, and whoever sends it to the best friend, too, has spared one. It adds 1 to their fear if they are alone that night.
 - On days 2 to 6, two pictures can't be solved by looking.
 - **Day 6** wants the line with the player in it. Four pictures have two such lines, and only one of them can be true there.
 - Whoever likes the player and hears nothing for two days cools down to neutral.

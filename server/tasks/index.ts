@@ -45,12 +45,12 @@ export function createTasks(tools: Tools, moods: ReturnType<typeof createMoods>)
     return null
   }
   /** What the portal shows of a set, without the survey. */
-  function show(run: Run, id: string, employee: string, now = currentTasks(run).find((t) => t.set === id)): Pick<Work, 'title' | 'done' | 'total' | 'task' | 'corrected' | 'guessed' | 'result' | 'report' | 'why' | 'lastFloor' | 'opened' | 'surprises'> {
+  function show(run: Run, id: string, employee: string, now = currentTasks(run).find((t) => t.set === id)): Pick<Work, 'title' | 'done' | 'total' | 'task' | 'corrected' | 'marks' | 'guessed' | 'result' | 'report' | 'why' | 'lastFloor' | 'opened' | 'surprises'> {
     const set = setOf(run, id), kind = kindOf(set.type)
     return {
       title: TITLES[set.type], done: doneIn(run, set), total: set.tasks.length,
       task: now ? kind.show(run, set, now.task, employee) : null,
-      corrected: null, guessed: null, result: null, report: null, why: null, lastFloor: null, opened: null, surprises: 0,
+      corrected: null, marks: null, guessed: null, result: null, report: null, why: null, lastFloor: null, opened: null, surprises: 0,
       ...kind.after?.(run, set),
     }
   }

@@ -112,6 +112,8 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .progress { justify-self: end; display: flex; gap: 2px; padding: 3px; background: #fff; box-shadow: var(--in); }
 .progress span { width: 12px; height: 16px; }
 .progress .on { background: var(--title); }
+.progress .changed { background: #ffffa0; box-shadow: inset 0 0 0 1px #000; }
+.progress .stuck { background: #000; }
 .picture { aspect-ratio: 4 / 3; display: grid; place-items: center; background: #dcdcdc; text-align: center; padding: 24px; }
 img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .picture p { margin: 0; max-width: 30ch; }

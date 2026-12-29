@@ -76,6 +76,8 @@ export type Work = {
   feedback: Comment[] | null
   /** The last label was not the one that was wanted. This is what it says now, or, if it is `stuck`, still. */
   corrected: { text: string; stuck: boolean; /** It would have held, but another one does already. */ full: boolean; /** Nobody felt like correcting it, and it costs nothing. */ left?: true; /** Somebody had to correct it and minds: 1 for the first time, 2 for later ones. */ sigh?: 1 | 2 } | null
+  /** What became of each label so far, where the portal corrects them: it stands, it was changed, or it could not be. */
+  marks: ('kept' | 'changed' | 'stuck')[] | null
   /** On level 4: which line it had written down before the player took one, what it thinks of them, and how often it was right so far. */
   guessed: { text: string; same: boolean; why: string; known: number } | null
   /** After the message pairs: how many people the player recognized. */

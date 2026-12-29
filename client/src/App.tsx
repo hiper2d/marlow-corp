@@ -306,9 +306,10 @@ function WorkList({ work }: { work: Work[] }) {
 }
 
 export function Progress({ work }: { work: Work }) {
+  const marks = work.marks, changed = marks?.filter((m) => m !== 'kept').length
   return (
-    <div className="progress" role="progressbar" aria-label="Set progress" aria-valuemin={0} aria-valuemax={work.total} aria-valuenow={work.done}>
-      {Array.from({ length: work.total }, (_, i) => <span key={i} className={i < work.done ? 'on' : ''} />)}
+    <div className="progress" role="progressbar" aria-label="Set progress" aria-valuemin={0} aria-valuemax={work.total} aria-valuenow={work.done} aria-valuetext={marks ? `${work.done} of ${work.total}, ${work.done - changed!} as expected` : undefined}>
+      {Array.from({ length: work.total }, (_, i) => <span key={i} className={i < work.done ? `on ${marks?.[i] ?? ''}` : ''} />)}
     </div>
   )
 }

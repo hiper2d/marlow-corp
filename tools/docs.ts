@@ -45,7 +45,7 @@ export function say(c: Condition, inside = false): string {
   if ('held' in c) return `the label on ${choices[c.held]?.name} holds`
   if ('loose' in c) return `the label on ${choices[c.loose]?.name} does not hold`
   if ('taken' in c) return `somebody else answers for ${first(c.taken)} now`
-  if ('routed' in c) return `the last train took the track of ${first(c.routed)}`
+  if ('routed' in c) return `a train took the track of ${first(c.routed)}`
   if ('slipping' in c) return `${first(c.slipping)} will be somebody else tomorrow, if nothing changes`
   if ('not' in c) return `not: ${say(c.not, true)}`
   // Two mails can have the same subject, and once is enough.

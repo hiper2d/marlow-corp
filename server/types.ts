@@ -18,7 +18,7 @@ export type Condition =
   | { held: string } // a picture whose label could not be corrected
   | { loose: string } // a picture that has its label, and nothing holds it
   | { taken: string } // a person whom their fear has got: somebody else answers now
-  | { routed: string } // the last train took this person's track
+  | { routed: string } // a train took this person's track today
   | { slipping: string } // a person who will be somebody else tomorrow, if nothing changes today
   | { not: Condition }
   | { all: Condition[] }

@@ -386,11 +386,27 @@ test('a train only frightens somebody who is alone that night', () => {
   assert.ok(night(true) > night(false))
 })
 
-test('day 6: whoever the last train took writes about it, and Gordon counts who is left', () => {
+test('day 6: the fifth train decides whether one friend writes about it or two', () => {
+  const evening = (fifth: string) => { const g = fresh(); toDay(g, 5); for (const x of ['ruta', 'colm']) write(g, x, 'Hello', 'chat'); toDay(g, 6); for (const id of ['k01', 'k02', 'k03', 'k04', 'k05', 'k06']) g.e.act(g.p, { type: 'route', train: id, track: id === 'k05' ? fifth : 'a' }); assert.ok(workDay(g.e, g.p, any(0))); return g.p.run.mail.flatMap((m) => 'text' in m && m.text.startsWith('train') ? [m.text] : []) }
+  assert.equal(evening('a').length, 1); assert.deepEqual(evening('b').sort(), ['traincolm', 'trainruta'])
+})
+
+test('the squares above a set say which labels stood, from the day on which they are corrected', () => {
+  const g = fresh(), marks = () => g.e.view('1', g.p).work[0].marks
+  toDay(g, 2); assert.equal(marks(), null); toDay(g, 5); assert.deepEqual(marks(), [])
+  const set = next.sets.set05; if (set.type !== 'picture') throw new Error('no pictures')
+  const label = (i: number, id: string) => g.e.act(g.p, { type: 'pick', picture: set.tasks[i].picture, description: id })
+  label(0, set.tasks[0].right[0]); const t = set.tasks[1], wrong = Object.keys(t.descriptions).find((d) => !t.right.includes(d) && !t.stays?.includes(d))!
+  label(1, wrong); assert.deepEqual(marks(), ['kept', 'changed'])
+  for (let i = 2; i < set.tasks.length; i++) label(i, set.tasks[i].stays?.[0] ?? set.tasks[i].right[0])
+  assert.ok(marks()!.includes('stuck'))
+})
+
+test('day 6: whoever a train took writes about it, and Gordon counts who is left', () => {
   const evening = (keep: string[]) => { const g = fresh(); while (g.p.run.day < 6) { if (g.p.run.day > 1) for (const x of keep) write(g, x, 'Hello', 'chat'); toDay(g, g.p.run.day + 1) } for (const x of keep) write(g, x, 'Hello', 'chat'); assert.ok(workDay(g.e, g.p, any(0))); return g.p.run.mail.flatMap((m) => 'text' in m && m.day === 6 && !m.text.startsWith('warning') ? [m.text] : []) }
-  assert.deepEqual(evening([]), ['day6', 'rutarested', 'colmrested', 'trainnev', 'mugsnone'])
+  assert.deepEqual(evening([]), ['day6', 'rutarested', 'colmrested', 'trainnev', 'trainwendy', 'mugsnone'])
   assert.deepEqual(evening(['ruta']), ['day6', 'colmrested', 'fourteen', 'trainruta', 'mugsone'])
-  assert.deepEqual(evening(['ruta', 'colm']), ['day6', 'fourteen', 'colmnote', 'trainruta', 'mugsboth'])
+  assert.deepEqual(evening(['ruta', 'colm']), ['day6', 'fourteen', 'colmnote', 'trainruta', 'traincolm', 'mugsboth'])
 })
 
 test('whoever was taken over lies, except where the truth costs a colleague', () => {
