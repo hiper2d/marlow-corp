@@ -22,7 +22,7 @@ How the game works now is in `docs/`. This file is only about what comes next.
 - [ ] 5. Days 4 to 9 with the new people, then the ending. **Days 4, 5 and 6 are built.** Day 7 waits until somebody has read real answers, see "Next" below. A paper draft of days 7 to 10 is in `content/drafts/next-days.md`: on day 8 the friends doubt the player, who has to prove who they are.
 - [ ] 6. Video, when we know what the pictures look like.
 
-**Next, chosen 2026-12-28:** nothing new after day 6 before a real model has written some of these mails (`npm run test:live:next`, 55 mails) or Alex has played. Six days stand on friendship, and nobody has felt it yet. Until then:
+**Next, chosen 2026-12-28:** nothing new after day 6 before a real model has written some of these mails (`npm run test:live:next`, 71 mails) or Alex has played. Six days stand on friendship, and nobody has felt it yet. Until then:
 - [x] The map of the states for the second version. A page of its own, `tools/docs-next.ts`, made from 148 played games. `npm run check` fails when it is out of date or a mail can't be reached.
 - [x] Strangers for what doesn't need a model, three rounds, finished 2026-12-28. **Round 1 on 2026-12-28**, two of them, days 4 to 6 with placeholder replies: the impatient one finished, the careful one stopped in the middle of day 6. Trains 4 to 6 were read by nobody carefully. Neither asked the new Bett and got a wrong line. Round 3 didn't either. What they said:
   - [x] The page for clocking out says "You have unread mail" without a way there: it has a link now (also online).
@@ -56,6 +56,16 @@ How the game works now is in `docs/`. This file is only about what comes next.
   - Not changed: a fresh reply doesn't hold anybody back at clocking out. In the trains all squares are blue, because no label is corrected there. "Spare lamps" stays unexplained.
   - Waits for Alex: Lost property, called dull or flat by all four players of rounds 2 and 3.
   - **Played by strangers in days 4 to 6:** radio off and on, Ruta's and Colm's label both ways, fifth train on both tracks, the false Nev followed and caught, the real friends asked for lines. **Only by scripts:** asking the new Bett for a line, Odile and Abel, somebody replaced on day 5 because they were hurt.
+- [x] **Review of the second version, 2026-12-29** (step 4 of a feature): engine, favors, brief, writer, store, next, all texts in `content/next/`. Found and fixed:
+  - [x] Wendy asks for a reason, and a mail with only the reason in it ("a wasp sat on the button") counted as nothing. Now it is enough.
+  - [x] Every short answer had that problem: the judge saw one mail alone, so "and this one?" or "five" meant nothing. In the second version it also gets the mail that the player is answering. **Not tried with a real judge yet,** six such mails are in `test:live:next`.
+  - [x] Whoever asked Colm for an address, got no answer that day (all models slow) and lost him overnight had a game in which no mail was ever answered again. Whoever takes over reads the old mail anew now.
+  - [x] "I write with Ruta. Who else is there?" gave Ruta's address.
+  - [x] On day 4 one could clock out without having read Colm's warning.
+  - [x] Old answers that aren't true in this version: about Lights out and the sentence game, Gordon and the new Bett about a Ruta who is gone. Taken out by name (`UNSAID` in `server/next.ts`). The new Bett has her own facts.
+  - [x] Remarks on day 5 were signed by Odile, or written like Colm, when somebody else had taken over.
+  - [x] Mails that a model still has to write are in `server/post.ts` now.
+  - Measured with 400 random games each, nobody written to: whoever labels everything right that can be seen gets no notice at all, even if they guess every hard picture, every pair and all of Lost property. With 2 of 10 ordinary pictures wrong a quarter is fired by day 5, with 3 of 10 more than half. So the hard pictures punish nobody for being alone, only being careless does.
 - [x] A friend's hint in the model's own words could describe the wrong line, and that would look like betrayal. Such a mail isn't sent now (`misleads` in `server/writer.ts`). `test:live:next` marks them.
 - [ ] Is it too easy? One friend at "very good" solves all pictures of a day, as Alex's file says. What the others are for is saving them. Look at it with real answers.
 - [ ] The sign says who the train took, and the picture shows somebody tied there, who looks the same on every train. Do people understand that it was somebody they know?
@@ -101,6 +111,8 @@ How the game works now is in `docs/`. This file is only about what comes next.
 **Ready for it since 2026-12-27:** the list of pictures (`art/PROMPTS.md`, with a test of eight first), the design for moods, waiting and first mails (`content/drafts/waiting.md`, seven steps that can each go live alone), and the tasks in files of their own (`server/tasks/`).
 
 "Replies only from the AI" stops at what is built: the notes per person would be written for people who are about to change.
+
+**What comes next, decided 2026-12-29:** the review was the last thing that the rework needed from me alone. Day 7 waits for real answers or for Alex, its message game is ready on paper (`content/drafts/next-days.md`). Until then a technical feature, because those don't wait for his feedback: **Pages outside the game, beginning with the aptitude test for guests.** It needs no key, no account and no plot from the rework. Accounts, profile, payment and languages each wait for an answer from him.
 
 ## The features
 
@@ -201,7 +213,8 @@ Fixed 2026-12-26: the four things from day 9 (Gordon on the toaster, Bett's "som
 ## Tech debt
 
 - ai-agents logs mails to the console, silenced in `server/models.ts`. Alex has the spec (channel, 2026-12-26). When a new version is out: update, use `content: false`, remove the workaround, keep the test.
-- `engine.ts` has about 535 lines. What a model gets is in `server/brief.ts` since 2026-12-28. Next could be the waiting mails (`ask`, `judged`, `fail`, `answered`).
+- `engine.ts` has 485 lines since the waiting mails moved to `server/post.ts` (2026-12-29). Next could be the white page (`type`, `kept`).
+- The judge of the first version still sees one mail alone. If the change works with real answers in the second, take the `story.edition` out of `earlierMail` in `server/brief.ts`.
 - A pressed button is disabled at once in the tasks. Tried with a keyboard on 2026-12-28: nothing has the focus then, but Tab goes on inside the new task, so one can play. What a screen reader says is still untested (feature "Clues without pictures and sounds").
 - The map is generated in one long file (`tools/docs.ts`), fine for now.
 - Slow mail (`pace`) is built, tested and switched off. When only models answer, it can go.

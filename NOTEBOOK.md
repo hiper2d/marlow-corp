@@ -105,15 +105,13 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Training repairs the score. Without it a rebel is simply fired; with it, disagreeing has a price instead of an
   end. Its quiz also shows what the company calls right this week, which is a clue.
 - A guest should leave with one question, not a scare: when did I apply before?
-- Music: a note missing for each lost person. Someone may notice on day 6 that the tune has a hole in it.
-  That needs single notes played by code, not one finished track. Suno can't do it.
 
 ## Moods (2026-12-26)
 - A misjudged mail reads like a bug, not like a mood. Sentences that depend on a verdict must also be true if the verdict is wrong.
 - Bett's "lovely to hear from you" is what she would never say, and on day 4 she says it. Wait for somebody to notice.
 - Five states made favors cheaper to write and dearer to get: a name is worth one yes, a lost notice two. Between the two lies the player who only did it once.
 - The Helpdesk rewards not playing. Whoever shrugs is liked more than whoever says nothing. I like that this game has a person in it who wants you to stop.
-- Two players sat in front of a broken login for five minutes, and it sounded like the portal talking. **A real failure has to step out of the story, or it becomes a bad puzzle.**
+- **A real failure has to step out of the story, or it becomes a bad puzzle.**
 - Wendy's goodbyes should come back. "I'll keep it in a safe place, with the others." Whose voice reads them out?
 
 ## On paper (2026-12-27)
@@ -167,3 +165,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - They sent the fifth train to Colm to spare Ruta, and pressed "Nobody" on the sixth to save her again. Then both wrote. They told Ruta the truth. "Unfair, but deliciously so." The friend one saves is the one the last train takes.
 - Protecting Colm's note cost them five points, and then Colm gave them a hint. They think that the note did it. It was a friendly mail. I'll leave them that: it should be true.
 - Hints from friends were always right for them, and the false Nev was caught by asking two others. That is the game I wanted. It works even with placeholder replies.
+
+**2026-12-29.** The best joke in the game was broken and no test said so: Wendy asks for a reason, one writes "a wasp sat on the button", and nothing happens, because the judge only saw a wasp. My own test always wrote "please change it" after it. **Tests that are politer than players prove nothing.**
+- Day 7: the machine gets everybody's voice right and one fact wrong, "fifteen steps". Then the old mails are good for something. And one pair at the end has every fact right, and it gives itself away because it wants to calm you down.
