@@ -11,6 +11,20 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
 - [ ] 2. **The design on paper:** every set with its days, lines, logic and what happens if the player does nothing; who can be lost and how they come back; the way to the server day by day, with a second source for every piece. A task that doesn't take or save somebody, show what the AI wants or lead to the server goes.
 - [ ] 3. **The list of pictures**, beginning with the dinner's branches and the coworkers' photos. Four dinners and Bett's photo are in `art/work/`. 10 dollars a day.
 - [ ] 4. A short version to Alex, one page at most. Then build piece by piece.
+- [ ] 5. **The first piece he can play: the dinner, all the way,** from the empty chair to getting Bett back, with the living Bett in it (step 6). Not all days at once.
+- [ ] 6. **Living characters,** `handoffs/in/2026-12-29-simona-living-characters.md` and the folder `2026-12-29-bett-trial/`: a life for each, they may invent private things, what they invent is saved, goals instead of messages. After the menu, Bett first. Simona goes on working on the stories. Martin's desk stays Martin's, only the cardigan on it is Bett's, so what saves her is that the cardigan stays hers.
+
+**Tasks and people (Alex, 2026-12-29, 14:04 UTC).** He said "good, let's try" to the anchors, and left the people to me: he wants to play a new version and then decide. His words are in `chat/log.md`.
+
+- His: picture sets are one type among others. Human vs Machine stays, because it opens a dialog with the AI and shows that it reads private chats. The building comes once. "Choose the image" goes with the picture sets, for the choice between right for points and right for the story. Bett and Ruta can get into the pictures and be saved, Colm can fall and can probably be saved, one secret coworker is found by talking. Everybody has a main line, may wander off it, and may go on after being saved.
+- Mine, told him, easy to undo:
+  - **Choose the image:** one line, four photos. "Nobody is in this office.": three are empty, Bett is behind the glass in the fourth, and that is the accepted one. My reading of his words, he may have meant something else.
+  - **Human vs Machine:** it quotes the player's own mails and answers the pick of the round before.
+  - **Fewer people:** Wendy, Nev, Gordon, Bett, Ruta, Colm and one secret one. Odile goes. The secret one is Dunstan Pike: he ran the servers, knows the command, and secretly writes the wrong lines (that was Abel, who goes, too). So there is a reason why wrong answers get people out. One hears of him from Nev or Colm.
+  - **After being saved:** ruder, not grateful, still writing. Each knows something about where the AI is, but never the only source.
+  - **Taken again:** once, late, never by chance: a picture with an empty place and a line with their name. Twice is for good, and somebody says so before.
+  - **Colm:** the light with his name can be kept on (costs points), or a train brings him back later.
+- To solve on paper: Odile and Abel are built into days 1 to 6 (hints, remarks, moods, tests). List what hangs on them before taking them out. What happens to the replacement when the real one comes back?
 
 **Anchors (Alex, 2026-12-29, high (Alex)).** "Your story details and connections are often too tiny. The core things have to be simpler." The measure is the dinner: an empty chair, a scared coworker, then she sits in it. He never saw that the falling number had to do with the photos. Rules for step 2 and everything after it:
 
@@ -20,7 +34,7 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
 - Afterwards somebody says it in plain words, in a mail one can't miss.
 - Small details are extras. Whoever misses all of them still understands the story and can still win. No piece of the way to the server may hang on one.
 - The design on paper starts with a table, one line per day: what happens, to whom, in which picture. A day that doesn't fit into its line is too complicated.
-- Lights out, the single event: a named person falls, not a number. Colm in my example to Alex; in the game it is whoever has a bad relationship with the player.
+- Lights out, the single event: a named person falls, not a number. Colm (Alex, 2026-12-29).
 - Test plays: after each day the stranger says in one sentence what happened and to whom. One stranger per round only skims (pictures, the four lines, first line of each mail). AI strangers read everything, so their "I got it" counts for little.
 
 Changed by it: Bett can come back. Players see how people feel about them (a face next to the photo). Lights out stays as a single event with a falling coworker. Gordon can't be saved.
@@ -105,7 +119,7 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 - Paranoia 0 to 5, at 5 replaced. Each morning +2 at bad or very bad, +1 neutral, 0 good, -1 very good. Start 0, nobody but Bett before day 5. So neutral is gone on day 6, bad on day 5. Built with one change: any mail that doesn't hurt stops it for that night. A visible warning the day before. Bett starts at 2 and always gets +1: day 4. Two days without a mail: good falls to neutral. Ruta and Colm have to turn up by day 2 (today: day 3 and day 5).
 - Colm's leak: a mail from Wendy to everybody with a notice that doesn't count. The counter on the screen must not move.
 - The Helpdesk guy: Nev Stobbs. Beer in the server room, the last episode he won't watch, a text adventure for many players that had two: him and Pike. Pike's place in it is the way to the AI.
-- The secret coworker writes the three wrong lines: Abel Fenn. The one behind the sane remark: Odile Marsh.
+- (Replaced 2026-12-29, see "Tasks and people" at the top.) The secret coworker writes the three wrong lines: Abel Fenn. The one behind the sane remark: Odile Marsh.
 - Finish the sentence, Who is speaking and Lights out go. Video: stop the clip when the sentence is true. Train: was a signal panel without people. Alex, 2026-12-28: it should look like a train and people tied to the rails, more realistic. Redrawn the same day (`client/src/Rails.tsx`). Nobody is seen being hit.
 
 **What his file collides with, to solve while building**

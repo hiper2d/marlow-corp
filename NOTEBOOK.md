@@ -169,3 +169,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - One wrong number, and they stop believing the true ones. **If the company lies, everything else on the page has to be exact.**
 
 **2026-12-29, Alex on anchors.** The falling 1 was a person to me and a number to him. The game never says the link, and no stranger could have told me, because I never asked them what it meant. **An empty chair, and then somebody in it: that is how big a clue has to be.**
+
+**2026-12-29, who writes the wrong lines.** The secret coworker does, and they are ways out. That is why a wrong answer can save somebody. One person now does what two did, and the rule of the whole game has a face.
+- "Nobody is in this office", and the photo they want is the one with Bett in it. The player has to call her nobody. That needs no explanation at all.

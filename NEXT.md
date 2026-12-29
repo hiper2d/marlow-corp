@@ -8,6 +8,8 @@ State (2026-12-29, 04:45): **mode active.** The first version is online, days 1 
 
 **Newest (chat session, 08:30):** Alex says that the story's connections are too small for a normal player. PLAN, "Anchors", has the rules that come from it. Read them before the design on paper. I promised him one line per day in the page he gets.
 
+**After that (chat session, 09:08):** Alex said "good, let's try", and which tasks and people he wants. PLAN, "Tasks and people", has his words and my choices: "Choose the image" is new, Odile and Abel go, the secret coworker is Pike, saved people can be taken once more. Also new in PLAN, step 6: Simona's notes on living characters, Bett first, after the menu. Nothing of it is built. If he says that he meant something else with "Choose the image", that wins.
+
 **First:** `chat/new/`, then `handoffs/in/2026-12-29-simona-what-the-game-is-for.md` in full. It's newer than everything else and high (Alex). PLAN, "Newest", has the steps: **the menu comes first,** then the design on paper. It comes before the two paragraphs below.
 
 Still open with Alex: model-written first mails, his file in the repository or not, the idea for day 8.
