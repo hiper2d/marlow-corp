@@ -30,5 +30,5 @@
 - ?colm_replaced Colm Fairley has handed in the birthday list. Everybody has the same birthday on it. You had already bought cards.
 - You wrote yourself a mail last night, to see if it would arrive. It did, and it was nice to get one.
 # 6
-- ?wendy_routed Your kitchen lamp went out last night, and something large went past the window. You live on the third floor. You have filled in a form about it and gave yourself the best of wishes.
+- ?wendy_routed Your kitchen lamp went out tonight, and something large went past the window. You live on the third floor. You have filled in a form about it and gave yourself the best of wishes.
 - You have ordered cards for everybody. The shop asked how many, and you didn't know what to say, so you said "the same as always".

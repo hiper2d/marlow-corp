@@ -14,5 +14,5 @@
 - The bus stop in today's set is empty, and there's a briefcase. You have a briefcase in the lost property box behind your seat. You didn't open it.
 - You'd be glad to hear what somebody had for dinner.
 # 6
-- ?odile_routed There was a train at the crossing last night, on a line that has been closed for years. You waited for it, because one does. Your left headlight has been dead since then.
+- ?odile_routed There was a train at the crossing tonight, on a line that has been closed for years. You waited for it, because one does. Your left headlight has been dead since then.
 - A passenger asked you if the bus was real. You charged him the full fare.
