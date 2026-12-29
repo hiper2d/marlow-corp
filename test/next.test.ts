@@ -113,6 +113,37 @@ test('Wendy wants a reason first, then changes the last wrong label and gives th
   assert.equal(write(g, 'wendy', 'And my score?', 'polite', 'score').outcome, 'spent')
 })
 
+test('a reason alone is enough for Wendy, and it counts for what was asked before', () => {
+  const g = liked('wendy'); g.p.run.quality = 60
+  const asked = write(g, 'wendy', 'Can you lift my score?', 'polite', 'score')
+  assert.equal(asked.outcome, 'why'); assert.ok(!('reason' in asked.first.wish!.answers), 'nobody has asked for a reason yet')
+  const because = write(g, 'wendy', 'A wasp sat on the button.', 'polite', 'reason')
+  assert.ok('reason' in because.first.wish!.answers)
+  assert.deepEqual([because.outcome, g.p.run.quality], ['given', 75])
+  const later = write(g, 'wendy', 'It was a big wasp.', 'polite', 'reason')
+  assert.deepEqual([later.outcome, g.p.run.quality], ['none', 75], 'once it is done, a reason asks for nothing')
+})
+
+test('who else works here is not a question about the one who is named', () => {
+  const g = fresh(); write(g, 'helpdesk', 'How are you?', 'friend'); nextDay(g); write(g, 'helpdesk', 'And today?', 'friend'); g.p.run.wishes = []
+  g.p.run.addresses = ['kowal.b@marlow.corp', 'sandell.r@marlow.corp']
+  assert.deepEqual(write(g, 'helpdesk', 'I write with Ruta. Who else is there?', 'work', 'address').ask.must, ['marsh.o@marlow.corp'])
+})
+
+test('a favor that was decided and never told is not kept by whoever takes over', () => {
+  for (const wish of ['address', 'hint']) {
+    const g = fresh(); toDay(g, 4)
+    g.e.act(g.p, mail(ADDRESS.colm, 'Who else knows about this?'))
+    const first = g.e.ask(g.p, BAND)!
+    assert.ok(g.e.judged(g.p, first, 'chat', wish)); g.e.answered(g.p, first, null)
+    Object.assign(g.p.run, { day: 5, state: 'day5', sets: ['set05'], taken: { ...g.p.run.taken, colm: 5 } })
+    const again = g.e.ask(g.p, BAND)!
+    assert.equal(again.voice, 'colm2-new'); assert.ok(again.wish, 'the mail is read again')
+    const told = g.e.judged(g.p, again, null, 'hint')!
+    assert.equal(g.p.run.wishes!.at(-1)!.outcome, 'given'); assert.match(told.moves.join(' '), /nothing could please you more/)
+  }
+})
+
 test('for a friend she does it at once, and more than one thing a day', () => {
   const g = liked('wendy', true)
   assert.equal(feels(g, 'wendy'), 'very_good')

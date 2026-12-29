@@ -23,7 +23,7 @@ const TRIES = 3, PAUSES = [60_000, 5 * 60_000, 15 * 60_000]
 export function createEngine(story: Story, random: () => number = Math.random, clock: () => number = Date.now, /** How long one try of a model may take, in milliseconds. 0: there is no model, and the script answers. */ hold = 0) {
   const moods = createMoods(story), { allRequests, standing, moodAt, rank, feels, feelsLike, feelings, requestFor, isLost, slipping } = moods
   const tasks = createTasks({ story, holds }, moods), { setOf, doneIn, labeled, currentTasks } = tasks, { isHeld, isRight, picked, corrected } = tasks.pictures
-  const favors = createFavors(story, moods, tasks, { score, best, voiced: (run, person) => voices(run, person).length > 0, replaced: isReplaced })
+  const favors = createFavors(story, moods, tasks, { score, best, voiced: (run, person) => voices(run, person).length > 0, replacedOn: (run, person) => replacedOn(run, person) })
   const brief = createBrief(story, moods, favors, { replacedOn: (run, person) => replacedOn(run, person), fate: (run, person) => fate(run, person), finished: (run, id) => finished(run, id), voices, fill: (run, text) => fill(run, text) })
   const stateOf = (run: Run): State => {
     const state = story.states[run.state]

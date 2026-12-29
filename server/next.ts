@@ -48,7 +48,7 @@ export const next: Story = {
         { oneOf: [{ when: { slipping: 'ruta' }, mail: 'rutaquiet' }, { when: { wroteTo: 'ruta' }, mail: 'rutabett' }, { mail: 'rutabettnew' }] },
         { mail: 'colmquiet', when: { slipping: 'colm' } },
       ],
-      clockOut: [{ all: [{ read: 'day4' }, { read: 'goodmorning' }, { read: 'probation' }, { any: RUTA.map((read) => ({ read })) }] }],
+      clockOut: [{ all: [{ read: 'day4' }, { read: 'goodmorning' }, { read: 'probation' }, { any: RUTA.map((read) => ({ read })) }, readIfGot('colmquiet')] }],
     },
     day5: {
       day: 5,

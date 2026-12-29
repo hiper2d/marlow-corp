@@ -92,6 +92,8 @@ export type Favors = {
   from: string
   judge: string
   why?: string
+  /** For the judge: a mail that only gives that reason. On the list only while somebody waits for one. */
+  reason?: string
   /** Not today anymore. */
   spent: string
   /** Not for this player. */
