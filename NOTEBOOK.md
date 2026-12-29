@@ -113,14 +113,12 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 ## On paper (2026-12-27)
 - Somebody who waits for the player gets replaced, and the copy writes: "You don't have to write back." The friendliest mail of the day. Offer it to Alex.
 - Nobody in this game can meet. "Dinner together" is two people in two kitchens who write about it afterwards. That is lonelier and better than a date.
-- Photos lose the drawn jokes: notes in the air above the radio, fourteen exact steps. What a drawing says with a line, a photo has to be caught doing.
 
 ## The second version (2026-12-28)
 - A favor that a model only promises is a lie, and players find lies at once. So the game does it first and the model reports it. If nobody understood the wish, the character was "just called away".
 - Wendy wants a reason, and any reason will do. "A wasp sat on the button." Writing the excuse is the fun, not getting the favor.
 - The hard pictures: four lines that all fit, and one is right for no reason one can see. Alone that is unfair. With a friend it is a reason to write. "A woman waving back" means that somebody waved first.
 - Ruta knows which line is right because of what she hears. The hint is the scare.
-- The Helpdesk hated mail, now he is lonely. The same dry sentences work for both, one only has to give him a kettle.
 
 - **The kindest rule came out of a failed test.** Ruta writes "Would you write to me? It doesn't matter what", the player does, and she was lost all the same, because the numbers said so. If somebody in the game asks for something, the rules have to keep their word.
 - The new Bett isn't scary because she is cold. She is scary because she helps with everything, at once, and wants nothing. The real one made people look first.
@@ -134,6 +132,7 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - The wrong Bett: "likes you very much". The real one, back from three days at that table: "doesn't know you well". I didn't plan it, two rules met. It is the truest thing in the game. Don't fix it.
 - "Five people. Bett has left." is a correct description of a photo, and it is a victory. That is what this game's victories should look like: a line on a grey button.
 - The office photo is loud, a woman screaming behind glass, and the task under it stays quiet. The quiet does it.
+- A stranger saw the line with her name, understood it, and took the points. They said so without shame. I want the player who does that to remember it on day 6.
 - Whoever comes back should complain about something small first. The cup.
 
 ## Open

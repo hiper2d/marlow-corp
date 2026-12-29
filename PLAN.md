@@ -7,11 +7,17 @@ How the game works now is in `docs/`. This file is only about what comes next.
 The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where it disagrees with `docs/design_v2.md` or with anything below, it wins. It answers how the player wins, as far as it goes: find the terminal, and the command with the address of the server. What happens after connecting is open, so build only up to there.
 
 - [x] 0. Keep the first version before it changes: `docs/first-version/`, an article with pictures and GIFs (2026-12-29).
-- [ ] 1. **The menu** (his section 7): an old computer starts, then a desktop with icons and the login window. Doesn't depend on anything.
-- [ ] 2. **The design on paper:** every set with its days, lines, logic and what happens if the player does nothing; who can be lost and how they come back; the way to the server day by day, with a second source for every piece. A task that doesn't take or save somebody, show what the AI wants or lead to the server goes.
-- [ ] 3. **The list of pictures**, beginning with the dinner's branches and the coworkers' photos. Four dinners and Bett's photo are in `art/work/`. 10 dollars a day.
-- [ ] 4. A short version to Alex, one page at most. Then build piece by piece.
-- [ ] 5. **The first piece he can play: the dinner, all the way,** from the empty chair to getting Bett back, with the living Bett in it (step 6). Not all days at once.
+- [x] 1. **The menu** (2026-12-29): online with the first version, played by three strangers.
+- [x] 2. **The design on paper:** `content/drafts/part-one.md` (2026-12-29). It says what is built and where that differs. What Alex says about it wins. The rule was: every set with its days, lines, logic and what happens if the player does nothing; who can be lost and how they come back; the way to the server day by day, with a second source for every piece. A task that doesn't take or save somebody, show what the AI wants or lead to the server goes.
+- [ ] 3. **The pictures:** the dinner of days 1 to 4 and 6, the desk, one office and six badges are in the game (`art/PROMPTS.md`, first chapter). Missing: scared and replaced photos for Ruta and Colm, Pike, three empty offices, the building, the trains.
+- [x] 4. A short version to Alex: in the report of 2026-12-29. Then build piece by piece.
+- [ ] 5. **The first piece he can play: the dinner, all the way.** In work, step 2 (test plays). Built: photos, badges, the line with her name, Ruta's plain mail, Bett's return on the evening of day 6. Tests: `test/next.test.ts`, `npm run play:dinner`. Left:
+  - [x] round 1 of strangers, remarks below
+  - [ ] round 2, in which somebody gets her back
+  - [ ] "A family of seven" has to cost Ruta something, or stop looking like it does
+  - [ ] "Choose the image" as a task of its own for day 5 (one line, four offices)
+  - [ ] take out Odile and Abel. What hangs on them (searched 2026-12-29): `people.json`, `moods.json` (Wendy and Nev give Odile's address, Colm gives Abel's), `voices` and `TRAINS` in `server/next.ts`, two prompts, a facts page and two answer pages, two evening mails, the signs in `train01.json`, one pair in `surveys/set05.json` (Odile), the drawing in `Rails.tsx`, lines in `knows/nev.txt` and `knows/wendy2.txt`, 25 places in `test/next.test.ts`, the fake writer and the live test. The remarks of day 2 don't use her name but her signature (`day2.txt`, survey 2). Colm gets Pike's address to give, in the same step
+  - [ ] the living Bett (step 6), then real models have to write one full game (Simona or Alex: needs keys)
 - [ ] 6. **Living characters,** `handoffs/in/2026-12-29-simona-living-characters.md` and the folder `2026-12-29-bett-trial/`: a life for each, they may invent private things, what they invent is saved, goals instead of messages. After the menu, Bett first. Simona goes on working on the stories. Martin's desk stays Martin's, only the cardigan on it is Bett's, so what saves her is that the cardigan stays hers.
 
 **Where it stops (Alex, 2026-12-29, 14:14 UTC, high (Alex)).** "We don't need the full version yet - we stop at the terminal and the command. Once connected - we'll see what should be there. It will be the second part of the story." So:
@@ -46,6 +52,25 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
 - Test plays: after each day the stranger says in one sentence what happened and to whom. One stranger per round only skims (pictures, the four lines, first line of each mail). AI strangers read everything, so their "I got it" counts for little.
 
 Changed by it: Bett can come back. Players see how people feel about them (a face next to the photo). Lights out stays as a single event with a falling coworker. Gordon can't be saved.
+
+### Remarks from strangers
+
+**The menu, three strangers.** Fixed: Log in was clickable while empty, no New game in the Start menu, no login after turning on, "Tap to skip" on phones, the taskbar covered the focus, Escape, and a starting slip that was lost with the tab. Declined: the Policies are long (that is the joke). Later: arrow keys in the Start menu, no message after a wrong label on day 1, "Music 6" says nothing, the assistant's empty shape looks like a missing picture, Continue opens the inbox and not the picture.
+
+**The dinner, round 1 (2026-12-29).** Two strangers, fake writer. The careful one got to the start of day 4, the impatient one (phone, always the wanted answer, no mails) to day 6. **Neither named Bett, so her return has only been played by the script.** Both can say what happens to her. The impatient one remembers her on the chair, staring, and saw the line with her name "and still took the points".
+
+- [x] Odile's remark on day 5 was about swings that are no longer in the set. It's the bus stop now.
+- [x] Gordon's rule for day 6 ("take the line with that somebody in it") was wrong for the dinner. He now says that the chairs are still counted.
+- [ ] Both took "An empty desk" on day 3 and then thought that they had caused it. It happens anyway. Good feeling, wrong rule: Ruta's mail or the badge has to say that it can still be undone.
+- [ ] The score has no visible consequence at 66%, so chasing points felt hollow. Then naming her isn't a sacrifice either. Important.
+- [ ] Pictures of days 2 and 3 with several fitting lines are no fun for somebody who doesn't write. Fewer of them, or none.
+- [ ] The pairs on day 4 are "the same again". They are to become the talk with the AI anyway.
+- [ ] Boring: training on day 1, the middle of day 2.
+- [ ] Wendy's face goes from "likes you" to "doesn't know you well" after a refusal. The words sound like a bug.
+- [ ] "Clock out" says "not finished" without saying where, and needs a second press.
+- [ ] A picture's description gives away what one should see. AI strangers read it, so tell them not to, or they notice too much.
+- Declined: the pickles in Lost property (goes anyway), Nev's wrong answer on day 5 (meant like that).
+- For round 2: start on day 4 (`test/strangers.ts 4 2`), one of them kind to Bett, and more time.
 
 ## The rework (Alex's file is ready, 2026-12-28)
 
