@@ -47,4 +47,8 @@ A desk with nobody at it, and four lines. The old draft (`day10.md`) stays good 
 - The proof on day 8 needs that people say memorable things. If the real models only chat, their facts have to be offered more actively ("mention one of these if it fits").
 - A player who writes little has nothing to prove anything with. Everybody who wrote a first mail by themselves counts: Ruta's radio, Colm's page on the stairs.
 - Twenty mails a day are enough for seven friends with two tries each, but not for much else.
-- Three pieces must be possible for somebody who made friends with only two people by day 6 and starts then. Work it out with `tools/docs-next.ts`.
+- **Three pieces, who can still get them?** Worked out with the engine on 2026-12-28, by playing to day 6 with different players:
+  - Whoever has never written to a colleague has lost Bett, Ruta, Colm and Odile by the morning of day 6. Abel is out of reach, because only Colm has his address. That leaves Wendy and Nev, who can't be lost: **two pieces, never three.** So this player gets the lonely ending, not a dead end. I like that. It has to be said once in time, and Gordon says it on day 6 ("I think that one has to write to them").
+  - One plain "hello" to each of the three on any of the days 2 to 5 is enough to have them on day 6. With Wendy and Nev that makes five people, and one kind mail makes a friend. So three pieces are possible for everybody who wrote even once to one of them, if they start being kind on day 6 or 7.
+  - A single "hello" is not always enough for Ruta: in these games she was lost anyway when the label on her radio went against her on day 5 and the hello came before that.
+  - The other end is the problem. Twenty mails a day are plenty to keep six friends, so whoever likes writing gets six pieces without choosing anybody. The proof on day 8 and the plans on day 9 have to do the choosing. If they don't, ask for four pieces.
