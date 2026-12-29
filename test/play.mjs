@@ -68,7 +68,7 @@ function dayNine(asked) {
 await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]:`http://${x[0]}${['','','','6','7','8','9'][n]}.localhost:${PORT}/`,n])).map(async([size,w,h,U,half])=>{
   const n=(BUILT?'built-':'')+size
   const p=await open(U,w,h), say=(...a)=>console.log(n,...a)
-  const until=async(js)=>{for(let i=0;i<150;i++){if(await p.eval(`!!(${js})`))return; await p.wait(20)} await p.shot(D+n+'-fail.png'); throw new Error(n+' never: '+js)}
+  const until=async(js)=>{for(let i=0;i<150;i++){if(await p.eval(`!!(${js})`))return; await p.wait(20)} await p.shot(D+n+'-fail.png'); throw new Error(n+' part '+half+' at '+await p.eval('location.hash')+' never: '+js)}
   // The old page can still answer for a moment, so wait until its mark is gone.
   const reload=async()=>{await p.eval('window.old=1,location.reload()').catch(()=>{}); for(let i=0;i<100;i++){if(await p.eval('!window.old&&document.readyState==="complete"').catch(()=>false))return; await p.wait(50)} throw new Error(n+' did not reload')}
   const has=(t)=>until(`document.body.innerText.includes(${JSON.stringify(t)})`)
@@ -100,10 +100,13 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   await p.cmd('Emulation.setFocusEmulationEnabled',{enabled:true})
   await p.cmd('Page.addScriptToEvaluateOnNewDocument',{source:'{const play=Audio.prototype.play; Audio.prototype.play=function(){window.box=this; return play.call(this)}; const get=window.fetch; window.asking=0; window.fetch=(...a)=>{window.asking++; return get(...a).finally(()=>{window.asking--})}}'})
   const finish=async()=>{say('part',half,'errors',p.logs.filter(l=>!/vite|DevTools/.test(l))); await p.close()}
-  await p.eval('localStorage.clear()'); await reload(); await has('A game about a quiet job'); await p.shot(D+n+'-menu.png')
+  await p.eval('localStorage.clear(),sessionStorage.clear()'); await reload(); await until('document.querySelector(".boot")')
+  if (half===1 && size==='desk') { await has('Operator ...... found'); await p.shot(D+n+'-boot.png'); await has('A game about a quiet job') } else await p.click('.boot button')
+  await has('A game about a quiet job'); await p.shot(D+n+'-menu.png')
   if (half===1) {
-  for (const [i,t] of ['The game isn','Every morning is saved','180 days','Nobody is logged in'].entries()) { await p.click(`.outside nav a:nth-child(${i+1})`); await has(t); await p.shot(`${D}${n}-out${i}.png`); await p.click('.outside p:last-child .button'); await has('A game about') }
-  await p.click('.choices .primary'); await has('Starting slip'); const printed=await p.eval('document.querySelector(".slip").innerText'); await reload(); if(await p.eval('document.querySelector(".slip")?.innerText')!==printed) throw new Error(n+' another slip after a reload'); await has('Starting slip'); await p.shot(D+n+'1.png')
+for (const [i,t] of ['The game isn','Every morning is saved','180 days','Nobody is logged in'].entries()) { await p.click('.start > button'); if(!i) await p.shot(D+n+'-start.png'); await p.click(`.start a:nth-child(${i+1})`); await has(t); await until('!document.querySelector(".start nav")'); await p.shot(`${D}${n}-out${i}.png`); if(await p.eval('document.documentElement.scrollWidth>innerWidth')) throw new Error(n+' a window is too wide'); await p.click(i%2?'.exit':'.end .button'); await has('First day?') }
+  await p.click('.start > button'); await p.click('.start hr+button'); await has('safe to turn off'); await p.click('.off button'); if (size==='desk') await has('still here'); await p.click('.boot button'); await has('First day?')
+  await p.click('.icons a:first-child'); await has('Starting slip'); const printed=await p.eval('document.querySelector(".slip").innerText'); await reload(); if(await p.eval('document.querySelector(".slip")?.innerText')!==printed) throw new Error(n+' another slip after a reload'); await has('Starting slip'); await p.shot(D+n+'1.png')
   await p.click('form .primary'); await has('not recognized')
   ;[a,b]=await p.eval('[...document.querySelectorAll(".slip b")].map(x=>x.textContent)')
   if(size==='phone') await p.click('.slip button'); else { await p.click('input'); await p.type(a); await p.click('label+label input'); await p.type(b) }
@@ -112,8 +115,8 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   await p.click('.volume .row button:first-child'); await has('Music 6'); await until('!box.paused'); await p.click('.volume input'); await has('Music 5'); await until('localStorage.getItem("marlow-music")==="5"'); await p.shot(D+n+'-volume.png'); await p.click('.volume .row button:last-child'); await until('!document.querySelector(".volume")'); say('music plays, stops, plays,', await p.eval('Math.round(box.duration)+" seconds"'))
   await has('assistant!'); await p.click('.bubble button:first-child'); await has('There\'s a training waiting'); await quiet(); await until('!document.querySelector(".bubble")&&document.querySelector(".helper.away")')
   // Out to the menu and back in: the same day. Then the page as a visitor opens it.
-  await p.click('.exit'); await has('Continue as employee '+a); await p.shot(D+n+'-menu2.png'); await p.click('.choices button'); await has('forgets that number'); await p.click('.ask button:last-child'); await p.click('.choices .primary'); await has('Inbox (2)')
-  await p.eval('history.replaceState(null,"","/")'); await reload(); await p.click('.choices .primary'); await has('Inbox (2)')
+  await p.click('.exit'); await has('Continue as employee '+a); await p.shot(D+n+'-menu2.png'); await p.click('.icons a:first-child'); await has('forgets that number'); await p.shot(D+n+'-sure.png'); await p.click('.ask .button'); await p.click('.window .primary'); await has('Inbox (2)')
+  await p.eval('history.replaceState(null,"","/")'); await reload(); await p.click('.icons a:nth-child(2)'); await has('Inbox (2)')
   await p.click('nav a:nth-child(4)'); await has('set is not finished'); say('blocked', await p.eval('document.querySelector(".page button").disabled'))
   await p.click('nav a:nth-child(1)'); await until('document.querySelector(".list a")'); await p.click('.list a'); await has('Labeling'); await until('!document.body.innerText.includes("Inbox (2)")'); await p.shot(D+n+'3.png')
   await training(true)
@@ -179,7 +182,7 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
     await has('Finished'); say('lost property done')
     return finish()
   }
-  await p.click('.choices .primary'); await has('Starting slip'); a=await p.eval('document.querySelector(".slip b").textContent')
+  await p.click('.icons a:first-child'); await has('Starting slip'); a=await p.eval('document.querySelector(".slip b").textContent')
   const keeps=size==='desk'
   edit((progress)=>Object.assign(progress,half===6?dayNine(keeps):half===5?dayEight(keeps):half===4?goodDays(6,'a',keeps?{p46:'b'}:{p47:'b'}):half===3?goodDays(5,keeps?'a':'b'):goodDays(2))); await p.click('.slip button'); await p.click('form .primary'); await has(`clocked out of day ${[0,0,2,5,6,7,8][half]}`)
   if (half===6) {
@@ -328,7 +331,7 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   await reload(); await has('You have been promoted'); await until('document.querySelector("img.picture")?.naturalWidth>0'); await p.click('.easy .choices button'); await has('Correct. You have labeled 1 picture today.'); await p.shot(D+n+'-promoted.png')
   for (let i=0;i<8;i++) await p.click('.easy .choices button'); await has('Somebody at work.'); await has('labeled 9 pictures'); await p.shot(D+n+'-promoted2.png'); if(await p.eval('document.documentElement.scrollWidth>innerWidth')) throw new Error(n+' the promotion is too wide')
   edit((progress)=>{progress.run.ending='fired'})
-  await reload(); await has('number not recognized'); await p.shot(D+n+'8.png'); await p.click('.primary'); await has('First day?'); await p.click('.exit'); await has('Continue with a starting slip'); await p.click('.outside nav a:last-child'); await has('Nobody is logged in')
+  await reload(); await has('number not recognized'); await p.shot(D+n+'8.png'); await p.click('.primary'); await has('First day?'); await p.click('.start > button'); await p.click('.start a:nth-child(4)'); await has('Nobody is logged in')
   await finish()
 }))
 process.exit(0) // browser.mjs leaves a 10 second timer behind

@@ -1,59 +1,33 @@
-// The pages around the game. Plain and honest, never in character: nothing here belongs to the story.
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+// The windows around the game. What they say is plain and honest, never in character: only the computer looks old.
+import { useEffect, useState, type ReactNode } from 'react'
 import { Apply } from './Apply.tsx'
 import { employee, logOut, serverDoes } from './api.ts'
 import { go } from './App.tsx'
+import { Desktop, Window } from './Desktop.tsx'
+import { Login } from './Login.tsx'
 
-const PAGES = { menu: Menu, about: About, rules: Rules, policies: Policies, profile: Profile, apply: Apply }
-/** No page in the address means the menu, so that's where everybody arrives. */
-export const isOutside = (page: string) => page === '' || page in PAGES
+const PAGES = { about: About, rules: Rules, policies: Policies, profile: Profile, apply: Test }
+/** No page in the address means the login window on the desktop, so that's where everybody arrives. */
+export const isOutside = (page: string) => ['', 'menu', 'new'].includes(page) || page in PAGES
 
 export function Outside({ page }: { page: string }) {
-  const Page = PAGES[page as keyof typeof PAGES] ?? Menu
-  return <main className="outside"><Page /></main>
+  const Page = PAGES[page as keyof typeof PAGES]
+  return Page ? <Page /> : <Login onView={() => go('inbox')} />
 }
 
 function Sheet({ title, children }: { title: string; children: ReactNode }) {
-  const top = useRef<HTMLHeadingElement>(null)
-  useEffect(() => top.current?.focus(), [])
   return (
-    <>
-      <h1 ref={top} tabIndex={-1}>{title}</h1>
-      {children}
-      <p><a className="button" href="#menu">Back to the menu</a></p>
-    </>
+    <Desktop title={title}>
+      <Window key={title} title={title} className="sheet">
+        <div className="well">{children}</div>
+        <p className="end"><a className="button" href="#menu">Close</a></p>
+      </Window>
+    </Desktop>
   )
 }
 
-function Menu() {
-  const number = employee(), [sure, setSure] = useState(false)
-  return (
-    <>
-      <h1>Marlow Corp</h1>
-      <p>A game about a quiet job, done from home, on an old computer.</p>
-      <p className="small">Marlow Corp is a fictional company. Any resemblance to a real one is a coincidence.</p>
-      {sure ? (
-        <div className="ask">
-          <p>This device is playing as employee {number}. If you start a new game, it forgets that number. You can come back to it only with the number and the password from your starting slip.</p>
-          <div className="row">
-            <button onClick={() => { logOut(); go('login/new') }}>Start a new game</button>
-            <button onClick={() => setSure(false)}>Cancel</button>
-          </div>
-        </div>
-      ) : (
-        <div className="choices">
-          {number && <a className="button primary" href="#inbox">Continue as employee {number}</a>}
-          {number ? <button onClick={() => setSure(true)}>Start a new game</button> : <a className="button primary" href="#login/new">Start a new game</a>}
-          {!number && <a className="button" href="#login">Continue with a starting slip</a>}
-          <a className="button" href="#apply">Take the aptitude test (3 minutes)</a>
-        </div>
-      )}
-      <nav className="row" aria-label="About the game">
-        <a className="button" href="#about">About</a><a className="button" href="#rules">Rules</a>
-        <a className="button" href="#policies">Policies</a><a className="button" href="#profile">Profile</a>
-      </nav>
-    </>
-  )
+function Test() {
+  return <Desktop title="Aptitude test"><Window title="Aptitude test" heading={false} className="sheet test"><Apply /></Window></Desktop>
 }
 
 function About() {
@@ -100,7 +74,7 @@ function Policies() {
       </ul>
       <h2>What is saved on your device</h2>
       <ul>
-        <li>That you are logged in, whether the assistant is quiet, the music volume, and, until you close the tab, mails you haven't sent, rooms you marked and a starting slip you haven't used yet. There are no cookies.</li>
+        <li>That you are logged in, that the old computer is switched on, whether the assistant is quiet, the music volume, and, until you close the tab, mails you haven't sent, rooms you marked and a starting slip you haven't used yet. There are no cookies.</li>
         <li>Your answers in the aptitude test. They are never sent to the server. You can delete them on the first page of the test.</li>
       </ul>
       <h2>What the game doesn't do</h2>

@@ -22,8 +22,8 @@ const to = (page) => p.eval(`location.hash = ${JSON.stringify(page)}, 1`)
 const until = async (js) => { for (let i = 0; i < 300; i++) { if (await p.eval(`!!(${js})`).catch(() => false)) return; await p.wait(50) } await p.shot(`${D}next-fail-${size}.png`); throw new Error(`never: ${js}`) }
 const has = (t) => until(`document.body.innerText.includes(${JSON.stringify(t)})`)
 const click = async (sel) => { await until(`document.querySelector(${JSON.stringify(sel)})&&!document.querySelector(${JSON.stringify(sel)}).disabled`); await p.click(sel) }
-await p.eval('localStorage.clear()'); await p.goto(`${url}?next`)
-await click('.choices .primary'); await has('Starting slip'); await click('.slip button'); await click('form .primary'); await has('Inbox (2)')
+await p.eval('localStorage.clear(),sessionStorage.clear(),sessionStorage.setItem("marlow-on","1")'); await p.goto(`${url}?next`)
+await click('.icons a:first-child'); await has('Keep this somewhere safe'); await click('.slip button'); await click('form .primary'); await has('Inbox (2)')
 const token = await p.eval('localStorage.getItem("marlow-token")')
 /** Straight to the server what other tests do by hand. */
 const act = (a) => api('me/action', a, token)

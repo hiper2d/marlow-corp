@@ -9,21 +9,21 @@ for (let i = 0; !await fetch(`http://127.0.0.1:${PORT}/`).then((r) => r.ok, () =
 await Promise.all([['desk', 1280, 900, 'localhost'], ['phone', 390, 844, '127.0.0.1']].map(async ([size, w, h, host]) => {
   const p = await open(`http://${host}:${PORT}/#apply`, w, h)
   const has = async (t) => { for (let i = 0; i < 100; i++) { if (await p.eval(`document.body.innerText.includes(${JSON.stringify(t)})`).catch(() => false)) return; await p.wait(50) } await p.shot(`${D}apply-fail-${size}.png`); throw new Error(`${size}: never saw ${t}`) }
-  await p.eval('localStorage.removeItem("marlow-applied"), sessionStorage.removeItem("marlow-applying"), location.reload(), 1').catch(() => 0)
+  await p.eval('localStorage.removeItem("marlow-applied"), sessionStorage.clear(), sessionStorage.setItem("marlow-on", "1"), location.reload(), 1').catch(() => 0)
   for (const [round, photo, letter] of [[1, 2, 'Last time you counted seven'], [2, 1, 'Last time you counted six']]) {
     await has('Open positions: 1'); if (round === 1) await p.shot(`${D}apply-start-${size}.png`)
     await p.click('.choices .primary')
     for (const [i, q] of QUESTIONS.entries()) {
       await has(`Question ${i + 1} of`)
-      await p.wait(360)
+      await p.wait(500)
       if (q.again) await has(round === 2 ? q.again : q.text)
       if (q.photo) { await p.wait(200); await p.shot(`${D}apply-photo${round}-${size}.png`) }
       if (q.write) {
         // Coming back in the middle goes on where one was.
-        await p.eval('location.reload(), 1').catch(() => 0); await has(`Question ${i + 1} of`); await p.wait(360)
-        await p.eval(`(() => { const e = document.querySelector('.outside form input'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, 'a small kitchen with a green lamp'); e.dispatchEvent(new Event('input', { bubbles: true })); return 1 })()`)
-        if (await p.eval('document.documentElement.scrollWidth > innerWidth || document.querySelector(".outside form input").getBoundingClientRect().right > innerWidth - 15')) throw new Error(`${size}: the field is too wide`)
-        await p.shot(`${D}apply-room-${size}.png`); await p.click('.outside form .primary')
+        await p.eval('location.reload(), 1').catch(() => 0); await has(`Question ${i + 1} of`); await p.wait(500)
+        await p.eval(`(() => { const e = document.querySelector('.test form input'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, 'a small kitchen with a green lamp'); e.dispatchEvent(new Event('input', { bubbles: true })); return 1 })()`)
+        if (await p.eval('document.documentElement.scrollWidth > innerWidth || document.querySelector(".test form input").getBoundingClientRect().right > innerWidth - 15')) throw new Error(`${size}: the field is too wide`)
+        await p.shot(`${D}apply-room-${size}.png`); await p.click('.test form .primary')
       } else {
         if (q.id === 'mine') { await has('a small kitchen with a green lamp. There is a second chair.'); await p.shot(`${D}apply-mine-${size}.png`) }
         // The first one with a double click, which is one answer.

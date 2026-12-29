@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
-import type { Action, Mail, PictureTask, Slip, View, Work } from '../../shared/types.ts'
-import { getAnswer, getView, hasToken, hire, LoggedOut, logIn, logOut, send } from './api.ts'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { Action, Mail, PictureTask, View, Work } from '../../shared/types.ts'
+import { getAnswer, getView, hasToken, LoggedOut, logOut, send } from './api.ts'
 import { Icon, type IconName } from './Icon.tsx'
 import { Helper } from './Helper.tsx'
 import { Lights } from './Lights.tsx'
 import { Lost, Why } from './Lost.tsx'
 import { Report, Train } from './Train.tsx'
+import { Login } from './Login.tsx'
 import { Music } from './Music.tsx'
 import { Call } from './Call.tsx'
 import { isOutside, Outside } from './Outside.tsx'
@@ -17,7 +18,7 @@ import { Trainings, TrainingPage } from './Training.tsx'
 import { Sent, SentPage, Write } from './Write.tsx'
 
 /** The page lives in the address (#inbox, #inbox/m1), so the phone's back button works. */
-function useRoute(): string[] {
+export function useRoute(): string[] {
   const [hash, setHash] = useState(location.hash)
   useEffect(() => {
     const on = () => { setHash(location.hash); window.scrollTo(0, 0) }
@@ -30,8 +31,8 @@ export const go = (to: string) => { location.hash = to }
 
 export function App() {
   const [page] = useRoute()
-  // Leaving the portal keeps the day as it is.
-  return isOutside(page) ? <Outside key={page} page={page} /> : <Inside />
+  // Leaving the portal keeps the day as it is. The login window stays the same one while the address changes under it.
+  return isOutside(page) || (page === 'login' && !hasToken()) ? <Outside page={page} /> : <Inside />
 }
 
 function Inside() {
@@ -99,72 +100,6 @@ function TitleBar({ news }: { news?: string | null }) {
         : <h1><Icon name="computer" size={16} />Marlow Corp Employee Portal</h1>}
       <a className="exit" href="#menu">Exit</a>
     </div>
-  )
-}
-
-/** The slip is printed once, and a reload must not lose it. It stays until the player has logged in, or closes the tab. */
-const SLIP = 'marlow-slip'
-function printed(): Slip | null {
-  try { return JSON.parse(sessionStorage.getItem(SLIP) ?? 'null') } catch { return null }
-}
-
-function Login({ notice, onView }: { notice: string; onView: (v: View) => void }) {
-  const [slip, setSlip] = useState<Slip | null>(printed)
-  const [form, setForm] = useState<Slip>({ employee: '', password: '' })
-  const [error, setError] = useState(notice)
-  const [busy, setBusy] = useState(false)
-  // Said where the player has just pressed something.
-  const [printing, setPrinting] = useState(false)
-  const run = (work: Promise<void>) => {
-    setBusy(true); setError('')
-    work.catch((e: Error) => setError(e.message)).finally(() => setBusy(false))
-  }
-  const print = () => { setPrinting(true); run(hire().then((s) => { sessionStorage.setItem(SLIP, JSON.stringify(s)); setSlip(s) })) }
-  // Whoever starts a new game from the menu has said already that it is their first day. An unused slip is still good.
-  const [, wish] = useRoute(), asked = useRef(false)
-  useEffect(() => {
-    if (wish !== 'new' || asked.current) return
-    asked.current = true; history.replaceState(null, '', '#login')
-    if (!slip) print()
-  })
-  const submit = (e: FormEvent) => { e.preventDefault(); setPrinting(false); run(logIn(form).then((v) => { sessionStorage.removeItem(SLIP); onView(v) })) }
-
-  return (
-    <main className="center">
-      <div className="panel login">
-        <TitleBar />
-        <div className="pad">
-          <p>Please log in to begin your workday.</p>
-          <form onSubmit={submit}>
-            <label>Employee number
-              <input inputMode="numeric" autoComplete="off" value={form.employee}
-                onChange={(e) => setForm({ ...form, employee: e.target.value })} />
-            </label>
-            <label>Password
-              <input autoComplete="off" autoCapitalize="none" spellCheck={false} value={form.password}
-                onChange={(e) => setForm({ ...form, password: e.target.value })} />
-            </label>
-            {error && !printing && <p className="error" role="alert">{error}</p>}
-            <button className="primary" disabled={busy}>Log in</button>
-          </form>
-          {slip ? (
-            <div className="slip">
-              <h2>Starting slip</h2>
-              <p>Employee number: <b>{slip.employee}</b></p>
-              <p>Password: <b>{slip.password}</b></p>
-              <p>Keep this somewhere safe. Do not use a password of your own.</p>
-              <button onClick={() => setForm(slip)}>Fill in the form for me</button>
-            </div>
-          ) : (
-            <div className="first-day">
-              <p>First day? You will need a starting slip.</p>
-              <button disabled={busy} onClick={print}>Print my starting slip</button>
-              {error && printing && <p className="error" role="alert">{error}</p>}
-            </div>
-          )}
-        </div>
-      </div>
-    </main>
   )
 }
 

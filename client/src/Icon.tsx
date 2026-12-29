@@ -89,6 +89,74 @@ kkkkkkkkkkkkkkkk
 .klllllllllllgk.
 .kkkkkkkkkkkkkk.
 ................`,
+  paper: `
+..kkkkkkkkk.....
+..kwwwwwwwkk....
+..kwwwwwwwkwk...
+..kwbbbbwwkkkk..
+..kwwwwwwwwwwk..
+..kwggggggggwk..
+..kwwwwwwwwwwk..
+..kwggggggggwk..
+..kwwwwwwwwwwk..
+..kwgggggwwwwk..
+..kwwwwwwwwwwk..
+..kwwwwwwrrrwk..
+..kwwwwwwrrrwk..
+..kwwwwwwwwwwk..
+..kkkkkkkkkkkk..
+................`,
+  test: `
+.....kkkkkk.....
+..kkkkllllkkkk..
+..knnkkkkkknnk..
+..knwwwwwwwwnk..
+..knwkkwggggnk..
+..knwkkwwwwwnk..
+..knwwwwwwwwnk..
+..knwkkwggggnk..
+..knwkkwwwwwnk..
+..knwwwwwwwwnk..
+..knwllwggggnk..
+..knwllwwwwwnk..
+..knwwwwwwwwnk..
+..knnnnnnnnnnk..
+..kkkkkkkkkkkk..
+................`,
+  help: `
+.....kkkkkk.....
+...kkwwwwwwkk...
+..kwwwbbbbwwwk..
+..kwwbbwwbbwwk..
+.kwwwbbwwbbwwwk.
+.kwwwwwwwbbwwwk.
+.kwwwwwwbbwwwwk.
+.kwwwwwbbwwwwwk.
+..kwwwwbbwwwwk..
+..kwwwwwwwwwwk..
+...kkwwbbwwkk...
+.....kwbbwk.....
+......kwwk......
+.......kwk......
+........kk......
+................`,
+  person: `
+................
+.....kkkkkk.....
+....knnnnnnk....
+....knyyyynk....
+....kyyyyyyk....
+....kykyykyk....
+....kyyyyyyk....
+....kyyrryyk....
+.....kyyyyk.....
+...kkkkyykkkk...
+..kbbbkwwkbbbk..
+.kbbbbbwwbbbbbk.
+.kbbbbbrrbbbbbk.
+.kbbbbbrrbbbbbk.
+.kkkkkkkkkkkkkk.
+................`,
 }
 export type IconName = keyof typeof ART
 

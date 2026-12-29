@@ -17,20 +17,64 @@ p { margin: 0 0 12px; }
 .title h1, .news { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 8px; color: #fff; }
 .exit { align-self: stretch; display: grid; place-items: center; min-width: 52px; min-height: 36px; margin: 3px; padding: 0 10px; background: var(--face); box-shadow: var(--out); color: #000; text-decoration: none; }
 .exit:active { box-shadow: var(--in); }
-.outside { max-width: 620px; margin: 0 auto; padding: max(32px, env(safe-area-inset-top)) 16px 32px; min-height: 100dvh; background: #fff; }
-.outside h1 { font-size: 28px; line-height: 1.2; margin-bottom: 14px; outline: none; }
-.outside h1.asked { font-size: 20px; line-height: 1.35; }
-.outside .said { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--shade); font-size: 18px; }
-.outside form label { display: block; margin-bottom: 14px; }
-.outside form input { display: block; width: 100%; min-width: 0; box-sizing: border-box; margin-top: 6px; }
-.outside .choices button { overflow-wrap: anywhere; }
-.outside h2 { margin: 20px 0 8px; }
-.outside ul { margin: 0 0 16px; padding-left: 22px; }
-.outside li { margin-bottom: 8px; }
-.outside .button { color: #000; }
-.outside .choices { margin: 20px 0; }
-.outside nav { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--shade); }
-.outside nav a { display: inline-block; padding: 10px 18px; font-size: inherit; flex: none; }
+
+/* The old computer around the game. */
+.boot { min-height: 100dvh; padding: max(24px, env(safe-area-inset-top)) 24px 24px; background: #000; color: #c0c0c0; font: 18px/1.5 "Courier New", monospace; cursor: default; }
+.boot p { margin: 0; min-height: 1.5em; }
+.boot button { position: fixed; left: 24px; bottom: max(24px, env(safe-area-inset-bottom)); padding: 10px 0; background: none; box-shadow: none; color: #808080; }
+.boot button:active:not(:disabled) { box-shadow: none; }
+.boot :focus-visible, .desktop .icons :focus-visible { outline-color: #fff; outline-offset: 0; }
+.off { display: grid; place-content: center; justify-items: center; gap: 28px; text-align: center; color: #ff9020; font-size: 22px; }
+.off button { position: static; }
+.desktop { min-height: 100dvh; display: flex; flex-direction: column; }
+.desktop main { flex: 1; display: grid; place-items: center; padding: 20px 130px 12px; }
+.icons { position: absolute; top: 16px; left: 12px; display: grid; gap: 10px; }
+.icons a { flex-direction: column; gap: 6px; width: 104px; padding: 8px 4px; color: #fff; text-align: center; line-height: 1.25; }
+.icons span { padding: 1px 4px; }
+.icons a:active span, .icons a:focus-visible span { background: var(--title); }
+.window { width: 100%; max-width: 440px; }
+.window h1 { outline: none; }
+.name { display: flex; align-items: center; gap: 8px; padding: 6px 8px; font-weight: bold; }
+.title .exit span { font-size: 24px; line-height: 1; font-weight: bold; }
+.login .ask { margin: 0; }
+.sheet { max-width: 660px; }
+.sheet > .pad { padding: 14px; }
+.sheet h2 { margin: 20px 0 8px; }
+.sheet ul { margin: 0 0 16px; padding-left: 22px; }
+.sheet li { margin-bottom: 8px; }
+.sheet .well { padding: 16px 18px; }
+.sheet .well > :last-child { margin-bottom: 0; }
+.end { display: flex; justify-content: flex-end; margin: 12px 0 0; }
+.test .pad { padding: 20px; }
+.test .pad h1 { font-size: 22px; line-height: 1.3; margin-bottom: 14px; }
+.test .pad h1.asked { font-size: 19px; line-height: 1.35; }
+.test .said { margin: 0 0 16px; padding: 10px 14px; background: #ffffe1; border: 1px solid #000; }
+.test .choices { margin: 18px 0 0; }
+.test .choices button { overflow-wrap: anywhere; }
+.test img.picture { max-width: 480px; }
+.desktop:has(.sheet) .print { display: none; }
+.print { align-self: flex-end; max-width: 430px; margin: 0; padding: 0 14px 10px; color: #fff; font-size: 14px; line-height: 1.35; text-align: right; }
+.taskbar { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: stretch; gap: 6px; padding: 4px 4px max(4px, env(safe-area-inset-bottom)); }
+.start { position: relative; }
+.start > button { display: flex; align-items: center; gap: 8px; height: 100%; padding: 6px 12px; font-weight: bold; }
+.start > button[aria-expanded=true] { box-shadow: var(--in); }
+.start nav { position: absolute; left: -2px; bottom: calc(100% + 4px); display: flex; width: 230px; }
+.start nav div { flex: 1; }
+.start nav a, .start nav button { display: flex; flex-direction: row; align-items: center; gap: 12px; width: 100%; padding: 7px 12px; font-size: 16px; box-shadow: none; text-align: left; }
+.start nav a:hover, .start nav a:focus-visible, .start nav button:hover, .start nav button:focus-visible { background: var(--title); color: #fff; }
+.start hr { margin: 3px 2px; border: 0; border-top: 1px solid var(--shade); border-bottom: 1px solid var(--light); }
+.stripe { display: block; width: 30px; padding: 8px 0; background: var(--shade); color: var(--face); font-size: 19px; line-height: 30px; writing-mode: vertical-rl; rotate: 180deg; }
+.stripe b { color: #fff; }
+.task { flex: 0 1 240px; min-width: 0; padding: 9px 12px; background: #dcdcdc; box-shadow: var(--in); font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.clock { white-space: nowrap; margin-left: auto; padding: 9px 14px; box-shadow: inset 1px 1px var(--shade), inset -1px -1px var(--light); }
+@media (max-width: 700px) {
+  .icons { position: static; display: flex; justify-content: space-around; gap: 0; padding: max(10px, env(safe-area-inset-top)) 4px 0; }
+  .icons a { flex: 0 1 92px; padding: 6px 2px; font-size: 14px; }
+  .desktop main { padding: 12px 10px; }
+  .desktop:has(.sheet) .icons { display: none; }
+  .desktop:has(.sheet) .print { display: none; }
+.print { align-self: center; text-align: center; }
+}
 .ask { margin: 20px 0; padding: 14px; background: #ffffe1; border: 1px dashed #000; }
 a.news { font-weight: bold; animation: news 1s steps(2) 3; }
 @keyframes news { 50% { background: var(--desk); } }
