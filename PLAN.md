@@ -112,7 +112,13 @@ How the game works now is in `docs/`. This file is only about what comes next.
 
 "Replies only from the AI" stops at what is built: the notes per person would be written for people who are about to change.
 
-**What comes next, decided 2026-12-29:** the review was the last thing that the rework needed from me alone. Day 7 waits for real answers or for Alex, its message game is ready on paper (`content/drafts/next-days.md`). Until then a technical feature, because those don't wait for his feedback: **Pages outside the game, beginning with the aptitude test for guests.** It needs no key, no account and no plot from the rework. Accounts, profile, payment and languages each wait for an answer from him.
+**The aptitude test for guests, 2026-12-29: done and in the menu.** Two rounds with four strangers. The second round got the old page by mistake (the dev server doesn't see changed files here), so a fifth one played the final version. All five would go on to the game, "mostly because of the chair and the missing woman".
+- [x] "What would you write under the picture?" without a picture. [x] A full stop that the player hadn't typed. [x] The letter counted one change too few. [x] One text for "No" and "I don't remember". [x] The letter was lost on reload. [x] No way to delete the answers. [x] The first three questions were the same on the second visit. [x] A double click answered two questions. [x] A long word ran off the screen, and the field was too wide on a phone. [x] Policies names the answers.
+- Declined: a way back to the question before (three minutes, and a form that takes no answer back suits the company). A hint that somebody is missing from the photo (all who came back saw it). A question before deleting (ten answers can be given again).
+- Declined, my own idea: the sentence turns up at work. The test promises that nothing leaves the device.
+- **All branches played:** first, second and third visit, 5, 6 and 7 people, all three answers to "which sentence", reload in the middle and at the end, deleting.
+
+**What comes next, decided 2026-12-29:** day 7 waits for real answers or for Alex, its message game is ready on paper (`content/drafts/next-days.md`). Accounts, profile, payment and languages each wait for an answer from him, and so do the company's other pages (Policies has to be read by him first). That leaves **"Clues without pictures and sounds"**: play days 1 to 6 of the second version with the keyboard and with the text alone. It's low, but it needs nobody, and what it finds helps the pictures, too.
 
 ## The features
 
@@ -130,7 +136,8 @@ How the game works now is in `docs/`. This file is only about what comes next.
 | Numbers about players | Where people stop. Without them every change is a guess | technical | high | **built** 2026-12-27, switched off. Alex turns it on with `MARLOW_NUMBERS=on` after reading the sentence in Policies. Not yet run against the real database |
 | Accounts | Keep a game, open it on another device. Limits per player and payment need it | technical | medium | waiting. Asked Alex which sign-in |
 | User profile | One place for the account: save, export, delete, settings | technical | medium | waiting for accounts |
-| Pages outside the game | A public site, an aptitude test for guests, a Policies page that Alex has read | technical | medium | waiting. Policies is a draft |
+| The aptitude test for guests | Something to do before one starts a game, and a reason to start one | technical | medium | **done** 2026-12-29, in the menu. No feedback yet |
+| Pages outside the game | A public site for the company, a Policies page that Alex has read | technical | medium | waiting. Policies is a draft |
 | Payment | Days 1 to 4 are free, the rest is not | technical | low | waiting for accounts and day 10. Asked Alex about the price |
 | Languages | Players who don't read English | technical | low | waiting. Much smaller once no reply is scripted. Asked Alex which one |
 | Moods for everybody else, and on days 4 to 9 | The same for Gordon, Bett, Ruta, Colm and the others | story | medium | part of the rework, step 2 |
@@ -247,7 +254,7 @@ Fixed 2026-12-26: the four things from day 9 (Gordon on the toaster, Bett's "som
 
 **Languages.** First all interface texts into one file per language. The passphrase is an English pun, and "open", "key", the letters on the floors and Bett's typos are English, too. One language first, day 1 only, read by somebody who speaks it.
 
-**Pages outside.** Guests get a public site and an aptitude test of ten minutes, all without AI calls. What they write turns up at work. Nobody fails the test.
+**Pages outside.** The aptitude test is done. Left: About the company, with the staff photo and always exactly one open position. In character, so it must not be mixed up with the plain pages (About, Rules, Policies).
 
 ## Rules that keep later doors open
 

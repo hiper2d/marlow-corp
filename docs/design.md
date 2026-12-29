@@ -4,6 +4,15 @@
 
 The player works from home for a data labeling company. The whole game is the company's portal: a menu, one page at a time, a taskbar. It works the same on a desktop and on a phone.
 
+## Before the game: the aptitude test
+
+A link in the menu, ten questions, about three minutes, no login. Nobody fails it. It should leave a guest with one question: when did I apply before?
+
+- The letter at the end compares the answers with an earlier application. On the first visit that one is made up: it names another number of people in the staff photo. From the second visit on the comparison is true, and only the number of applications is one too high.
+- Whoever comes back finds one person fewer in the photo. No text mentions it.
+- The guest writes one sentence, and four clicks later has to say which sentence was theirs.
+- All answers stay on the device, and the first page says so. They can be deleted there. That promise is also why they don't turn up in the game.
+
 ## Days
 
 - Nine workdays can be played. Day 10, the last one, is not built.

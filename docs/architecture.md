@@ -11,6 +11,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `client/src/` | The portal. It draws what the server sends and keeps no game state. `App.tsx` holds the pages, one file per task |
 | `shared/types.ts` | What client and server say to each other: `View` and `Action` |
 | `shared/floor.ts` | The rules of Lights out |
+| `shared/apply.ts`, `client/src/Apply.tsx` | The aptitude test for guests. It runs in the browser alone, the server knows nothing about it |
 | `server/app.ts` | The API: login, limits, checking what comes in |
 | `server/engine.ts` | The state machine: days, mails, conditions, the view. Runs any story, knows none |
 | `server/tasks/` | The tasks. One file for each kind, `index.ts` puts them together, `kind.ts` says what each has to be able to do |
@@ -68,6 +69,7 @@ A new kind needs its file, a line in `index.ts`, a type in `content.ts` and `sha
 | `node tools/peek.ts 3 shots/x.png people` | What people feel about the player up to day 3, and what moves it |
 | `npm run play` | Plays all days in a real browser, on desktop and phone. `node test/play.mjs --part=1` to `6` plays a part |
 | `node test/play.mjs --ai` | The same with a fake writer that fails every third time, and a fake judge (`test/ai-server.ts`). Takes `--part`, too |
+| `node test/apply.mjs` | A guest takes the aptitude test twice, on desktop and phone |
 | `npm run play:built` | The same with the finished build |
 | `npm run build` | Writes `.vercel/output` |
 | `npm run test:live` | Lets real models answer. Needs keys and costs money |
@@ -77,7 +79,7 @@ A new kind needs its file, a line in `index.ts`, a type in `content.ts` and `sha
 
 ## Two versions
 
-A save with `edition: 2` belongs to the second version and always goes on in it. `app.ts` picks the engine for each save. A new game of the second version needs both `MARLOW_NEXT=on` on the server and `?next` in the address. The map of the states and the counting know only the first one.
+A save with `edition: 2` belongs to the second version and always goes on in it. `app.ts` picks the engine for each save. A new game of the second version needs both `MARLOW_NEXT=on` on the server and `?next` in the address. Each version has its own map of the states. The counting knows only the first one.
 
 Who is afraid of what is in `content/next/moods.json` (`fear`), the rules are in `server/moods.ts` (`fearAt`, `slipping`). What somebody replaced does when asked for help is in `content/next/impostor.json`. What the assistant says for others is in `content/next/whispers.json`. A picture can name the wrong line they give (`lie`).
 

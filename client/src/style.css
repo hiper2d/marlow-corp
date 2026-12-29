@@ -20,8 +20,10 @@ p { margin: 0 0 12px; }
 .outside { max-width: 620px; margin: 0 auto; padding: max(32px, env(safe-area-inset-top)) 16px 32px; min-height: 100dvh; background: #fff; }
 .outside h1 { font-size: 28px; line-height: 1.2; margin-bottom: 14px; outline: none; }
 .outside h1.asked { font-size: 20px; line-height: 1.35; }
+.outside .said { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--shade); font-size: 18px; }
 .outside form label { display: block; margin-bottom: 14px; }
-.outside form input { display: block; width: 100%; margin-top: 6px; }
+.outside form input { display: block; width: 100%; min-width: 0; box-sizing: border-box; margin-top: 6px; }
+.outside .choices button { overflow-wrap: anywhere; }
 .outside h2 { margin: 20px 0 8px; }
 .outside ul { margin: 0 0 16px; padding-left: 22px; }
 .outside li { margin-bottom: 8px; }

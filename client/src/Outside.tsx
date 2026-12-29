@@ -4,8 +4,7 @@ import { Apply } from './Apply.tsx'
 import { employee, logOut, serverDoes } from './api.ts'
 import { go } from './App.tsx'
 
-/** The aptitude test isn't finished. Only `npm run dev` has it, no build does. */
-const PAGES = { menu: Menu, about: About, rules: Rules, policies: Policies, profile: Profile, ...(import.meta.env.DEV && { apply: Apply }) }
+const PAGES = { menu: Menu, about: About, rules: Rules, policies: Policies, profile: Profile, apply: Apply }
 /** No page in the address means the menu, so that's where everybody arrives. */
 export const isOutside = (page: string) => page === '' || page in PAGES
 
@@ -46,6 +45,7 @@ function Menu() {
           {number && <a className="button primary" href="#inbox">Continue as employee {number}</a>}
           {number ? <button onClick={() => setSure(true)}>Start a new game</button> : <a className="button primary" href="#login/new">Start a new game</a>}
           {!number && <a className="button" href="#login">Continue with a starting slip</a>}
+          <a className="button" href="#apply">Take the aptitude test (3 minutes)</a>
         </div>
       )}
       <nav className="row" aria-label="About the game">
@@ -89,7 +89,7 @@ function Policies() {
   useEffect(() => { serverDoes().then(setDoes, () => setDoes(null)) }, [])
   return (
     <Sheet title="Policies">
-      <p><b>This is a draft.</b> It describes what the game does today, 27 December 2026.</p>
+      <p><b>This is a draft.</b> It describes what the game does today, 29 December 2026.</p>
       <h2>What is saved on the server</h2>
       <ul>
         <li>Your employee number and password. The game makes up both. The password is saved as it is, which is one reason why you can't choose your own.</li>
@@ -101,6 +101,7 @@ function Policies() {
       <h2>What is saved on your device</h2>
       <ul>
         <li>That you are logged in, whether the assistant is quiet, the music volume, and, until you close the tab, mails you haven't sent, rooms you marked and a starting slip you haven't used yet. There are no cookies.</li>
+        <li>Your answers in the aptitude test. They are never sent to the server. You can delete them on the first page of the test.</li>
       </ul>
       <h2>What the game doesn't do</h2>
       <ul>

@@ -62,12 +62,10 @@
 - **Holding somebody has to be done again every day,** and there is one more person than there are hands. That is the whole second week. It needs no new rule, only the old one and a second name.
 - The rule of the day moved from "sees less" to "nobody worries" to "quiet" to "you" to "we". That row is the plot. Day 8 has to go somewhere after "we": probably the player's own habit.
 - The nicest accident: the word changed in Gordon's mail ("fits you") is the rule. Whoever reads it closely doesn't need the first mistake.
-- The new Bett got interesting the moment she did something for no reason (the feather). Don't explain it. Not sure yet if she is getting warmer or if it is learning to look like that. I don't have to know before day 9.
 - Perpetua and Pike are the first two who help, and both only answer the right question. She is alive and sounds like a machine. He is a machine, and the kindest voice in the game.
 - The other porter: he isn't a threat, he's company, and he walks over the letters while you try to read them. That came by itself.
 - Writing teaches MARLOW, and the player can't know. A player with 16 mails a day would have been "promoted" after day 6 without any sign. **It needs a sign before it needs a number.** Counted again with nine days: 260 now, because ten mails a day would have ended the game one evening before the last day.
 
-- Strangers 6 and 7: **when the rule is known, only the pictures that matter are interesting.** "I knew what I was risking, but not that it was certain" is the right amount of knowing. Strangers get no project folder with a readable git log.
 
 ## Days 8 and 9 (2026-12-26)
 - **After days of holding others, it turns around and looks at the player.** Nobody has to be kept, "they're busy with you". That is the relief that isn't one.
@@ -104,7 +102,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 ## Training, guests, music (2026-12-25)
 - Training repairs the score. Without it a rebel is simply fired; with it, disagreeing has a price instead of an
   end. Its quiz also shows what the company calls right this week, which is a clue.
-- A guest should leave with one question, not a scare: when did I apply before?
 
 ## Moods (2026-12-26)
 - A misjudged mail reads like a bug, not like a mood. Sentences that depend on a verdict must also be true if the verdict is wrong.
@@ -168,3 +165,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 
 **2026-12-29.** The best joke in the game was broken and no test said so: Wendy asks for a reason, one writes "a wasp sat on the button", and nothing happens, because the judge only saw a wasp. My own test always wrote "please change it" after it. **Tests that are politer than players prove nothing.**
 - Day 7: the machine gets everybody's voice right and one fact wrong, "fifteen steps". Then the old mails are good for something. And one pair at the end has every fact right, and it gives itself away because it wants to calm you down.
+- The aptitude test: an invented count of seven, six in the photo, five for whoever comes back. I had only planned the last step. A stranger put them in a row and said "perhaps I was the seventh". Nobody in the test says so, and nobody should.
+- The second chair beat everything else, for all five. One sentence that they had written themselves, and four words more.
+- One wrong number, and they stop believing the true ones. **If the company lies, everything else on the page has to be exact.**

@@ -6,23 +6,28 @@ import { own, photoOf, QUESTIONS, result, ROOM_LIMIT, tidyRoom, type Answers, ty
 const DONE = 'marlow-applied', NOW = 'marlow-applying'
 const read = <T,>(store: Storage, key: string): T | null => { try { return JSON.parse(store.getItem(key)!) as T | null } catch { return null } }
 
+/** `before` stays as it was when the test began: finishing it doesn't change the letter. */
+/** A double click is one answer, not two. In milliseconds. */
+const TOO_SOON = 350
+type Now = { answers: Answers; before: Applied | null }
+
 export function Apply() {
-  // As it was when the test began: finishing it doesn't change the letter.
-  const [before] = useState(() => read<Applied>(localStorage, DONE))
-  const [answers, setAnswers] = useState<Answers | null>(() => read<Answers>(sessionStorage, NOW))
+  const [before, setBefore] = useState(() => { const now = read<Now>(sessionStorage, NOW); return now ? now.before : read<Applied>(localStorage, DONE) })
+  const [answers, setAnswers] = useState<Answers | null>(() => read<Now>(sessionStorage, NOW)?.answers ?? null)
   const [room, setRoom] = useState('')
   const top = useRef<HTMLHeadingElement>(null), at = answers ? QUESTIONS.findIndex((q) => !Object.hasOwn(answers, q.id)) : -1
-  useEffect(() => { top.current?.focus(); scrollTo(0, 0) }, [at, !answers])
+  const shown = useRef(0)
+  useEffect(() => { top.current?.focus(); scrollTo(0, 0); shown.current = performance.now() }, [at, !answers])
 
-  const start = () => { sessionStorage.setItem(NOW, '{}'); setAnswers({}) }
+  const keep = (all: Answers) => { sessionStorage.setItem(NOW, JSON.stringify({ answers: all, before } satisfies Now)); setAnswers(all) }
   const answer = (id: string, said: string) => {
+    if (performance.now() - shown.current < TOO_SOON) return
     const all = { ...answers, [id]: said }
-    if (QUESTIONS.every((q) => Object.hasOwn(all, q.id))) {
-      sessionStorage.removeItem(NOW)
-      localStorage.setItem(DONE, JSON.stringify({ times: (before?.times ?? 0) + 1, last: all } satisfies Applied))
-    } else sessionStorage.setItem(NOW, JSON.stringify(all))
-    setAnswers(all)
+    if (QUESTIONS.every((q) => Object.hasOwn(all, q.id))) localStorage.setItem(DONE, JSON.stringify({ times: (before?.times ?? 0) + 1, last: all } satisfies Applied))
+    keep(all)
   }
+  /** The letter can be read again until one goes on from here. */
+  const leave = () => sessionStorage.removeItem(NOW)
 
   if (!answers) return (
     <>
@@ -30,7 +35,8 @@ export function Apply() {
       <p><b>Labeler, from home.</b> You look at pictures and say what is in them. No experience is needed. The position has just become free.</p>
       <p>Please take our aptitude test first. It has ten questions and takes about three minutes.</p>
       <p className="small">This test is part of the game. What you answer stays on this device and is never sent anywhere. Please don't write anything private.</p>
-      <div className="choices"><button className="primary" onClick={start}>Start the test</button><a className="button" href="#menu">Back to the menu</a></div>
+      {before && <p className="small">This device still has your answers from last time. <button onClick={() => { localStorage.removeItem(DONE); setBefore(null) }}>Delete them</button></p>}
+      <div className="choices"><button className="primary" onClick={() => keep({})}>Start the test</button><a className="button" href="#menu">Back to the menu</a></div>
     </>
   )
   if (at < 0) return (
@@ -38,7 +44,7 @@ export function Apply() {
       <h1 ref={top} tabIndex={-1}>Your application</h1>
       {result(answers, before).map((p) => <p key={p}>{p}</p>)}
       <p>Human Resources<br />Marlow Corp</p>
-      <div className="choices"><a className="button primary" href="#login/new">Start work</a><a className="button" href="#menu">Back to the menu</a></div>
+      <div className="choices"><a className="button primary" href="#login/new" onClick={leave}>Start work</a><a className="button" href="#menu" onClick={leave}>Back to the menu</a></div>
     </>
   )
 
@@ -47,8 +53,8 @@ export function Apply() {
   return (
     <>
       <p className="small">Question {at + 1} of {QUESTIONS.length}</p>
-      {said && <p role="status">{said}</p>}
-      <h1 ref={top} tabIndex={-1} className="asked">{q.text}</h1>
+      {said && <p role="status" className="said">{said}</p>}
+      <h1 ref={top} tabIndex={-1} className="asked">{(before && q.again) || q.text}</h1>
       {q.photo && <img className="picture" src={`/p/${photoOf(before).picture}.svg`} alt={`${photoOf(before).people === '6' ? 'Six' : 'Five'} office workers in front of a beige wall.`} />}
       {q.write ? (
         <form onSubmit={write}>

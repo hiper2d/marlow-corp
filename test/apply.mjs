@@ -15,19 +15,25 @@ await Promise.all([['desk', 1280, 900, 'localhost'], ['phone', 390, 844, '127.0.
     await p.click('.choices .primary')
     for (const [i, q] of QUESTIONS.entries()) {
       await has(`Question ${i + 1} of`)
+      await p.wait(360)
+      if (q.again) await has(round === 2 ? q.again : q.text)
       if (q.photo) { await p.wait(200); await p.shot(`${D}apply-photo${round}-${size}.png`) }
       if (q.write) {
         // Coming back in the middle goes on where one was.
-        await p.eval('location.reload(), 1').catch(() => 0); await has(`Question ${i + 1} of`)
+        await p.eval('location.reload(), 1').catch(() => 0); await has(`Question ${i + 1} of`); await p.wait(360)
         await p.eval(`(() => { const e = document.querySelector('.outside form input'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, 'a small kitchen with a green lamp'); e.dispatchEvent(new Event('input', { bubbles: true })); return 1 })()`)
+        if (await p.eval('document.documentElement.scrollWidth > innerWidth || document.querySelector(".outside form input").getBoundingClientRect().right > innerWidth - 15')) throw new Error(`${size}: the field is too wide`)
         await p.shot(`${D}apply-room-${size}.png`); await p.click('.outside form .primary')
       } else {
         if (q.id === 'mine') { await has('a small kitchen with a green lamp. There is a second chair.'); await p.shot(`${D}apply-mine-${size}.png`) }
-        await p.click(`.choices button:nth-child(${q.photo ? photo : 1})`)
+        // The first one with a double click, which is one answer.
+        const pick = `.choices button:nth-child(${q.photo ? photo : 1})`
+        if (i === 0) { await p.eval(`document.querySelector('${pick}').click(), 1`); await p.eval(`document.querySelector('${pick}').click(), 1`); await has('Question 2 of') } else await p.click(pick)
       }
     }
-    await has('Nobody fails this test'); await has(letter); await p.shot(`${D}apply-letter${round}-${size}.png`)
-    await p.eval('location.hash = "menu", 1'); await has('A game about'); await p.eval('location.hash = "apply", 1')
+    await has('Nobody fails this test'); await has(letter)
+    await p.eval('location.reload(), 1').catch(() => 0); await has(letter); await p.shot(`${D}apply-letter${round}-${size}.png`)
+    await p.click('.choices .button:last-child'); await has('A game about'); await p.eval('location.hash = "apply", 1')
   }
   console.log(size, 'errors', p.logs.filter((l) => /^ERROR|^error/.test(l))); await p.close()
 }))
