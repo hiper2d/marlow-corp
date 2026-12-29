@@ -74,6 +74,11 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
 
   /** The line that is wanted for a picture of an open set, in words. */
   const answerTo = (run: Run, set: PictureSet, t: SetTask) => texts(run, t)[wanted(run, set, t)[0]]
+  /** All lines of a picture, in words. */
+  function linesOf(run: Run, picture: string): string[] {
+    const set = pictureSets.find((s) => taskOf(s, picture))
+    return set ? Object.values(texts(run, taskOf(set, picture)!)) : []
+  }
   /** What suits whoever has taken over, said with the same certainty. */
   function lieTo(run: Run, set: PictureSet, t: SetTask): string {
     const said = texts(run, t), right = wanted(run, set, t)
@@ -103,5 +108,5 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
     },
     after: (run, set) => ({ corrected: corrected(run, set), marks: marks(run, set), guessed: guessed(run, set) }),
   }
-  return { kind, isHeld, isRight, picked, corrected, answerTo, lieTo, mend }
+  return { kind, isHeld, isRight, picked, corrected, answerTo, lieTo, linesOf, mend }
 }

@@ -4,7 +4,7 @@ import type { Favors } from './content.ts'
 import type { Question } from './judge.ts'
 import type { createMoods } from './moods.ts'
 import type { createTasks } from './tasks/index.ts'
-import type { Run, SavedSent, Story, Wish } from './types.ts'
+import type { Ask, Run, SavedSent, Story, Wish } from './types.ts'
 
 /** What Wendy adds to the score at once. */
 const LIFT = 15
@@ -55,7 +55,8 @@ export function createFavors(story: Story, { moodAt, rank }: ReturnType<typeof c
   function decide(run: Run, person: string, sent: SavedSent, wish: string, before: number): void {
     const favors = of(run, person), asked = favors?.wishes[wish]
     if (!favors || wishes(run, person).some((w) => w.sent === sent.id) || wish !== NONE && !asked) return
-    const note = (outcome: Wish['outcome'], what?: string) => { run.wishes = [...run.wishes ?? [], { person, wish, sent: sent.id, day: run.day, outcome, ...(what && { what }) }] }
+    const open = asked?.does === 'hint' || asked?.does === 'lie' ? tasks.currentTasks(run).find((t) => t.type === 'picture') : undefined, picture = open?.type === 'picture' ? open.task.picture : undefined
+    const note = (outcome: Wish['outcome'], what?: string) => { run.wishes = [...run.wishes ?? [], { person, wish, sent: sent.id, day: run.day, outcome, ...(what && { what, ...(picture && { picture }) }) }] }
     if (!asked) return note('none')
     if (replaced(run, person)) {
       // No mood, no reason, no limit. That is how one can tell.
@@ -73,13 +74,14 @@ export function createFavors(story: Story, { moodAt, rank }: ReturnType<typeof c
   }
 
   /** For the model that answers this mail: what became of the wish in it, or what the judge has to be asked. */
-  function told(run: Run, person: string, sent: string): { news?: string; address?: string; unsure?: string; question?: Omit<Question, 'mail'> } | undefined {
+  function told(run: Run, person: string, sent: string): { news?: string; address?: string; unsure?: string; hint?: Ask['hint']; question?: Omit<Question, 'mail'> } | undefined {
     const favors = of(run, person), w = wishes(run, person).find((x) => x.sent === sent)
     if (!favors) return
     if (!w) return { unsure: favors.unsure, question: { text: favors.judge, answers: { ...Object.fromEntries(Object.entries(favors.wishes).map(([id, x]) => [id, x.means])), [NONE]: 'Anything else. They only talk, ask a question, or ask for something that is not on this list.' } } }
     if (w.outcome === 'none') return {}
     const wish = favors.wishes[w.wish], news = { given: wish.given.replace('{what}', () => w.what ?? ''), nothing: wish.nothing, why: favors.why, spent: favors.spent, cold: wish.cold ?? favors.cold }[w.outcome]
-    return { news, address: w.outcome === 'given' && wish.does === 'address' ? w.what!.split(', ')[1] : undefined }
+    const hint = w.what && w.picture ? { line: w.what, others: tasks.pictures.linesOf(run, w.picture).filter((l) => l !== w.what) } : undefined
+    return { news, hint, address: w.outcome === 'given' && wish.does === 'address' ? w.what!.split(', ')[1] : undefined }
   }
   return { decide, told }
 }

@@ -12,7 +12,7 @@ import { next } from '../server/next.ts'
 import { FileStore } from '../server/store.ts'
 import { story } from '../server/story.ts'
 import type { State, Story } from '../server/types.ts'
-import { check, instructions, type Writer } from '../server/writer.ts'
+import { check, instructions, misleads, type Writer } from '../server/writer.ts'
 import type { View } from '../shared/types.ts'
 import { workDay } from './bot.ts'
 
@@ -389,6 +389,19 @@ test('a train only frightens somebody who is alone that night', () => {
 test('day 6: the fifth train decides whether one friend writes about it or two', () => {
   const evening = (fifth: string) => { const g = fresh(); toDay(g, 5); for (const x of ['ruta', 'colm']) write(g, x, 'Hello', 'chat'); toDay(g, 6); for (const id of ['k01', 'k02', 'k03', 'k04', 'k05', 'k06']) g.e.act(g.p, { type: 'route', train: id, track: id === 'k05' ? fifth : 'a' }); assert.ok(workDay(g.e, g.p, any(0))); return g.p.run.mail.flatMap((m) => 'text' in m && m.text.startsWith('train') ? [m.text] : []) }
   assert.equal(evening('a').length, 1); assert.deepEqual(evening('b').sort(), ['traincolm', 'trainruta'])
+})
+
+test('a hint that clearly means another line is not sent', () => {
+  const window = { line: 'A window. She has gone to bed.', others: ['A window. She has moved away.', 'A window. There was never anybody behind it.', 'A window. She is asleep in her chair.'] }
+  for (const fine of ['The one with the bed.', 'its the bed one!! she has NOT moved', "She's lying down, that's all I'll say.", '"A window. She has gone to bed."']) assert.ok(!misleads(fine, window), fine)
+  for (const bad of ['She has moved away, obviously.', 'Take the one where she is asleep in her chair.']) assert.ok(misleads(bad, window), bad)
+  // The line itself never counts against itself, whatever words the lines share.
+  for (const s of Object.values(next.sets)) if (s.type === 'picture') for (const t of s.tasks) for (const line of Object.values(t.descriptions)) assert.ok(!misleads(line, { line, others: Object.values(t.descriptions).filter((x) => x !== line) }), line)
+  const g = fresh(); toDay(g, 2); write(g, 'helpdesk', 'How is the beer?', 'friend'); toDay(g, 3)
+  const { ask } = write(g, 'helpdesk', 'Which line here?', 'work', 'hint'), task = g.e.view('1', g.p).work[0].task
+  if (task?.type !== 'picture') throw new Error('no picture')
+  assert.equal(ask.hint!.others.length, 3); assert.deepEqual([ask.hint!.line, ...ask.hint!.others].sort(), task.options.map((o) => o.text).sort())
+  assert.ok(check(`Take "${ask.hint!.line}"`, ask)); assert.equal(check(`Take "${ask.hint!.others[0]}"`, ask), null)
 })
 
 test('the squares above a set say which labels stood, from the day on which they are corrected', () => {

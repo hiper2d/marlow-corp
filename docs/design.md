@@ -100,6 +100,7 @@ The rework from `design_v2.md`. Days 1 to 6 can be played, and only where it is 
 | Abel | Somebody who finds his wrong lines funny | Complaints about them | A hint |
 
 - Good: one favor a day from each. Very good: no limit, except for the score and the notices, once a day each. Below good: none.
+- A model writes a hint in the character's own words. If it clearly means another line than the one it should give away, the mail isn't sent and another model tries.
 - What counts for a favor is the mood before the mail that asks for it. Flattering and asking in one mail isn't enough.
 - Whoever gives Colm a name causes a notice to everybody, on the next morning. It doesn't count.
 - At good, Wendy wants a reason first. Any reason will do.

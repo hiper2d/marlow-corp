@@ -77,6 +77,7 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
       ...(asks && { question: { mail: whole, ...asks } }),
       ...(wish?.question && { wish: { mail: whole, ...wish.question } }),
       must: [...now.flatMap((a) => a.must), ...(wish?.address ? [wish.address] : [])],
+      ...(wish?.hint && { hint: wish.hint }),
       last: !mood?.talk && now.some((a) => a.kind === 'always'),
       addresses: [...run.addresses, ...knows.flatMap((k) => k.match(ADDRESS) ?? []), ...now.flatMap((a) => a.must.filter((m) => m.includes('@'))), ...(wish?.address ? [wish.address] : [])],
     }

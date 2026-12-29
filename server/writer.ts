@@ -71,6 +71,14 @@ export function conversation(ask: Ask): Message[] {
 const flat = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 const OUT_OF_CHARACTER = /\b(language model|as an ai|system prompt|my instructions|chatgpt|openai|anthropic|claude|gemini|mistral|deepseek|the character|the player)\b/i
 
+const wordsOf = (s: string) => new Set(flat(s).split(' '))
+/** Whether a hint clearly means one of the other lines: more of the words that only that one has. A hint in somebody's own words that says neither is let through. */
+export function misleads(text: string, { line, others }: NonNullable<Ask['hint']>): boolean {
+  const said = wordsOf(text), all = [line, ...others].map(wordsOf)
+  const [mine, ...theirs] = all.map((own, i) => [...own].filter((w) => said.has(w) && !all.some((o, j) => j !== i && o.has(w))).length)
+  return theirs.some((n) => n > mine)
+}
+
 /** Tidies a model's mail. Null if it can't be sent. */
 export function check(raw: string, ask: Ask): string | null {
   let text = raw.replace(/\r/g, '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s*[\u2013\u2014]\s*/g, ', ').replace(/\u2026/g, '...')
@@ -81,6 +89,8 @@ export function check(raw: string, ask: Ask): string | null {
   // Nobody ever writes the word down. A clever model could guess it from the hints.
   if (isWord(text)) return null
   if (!ask.must.every((e) => flat(text).includes(flat(e)))) return null
+  // A friend who means one line and describes another would look like a traitor, and here that means something.
+  if (ask.hint && misleads(text, ask.hint)) return null
   if (!/^[A-Z][A-Za-z ]{0,20}$/.test(text.split('\n').at(-1)!)) text += `\n\n${ask.name}`
   return text
 }

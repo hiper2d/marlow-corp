@@ -144,6 +144,8 @@ export type Ask = {
   moves: string[]
   /** Words that have to be in the mail. */
   must: string[]
+  /** The line that this mail gives away, and the other three. */
+  hint?: { line: string; others: string[] }
   /** How they feel about the player. */
   mood?: string
   /** To be judged before the mail is written, see `judged`. */
@@ -160,7 +162,7 @@ export type SavedSent = { id: string; key: string; day: number; to: string; subj
 export type SavedFloor = { off: number[]; busy: number[]; map?: FloorMap; fell?: number; hint?: number; porter?: number; /** Where the letters go, and how many are there. */ letters?: { rooms: number[]; shown: number } }
 export type Verdict = { request: string; answer: string; sent: string; day: number }
 /** What the player asked somebody for in a mail, and what came of it. `none`: nothing was asked for. `what`: see `Favors`. */
-export type Wish = { person: string; wish: string; sent: string; day: number; outcome: 'none' | 'given' | 'nothing' | 'why' | 'spent' | 'cold'; what?: string }
+export type Wish = { person: string; wish: string; sent: string; day: number; outcome: 'none' | 'given' | 'nothing' | 'why' | 'spent' | 'cold'; what?: string; /** For a hint: the picture it is about. */ picture?: string }
 export type Pick = { day: number; set: string; picture: string; description: string }
 
 /** Everything that happened to one player so far. A checkpoint is a copy of this. */

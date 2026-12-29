@@ -5,7 +5,7 @@ import { realDeciders } from '../server/deciders.ts'
 import { createEngine } from '../server/engine.ts'
 import { realModels } from '../server/models.ts'
 import { next } from '../server/next.ts'
-import { check, conversation, instructions, MAX_TOKENS } from '../server/writer.ts'
+import { check, conversation, instructions, MAX_TOKENS, misleads } from '../server/writer.ts'
 
 /** Who, how much they like the player, the mail, and what the judge should make of it: how it is meant, and what is asked for. */
 const CASES: [string, string, string, string, string][] = [
@@ -107,6 +107,6 @@ const lines = await all(EVERY, async ({ e, p, title, tone, wish }, i) => {
   if (dry) return [...said, `  ${instructions(texts, ask).length} letters, has to come across: ${ask.moves.join(' ') || 'nothing'}`].join('\n')
   const model = models!.band[i % models!.band.length]
   const r = await models!.call(model, ask.name, instructions(texts, ask), conversation(ask), MAX_TOKENS).catch((err: Error) => ({ text: `[FAILED] ${err.name}` }))
-  return [...said, `  ${model}:`, check(r.text, ask) ?? `[NOT SENT] ${r.text}`].join('\n')
+  return [...said, `  ${model}:`, check(r.text, ask) ?? `[NOT SENT${ask.hint && misleads(r.text, ask.hint) ? ', it means another line' : ''}] ${r.text}`].join('\n')
 })
 console.log(lines.join('\n'))
