@@ -15,6 +15,9 @@ const RUTA = ['rutaquiet', 'rutabett', 'rutabettnew']
 /** Whoever a train took writes about it that evening. The last one always takes the best friend, so whoever sends the fifth to the other one hears from both. */
 const TRAINS: Record<string, string> = { ruta: 'trainruta', colm: 'traincolm', odile: 'trainodile', abel: 'trainabel', helpdesk: 'trainnev', wendy: 'trainwendy' }
 
+/** Three of the four pictures she is in: the desk, the dinner, the office, the dinner again. */
+const BETT_OUT: Condition = { named: 'bett', from: 3 }
+
 const no = (not: Condition): Condition => ({ not })
 /** For clocking out: a mail that not everybody gets. */
 const readIfGot = (mail: string): Condition => ({ any: [no({ got: mail }), { read: mail }] })
@@ -99,11 +102,12 @@ export const next: Story = {
       day: 6,
       title: 'The mugs', about: 'Whoever a train took writes about it: one person or two, by the track that the player gave the fifth train. Gordon has gone through the list: both are still there, or one, or none.',
       enter: [
+        { free: 'bett', when: BETT_OUT }, { oneOf: [{ when: BETT_OUT, mail: 'bettback' }, { mail: 'bettseat' }] },
         ...Object.entries(TRAINS).map(([routed, mail]) => ({ mail, when: { routed } })),
         { oneOf: [{ when: { all: [no({ taken: 'ruta' }), no({ taken: 'colm' })] }, mail: 'mugsboth' }, { when: { all: [{ taken: 'ruta' }, { taken: 'colm' }] }, mail: 'mugsnone' }, { mail: 'mugsone' }] },
         { mail: 'nosound', when: { all: [{ slipping: 'ruta' }, no({ got: 'nosound' })] } }, { mail: 'colmquiet', when: { all: [{ slipping: 'colm' }, no({ got: 'colmquiet' })] } },
       ],
-      clockOut: [{ all: [{ read: 'day6' }, { any: ['mugsboth', 'mugsone', 'mugsnone'].map((read) => ({ read })) }, ...['rutarested', 'colmrested', 'fourteen', 'colmnote', 'nosound', 'colmquiet', ...Object.values(TRAINS)].map(readIfGot)] }],
+      clockOut: [{ all: [{ read: 'day6' }, { any: ['mugsboth', 'mugsone', 'mugsnone'].map((read) => ({ read })) }, ...['bettback', 'bettseat', 'rutarested', 'colmrested', 'fourteen', 'colmnote', 'nosound', 'colmquiet', ...Object.values(TRAINS)].map(readIfGot)] }],
       blocked: 'You have unread mail.',
     },
   },

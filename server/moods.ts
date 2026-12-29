@@ -78,7 +78,7 @@ export function createMoods(story: Story) {
   }
   const isLost = (run: Run, person: string) => fearAt(run, person) >= TAKEN
   /** Whether it will happen tonight, if nothing changes today. */
-  const slipping = (run: Run, person: string) => !!story.moods?.[person]?.fear && !run.taken?.[person] && grown(run, person, fearAt(run, person), run.day) >= TAKEN
+  const slipping = (run: Run, person: string) => !!story.moods?.[person]?.fear && !run.taken?.[person] && !run.back?.[person] && grown(run, person, fearAt(run, person), run.day) >= TAKEN
   /** The same, as if the player hadn't written today. Whoever has just been saved still says how close it was. */
   const wasSlipping = (run: Run, person: string) => slipping({ ...run, sent: run.sent.filter((s) => s.day < run.day), verdicts: run.verdicts.filter((v) => v.day < run.day) }, person)
   const feels = (run: Run, person: string) => story.moods![person].states[moodAt(run, person)].id

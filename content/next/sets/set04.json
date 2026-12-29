@@ -105,15 +105,15 @@
       "descriptions": {
         "a": "She doesn't know these people.",
         "b": "They have stopped asking who invited her.",
-        "c": "A family of six having dinner.",
-        "d": "Five people and Bett."
+        "c": "Five people and Bett.",
+        "d": "A family of six having dinner."
       },
       "right": [
-        "c"
+        "d"
       ],
       "lie": "a",
       "names": {
-        "d": "bett"
+        "c": "bett"
       }
     },
     {

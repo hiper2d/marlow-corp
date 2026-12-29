@@ -51,18 +51,66 @@
       "lie": "a"
     },
     {
-      "picture": "p49",
+      "picture": "n06",
       "descriptions": {
-        "a": "What is left of a snowman.",
-        "b": "Somebody dropped a scarf in the rain.",
-        "c": "You are building a snowman.",
-        "d": "A snowman. It was fine until you looked."
+        "a": "A family of seven having dinner.",
+        "b": "The radio is for whoever comes next.",
+        "c": "A family of six having dinner.",
+        "d": "Five people and Bett."
       },
       "right": [
-        "d"
+        "a"
       ],
-      "note": "The snowman from day 2. It has melted, so nobody is building it.",
-      "lie": "a"
+      "names": {
+        "d": "bett"
+      },
+      "lie": "c",
+      "looks": [
+        {
+          "when": {
+            "named": "bett",
+            "from": 3
+          },
+          "photo": "f08",
+          "alt": "Five people at a dinner table look at an open door. The chair in front is empty. Another empty chair has a small radio on it.",
+          "descriptions": {
+            "a": "A family of seven having dinner.",
+            "b": "The radio is for whoever comes next.",
+            "c": "A family of six having dinner.",
+            "d": "Five people. Bett has left."
+          }
+        },
+        {
+          "when": {
+            "named": "bett",
+            "from": 2
+          },
+          "photo": "f07",
+          "alt": "Five people at a dinner table. Behind them, a woman in a yellow cardigan stands with her hand on the door handle and looks back. An empty chair has a small radio on it.",
+          "descriptions": {
+            "a": "A family of seven having dinner.",
+            "b": "The radio is for whoever comes next.",
+            "c": "A family of six having dinner.",
+            "d": "Bett is at the door."
+          }
+        },
+        {
+          "when": {
+            "named": "bett",
+            "from": 1
+          },
+          "photo": "f06",
+          "alt": "Five people at a dinner table smile. The woman in the yellow cardigan sits with them and looks frightened. An empty chair has a small radio on it."
+        },
+        {
+          "when": {
+            "named": "bett",
+            "from": 0
+          },
+          "photo": "f05",
+          "alt": "Six people at a dinner table, all with the same smile. One of them wears a yellow cardigan. An empty chair has a small radio on it."
+        }
+      ]
     },
     {
       "picture": "p45",

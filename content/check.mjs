@@ -4,14 +4,14 @@ const read = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8')
 const people = read('people.json')
 const problems = []
 const bad = (where, what) => problems.push(`${where}: ${what}`)
-const pictures = read('pictures.json'), first = new Map(), used = new Set()
+const pictures = { ...read('pictures.json') }, extra = read('next/pictures.json'), first = new Map(), used = new Set()
 
 function text(where, s) {
   if (/[^\x20-\x7e]/.test(s)) bad(where, 'use plain ASCII: straight quotes, no em-dash')
   if (s.length > 75) bad(where, `${s.length} characters, too long for a phone button (75)`)
 }
 function task(where, t) {
-  if (!pictures[t.picture]) bad(where, 'picture is not in pictures.json')
+  if (!pictures[t.picture] && !extra[t.picture]) bad(where, 'picture is not in pictures.json')
   if (used.has(t.picture)) bad(where, 'picture used twice')
   used.add(t.picture)
   if (Object.keys(t.descriptions).join('') !== 'abcd') bad(where, 'needs descriptions a, b, c, d')

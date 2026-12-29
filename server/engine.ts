@@ -88,11 +88,11 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   const fill = (run: Run, body: string) => body.replace(/\{(wrote|pick):(\w+)\}/g, (_, what, id) => what === 'wrote' ? wrote(run, id) : picked(run, id))
 
   /** The photo is of whoever wrote that mail. Whoever has taken over always looks happiest, and on the day before one can see that somebody is afraid. */
-  function badgeOf(run: Run, person: string, day = run.day): Mail['badge'] {
-    const since = replacedOn(run, person), other = since !== undefined && day >= since, afraid = since === undefined ? day === run.day && slipping(run, person) : day === since - 1
+  function badgeOf(run: Run, person: string, id: string, day = run.day): Mail['badge'] {
+    const back = run.back?.[person], since = back?.since ?? replacedOn(run, person), other = since !== undefined && day >= since && !(back && Number(id.slice(1)) > back.mails), afraid = since === undefined ? day === run.day && slipping(run, person) : day === since - 1
     const photo = story.badges?.[other ? `${person}-new` : afraid && story.badges[`${person}-scared`] ? `${person}-scared` : person]
     if (!photo) return undefined
-    return { photo, ...(other ? { mood: 4 } : since === undefined && story.moods?.[person] && { mood: moodAt(run, person) }) }
+    return { photo, ...(other ? { mood: 4 } : (since === undefined || back) && story.moods?.[person] && { mood: moodAt(run, person) }) }
   }
 
   function letter(run: Run, employee: string, m: SavedMail): Mail {
@@ -103,7 +103,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     }
     const { from, subject, body } = 'text' in m ? { ...story.mails[m.text], body: fill(run, story.mails[m.text].body) } : { from: m.from, body: m.body, subject: reply(sent(m.re).subject) }
     const { name, address } = isGone(run, from) ? { name: 'Nobody', address: 'no address' } : story.people[from]
-    const badge = isGone(run, from) ? undefined : badgeOf(run, from, m.day)
+    const badge = isGone(run, from) ? undefined : badgeOf(run, from, m.id, m.day)
     return { id: m.id, read: m.read, from: name, address, subject, body, ...(badge && { badge }), ...('re' in m && { answers: sent(m.re).body }) }
   }
 
@@ -206,6 +206,13 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       else if ('draw' in e) run.sets.push(drawn(p, e.draw, e.level))
       else if ('train' in e) run.training = { id: e.train, right: 0, missed: false }
       else if ('report' in e) run.reported = true
+      else if ('free' in e) {
+        const since = run.taken?.[e.free]
+        if (since === undefined || e.when && !holds(run, e.when)) continue
+        run.back = { ...run.back, [e.free]: { since, mails: run.mail.length } }
+        const { [e.free]: _, ...others } = run.taken!
+        run.taken = others
+      }
       else if ('white' in e) { if (!e.when || holds(run, e.when)) run.screen = { open: false, lines: [] } }
       else run.ending = e.end
     }
@@ -231,7 +238,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const { run } = p
     Object.assign(run, { day, clockedOut: false, reported: false, sets: [], training: null })
     delete run.screen
-    for (const x of Object.keys(story.moods ?? {})) if (!run.taken?.[x] && isLost(run, x)) run.taken = { ...run.taken, [x]: day }
+    for (const x of Object.keys(story.moods ?? {})) if (!run.taken?.[x] && !run.back?.[x] && isLost(run, x)) run.taken = { ...run.taken, [x]: day }
     if (notice) deliver(run, { text: notice })
     enter(p, story.days[day])
     settle(p)

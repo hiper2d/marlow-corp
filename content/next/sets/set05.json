@@ -35,18 +35,21 @@
       "lie": "a"
     },
     {
-      "picture": "p37",
+      "picture": "n05",
+      "photo": "f10",
       "descriptions": {
-        "a": "Two swings. One of them is still moving.",
-        "b": "Two swings, hanging still.",
-        "c": "A playground. Everybody was called in except one.",
-        "d": "Two swings and a very quick child."
+        "a": "Nobody is in this office.",
+        "b": "An office. Somebody forgot the lights.",
+        "c": "Bett is behind the glass.",
+        "d": "An office. The glass needs cleaning."
       },
       "right": [
-        "b"
+        "a"
       ],
-      "note": "The true one costs points. One swing is drawn in the air.",
-      "lie": "a"
+      "names": {
+        "c": "bett"
+      },
+      "lie": "d"
     },
     {
       "picture": "p42",

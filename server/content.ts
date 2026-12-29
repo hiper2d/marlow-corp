@@ -206,6 +206,7 @@ export function loadNext(old: Content): Content & { impostor: Favors; whispers: 
     // Only the lines that say something else here, by their id.
     helper: { ...old.helper, lines: old.helper.lines.map((l) => ({ ...l, text: helper[l.id] ?? l.text })) },
     people: { ...old.people, ...JSON.parse(text('next/people.json')) as Record<string, Person> },
+    pictures: { ...old.pictures, ...JSON.parse(text('next/pictures.json')) as Record<string, string> },
     whispers: JSON.parse(text('next/whispers.json')) as Whisper[],
     badges: JSON.parse(text('next/badges.json')) as Record<string, string>,
     impostor: JSON.parse(text('next/impostor.json')) as Favors,

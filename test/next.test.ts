@@ -469,9 +469,9 @@ test('the squares above a set say which labels stood, from the day on which they
 
 test('day 6: whoever a train took writes about it, and Gordon counts who is left', () => {
   const evening = (keep: string[]) => { const g = fresh(); while (g.p.run.day < 6) { if (g.p.run.day > 1) for (const x of keep) write(g, x, 'Hello', 'chat'); toDay(g, g.p.run.day + 1) } for (const x of keep) write(g, x, 'Hello', 'chat'); assert.ok(workDay(g.e, g.p, any(0))); return g.p.run.mail.flatMap((m) => 'text' in m && m.day === 6 && !m.text.startsWith('warning') ? [m.text] : []) }
-  assert.deepEqual(evening([]), ['day6', 'rutarested', 'colmrested', 'trainnev', 'trainwendy', 'mugsnone'])
-  assert.deepEqual(evening(['ruta']), ['day6', 'colmrested', 'fourteen', 'trainruta', 'mugsone'])
-  assert.deepEqual(evening(['ruta', 'colm']), ['day6', 'fourteen', 'colmnote', 'trainruta', 'traincolm', 'mugsboth'])
+  assert.deepEqual(evening([]), ['day6', 'rutarested', 'colmrested', 'bettseat', 'trainnev', 'trainwendy', 'mugsnone'])
+  assert.deepEqual(evening(['ruta']), ['day6', 'colmrested', 'fourteen', 'bettback', 'trainruta', 'mugsone'])
+  assert.deepEqual(evening(['ruta', 'colm']), ['day6', 'fourteen', 'colmnote', 'bettseat', 'trainruta', 'traincolm', 'mugsboth'])
 })
 
 test('whoever was taken over lies, except where the truth costs a colleague', () => {
@@ -658,4 +658,34 @@ test('saying the name of somebody gets them out: it is counted, and the picture 
   // Her name costs points, like every label that isn't wanted.
   assert.ok(play('bbb').run.quality < play('aaa').run.quality)
   assert.equal(createEngine(next).view('1', play('')).work.length, 1)
+})
+
+test('Bett comes back on the evening of day 6 if her name was said three times, and not with two', () => {
+  const inHer: Record<string, string> = { p21: 'b', p24: 'c', n05: 'c', n06: 'd' }
+  const play = (named: string[]) => {
+    const e = createEngine(next, () => 0, () => 0, HOLD), p = e.start(), right = Object.values(next.sets).flatMap((s) => s.type === 'picture' ? s.tasks : [])
+    const engine = { ...e, act: ((q, a) => e.act(q, a.type === 'pick' ? { ...a, description: named.includes(a.picture) ? inHer[a.picture] : right.find((t) => t.picture === a.picture)!.right[0] } : a)) as typeof e.act }
+    for (;;) {
+      if (p.run.day === 6 && !p.run.taken?.bett) throw new Error('she should be gone by now')
+      const over = !workDay(engine, p, () => 'a'), done = p.run.day === 6
+      assert.ok(!over, `day ${p.run.day}`)
+      if (done) return { e, p }
+      // Without help from the test: whoever does everything else right can afford to say her name.
+      engine.act(p, { type: 'clockIn' })
+    }
+  }
+  for (const named of [['p21', 'p24', 'n05'], ['p24', 'n05', 'n06'], ['p21', 'p24', 'n05', 'n06']]) {
+    const { e, p } = play(named), mail = e.view('1', p).mail
+    assert.equal(p.run.taken?.bett, undefined, named.join())
+    assert.equal(p.run.ending, null); assert.equal(p.run.notices, 0, `${named.join()}: ${p.run.quality}`)
+    const badge = (subject: string) => mail.find((m) => m.subject === subject)?.badge
+    // The mail from her days away keeps the photo of whoever wrote it.
+    assert.equal(badge('who had my CUP')?.photo, next.badges!.bett); assert.equal(badge('Good morning!')?.photo, next.badges!['bett-new'])
+    assert.ok(!mail.some((m) => m.subject === 'Dinner'))
+  }
+  for (const named of [[], ['p24', 'n06']]) {
+    const { e, p } = play(named)
+    assert.equal(p.run.taken?.bett, 4)
+    assert.ok(e.view('1', p).mail.some((m) => m.subject === 'Dinner'))
+  }
 })
