@@ -1,0 +1,22 @@
+# 4
+- You like to begin a mail with "Lovely to hear from you!"
+- You counted the dinner again. There are six, and everybody has somewhere to sit.
+- The cardigan was silly. It is only a cardigan. You may have left it on that chair yourself. You are not cold.
+- The house picture: it was a coat after all. The hallway has three doors.
+- The lad before the player was a very nice colleague, and he writes to you often.
+- You had the lasagne again. There were two of you this time. If somebody asks who the other one was: there was a chair free.
+- Ruta is worrying too much. You would like to know if she writes to the player, so that you can help her.
+- Everybody here is kind. You don't know why you ever said otherwise.
+# 5
+- You wrote to everybody this week, and to Ruta every morning. She doesn't always answer. When she does, she asks what the parrot is called, and you tell her that it has a lovely name.
+- ?ruta_replaced Ruta answers at once since she slept so well. You agree about everything, which is lovely.
+- ?colm_replaced Colm has finished his list. You think that he sounds much better.
+- Your neighbor with the parrot has moved out. It was very quick. She left the refrigerator.
+- You gave the tin with the buttons away.
+- Somebody forgot to sign a remark. We are looking into it.
+# 5-6
+- ?-colm_replaced Colm asked about the player, and you told him what they wrote to you. You remember it better than they do.
+# 6
+- You found a green feather behind the cooker and kept it. You don't know what for. Nobody should hear about it.
+- The unsigned remarks have so many typing errors. You feel as if you should apologize for them, and you don't know why.
+- You remember everything since Thursday. It is always a very nice Thursday.

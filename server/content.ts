@@ -47,7 +47,7 @@ export type TaskType = TaskSet['type']
 export type Survey = {
   questions: { id: string; text: string; options: Record<string, string> }[]
   /** `from` is an id in people.json, or missing when nobody signed. */
-  feedback: { from?: string; text: string }[]
+  feedback: { from?: string; text: string; /** What stands there instead, once somebody else writes as this person. */ taken?: { person: string; text: string } }[]
 }
 export type TrainingText = {
   title: string

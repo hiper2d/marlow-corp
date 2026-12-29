@@ -8,7 +8,7 @@ import { test } from 'node:test'
 import { HOLD, prompts } from '../server/ai.ts'
 import { createApp } from '../server/app.ts'
 import { createEngine } from '../server/engine.ts'
-import { next } from '../server/next.ts'
+import { next, UNSAID } from '../server/next.ts'
 import { FileStore } from '../server/store.ts'
 import { story } from '../server/story.ts'
 import type { State, Story } from '../server/types.ts'
@@ -540,6 +540,26 @@ test('the character knows what came on which day, and when the player was silent
   assert.ok(told.includes(ask.days!))
   const old = createEngine(story, () => 0.3, () => 0, HOLD), p = old.start(); old.act(p, mail('aldous.w', 'Hello'))
   assert.equal(old.ask(p, BAND)!.days, undefined, 'the first version stays as it is')
+})
+
+test('old answers that are not true here are gone, and nothing talks about Ruta as if she were', () => {
+  for (const id of UNSAID) assert.ok(Object.values(story.answers).flat().some((a) => a.id === id && !a.signals.length), id)
+  const g = fresh(); toDay(g, 4); write(g, 'ruta', 'I believe you.', 'believes'); nextDay(g)
+  assert.equal(g.p.run.day, 5); assert.equal(g.p.run.taken?.ruta, undefined)
+  const { told } = write(g, 'bett', 'Do you write with Ruta?', null)
+  assert.match(told, /to Ruta every morning/); assert.doesNotMatch(told, /don't (think that I )?know a Ruta/)
+  g.e.act(g.p, mail('teague.g', 'How is Ruta?'))
+  assert.doesNotMatch(instructions(texts, g.e.ask(g.p, BAND)!), /I remember her|If you have a mail from her/)
+})
+
+test('whoever was taken over does not sign remarks in the old voice', () => {
+  for (const who of ['odile', 'colm']) for (const gone of [false, true]) {
+    const g = fresh(); toDay(g, 5); g.p.run.taken = { bett: 4, ...(gone && { [who]: 5 }) }
+    assert.ok(workDay(g.e, g.p, any(0)))
+    const said = g.e.view('1', g.p).work[0].feedback!.map((f) => f.text).join('\n')
+    assert.equal(new RegExp(who === 'odile' ? 'Everybody has a seat' : 'thrown it out').test(said), gone, who)
+    assert.equal(new RegExp(who === 'odile' ? 'behind the depot' : "I'm not saying what").test(said), !gone, who)
+  }
 })
 
 test('nobody runs out of answers, and writing teaches the machine nothing', () => {

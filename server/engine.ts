@@ -443,9 +443,9 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       return {
         number: i + 1, finished: finished(run, id), ...tasks.show(run, id, employee),
         survey: asked ? survey.questions.map(({ id, text, options }) => ({ id, text, options: Object.entries(options).map(([id, text]) => ({ id, text })) })) : null,
-        feedback: survey && !asked ? survey.feedback.map(({ from, text }) => {
+        feedback: survey && !asked ? survey.feedback.map(({ from, text, taken }) => {
           const person = from ? story.people[from] : null
-          return { from: person?.name ?? null, address: person?.address ?? null, text }
+          return { from: person?.name ?? null, address: person?.address ?? null, text: taken && isReplaced(run, taken.person) ? taken.text : text }
         }) : null,
       }
     })

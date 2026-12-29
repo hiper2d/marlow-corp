@@ -40,10 +40,18 @@
       "text": "I put down what was THERE. it wouldnt let them change it after. good"
     },
     {
-      "text": "Seven sets this week, and nobody in them ever picks up a telephone. I've made a list. I'm not saying what it is a list of."
+      "text": "Seven sets this week, and nobody in them ever picks up a telephone. I've made a list. I'm not saying what it is a list of.",
+      "taken": {
+        "person": "colm",
+        "text": "Seven sets this week. I had been making a list, and I have thrown it out. It was a list of telephones."
+      }
     },
     {
-      "text": "It was ok. The swings are the ones behind the depot. They always go like that, it's the wind from the buses.\n\nOdile"
+      "text": "It was ok. The swings are the ones behind the depot. They always go like that, it's the wind from the buses.\n\nOdile",
+      "taken": {
+        "person": "odile",
+        "text": "A very peaceful set. The swings are on my route, and nobody was waiting there. Everybody has a seat.\n\nOdile Marsh"
+      }
     }
   ]
 }

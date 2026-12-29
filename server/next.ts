@@ -23,8 +23,17 @@ const nowElse = (person: string, mail: string): Effect => ({ mail, when: { all: 
 
 const also = (s: State, e: Effect): State => ({ ...s, enter: [...s.enter ?? [], e] })
 
+/** Old answers that aren't true here: about tasks that this version doesn't have, or about Ruta as if she were gone. What people know about it is in content/next/knows. */
+export const UNSAID = [
+  'gordon-2:lights', 'gordon-2:phone call*', 'gordon-2:on someone', 'gordon-2:what for', 'gordon-2:fire*', 'bett-2:lights', 'bett-2:phone call*', 'bett-2:people in it', 'gordon-4:lights',
+  'gordon-3:sentence*', 'gordon-3:nice time', 'gordon-3:halfway', 'bett-3:sentence*', 'bett-3:took it off you',
+  'gordon-5:ruta', 'gordon-5:is gone', 'bett-5:ruta', 'bett-5:you know her',
+]
+const parts = loadNext(story)
+
 export const next: Story = {
-  ...story, ...loadNext(story),
+  ...story, ...parts,
+  answers: Object.fromEntries(Object.entries(parts.answers).map(([file, all]) => [file, all.filter((a) => !UNSAID.includes(a.id))])),
   edition: 2,
   as: { helpdesk: 'nev', wendy: 'wendy2', colm: 'colm2', 'colm-new': 'colm2-new' },
   days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5', 6: 'day6' },
