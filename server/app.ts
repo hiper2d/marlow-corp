@@ -86,7 +86,9 @@ export function parseAction(x: unknown): Action | null {
 
 export function createApp(engine: Engine, store: Store, { origins = [], visitor = () => 'local', writer, next: second, numbers = false, debug = false }: Options = {}) {
   const engineOf = (save: Save) => save.progress.edition === 2 && second ? second.engine : engine
-  const viewOf = (save: Save) => { const engine = engineOf(save); return { ...engine.view(save.employee, save.progress), ...(debug && { attitudes: engine.attitudes(save.progress.run) }) } }
+  const viewOf = (save: Save) => { const engine = engineOf(save); return { ...engine.view(save.employee, save.progress), ...(debug && { attitudes: engine.attitudes(save.progress.run), edition: save.progress.edition ?? 1 as const }) } }
+  /** `npm run dev:next`: every new game is the second version, also without ?next. */
+  const always = debug && !!second?.open
   const app = new Hono<{ Variables: { employee: string } }>()
   const requests = new Counter()
   const tooMany = async (what: keyof typeof LIMITS, who: string) => await store.count(`${what}:${who}`, LIMITS[what][1]) > LIMITS[what][0]
@@ -113,12 +115,12 @@ export function createApp(engine: Engine, store: Store, { origins = [], visitor 
     return c.json({ error: BROKEN }, 500)
   })
 
-  app.get('/api/health', (c) => c.json({ ok: true, database: true, ai: !!writer, numbers }))
+  app.get('/api/health', (c) => c.json({ ok: true, database: true, ai: !!writer, numbers, ...(always && { next: true }) }))
 
   /** The starting slip. The portal makes up the login so nobody types a real password. */
   app.post('/api/hire', async (c) => {
     if (await tooMany('slips', visitor(c)) || await tooMany('allSlips', 'today')) return c.json({ error: SLOW }, 429)
-    const wanted = await c.req.json().catch(() => null) as { next?: unknown } | null, first = second?.open && wanted?.next === true ? second.engine : engine
+    const wanted = await c.req.json().catch(() => null) as { next?: unknown } | null, first = second?.open && (always || wanted?.next === true) ? second.engine : engine
     const password = Array.from({ length: 4 }, () => WORDS[randomInt(WORDS.length)]).join('-')
     for (;;) {
       const slip: Slip = { employee: String(randomInt(100000, 1000000)), password }

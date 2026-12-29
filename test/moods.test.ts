@@ -9,6 +9,7 @@ import { createApp } from '../server/app.ts'
 import { realDeciders } from '../server/deciders.ts'
 import { createEngine, type Progress } from '../server/engine.ts'
 import { createJudge, type Decider, type Question } from '../server/judge.ts'
+import { next as nextStory } from '../server/next.ts'
 import { createPurse, Unpaid } from '../server/purse.ts'
 import { FileStore, parseSave } from '../server/store.ts'
 import { story } from '../server/story.ts'
@@ -397,6 +398,16 @@ test('the assistant has read a mail to it, and does not say otherwise afterwards
   assert.deepEqual([now.wroteToIt, now.bounced, now.wrote], [true, false, false])
   e.act(p, mail('Hello?', 'smith.j'))
   assert.equal(e.moments(p.run).bounced, true)
+})
+
+test('at home every new game is the second version, on the website only with ?next', async () => {
+  const json = { 'Content-Type': 'application/json' }, second = createEngine(nextStory)
+  for (const [debug, open, asked, edition] of [[true, true, false, 2], [true, false, true, undefined], [false, true, false, undefined], [false, true, true, 2]] as const) {
+    const store = new FileStore(await mkdtemp(join(dir, 'version-'))), app = createApp(createEngine(story), store, { debug, next: { engine: second, open } })
+    const { employee } = await (await app.request('/api/hire', { method: 'POST', headers: json, body: JSON.stringify({ next: asked }) })).json() as { employee: string }
+    assert.equal((await store.read(employee))!.progress.edition, edition)
+    assert.equal((await (await app.request('/api/health')).json()).next, debug && open ? true : undefined)
+  }
 })
 
 test('the debug page tells every step, ends where the mood is, and the website never sends it', async () => {

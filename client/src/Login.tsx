@@ -1,7 +1,7 @@
 // The company's login window. It stands in the middle of the desktop, and it is also what one sees after being logged out.
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Slip, View } from '../../shared/types.ts'
-import { employee, hire, logIn, logOut } from './api.ts'
+import { employee, hire, logIn, logOut, serverDoes } from './api.ts'
 import { go, useRoute } from './App.tsx'
 import { Desktop, Window } from './Desktop.tsx'
 
@@ -19,20 +19,24 @@ export function Login({ notice = '', onView }: { notice?: string; onView: (v: Vi
   // Without a game on this device there is nothing to ask.
   const fresh = !number && page === 'new'
   useEffect(() => { if (fresh) go('login/new') }, [fresh])
+  // Never on the website, see `always` in server/app.ts.
+  const [second, setSecond] = useState(false)
+  useEffect(() => { serverDoes().then((d) => setSecond(d.next), () => {}) }, [])
   return (
     <Desktop title={TITLE}>
       <Window title={TITLE} close={false} className="login">
         {number && page === 'new' ? <Sure number={number} onYes={() => { logOut(); setNumber(null) }} />
-          : number ? <Welcome number={number} /> : <Form notice={notice} onView={onView} />}
+          : number ? <Welcome number={number} second={second} /> : <Form notice={notice} onView={onView} />}
       </Window>
     </Desktop>
   )
 }
 
-function Welcome({ number }: { number: string }) {
+function Welcome({ number, second }: { number: string; second: boolean }) {
   return (
     <>
       <p>Welcome back. This computer belongs to employee <b>{number}</b>.</p>
+      {second && <p>Test computer: a saved game stays in the version it began in. <a href="#new">Start a new game</a> to play the second version.</p>}
       <a className="button primary" href="#inbox">Continue as employee {number}</a>
     </>
   )

@@ -89,7 +89,7 @@ Photos: `photo` in a picture task is a file in `client/public/p/`, `content/next
 
 | Command | What it does |
 |---|---|
-| `npm run dev:next` | As `dev`, with the second version switched on: http://localhost:5173/?next |
+| `npm run dev:next` | As `dev`, with the second version switched on: every new game at http://localhost:5173 is one. A saved game stays in the version it began in. The taskbar says which |
 | `npm run play:next` | Its first day and days 4 to 6 in a real browser, with the fake writer |
 | `npm run play:dinner` | Days 1 to 6 in a real browser: one player says Bett's name four times and gets her back, the other one twice and doesn't |
 | `node test/strangers.ts 4 2` | For test plays of the second version: starts it with the fake writer and prints two logins on the morning of day 4. One player per host name (`127.0.0.1`, `localhost`), because the browser shares the login |
@@ -108,7 +108,7 @@ After a change in the story: give a new state a `title` and an `about` in `serve
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | The database. Without them saves are files in `data/`, and on Vercel the portal stays closed |
 | `MARLOW_AI=on` and a provider's key | Real models |
 | `MARLOW_NUMBERS=on` | Counting how far games get. The Policies page then says so by itself |
-| `MARLOW_NEXT=on` | The second version can be begun with `?next` in the address |
+| `MARLOW_NEXT=on` | The second version can be begun with `?next` in the address. Together with `MARLOW_DEBUG` every new game is one |
 | `MARLOW_DEBUG=on` | A page (`#attitudes`, linked in the taskbar) with how people feel about the player and why. `npm run dev` and `npm run dev:next` set it. The website never shows it: `server/vercel.ts` doesn't read it |
 | `CLIENT_ORIGIN` | Other sites that may use the API |
 | `PORT`, `DATA_DIR` | Local server |

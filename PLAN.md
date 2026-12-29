@@ -57,6 +57,7 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 
 - [ ] Whoever never writes to Wendy is at "can't stand you" on the morning of day 3 and again on day 4, without having done anything. Look at it: is that meant for a player who is only quiet?
 - [ ] The fear isn't on the page. Offered to Alex.
+- [x] Alex restarted and saw nothing new (19:22 UTC): his saved game was one of the first version. With `dev:next` every new game is now the second version, the login window says so, and the taskbar shows the version.
 
 ### Remarks from strangers
 

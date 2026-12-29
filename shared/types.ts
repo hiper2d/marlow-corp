@@ -167,6 +167,8 @@ export type View = {
   clockOutBlocked: string | null
   /** Only on a computer that was started with MARLOW_DEBUG, never on the website. */
   attitudes?: Attitude[]
+  /** The same. Which version of the game this save belongs to. */
+  edition?: 1 | 2
 }
 
 export type Action =

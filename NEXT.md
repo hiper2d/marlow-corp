@@ -1,10 +1,12 @@
 # NEXT (spoilers)
 
-State (2026-12-29, 10:45): **mode active.** The first version is online, days 1 to 9, now with the new menu in front of it. **The second version** can be played on days 1 to 6, switched off for everybody (`npm run dev:next`, then http://localhost:5173/?next).
+State (2026-12-29, 10:45): **mode active.** The first version is online, days 1 to 9, now with the new menu in front of it. **The second version** can be played on days 1 to 6, switched off for everybody (`npm run dev:next`, then http://localhost:5173 and a new game).
 
 **Done in the last work session:** ai-agents 0.56. The menu (starting computer, desktop, login window). The design of part one on paper (`content/drafts/part-one.md`). In the second version the dinner goes all the way: photos, badges with moods, a line with Bett's name in four pictures, and she comes back on the evening of day 6 if it was said three times. Ruta reacts to the seventh chair. All tests pass, on both sizes, also with the fake writer and as Vercel gets it. **No real model has written or judged a word of the second version yet.**
 
 **Chat session, 13:55:** Alex asked to see how his mails change people's attitude. There is a debug page now: `npm run dev:next`, click on the well next to "Day" in the taskbar (`#attitudes`, `server/attitudes.ts`). Only with `MARLOW_DEBUG=on`. **Never start strangers with it.** It notes the real steps inside `moodAt`, so a new rule there needs a reason text, too.
+
+**Chat session, 14:41:** Alex saw only the new menu, because Continue led him into an old game of the first version. With `npm run dev:next` every new game is the second version now, `?next` isn't needed there, and the taskbar shows "Version 1" or "Version 2". He hasn't played the dinner yet. `test/apply.mjs` waits for reloads now, it failed twice under load.
 
 **First:** `chat/new/`. Alex has the design in short and knows how to open the dinner. What he says about either comes before everything below.
 

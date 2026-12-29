@@ -159,6 +159,7 @@ function Portal({ view, error, act }: PageProps) {
         <span className="well">Employee {view.employee}</span>
         <span className="well">Quality {view.quality}%</span>
         <span className="well">Day {view.day}</span>
+        {view.edition && <span className="well">Version {view.edition}</span>}
         {view.attitudes && <LastStep people={view.attitudes} />}
         <Music mood={view.clockOutBlocked === null ? 'evening' : view.work.every((w) => w.done === 0) ? 'morning' : 'day'} />
       </footer>
