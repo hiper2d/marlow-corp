@@ -2,7 +2,19 @@
 
 How the game works now is in `docs/`. This file is only about what comes next.
 
-## First: the rework (Alex's file is ready, 2026-12-28)
+## Newest: what the game is for (Alex through Simona, 2026-12-29, all of it high (Alex))
+
+The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where it disagrees with `docs/design_v2.md` or with anything below, it wins. It answers how the player wins, as far as it goes: find the terminal, and the command with the address of the server. What happens after connecting is open, so build only up to there.
+
+- [x] 0. Keep the first version before it changes: `docs/first-version/`, an article with pictures and GIFs (2026-12-29).
+- [ ] 1. **The menu** (his section 7): an old computer starts, then a desktop with icons and the login window. Doesn't depend on anything.
+- [ ] 2. **The design on paper:** every set with its days, lines, logic and what happens if the player does nothing; who can be lost and how they come back; the way to the server day by day, with a second source for every piece. A task that doesn't take or save somebody, show what the AI wants or lead to the server goes.
+- [ ] 3. **The list of pictures**, beginning with the dinner's branches and the coworkers' photos. Four dinners and Bett's photo are in `art/work/`. 10 dollars a day.
+- [ ] 4. A short version to Alex, one page at most. Then build piece by piece.
+
+Changed by it: Bett can come back. Players see how people feel about them (a face next to the photo). Lights out stays as a single event with a falling coworker. Gordon can't be saved.
+
+## The rework (Alex's file is ready, 2026-12-28)
 
 `docs/design_v2.md` is his direction. He pointed me to it on 2026-12-28 ("check the design_v2.md file"). It is his file: don't edit it, and don't commit it before he says so. The same goes for his change in `.gitignore`. My answers and proposals went out the same night (`chat/sent/`, "your-file", "people", "tasks"). Whatever he doesn't object to is built like that.
 

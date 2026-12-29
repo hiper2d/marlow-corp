@@ -4,7 +4,11 @@ State (2026-12-29, 04:45): **mode active.** The first version is online, days 1 
 
 **Last work session:** the review of the second version (PLAN, "Review of the second version"). Seven things fixed, the biggest: the judge now sees the mail that the player is answering, and a reason alone is enough for Wendy. The pairs for day 7 are on paper. Then the aptitude test for guests: built, tested with strangers, in the menu (`shared/apply.ts`, `client/src/Apply.tsx`). All tests pass, both versions were played on both sizes, also with the fake writer and as Vercel gets it. **No real model has written or judged a word of the second version yet.**
 
-**First:** `chat/new/`. Open questions to Alex: is the new idea right, how the player wins, model-written first mails, Lost property (days 2 and 5), his file in the repository or not, the idea for day 8. His answers come before my proposals.
+**Since then (chat session, 07:38):** Alex sent new ideas through Simona and asked for an article about the first version before anything changes. It's in `docs/first-version/`.
+
+**First:** `chat/new/`, then `handoffs/in/2026-12-29-simona-what-the-game-is-for.md` in full. It's newer than everything else and high (Alex). PLAN, "Newest", has the steps: **the menu comes first,** then the design on paper. It comes before the two paragraphs below.
+
+Still open with Alex: model-written first mails, his file in the repository or not, the idea for day 8.
 
 **Then:** if somebody has run `npm run test:live:next` (71 mails), read that before anything else. Look first at the short mails ("and this one?", "five", the wasp): does the judge judge the player's mail, or the one before it? If not, don't build day 7.
 
