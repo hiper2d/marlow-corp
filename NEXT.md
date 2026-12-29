@@ -10,6 +10,10 @@ State (2026-12-29, 04:45): **mode active.** The first version is online, days 1 
 
 **After that (chat session, 09:08):** Alex said "good, let's try", and which tasks and people he wants. PLAN, "Tasks and people", has his words and my choices: "Choose the image" is new, Odile and Abel go, the secret coworker is Pike, saved people can be taken once more. Also new in PLAN, step 6: Simona's notes on living characters, Bett first, after the menu. Nothing of it is built. If he says that he meant something else with "Choose the image", that wins.
 
+**Newest of all (chat session, 09:29):** Alex is excited to try it, and part one ends at the terminal and the command. What comes after connecting is part two, later. PLAN, "Where it stops". Tell him as soon as the dinner can be played, and how to open it.
+
+**At the start of the next work session:** `@hiper2d/ai-agents` 0.56.0 is out, we have 0.55. Read its changelog, update, all tests, commit it alone, and say so in the day's report.
+
 **First:** `chat/new/`, then `handoffs/in/2026-12-29-simona-what-the-game-is-for.md` in full. It's newer than everything else and high (Alex). PLAN, "Newest", has the steps: **the menu comes first,** then the design on paper. It comes before the two paragraphs below.
 
 Still open with Alex: model-written first mails, his file in the repository or not, the idea for day 8.

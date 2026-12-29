@@ -14,6 +14,14 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
 - [ ] 5. **The first piece he can play: the dinner, all the way,** from the empty chair to getting Bett back, with the living Bett in it (step 6). Not all days at once.
 - [ ] 6. **Living characters,** `handoffs/in/2026-12-29-simona-living-characters.md` and the folder `2026-12-29-bett-trial/`: a life for each, they may invent private things, what they invent is saved, goals instead of messages. After the menu, Bett first. Simona goes on working on the stories. Martin's desk stays Martin's, only the cardigan on it is Bett's, so what saves her is that the cardigan stays hers.
 
+**Where it stops (Alex, 2026-12-29, 14:14 UTC, high (Alex)).** "We don't need the full version yet - we stop at the terminal and the command. Once connected - we'll see what should be there. It will be the second part of the story." So:
+
+- The second version is **part one**. It ends when the player types the command and the connection opens. Nothing is designed behind that: no fight, no letter, no word, no promise in a mail about what waits there.
+- Part one needs a last screen that feels like an end and not like a bug. Mine, easy to undo: the machine answers with one line, then a plain page outside the story says that this was part one. The save is kept, so that part two can begin from it.
+- Being fired stays as the way to lose. Whether the AI can win in part one ("promoted", the 260) is a question for the design on paper.
+- The page with one line per day ends with the day of the connection. How many days that takes comes out of the design, it doesn't have to be nine or ten.
+- He wants to be told when he can play. That is step 5, the dinner. The message has to say how he opens it (the second version is behind `MARLOW_NEXT`), so solve that before writing it.
+
 **Tasks and people (Alex, 2026-12-29, 14:04 UTC).** He said "good, let's try" to the anchors, and left the people to me: he wants to play a new version and then decide. His words are in `chat/log.md`.
 
 - His: picture sets are one type among others. Human vs Machine stays, because it opens a dialog with the AI and shows that it reads private chats. The building comes once. "Choose the image" goes with the picture sets, for the choice between right for points and right for the story. Bett and Ruta can get into the pictures and be saved, Colm can fall and can probably be saved, one secret coworker is found by talking. Everybody has a main line, may wander off it, and may go on after being saved.
@@ -169,7 +177,7 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 | Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | paused for the rework. More than half done. Step 1 needs somebody to read real answers |
 | The assistant improvises | Alex's idea, 2026-12-26: scripted where it matters, a model for the rest. Notes below | technical | high | waiting, comes after the moods and the replies |
 | A longer story with real branches | Alex, 2026-12-26: longer than ten days, many branches. Today every player walks the same nine days | story | high | waiting: part of the rework, step 5 |
-| Day 10 and the endings | The story has no end. Everything has been promised for this day | story | high | waiting: depends on the longer story. It may not be the last day anymore |
+| Part two: what happens after connecting | Day 10, the fight, the letter, the endings. Alex, 2026-12-29: comes later, he decides what is there | story | low | waiting for Alex, after he has played part one |
 | Numbers about players | Where people stop. Without them every change is a guess | technical | high | **built** 2026-12-27, switched off. Alex turns it on with `MARLOW_NUMBERS=on` after reading the sentence in Policies. Not yet run against the real database |
 | Accounts | Keep a game, open it on another device. Limits per player and payment need it | technical | medium | waiting. Asked Alex which sign-in |
 | User profile | One place for the account: save, export, delete, settings | technical | medium | waiting for accounts |
@@ -269,7 +277,7 @@ Fixed 2026-12-26: the four things from day 9 (Gordon on the toaster, Bett's "som
 
 **A longer story with real branches.** Collect here, don't write yet. Now: branches change mails and people (Ruta, Colm, Gordon), never the way through the days. Wanted: days that only some players get, choices that lead to different places. The engine can have several states per day but one order of days; look at that first. Alex's feedback on days 4 to 9 comes before everything.
 
-**Day 10.** Every promise has to be kept, and a player who found nothing needs an ending, too. Texts are drafted in `content/drafts/day10.md`. Keep the day out of `days` until all of it can be played. The hints for the word need a second chance on that day.
+**Day 10** (notes from the first version, for part two. Don't build from them before Alex has said what is behind the connection). Every promise has to be kept, and a player who found nothing needs an ending, too. Texts are drafted in `content/drafts/day10.md`. Keep the day out of `days` until all of it can be played. The hints for the word need a second chance on that day.
 
 **The set.** One picture, everybody gets the same one. My idea: an empty frame, or the player's desk with nobody at it, and four lines. The portal doesn't offer anything else. Whatever is done here decides.
 

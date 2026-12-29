@@ -36,7 +36,7 @@ you very much, there is no limit.
 Everybody has a **paranoia** of their own. If they feel alone with it, it grows, and in the end somebody else answers from their address. Friendship
 stops it. A day before it happens one can see it in their mails.
 
-- **Bett** sees what is wrong with the pictures, and is right. She thinks that they show her rooms. She can't be saved. How you treat her decides how
+- **Bett** sees what is wrong with the pictures, and is right. She thinks that they show her rooms. She can be saved (Alex, 2026-12-29). How you treat her decides how
   clearly she speaks until then.
 - **Ruta** hears the pictures. She wants to be believed. She is the only one who notices that Bett isn't Bett.
 - **Colm** believes that there is no AI and that the company does something else. Agree with him and he helps. Give him a name and everybody
@@ -59,8 +59,9 @@ Finish the sentence, Who is speaking and Lights out go. Lost property is open.
 - A favor costs the one who does it. Too many in a row, and somebody notices (M, not worked out).
 - Writing to somebody who has been replaced teaches the machine how you talk. So it matters who you think you are writing to (M).
 
-## The end
+## The end of part one
 
-Open, Alex decides. Proposal (M): your friends are how you win. Each one who is still sane brings one piece. Nev opens the door to
-the machine, Wendy covers for you when the score falls, and the colleagues leave the last set unanswered together with you. With too few of
-them it fails. You can lose by being fired, by being replaced, or by winning alone.
+The player finds two things: where the terminal is, and the command with the address of the server. Part one ends when the
+connection opens (Alex, 2026-12-29). What is behind it is part two, and Alex decides that later.
+
+One can lose on the way by being fired.
