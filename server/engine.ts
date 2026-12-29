@@ -86,6 +86,13 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   /** {wrote:signal} and {pick:picture} put the player's own words into a mail. */
   const fill = (run: Run, body: string) => body.replace(/\{(wrote|pick):(\w+)\}/g, (_, what, id) => what === 'wrote' ? wrote(run, id) : picked(run, id))
 
+  /** The photo is of whoever wrote that mail. Whoever has taken over always looks happiest. */
+  function badgeOf(run: Run, person: string, day = run.day): Mail['badge'] {
+    const since = replacedOn(run, person), other = since !== undefined && day >= since, photo = story.badges?.[other ? `${person}-new` : person]
+    if (!photo) return undefined
+    return { photo, ...(other ? { mood: 4 } : since === undefined && story.moods?.[person] && { mood: moodAt(run, person) }) }
+  }
+
   function letter(run: Run, employee: string, m: SavedMail): Mail {
     const sent = (id: string) => run.sent.find((s) => s.id === id)!
     if ('bounce' in m) {
@@ -94,7 +101,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     }
     const { from, subject, body } = 'text' in m ? { ...story.mails[m.text], body: fill(run, story.mails[m.text].body) } : { from: m.from, body: m.body, subject: reply(sent(m.re).subject) }
     const { name, address } = isGone(run, from) ? { name: 'Nobody', address: 'no address' } : story.people[from]
-    return { id: m.id, read: m.read, from: name, address, subject, body, ...('re' in m && { answers: sent(m.re).body }) }
+    const badge = isGone(run, from) ? undefined : badgeOf(run, from, m.day)
+    return { id: m.id, read: m.read, from: name, address, subject, body, ...(badge && { badge }), ...('re' in m && { answers: sent(m.re).body }) }
   }
 
   // Without work left, an answer comes by itself after a while. The day never depends on it.

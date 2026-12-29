@@ -104,10 +104,10 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
   if (half===1 && size==='desk') { await has('Operator ...... found'); await p.shot(D+n+'-boot.png'); await has('A game about a quiet job') } else await p.click('.boot button')
   await has('A game about a quiet job'); await p.shot(D+n+'-menu.png')
   if (half===1) {
-for (const [i,t] of ['The game isn','Every morning is saved','180 days','Nobody is logged in'].entries()) { await p.click('.start > button'); if(!i) await p.shot(D+n+'-start.png'); await p.click(`.start a:nth-child(${i+1})`); await has(t); await until('!document.querySelector(".start nav")'); await p.shot(`${D}${n}-out${i}.png`); if(await p.eval('document.documentElement.scrollWidth>innerWidth')) throw new Error(n+' a window is too wide'); await p.click(i%2?'.exit':'.end .button'); await has('First day?') }
+for (const [i,t] of ['The game isn','Every morning is saved','180 days','Nobody is logged in'].entries()) { await p.click('.start > button'); if(!i) await p.shot(D+n+'-start.png'); await p.click(`.start a:nth-child(${i+2})`); await has(t); await until('!document.querySelector(".start nav")'); await p.shot(`${D}${n}-out${i}.png`); if(await p.eval('document.documentElement.scrollWidth>innerWidth')) throw new Error(n+' a window is too wide'); await p.click(i%2?'.exit':'.end .button'); await has('First day?') }
   await p.click('.start > button'); await p.click('.start hr+button'); await has('safe to turn off'); await p.click('.off button'); if (size==='desk') await has('still here'); await p.click('.boot button'); await has('First day?')
   await p.click('.icons a:first-child'); await has('Starting slip'); const printed=await p.eval('document.querySelector(".slip").innerText'); await reload(); if(await p.eval('document.querySelector(".slip")?.innerText')!==printed) throw new Error(n+' another slip after a reload'); await has('Starting slip'); await p.shot(D+n+'1.png')
-  await p.click('form .primary'); await has('not recognized')
+  if(size==='phone') { await p.click('input'); await p.type('123456'); await p.click('label+label input'); await p.type('wrong'); await p.click('form .primary'); await has('not recognized') } else await until('document.querySelector("form .primary").disabled')
   ;[a,b]=await p.eval('[...document.querySelectorAll(".slip b")].map(x=>x.textContent)')
   if(size==='phone') await p.click('.slip button'); else { await p.click('input'); await p.type(a); await p.click('label+label input'); await p.type(b) }
   await p.click('form .primary'); await has('Inbox (2)'); await p.shot(D+n+'2.png')
@@ -331,7 +331,7 @@ for (const [i,t] of ['The game isn','Every morning is saved','180 days','Nobody 
   await reload(); await has('You have been promoted'); await until('document.querySelector("img.picture")?.naturalWidth>0'); await p.click('.easy .choices button'); await has('Correct. You have labeled 1 picture today.'); await p.shot(D+n+'-promoted.png')
   for (let i=0;i<8;i++) await p.click('.easy .choices button'); await has('Somebody at work.'); await has('labeled 9 pictures'); await p.shot(D+n+'-promoted2.png'); if(await p.eval('document.documentElement.scrollWidth>innerWidth')) throw new Error(n+' the promotion is too wide')
   edit((progress)=>{progress.run.ending='fired'})
-  await reload(); await has('number not recognized'); await p.shot(D+n+'8.png'); await p.click('.primary'); await has('First day?'); await p.click('.start > button'); await p.click('.start a:nth-child(4)'); await has('Nobody is logged in')
+  await reload(); await has('number not recognized'); await p.shot(D+n+'8.png'); await p.click('.primary'); await has('First day?'); await p.click('.start > button'); await p.click('.start a:nth-child(5)'); await has('Nobody is logged in')
   await finish()
 }))
 process.exit(0) // browser.mjs leaves a 10 second timer behind

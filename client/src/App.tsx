@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Action, Mail, PictureTask, View, Work } from '../../shared/types.ts'
 import { getAnswer, getView, hasToken, LoggedOut, logOut, send } from './api.ts'
 import { Icon, type IconName } from './Icon.tsx'
+import { BadgeCard } from './Badge.tsx'
 import { Helper } from './Helper.tsx'
 import { Lights } from './Lights.tsx'
 import { Lost, Why } from './Lost.tsx'
@@ -187,6 +188,7 @@ function MailPage({ mail, act }: { mail: Mail; act: PageProps['act'] }) {
   return (
     <>
       <p className="row"><a className="button" href="#inbox">Back to inbox</a>{mail.address.includes('@') && <a className="button" href={`#write/${mail.id}`}>Reply</a>}</p>
+      {mail.badge && <BadgeCard badge={mail.badge} name={mail.from} />}
       <dl>
         <dt>From</dt><dd>{mail.from} &lt;{mail.address}&gt;</dd>
         <dt>Subject</dt><dd>{mail.subject}</dd>

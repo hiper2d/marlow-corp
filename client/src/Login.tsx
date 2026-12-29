@@ -85,7 +85,7 @@ function Form({ notice, onView }: { notice: string; onView: (v: View) => void })
           <input autoComplete="off" autoCapitalize="none" spellCheck={false} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
         </label>
         {error && !printing && <p className="error" role="alert">{error}</p>}
-        <button className="primary" disabled={busy}>Log in</button>
+        <button className="primary" disabled={busy || !form.employee.trim() || !form.password.trim()}>Log in</button>
       </form>
       {slip ? (
         <div className="slip">
@@ -97,8 +97,8 @@ function Form({ notice, onView }: { notice: string; onView: (v: View) => void })
         </div>
       ) : (
         <div className="first-day">
-          <p>First day? You will need a starting slip.</p>
-          <button disabled={busy} onClick={print}>Print my starting slip</button>
+          <p><b>First day?</b> You will need a starting slip. It has your number and your password on it.</p>
+          <button className="primary" disabled={busy} onClick={print}>Print my starting slip</button>
           {error && printing && <p className="error" role="alert">{error}</p>}
         </div>
       )}

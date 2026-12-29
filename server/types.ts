@@ -69,6 +69,8 @@ export type Story = Content & {
   favor?: { person: string; from: string; mail: string }
   /** On this day one wrong label costs nothing and isn't corrected, if this person feels like this or better. If they feel like `grudge` or worse, they say what each correction costs them. */
   mercy?: { person: string; from: string; grudge: string; day: number }
+  /** Person to the photo on their badge. `person-new` is what it shows once somebody else writes as them. */
+  badges?: Record<string, string>
   /** People whose letters are in the machine from the beginning. */
   kept?: string[]
   /** Pictures and their only line, for whoever was promoted. */

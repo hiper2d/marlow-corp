@@ -1,6 +1,7 @@
 // The old computer around the game: it starts, and then there is a desktop with icons, one window and a taskbar.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { employee } from './api.ts'
+import { go } from './App.tsx'
 import { Icon, type IconName } from './Icon.tsx'
 
 const ON = 'marlow-on'
@@ -9,7 +10,7 @@ const isOn = () => sessionStorage.getItem(ON) !== null
 
 /** One line after the other. "Operator" is whoever sits in front of it. */
 const LINES = ['Marlow Computing BIOS 2.10', 'Copyright (C) 1995', '', 'Memory', 'Keyboard ...... found', 'Mouse ......... found', 'Operator ...... found', '', 'Starting the desktop ...']
-const TICK = 60, MEMORY = 8192, MEMORY_AT = 9, MEMORY_TICKS = 14
+const TICK = 50, MEMORY = 8192, MEMORY_AT = 9, MEMORY_TICKS = 14
 
 function Boot({ again, onDone }: { again: boolean; onDone: () => void }) {
   const [tick, setTick] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches ? 40 : 0)
@@ -30,7 +31,7 @@ function Boot({ again, onDone }: { again: boolean; onDone: () => void }) {
       <div aria-hidden="true">
         {LINES.slice(0, shown).map((line, i) => <p key={i}>{line === 'Memory' ? `Memory ........ ${Math.round(MEMORY * counted / 64) * 64} KB${counted === 1 ? ' OK' : ''}` : again ? line.replace('Operator ...... found', 'Operator ...... still here') : line}</p>)}
       </div>
-      <button>Press any key to skip</button>
+      <button>{matchMedia('(pointer: coarse)').matches ? 'Tap to skip' : 'Press any key to skip'}</button>
     </main>
   )
 }
@@ -46,8 +47,8 @@ function Clock() {
 }
 
 const START: { to: string; icon: IconName; label: string }[] = [
-  { to: 'about', icon: 'help', label: 'About' }, { to: 'rules', icon: 'book', label: 'Rules' },
-  { to: 'policies', icon: 'paper', label: 'Policies' }, { to: 'profile', icon: 'person', label: 'Profile' },
+  { to: 'new', icon: 'paper', label: 'New game' }, { to: 'about', icon: 'help', label: 'About' }, { to: 'rules', icon: 'book', label: 'Rules' },
+  { to: 'policies', icon: 'test', label: 'Policies' }, { to: 'profile', icon: 'person', label: 'Profile' },
 ]
 
 function Start({ onShutDown }: { onShutDown: () => void }) {
@@ -82,7 +83,7 @@ export function Desktop({ title, children }: { title: string; children: ReactNod
   // It stays the same function, or the computer would never get past its first line.
   const started = useRef(() => { sessionStorage.setItem(ON, '1'); setState('on') })
   if (state === 'starting') return <Boot again={again.current} onDone={started.current} />
-  if (state === 'off') return <Off onStart={() => { again.current = true; setState('starting') }} />
+  if (state === 'off') return <Off onStart={() => { again.current = true; go('menu'); setState('starting') }} />
   const number = employee()
   const icons: { to: string; icon: IconName; label: string }[] = [
     { to: 'new', icon: 'paper', label: 'New game' },

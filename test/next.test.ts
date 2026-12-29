@@ -611,3 +611,27 @@ test('what Abel says about his lines is about lines that are really there', () =
     assert.ok(t.descriptions[t.right[0]].includes(line), picture)
   }
 })
+
+test('a mail shows the badge of whoever wrote it, and the first version shows none', () => {
+  const g = createEngine({ ...next, badges: { bett: 'x1', 'bett-new': 'x2', gordon: 'x3' } }), p = g.start()
+  const mails = (story: typeof g) => story.view('1', p).mail
+  p.run.mail.push({ id: 'old', read: true, day: 3, from: 'bett', re: 's', body: 'five', said: [] } as never)
+  p.run.sent.push({ id: 's', to: next.people.bett.address, subject: 'Hi', body: 'Hi', day: 3 } as never)
+  assert.equal(mails(g).find((m) => m.id === 'old')!.badge?.photo, 'x1')
+  assert.equal(typeof mails(g).find((m) => m.id === 'old')!.badge?.mood, 'number')
+  // Gordon has no feelings about the player.
+  assert.deepEqual(mails(g).find((m) => m.from === next.people.gordon.name)!.badge, { photo: 'x3' })
+  // Somebody else writes from her address: the new mail has the new photo, the old one stays as it was.
+  p.run.day = 4; p.run.taken = { bett: 4 }
+  p.run.mail.push({ id: 'new', read: true, day: 4, from: 'bett', re: 's', body: 'six', said: [] } as never)
+  assert.deepEqual(mails(g).find((m) => m.id === 'new')!.badge, { photo: 'x2', mood: 4 })
+  assert.deepEqual(mails(g).find((m) => m.id === 'old')!.badge, { photo: 'x1' })
+  assert.ok(createEngine(story).view('1', createEngine(story).start()).mail.every((m) => !m.badge))
+})
+
+test('every badge belongs to somebody and has a photo', () => {
+  for (const [who, photo] of Object.entries(next.badges!)) {
+    assert.ok(next.people[who.replace(/-new$/, '')], who)
+    assert.ok(readFileSync(new URL(`../client/public/b/${photo}.jpg`, import.meta.url)).length > 1000, photo)
+  }
+})
