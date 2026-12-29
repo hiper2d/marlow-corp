@@ -17,6 +17,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `server/types.ts` | What a story is made of, and what a save holds |
 | `server/moods.ts` | How people feel about the player, worked out from what the judge said |
 | `server/brief.ts` | What a model gets when it answers a mail: what the character knows, how they feel, what was just decided |
+| `server/post.ts` | Mails that a model still has to write: who is asked next, the judge's verdict, and the pauses when nobody can |
 | `server/favors.ts` | What people do for a player they like. Only in the second version |
 | `server/next.ts`, `content/next/` | The second version of the game: the first story with other parts. A file with the same name takes the place of the old one |
 | `server/story.ts` | The story as data: states, conditions, who answers when |
