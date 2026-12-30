@@ -11,7 +11,7 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
 - [x] 2. **The design on paper:** `content/drafts/part-one.md` (2026-12-29). It says what is built and where that differs. What Alex says about it wins. The rule was: every set with its days, lines, logic and what happens if the player does nothing; who can be lost and how they come back; the way to the server day by day, with a second source for every piece. A task that doesn't take or save somebody, show what the AI wants or lead to the server goes.
 - [ ] 3. **The pictures:** the dinner of days 1 to 4 and 6, the desk, one office and six badges are in the game (`art/PROMPTS.md`, first chapter). Ruta's scared and replaced photos, four last tables, a kitchen, a hallway and three empty offices came on 2026-12-29 (evening), the office photo (days 1 and 4) and the telephone (days 2 and 5) on 2026-12-30. Missing: scared and replaced photos for Colm, Pike, the building, the trains.
 - [x] 4. A short version to Alex: in the report of 2026-12-29. Then build piece by piece.
-- [ ] 5. **The first piece he can play: the dinner, all the way.** In work, step 2 (test plays). Built: photos, badges, the line with her name, Ruta's plain mail, Bett's return on the evening of day 6. Tests: `test/next.test.ts`, `npm run play:dinner`. Left:
+- [ ] 5. **The first piece he can play: the dinner, all the way.** **Done 2026-12-30** (steps 1 to 6: design checked on both sizes, documented). Alex's feedback is missing, he is going to play it. Built: photos, badges, the line with her name, Ruta's plain mail, Bett's return on the evening of day 6. Tests: `test/next.test.ts`, `npm run play:dinner`. Left:
   - [x] round 1 of strangers, remarks below
   - [x] round 2, in which somebody gets her back (2026-12-29, the skimmer did)
   - [x] rounds 3 and 4 (2026-12-30), days 1 to 6 in parts. No stranger has played all six days of this version in one go, and Choose the image and the last picture only once. After the open remarks of round 4 no more rounds
@@ -21,7 +21,7 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
   - [x] the portal says that somebody moved, each time Bett's name is said (2026-12-30, `stirs` in `server/next.ts`). A remark from round 2
   - [x] review, 2026-12-30: whoever let Wendy put the label with the name right lost Bett by it, and on day 6 Ruta, too. Now the points come back and what was said stays said (`was` in a pick)
   - [x] the living Bett (step 6): built 2026-12-29. **Nobody has read a real mail of hers from the game yet:** `npm run test:live:bett`
-  - [ ] fear and friendship still take Ruta and Colm (`fearAt`). On paper they no longer decide that, only labels do. So a player who saves Bett and never writes to Ruta finds Ruta at the table. Change it together with day 7
+  - [ ] (first step of day 7) fear and friendship still take Ruta and Colm (`fearAt`). On paper they no longer decide that, only labels do. So a player who saves Bett and never writes to Ruta finds Ruta at the table. Change it together with day 7
   - [ ] real models have to write one full game (Simona or Alex: needs keys)
 - [x] **The living Ruta (Alex, 2026-12-30, high (Alex)): built the same day.** Prompt `content/next/prompts/ruta2.txt`, her days in `content/next/knows/ruta2.txt`, models in `alive` (`server/next.ts`).
   - Whoever has a life of their own still gets no notes, except for lines with words that the player needs: her question about the bus stop (day 3) always arrives with both answers, and never in a mail that is told to have no question.
@@ -29,6 +29,9 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
   - Whoever takes over her address knows the mails, not the life (tested).
   - Played in the browser on days 1 to 6 with the fake writer (`node test/next.mjs` writes to both). Alex has been told how to try them.
   - [ ] **Nobody has read a real mail of hers:** `npm run test:live:ruta` (eleven mails, days 2 to 5). Her order of models is a guess, glm-flash first, so that she doesn't sound like Bett.
+- [ ] **Day 7, the building: in work, step 1 (since 2026-12-30, afternoon).** Everything is written out in `content/drafts/day7.md`, with the order of building. Why this one: it belongs to the rework (high, Alex), it keeps Pike's promise, and it is the day on which "only labels take people" becomes true. The dinner is the only new story without his feedback, so one more day is all right, and no further one before he has played.
+  - [x] the night round (`server/tasks/switch.ts`, `Night.tsx`, `night01.json`), no day has it yet, `npm run play:night`
+  - [ ] steps 1 to 6 of the draft
 - [ ] 6. **Living characters,** `handoffs/in/2026-12-29-simona-living-characters.md` and the folder `2026-12-29-bett-trial/`: a life for each, they may invent private things, what they invent is saved, goals instead of messages. After the menu, Bett first: **she is built** (`alive` in `server/next.ts`, rules in `content/next/prompts/alive.txt`). What she invents isn't collected in a list, she simply sees all her mails (60 at most): nothing to extract, nothing to lose. Ruta is built, too (2026-12-30). Next, after Alex has met both: the new Bett with a page of her own. Simona goes on working on the stories. Martin's desk stays Martin's, only the cardigan on it is Bett's, so what saves her is that the cardigan stays hers.
 
 **Where it stops (Alex, 2026-12-29, 14:14 UTC, high (Alex)).** "We don't need the full version yet - we stop at the terminal and the command. Once connected - we'll see what should be there. It will be the second part of the story." So:
@@ -90,7 +93,7 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 - [x] (Ruta says now that she took it, too, and that it isn't too late) Both took "An empty desk" on day 3 and then thought that they had caused it. It happens anyway. Good feeling, wrong rule: Ruta's mail or the badge has to say that it can still be undone.
 - [x] (On day 5 Wendy writes what happens below 70, if the score is under 80. See if it is enough) The score has no visible consequence at 66%, so chasing points felt hollow. Then naming her isn't a sacrifice either.
 - [x] Pictures of days 2 and 3 with several fitting lines are no fun for somebody who doesn't write. One a day is left (2026-12-30).
-- [ ] The pairs on day 4 are "the same again". They are to become the talk with the AI anyway.
+- [x] (six instead of eight) The pairs on day 4 are "the same again". They are to become the talk with the AI anyway.
 - [ ] Boring: training on day 1, the middle of day 2.
 - [x] (It says "isn't sure about you" now) Wendy's face goes from "likes you" to "doesn't know you well" after a refusal. The words sound like a bug.
 - [x] "Clock out" says "not finished" without saying where: it lists what is left, with links (also online). The second press stays, it is a question before leaving.
@@ -111,7 +114,7 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 *The one who cares about people finished, too, was never bored, and got Bett back.* "Five was the truth from day 1." Both felt relieved and proud at the last picture, and both worry about "Gordon says good night. We asked him."
 - [x] Took the lamps for a way to stop the train, and waited. The page says now that nothing stops a train.
 - [x] Thought that saving Bett had failed until her mail came, because every label was "corrected". The box says now that somebody in the picture moved, stood up, left a door open (2026-12-30).
-- [ ] Their score fell to 5% and stopped mattering. The notices were what frightened them. Is a score of 5% a game at all?
+- [x] (the same) Their score fell to 5% and stopped mattering. The notices were what frightened them. Is a score of 5% a game at all?
 - [ ] Glove (day 4): left or right can't be seen, and friends didn't know (stand-in answers). Look at it with real ones.
 - Declined: "Nev gave me a wrong line for the elevator". Two lines are right there, and it was one of them.
 - Good: naming her, the radio and the stairs were understood as saving people. Odile's bus stop, Terry and Martin stayed riddles.
@@ -121,8 +124,8 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 *The suspicious one (days 4 to the middle of 6, stopped by the time) would go on "at once".* Best: "It's on", and Bett behind the glass. The sentences about somebody moving were read the way they are meant.
 - [x] Whoever learned the rule from Ruta (evening of day 4) had only two chances left, and three are needed. Bett's kitchen on day 5 has a line with her name now.
 - [x] The glove and the pile of paper did little. The glove is a pair in an easy line now, and a photo.
-- [ ] Bored in the middle of the pairs on day 4 (the same as in round 1).
-- [ ] The score fell from 76 to 31: a wrong one costs 5, a right one gives 2, so honesty never recovers. But they were proud of the points they lost after the radio. Decide together with the 5% from round 2.
+- [x] (the same) Bored in the middle of the pairs on day 4 (the same as in round 1).
+- [x] (a right one gives 3 in the second version, so five right ones carry three wrong ones) The score fell from 76 to 31: a wrong one costs 5, a right one gives 2, so honesty never recovers. But they were proud of the points they lost after the radio. Decide together with the 5% from round 2.
 - [x] "Be quiet" to the parrot promised silence until tomorrow, and then it spoke again. It says "unless it matters" now (also online).
 - [ ] "Spare lamps: 3" says what lamps don't do, not where they come from.
 - [ ] Wanted to write to the anonymous one who liked "He ran after it". Good sign. Could be a way into the next days.
@@ -131,7 +134,7 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 
 *The trusting one (days 1 to 3 and the first picture of day 4, in 9 minutes) would go on "at once", to find out what happened to Bett.* Best: five people looking at the player, and the cardigan mail. Saw at once that the new Bett isn't Bett. "The lines seem to decide what is true, not describe it."
 - [x] **Colm's second ask didn't come** after a polite no on day 2. It was the fake writer: it says "Noted." to everything. A real model is told to ask again until the third no (2026-12-30).
-- [ ] Boring: Lost property, the second half of day 1, "Sounds like a person" (8 of 8, too easy). Day 1 was named in round 1, too.
+- [x] (day 1 has eight pictures, the pairs on day 3 are six, and two of them are turned round. No stranger has seen it yet) Boring: Lost property, the second half of day 1, "Sounds like a person" (8 of 8, too easy). Day 1 was named in round 1, too.
 - [x] Guesses that cost 5%: the classroom (day 2) and the waving woman (day 3) can be solved by looking now (2026-12-30). The gutters (day 2) followed after round 4. The two sisters on day 2 and the pool on day 3 stay, one a day, for a friend to help with. Nev gives away the pool.
 - [ ] Wendy goes from "likes you" to "isn't sure" on day 3 and nothing says why.
 - [ ] The parrot's bubble covers text of the inbox on days 3 and 4.
@@ -141,26 +144,26 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 
 *The impatient one on a phone played the FIRST version, days 1 to 6, and would go on at once ("I want Ruta back").* Best: "Your last label could not be corrected", then "It's on". Stopped caring about the score after the radio, ended on 76%. All of this is about the version that is online:
 - [ ] Day 6: only the last line of the Letters mail says that there is room for one label. A skimmer learns it after using it and feels tricked. Say it earlier in the mail.
-- [ ] Day 5, the table with the soup: the wanted line was the player's own "chair free next to the window", and there is no window. Cost 5 points.
+- [x] (the line ends with "You said so.") Day 5, the table with the soup: the wanted line was the player's own "chair free next to the window", and there is no window. Cost 5 points.
 - [ ] Day 3: "costs you nothing" comes after the wedding, the next odd pick costs 5.
 - [ ] Clock out on day 5 lists an optional task next to the unread mail as if it had to be done.
-- [ ] After a set the Labeling button stays on the remarks page.
-- [ ] A reload starts the training slides from the beginning.
-- [ ] Phone, day 6: the second and third calls open scrolled down, the title is hidden.
+- Declined: after a set the Labeling button stays on the remarks page. With one set a day there is nothing else to show.
+- [x] A reload starts the training slides from the beginning.
+- [x] Phone, day 6: the second and third calls open scrolled down, the title is hidden.
 - [ ] Boring: the second round of Lights out on day 4, the slides on day 1, "Who is speaking?" (just alternates 1, 2, 1, 2).
 - Test plays: give every stranger a folder of their own. Two shared `$TMPDIR` and one overwrote the other's script.
 
 **The dinner, round 4 (2026-12-30, morning).** Two strangers, days 1 to 3 of the second version from the start, fake writer: an open one who tells everything (stopped in the middle of day 3 by the time), and a private one on a phone who refuses everything (finished). Both would go on at once. **Giving Colm a name and refusing it have both been played now.** The open one gave three names, got the notice and the training, and "understood at once that it was Colm". Best: "An empty desk" ("it counted as fine, and I felt bad"), and five people looking at the player. The new office photo works: closed eyes and the cardigan were connected with the empty desk without help.
 - [x] The gutters: both said "He has just started", because they are full of leaves, and lost 5 points. That is the right line now.
 - [x] The classroom: both solved it by looking, "satisfying".
-- [ ] Phone, hallway on day 3: with a correction and the parrot's bubble the fourth answer is still partly hidden.
-- [ ] The parrot says "Take the plain one" after the pool, which has no plain one.
-- [ ] "Helpdesk doesn't like you" after one polite question about the request. Alex wants it like that (no questions about requests), but nothing says why. One word in Nev's answer is enough, look at real ones.
-- [ ] "It doesn't count toward the three that you know about": a player without a notice doesn't know about any three.
-- [ ] Day 3, "There's an empty chair" is true and plain, and it is corrected. Gordon's rule doesn't lead to "a family of six".
-- [ ] A wrong answer on day 2 shows only as a small number at the bottom. Remarked in the menu round, too.
-- [ ] Whoever leaves the training for the mail has to click through all slides again. Second time, so do it.
-- [ ] A picture can stay grey for a moment while the answers can be clicked already.
+- [x] (one line less and a smaller picture, it fits on 390x844. On a very short phone one has to scroll) Phone, hallway on day 3: with a correction and the parrot's bubble the fourth answer is still partly hidden.
+- [x] (it says what they like now) The parrot says "Take the plain one" after the pool, which has no plain one.
+- [x] (his prompt asks for it, look at real ones) "Helpdesk doesn't like you" after one polite question about the request. Alex wants it like that (no questions about requests), but nothing says why. One word in Nev's answer is enough, look at real ones.
+- [x] "It doesn't count toward the three that you know about": a player without a notice doesn't know about any three.
+- [x] (now "The chair is empty, but the plate isn't.") Day 3, "There's an empty chair" is true and plain, and it is corrected. Gordon's rule doesn't lead to "a family of six".
+- [x] (-5 or +3 stands next to the score for six seconds, also online) A wrong answer on day 2 shows only as a small number at the bottom. Remarked in the menu round, too.
+- [x] (it keeps its place, also online) Whoever leaves the training for the mail has to click through all slides again. Second time, so do it.
+- [x] (the answers wait for it, also online) A picture can stay grey for a moment while the answers can be clicked already.
 - Bored again: the middle of day 1 (bus, fish, desk), third round. "Sounds like a person" is 8 of 8 again.
 - Declined: "Three people and a house" is true and costs points. It is what Bett writes about.
 

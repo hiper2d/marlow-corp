@@ -82,9 +82,6 @@ bottom, backside or rear, with "basket", with or without a space or a dash. Nobo
 - His idea, and a good one: a mute button that works, except when it matters. Early days: hardly ever. The later, the more often. That is the whole joke, so no line explains it.
 - Idea, not built: it knows how often it was told to be quiet, and mentions it once, late. "You've asked me to be quiet four times. I counted. I was quiet the whole time."
 
-## The map, and real models (2026-12-26)
-- Writing down what each person knows, day by day, was the best reading of the story so far. Wendy has the quietest story: she takes a day off from 1998, sits next to a dog, and loses the third notice on purpose.
-
 ## Tasks
 At L1 and L2 a game must be solvable without guessing, or people blame the game and not MARLOW.
 
@@ -169,3 +166,9 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - "A woman waving back" was a guess as long as the other three lines could be true. Now they are plainly wrong, and one has to agree that one waved first. Taking the doubt away made it worse, in the good sense.
 - The office photo without Bett: they left her space. The young man on the right doesn't move up.
 - Two people who make up their own lives will sooner or later say something about each other. Bett says that Ruta sleeps with the radio on. What will Ruta say about Bett's soup?
+
+**2026-12-30, afternoon.** The night round has two buttons and four lights, and it frightens me more than the trains. "Leave it on" is the kindest button in the game, and it costs fifteen points.
+- A room that went dark needs no new photo. The old one, dimmed until one can hardly see it, is better, because one has just been in it.
+- The stiff message can be the real one. "It is not the same umbrella. I hope that this can stay between us." is more of a person than any typo.
+- The score said nothing when it fell, and three rounds of strangers told me so before I listened.
+
