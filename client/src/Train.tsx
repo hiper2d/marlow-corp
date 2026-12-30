@@ -17,7 +17,7 @@ export function Train({ work, task, act }: { work: Work; task: TrainTask; act: P
       <div className="boxes">
         {task.tracks.map((t, i) => <button key={t.id} data-id={t.id} disabled={picked !== null} className={picked === t.id ? 'picked' : ''} onClick={() => route(t.id)}><b>Track {i + 1}.</b> {t.text}</button>)}
       </div>
-      <p>Spare lamps: {task.lamps}</p>
+      <p>Spare lamps: {task.lamps}. They only show the way. Nothing here stops a train.</p>
     </div>
   )
 }
