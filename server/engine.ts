@@ -12,7 +12,7 @@ import { createPost } from './post.ts'
 import { createTasks, TITLES } from './tasks/index.ts'
 import { shuffled } from './tasks/draw.ts'
 import { layout, lying } from './tasks/lights.ts'
-import type { Condition, State, Story, SavedMail, SavedText, Waiting, SavedSent, Run, Progress } from './types.ts'
+import { saidIn, type Condition, type State, type Story, type SavedMail, type SavedText, type Waiting, type SavedSent, type Run, type Progress } from './types.ts'
 
 export type * from './types.ts'
 export { TITLES, layout }
@@ -45,7 +45,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if ('sets' in c) return run.sets.filter((id) => finished(run, id)).length >= c.sets
     if ('signal' in c) return run.signals.includes(c.signal)
     if ('wroteTo' in c) return run.sent.some((s) => s.to === story.people[c.wroteTo].address)
-    if ('picked' in c) return run.picks.some((p) => p.picture === c.picked && c.as.includes(p.description))
+    if ('picked' in c) return run.picks.some((p) => p.picture === c.picked && c.as.includes(saidIn(p)))
     if ('chose' in c) return c.as.includes(run.choices[c.chose])
     if ('mood' in c) return (!c.from || feelsLike(run, c.mood, c.from)) && (!c.to || moodAt(run, c.mood) <= rank(c.mood, c.to))
     if ('held' in c) return isHeld(run, c.held)

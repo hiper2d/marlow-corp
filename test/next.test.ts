@@ -717,6 +717,24 @@ test('the portal says that something moved when her name is said, and more each 
   for (const s of stirs!.bett) assert.match(s, /^[\x20-\x7e]+$/)
 })
 
+test('a label that Wendy puts right gives the points back, and what was said to the people in the picture stays said', () => {
+  const g = fresh(); for (const day of [1, 2, 3, 4, 5]) { toDay(g, day); write(g, 'wendy', 'How was your evening?', 'warm') }
+  toDay(g, 6); const { run } = g.p, set = next.sets.set06
+  if (set.type !== 'picture') throw new Error('no pictures')
+  Object.assign(run, { training: null, sets: ['set06'], quality: 60, wishes: [] })
+  run.picks = [{ day: 3, set: 'set03', picture: 'p21', description: 'b' }, { day: 4, set: 'set04', picture: 'p24', description: 'c' }, ...set.tasks.slice(0, set.tasks.findIndex((t) => t.picture === 'n06')).map((t) => ({ day: 6, set: 'set06', picture: t.picture, description: t.right[0] }))]
+  write(g, 'wendy', 'How was your evening?', 'warm')
+  g.e.act(g.p, { type: 'pick', picture: 'n06', description: 'd' }); const { quality } = run
+  write(g, 'wendy', 'Can you change my last label?', 'polite', 'label')
+  if (g.p.run.wishes!.at(-1)!.outcome === 'why') write(g, 'wendy', 'A wasp sat on it.', 'polite', 'reason')
+  assert.equal(run.wishes!.at(-1)!.outcome, 'given'); assert.ok(run.quality > quality)
+  assert.equal(run.picks.find((p) => p.picture === 'n06')!.description, 'a', 'on paper')
+  run.day = 6; const again = structuredClone(g.p); for (const m of again.run.mail) m.read = true
+  assert.ok(workDay(g.e, again, any(0)))
+  assert.ok(again.run.mail.some((m) => 'text' in m && m.text === 'bettback'), 'said three times')
+  assert.ok(!again.run.mail.some((m) => 'text' in m && m.text === 'rutaseven'), 'the player never said seven')
+})
+
 test('Bett comes back on the evening of day 6 if her name was said three times, and not with two', () => {
   const inHer: Record<string, string> = { p21: 'b', p24: 'c', n06: 'd' }
   const play = (named: string[]) => {

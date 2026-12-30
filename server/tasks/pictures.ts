@@ -1,7 +1,7 @@
 // Pictures: one of four lines fits. Some labels can't be corrected, and that is what holds people.
 import type { Work } from '../../shared/types.ts'
 import type { createMoods } from '../moods.ts'
-import type { Pick, Run } from '../types.ts'
+import { saidIn, type Pick, type Run } from '../types.ts'
 import { options } from './draw.ts'
 import { marked, type Kind, type SetOf, type TaskOf, type Tools } from './kind.ts'
 import { ownAll } from './own.ts'
@@ -23,7 +23,7 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
     return set.single ? stuck[0] === picture : stuck.includes(picture)
   }
   /** How many times the player has said somebody's name where it counts. */
-  const named = (run: Run, person: string) => run.picks.filter((p) => { const set = story.sets[p.set]; return set?.type === 'picture' && taskOf(set, p.picture)?.names?.[p.description] === person }).length
+  const named = (run: Run, person: string) => run.picks.filter((p) => { const set = story.sets[p.set]; return set?.type === 'picture' && taskOf(set, p.picture)?.names?.[saidIn(p)] === person }).length
     + imageTasks.filter((t) => t.names?.[run.choices[t.id]] === person).length
   /** After somebody's name was said: what it did to them, by how often it was said until now. */
   function stirred(run: Run, person: string | undefined): { moved?: string } {
@@ -101,11 +101,12 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
     const said = texts(run, t), right = wanted(run, set, t)
     return said[t.lie ?? Object.keys(said).find((d) => !right.includes(d))!]
   }
-  /** Puts today's last wrong label right, as if the player had said it. Null if there is none. */
+  /** Puts today's last wrong label right, on paper and for the score. Null if there is none. */
   function mend(run: Run): { before: string; after: string } | null {
     const pick = run.picks.findLast((p) => p.day === run.day && !isRight(run, p) && !isHeld(run, p.picture) && run.spared !== p.picture), set = pick && story.sets[pick.set]
     if (!pick || set?.type !== 'picture') return null
     const t = taskOf(set, pick.picture)!, before = texts(run, t)[pick.description]
+    pick.was = pick.description
     pick.description = wanted(run, set, t)[0]
     return { before, after: texts(run, t)[pick.description] }
   }

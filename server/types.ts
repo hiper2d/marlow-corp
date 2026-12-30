@@ -176,7 +176,9 @@ export type SavedFloor = { off: number[]; busy: number[]; map?: FloorMap; fell?:
 export type Verdict = { request: string; answer: string; sent: string; day: number }
 /** What the player asked somebody for in a mail, and what came of it. `none`: nothing was asked for. `what`: see `Favors`. */
 export type Wish = { person: string; wish: string; sent: string; day: number; outcome: 'none' | 'given' | 'nothing' | 'why' | 'spent' | 'cold'; what?: string; /** For a hint: the picture it is about. */ picture?: string }
-export type Pick = { day: number; set: string; picture: string; description: string }
+export type Pick = { day: number; set: string; picture: string; description: string; /** What the player really said, if somebody has put the label right for them. The people in the picture go by this, the score by the label. */ was?: string }
+/** What the player said about a picture, whatever the paper says by now. */
+export const saidIn = (p: Pick) => p.was ?? p.description
 
 /** Everything that happened to one player so far. A checkpoint is a copy of this. */
 export type Run = {
