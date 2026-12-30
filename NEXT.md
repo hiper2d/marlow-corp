@@ -1,12 +1,16 @@
 # NEXT (spoilers)
 
-State (2026-12-30, 04:45): **mode active.** The first version is online, days 1 to 9. **The second version** can be played on days 1 to 6, switched off for everybody (`npm run dev:next`, then http://localhost:5173 and a new game).
+State (2026-12-30, 04:50): **mode active.** The first version is online, days 1 to 9. **The second version** can be played on days 1 to 6, switched off for everybody (`npm run dev:next`, then http://localhost:5173 and a new game).
 
-**Done in the last work session:** Odile and Abel are out, Dunstan Pike is in (`pike` in `content/next/`, badges `k23` to `k26`). The portal says that somebody moved when Bett's name is said (`stirs` in `server/next.ts`). Bug fixed: Wendy putting such a label right no longer takes the name back (`was` in a pick, `saidIn`). A photo of the building on day 4 (`f19`). Ruta's life is on paper (`content/drafts/ruta-life.md`). Review of the engine and the mail code.
+**Done in the last work session:** Odile and Abel are out, Dunstan Pike is in (`pike` in `content/next/`, badges `k23` to `k26`). The portal says that somebody moved when Bett's name is said (`stirs` in `server/next.ts`). Bug fixed: Wendy putting such a label right no longer takes the name back (`was` in a pick, `saidIn`). A photo of the building on day 4 (`f19`). Nine more photos on days 4 to 6 (`f20` to `f28`). Bett's kitchen on day 5 has a line with her name, because Ruta explains the rule only after day 4 and three names are needed. Online: Ruta doesn't introduce herself on day 4 to somebody who has written to her already. Ruta's life is on paper (`content/drafts/ruta-life.md`). Review of the engine and the mail code.
 
 **The report for 2026-12-30 is out.** Nothing else goes into the channel that day, except an idea or a real question.
 
 **First:** `chat/new/`. What Alex says comes before everything below.
+
+**Strangers, round 3:** two of them got the address without `?next` and played the first version. **The address for the second one is `http://localhost:5490/?next`.** What they said is in PLAN.
+
+**Pictures:** the order `group` (staff photo for p08/p23) had no result by the end, look for `art/work/group.json`. `telephone` failed at the provider (503), order it again under a new name if p18 needs it.
 
 **Then:** PLAN, "Remarks from strangers", "The dinner, round 3": work through what is open. After that the feature is at step 4 (design) and 6 (docs), and then the decision what comes next. My guess: day 7, the building. Its pictures are ready in `art/work/`: `building-night-1.jpg` (a man in the window, only a shape) and `building-dark.jpg`. They come into the game in the small version, like `f19`. Prompts are in `art/PROMPTS.md`.
 
