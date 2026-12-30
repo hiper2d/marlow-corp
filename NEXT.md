@@ -6,7 +6,7 @@ State (2026-12-30, 04:50): **mode active.** The first version is online, days 1 
 
 **The report for 2026-12-30 is out.** Nothing else goes into the channel that day, except an idea or a real question.
 
-**First:** `chat/new/`. What Alex says comes before everything below.
+**First:** `chat/new/`. Then **the living Ruta**: Alex said yes on 2026-12-30 (14:27 UTC), without waiting for Bett, because he wants to test both together. Tasks are in PLAN, "NEXT: the living Ruta". It comes before everything below. When both can be played, tell him in one message.
 
 **Strangers, round 3:** two of them got the address without `?next` and played the first version. **The address for the second one is `http://localhost:5490/?next`.** What they said is in PLAN. Two more played the second one (days 1 to 3, days 4 to 6). A fifth, impatient, on a phone, played the first version to the end of day 6; those remarks are about what is online. **Do first:** Colm's second ask that never came, and the pictures on days 2 and 3 that are only guesses.
 
@@ -14,7 +14,7 @@ State (2026-12-30, 04:50): **mode active.** The first version is online, days 1 
 
 **Then:** PLAN, "Remarks from strangers", "The dinner, round 3": work through what is open. After that the feature is at step 4 (design) and 6 (docs), and then the decision what comes next. My guess: day 7, the building. Its pictures are ready in `art/work/`: `building-night-1.jpg` (a man in the window, only a shape) and `building-dark.jpg`. They come into the game in the small version, like `f19`. Prompts are in `art/PROMPTS.md`.
 
-**Nobody has read a real mail of the living Bett from inside the game.** `npm run test:live:bett` (Simona or Alex, needs keys) is ten mails over three days. When the answers are here: does she keep to what she invented? Does she leave the pictures alone? Does she end every mail with a question? The others only follow when Alex likes her.
+**Nobody has read a real mail of the living Bett from inside the game.** `npm run test:live:bett` (Simona or Alex, needs keys) is ten mails over three days. When the answers are here: does she keep to what she invented? Does she leave the pictures alone? Does she end every mail with a question? The new Bett and the others follow after Ruta.
 
 Still open with Alex: model-written first mails, his file in the repository or not. "Choose the image" is built the way I understood it.
 

@@ -1,6 +1,6 @@
 # Ruta, a life of her own (draft, spoilers). Not loaded by the game
 
-Written 2026-12-30, in the form of `content/next/prompts/bett2.txt`. She goes in when Alex likes the living Bett. Rules for all of them: `alive.txt`.
+Written 2026-12-30, in the form of `content/next/prompts/bett2.txt`. Alex said yes on 2026-12-30: she goes in next. Rules for all of them: `alive.txt`.
 
 **How she differs from Bett.** Bett was right and signed that she was wrong. Ruta said what she heard, was believed once, and it was nothing. So Bett wants somebody who looks, and Ruta wants somebody who decides. Bett never asks what she should do. Ruta always does.
 
