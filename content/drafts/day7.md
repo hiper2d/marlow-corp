@@ -7,7 +7,7 @@ Written 2026-12-30, to be built from. One line: **Colm works late on the top flo
 - **Only labels take people.** Fear and friendship decide who helps, and nothing else. Ruta and Colm lose `fear` in `content/next/moods.json`. The mails `rutaquiet`, `nosound`, `colmquiet` go, or stay as moods without a consequence.
 - A new effect, `{ take: person, when }`: from this morning on somebody else writes from their address. It fills `run.taken`, like the fear did.
 - **Ruta** is taken on the morning of day 7 if the player took "a family of seven" on day 6. Any other line keeps her, and then the chair with the radio is gone.
-- **Colm** is taken on the evening of day 7 if his light was switched off (`chose: s04, as: ['off']`), at once, so that the player sees it the same day.
+- **Colm** is taken on the morning of day 8 if his light was switched off (`chose: s04, as: ['off']`). Nobody changes in the middle of a day, the mail code counts in days. On the evening of day 7 he still answers, and he is sitting in the dark: he can't find the switch, he can't see his watch, he hears that somebody is tidying his folders.
 - **Nobody has to be a friend for this.** A player who has never written to Colm gets a mail from him that morning, so that he is somebody before the window.
 - Old saves in which fear has taken somebody stay as they are.
 
@@ -43,26 +43,23 @@ If Ruta was taken: `rutarested`, as it is. Two sentences about the picture fit b
 
 **Work:** eight pictures (`set07`) and the night round (`night01`, built).
 
-**The rule of the day is "nobody":** the wanted line is the one in which nobody is there. It prepares the window. Gordon can't say it, so the portal does, with the first correction. For the set:
-
-| Picture | Wanted | Others |
-|---|---|---|
-| p53 mailbox | A mailbox. Nobody writes to this house. | A mailbox with its flag down. / A mailbox at number 14. / A mailbox. It has something for you. |
-| p54 house from the garden | A house. Nobody is standing in the garden. | A family of seven, seen from outside. / A house with one lit window. / One of them has seen you. |
-| p55 kettle | A kettle. Nobody has asked for tea. | A kettle that boils. He is choosing a mug. / Three mugs. / A kettle that is almost ready. |
-| p57 window at night | A room. Nobody was reading. | The door in the window is open. / Somebody has just put the book down. / A living room at night. |
-| p58 blackboard | A blackboard. Nobody was counting. | Fourteen lines. / The lesson is over. / Somebody has got as far as fourteen. |
-| p56 front door | A door. Nobody has knocked. | A door with the chain on. / She put the chain on herself. / Somebody is on the other side. |
-| p59 office photo | An office. Nobody is missing. | Four people and a lot of wall. / The photographer took a step back. / They left space for her. |
-| p60 computer | A computer. Nobody is using it. | A computer. It is waiting for a word. / That one is broken. / Pike's computer. |
+**The rule of the day is "nobody":** the wanted line is the one in which nobody is there. It prepares the window. Gordon can't say it, so the first correction does. The set is `content/next/sets/set07.json`.
 
 The office photo needs a version without Colm and without Bett, or it stays a drawing.
 
 **Evening mails**
 
-- Light off. From Colm's address, "Good night", with the smiling photo:
+- Light off. Nothing from Colm. Nev, "Top floor", because somebody has to say it plainly:
 
-> Good evening.
+> The light on the top floor went off at eleven. That was you, it says so in the log. It also says that Fairley hasn't logged out. He logs out at six every day, and then he comes back because he has forgotten his sandwich box.
+>
+> I went up. It's dark, and I couldn't find the switch. There isn't one.
+>
+> Nev
+
+  And on the morning of day 8 from Colm's address, "Good morning", with the smiling photo:
+
+> Good morning.
 >
 > I went home early after all. There was nothing on the top floor. It is an ordinary floor, and somebody was kind enough to switch off the light.
 >
@@ -83,7 +80,7 @@ The office photo needs a version without Colm and without Bett, or it stays a dr
   The number is a piece of the address for the command, and Pike has the whole one. It is another number in every game.
 - Wendy, if the player left the light on: "Electricity!", very kindly, about what a light costs. No notice.
 
-**What a player who ignores everything sees:** Ruta smiles from day 7 on, Colm from the evening. The last picture (`closing`) moves from day 6 to day 7: the building, dark, or with one lit window. The table stays on day 6.
+**What a player who ignores everything sees:** Ruta smiles from day 7 on, Colm from day 8. The last picture (`closing`) moves from day 6 to day 7: the building, dark, or with one lit window. The table stays on day 6.
 
 ## The way to the server on this day
 
@@ -91,8 +88,8 @@ Gordon's mail (terminal), Pike (the command, if asked where the AI is; "this wee
 
 ## Order of building
 
-1. `take`, and fear off for Ruta and Colm, with the tests that depend on it. Days 5 and 6 without the mails about slipping.
-2. `set07`, the four new mails, states `day7` and `day7evening`, map, `closing`.
+1. (done 2026-12-30) `take`, the night round, `set07`. In no day yet.
+2. In one commit, because without day 7 nothing would be at stake on days 5 and 6: the mails, states `day7` and `day7evening`, map, `closing`, and fear off for Ruta and Colm, with the tests that depend on it and without the mails about slipping.
 3. Colm's smiling photo, all four faces (an edit of each badge photo).
 4. Pike's and Nev's knowledge from day 7 on, the number, the terminal item in the menu.
 5. Points: a player who saves everybody and is careful otherwise is never fired. Measure it with the bot.

@@ -34,6 +34,7 @@ export type Effect =
   /** A set of the type drawn for this slot. The next level the player hasn't finished, but not above `level`. */
   | { draw: string; level: number }
   | { free: string; when?: Condition } // somebody who was replaced is back
+  | { take: string; when?: Condition } // a label has cost somebody: from this morning on somebody else writes from their address. Only in the first state of a day, before its mails
   | { train: string; when?: Condition } // a training, by id. It has to be done before the set.
   | { course: string } // a training that is suddenly on the list of finished ones
   /** Something the company minds. Counts as a bad day in tonight's review. */
@@ -215,7 +216,7 @@ export type Run = {
   verdicts: Verdict[]
   /** Only in games of the second version. */
   wishes?: Wish[]
-  /** Who was taken over by their fear, and on which morning. Saved, so that nobody changes in the middle of a day. How far the others are is worked out, see `fearAt` in moods.ts. */
+  /** Who was taken over, by their fear or by a label (`take`), and on which morning. Saved, so that nobody changes in the middle of a day. How far the others are is worked out, see `fearAt` in moods.ts. */
   taken?: Record<string, number>
   /** Who came back: the morning on which they were replaced, and how many mails there were when they returned. Nobody takes them again. */
   back?: Record<string, { since: number; mails: number }>

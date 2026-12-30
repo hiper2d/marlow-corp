@@ -907,3 +907,20 @@ test('night round: every light goes out for points, and leaving the one with a n
   assert.deepEqual([off.step, off.room?.photo, off.room?.dimmed, off.done], [next.rules.right, 'f34', false, 4])
   assert.deepEqual([on.step, on.room?.photo, on.room?.dark], [-15, 'f33', false]); assert.match(on.room!.text, /still working/)
 })
+
+test('a label can cost somebody: from that morning on somebody else has the address, and who is back is not taken again', () => {
+  const story: typeof next = { ...next, states: { ...next.states, day2: { ...next.states.day2, enter: [{ take: 'ruta', when: { chose: 's04', as: ['off'] } }, ...next.states.day2.enter!] } } }
+  const morning = (choice: string, back?: Record<string, { since: number; mails: number }>) => {
+    const e = createEngine(story, () => 0, () => 0, HOLD), p = e.start()
+    workDay(e, p, () => 'a'); Object.assign(p.run, { choices: { ...p.run.choices, s04: choice }, ...(back && { back }) })
+    e.act(p, { type: 'clockIn' }); assert.equal(p.run.day, 2)
+    return p.run.taken?.ruta
+  }
+  assert.deepEqual([morning('off'), morning('on'), morning('off', { ruta: { since: 1, mails: 0 } })], [2, undefined, undefined])
+})
+
+test('day 7 wants the line in which nobody is there, and it is always only one', () => {
+  const set = next.sets.set07
+  assert.ok(set.type === 'picture')
+  for (const t of set.tasks) assert.deepEqual(Object.keys(t.descriptions).filter((k) => /nobody/i.test(t.descriptions[k])), t.right)
+})

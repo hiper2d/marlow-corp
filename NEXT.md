@@ -2,13 +2,13 @@
 
 State (2026-12-30, 16:25): **mode active.** The first version is online, days 1 to 9. **The second version** can be played on days 1 to 6, switched off for everybody (`npm run dev:next`, then http://localhost:5173 and a new game).
 
-**Done in the last work session:** the dinner is finished (remarks of rounds 3 and 4, design, docs with the story of the second version in `docs/plot.md`). Second version: day 1 has eight pictures, the pairs are six on days 3 and 4, a right answer gives 3 points. Both versions, so online after the push: the score shows for a few seconds what the last answer did, trainings keep their place, answers wait for the picture, lists have column headers, the status bar doesn't jump. **Day 7 is begun:** its task, the night round, is built and in no day yet (`npm run play:night`).
+**Done in the last work session:** the dinner is finished (remarks of rounds 3 and 4, design, docs with the story of the second version in `docs/plot.md`). Second version: day 1 has eight pictures, the pairs are six on days 3 and 4, a right answer gives 3 points. Both versions, so online after the push: the score shows for a few seconds what the last answer did, trainings keep their place, answers wait for the picture, lists have column headers, the status bar doesn't jump. **Day 7 is begun:** the night round, its eight pictures and the effect `take` are built and in no day yet (`npm run play:night`).
 
 **The report for 2026-12-30 was out already,** so none of this has been told to Alex. It belongs into the report of 2026-12-31, together with the decision: day 7 comes next, and after it no new story before he has played.
 
 **First:** `chat/new/`. Alex is going to play with Bett and Ruta: what he says about them comes before everything below.
 
-**Then:** `content/drafts/day7.md`, "Order of building", step 1: the effect `take`, and fear no longer takes Ruta and Colm. It touches days 5 and 6 and many tests, so do it alone and commit it alone. Alex may be playing on `dev:next`: days 1 to 6 have to stay playable after every commit.
+**Then:** `content/drafts/day7.md`, "Order of building", step 2. All of it has to come in one commit: the mails, the states `day7` and `day7evening`, the last picture, and fear no longer takes Ruta and Colm. Without day 7 nothing would be at stake on days 5 and 6. About ten tests in `test/next.test.ts` are about fear. The effect `take`, the night round and `set07` are ready and tested.
 
 **Nobody has read a real mail of the living Bett or the living Ruta from inside the game.** `npm run test:live:bett` and `npm run test:live:ruta` (Simona or Alex, needs keys). When answers are here: do they keep to what they invented? Do they sound like two people? Does Ruta keep her secret until somebody has earned it? The new Bett and the others follow after Alex has met both.
 

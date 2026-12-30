@@ -118,6 +118,7 @@ function effect(e: Effect): string {
   if ('assign' in e) return `<p>Task: <b>${TITLES[story.sets[e.assign].type]}</b> (${story.sets[e.assign].tasks.length})</p>`
   if ('draw' in e) return `<p>Task: ${story.pool.map((t) => `<b>${TITLES[t]}</b>`).join(' or ')}</p>`
   if ('train' in e) return `<p>Training: ${esc(story.trainings[e.train].title)}${e.when ? `, but only if ${esc(say(e.when))}` : ''}</p>`
+  if ('take' in e) return `<p>Somebody else writes as ${first(e.take)}${e.when ? `, but only if ${esc(say(e.when))}` : ''}</p>`
   if ('free' in e) return `<p>${first(e.free)} is back${e.when ? `, but only if ${esc(say(e.when))}` : ''}</p>`
   if ('course' in e) return `<p>New in the list of trainings: ${esc(story.trainings[e.course].title)}</p>`
   return `<p>${esc(JSON.stringify(e))}</p>`

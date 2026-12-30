@@ -209,6 +209,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       else if ('draw' in e) run.sets.push(drawn(p, e.draw, e.level))
       else if ('train' in e) { if (!e.when || holds(run, e.when)) run.training = { id: e.train, right: 0, missed: false } }
       else if ('report' in e) run.reported = true
+      else if ('take' in e) { if (!run.taken?.[e.take] && !run.back?.[e.take] && (!e.when || holds(run, e.when))) run.taken = { ...run.taken, [e.take]: run.day } }
       else if ('free' in e) {
         const since = run.taken?.[e.free]
         if (since === undefined || e.when && !holds(run, e.when)) continue

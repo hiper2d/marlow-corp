@@ -198,6 +198,7 @@ function effect(e: Effect): string {
   if ('draw' in e) return `<p class="task">Task: the one drawn for slot ${e.draw}, level ${e.level} at most (${story.pool.map((t) => TITLES[t]).join(', ')})</p>`
   if ('train' in e) return `<p class="task">Training: ${esc(story.trainings[e.train].title)}</p>`
   if ('course' in e) return `<p class="task">New in the list of trainings: ${esc(story.trainings[e.course].title)}</p>`
+  if ('take' in e) return `<p class="task">Somebody else writes as ${first(e.take)}${e.when ? `, but only if ${esc(say(e.when))}` : ''}</p>`
   if ('free' in e) return `<p class="task">${first(e.free)} is back${e.when ? `, but only if ${esc(say(e.when))}` : ''}</p>`
   if ('white' in e) return `<p class="task">The portal does not load${e.when ? `, but only if ${esc(say(e.when))}` : ''}</p>`
   return 'report' in e ? '<p class="task">Counts as a bad day</p>' : `<p class="task">The game ends: ${e.end}</p>`
