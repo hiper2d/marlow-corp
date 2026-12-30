@@ -8,7 +8,8 @@ export function workDay(engine: Engine, p: Progress, choose: (n: number) => stri
     if (view.ending || view.clockedOut) return true
     const open = view.work.find((w) => !w.finished), task = open?.task
     const unread = view.mail.find((m) => !m.read)
-    if (unread) engine.act(p, { type: 'readMail', id: unread.id })
+    // The mail about a low score doesn't count: with it, `i` and every answer after it would be another one.
+    if (unread) { engine.act(p, { type: 'readMail', id: unread.id }); if (unread.subject === 'Your number!') i-- }
     else if (view.training) for (const o of view.training.options) engine.act(p, { type: 'train', number: view.training.number, option: o.id })
     else if (task?.type === 'picture') engine.act(p, { type: 'pick', picture: task.picture, description: choose(i) })
     else if (task?.type === 'lost') engine.act(p, { type: 'sort', item: task.id, box: task.boxes[i % task.boxes.length].id })

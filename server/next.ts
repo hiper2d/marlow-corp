@@ -30,6 +30,9 @@ const readIfGot = (mail: string): Condition => ({ any: [no({ got: mail }), { rea
 /** The first morning on which somebody else writes from their address. */
 const nowElse = (person: string, mail: string): Effect => ({ mail, when: { all: [{ taken: person }, no({ got: mail })] } })
 
+/** Before the choices that cost points: what a low score leads to, and who can help. */
+const LOW: Effect = { mail: 'yournumber', when: { scoreBelow: 80 } }
+
 const also = (s: State, e: Effect): State => ({ ...s, enter: [...s.enter ?? [], e] })
 
 /** Old answers that aren't true here: about tasks that this version doesn't have, or about Ruta as if she were gone. What people know about it is in content/next/knows. */
@@ -74,7 +77,7 @@ export const next: Story = {
       day: 5,
       title: 'The radio', about: 'Whoever was hurt is somebody else this morning. Saying in the pictures that the radio plays costs five points for good, and takes away some of the fear that Ruta has. A friend sends a hint without being asked.',
       enter: [
-        { mail: 'day5' }, nowElse('ruta', 'rutarested'), nowElse('colm', 'colmrested'), { mail: 'radio', when: no({ taken: 'ruta' }) },
+        { mail: 'day5' }, LOW, nowElse('ruta', 'rutarested'), nowElse('colm', 'colmrested'), { mail: 'radio', when: no({ taken: 'ruta' }) },
         { mail: 'colmtip', when: { all: [no({ taken: 'colm' }), { mood: 'colm', from: 'good' }] } },
         { assign: 'set05' }, { assign: 'image01' },
       ],
@@ -91,7 +94,7 @@ export const next: Story = {
         { mail: 'battery', when: { all: [RADIO_OFF, no({ taken: 'ruta' }), no({ slipping: 'ruta' })] } },
         { mail: 'colmquiet', when: { all: [{ slipping: 'colm' }, no({ got: 'colmquiet' })] } },
       ],
-      clockOut: [{ all: [{ workDone: true }, { read: 'day5' }, ...['radio', 'rutarested', 'colmrested', 'nosound', 'stillon', 'battery', 'colmquiet'].map(readIfGot)] }],
+      clockOut: [{ all: [{ workDone: true }, { read: 'day5' }, ...['yournumber', 'radio', 'rutarested', 'colmrested', 'nosound', 'stillon', 'battery', 'colmquiet'].map(readIfGot)] }],
       blocked: 'Your work for today is not finished, or you have unread mail.',
     },
     day6: {

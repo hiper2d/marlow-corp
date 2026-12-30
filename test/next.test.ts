@@ -369,7 +369,8 @@ test('the message game uses what the real Bett wrote to the player, and nothing 
 })
 
 test('day 5: a label moves the fear, a friend sends a hint, and whoever was hurt is somebody else', () => {
-  const texts = (g: Game, day = 5) => g.p.run.mail.flatMap((m) => 'text' in m && m.day === day && !m.text.startsWith('warning') ? [m.text] : [])
+  // What only depends on the score has tests of its own.
+  const texts = (g: Game, day = 5) => g.p.run.mail.flatMap((m) => 'text' in m && m.day === day && !/^warning|^yournumber/.test(m.text) ? [m.text] : [])
   /** Does the pictures, the radio like this and the others right. */
   const pictures = (g: Game, radio: string) => { for (let i = 0; i < 8; i++) { const now = g.e.view('1', g.p).work[0].task as { picture: string }; if (now.picture === 'p38') g.e.act(g.p, { type: 'pick', picture: 'p38', description: radio }); else label(g, true) } const survey = g.e.view('1', g.p).work[0].survey!; g.e.act(g.p, { type: 'survey', work: 1, answers: survey.map((q) => q.options[0].id) }) }
   const alone = fresh(); toDay(alone, 5); assert.deepEqual(texts(alone), ['day5', 'radio'])
@@ -753,4 +754,9 @@ test('choose the image: the right one calls her nobody, and any empty office hel
   take('c'); assert.ok(g.p.run.quality < before); assert.equal(open().finished, true); assert.equal(open().changed?.photo, 'f10')
   // The page says what is on a photo, and nothing about what is wanted.
   assert.deepEqual(Object.keys(createEngine(next).view('1', (() => { const f = fresh(); toDay(f, 5); return f.p })()).work[1].task!).sort(), ['id', 'images', 'intro', 'line', 'type'])
+})
+
+test('whoever has a low score on day 5 hears what it leads to', () => {
+  const comes = (score: number) => { const g = fresh(); toDay(g, 4); assert.ok(workDay(g.e, g.p, any(0))); g.p.run.quality = score; g.p.run.notices = 0; g.e.act(g.p, { type: 'clockIn' }); return g.p.run.mail.some((m) => 'text' in m && m.text === 'yournumber') }
+  assert.deepEqual([comes(79), comes(80)], [true, false])
 })

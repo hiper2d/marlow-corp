@@ -96,6 +96,7 @@ function say(c: Condition, inside = false): string {
   if ('wroteTo' in c) return `the player has written to ${first(c.wroteTo)}`
   if ('mood' in c) return `${first(c.mood)}'s feelings for the player are ${[c.from && `${plain(c.from)} or better`, c.to && `${plain(c.to)} or worse`].filter(Boolean).join(' and ')}`
   if ('taken' in c) return `${first(c.taken)} has been replaced`
+  if ('scoreBelow' in c) return `the quality score is below ${c.scoreBelow}%`
   if ('named' in c) return `the player has said the name of ${first(c.named)} ${c.from} times`
   if ('routed' in c) return `a train took the track of ${first(c.routed)}`
   if ('slipping' in c) return `${first(c.slipping)} will be replaced tonight unless the player does something`

@@ -21,6 +21,7 @@ export type Condition =
   | { routed: string } // a train took this person's track today
   | { slipping: string } // a person who will be somebody else tomorrow, if nothing changes today
   | { named: string; from: number } // a person, and how many times the player has taken a line that says their name
+  | { scoreBelow: number } // the quality score, in percent
   | { not: Condition }
   | { all: Condition[] }
   | { any: Condition[] }

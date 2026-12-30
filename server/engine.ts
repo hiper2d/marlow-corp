@@ -53,6 +53,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if ('taken' in c) return !!run.taken?.[c.taken]
     if ('routed' in c) return !!run.routed?.some((r) => r.person === c.routed && r.day === run.day)
     if ('slipping' in c) return slipping(run, c.slipping)
+    if ('scoreBelow' in c) return run.quality < c.scoreBelow
     if ('named' in c) return tasks.pictures.named(run, c.named) >= c.from
     if ('not' in c) return !holds(run, c.not)
     if ('any' in c) return c.any.some((x) => holds(run, x))
