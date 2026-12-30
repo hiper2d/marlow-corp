@@ -314,6 +314,11 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .choose { max-width: 820px; }
 .choose .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .choose .head h2 { margin: 0; }
+.night { max-width: 560px; }
+.night .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.night .head h2 { margin: 0; }
+.night .picture { display: block; margin-bottom: 10px; }
+.dimmed { filter: brightness(.12); }
 .images { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .images button { padding: 5px; }
 .images img { display: block; width: 100%; height: auto; }

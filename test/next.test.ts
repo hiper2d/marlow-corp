@@ -891,3 +891,19 @@ test('sounds like a person: every player gets the two on day 3 in which the tidy
   assert.ok(set.type === 'person'); assert.equal(set.tasks.length, 6)
   for (const id of ['w14', 'w15']) assert.equal(set.tasks.find((t) => t.id === id)?.pinned, true)
 })
+
+test('night round: every light goes out for points, and leaving the one with a name on costs fifteen', () => {
+  const play = (last: string) => {
+    const e = createEngine(next, () => 0, () => 0, HOLD), p = e.start(), work = () => e.view('1', p).work[0]
+    Object.assign(p.run, { training: null, sets: ['night01'], quality: 60 })
+    for (const id of ['s01', 's02', 's03']) { assert.equal(work().task?.type, 'switch'); e.act(p, { type: 'choose', pair: id, option: 'off' }) }
+    assert.deepEqual([work().room?.dark, work().room?.dimmed], [true, true])
+    const before = p.run.quality
+    e.act(p, { type: 'choose', pair: 's04', option: 'nonsense' }); assert.equal(work().done, 3)
+    e.act(p, { type: 'choose', pair: 's04', option: last })
+    return { step: p.run.quality - before, room: work().room, done: work().done }
+  }
+  const off = play('off'), on = play('on')
+  assert.deepEqual([off.step, off.room?.photo, off.room?.dimmed, off.done], [next.rules.right, 'f34', false, 4])
+  assert.deepEqual([on.step, on.room?.photo, on.room?.dark], [-15, 'f33', false]); assert.match(on.room!.text, /still working/)
+})

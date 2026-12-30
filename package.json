@@ -12,6 +12,7 @@
     "play": "node test/play.mjs",
     "play:next": "node test/next.mjs",
     "play:dinner": "node test/dinner.mjs",
+    "play:night": "node test/night.mjs",
     "play:built": "npm run build && node test/play.mjs --built",
     "docs": "concurrently -g \"node tools/docs.ts\" \"node tools/docs-next.ts\"",
     "numbers": "node tools/numbers.ts",

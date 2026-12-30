@@ -63,6 +63,8 @@ export type LostTask = { type: 'lost'; id: string; intro: string; item: string; 
 /** Two tracks, and what is on them. `lamps`: how many spare ones are left. */
 export type ImageTask = { type: 'image'; id: string; intro: string; line: string; images: { id: string; photo: string; alt: string }[] }
 export type TrainTask = { type: 'train'; id: string; intro: string; tracks: { id: string; text: string; /** What the picture shows there: a thing, or the id of somebody the player knows. */ on?: string }[]; lamps: number }
+/** One light that is on, somewhere in the building. */
+export type SwitchTask = { type: 'switch'; id: string; intro: string; photo: string; alt: string; line: string }
 export type Opened = { id: string; start: string; ending: string; guess: string; same: boolean; said: string }
 
 /** One set of today's work. The player picks the order. */
@@ -74,7 +76,7 @@ export type Work = {
   total: number
   /** Nothing is left to do here, the survey included. */
   finished: boolean
-  task: PictureTask | LightsTask | SentenceTask | PersonTask | CallTask | LostTask | TrainTask | ImageTask | null
+  task: PictureTask | LightsTask | SentenceTask | PersonTask | CallTask | LostTask | TrainTask | ImageTask | SwitchTask | null
   /** Asked once, when everything is labeled. */
   survey: Question[] | null
   /** Shown after the survey. */
@@ -91,6 +93,8 @@ export type Work = {
   report: string | null
   /** Why the last found thing should have gone somewhere else. */
   why: string | null
+  /** The room of the last round, as the player left it. `dimmed`: the page has to make the photo dark. */
+  room: { text: string; dark: boolean; photo: string; alt: string; dimmed: boolean } | null
   /** The photo that the last wrong choice was changed to. */
   changed: { line: string; photo: string; alt: string; /** The other photo would have said that somebody is there, and this is what it did. */ moved?: string } | null
   /** The last floor the player finished. */

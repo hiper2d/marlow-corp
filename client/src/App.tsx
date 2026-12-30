@@ -6,6 +6,7 @@ import { Attitudes, LastStep } from './Attitudes.tsx'
 import { BadgeCard } from './Badge.tsx'
 import { Helper } from './Helper.tsx'
 import { Lights } from './Lights.tsx'
+import { Night, Room } from './Night.tsx'
 import { Lost, Why } from './Lost.tsx'
 import { Report, Train } from './Train.tsx'
 import { Login } from './Login.tsx'
@@ -229,11 +230,12 @@ function Labeling({ view, act, number }: Pick<PageProps, 'view' | 'act'> & { num
   if (work.task?.type === 'train') return <Train key={work.task.id} work={work} task={work.task} act={act} />
   if (work.task?.type === 'speaking') return <Call key={work.task.id} work={work} task={work.task} act={act} />
   if (work.task?.type === 'image') return <Choose key={work.task.id} work={work} task={work.task} act={act} />
+  if (work.task?.type === 'switch') return <Night key={work.task.id} work={work} task={work.task} act={act} />
   if (work.task?.type === 'person') return <Person key={work.task.id} work={work} task={work.task} act={act} />
   if (work.opened || work.task?.type === 'sentence') return <Sentence key={work.number} work={work} act={act} />
   // The last floor stays on the screen.
   if (work.lastFloor || work.task) return <Lights key={work.number} work={work} day={view.day} act={act} />
-  return <><Changed work={work} /><Why text={work.why} /><Report text={work.report} /><Result work={work} /><WorkList work={view.work} /></>
+  return <><Changed work={work} /><Room work={work} /><Why text={work.why} /><Report text={work.report} /><Result work={work} /><WorkList work={view.work} /></>
 }
 
 function WorkList({ work }: { work: Work[] }) {

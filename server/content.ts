@@ -54,7 +54,10 @@ export type TrainSet = { id: string; type: 'train'; level: number; intro: string
 /** One line and four photos. `names`: whoever chooses this one has said that this person isn't nobody. */
 export type ImageText = { id: string; line: string; images: Record<string, { photo: string; alt: string }>; right: string[]; names?: Record<string, string> }
 export type ImageSet = { id: string; type: 'image'; level: number; intro: string; tasks: ImageText[] }
-export type TaskSet = TrainSet | ImageSet | LostSet | PictureSet | LightsSet | SentenceSet | PersonSet | CallSet
+/** One light that is on. `off` and `on`: what is said after switching it off or leaving it on. `dark`: the photo without the light; if it's missing, the page dims the first one. `cost`: what leaving it on costs, if it isn't the usual. */
+export type SwitchText = { id: string; photo: string; dark?: string; alt: string; line: string; off: string; on: string; cost?: number }
+export type SwitchSet = { id: string; type: 'switch'; level: number; intro: string; tasks: SwitchText[] }
+export type TaskSet = SwitchSet | TrainSet | ImageSet | LostSet | PictureSet | LightsSet | SentenceSet | PersonSet | CallSet
 export type TaskType = TaskSet['type']
 export type Survey = {
   questions: { id: string; text: string; options: Record<string, string> }[]
