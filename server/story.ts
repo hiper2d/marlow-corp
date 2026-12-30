@@ -83,11 +83,11 @@ export const story: Story = {
       day: 4,
       enter: [
         { mail: 'probation' },
-        { oneOf: [{ when: { signal: 'rutaTold' }, mail: 'rutatold' }, { when: { signal: 'rutaWaits' }, mail: 'rutawaits' }, { mail: 'rutanew' }] },
+        { oneOf: [{ when: { signal: 'rutaTold' }, mail: 'rutatold' }, { when: { signal: 'rutaWaits' }, mail: 'rutawaits' }, { when: { wroteTo: 'ruta' }, mail: 'rutaagain' }, { mail: 'rutanew' }] },
       ],
       clockOut: [{ all: [
         { read: 'day4' }, { read: 'goodmorning' }, { read: 'probation' },
-        { any: [{ read: 'rutatold' }, { read: 'rutawaits' }, { read: 'rutanew' }] },
+        { any: [{ read: 'rutatold' }, { read: 'rutawaits' }, { read: 'rutaagain' }, { read: 'rutanew' }] },
       ] }],
       blocked: 'You have unread mail.',
     },

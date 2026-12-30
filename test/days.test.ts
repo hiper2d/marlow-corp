@@ -18,6 +18,16 @@ const dayFive = (body = 'My grandmother kept bees. They never liked me.') => {
   return { e, p, work: (n: number) => e.view('1', p).work[n], pick: (picture: string, description: string) => e.act(p, { type: 'pick', picture, description }) }
 }
 
+test('day 4: Ruta does not introduce herself to somebody who has written to her', () => {
+  const evening = (writes: boolean) => {
+    const e = createEngine(story, () => 0), p = e.start()
+    if (writes) e.act(p, { type: 'sendMail', key: 'four-key-1', to: 'sandell.r', subject: 'Hi', body: 'My grandmother kept bees.' })
+    for (let d = 1; d < 5; d++) { if (d > 1) e.act(p, { type: 'clockIn' }); p.run.quality = 100; assert.ok(workDay(e, p, () => 'a')) }
+    return e.view('1', p).mail.find((m) => m.subject === 'Did Bett write to you?')!.body
+  }
+  assert.match(evening(false), /^I'm Ruta/); assert.match(evening(true), /^It's me again/)
+})
+
 test('day 5: whoever says that the radio plays pays for it and keeps her', () => {
   for (const says of ['a', 'b', 'c', 'd']) {
     const { e, p, work, pick } = dayFive(), keeps = says === 'a' || says === 'c', set = story.sets.set05
