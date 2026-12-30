@@ -8,7 +8,7 @@ State (2026-12-30, 10:35): **mode active.** The first version is online, days 1 
 
 **First:** `chat/new/`. Alex is going to play with Bett and Ruta: what he says about them comes before everything below.
 
-**Then:** PLAN, "Remarks from strangers", "The dinner, round 3" and the round after it: work through what is open. After that the feature is at step 4 (design) and 6 (docs), and then the decision what comes next. My guess: day 7, the building. Its pictures are ready in `art/work/`: `building-night-1.jpg` (a man in the window, only a shape) and `building-dark.jpg`. They come into the game with `tools/photo.py`, like `f19`. Prompts are in `art/PROMPTS.md`.
+**Then:** PLAN, "Remarks from strangers", "The dinner, round 4" first (the training that starts again, and the fourth answer on a phone), then what is open from round 3. After that the feature is at step 4 (design) and 6 (docs), and then the decision what comes next. My guess: day 7, the building. Its pictures are ready in `art/work/`: `building-night-1.jpg` (a man in the window, only a shape) and `building-dark.jpg`. They come into the game with `tools/photo.py`, like `f19`. Prompts are in `art/PROMPTS.md`.
 
 **Nobody has read a real mail of the living Bett or the living Ruta from inside the game.** `npm run test:live:bett` and `npm run test:live:ruta` (Simona or Alex, needs keys). When answers are here: do they keep to what they invented? Do they sound like two people? Does Ruta keep her secret until somebody has earned it? The new Bett and the others follow after Alex has met both.
 

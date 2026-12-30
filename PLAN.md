@@ -14,7 +14,7 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
 - [ ] 5. **The first piece he can play: the dinner, all the way.** In work, step 2 (test plays). Built: photos, badges, the line with her name, Ruta's plain mail, Bett's return on the evening of day 6. Tests: `test/next.test.ts`, `npm run play:dinner`. Left:
   - [x] round 1 of strangers, remarks below
   - [x] round 2, in which somebody gets her back (2026-12-29, the skimmer did)
-  - [ ] round 3, all six days, with Choose the image, the last picture and Wendy's mail about the score
+  - [x] rounds 3 and 4 (2026-12-30), days 1 to 6 in parts. No stranger has played all six days of this version in one go, and Choose the image and the last picture only once. After the open remarks of round 4 no more rounds
   - [x] "A family of seven" costs Ruta (2026-12-29): after clocking out on day 6 the portal shows the table once more, with whoever sits at it. Four pictures. Once day 7 exists, she has to be gone that morning, too
   - [x] "Choose the image" on day 5 (2026-12-29), four rounds, in place of Lost property. `server/tasks/image.ts`, `content/next/sets/image01.json`. No stranger has played it yet
   - [x] take out Odile and Abel, Pike comes in (2026-12-30): `pike` in `content/next/`, four badge photos. He was let go seven years ago, the work came anyway, and he writes the three wrong lines. Some of them are simply true, for whoever is in the picture. Colm and Nev lead to him, a remark on day 5 gives a reason to ask. **Nobody has read a real mail of his yet** (seven lines in `test:live:next`)
@@ -132,7 +132,7 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 *The trusting one (days 1 to 3 and the first picture of day 4, in 9 minutes) would go on "at once", to find out what happened to Bett.* Best: five people looking at the player, and the cardigan mail. Saw at once that the new Bett isn't Bett. "The lines seem to decide what is true, not describe it."
 - [x] **Colm's second ask didn't come** after a polite no on day 2. It was the fake writer: it says "Noted." to everything. A real model is told to ask again until the third no (2026-12-30).
 - [ ] Boring: Lost property, the second half of day 1, "Sounds like a person" (8 of 8, too easy). Day 1 was named in round 1, too.
-- [x] Guesses that cost 5%: the classroom (day 2) and the waving woman (day 3) can be solved by looking now (2026-12-30). The gutters on day 2 and the pool on day 3 stay, one a day, for a friend to help with. Nev gives away the pool.
+- [x] Guesses that cost 5%: the classroom (day 2) and the waving woman (day 3) can be solved by looking now (2026-12-30). The gutters (day 2) followed after round 4. The two sisters on day 2 and the pool on day 3 stay, one a day, for a friend to help with. Nev gives away the pool.
 - [ ] Wendy goes from "likes you" to "isn't sure" on day 3 and nothing says why.
 - [ ] The parrot's bubble covers text of the inbox on days 3 and 4.
 - [ ] The new Bett offers help with all pictures, and a question about four lines got only "Noted." Maybe the stand-in answers. Look at it.
@@ -149,6 +149,20 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 - [ ] Phone, day 6: the second and third calls open scrolled down, the title is hidden.
 - [ ] Boring: the second round of Lights out on day 4, the slides on day 1, "Who is speaking?" (just alternates 1, 2, 1, 2).
 - Test plays: give every stranger a folder of their own. Two shared `$TMPDIR` and one overwrote the other's script.
+
+**The dinner, round 4 (2026-12-30, morning).** Two strangers, days 1 to 3 of the second version from the start, fake writer: an open one who tells everything (stopped in the middle of day 3 by the time), and a private one on a phone who refuses everything (finished). Both would go on at once. **Giving Colm a name and refusing it have both been played now.** The open one gave three names, got the notice and the training, and "understood at once that it was Colm". Best: "An empty desk" ("it counted as fine, and I felt bad"), and five people looking at the player. The new office photo works: closed eyes and the cardigan were connected with the empty desk without help.
+- [x] The gutters: both said "He has just started", because they are full of leaves, and lost 5 points. That is the right line now.
+- [x] The classroom: both solved it by looking, "satisfying".
+- [ ] Phone, hallway on day 3: with a correction and the parrot's bubble the fourth answer is still partly hidden.
+- [ ] The parrot says "Take the plain one" after the pool, which has no plain one.
+- [ ] "Helpdesk doesn't like you" after one polite question about the request. Alex wants it like that (no questions about requests), but nothing says why. One word in Nev's answer is enough, look at real ones.
+- [ ] "It doesn't count toward the three that you know about": a player without a notice doesn't know about any three.
+- [ ] Day 3, "There's an empty chair" is true and plain, and it is corrected. Gordon's rule doesn't lead to "a family of six".
+- [ ] A wrong answer on day 2 shows only as a small number at the bottom. Remarked in the menu round, too.
+- [ ] Whoever leaves the training for the mail has to click through all slides again. Second time, so do it.
+- [ ] A picture can stay grey for a moment while the answers can be clicked already.
+- Bored again: the middle of day 1 (bus, fish, desk), third round. "Sounds like a person" is 8 of 8 again.
+- Declined: "Three people and a house" is true and costs points. It is what Bett writes about.
 
 - Round 1 asked for round 2: start on day 4 (`test/strangers.ts 4 2`), one of them kind to Bett, and more time.
 
