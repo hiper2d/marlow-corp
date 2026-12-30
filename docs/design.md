@@ -42,7 +42,7 @@ A link in the menu, ten questions, about three minutes, no login. Nobody fails i
 
 ## Scores
 
-- **Quality score,** on the screen, 0 to 100. Right is +2, wrong is -5, waking somebody up in Lights out is -1.
+- **Quality score,** on the screen, 0 to 100. Right is +2 (+3 in the second version, so that five right ones make up for three honest wrong ones), wrong is -5, waking somebody up in Lights out is -1.
 - A few wrong labels can't be corrected. Each one lowers the best possible score by five, for good.
 - **A second number is never shown:** how well the machine knows the player. Right labels and every mail raise it.
 

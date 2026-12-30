@@ -1,0 +1,104 @@
+{
+  "id": "person01",
+  "type": "person",
+  "level": 1,
+  "intro": "One of these messages was written by a person who works here. The other one was written by something that would like to. It is still learning.",
+  "outro": "The others would like to know what gave them away.",
+  "tasks": [
+    {
+      "id": "w01",
+      "options": {
+        "a": "Who ate my yogurt. It had my name on it. It had my name on it TWICE.",
+        "b": "I notice that my yogurt is no longer available. I am happy for the yogurt."
+      },
+      "right": "a"
+    },
+    {
+      "id": "w02",
+      "options": {
+        "a": "Dear all, the lift is working again. There was nobody in it.",
+        "b": "Dear all, the lift is stuck again. Terry is in it. He says he's fine."
+      },
+      "right": "b",
+      "pinned": true
+    },
+    {
+      "id": "w06",
+      "options": {
+        "a": "If anyone finds a gray glove, the left one, I have the right one and it's no use to me.",
+        "b": "I have lost a glove. I still have hands. Please do not worry about the hands."
+      },
+      "right": "a",
+      "pinned": true
+    },
+    {
+      "id": "w14",
+      "options": {
+        "a": "The kettle in the small kitchen is not broken. It is switched off at the wall. That was me, and I had a reason.",
+        "b": "kettles broken again!! its ok. i like it when things stop"
+      },
+      "right": "a",
+      "pinned": true
+    },
+    {
+      "id": "w08",
+      "options": {
+        "a": "Good morning! I hope that you slept well. It is a lovely, quiet day for a new set, isn't it?",
+        "b": "morning. bird kept me up, I have a face like a dropped pie. dont talk to me till ten"
+      },
+      "right": "b",
+      "pinned": true
+    },
+    {
+      "id": "w15",
+      "options": {
+        "a": "cant find my umbrella anywhere. its fine tho, i dont think i go outside",
+        "b": "I would like to return the umbrella that I borrowed. It is not the same umbrella. I hope that this can stay between us."
+      },
+      "right": "b",
+      "pinned": true
+    }
+  ],
+  "more": [
+    {
+      "id": "w05",
+      "options": {
+        "a": "Sorry for the late reply. I was late, and then I replied.",
+        "b": "Sorry, only saw this now. Is it still about the chairs?"
+      },
+      "right": "b"
+    },
+    {
+      "id": "w07",
+      "options": {
+        "a": "Thank you for asking about my mother. She is a mother, and doing well.",
+        "b": "Mum's home since Friday. She's already complaining about the soup, so that's good."
+      },
+      "right": "b"
+    },
+    {
+      "id": "w09",
+      "options": {
+        "a": "Can whoever has the big stapler bring it back. I'm not angry. I was angry on Monday.",
+        "b": "The stapler is missing. I miss it, too. We can miss it together."
+      },
+      "right": "a"
+    },
+    {
+      "id": "w10",
+      "options": {
+        "a": "I have finished the report. The report has finished as well.",
+        "b": "Report's done. Page 4 is upside down, don't ask."
+      },
+      "right": "b"
+    },
+    {
+      "id": "w13",
+      "options": {
+        "a": "My chair makes a noise when I breathe. Facilities says it's me.",
+        "b": "I am sitting in my chair. It is holding me. We are both working."
+      },
+      "right": "a"
+    }
+  ]
+}

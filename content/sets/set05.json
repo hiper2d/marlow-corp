@@ -96,7 +96,7 @@
         "a": "A table for two. One of them is late.",
         "b": "A table for two. The soup is getting cold.",
         "c": "A table for one.",
-        "d": "There is a chair free next to {end:q08|you}."
+        "d": "There is a chair free next to {end:q08|you}. You said so."
       },
       "right": [
         "d",

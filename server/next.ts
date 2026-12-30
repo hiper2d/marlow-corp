@@ -155,7 +155,8 @@ export const next: Story = {
   // Nobody is taken over or gone by a label anymore, only by their fear (content/next/moods.json).
   replaced: {}, replacedWhen: undefined, gone: {},
   // Writing to people is the game now, so it teaches nothing, except to somebody who isn't one.
-  rules: { ...story.rules, mail: 0, taught: 3 },
+  // Five right ones of eight keep the score where it is, so whoever is honest about three pictures a day isn't ruined by it.
+  rules: { ...story.rules, right: 3, mail: 0, taught: 3 },
   // Lights out and the telephone calls are gone. Whether Lost property stays is open.
   pool: ['lost'],
 }

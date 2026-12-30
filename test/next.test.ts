@@ -409,7 +409,7 @@ test('the trains: harmless at first, then people the player knows, and the last 
   assert.equal(now().report, null); assert.equal(task().lamps, 3)
   g.e.act(g.p, { type: 'route', train: task().id, track: 'c' }); g.e.act(g.p, { type: 'route', train: 'k06', track: 'a' }); assert.equal(now().done, 0)
   const before = g.p.run.quality = 80
-  go('a'); assert.equal(g.p.run.quality, before + 2); assert.match(now().report!, /still empty/); go('b'); go('a'); go('a')
+  go('a'); assert.equal(g.p.run.quality, before + next.rules.right); assert.match(now().report!, /still empty/); go('b'); go('a'); go('a')
   assert.equal(task().lamps, 2); assert.equal(g.p.run.routed, undefined)
   const signs = task().tracks.map((t) => t.text)
   assert.deepEqual(task().tracks.map((t) => t.on).sort(), ['dunstan', 'ruta'])
@@ -879,4 +879,15 @@ test('no mail from the story comes twice, whatever one answers', () => {
     assert.ok(sent.includes('day6') && sent.length > 20, `${sent.length} mails`)
     assert.deepEqual(sent.filter((t, i) => sent.indexOf(t) !== i), [], `answers from ${from}`)
   }
+})
+
+test('three honest answers a day cost nothing that five others cannot give back', () => {
+  assert.ok(5 * next.rules.right + 3 * next.rules.wrong >= 0)
+  assert.ok(4 * next.rules.right + 4 * next.rules.wrong < 0, 'disagreeing with half of the pictures still has a price')
+})
+
+test('sounds like a person: every player gets the two on day 3 in which the tidy message is the real one', () => {
+  const set = next.sets.person01
+  assert.ok(set.type === 'person'); assert.equal(set.tasks.length, 6)
+  for (const id of ['w14', 'w15']) assert.equal(set.tasks.find((t) => t.id === id)?.pinned, true)
 })
