@@ -15,7 +15,7 @@ const RUTA = ['rutaquiet', 'rutabett', 'rutabettnew']
 /** Whoever a train took writes about it that evening. The last one always takes the best friend, so whoever sends the fifth to the other one hears from both. */
 const TRAINS: Record<string, string> = { ruta: 'trainruta', colm: 'traincolm', dunstan: 'trainpike', helpdesk: 'trainnev', wendy: 'trainwendy' }
 
-/** Three of the four pictures she is in: the desk, the dinner, the office, the dinner again. */
+/** Three of the five pictures with her name in a line: the desk, the dinner, her kitchen, the office, the dinner again. Three of them come after Ruta has said what a name does. */
 const BETT_OUT: Condition = { named: 'bett', from: 3 }
 
 /** The right answer on day 6. It counts the chair with Ruta's radio. */

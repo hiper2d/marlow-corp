@@ -27,7 +27,7 @@ export function Helper({ helper, day, act }: { helper: View['helper']; day: numb
             <div className="row"><button disabled={busy} onClick={line ? heard : () => setAsked(null)}>OK</button><button disabled={busy} onClick={hush}>Be quiet</button></div>
           </div>
         )}
-        {told && away && <p className="told">Quiet until tomorrow. Click again to undo.</p>}
+        {told && away && <p className="told">Quiet until tomorrow, unless it matters. Click again to undo.</p>}
       </div>
       <button className="face" aria-label={away ? 'Assistant: come back' : 'Assistant'} onClick={poke}><Shape shape={helper.shape} /></button>
     </div>

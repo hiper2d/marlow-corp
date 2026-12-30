@@ -110,6 +110,19 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 - Declined: "Nev gave me a wrong line for the elevator". Two lines are right there, and it was one of them.
 - Good: naming her, the radio and the stairs were understood as saving people. Odile's bus stop, Terry and Martin stayed riddles.
 
+**The dinner, round 3 (2026-12-30).** Two strangers were to play from day 1, but **I gave them the address without `?next`, so they got the first version.** What they say about it is under "Remarks, open". Only a third one played the second version, days 4 to 6. **So days 1 to 3 of the second version, the stubborn Colm and the training about names still need a stranger.** The address has to be `http://.../?next`, and look into the save after the first minute (`edition` must be 2).
+
+*The suspicious one (days 4 to the middle of 6, stopped by the time) would go on "at once".* Best: "It's on", and Bett behind the glass. The sentences about somebody moving were read the way they are meant.
+- [x] Whoever learned the rule from Ruta (evening of day 4) had only two chances left, and three are needed. Bett's kitchen on day 5 has a line with her name now.
+- [x] The glove and the pile of paper did little. The glove is a pair in an easy line now, and a photo.
+- [ ] Bored in the middle of the pairs on day 4 (the same as in round 1).
+- [ ] The score fell from 76 to 31: a wrong one costs 5, a right one gives 2, so honesty never recovers. But they were proud of the points they lost after the radio. Decide together with the 5% from round 2.
+- [x] "Be quiet" to the parrot promised silence until tomorrow, and then it spoke again. It says "unless it matters" now (also online).
+- [ ] "Spare lamps: 3" says what lamps don't do, not where they come from.
+- [ ] Wanted to write to the anonymous one who liked "He ran after it". Good sign. Could be a way into the next days.
+- [ ] Maybe Colm's note arrived twice. Not seen by me; check it.
+- The false Nev felt worst of all. That is what it's for.
+
 - Round 1 asked for round 2: start on day 4 (`test/strangers.ts 4 2`), one of them kind to Bett, and more time.
 
 ## The rework (Alex's file is ready, 2026-12-28)
@@ -318,6 +331,14 @@ Don't do 3 before 1 has happened: until then the scripts are the only answers th
 ## Remarks, open
 
 For the improvement round over days 1 to 9:
+
+- From a sociable stranger, 2026-12-30, first version, days 1 to 5 ("I never wanted to stop"; best moment the radio that could not be corrected):
+  - [x] Ruta introduced herself on day 4 to somebody who had written with her for a day. She has a fourth mail now, online.
+  - [ ] Day 3: two labels that aren't plain weren't corrected, later ones were. The rule looks random (p25 has two right lines).
+  - [ ] Gordon's answer on day 3 speaks of the cardigan and the waving woman before the pictures are open.
+  - [ ] Bett says "I put four" about the doors, and there is no such line.
+  - [ ] Starting a new game makes the browser forget the old employee.
+  - Dull: pictures 5 to 9 of day 1, Lost property. Couldn't write to whoever signs nothing in the remarks, and wanted to.
 
 - A warning before MARLOW wins (`known`, `nearlyKnown`): does a player understand it?
 - The assistant: creepy or only annoying? Does anybody take it for a bug?

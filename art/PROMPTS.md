@@ -275,3 +275,8 @@ The people in t4 have to be six different ones, in pairs. That is the expensive 
 
 **f26** (p50, edit, `elevator-clean`)
 > Edit this photograph. Remove the crumpled piece of paper from the elevator floor. The floor is clean and empty. Everything else stays exactly the same: the same framing, light, colors and film grain. Photorealistic, the same photograph.
+
+**f27** (n07, two edits of `onechair-0`, `kitchen-soup` and `kitchen-soup2`)
+> Edit this photograph. The mug, the yellow note and the tin with the buttons are gone from the table. In their place there is a bowl of soup with a spoon in it. On the wall next to the window there is an old beige wall telephone, and its receiver hangs down on the cord. Nobody is in the picture. Everything else stays exactly the same: the same kitchen, the one chair, the same framing, light, colors and film grain. Photorealistic, the same photograph.
+
+> Edit this photograph. The wall telephone has two receivers by mistake. Remove the receiver that sits on the telephone, so that its cradle is empty and only the keypad and the empty hook are left on the wall. The other receiver still hangs down on its curly cord. Everything else stays exactly the same: the same kitchen, chair, table, bowl of soup, lamp, framing, light, colors and film grain. Photorealistic, the same photograph.

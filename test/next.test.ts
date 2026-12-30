@@ -736,7 +736,7 @@ test('a label that Wendy puts right gives the points back, and what was said to 
 })
 
 test('Bett comes back on the evening of day 6 if her name was said three times, and not with two', () => {
-  const inHer: Record<string, string> = { p21: 'b', p24: 'c', n06: 'd' }
+  const inHer: Record<string, string> = { p21: 'b', p24: 'c', n07: 'd', n06: 'd' }
   const play = (named: string[]) => {
     const images = Object.values(next.sets).flatMap((s) => s.type === 'image' ? s.tasks : []), e = createEngine(next, () => 0, () => 0, HOLD), p = e.start(), right = Object.values(next.sets).flatMap((s) => s.type === 'picture' ? s.tasks : [])
     const engine = { ...e, act: ((q, a) => e.act(q, a.type === 'pick' ? { ...a, description: named.includes(a.picture) ? inHer[a.picture] : right.find((t) => t.picture === a.picture)!.right[0] } : a.type === 'choose' && a.pair.startsWith('v') ? { ...a, option: a.pair === 'v04' && named.includes('v04') ? 'a' : images.find((t) => t.id === a.pair)!.right[0] } : a)) as typeof e.act }
@@ -749,7 +749,8 @@ test('Bett comes back on the evening of day 6 if her name was said three times, 
       engine.act(p, { type: 'clockIn' })
     }
   }
-  for (const named of [['p21', 'p24', 'v04'], ['p24', 'v04', 'n06'], ['p21', 'p24', 'v04', 'n06']]) {
+  // The first: whoever learns the rule from Ruta, on the evening of day 4.
+  for (const named of [['n07', 'v04', 'n06'], ['p21', 'p24', 'v04'], ['p24', 'v04', 'n06'], ['p21', 'p24', 'v04', 'n06']]) {
     const { e, p } = play(named), mail = e.view('1', p).mail
     assert.equal(p.run.taken?.bett, undefined, named.join())
     assert.equal(p.run.ending, null); assert.equal(p.run.notices, 0, `${named.join()}: ${p.run.quality}`)

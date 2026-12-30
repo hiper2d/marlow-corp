@@ -36,17 +36,18 @@
     },
     {
       "picture": "n07",
-      "photo": "f14",
+      "photo": "f27",
       "descriptions": {
         "a": "A kitchen. Nobody lives here anymore.",
         "b": "A kitchen. The soup is still warm.",
         "c": "A kitchen. There used to be two chairs.",
-        "d": "A kitchen. She only went to get the telephone."
+        "d": "A kitchen. Bett only went to get the telephone."
       },
       "right": [
         "a"
       ],
-      "note": "Bett's kitchen, since day 4. No consequence. The rule of the day: the quiet one.",
+      "names": { "d": "bett" },
+      "note": "Bett's kitchen, since day 4. Ruta says the rule on the evening of day 4, and with this one there are still three chances. The rule of the day: the quiet one.",
       "lie": "b"
     },
     {
