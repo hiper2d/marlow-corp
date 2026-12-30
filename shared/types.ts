@@ -61,6 +61,7 @@ export type CallTask = { type: 'speaking'; id: string; intro: string; title: str
 /** Something was found. The book is the same for the whole set. */
 export type LostTask = { type: 'lost'; id: string; intro: string; item: string; book: string[]; boxes: { id: string; text: string }[] }
 /** Two tracks, and what is on them. `lamps`: how many spare ones are left. */
+export type ImageTask = { type: 'image'; id: string; intro: string; line: string; images: { id: string; photo: string; alt: string }[] }
 export type TrainTask = { type: 'train'; id: string; intro: string; tracks: { id: string; text: string; /** What the picture shows there: a thing, or the id of somebody the player knows. */ on?: string }[]; lamps: number }
 export type Opened = { id: string; start: string; ending: string; guess: string; same: boolean; said: string }
 
@@ -73,7 +74,7 @@ export type Work = {
   total: number
   /** Nothing is left to do here, the survey included. */
   finished: boolean
-  task: PictureTask | LightsTask | SentenceTask | PersonTask | CallTask | LostTask | TrainTask | null
+  task: PictureTask | LightsTask | SentenceTask | PersonTask | CallTask | LostTask | TrainTask | ImageTask | null
   /** Asked once, when everything is labeled. */
   survey: Question[] | null
   /** Shown after the survey. */
@@ -90,6 +91,8 @@ export type Work = {
   report: string | null
   /** Why the last found thing should have gone somewhere else. */
   why: string | null
+  /** The photo that the last wrong choice was changed to. */
+  changed: { line: string; photo: string; alt: string } | null
   /** The last floor the player finished. */
   lastFloor: Floor | null
   /** The last sentence the player finished, with the guess. */

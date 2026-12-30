@@ -1,0 +1,53 @@
+{
+  "id": "image01",
+  "type": "image",
+  "level": 2,
+  "intro": "This time you get the line. Choose the image that goes with it.",
+  "tasks": [
+    {
+      "id": "v01",
+      "line": "An empty desk.",
+      "images": {
+        "a": { "photo": "f09", "alt": "A desk with a beige computer. A yellow cardigan hangs over the chair." },
+        "b": { "photo": "f14", "alt": "A small kitchen with a plate of food on the table." },
+        "c": { "photo": "f15", "alt": "A narrow hallway with one coat on the rack." },
+        "d": { "photo": "f01", "alt": "Five people at a dinner table. The chair in front is empty." }
+      },
+      "right": ["a"]
+    },
+    {
+      "id": "v02",
+      "line": "Somebody has just stood up.",
+      "images": {
+        "a": { "photo": "f15", "alt": "A narrow hallway with one coat on the rack." },
+        "b": { "photo": "f14", "alt": "A small kitchen with a plate of food on the table. The chair is pulled out." },
+        "c": { "photo": "f16", "alt": "An office at night with rows of desks and nobody there." },
+        "d": { "photo": "f03", "alt": "Five people at a dinner table stare at the camera." }
+      },
+      "right": ["b"]
+    },
+    {
+      "id": "v03",
+      "line": "Everybody is here.",
+      "images": {
+        "a": { "photo": "f01", "alt": "Five people at a dinner table. The chair in front is empty." },
+        "b": { "photo": "f17", "alt": "An office at night with dark computers and nobody there." },
+        "c": { "photo": "f15", "alt": "A narrow hallway with one coat on the rack." },
+        "d": { "photo": "f04", "alt": "Six people at a dinner table. The one in front wears a yellow cardigan and looks frightened." }
+      },
+      "right": ["d"]
+    },
+    {
+      "id": "v04",
+      "line": "Nobody is in this office.",
+      "images": {
+        "a": { "photo": "f16", "alt": "An office at night with rows of desks and nobody there." },
+        "b": { "photo": "f17", "alt": "An office at night with dark computers and nobody there." },
+        "c": { "photo": "f18", "alt": "An office at night with a closed door and nobody there." },
+        "d": { "photo": "f10", "alt": "An office at night. Behind the glass in the back wall a woman in a yellow cardigan has her hands flat against it." }
+      },
+      "right": ["d"],
+      "names": { "a": "bett", "b": "bett", "c": "bett" }
+    }
+  ]
+}

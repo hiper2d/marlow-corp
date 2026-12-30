@@ -86,6 +86,14 @@ This is what the game really uses. Files `f..` are in `client/public/p/`, badges
 **f13** (edit)
 > Edit this photograph. The wooden chair on the right front side and the small radio on it are gone, there is only dark floor and the edge of the tablecloth. The older woman in the yellow cardigan stays on her chair with the same calm smile. Exactly six people at the table, nobody else, no empty chair. Keep the same room, the same framing, candlelight, clothes, food and table, and the same five other people in the same places. Photorealistic, the same photograph.
 
+**f14** (midjourney, the first of four)
+> a small empty kitchen, a round table with one full plate of food and a glass, one chair pulled out as if somebody had just stood up, amateur 35mm film snapshot from the early 1990s, direct on-camera flash, slightly faded color, film grain, ordinary suburban home, no people --ar 4:3 --v 8.2 --raw
+
+**f15** (midjourney, the fourth)
+> a narrow hallway with a wooden coat rack on the wall, exactly one coat hanging on it and one pair of shoes below it, front door closed, amateur 35mm film snapshot from the early 1990s, direct on-camera flash, slightly faded color, film grain, ordinary suburban home, no people --ar 4:3 --v 8.2 --raw
+
+**f16, f17, f18:** the first, third and fourth office from the prompt that f10 was made from.
+
 **k09** (edit)
 > Edit this staff ID portrait photograph. The same woman, the same dark hair, the same grey turtleneck, the same framing and grey backdrop. She is scared now: very tired, with red rimmed eyes and messy hair, one hand held to her ear as if she listened for something, and she looks sideways, away from the camera. Photorealistic, the same photograph.
 

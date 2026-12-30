@@ -35,21 +35,19 @@
       "lie": "a"
     },
     {
-      "picture": "n05",
-      "photo": "f10",
+      "picture": "n07",
+      "photo": "f14",
       "descriptions": {
-        "a": "Nobody is in this office.",
-        "b": "An office. Somebody forgot the lights.",
-        "c": "Bett is behind the glass.",
-        "d": "An office. The glass needs cleaning."
+        "a": "A kitchen. Nobody lives here anymore.",
+        "b": "A kitchen. The soup is still warm.",
+        "c": "A kitchen. There used to be two chairs.",
+        "d": "A kitchen. She only went to get the telephone."
       },
       "right": [
         "a"
       ],
-      "names": {
-        "c": "bett"
-      },
-      "lie": "d"
+      "note": "Bett's kitchen, since day 4. No consequence. The rule of the day: the quiet one.",
+      "lie": "b"
     },
     {
       "picture": "p42",

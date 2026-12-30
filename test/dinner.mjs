@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { open } from '../browser.mjs'
 import { next } from '../server/next.ts'
+const IMAGES = next.sets.image01.tasks
 const tasks = Object.values(next.sets).flatMap((s) => s.type === 'picture' ? s.tasks : []), taskOf = (id) => tasks.find((t) => t.picture === id)
 const D = new URL('../shots/', import.meta.url).pathname, PORT = 5397, API = 8997, dir = mkdtempSync(join(tmpdir(), 'marlow-dinner-'))
 mkdirSync(D, { recursive: true })
@@ -13,7 +14,7 @@ const servers = [['test/ai-server.ts'], ['node_modules/vite/bin/vite.js', 'clien
 process.on('exit', () => { servers.forEach((s) => s.kill()); rmSync(dir, { recursive: true, force: true }) })
 for (let i = 0; !await fetch(`http://127.0.0.1:${PORT}/api/health`).then((r) => r.ok, () => false); i++) { if (i > 100) throw new Error('the servers did not start'); await new Promise((r) => setTimeout(r, 100)) }
 
-await Promise.all([['desk', 1280, 900, 'localhost', ['p21', 'p24', 'n05', 'n06'], 'who had my CUP'], ['phone', 390, 844, '127.0.0.1', ['p24', 'n05'], 'Dinner']].map(async ([size, w, h, host, named, last]) => {
+await Promise.all([['desk', 1280, 900, 'localhost', ['p21', 'p24', 'v04', 'n06'], 'who had my CUP'], ['phone', 390, 844, '127.0.0.1', ['p24', 'v04'], 'Dinner']].map(async ([size, w, h, host, named, last]) => {
   const url = `http://${host}:${PORT}/?next`, p = await open(url, w, h), seen = []
   const until = async (js) => { for (let i = 0; i < 300; i++) { if (await p.eval(`!!(${js})`).catch(() => false)) return; await p.wait(50) } await p.shot(`${D}dinner-fail-${size}.png`); throw new Error(`${size}, never: ${js}`) }
   const has = (t) => until(`document.body.innerText.includes(${JSON.stringify(t)})`)
@@ -41,6 +42,11 @@ await Promise.all([['desk', 1280, 900, 'localhost', ['p21', 'p24', 'n05', 'n06']
         if (seen.length === 1) { await reload(); await to('clock-out'); await until('document.querySelector(".left a")'); await p.shot(`${D}dinner-left-${size}.png`) }
       }
       else if (t?.type === 'picture') view = await act({ type: 'pick', picture: t.picture, description: taskOf(t.picture).right[0] })
+      else if (t?.type === 'image') {
+        const her = t.id === 'v04' && named.includes('v04')
+        if (t.id === 'v04' || t.id === 'v02') { await reload(); await to(`labeling/${open.number}`); await has(t.line); await until('[...document.querySelectorAll(".images img")].every((i) => i.naturalWidth>0)'); await p.shot(`${D}dinner-${t.id}-${size}.png`) }
+        view = await act({ type: 'choose', pair: t.id, option: her ? 'a' : IMAGES.find((x) => x.id === t.id).right[0] }); if (her) { seen.push('v04'); await reload(); await until('document.querySelector(".changed img")?.naturalWidth>0'); await p.shot(`${D}dinner-changed-${size}.png`) }
+      }
       else if (t?.type === 'person') view = await act({ type: 'choose', pair: t.id, option: 'a' })
       else if (t?.type === 'lost') view = await act({ type: 'sort', item: t.id, box: t.boxes[i % t.boxes.length].id })
       else if (t?.type === 'train') view = await act({ type: 'route', train: t.id, track: 'a' })

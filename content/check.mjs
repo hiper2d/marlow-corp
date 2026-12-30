@@ -60,6 +60,14 @@ for (const [f, path] of all) {
     for (const t of [...set.tasks, ...set.more ?? []]) if (!t.item || !t.why || /[^\x20-\x7e]/.test(t.item + t.why) || !t.right?.length || t.right.some((b) => !set.boxes[b])) bad(`${f} ${t.id}`, 'needs an item, why, and right boxes that exist')
     continue
   }
+  if (set.type === 'image') {
+    for (const t of set.tasks) {
+      if (Object.keys(t.images).join('') !== 'abcd' || t.right.some((x) => !t.images[x]) || /[^\x20-\x7e]/.test(set.intro + t.line)) bad(`${f} ${t.id}`, 'needs images a, b, c, d, which one is right, and plain ASCII')
+      for (const x of Object.values(t.images)) { try { readFileSync(new URL(`../client/public/p/${x.photo}.jpg`, import.meta.url)) } catch { bad(`${f} ${t.id}`, `photo ${x.photo} is missing`) } }
+      for (const [k, who] of Object.entries(t.names ?? {})) if (t.right.includes(k) || !people[who]) bad(`${f} ${t.id}`, '`names` needs a wrong image and somebody in people.json')
+    }
+    continue
+  }
   if (set.type === 'person') {
     if (!set.outro || /[^\x20-\x7e]/.test(set.outro)) bad(f, 'needs an outro')
     for (const t of [...set.tasks, ...set.more ?? []]) if (Object.keys(t.options).join('') !== 'ab' || !t.options[t.right] || /[^\x20-\x7e]/.test(t.options.a + t.options.b)) bad(`${f} ${t.id}`, 'needs a and b in plain ASCII, and which one is right')

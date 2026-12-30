@@ -11,6 +11,7 @@ type SetTask = TaskOf<'picture'>
 
 export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLike }: ReturnType<typeof createMoods>) {
   const pictureSets = Object.values(story.sets).filter((s) => s.type === 'picture')
+  const imageTasks = Object.values(story.sets).flatMap((s) => s.type === 'image' ? s.tasks : [])
   const picksIn = (run: Run, set: PictureSet) => run.picks.filter((p) => p.set === set.id)
   const taskOf = (set: PictureSet, picture: string | undefined) => set.tasks.find((t) => t.picture === picture)
 
@@ -23,6 +24,7 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
   }
   /** How many times the player has said somebody's name where it counts. */
   const named = (run: Run, person: string) => run.picks.filter((p) => { const set = story.sets[p.set]; return set?.type === 'picture' && taskOf(set, p.picture)?.names?.[p.description] === person }).length
+    + imageTasks.filter((t) => t.names?.[run.choices[t.id]] === person).length
   /** It goes by what was done before the picture, so it doesn't change under the player's own label. */
   function lookOf(run: Run, t: SetTask) {
     if (!t.looks) return undefined

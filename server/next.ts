@@ -76,7 +76,7 @@ export const next: Story = {
       enter: [
         { mail: 'day5' }, nowElse('ruta', 'rutarested'), nowElse('colm', 'colmrested'), { mail: 'radio', when: no({ taken: 'ruta' }) },
         { mail: 'colmtip', when: { all: [no({ taken: 'colm' }), { mood: 'colm', from: 'good' }] } },
-        { assign: 'set05' }, { draw: 'A', level: 2 },
+        { assign: 'set05' }, { assign: 'image01' },
       ],
       next: [{ when: { setDone: 'set05' }, to: 'day5evening' }],
       clockOut: [],

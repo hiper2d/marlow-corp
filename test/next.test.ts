@@ -661,10 +661,10 @@ test('saying the name of somebody gets them out: it is counted, and the picture 
 })
 
 test('Bett comes back on the evening of day 6 if her name was said three times, and not with two', () => {
-  const inHer: Record<string, string> = { p21: 'b', p24: 'c', n05: 'c', n06: 'd' }
+  const inHer: Record<string, string> = { p21: 'b', p24: 'c', n06: 'd' }
   const play = (named: string[]) => {
-    const e = createEngine(next, () => 0, () => 0, HOLD), p = e.start(), right = Object.values(next.sets).flatMap((s) => s.type === 'picture' ? s.tasks : [])
-    const engine = { ...e, act: ((q, a) => e.act(q, a.type === 'pick' ? { ...a, description: named.includes(a.picture) ? inHer[a.picture] : right.find((t) => t.picture === a.picture)!.right[0] } : a)) as typeof e.act }
+    const images = Object.values(next.sets).flatMap((s) => s.type === 'image' ? s.tasks : []), e = createEngine(next, () => 0, () => 0, HOLD), p = e.start(), right = Object.values(next.sets).flatMap((s) => s.type === 'picture' ? s.tasks : [])
+    const engine = { ...e, act: ((q, a) => e.act(q, a.type === 'pick' ? { ...a, description: named.includes(a.picture) ? inHer[a.picture] : right.find((t) => t.picture === a.picture)!.right[0] } : a.type === 'choose' && a.pair.startsWith('v') ? { ...a, option: a.pair === 'v04' && named.includes('v04') ? 'a' : images.find((t) => t.id === a.pair)!.right[0] } : a)) as typeof e.act }
     for (;;) {
       if (p.run.day === 6 && !p.run.taken?.bett) throw new Error('she should be gone by now')
       const over = !workDay(engine, p, () => 'a'), done = p.run.day === 6
@@ -674,7 +674,7 @@ test('Bett comes back on the evening of day 6 if her name was said three times, 
       engine.act(p, { type: 'clockIn' })
     }
   }
-  for (const named of [['p21', 'p24', 'n05'], ['p24', 'n05', 'n06'], ['p21', 'p24', 'n05', 'n06']]) {
+  for (const named of [['p21', 'p24', 'v04'], ['p24', 'v04', 'n06'], ['p21', 'p24', 'v04', 'n06']]) {
     const { e, p } = play(named), mail = e.view('1', p).mail
     assert.equal(p.run.taken?.bett, undefined, named.join())
     assert.equal(p.run.ending, null); assert.equal(p.run.notices, 0, `${named.join()}: ${p.run.quality}`)
@@ -727,7 +727,8 @@ test('the last evening shows who sits at the table', () => {
   const table = (named: number, seven: boolean, taken = false) => {
     const { e, p } = fresh()
     Object.assign(p.run, { day: 6, state: 'day6evening', clockedOut: true, taken: taken ? { ruta: 5 } : {} })
-    p.run.picks = [['set03', 'p21', 'b'], ['set04', 'p24', 'c'], ['set05', 'n05', 'c']].slice(0, named).map(([set, picture, description]) => ({ day: 3, set, picture, description }))
+    p.run.picks = [['set03', 'p21', 'b'], ['set04', 'p24', 'c']].slice(0, named).map(([set, picture, description]) => ({ day: 3, set, picture, description }))
+    if (named > 2) p.run.choices.v04 = 'b'
     p.run.picks.push({ day: 6, set: 'set06', picture: 'n06', description: seven ? 'a' : 'b' })
     return e.view('1', p).closing?.photo
   }
@@ -739,4 +740,17 @@ test('the last evening shows who sits at the table', () => {
 
 test('whoever is only quiet disappoints Wendy, but is not hated', () => {
   const g = fresh(); toDay(g, 4); assert.equal(feels(g, 'wendy'), 'bad')
+})
+
+test('choose the image: the right one calls her nobody, and any empty office helps her', () => {
+  const g = fresh(); toDay(g, 5)
+  const open = () => g.e.view('1', g.p).work[1], take = (option: string) => { const t = open().task; assert.ok(t?.type === 'image'); g.e.act(g.p, { type: 'choose', pair: t.id, option }) }
+  assert.equal(open().title, 'Choose the image')
+  take('a'); assert.equal(open().changed, null)
+  take('a'); assert.deepEqual([open().changed?.photo, open().done], ['f14', 2], 'shows what it was changed to')
+  take('d'); const before = g.p.run.quality
+  g.e.act(g.p, { type: 'choose', pair: 'v01', option: 'b' }); assert.equal(g.p.run.choices.v01, 'a', 'only the open one')
+  take('c'); assert.ok(g.p.run.quality < before); assert.equal(open().finished, true); assert.equal(open().changed?.photo, 'f10')
+  // The page says what is on a photo, and nothing about what is wanted.
+  assert.deepEqual(Object.keys(createEngine(next).view('1', (() => { const f = fresh(); toDay(f, 5); return f.p })()).work[1].task!).sort(), ['id', 'images', 'intro', 'line', 'type'])
 })

@@ -295,3 +295,13 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .closing figcaption { margin-top: 8px; font-weight: bold; }
 .left { margin: 0 0 16px; padding-left: 20px; }
 .left a { display: inline-block; padding: 6px 0; }
+.choose { max-width: 820px; }
+.choose .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.choose .head h2 { margin: 0; }
+.images { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.images button { padding: 5px; }
+.images img { display: block; width: 100%; height: auto; }
+.images .picked { box-shadow: var(--in); }
+.changed { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.changed img { width: 160px; height: 120px; flex: none; }
+@media (max-width: 700px) { .images { gap: 6px; } .images button { padding: 3px; } .changed img { width: 96px; height: 72px; } }
