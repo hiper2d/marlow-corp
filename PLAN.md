@@ -62,6 +62,15 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 - [ ] The fear isn't on the page. Offered to Alex.
 - [x] Alex restarted and saw nothing new (19:22 UTC): his saved game was one of the first version. With `dev:next` every new game is now the second version, the login window says so, and the taskbar shows the version.
 
+**Four wishes (Alex, 2026-12-30, 05:29 UTC, high (Alex)): built the same night,** not yet read with real models. He likes the menu, the photos and the attitudes.
+
+- [x] One of four photos per game for Wendy, Nev, Gordon and Colm (`badges.json` takes a list). Bett and Ruta keep one face, it is in the story photos. **Colm in a picture (the building, the rails) needs four versions of it, or he gets one face again.** Decide when that picture is made.
+- [x] Colm tries harder for names on day 2, and lets go after the third no. Afterwards he only mentions the gap in the list.
+- [x] A real name: Wendy's notice and the training "Talking about colleagues" (`content/next/trainings/names.json`).
+- [x] Nev minds every question about requests, on all days (`request` in his `talk`, one step down).
+- [ ] Read real mails of both: `npm run test:live:next` has one new line for each.
+- [ ] Nobody has played the training or the stubborn Colm yet: round 3 of strangers, one of them refuses and one tells.
+
 ### Remarks from strangers
 
 **The menu, three strangers.** Fixed: Log in was clickable while empty, no New game in the Start menu, no login after turning on, "Tap to skip" on phones, the taskbar covered the focus, Escape, and a starting slip that was lost with the tab. Declined: the Policies are long (that is the joke). Later: arrow keys in the Start menu, no message after a wrong label on day 1, "Music 6" says nothing, the assistant's empty shape looks like a missing picture, Continue opens the inbox and not the picture.

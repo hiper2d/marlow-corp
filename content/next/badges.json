@@ -2,11 +2,31 @@
   "bett": "k01",
   "bett-scared": "k04",
   "bett-new": "k03",
-  "colm": "k02",
-  "gordon": "k05",
+  "colm": [
+    "k02",
+    "k11",
+    "k12",
+    "k13"
+  ],
+  "gordon": [
+    "k05",
+    "k17",
+    "k18",
+    "k19"
+  ],
   "ruta": "k06",
   "ruta-scared": "k09",
   "ruta-new": "k10",
-  "wendy": "k07",
-  "helpdesk": "k08"
+  "wendy": [
+    "k07",
+    "k14",
+    "k15",
+    "k16"
+  ],
+  "helpdesk": [
+    "k08",
+    "k20",
+    "k21",
+    "k22"
+  ]
 }

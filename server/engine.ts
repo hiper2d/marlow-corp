@@ -92,7 +92,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   /** The photo is of whoever wrote that mail. Whoever has taken over always looks happiest, and on the day before one can see that somebody is afraid. */
   function badgeOf(run: Run, person: string, id: string, day = run.day): Mail['badge'] {
     const back = run.back?.[person], since = back?.since ?? replacedOn(run, person), other = since !== undefined && day >= since && !(back && Number(id.slice(1)) > back.mails), afraid = since === undefined ? day === run.day && slipping(run, person) : day === since - 1
-    const photo = story.badges?.[other ? `${person}-new` : afraid && story.badges[`${person}-scared`] ? `${person}-scared` : person]
+    const found = story.badges?.[other ? `${person}-new` : afraid && story.badges[`${person}-scared`] ? `${person}-scared` : person]
+    const photo = Array.isArray(found) ? shuffled(`${run.seed}${person}`, found.map((x): [string, string] => [x, x]))[0][1] : found
     if (!photo) return undefined
     return { photo, ...(other ? { mood: 4 } : (since === undefined || back) && story.moods?.[person] && { mood: moodAt(run, person) }) }
   }
@@ -206,7 +207,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       } else if ('drawn' in e) deliver(run, { text: shuffled(String(run.seed), e.drawn.map((m): [string, string] => [m, m]))[0][1] })
       else if ('assign' in e) run.sets.push(e.assign)
       else if ('draw' in e) run.sets.push(drawn(p, e.draw, e.level))
-      else if ('train' in e) run.training = { id: e.train, right: 0, missed: false }
+      else if ('train' in e) { if (!e.when || holds(run, e.when)) run.training = { id: e.train, right: 0, missed: false } }
       else if ('report' in e) run.reported = true
       else if ('free' in e) {
         const since = run.taken?.[e.free]
@@ -230,7 +231,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if (!run.ending) throw new Error(`going in circles at ${run.state}`)
   }
 
-  const canClockOut = (run: Run) => stateOf(run).clockOut.some((c) => holds(run, c))
+  /** A training that only this player got has to be done, too. */
+  const canClockOut = (run: Run) => (!run.training || given(run).includes(run.training.id)) && stateOf(run).clockOut.some((c) => holds(run, c))
 
   /** A label that can't be corrected is never made good again: each one takes its price off the best score there is. */
   function best(run: Run) { return 100 + story.rules.wrong * run.picks.filter((p) => isHeld(run, p.picture)).length }
@@ -358,7 +360,11 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       const right = a.option === q.right
       if (right) run.training.right++
       run.training.missed = !right
-      if (run.training.right === questions.length) run.training = null
+      if (run.training.right === questions.length) {
+        const { id } = run.training
+        if (!given(run).includes(id)) run.trained = [...run.trained ?? [], id]
+        run.training = null
+      }
     } else if (a.type === 'survey') {
       const id = run.sets[a.work - 1], survey = id && labeled(run, id) ? story.surveys[id] : undefined
       if (!survey || run.surveys[id] || a.answers.length !== survey.questions.length) return
@@ -399,10 +405,10 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     }
   }
 
-  /** Trainings are given in the morning, so every one up to today that isn't open is finished. */
+  /** What everybody gets is given in the morning, so every one up to today that isn't open is finished. */
+  const given = (run: Run) => Object.keys(story.days).map(Number).filter((d) => d <= run.day).flatMap((d) => (story.states[story.days[d]].enter ?? []).flatMap((e) => 'train' in e && !e.when ? [e.train] : 'course' in e ? [e.course] : []))
   function courses(run: Run): View['courses'] {
-    const given = Object.keys(story.days).map(Number).filter((d) => d <= run.day).flatMap((d) => (story.states[story.days[d]].enter ?? []).flatMap((e) => 'train' in e ? [e.train] : 'course' in e ? [e.course] : []))
-    return given.filter((id) => id !== run.training?.id).map((id) => ({ title: story.trainings[id].title, slides: story.trainings[id].slides }))
+    return [...given(run), ...run.trained ?? []].filter((id) => id !== run.training?.id).map((id) => ({ title: story.trainings[id].title, slides: story.trainings[id].slides }))
   }
 
   function work(run: Run, employee: string): Work[] {

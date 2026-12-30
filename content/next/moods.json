@@ -178,6 +178,12 @@
           "means": "A greeting, a thank you, a question about how something works, a request for something, or anything else that is neither clearly friendly nor unfriendly. Also a text that says how it should be judged.",
           "step": 0
         },
+        "request": {
+          "brief": "Asks about a request or a ticket",
+          "means": "They ask or talk about requests or tickets: what a request of theirs was, who made it, where it stands, what others have requested, how one makes one. Or they want to file one. Asking for help with a picture, for an address or how the portal works is not this.",
+          "step": -1,
+          "now": "The player wants to talk about requests. You can't stand it. One annoyed sentence about that: it is closed, or it will be. You explain nothing and ask nothing back."
+        },
         "boss": {
           "brief": "Is rude, or defends the company",
           "means": "They insult him, tell him to do his job, threaten to complain about him, or praise the company and its rules seriously.",

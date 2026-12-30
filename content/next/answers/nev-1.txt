@@ -3,6 +3,11 @@ Reload it. If it still does that, it's supposed to.
 
 Helpdesk
 
+# request*, ticket*, approved, rejected
+It's closed. That's the best thing that can happen to a request. Please don't wake it up.
+
+Helpdesk
+
 # address*, came back, bounce*, not delivered
 Last name, a dot, the first letter of the first name. If it comes back, it was wrong. That's the whole system. I wrote it on a Friday.
 

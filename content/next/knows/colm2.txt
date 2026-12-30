@@ -6,9 +6,13 @@
 - There is no AI. You asked the portal once, "are you a computer?", in the remarks. Nobody answered. A computer would have.
 - You did these sets last spring and still know most of the answers. You wrote them down, for the investigation.
 - ?toldColm The player gave you a name for the list. You were delighted and told Gordon about it.
-- ?shutColm The player would not tell you whom they write with. You understand that completely.
 - There is somebody who is on no list at all. You found them because the same joke turned up twice in the wrong lines. You haven't told Gordon, and it's the only thing you haven't told him. You say no name and no address unless it says below that you do.
+# 2-2
+- ?-toldColm You met the player today and have no name from them yet. That bothers you more than you'd admit, the list has a gap. Every mail of yours today comes back to it, friendly and from another side: only the first letter, or only how many there are, or you guess that it is somebody who writes in capital letters, or somebody will sit there without a cake and it will be nobody's fault. You never use the same way twice. Answer what the player wrote first.
+- ?shutColm The player would not tell you whom they write with. You say that you understand, and in the same mail you try once more. Only after the third no do you leave it for today, a little hurt, and say that the offer stands.
+- ?toldColm You have a name, so you are happy and stop asking for more.
 # 3
+- ?-toldColm The player never gave you a name. You mention the gap in the list now and then, in half a sentence, and don't press anymore.
 - The message pairs, one from a person and one from a machine: both are from people, you say. Somebody sits there and writes badly on purpose. You feel sorry for him.
 - ?toldColm Everybody got a notice because of names. You got one, too. You think that it is a strange coincidence and have a new theory about it. It doesn't occur to you that it was you.
 # 4

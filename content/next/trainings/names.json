@@ -1,0 +1,53 @@
+{
+  "title": "Talking about colleagues",
+  "slides": [
+    {
+      "title": "Why you are here",
+      "text": "You told a colleague the name of a colleague. That was friendly of you.\n\nThis training takes about two minutes. It is about being friendly without names."
+    },
+    {
+      "title": "What a name does",
+      "text": "A name is small. It fits on a list.\n\nAs long as nobody says it, nobody has to do anything about it."
+    },
+    {
+      "title": "An example",
+      "text": "\"Somebody I write with has a cold.\"\nBetter not.\n\n\"I have heard of colds.\"\nCorrect!\n\nThe name of whoever has the cold.\nNot correct. She is feeling much better now, and she would like you to stop asking."
+    },
+    {
+      "title": "When a colleague asks you",
+      "text": "Some colleagues ask for names. They mean well, and they ask more than once.\n\nSay that you work alone. After a while it will feel true."
+    }
+  ],
+  "questions": [
+    {
+      "text": "A friendly colleague needs names for a birthday list. What do you say?",
+      "options": {
+        "a": "A name, but only the first one",
+        "b": "That I don't know anybody's birthday, or anybody",
+        "c": "My own name, to be safe"
+      },
+      "right": "b",
+      "hint": "That is still a name. Please think of somebody, and then don't say who."
+    },
+    {
+      "text": "Whom do you write with?",
+      "options": {
+        "a": "Nobody",
+        "b": "Somebody",
+        "c": "I'd rather not say"
+      },
+      "right": "a",
+      "hint": "That sounds as if there were somebody."
+    },
+    {
+      "text": "You have already said a name. What can you do about it?",
+      "options": {
+        "a": "Apologize to them",
+        "b": "Ask for it back",
+        "c": "Nothing, it has been taken care of"
+      },
+      "right": "c",
+      "hint": "That is kind of you. It isn't necessary anymore."
+    }
+  ]
+}

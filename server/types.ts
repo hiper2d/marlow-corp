@@ -34,7 +34,7 @@ export type Effect =
   /** A set of the type drawn for this slot. The next level the player hasn't finished, but not above `level`. */
   | { draw: string; level: number }
   | { free: string; when?: Condition } // somebody who was replaced is back
-  | { train: string } // a training, by id. It has to be done before the set.
+  | { train: string; when?: Condition } // a training, by id. It has to be done before the set.
   | { course: string } // a training that is suddenly on the list of finished ones
   /** Something the company minds. Counts as a bad day in tonight's review. */
   | { report: true }
@@ -76,8 +76,8 @@ export type Story = Content & {
   favor?: { person: string; from: string; mail: string }
   /** On this day one wrong label costs nothing and isn't corrected, if this person feels like this or better. If they feel like `grudge` or worse, they say what each correction costs them. */
   mercy?: { person: string; from: string; grudge: string; day: number }
-  /** Person to the photo on their badge. `person-scared` is for the day before they are taken, `person-new` is what it shows once somebody else writes as them. */
-  badges?: Record<string, string>
+  /** Person to the photo on their badge. `person-scared` is for the day before they are taken, `person-new` is what it shows once somebody else writes as them. Of several photos every game has one. */
+  badges?: Record<string, string | string[]>
   /** People whose letters are in the machine from the beginning. */
   kept?: string[]
   /** Pictures and their only line, for whoever was promoted. */
@@ -196,6 +196,8 @@ export type Run = {
   floors: Record<string, SavedFloor>
   /** The training that is open now. `right`: questions answered so far. */
   training: { id: string; right: number; missed: boolean } | null
+  /** Finished trainings that not everybody gets. */
+  trained?: string[]
   /** The answers given, by set. */
   surveys: Record<string, string[]>
   /** By sentence: how the player ended it. */

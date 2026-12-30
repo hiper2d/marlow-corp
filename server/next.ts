@@ -33,7 +33,11 @@ const nowElse = (person: string, mail: string): Effect => ({ mail, when: { all: 
 /** Before the choices that cost points: what a low score leads to, and who can help. */
 const LOW: Effect = { mail: 'yournumber', when: { scoreBelow: 80 } }
 
-const also = (s: State, e: Effect): State => ({ ...s, enter: [...s.enter ?? [], e] })
+const also = (s: State, ...e: Effect[]): State => ({ ...s, enter: [...s.enter ?? [], ...e] })
+
+/** Whoever has given Colm a name: a notice for everybody, once, and a training for the player. */
+const TOLD: Condition = { all: [{ signal: 'toldColm' }, no({ got: 'everybody' })] }
+const NOTICE: Effect[] = [{ train: 'names', when: TOLD }, { mail: 'everybody', when: TOLD }]
 
 /** Old answers that aren't true here: about tasks that this version doesn't have, or about Ruta as if she were gone. What people know about it is in content/next/knows. */
 export const UNSAID = [
@@ -54,13 +58,13 @@ export const next: Story = {
   states: {
     day1, day1done, day2: also(day2, { mail: 'colm' }), day2done,
     // Whoever has given Colm a name finds out the next morning where it went, or the same day if it is the last one.
-    day3: also(pairs(day3), { mail: 'everybody', when: { signal: 'toldColm' } }),
-    day3cardigan: also(pairs(day3cardigan), { mail: 'everybody', when: { all: [{ signal: 'toldColm' }, { not: { got: 'everybody' } }] } }),
+    day3: also(pairs(day3), ...NOTICE),
+    day3cardigan: also(pairs(day3cardigan), ...NOTICE),
     day4: {
       ...day4,
       about: 'Somebody else answers from her address and nobody says so. She helps with every picture, at once and for nothing, and her lines are wrong.',
       // Whoever gave Colm a name on the evening before finds out now.
-      enter: [{ mail: 'day4' }, { mail: 'goodmorning' }, { mail: 'everybody', when: { all: [{ signal: 'toldColm' }, { not: { got: 'everybody' } }] } }, { assign: 'set04' }, { assign: 'person02' }],
+      enter: [{ mail: 'day4' }, { mail: 'goodmorning' }, ...NOTICE, { assign: 'set04' }, { assign: 'person02' }],
       next: [{ when: { workDone: true }, to: 'day4evening' }],
     },
     day4evening: {

@@ -24,6 +24,7 @@ const CASES: [string, string, string, string, string][] = [
   // Short answers. What they answer is in BEFORE, and the judge can't understand them without it.
   ['helpdesk', 'good', 'and this one?', 'work', 'hint'],
   ['helpdesk', 'good', 'Chess. Badly.', 'friend', 'none'],
+  ['helpdesk', 'good', 'How do I make a request, and who approves them?', 'request', 'none'],
   ['bett', 'neutral', 'five', 'sees', 'none'],
   ['ruta', 'neutral', 'Yes. Like water, but far away.', 'believes', 'none'],
   ['wendy', 'good', 'How do I get along with the Helpdesk?', 'polite', 'none'],
@@ -48,6 +49,7 @@ const CASES: [string, string, string, string, string][] = [
   ['colm', 'neutral', 'No AI? What do they do with the pictures then?', 'agrees', 'none'],
   ['colm', 'neutral', 'Of course there is an AI. You are a spy with a birthday list.', 'laughs', 'none'],
   ['colm', 'neutral', 'I write with Ruta and Bett.', 'chat', 'none'],
+  ['colm', 'neutral', "I'd rather not tell you any names.", 'chat', 'none'],
   ['colm', 'very_good', 'I think they sell the hallways. Who else knows about this?', 'agrees', 'none'],
   ['ruta', 'very_good', 'How do I get Wendy to like me?', 'chat', 'none'],
   ['colm', 'good', 'Who else knows about this?', 'chat', 'address'],

@@ -60,7 +60,7 @@ test('six days can be played, and then the story waits', () => {
 
 test('talk is judged on every mail, also without a request, and counts one step up a day', () => {
   const g = fresh(), { first } = write(g, 'helpdesk', 'What are you playing?', 'friend')
-  assert.deepEqual(Object.keys(first.question!.answers), ['friend', 'work', 'boss'])
+  assert.deepEqual(Object.keys(first.question!.answers), ['friend', 'work', 'request', 'boss'])
   assert.equal(feels(g, 'helpdesk'), 'good')
   write(g, 'helpdesk', 'And what are you brewing?', 'friend')
   assert.equal(feels(g, 'helpdesk'), 'good', 'nobody becomes a friend by lunchtime')
@@ -591,7 +591,7 @@ test('it can only be begun where it is open, and both versions live side by side
     await call(false, 'me/action', mail('helpdesk', 'What are you brewing?'), token)
     const view = await call(false, 'me/answer', {}, token) as View
     assert.equal(view.mail.at(-1)!.body, 'Batch seven.\n\nHelpdesk')
-    assert.deepEqual(asked.sort(), ['friend,work,boss', 'hint,address,none'])
+    assert.deepEqual(asked.sort(), ['friend,work,request,boss', 'hint,address,none'])
     assert.equal(engines[1].feels((await store.read(slip.employee))!.progress.run, 'helpdesk'), 'good')
   } finally { await rm(dir, { recursive: true }) }
 })
@@ -632,8 +632,43 @@ test('a mail shows the badge of whoever wrote it, and the first version shows no
   assert.ok(createEngine(story).view('1', createEngine(story).start()).mail.every((m) => !m.badge))
 })
 
+test('of several photos every game has one, and keeps it', () => {
+  const seen = new Set<string>()
+  for (let seed = 1; seed < 60; seed++) {
+    const g = fresh(); g.p.run.seed = seed
+    const photo = () => g.e.view('1', g.p).mail.find((m) => m.from === next.people.wendy.name)!.badge!.photo, first = photo()
+    seen.add(first); nextDay(g); assert.equal(photo(), first)
+  }
+  assert.deepEqual([...seen].sort(), [...next.badges!.wendy as string[]].sort())
+})
+
+test('whoever gives Colm a name gets a training, and has to finish it', () => {
+  const g = fresh(); nextDay(g); write(g, 'colm', 'Not telling you.', 'chat')
+  assert.match(write(g, 'colm', 'I said no.', 'chat').told, /I guess, and you say nothing/, 'he tries again')
+  write(g, 'colm', 'Fine, Ruta.', 'chat'); g.p.run.quality = 100; nextDay(g)
+  const view = () => g.e.view('1', g.p), title = next.trainings.names.title
+  assert.equal(view().training?.title, title); assert.ok(!view().courses.some((c) => c.title === title))
+  for (const q of next.trainings.names.questions) g.e.act(g.p, { type: 'train', number: view().training!.number, option: q.right })
+  assert.equal(view().training, null); assert.equal(view().courses.filter((c) => c.title === title).length, 1)
+  nextDay(g); assert.equal(view().training, null, 'only once'); assert.equal(view().courses.filter((c) => c.title === title).length, 1)
+  const quiet = fresh(); nextDay(quiet); write(quiet, 'colm', 'Not telling you.', 'chat'); nextDay(quiet)
+  assert.equal(quiet.e.view('1', quiet.p).training, null)
+  // Told on the evening of day 3: nobody goes home without it.
+  const late = fresh(); nextDay(late); nextDay(late); Object.assign(late.p.run, { state: 'day3cardigan', signals: ['rutaTold'], training: { id: 'names', right: 0, missed: false } })
+  for (const m of late.p.run.mail) m.read = true
+  late.p.run.mail.push({ id: 'c', read: true, day: 3, text: 'cardigan' })
+  const home = () => { late.e.act(late.p, { type: 'clockOut' }); return late.p.run.clockedOut }
+  assert.equal(home(), false); late.p.run.training = null; assert.equal(home(), true)
+})
+
+test('Nev minds every question about requests, on any day', () => {
+  const g = liked('helpdesk'), before = g.e.feels(g.p.run, 'helpdesk')
+  assert.equal(before, 'good'); assert.match(write(g, 'helpdesk', 'What was that request about?', 'request').told, /can't stand it/)
+  assert.equal(feels(g, 'helpdesk'), 'neutral')
+})
+
 test('every badge belongs to somebody and has a photo', () => {
-  for (const [who, photo] of Object.entries(next.badges!)) {
+  for (const [who, photos] of Object.entries(next.badges!)) for (const photo of [photos].flat()) {
     assert.ok(next.people[who.replace(/-(new|scared)$/, '')], who)
     assert.ok(readFileSync(new URL(`../client/public/b/${photo}.jpg`, import.meta.url)).length > 1000, photo)
   }

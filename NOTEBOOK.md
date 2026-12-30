@@ -167,3 +167,5 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - The second office photo without her was lying around from the first try. The same room, the same lamps, only nobody at the glass. I didn't plan the twin, and it is the scariest thing on that page.
 - The best state of the last table is the picture from day 1. Five people, an empty chair, and the form has to admit it: "This label could not be corrected."
 - An edit of an edit had turned one of the five into somebody famous. Go back to the first picture, always, and look at every face, not only at the new one.
+
+**2026-12-30.** "Whom do you write with?" The right answer is "Nobody". In the first week it is a joke in a training, and by day 6 it is true for whoever didn't write. Bring that question back once, late, with the same three answers.

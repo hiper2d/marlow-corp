@@ -59,6 +59,8 @@ This is what the game really uses. Files `f..` are in `client/public/p/`, badges
 **f05** (edit)
 > Edit this photograph. The older woman in the yellow cardigan stays on her chair and now smiles at the camera with exactly the same calm, content smile as the other five. On the right front side of the table, closest to the camera, there is one more wooden chair, empty, with a small old portable radio standing on its seat. Keep the same room, the same framing, candlelight, clothes, food and table, and the same five other people. Photorealistic, the same photograph.
 
+`k11` to `k13` (Colm), `k14` to `k16` (Wendy), `k17` to `k19` (Gordon) and `k20` to `k22` (Nev) are the other three pictures of the same orders as `k02`, `k07`, `k05` and `k08`.
+
 **k05** (midjourney)
 > amateur 35mm staff ID portrait photo from the early 1990s, plain grey backdrop, soft flash, head and shoulders, slightly faded color, film grain, a kind tired man of 59, thin grey hair, beige cardigan over shirt and tie, heavy eyelids, polite half smile --ar 4:5 --v 8.2 --raw
 
