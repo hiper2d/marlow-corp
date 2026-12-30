@@ -291,3 +291,7 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .screen .keys { display: flex; gap: 8px; }
 .easy { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
 .easy p { margin: 0; }
+.closing { margin: 0 0 16px; }
+.closing figcaption { margin-top: 8px; font-weight: bold; }
+.left { margin: 0 0 16px; padding-left: 20px; }
+.left a { display: inline-block; padding: 6px 0; }

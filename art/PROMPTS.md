@@ -77,6 +77,21 @@ This is what the game really uses. Files `f..` are in `client/public/p/`, badges
 **k07** (midjourney)
 > amateur 35mm staff ID portrait photo from the early 1990s, plain grey backdrop, soft flash, head and shoulders, slightly faded color, film grain, a cheerful woman of 46, permed blonde hair, peach blouse with a bow, large earrings, very wide smile, lonely eyes --ar 4:5 --v 8.2 --raw
 
+**f11** (edit)
+> Edit this photograph. On the wooden chair on the right front side, closest to the camera, where the small radio stood, now sits the pale thin woman of 34 with dark hair tied back and the grey turtleneck from the second image. She is seen from behind and turns her head over her shoulder to the camera, with exactly the same calm, content smile as the others. The radio is gone from the chair and stands on the table in front of her. The older woman in the yellow cardigan stays on her chair with the same smile. Exactly seven people at the table, nobody else, no empty chair. Keep the same room, the same framing, candlelight, clothes, food and table, and the same five other people in the same places. Photorealistic, the same photograph.
+
+**f12** (edit)
+> Edit this photograph. The older woman in the yellow cardigan is gone, and her chair in the middle front is empty. The woman in the grey turtleneck on the right front chair is frightened now, with wide eyes, and still looks over her shoulder into the camera. The other five people stay exactly as they are, with the same faces and the same calm smile. Exactly six people, one empty chair in the middle front. Keep the same room, the same framing, candlelight, clothes, food, radio and table. Photorealistic, the same photograph.
+
+**f13** (edit)
+> Edit this photograph. The wooden chair on the right front side and the small radio on it are gone, there is only dark floor and the edge of the tablecloth. The older woman in the yellow cardigan stays on her chair with the same calm smile. Exactly six people at the table, nobody else, no empty chair. Keep the same room, the same framing, candlelight, clothes, food and table, and the same five other people in the same places. Photorealistic, the same photograph.
+
+**k09** (edit)
+> Edit this staff ID portrait photograph. The same woman, the same dark hair, the same grey turtleneck, the same framing and grey backdrop. She is scared now: very tired, with red rimmed eyes and messy hair, one hand held to her ear as if she listened for something, and she looks sideways, away from the camera. Photorealistic, the same photograph.
+
+**k10** (edit)
+> Edit this staff ID portrait photograph. The same woman, the same grey turtleneck, the same framing, light and grey backdrop. Her hair is neatly combed now and she smiles very happily into the camera, a wide, perfect, slightly too long smile showing her teeth, with wide open calm eyes. Photorealistic, the same photograph.
+
 ## New
 
 | id | day | prompt |

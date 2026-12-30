@@ -21,6 +21,9 @@ const BETT_OUT: Condition = { named: 'bett', from: 3 }
 /** The right answer on day 6. It counts the chair with Ruta's radio. */
 const SEVEN: Condition = { picked: 'n06', as: ['a'] }
 
+/** She sits on the second chair: the player has counted her, or somebody else writes as her already. */
+const RUTA_IN: Condition = { any: [SEVEN, { taken: 'ruta' }] }
+
 const no = (not: Condition): Condition => ({ not })
 /** For clocking out: a mail that not everybody gets. */
 const readIfGot = (mail: string): Condition => ({ any: [no({ got: mail }), { read: mail }] })
@@ -117,6 +120,13 @@ export const next: Story = {
       blocked: 'You have unread mail.',
     },
   },
+  // The table on the last evening there is, for now: who sits there, and who got away.
+  closing: { 6: [
+    { when: { all: [BETT_OUT, RUTA_IN] }, photo: 'f12', alt: 'Five people at a dinner table smile at the camera. A thin woman in a grey sweater sits with them and looks frightened. The chair in the middle is empty.', text: 'A family of seven having dinner. One of them is late.' },
+    { when: BETT_OUT, photo: 'f01', alt: 'Five people at a dinner table. The chair in front is empty.', text: 'Five people having dinner. This label could not be corrected.' },
+    { when: RUTA_IN, photo: 'f11', alt: 'Seven people at a dinner table, all with the same smile. One wears a yellow cardigan, one a grey sweater. A small radio stands on the table.', text: 'A family of seven having dinner. Thank you for your help.' },
+    { photo: 'f13', alt: 'Six people at a dinner table, all with the same smile. One of them wears a yellow cardigan.', text: 'A family of six having dinner. Thank you for your help.' },
+  ] },
   voices: {
     // Whoever is taken over on a later day speaks like this, too.
     5: { gordon: 'gordon-5', 'bett-new': 'bett-5', ruta: 'ruta-4', 'ruta-new': 'rutanew-5', colm: 'colm-4', 'colm-new': 'colmnew-5', 'odile-new': 'odilenew-5', 'abel-new': 'abelnew-5' },

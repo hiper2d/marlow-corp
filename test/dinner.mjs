@@ -37,6 +37,8 @@ await Promise.all([['desk', 1280, 900, 'localhost', ['p21', 'p24', 'n05', 'n06']
         await p.eval(`[...document.querySelectorAll('button')].find((b) => b.innerText.includes(${words})).click(), 1`)
         for (let j = 0; ; j++) { view = await act({ type: 'look' }); if (view.work.find((x) => x.number === open.number).task?.picture !== t.picture) break; if (j > 100) throw new Error(`${size}: the click on ${t.picture} did nothing`); await p.wait(50) }
         seen.push(t.picture)
+        // What is still to do is on the page for clocking out.
+        if (seen.length === 1) { await reload(); await to('clock-out'); await until('document.querySelector(".left a")'); await p.shot(`${D}dinner-left-${size}.png`) }
       }
       else if (t?.type === 'picture') view = await act({ type: 'pick', picture: t.picture, description: taskOf(t.picture).right[0] })
       else if (t?.type === 'person') view = await act({ type: 'choose', pair: t.id, option: 'a' })
@@ -54,6 +56,9 @@ await Promise.all([['desk', 1280, 900, 'localhost', ['p21', 'p24', 'n05', 'n06']
   const m = view.mail.find((x) => x.subject === last && x.day !== 1); if (!m) throw new Error(`${size}: no mail "${last}" in ${view.mail.map((x) => x.subject)}`)
   await reload(); await to(`inbox/${m.id}`)
   await has(m.body.split('\n')[0]); await until('document.querySelector(".badge img")?.naturalWidth>0'); await p.shot(`${D}dinner-evening-${size}.png`)
+  // The table, for the last time. Nobody has written to Ruta, so she sits there, too.
+  view = await act({ type: 'clockOut' }); if (view.closing?.photo !== (named.length > 2 ? 'f12' : 'f11')) throw new Error(`${size}: ${JSON.stringify(view.closing)}`)
+  await reload(); await until('document.querySelector(".closing img")?.naturalWidth>0'); await p.shot(`${D}dinner-table-${size}.png`)
   const errors = p.logs.filter((l) => /^ERROR|^error/.test(l)); console.log(size, 'page errors:', errors); if (errors.length) throw new Error('page errors')
   await p.close()
 }))

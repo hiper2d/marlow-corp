@@ -1,7 +1,7 @@
 // The photo next to a mail, and a small face for how this person feels about the player.
 import type { Badge } from '../../shared/types.ts'
 
-export const SAYS = ['can\'t stand you', 'doesn\'t like you', 'doesn\'t know you well', 'likes you', 'likes you very much']
+export const SAYS = ['can\'t stand you', 'doesn\'t like you', 'isn\'t sure about you', 'likes you', 'likes you very much']
 /** Mouths from very bad to very good, in a face of 16 by 16 pixels. */
 const MOUTHS = ['M4 12h1v-1h1v-1h4v1h1v1h1v-1h-1v-1h-1v-1h-4v1h-1v1h-1z', 'M5 11h1v-1h4v1h1v-1h-1v-1h-4v1h-1z', 'M5 10h6v1h-6z', 'M5 10h1v1h4v-1h1v1h-1v1h-4v-1h-1z', 'M4 9h8v2h-1v1h-1v1h-4v-1h-1v-1h-1z']
 

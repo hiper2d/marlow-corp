@@ -67,6 +67,8 @@ export type Story = Content & {
   states: Record<string, State>
   /** By day: what the portal says after clocking out. */
   goodbyes: Record<number, string>
+  /** By day: a photo under it, and the line that the form has for it. The first that fits. */
+  closing?: Record<number, { when?: Condition; photo: string; alt: string; text: string }[]>
   /** Mails for the first and second notice. The third notice is being fired. */
   notices: [string, string]
   /** The first bad night is forgiven if this person feels like this or better. The mail comes in place of the notice. */

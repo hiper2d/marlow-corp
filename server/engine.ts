@@ -460,6 +460,11 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     }
   }
 
+  function closing(run: Run): View['closing'] {
+    const last = run.clockedOut && story.closing?.[run.day]?.find((x) => !x.when || holds(run, x.when))
+    return last ? { photo: last.photo, alt: last.alt, text: last.text } : null
+  }
+
   /** Built field by field: nothing reaches the client unless it is named here. */
   function view(employee: string, p: Progress): View {
     const { run } = p
@@ -468,6 +473,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       day: run.day,
       clockedOut: run.clockedOut,
       goodbye: run.clockedOut ? story.goodbyes[run.day] ?? '' : '',
+      closing: closing(run),
       nextDay: story.days[run.day + 1] !== undefined,
       ending: run.ending,
       easy: run.ending === 'promoted' ? (story.easy ?? []).map(([picture, text]) => ({ picture, alt: story.pictures[picture], text })) : [],

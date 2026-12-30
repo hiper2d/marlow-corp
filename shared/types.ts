@@ -134,6 +134,8 @@ export type View = {
   clockedOut: boolean
   /** What the portal says after clocking out. */
   goodbye: string
+  /** And what it shows. */
+  closing: { photo: string; alt: string; text: string } | null
   /** False when the story isn't written any further than today. */
   nextDay: boolean
   ending: 'fired' | 'promoted' | 'stopped' | null

@@ -47,7 +47,8 @@ export function createMoods(story: Story) {
       for (const r of mine) if (r.day === day - 1) {
         const last = standing(run, r, run.verdicts.filter((v) => v.day < day))
         if (last) move(r.motive.answers[last.answer]?.over, day, `Overnight: it stayed at "${r.motive.answers[last.answer]?.brief}"`)
-        else if (!run.sent.some((s) => s.to === address && s.day === r.day)) move(r.motive.silent, day, 'Overnight: no answer to what they had written')
+        // In the second version silence only disappoints. Hatred has to be earned.
+        else if (!run.sent.some((s) => s.to === address && s.day === r.day) && !(story.edition && at <= 1)) move(r.motive.silent, day, 'Overnight: no answer to what they had written')
       }
       if (mood.fades && day > 1) set(Math.min(top - 1, at), 0, day, 'Overnight: the strongest feelings fade')
       if (mood.cools && day > mood.cools && at > rank(person, mood.start) && !run.sent.some((s) => s.to === address && s.day < day && s.day >= day - mood.cools!)) move(-1, day, `Overnight: no mail for ${mood.cools} days`)

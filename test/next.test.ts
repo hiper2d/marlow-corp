@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs'
 // The second version of the game (server/next.ts): people one can befriend, and what they do for a friend. No real model is asked.
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -721,4 +721,22 @@ test('what Bett calls today is only said on that day', () => {
     assert.deepEqual([of(/An ordinary day/), of(/nice kettle/), of(/today's desk picture/), of(/gone for three days/)], [[1, 0, 0, 0], [0, 1, 0, 0], [0, 1, 1, 0], [], [], [0, 0, 0, 1]][day - 1], `day ${day}`)
     assert.ok(of(/five people in it/))
   }
+})
+
+test('the last evening shows who sits at the table', () => {
+  const table = (named: number, seven: boolean, taken = false) => {
+    const { e, p } = fresh()
+    Object.assign(p.run, { day: 6, state: 'day6evening', clockedOut: true, taken: taken ? { ruta: 5 } : {} })
+    p.run.picks = [['set03', 'p21', 'b'], ['set04', 'p24', 'c'], ['set05', 'n05', 'c']].slice(0, named).map(([set, picture, description]) => ({ day: 3, set, picture, description }))
+    p.run.picks.push({ day: 6, set: 'set06', picture: 'n06', description: seven ? 'a' : 'b' })
+    return e.view('1', p).closing?.photo
+  }
+  assert.deepEqual([table(3, true), table(3, false), table(0, true), table(0, false)], ['f12', 'f01', 'f11', 'f13'])
+  assert.equal(table(3, false, true), 'f12', 'whoever was taken sits there, too')
+  assert.equal(fresh().e.view('1', fresh().p).closing, null)
+  for (const x of next.closing![6]) assert.ok(readFileSync(new URL(`../client/public/p/${x.photo}.jpg`, import.meta.url)).length)
+})
+
+test('whoever is only quiet disappoints Wendy, but is not hated', () => {
+  const g = fresh(); toDay(g, 4); assert.equal(feels(g, 'wendy'), 'bad')
 })
