@@ -8,7 +8,7 @@ State (2026-12-30, 04:50): **mode active.** The first version is online, days 1 
 
 **First:** `chat/new/`. What Alex says comes before everything below.
 
-**Strangers, round 3:** two of them got the address without `?next` and played the first version. **The address for the second one is `http://localhost:5490/?next`.** What they said is in PLAN.
+**Strangers, round 3:** two of them got the address without `?next` and played the first version. **The address for the second one is `http://localhost:5490/?next`.** What they said is in PLAN. Two more played the second one (days 1 to 3, days 4 to 6). A fifth, impatient, on a phone in the first version, was still playing at the end; that report is lost, the screenshots are `shots/r3a-*`. **Do first:** Colm's second ask that never came, and the pictures on days 2 and 3 that are only guesses.
 
 **Pictures:** the order `group` (staff photo for p08/p23) had no result by the end, look for `art/work/group.json`. `telephone` failed at the provider (503), order it again under a new name if p18 needs it.
 

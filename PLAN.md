@@ -110,7 +110,7 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 - Declined: "Nev gave me a wrong line for the elevator". Two lines are right there, and it was one of them.
 - Good: naming her, the radio and the stairs were understood as saving people. Odile's bus stop, Terry and Martin stayed riddles.
 
-**The dinner, round 3 (2026-12-30).** Two strangers were to play from day 1, but **I gave them the address without `?next`, so they got the first version.** What they say about it is under "Remarks, open". Only a third one played the second version, days 4 to 6. **So days 1 to 3 of the second version, the stubborn Colm and the training about names still need a stranger.** The address has to be `http://.../?next`, and look into the save after the first minute (`edition` must be 2).
+**The dinner, round 3 (2026-12-30).** Two strangers were to play from day 1, but **I gave them the address without `?next`, so they got the first version.** What they say about it is under "Remarks, open". Only a third one played the second version, days 4 to 6. A fourth one then played days 1 to 3 of it. **Giving Colm a name is still untested by strangers.**
 
 *The suspicious one (days 4 to the middle of 6, stopped by the time) would go on "at once".* Best: "It's on", and Bett behind the glass. The sentences about somebody moving were read the way they are meant.
 - [x] Whoever learned the rule from Ruta (evening of day 4) had only two chances left, and three are needed. Bett's kitchen on day 5 has a line with her name now.
@@ -122,6 +122,16 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 - [ ] Wanted to write to the anonymous one who liked "He ran after it". Good sign. Could be a way into the next days.
 - [x] Maybe Colm's note arrived twice. It doesn't: a test goes through four different games and no mail of the story comes twice. I think it was their script.
 - The false Nev felt worst of all. That is what it's for.
+
+*The trusting one (days 1 to 3 and the first picture of day 4, in 9 minutes) would go on "at once", to find out what happened to Bett.* Best: five people looking at the player, and the cardigan mail. Saw at once that the new Bett isn't Bett. "The lines seem to decide what is true, not describe it."
+- [ ] **Colm's second ask didn't come** after a polite no on day 2. Find out whether that is the fake writer or a bug. Giving him a name has still only been played by the script.
+- [ ] Boring: Lost property, the second half of day 1, "Sounds like a person" (8 of 8, too easy). Day 1 was named in round 1, too.
+- [ ] Guesses that cost 5%: the classroom on day 2 (the worst moment of all), the pool and the waving woman on day 3. The same as in round 1, so do it next.
+- [ ] Wendy goes from "likes you" to "isn't sure" on day 3 and nothing says why.
+- [ ] The parrot's bubble covers text of the inbox on days 3 and 4.
+- [ ] The new Bett offers help with all pictures, and a question about four lines got only "Noted." Maybe the stand-in answers. Look at it.
+- [ ] Felt guilty about Bett without knowing why, and suspects "An empty desk" again. Ruta's mail about it comes later on day 4.
+- Declined: Helpdesk refuses a request nobody made (that is the joke).
 
 - Round 1 asked for round 2: start on day 4 (`test/strangers.ts 4 2`), one of them kind to Bett, and more time.
 
