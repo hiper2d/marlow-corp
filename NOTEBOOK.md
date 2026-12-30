@@ -72,7 +72,6 @@
 - The letter: "The difference between a question and a form" is that nobody knows the right answer. So the box takes everything that is long enough and never judges it. Whoever writes nonsense knows that they did.
 - Ruta's grandmother wrote back: "You're not him, but sit down." That is the ending with the letter, in seven words.
 - The new Bett: decided. She is getting warmer, for real, because somebody asks her things. It isn't a trick. If the old one comes back there are two and one kitchen.
-- The Helpdesk is afraid of an answer: "If we were asking, then somebody was. We have never had to be somebody."
 
 **The passphrase is ARSEBASKET.** Bett made it up for the toaster. Hints, never the word: two halves, what one sits on and what one carries bread home in, rude, not in the dictionary, the parrot says it when the toast is late. The machine should take arse, ass, bum, butt,
 bottom, backside or rear, with "basket", with or without a space or a dash. Nobody in the game ever writes it down, and no model may ever get to know it (so it can't be in a prompt).
@@ -84,9 +83,7 @@ bottom, backside or rear, with "basket", with or without a space or a dash. Nobo
 - Idea, not built: it knows how often it was told to be quiet, and mentions it once, late. "You've asked me to be quiet four times. I counted. I was quiet the whole time."
 
 ## The map, and real models (2026-12-26)
-- While making the map I noticed a broken promise: the Helpdesk says "until tomorrow" on day 8, and nothing came. **Every "tomorrow" somebody says is an arrow.** Look for them.
 - Writing down what each person knows, day by day, was the best reading of the story so far. Wendy has the quietest story: she takes a day off from 1998, sits next to a dog, and loses the third notice on purpose.
-- The safety net hid its own holes. As long as a script stepped in, nobody saw that a model could never have given out an address.
 
 ## Tasks
 At L1 and L2 a game must be solvable without guessing, or people blame the game and not MARLOW.
@@ -167,3 +164,8 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - **A kindness that undoes a rescue without a word is the worst kind of bug here,** because it looks like the story. Whenever somebody does the player a favor, ask what it takes away.
 - Ruta: she heard a voice, was believed, and nine hours in the ice found nothing. The next night she heard it again and wrote "nothing heard". Bett wants somebody who looks, Ruta wants somebody who decides.
 - The empty lit window is better than the man in it. He may come on day 7, because by then one has seen it without him.
+
+**2026-12-30, morning.** I had written Ruta as 57, and her photo is of a woman of about 36. Nobody would have believed a word of hers. **Look at the face first, then write the life.**
+- "A woman waving back" was a guess as long as the other three lines could be true. Now they are plainly wrong, and one has to agree that one waved first. Taking the doubt away made it worse, in the good sense.
+- The office photo without Bett: they left her space. The young man on the right doesn't move up.
+- Two people who make up their own lives will sooner or later say something about each other. Bett says that Ruta sleeps with the radio on. What will Ruta say about Bett's soup?

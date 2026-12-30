@@ -9,7 +9,7 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
 - [x] 0. Keep the first version before it changes: `docs/first-version/`, an article with pictures and GIFs (2026-12-29).
 - [x] 1. **The menu** (2026-12-29): online with the first version, played by three strangers.
 - [x] 2. **The design on paper:** `content/drafts/part-one.md` (2026-12-29). It says what is built and where that differs. What Alex says about it wins. The rule was: every set with its days, lines, logic and what happens if the player does nothing; who can be lost and how they come back; the way to the server day by day, with a second source for every piece. A task that doesn't take or save somebody, show what the AI wants or lead to the server goes.
-- [ ] 3. **The pictures:** the dinner of days 1 to 4 and 6, the desk, one office and six badges are in the game (`art/PROMPTS.md`, first chapter). Ruta's scared and replaced photos, four last tables, a kitchen, a hallway and three empty offices came on 2026-12-29 (evening). Missing: scared and replaced photos for Colm, Pike, the building, the trains.
+- [ ] 3. **The pictures:** the dinner of days 1 to 4 and 6, the desk, one office and six badges are in the game (`art/PROMPTS.md`, first chapter). Ruta's scared and replaced photos, four last tables, a kitchen, a hallway and three empty offices came on 2026-12-29 (evening), the office photo (days 1 and 4) and the telephone (days 2 and 5) on 2026-12-30. Missing: scared and replaced photos for Colm, Pike, the building, the trains.
 - [x] 4. A short version to Alex: in the report of 2026-12-29. Then build piece by piece.
 - [ ] 5. **The first piece he can play: the dinner, all the way.** In work, step 2 (test plays). Built: photos, badges, the line with her name, Ruta's plain mail, Bett's return on the evening of day 6. Tests: `test/next.test.ts`, `npm run play:dinner`. Left:
   - [x] round 1 of strangers, remarks below
@@ -23,14 +23,13 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
   - [x] the living Bett (step 6): built 2026-12-29. **Nobody has read a real mail of hers from the game yet:** `npm run test:live:bett`
   - [ ] fear and friendship still take Ruta and Colm (`fearAt`). On paper they no longer decide that, only labels do. So a player who saves Bett and never writes to Ruta finds Ruta at the table. Change it together with day 7
   - [ ] real models have to write one full game (Simona or Alex: needs keys)
-- [ ] **NEXT: the living Ruta (Alex, 2026-12-30, 14:27 UTC, high (Alex)).** "Proceed with Ruta. I don't have time to test each - I'll test both." So she no longer waits for his verdict on Bett, and he gets one message when both can be played. Comes before the rest of the dinner.
-  - [ ] her prompt from `content/drafts/ruta-life.md`, beside Bett's in `content/next/prompts/`, and `alive.ruta` in `server/next.ts` with the models that fit her voice
-  - [ ] what she knows on each day (the rule about the name on the evening of day 4, the radio, the scared day), as Bett has it. "We can see your light" not before day 7
-  - [ ] the plot must not hang on her talking: her fixed mails stay, and so do the signals and favors that her scripted answers set today
-  - [ ] the taken Ruta is somebody else and must not get this life
-  - [ ] tests like those for Bett, and her own lines for the real models (`test/live-bett.ts` takes only Bett now)
-  - [ ] play days 1 to 6 with both, then tell Alex: how to start it, what to write to each of them
-- [ ] 6. **Living characters,** `handoffs/in/2026-12-29-simona-living-characters.md` and the folder `2026-12-29-bett-trial/`: a life for each, they may invent private things, what they invent is saved, goals instead of messages. After the menu, Bett first: **she is built** (`alive` in `server/next.ts`, rules in `content/next/prompts/alive.txt`). What she invents isn't collected in a list, she simply sees all her mails (60 at most): nothing to extract, nothing to lose. Next: Ruta (see above), then the new Bett with a page of her own. Simona goes on working on the stories. Martin's desk stays Martin's, only the cardigan on it is Bett's, so what saves her is that the cardigan stays hers.
+- [x] **The living Ruta (Alex, 2026-12-30, high (Alex)): built the same day.** Prompt `content/next/prompts/ruta2.txt`, her days in `content/next/knows/ruta2.txt`, models in `alive` (`server/next.ts`).
+  - Whoever has a life of their own still gets no notes, except for lines with words that the player needs: her question about the bus stop (day 3) always arrives with both answers, and never in a mail that is told to have no question.
+  - She is 36 and not 57, because her photo is. Liv is her sister. "We can see your light" waits for day 7 (`content/drafts/ruta-life.md`).
+  - Whoever takes over her address knows the mails, not the life (tested).
+  - Played in the browser on days 1 to 6 with the fake writer (`node test/next.mjs` writes to both). Alex has been told how to try them.
+  - [ ] **Nobody has read a real mail of hers:** `npm run test:live:ruta` (eleven mails, days 2 to 5). Her order of models is a guess, glm-flash first, so that she doesn't sound like Bett.
+- [ ] 6. **Living characters,** `handoffs/in/2026-12-29-simona-living-characters.md` and the folder `2026-12-29-bett-trial/`: a life for each, they may invent private things, what they invent is saved, goals instead of messages. After the menu, Bett first: **she is built** (`alive` in `server/next.ts`, rules in `content/next/prompts/alive.txt`). What she invents isn't collected in a list, she simply sees all her mails (60 at most): nothing to extract, nothing to lose. Ruta is built, too (2026-12-30). Next, after Alex has met both: the new Bett with a page of her own. Simona goes on working on the stories. Martin's desk stays Martin's, only the cardigan on it is Bett's, so what saves her is that the cardigan stays hers.
 
 **Where it stops (Alex, 2026-12-29, 14:14 UTC, high (Alex)).** "We don't need the full version yet - we stop at the terminal and the command. Once connected - we'll see what should be there. It will be the second part of the story." So:
 
@@ -90,7 +89,7 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 - [x] Gordon's rule for day 6 ("take the line with that somebody in it") was wrong for the dinner. He now says that the chairs are still counted.
 - [x] (Ruta says now that she took it, too, and that it isn't too late) Both took "An empty desk" on day 3 and then thought that they had caused it. It happens anyway. Good feeling, wrong rule: Ruta's mail or the badge has to say that it can still be undone.
 - [x] (On day 5 Wendy writes what happens below 70, if the score is under 80. See if it is enough) The score has no visible consequence at 66%, so chasing points felt hollow. Then naming her isn't a sacrifice either.
-- [ ] Pictures of days 2 and 3 with several fitting lines are no fun for somebody who doesn't write. Fewer of them, or none.
+- [x] Pictures of days 2 and 3 with several fitting lines are no fun for somebody who doesn't write. One a day is left (2026-12-30).
 - [ ] The pairs on day 4 are "the same again". They are to become the talk with the AI anyway.
 - [ ] Boring: training on day 1, the middle of day 2.
 - [x] (It says "isn't sure about you" now) Wendy's face goes from "likes you" to "doesn't know you well" after a refusal. The words sound like a bug.
@@ -131,9 +130,9 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 - The false Nev felt worst of all. That is what it's for.
 
 *The trusting one (days 1 to 3 and the first picture of day 4, in 9 minutes) would go on "at once", to find out what happened to Bett.* Best: five people looking at the player, and the cardigan mail. Saw at once that the new Bett isn't Bett. "The lines seem to decide what is true, not describe it."
-- [ ] **Colm's second ask didn't come** after a polite no on day 2. Find out whether that is the fake writer or a bug. Giving him a name has still only been played by the script.
+- [x] **Colm's second ask didn't come** after a polite no on day 2. It was the fake writer: it says "Noted." to everything. A real model is told to ask again until the third no (2026-12-30).
 - [ ] Boring: Lost property, the second half of day 1, "Sounds like a person" (8 of 8, too easy). Day 1 was named in round 1, too.
-- [ ] Guesses that cost 5%: the classroom on day 2 (the worst moment of all), the pool and the waving woman on day 3. The same as in round 1, so do it next.
+- [x] Guesses that cost 5%: the classroom (day 2) and the waving woman (day 3) can be solved by looking now (2026-12-30). The gutters on day 2 and the pool on day 3 stay, one a day, for a friend to help with. Nev gives away the pool.
 - [ ] Wendy goes from "likes you" to "isn't sure" on day 3 and nothing says why.
 - [ ] The parrot's bubble covers text of the inbox on days 3 and 4.
 - [ ] The new Bett offers help with all pictures, and a question about four lines got only "Noted." Maybe the stand-in answers. Look at it.
