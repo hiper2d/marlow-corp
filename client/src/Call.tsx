@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { CallTask, Work } from '../../shared/types.ts'
-import { Progress, type PageProps } from './App.tsx'
+import { Progress, useTop, type PageProps } from './App.tsx'
 
 /** A telephone call, written down. Every line gets a speaker, then the whole call is sent. */
 export function Call({ work, task, act }: { work: Work; task: CallTask; act: PageProps['act'] }) {
@@ -9,7 +9,7 @@ export function Call({ work, task, act }: { work: Work; task: CallTask; act: Pag
   const left = marks.filter((m) => m === null).length
   const send = () => { setBusy(true); act({ type: 'mark', call: task.id, marks: marks.map((m) => m ?? 1) }).finally(() => setBusy(false)) }
   return (
-    <div className="call">
+    <div className="call" ref={useTop<HTMLDivElement>()}>
       <div className="head"><h2>{task.title}</h2><Progress work={work} /></div>
       {work.done === 0 && <p>{task.intro}</p>}
       <p>Speakers detected: <b>2</b></p>

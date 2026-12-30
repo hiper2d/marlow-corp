@@ -186,6 +186,11 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .choices { display: flex; flex-direction: column; gap: 8px; }
 .choices p { margin: 0; }
 .choices button { text-align: left; }
+.choices.loading button { color: #000; text-shadow: none; }
+.well .lost, .well .won { margin-left: 6px; padding: 0 4px; animation: step 6s forwards; }
+.lost { background: #a00000; color: #fff; }
+.won { background: #006000; color: #fff; }
+@keyframes step { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
 .choices .picked:disabled { box-shadow: var(--in); color: #000; text-shadow: none; }
 
 .sentence { max-width: 640px; }
@@ -253,7 +258,7 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
   .portal nav { display: flex; padding: 4px 4px max(4px, env(safe-area-inset-bottom)); }
   nav a { flex: 1; flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 14px; }
   .portal footer .well, .music { padding: 6px 8px; font-size: 14px; }
-  .portal footer .well { display: grid; align-content: center; }
+  .portal footer .well { display: grid; align-content: center; grid-auto-flow: column; }
   .music { min-height: 44px; }
   .volume { top: calc(100% + 4px); bottom: auto; }
   .page { padding: 14px; }
@@ -277,6 +282,7 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
   /* A correction takes room, and the last answer should stay in sight. */
   .question:has(.corrected) .picture { aspect-ratio: 13 / 7; }
   .portal:has(.bubble) .question:has(.corrected) .picture { aspect-ratio: 5 / 2; }
+  .portal:has(.bubble) .question:has(.corrected) .choices > p { display: none; }
 }
 
 /* The portal hasn't loaded. No panels here, so that it looks meant. */

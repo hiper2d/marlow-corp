@@ -56,19 +56,6 @@
       "photo": "f01"
     },
     {
-      "picture": "p06",
-      "descriptions": {
-        "a": "A woman waiting for a bus in the rain.",
-        "b": "A bus waiting for a woman in the rain.",
-        "c": "A woman who has just bought a bus.",
-        "d": "Heavy snow on a beach."
-      },
-      "right": [
-        "a"
-      ],
-      "note": "b sets up the joke that p10 ends on."
-    },
-    {
       "picture": "p08",
       "photo": "f29",
       "descriptions": {
@@ -81,18 +68,6 @@
         "c"
       ],
       "note": "Bett is the one who blinked."
-    },
-    {
-      "picture": "p03",
-      "descriptions": {
-        "a": "A man returning a fish to the shop.",
-        "b": "A man with a fish, on a pier.",
-        "c": "A man playing a small trumpet.",
-        "d": "A sweater for sale. Fish not included."
-      },
-      "right": [
-        "b"
-      ]
     },
     {
       "picture": "p04",

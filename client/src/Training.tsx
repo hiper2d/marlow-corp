@@ -1,10 +1,15 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Training, View } from '../../shared/types.ts'
 import type { PageProps } from './App.tsx'
 
+/** How far the player has read, so that a look at the mail or a reload doesn't start the slides again. Gone with the tab. */
+const READ = 'marlow-slide'
+const readSoFar = (t: Training) => { const [title, slide] = JSON.parse(sessionStorage.getItem(READ) ?? '[]') as [string?, number?]; return title === t.title ? Math.min(slide!, t.slides.length) : 0 }
+
 /** Slides, then questions. Which question is next comes from the server; the slides can be read again. */
 export function TrainingPage({ training: t, act }: { training: Training; act: PageProps['act'] }) {
-  const [slide, setSlide] = useState(t.number > 1 || t.hint ? t.slides.length : 0)
+  const [slide, setSlide] = useState(t.number > 1 || t.hint ? t.slides.length : readSoFar(t))
+  useEffect(() => { sessionStorage.setItem(READ, JSON.stringify([t.title, slide])) }, [t.title, slide])
   const [busy, setBusy] = useState(false)
   /** Wrong answers to this question, so a second wrong one is seen too. */
   const [tried, setTried] = useState<string[]>([])
@@ -22,7 +27,7 @@ export function TrainingPage({ training: t, act }: { training: Training; act: Pa
       </div>
     )
   }
-  const answer = (option: string) => { setBusy(true); setTried([...tried, `${t.number}${option}`]); act({ type: 'train', number: t.number, option }).finally(() => setBusy(false)) }
+  const answer = (option: string) => { setBusy(true); setTried([...tried, `${t.number}${option}`]); sessionStorage.removeItem(READ); act({ type: 'train', number: t.number, option }).finally(() => setBusy(false)) }
   return (
     <div className="training">
       <h2>Question {t.number} of {t.total}</h2>

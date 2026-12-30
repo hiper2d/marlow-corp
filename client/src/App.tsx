@@ -158,7 +158,7 @@ function Portal({ view, error, act }: PageProps) {
       <Helper helper={view.helper} day={view.day} act={act} />
       <footer className="panel">
         <span className="well">Employee {view.employee}</span>
-        <span className="well">Quality {view.quality}%</span>
+        <Quality key={view.day} now={view.quality} />
         <span className="well">Day {view.day}</span>
         {view.edition && <span className="well">Version {view.edition}</span>}
         {view.attitudes && <LastStep people={view.attitudes} />}
@@ -257,11 +257,18 @@ export function Progress({ work }: { work: Work }) {
   )
 }
 
+/** The next piece of work starts at the top, also on a phone where the last button was far down. */
+export function useTop<T extends HTMLElement>() {
+  const top = useRef<T>(null)
+  useEffect(() => { top.current?.closest('.page')?.scrollTo(0, 0) }, [])
+  return top
+}
+
 function PictureQuestion({ work, task, act }: { work: Work; task: PictureTask; act: PageProps['act'] }) {
   const [picked, setPicked] = useState<string | null>(null)
-  const top = useRef<HTMLHeadingElement>(null)
-  // The next picture starts at the top, also on a phone where the last button was far down.
-  useEffect(() => { top.current?.closest('.page')?.scrollTo(0, 0) }, [])
+  const top = useTop<HTMLHeadingElement>()
+  // Nobody should have to answer about a grey field.
+  const [ready, setReady] = useState(false)
   const pick = (id: string) => {
     setPicked(id)
     // On success the next picture replaces this one. If the portal didn't answer, let them try again.
@@ -273,11 +280,11 @@ function PictureQuestion({ work, task, act }: { work: Work; task: PictureTask; a
       <Progress work={work} />
       <Corrected label={work.corrected} />
       <Guessed work={work} />
-      <Picture id={task.picture} photo={task.photo} alt={task.alt} />
-      <div className="choices">
+      <Picture id={task.picture} photo={task.photo} alt={task.alt} onReady={() => setReady(true)} />
+      <div className={`choices ${ready ? '' : 'loading'}`}>
         <p>{task.again ? 'What did you say?' : 'Which description fits?'}</p>
         {task.options.map((o) => (
-          <button key={o.id} data-id={o.id} disabled={picked !== null} className={picked === o.id ? 'picked' : ''} onClick={() => pick(o.id)}>{o.text}</button>
+          <button key={o.id} data-id={o.id} disabled={picked !== null || !ready} className={picked === o.id ? 'picked' : ''} onClick={() => pick(o.id)}>{o.text}</button>
         ))}
       </div>
     </div>
@@ -294,11 +301,18 @@ function Guessed({ work }: { work: Work }) {
   return g && <p className="corrected" role="status">{g.same ? 'We had written down the same line. ' : <>We had written down: <b>{g.text}</b> We have left it like that. </>}{g.why}{work.done === work.total && (g.known ? ` We knew you ${g.known} ${g.known === 1 ? 'time' : 'times'} out of ${work.total}.` : ' We did not know you at all today.')}</p>
 }
 
+/** What the last answer did to the score, until the next one. */
+function Quality({ now }: { now: number }) {
+  const last = useRef(now), [step, setStep] = useState(0)
+  useEffect(() => { if (now !== last.current) { setStep(now - last.current); last.current = now } }, [now])
+  return <span className="well">Quality {now}%{step !== 0 && <b key={now} className={step < 0 ? 'lost' : 'won'} onAnimationEnd={() => setStep(0)}>{step < 0 ? `-${-step}` : `+${step}`}</b>}</span>
+}
+
 /** If a picture can't be loaded, the frame says what is in it. */
-function Picture({ id, photo, alt }: { id: string; photo?: string; alt: string }) {
+function Picture({ id, photo, alt, onReady }: { id: string; photo?: string; alt: string; onReady?: () => void }) {
   const [missing, setMissing] = useState(false)
   if (missing) return <div className="picture well"><p>{alt}</p></div>
-  return <img className="picture well" src={`${import.meta.env.BASE_URL}p/${photo ? `${photo}.jpg` : `${id}.svg`}`} alt={alt} onError={() => setMissing(true)} />
+  return <img className="picture well" src={`${import.meta.env.BASE_URL}p/${photo ? `${photo}.jpg` : `${id}.svg`}`} alt={alt} onLoad={onReady} onError={() => { setMissing(true); onReady?.() }} />
 }
 
 function ClockOut({ view, act, news }: { view: View; act: PageProps['act']; news: string | null }) {

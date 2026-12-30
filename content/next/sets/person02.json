@@ -24,14 +24,6 @@
       "pinned": true
     },
     {
-      "id": "x02",
-      "options": {
-        "a": "Could you cover for me on Thursday? You only have to say what I would say. I have written it down.",
-        "b": "can you cover for me thursday. I know I owe you one already. two then"
-      },
-      "right": "b"
-    },
-    {
       "id": "x06",
       "options": {
         "a": "I'm all right. I'm typing this in bed. I don't need anybody to believe me anymore.",
@@ -39,14 +31,6 @@
       },
       "right": "b",
       "pinned": true
-    },
-    {
-      "id": "x04",
-      "options": {
-        "a": "mum says hi & do you still have her casserole dish. she's not asking. she's asking",
-        "b": "mum says hi!! keep the casserole dish, shes stopped asking for it"
-      },
-      "right": "a"
     },
     {
       "id": "x13",
@@ -77,6 +61,22 @@
     }
   ],
   "more": [
+    {
+      "id": "x02",
+      "options": {
+        "a": "Could you cover for me on Thursday? You only have to say what I would say. I have written it down.",
+        "b": "can you cover for me thursday. I know I owe you one already. two then"
+      },
+      "right": "b"
+    },
+    {
+      "id": "x04",
+      "options": {
+        "a": "mum says hi & do you still have her casserole dish. she's not asking. she's asking",
+        "b": "mum says hi!! keep the casserole dish, shes stopped asking for it"
+      },
+      "right": "a"
+    },
     {
       "id": "x03",
       "options": {

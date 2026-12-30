@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ImageTask, Work } from '../../shared/types.ts'
-import { Progress, type PageProps } from './App.tsx'
+import { Progress, useTop, type PageProps } from './App.tsx'
 
 const src = (photo: string) => `${import.meta.env.BASE_URL}p/${photo}.jpg`
 
@@ -17,7 +17,7 @@ export function Choose({ work, task, act }: { work: Work; task: ImageTask; act: 
   const [picked, setPicked] = useState<string | null>(null)
   const pick = (id: string) => { setPicked(id); act({ type: 'choose', pair: task.id, option: id }).then(() => setPicked(null)) }
   return (
-    <div className="choose">
+    <div className="choose" ref={useTop<HTMLDivElement>()}>
       <div className="head"><h2>Line {work.done + 1} of {work.total}</h2><Progress work={work} /></div>
       {work.done === 0 && <p>{task.intro}</p>}
       <Changed work={work} />

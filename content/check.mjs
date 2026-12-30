@@ -77,7 +77,7 @@ for (const [f, path] of all) {
     for (const t of [...set.tasks, ...set.more ?? []]) for (const k of ['id', 'start', 'guess', 'differs', 'same']) if (!t[k] || /[^\x20-\x7e]/.test(t[k])) bad(`${f} ${t.id}`, `needs ${k}, in plain ASCII`)
     continue
   }
-  if (set.tasks.length !== (set.level === 1 ? 10 : 8)) bad(f, `${set.tasks.length} tasks, not 10`)
+  if (set.tasks.length !== 8 && !(set.level === 1 && set.tasks.length === 10)) bad(f, `${set.tasks.length} tasks, not 8 (or 10 on level 1)`)
   if (set.guesses && Object.keys(set.guesses).join('') !== 'abcd') bad(f, 'needs a guess for a, b, c, d')
   for (const t of set.tasks) {
     task(`${set.id} ${t.picture}`, t)

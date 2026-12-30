@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { PersonTask, Work } from '../../shared/types.ts'
-import { Progress, type PageProps } from './App.tsx'
+import { Progress, useTop, type PageProps } from './App.tsx'
 
 /** Stays on the list of the day's work once all pairs are done. */
 export const Result = ({ work }: { work: Work }) => work.result && <p className="corrected" role="status">You recognized {work.result.found} of {work.total} people. {work.result.text}</p>
@@ -10,7 +10,7 @@ export function Person({ work, task, act }: { work: Work; task: PersonTask; act:
   const [picked, setPicked] = useState<string | null>(null)
   const pick = (id: string) => { setPicked(id); act({ type: 'choose', pair: task.id, option: id }).then(() => setPicked(null)) }
   return (
-    <div className="pair">
+    <div className="pair" ref={useTop<HTMLDivElement>()}>
       <div className="head"><h2>Pair {work.done + 1} of {work.total}</h2><Progress work={work} /></div>
       {work.done === 0 && <p>{task.intro}</p>}
       <p>Which one sounds more like a person?</p>
