@@ -285,3 +285,21 @@ The people in t4 have to be six different ones, in pairs. That is the expensive 
 > amateur 35mm film snapshot from the early 1990s, slightly faded color, film grain, a small old portable radio with a round tuning dial stands on a bedside table next to an unmade bed at night, its dial glows softly orange, dark flat, nobody there --ar 4:3 --v 8.2 --raw
 
 > Edit the first photograph. Replace the radio on the bedside table with the small silver portable radio with a handle and a thin antenna that stands on the chair in the second photograph. Its small dial glows warm orange, it is switched on. No people. Everything else in the first photograph stays exactly the same: the bed, the sheets, the wall, the framing, dim light, colors and film grain. Photorealistic, the same photograph.
+
+**f29** (p08, midjourney `group2-0`)
+> amateur 35mm film snapshot from the early 1990s, slightly faded color, film grain, six office workers in grey and blue clothes stand in a row for a staff group photo in front of a plain beige wall, direct flash, stiff smiles at the camera, full row visible from the knees up --ar 4:3 --v 8.2 --raw
+
+**f29**, then this edit with `bett-badge` as the second image (`group-six`)
+> Edit this photograph of an office staff group, using the second image for one face. The first image shows seven people. Remove the tall young man in black in the back row, so that exactly six people are left: from left to right the curly-haired woman in grey, the man with glasses behind her, the man in the checked jacket, the man in the dark vest, then the woman from the second image, then the young man with round glasses in the grey sweater. The woman from the second image takes the place of the man in the blue shirt: the same face and hair as in the second image, a mustard-yellow knitted cardigan, and her eyes are closed because she blinked at the flash. The other five look at the camera with stiff smiles. Exactly six people, the same beige wall, framing, flash light, colors and film grain. Photorealistic, the same photograph.
+
+**f30** (p23, edit of f29, `group-five`)
+> Edit this photograph. Remove the woman in the yellow cardigan completely. Where she stood there is only the beige wall, a gap in the row between the man in the dark vest and the young man in the grey sweater, whose whole left side is now visible. Exactly five people are left: the woman in grey, the man with glasses behind her, the man in the checked jacket, the man in the dark vest, the young man with round glasses. They stand exactly where they stood. The same wall, framing, flash light, clothes, colors and film grain. Photorealistic, the same photograph.
+
+**f31** (p18, midjourney `telephone2-0`)
+> amateur 35mm film snapshot from the early 1990s, slightly faded color, film grain, a beige push button telephone on a small wooden hallway table, the receiver lies off the hook beside it on the table, curly cord, patterned wallpaper, dim evening light, nobody there --ar 4:3 --v 8.2 --raw
+
+**f31**, then this edit (`telephone-off`)
+> Edit this photograph. The telephone has two receivers by mistake. Remove the receiver that sits on top of the telephone and its cord, so that the cradle is empty and only the two hooks are left. The other receiver still lies off the hook beside the telephone on its curly cord. Everything else stays exactly the same: the same telephone, table, wallpaper, framing, light, colors and film grain. Photorealistic, the same photograph.
+
+**f32** (p43, edit of f31, `telephone-on`)
+> Edit this photograph. The receiver no longer lies on the table. It is back on the telephone, resting in the cradle, connected by its one curly cord. There is exactly one receiver, and nothing else lies on the table. Everything else stays exactly the same: the same telephone, table, wallpaper, framing, light, colors and film grain. Photorealistic, the same photograph.

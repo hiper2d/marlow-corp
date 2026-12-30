@@ -71,10 +71,10 @@
     {
       "picture": "p15",
       "descriptions": {
-        "a": "An empty classroom, before the lesson.",
+        "a": "An empty classroom. The homework is still on the board.",
         "b": "An empty classroom. One of them was let out early.",
-        "c": "An empty classroom, after the lesson.",
-        "d": "An empty classroom. It is a Sunday."
+        "c": "An empty classroom. Everybody has pushed their chair in.",
+        "d": "An empty classroom. By the clock it is midnight."
       },
       "right": [
         "b"
@@ -96,6 +96,7 @@
     },
     {
       "picture": "p18",
+      "photo": "f31",
       "descriptions": {
         "a": "A telephone somebody forgot to hang up.",
         "b": "A telephone that has been hung up.",

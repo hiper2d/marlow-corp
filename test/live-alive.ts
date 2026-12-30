@@ -31,7 +31,7 @@ const MAILS: Record<string, [number, string][]> = { bett: [
   [3, 'He is waiting. Take that one.'],
   [3, 'I believe you. Has anybody ever not believed you?'],
   [4, 'Something is off with Bett today. What do we do?'],
-  [4, 'What was it that I dropped on my foot? And what is your daughter called again?'],
+  [4, 'What was it that I dropped on my foot? And what is your sister called again?'],
   [5, "It's a picture of a radio, Ruta. Pictures don't make any noise."],
   [5, 'Sorry, I was tired. What did the voice say?'],
 ] }

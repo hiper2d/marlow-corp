@@ -7,6 +7,7 @@
   "tasks": [
     {
       "picture": "p43",
+      "photo": "f32",
       "descriptions": {
         "a": "A telephone. Nobody has called today.",
         "b": "A telephone. Nobody calls at this hour.",
