@@ -61,6 +61,8 @@ This is what the game really uses. Files `f..` are in `client/public/p/`, badges
 
 `k11` to `k13` (Colm), `k14` to `k16` (Wendy), `k17` to `k19` (Gordon) and `k20` to `k22` (Nev) are the other three pictures of the same orders as `k02`, `k07`, `k05` and `k08`.
 
+`k23` to `k26` (Pike, 2026-12-30), one order: amateur 35mm staff ID portrait photo from the early 1990s, plain grey backdrop, soft flash, head and shoulders, slightly faded color, film grain, a thin dry man of 63 with short white hair, trimmed white beard, thick square glasses, dark green knitted tie and brown corduroy jacket, one eyebrow slightly raised, trying not to smile --ar 4:5 --v 8.2 --raw
+
 **k05** (midjourney)
 > amateur 35mm staff ID portrait photo from the early 1990s, plain grey backdrop, soft flash, head and shoulders, slightly faded color, film grain, a kind tired man of 59, thin grey hair, beige cardigan over shirt and tie, heavy eyelids, polite half smile --ar 4:5 --v 8.2 --raw
 

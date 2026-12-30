@@ -49,7 +49,7 @@ export function createFavors(story: Story, { moodAt, rank }: ReturnType<typeof c
       return n ? String(n) : null
     }
     if (wish.does === 'address') {
-      const text = `${sent.subject} ${sent.body}`, here = (wish.who ?? []).filter((x) => voiced(run, x))
+      const text = `${sent.subject} ${sent.body}`, here = (wish.who ?? []).filter((x) => voiced(run, x) && run.day >= (wish.later?.[x] ?? 1))
       const named = here.find((x) => story.people[x].name.split(' ').some((n) => new RegExp(`\\b${n}\\b`, 'i').test(text)))
       // "I write with Ruta. Who else is there?" doesn't ask for Ruta.
       const who = (/\b(else|other|others|another|besides|except)\b/i.test(text) ? undefined : named) ?? here.find((x) => !run.addresses.includes(story.people[x].address))

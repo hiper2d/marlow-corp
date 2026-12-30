@@ -96,8 +96,8 @@ A game is saved online after every action. The login is an employee number and a
 
 The rework from `design_v2.md`. Days 1 to 6 can be played, and only where it is switched on. Everything above is the first version, which stays online until the second one is better. What is different so far:
 
-- **Seven people like the player more or less:** Wendy, Nev (the Helpdesk), Bett, Ruta, Colm, Odile and Abel. Same five states. Ruta and Colm turn up on day 2.
-- **Two have to be found.** Odile signs a remark on day 2 without her address: Wendy and Nev have it. Abel is on no list. Colm gives his address to a player he likes very much.
+- **Six people like the player more or less:** Wendy, Nev (the Helpdesk), Bett, Ruta, Colm and Dunstan Pike. Same five states. Ruta and Colm turn up on day 2.
+- **One has to be found.** Dunstan Pike ran the servers, was let go, and secretly writes the wrong lines. Colm gives his address to a player he likes very much, Nev to one he likes, from day 5 on. Whoever knows how addresses are made can guess it from the name. He can't be lost.
 - **Every mail to them is judged,** not only answers to a request. Kindness to the person counts as one step up, once a day. Unkindness is a step down every time. A greeting or a question about work changes nothing.
 - **Very good and very bad last until the next morning.** Then they are only good and bad.
 - **The judge also gets the mail that the player is answering,** if they have read it and it is from today or yesterday. Without it, "And this one?" or "Five." would mean nothing.
@@ -109,9 +109,8 @@ The rework from `design_v2.md`. Days 1 to 6 can be played, and only where it is 
 | Nev | Talk that isn't about work, jokes about the company | Questions about requests, praise for the company | A hint for the picture that is open, an address |
 | Bett | Somebody who sees what is wrong in the pictures | Doubt, remarks about her spelling | A hint |
 | Ruta | Being believed | Being told that pictures have no sound | A hint |
-| Colm | Thinking along with his theories | Being laughed at, or called a spy | A hint. Very good: Abel's address |
-| Odile | Ordinary talk about ordinary days | Being told that something is wrong with the pictures | A hint |
-| Abel | Somebody who finds his wrong lines funny | Complaints about them | A hint |
+| Colm | Thinking along with his theories | Being laughed at, or called a spy | A hint. Very good: Pike's address |
+| Pike | Somebody who finds his wrong lines funny | Complaints about them | A hint |
 
 - Good: one favor a day from each. Very good: no limit, except for the score and the notices, once a day each. Below good: none.
 - A model writes a hint in the character's own words. If it clearly means another line than the one it should give away, the mail isn't sent and another model tries.
@@ -125,8 +124,7 @@ The rework from `design_v2.md`. Days 1 to 6 can be played, and only where it is 
 - On days 2 to 6, two pictures can't be solved by looking.
 - **Day 6** wants the line with the player in it. Four pictures have two such lines, and only one of them can be true there.
 - Whoever likes the player and hears nothing for two days cools down to neutral.
-- **Paranoia.** The five colleagues each have a fear, from 0 to 5. At 5 somebody else answers from their address. Each night it grows by 2 if they dislike the player, and by 1 if they are neutral and got no mail that day. It stays if they like the player or got any mail that didn't hurt, and falls by 1 if they like them very much. Nobody but Bett is taken before day 5. So whoever never hears from the player is gone on day 6, whoever is hurt on day 5. One kind mail buys three days.
-- **Abel's fear starts only when the player first writes to him.** Until then nobody knows that he is there.
+- **Paranoia.** Bett, Ruta and Colm each have a fear, from 0 to 5. At 5 somebody else answers from their address. Each night it grows by 2 if they dislike the player, and by 1 if they are neutral and got no mail that day. It stays if they like the player or got any mail that didn't hurt, and falls by 1 if they like them very much. Nobody but Bett is taken before day 5. So whoever never hears from the player is gone on day 6, whoever is hurt on day 5. One kind mail buys three days.
 - **Bett starts at 2 and always gets one more:** she is gone on day 4, whatever the player does.
 - **On the last day before it happens one can see it** in their mail, and there is still time. Ruta stops hearing things, Colm has no theory anymore, Bett has written a mail without a mistake.
 - **Labels count, too.** On day 5, saying that Ruta's radio plays costs five points for good and takes 1 off her fear. Saying that it is off adds 1, but only if she was alone that day.

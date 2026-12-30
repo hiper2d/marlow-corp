@@ -113,16 +113,15 @@ export type Favors = {
   /** Nobody could say whether the mail asks for something, so nothing has happened. */
   unsure: string
   /** {what} in `given` is what was done: the label before and after, the line, the address. `nothing`: there is nothing to do. `once`: once a day, however much they like the player. */
-  wishes: Record<string, { does: 'label' | 'score' | 'notices' | 'address' | 'hint' | 'lie'; means: string; given: string; nothing: string; once?: true; /** Only from this state on, and what they say below it. */ from?: string; cold?: string; /** Whose address. The first one the player doesn't have, if they name nobody. */ who?: string[] }>
+  wishes: Record<string, { does: 'label' | 'score' | 'notices' | 'address' | 'hint' | 'lie'; means: string; given: string; nothing: string; once?: true; /** Only from this state on, and what they say below it. */ from?: string; cold?: string; /** Whose address. The first one the player doesn't have, if they name nobody. */ who?: string[]; /** Not before this day. */ later?: Record<string, number> }>
 }
 /**
  * What somebody is afraid of, from 0 to 5. At 5 somebody else answers from their address. It grows overnight by how they feel about the player, and friendship stops it.
  * `about` is for people who read the map. `tells` is what the model is told on the last day before it happens, so that the player can see it coming.
  * `labels`: what the player says about a picture moves it, too, on the night of that day.
- * `hidden`: nobody knows about this person, so it begins only on the day of the player's first mail.
  * `always`: it grows by this much whatever the player does, and nothing can stop it.
  */
-export type Fear = { about: string; tells: string; hidden?: true; start?: number; always?: number; labels?: { picture: string; as: string[]; step: number }[] }
+export type Fear = { about: string; tells: string; start?: number; always?: number; labels?: { picture: string; as: string[]; step: number }[] }
 export type Motive = {
   id: string
   /** For people who read the map. */
@@ -208,7 +207,6 @@ export function loadNext(old: Content): Content & { impostor: Favors; whispers: 
     ...old,
     // Only the lines that say something else here, by their id.
     helper: { ...old.helper, lines: old.helper.lines.map((l) => ({ ...l, text: helper[l.id] ?? l.text })) },
-    people: { ...old.people, ...JSON.parse(text('next/people.json')) as Record<string, Person> },
     pictures: { ...old.pictures, ...JSON.parse(text('next/pictures.json')) as Record<string, string> },
     whispers: JSON.parse(text('next/whispers.json')) as Whisper[],
     badges: JSON.parse(text('next/badges.json')) as Record<string, string | string[]>,

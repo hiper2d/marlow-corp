@@ -13,7 +13,7 @@ const pairs = (s: State): State => JSON.parse(JSON.stringify(s).replaceAll('sent
 const RUTA = ['rutaquiet', 'rutabett', 'rutabettnew']
 
 /** Whoever a train took writes about it that evening. The last one always takes the best friend, so whoever sends the fifth to the other one hears from both. */
-const TRAINS: Record<string, string> = { ruta: 'trainruta', colm: 'traincolm', odile: 'trainodile', abel: 'trainabel', helpdesk: 'trainnev', wendy: 'trainwendy' }
+const TRAINS: Record<string, string> = { ruta: 'trainruta', colm: 'traincolm', dunstan: 'trainpike', helpdesk: 'trainnev', wendy: 'trainwendy' }
 
 /** Three of the four pictures she is in: the desk, the dinner, the office, the dinner again. */
 const BETT_OUT: Condition = { named: 'bett', from: 3 }
@@ -51,7 +51,7 @@ export const next: Story = {
   ...story, ...parts,
   answers: Object.fromEntries(Object.entries(parts.answers).map(([file, all]) => [file, all.filter((a) => !UNSAID.includes(a.id))])),
   edition: 2,
-  as: { helpdesk: 'nev', wendy: 'wendy2', bett: 'bett2', colm: 'colm2', 'colm-new': 'colm2-new' },
+  as: { helpdesk: 'nev', wendy: 'wendy2', bett: 'bett2', colm: 'colm2', 'colm-new': 'colm2-new', dunstan: 'pike' },
   // Simona's trial, 2026-12-29: these three had her voice. The tidy models are too polite for her.
   alive: { bett: ['deepseek-flash', 'glm-flash', 'qwen-flash'] },
   days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5', 6: 'day6' },
@@ -138,9 +138,9 @@ export const next: Story = {
   ] },
   voices: {
     // Whoever is taken over on a later day speaks like this, too.
-    5: { gordon: 'gordon-5', 'bett-new': 'bett-5', ruta: 'ruta-4', 'ruta-new': 'rutanew-5', colm: 'colm-4', 'colm-new': 'colmnew-5', 'odile-new': 'odilenew-5', 'abel-new': 'abelnew-5' },
+    5: { gordon: 'gordon-5', 'bett-new': 'bett-5', ruta: 'ruta-4', 'ruta-new': 'rutanew-5', colm: 'colm-4', 'colm-new': 'colmnew-5' },
     1: { ...story.voices[1], helpdesk: 'nev-1' },
-    2: { ...story.voices[2], helpdesk: 'nev-1', ruta: 'ruta-2', colm: 'colm-2', odile: 'odile-2', abel: 'abel-2' },
+    2: { ...story.voices[2], helpdesk: 'nev-1', ruta: 'ruta-2', colm: 'colm-2', dunstan: 'pike-2' },
     3: { ...story.voices[3], helpdesk: 'nev-1' },
     // Bett's fear has got her by now, whatever the player did.
     4: { gordon: 'gordon-4', wendy: 'wendy-4', 'bett-new': 'bett-4', helpdesk: 'nev-4', ruta: 'ruta-4', colm: 'colm-4' },

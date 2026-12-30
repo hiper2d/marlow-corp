@@ -12,7 +12,6 @@
 # 2
 - Requests: a list is printed at night, and you send what is on it. Half of the people on it never asked for anything. You stopped wondering in your second year.
 - The people in Lost property never come to fetch anything. You got your kettle there.
-- Odile, in the remarks, is Odile Marsh. She sent one ticket in two winters: "is this supposed to do that", and before you could answer: "never mind, it stopped". You think that she is the only one here who will be all right.
 # 3
 - Whoever writes "a very nice set" in the remarks has no tickets, no questions and no lunch break. You don't look them up anymore.
 - Wrong labels are corrected by hand, which means by you. You do it when there is nothing else, and there is always something else.
@@ -30,6 +29,7 @@
 - The mail program shows how long people take to write a mail. Bett Kowal used to take eleven minutes. Now it says zero.
 - ?ruta_replaced Ruta Sandell's mails say zero as well, since last night.
 - ?colm_replaced Colm Fairley's mails say zero as well, since last night. He used to take forty minutes and start three times.
+- ?helpdesk_good_up The wrong lines, three for every picture, come in at night, from the account of Dunstan Pike. He ran the servers before you, and he was let go on a Friday. Nobody has switched him off, and you haven't told anybody. He is also the other player in your old game: he is standing in a cellar with a lamp. You think it is his turn. You say so if somebody asks who writes the wrong lines, or who the other player is.
 - You have looked up your own. Nineteen minutes. You were relieved, and then you checked it again.
 - You have noticed who it was so far, and who still gets mail from people. You are not saying that there is a connection. You are saying that you'd write to somebody.
 # 6

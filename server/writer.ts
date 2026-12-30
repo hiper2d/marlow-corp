@@ -108,6 +108,6 @@ export function check(raw: string, ask: Ask): string | null {
   if (!ask.must.every((e) => flat(text).includes(flat(e)))) return null
   // A friend who means one line and describes another would look like a traitor, and here that means something.
   if (ask.hint && misleads(text, ask.hint)) return null
-  if (!/^[A-Z][A-Za-z ]{0,20}$/.test(text.split('\n').at(-1)!)) text += `\n\n${ask.name}`
+  if (!/^([A-Z]\. )?[A-Z][A-Za-z ]{0,20}$/.test(text.split('\n').at(-1)!)) text += `\n\n${ask.name}`
   return text
 }

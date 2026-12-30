@@ -58,10 +58,10 @@ function play(ways: Record<string, string>, from: number, luck: number, does: Re
 }
 export function games(): Played[] {
   const all: Played[] = [], ways = Object.keys(WAYS)
-  for (const ruta of ways) for (const colm of ways) for (let from = 0; from < 4; from++) all.push(play({ ruta, colm, ...(from === 0 ? { odile: ruta, abel: colm } : from === 3 ? { wendy: 'unkind' } : from === 1 ? { wendy: 'kind' } : from === 2 ? { bett: 'kind' } : {}) }, from, all.length / 150, DOES[from]))
+  for (const ruta of ways) for (const colm of ways) for (let from = 0; from < 4; from++) all.push(play({ ruta, colm, ...(from === 0 ? { dunstan: ruta } : from === 3 ? { wendy: 'unkind' } : from === 1 ? { wendy: 'kind' } : from === 2 ? { bett: 'kind' } : {}) }, from, all.length / 150, DOES[from]))
   for (let from = 0; from < 4; from++) all.push(play({}, from, from / 4, {}, true))
   // Somebody who writes to only one person, and that is whom the last train takes.
-  for (const person of ['odile', 'abel']) all.push(play({ [person]: 'kind' }, 0, .5))
+  all.push(play({ dunstan: 'kind' }, 0, .5))
   return all
 }
 
@@ -150,7 +150,7 @@ export function page(all: Played[]): string {
 <div class="wide"><div class="map">${days.map((d) => `<div><h3>Day ${d}</h3>${states.filter(([, s]) => s.day === d).map(([id, s]) => `<a href="#${id}">${esc(s.title ?? id)}</a>`).join('')}</div>`).join('')}</div></div>
 <div class="ends"><div><b>Fired</b><br>The third bad night. The first two bring a notice.</div><div><b>After day ${Math.max(...days)}</b><br>The story is not written further yet.</div></div>
 <h2>Who gets replaced, and when</h2><p>${AFRAID.map(first).join(', ')} each have a fear from 0 to 5. At 5 somebody else answers from their address the next morning, for good. The game never shows the number.</p>
-<ul><li>A night adds 2 if they feel bad about the player, 1 if they feel neutral and had no mail that day.</li><li>It adds nothing if they like the player, or had a mail that day that didn't hurt. If they like the player very much, it takes 1 away.</li><li>Some labels, and the track a train takes, move it by 1.</li><li>Nobody is replaced before day 5, except ${AFRAID.filter((x) => story.moods![x].fear!.always).map(first).join(', ')}, who is lost whatever the player does.</li>${AFRAID.filter((x) => story.moods![x].fear!.hidden).map((x) => `<li>${first(x)}'s fear starts with the first mail from the player.</li>`).join('')}</ul>
+<ul><li>A night adds 2 if they feel bad about the player, 1 if they feel neutral and had no mail that day.</li><li>It adds nothing if they like the player, or had a mail that day that didn't hurt. If they like the player very much, it takes 1 away.</li><li>Some labels, and the track a train takes, move it by 1.</li><li>Nobody is replaced before day 5, except ${AFRAID.filter((x) => story.moods![x].fear!.always).map(first).join(', ')}, who is lost whatever the player does.</li></ul>
 <h2>What people want</h2><div class="wide"><table><tr><th></th><th>Wants</th><th>One step up</th><th>One step down</th><th>Does for a friend</th><th>Is afraid</th></tr>${people()}</table></div>
 <h2>Day by day</h2>${days.map((d) => `<h3>Day ${d}</h3>${states.filter(([, s]) => s.day === d).map(([id, s]) => detail(id, s, all)).join('')}`).join('')}
 </main><script>
