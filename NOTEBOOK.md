@@ -40,8 +40,6 @@
 - He took the wrong answers on day 3 that sound like the game talking. A player who looks for the story picks those, and pays for it. That is the squeeze, but on day 3 it is too early to pay that much.
 - **The falling number, built (2026-12-25).** The best part wasn't planned: when the 1 is gone the room is a zero, so half the floor goes dark by itself, one wave. The person's light is somewhere in it and you can't say which.
 - The assistant is whatever the player called the parrot. "I'm good at empty rooms" is the first line of it that isn't cute. It should go on being right for a long time.
-- **Third stranger (2026-12-25), all four days** on a phone, 14 mails, stopped just before the end of day 4. Theory: "labels don't describe reality, they correct it", and the sixth at the dinner is Bett. That is all of it, by day 4. Good.
-  Remembered: the chair in the sample, "so that you are both right", the button, "It is only a cardigan". Kept the assistant, then distrusted it. "Don't pick it up" landed. Being stopped at clock-out by a mail: "lovely".
 
 ## Day 5 and the correction box (2026-12-26)
 - **Teaching the player and scaring them turned out to be the same box.** "Your last label has been corrected. It now says: A swimming pool, closed for the winter." It explains the rule better than any mail,
@@ -69,14 +67,12 @@
 - A row of ordinary pictures, each one step closer, beats any scary picture. No line says so. **Eighth stranger** (day 8, phone, nine mails): suspected it at the door, sure in the hallway, "the best thing in the day". Remembered first: the back of their own head.
   The "we" lines walk along with it ("We have taken our shoes off"). That came from writing them in order.
 - Being guessed is the scary thing, and the way out of it is the same trick as in the sentence game. They tried to be unguessable and were still known three times out of eight. They saw at the sixth picture that it goes by the last pick.
-- They hid people in the message pairs on purpose ("I suspected that I was training the copy"). So the pairs carry a choice in every line, not only in the last one. **Day 10 or a second game could count whom somebody hid.**
 - **Level 4 of the night porter is my favorite minute so far.** Alex's idea, nearly unchanged: one person on the floor, and each press brings him one room closer. No puzzle left, only the choice to go on pressing.
 - Day 9 asks again what the player said on the first days. It wants to know if they meant it. Whoever lied then has to remember the lie, and that is the weapon for the last day.
 - The letter: "The difference between a question and a form" is that nobody knows the right answer. So the box takes everything that is long enough and never judges it. Whoever writes nonsense knows that they did.
 - Ruta's grandmother wrote back: "You're not him, but sit down." That is the ending with the letter, in seven words.
 - The new Bett: decided. She is getting warmer, for real, because somebody asks her things. It isn't a trick. If the old one comes back there are two and one kitchen.
 - The Helpdesk is afraid of an answer: "If we were asking, then somebody was. We have never had to be somebody."
-- Ninth stranger, day 9: has the whole plan for tomorrow, but not the word, and can't tell if they missed it. The hints need a second chance on day 10.
 
 **The passphrase is ARSEBASKET.** Bett made it up for the toaster. Hints, never the word: two halves, what one sits on and what one carries bread home in, rude, not in the dictionary, the parrot says it when the toast is late. The machine should take arse, ass, bum, butt,
 bottom, backside or rear, with "basket", with or without a space or a dash. Nobody in the game ever writes it down, and no model may ever get to know it (so it can't be in a prompt).
@@ -91,7 +87,6 @@ bottom, backside or rear, with "basket", with or without a space or a dash. Nobo
 - While making the map I noticed a broken promise: the Helpdesk says "until tomorrow" on day 8, and nothing came. **Every "tomorrow" somebody says is an arrow.** Look for them.
 - Writing down what each person knows, day by day, was the best reading of the story so far. Wendy has the quietest story: she takes a day off from 1998, sits next to a dog, and loses the third notice on purpose.
 - The safety net hid its own holes. As long as a script stepped in, nobody saw that a model could never have given out an address.
-- An unanswered mail may be answered the next morning, by whoever has the address then. A mail to Bett on day 3, answered on day 4 by somebody else. I didn't plan that. Keep it.
 
 ## Tasks
 At L1 and L2 a game must be solvable without guessing, or people blame the game and not MARLOW.
@@ -118,7 +113,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - The new Bett isn't scary because she is cold. She is scary because she helps with everything, at once, and wants nothing. The real one made people look first.
 - She lies, except where the truth costs a colleague. The checker found the hole, and the hole was the better idea.
 - Nev has never used an exclamation mark. That is the whole clue on day 5.
-- Abel is safe as long as nobody finds him. Finding him is a present and a danger, and Colm can't keep a secret. That should come back.
 - "There is always a train, so there is always an answer." The cow is the important round: without it the last one would only be a trick.
 
 ## The dinner in photos (2026-12-29)
@@ -169,3 +163,7 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - An edit of an edit had turned one of the five into somebody famous. Go back to the first picture, always, and look at every face, not only at the new one.
 
 **2026-12-30.** "Whom do you write with?" The right answer is "Nobody". In the first week it is a joke in a training, and by day 6 it is true for whoever didn't write. Bring that question back once, late, with the same three answers.
+- Two people became one, and he got better. Abel had a joke and no past, Pike had a past and no joke. A man who was let go and does the work anyway, at night, for people he'll never hear from.
+- **A kindness that undoes a rescue without a word is the worst kind of bug here,** because it looks like the story. Whenever somebody does the player a favor, ask what it takes away.
+- Ruta: she heard a voice, was believed, and nine hours in the ice found nothing. The next night she heard it again and wrote "nothing heard". Bett wants somebody who looks, Ruta wants somebody who decides.
+- The empty lit window is better than the man in it. He may come on day 7, because by then one has seen it without him.
