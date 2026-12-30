@@ -58,3 +58,23 @@ Which decision leads where is in [states.html](states.html), under "Who is left"
 - **Taking a line** leads to being promoted.
 
 After each of the good ones people come back, ruder, full of typos and not grateful.
+
+## The second version, days 1 to 6
+
+Everything above is the version that is online. The new one keeps the machine and most of the people, and tells one thing: **the machine takes coworkers and puts them into the pictures. The answers that the company wants keep them there, and wrong ones can get them out.**
+
+| Day | What happens | Where one sees it |
+|---|---|---|
+| 1 | Five people and an empty chair, and "a family of six" is right. Bett says that it's five | The dinner |
+| 2 | Ruta and Colm turn up. Colm wants names, and whoever gives him one finds out where it went | Mail |
+| 3 | Bett's cardigan hangs over a chair in an office where she has never been. Everybody at the table looks at the player | The desk, the dinner |
+| 4 | Bett sits in the chair. Somebody cheerful writes from her address. Ruta says what a name does | The dinner, mail |
+| 5 | "Nobody is in this office", and the photo they want is the one with Bett behind the glass | Four offices |
+| 6 | A second empty chair, with Ruta's radio on it, and "a family of seven" is right. Trains go over people the player knows | The dinner, the tracks |
+
+- **Bett** can't be kept on day 4, but she can be brought back. In five pictures one line has her name in it. Said three times, she writes on the evening of day 6, annoyed about her cup.
+- **Bett, before this:** she counted children in school photographs for nineteen years. Once there was one too many, and she signed. That is why she won't write six.
+- **Ruta, before this:** she listened at a radio station on the coast. One night she heard a voice, was believed, and nobody was found. The next night she heard it again and wrote "nothing heard". She tells that only to somebody who believes her.
+- **Colm** passes names on and doesn't know what for.
+- **Dunstan Pike** ran the servers and was let go seven years ago. He still writes the wrong lines, every night, and nobody has switched him off. They are the ways out, and that is why a wrong answer can help somebody.
+- **How it ends for now:** after day 6 the portal shows the table once more. Four pictures: both women sit there, one of them, or nobody but the five from day 1.
