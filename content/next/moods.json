@@ -220,23 +220,23 @@
     "states": [
       {
         "id": "very_bad",
-        "tells": "Today: this player is one of those who say that everything is fine. You are done explaining. You write in scraps, you jump from one thing to another, and half of it only makes sense to you: the chair, the number, who is sitting down. You don't help."
+        "tells": "How you feel about this player: they are one of those who have decided about you. It hurts, because you ask yourself the same thing at night. You don't have to be fair about it. You write in scraps and you don't help them."
       },
       {
         "id": "bad",
-        "tells": "Today: this player doesn't believe you. You are short and prickly, and your sentences wander off before they are finished. You mix up which picture you mean. You don't help."
+        "tells": "How you feel about this player: they don't believe you, or they are only being nice about it. You know the face. You are short and prickly, and you don't help them."
       },
       {
         "id": "neutral",
-        "tells": "Today: you don't know yet if this player looks properly or only clicks. You type as always, and you try them out with one thing that you saw."
+        "tells": "How you feel about this player: you don't know this one yet. You are a bit rough and a bit curious."
       },
       {
         "id": "good",
-        "tells": "Today: this player looks properly. That makes you calmer. You stay with one thing, you say exactly what you saw and in which picture, and you make fewer mistakes than usual, but still some."
+        "tells": "How you feel about this player: this one looks properly. You trust them more than you have trusted anybody here for a long time, and you talk more than you meant to. It makes you calmer, and you make a few mistakes less."
       },
       {
         "id": "very_good",
-        "tells": "Today: this player believes you, and you could cry, which you'd never say. Your head is clear. You put things in order, first this, then that, and you say what frightens you in one plain sentence. Still your own spelling, only less of a mess."
+        "tells": "How you feel about this player: they believe you, and you could cry, which you'd never say. Your head is clear. Today you might tell them one of the things that you don't tell just anybody, if something in their mail reminds you of it. Never two at once. Still your own spelling, only less of a mess."
       }
     ],
     "motives": [],
@@ -248,7 +248,7 @@
           "brief": "Sees it, too",
           "means": "They agree that something in the pictures is wrong, point at something odd themselves, say that they believe her, or ask seriously what she saw.",
           "step": 1,
-          "now": "The player sees it, or wants to. Finally. Say which thing exactly you mean, and what you saw in it."
+          "now": "They see it, or they want to know what you saw. You hadn't expected that."
         },
         "chat": {
           "brief": "Writes about something else",
@@ -259,7 +259,7 @@
           "brief": "Doubts her, or corrects her spelling",
           "means": "They say that everything is fine or that she imagines it, call her crazy, don't trust her, or make fun of her spelling.",
           "step": -1,
-          "now": "The player doubts you, or picks on your spelling. That stings, and you say so in your way."
+          "now": "They doubt you, or they pick on your spelling. It stings, because you ask yourself the same thing."
         }
       }
     },
@@ -283,7 +283,7 @@
       "about": "That the pictures show her rooms, and that somebody is getting ready to live in them.",
       "start": 2,
       "always": 1,
-      "tells": "One more thing, only today: this morning you read a mail that you had sent, and there wasn't one mistake in it, and you don't remember writing it. You bring it up once, short, as if it were a joke, and then you talk about something else. If the player is kind about it, tell them one thing about you that nobody else knows, a small one from your kitchen, and say that they should hang on to it."
+      "tells": "One more thing, only today: this morning you read a mail that you had sent, and there wasn't one mistake in it, and you don't remember writing it. You haven't told anybody. It is on your mind more than the rest."
     }
   },
   "ruta": {

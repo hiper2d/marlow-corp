@@ -11,6 +11,8 @@ const ADDRESS = /[a-z0-9.]+@marlow\.corp/g
 const EXAMPLES = 10
 /** How much of the mail before the judge gets to see. */
 const CONTEXT = 600
+/** How many of the player's earlier mails a model sees, with the answers. Whoever makes up their own life has to see all of it, or it doesn't stay true. */
+const EARLIER = 8, WHOLE_LIFE = 60
 
 type Needs = {
   /** The day somebody else took over the address. */
@@ -26,11 +28,14 @@ type Needs = {
 export function createBrief(story: Story, { requestsOf, standing, moodAt, feelings, requestFor, questionFor, slipping, wasSlipping }: ReturnType<typeof createMoods>, favors: ReturnType<typeof createFavors>, { replacedOn, fate, finished, voices, fill }: Needs) {
   const moodNames = Object.entries(story.moods ?? {}).flatMap(([x, m]) => moodFacts(x, m)), isReplaced = (run: Run, person: string) => replacedOn(run, person) !== undefined
 
+  /** Written from their address while somebody else had it. They are back now and never wrote that. */
+  const byOther = (run: Run, person: string, m: { id: string; day?: number }) => { const b = run.back?.[person]; return !!b && (m.day ?? 0) >= b.since && Number(m.id.slice(1)) <= b.mails }
+
   /** For the instructions, not between the mails: there a player could write such a note, too. */
   function diary(run: Run, person: string, sent: SavedSent): string {
     const { address } = story.people[person], often = (n: number) => n === 1 ? 'one mail' : `${n} mails`
     return Array.from({ length: run.day }, (_, i) => i + 1).map((day) => {
-      const first = run.mail.filter((m) => 'text' in m && m.day === day && story.mails[m.text].from === person).map((m) => `"${story.mails[(m as { text: string }).text].subject}"`)
+      const first = run.mail.filter((m) => 'text' in m && m.day === day && story.mails[m.text].from === person && !byOther(run, person, m)).map((m) => `"${story.mails[(m as { text: string }).text].subject}"`)
       const theirs = run.sent.filter((s) => s.to === address && s.day === day && Number(s.id.slice(1)) <= Number(sent.id.slice(1))).length
       const you = first.length ? `you wrote first (${first.join(', ')}), and ` : ''
       return `- ${day === run.day ? 'Today' : `Day ${day}`}: ${you}${theirs ? `they wrote you ${often(theirs)}${day === sent.day ? ', with the one that you are answering now' : ''}` : day === run.day ? "they haven't written today" : "they didn't write to you"}.`
@@ -60,7 +65,7 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
     const felt = feelings(run), inMood = (a: Answer) => a.needs.every((n) => !moodNames.includes(n.replace('-', '')) || felt.includes(n.replace('-', '')) !== n.startsWith('-'))
     const known = voices(run, person).slice(-1).flatMap((f) => story.answers[f]).filter((a) => a.kind !== 'always' && !a.signals.length && inMood(a)), all = Object.values(story.answers).flat().filter((a) => w.mail.said.includes(a.id))
     // The mail was for somebody else, who didn't get to answer it.
-    const now = since && sent.day < since ? [] : all.filter((a) => inMood(a) && !a.signals.some((s) => unsure.includes(s) || !run.signals.includes(s)))
+    const alive = !!story.alive?.[voice], now = alive || since && sent.day < since ? [] : all.filter((a) => inMood(a) && !a.signals.some((s) => unsure.includes(s) || !run.signals.includes(s)))
     // For what the character knows: signals, finished sets, and what became of people. What this mail sets off hasn't happened yet for them.
     const facts = [...felt, ...(run.routed ?? []).map((r) => `${r.person}_routed`), ...run.mail.flatMap((m) => 'text' in m ? [`got_${m.text}`] : []), ...run.signals.filter((x) => !now.some((a) => a.signals.includes(x))), ...Object.keys(story.sets).filter((id) => finished(run, id)).map((id) => `done_${id}`), ...Object.keys(story.people).filter((x) => fate(run, x) !== 'here').map((x) => `${x}_${fate(run, x)}`)]
     const knows = (story.knows?.[story.as?.[voice] ?? voice] ?? []).filter((f) => f.from <= run.day && run.day <= f.to && f.needs.every((n) => n.startsWith('-') ? !facts.includes(n.slice(1)) : facts.includes(n))).map((f) => f.text)
@@ -69,9 +74,9 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
     const earlierMail = story.edition && (asks || wish?.question) ? context(run, person, sent) : ''
     // The subject of a reply is somebody else's words.
     const whole = /^(re:|\(no subject\)$)/i.test(sent.subject) ? sent.body : `${sent.subject}\n\n${sent.body}`
-    const earlier = run.sent.filter((s) => s.to === sent.to && s.id !== re && Number(s.id.slice(1)) < Number(re.slice(1))).slice(-8)
+    const earlier = run.sent.filter((s) => s.to === sent.to && s.id !== re && Number(s.id.slice(1)) < Number(re.slice(1)) && !run.mail.some((m) => 're' in m && m.re === s.id && byOther(run, person, m))).slice(alive ? -WHOLE_LIFE : -EARLIER)
     // Mails the story sent count as said, too.
-    const letters = run.mail.filter((m) => 'text' in m && story.mails[m.text].from === person && !(since && (story.replacedWhen?.[person] || m.day! < since))).slice(-2).map((m) => fill(run, story.mails[(m as { text: string }).text].body))
+    const letters = run.mail.filter((m) => 'text' in m && story.mails[m.text].from === person && !byOther(run, person, m) && !(since && (story.replacedWhen?.[person] || m.day! < since))).slice(-2).map((m) => fill(run, story.mails[(m as { text: string }).text].body))
     return {
       key: sent.key, turn: w.turn!, model: p.models![voice], name: story.people[person].name.split(' ')[0], voice: story.as?.[voice] ?? voice, day: run.day, met: earlier.length > 0,
       ...(story.edition && { days: diary(run, person, sent) }),
@@ -81,15 +86,16 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
       ],
       knows,
       // Only for the voice, so a few from all over the list are enough.
-      examples: [...letters, ...known.filter((_, i) => i % Math.ceil(known.length / EXAMPLES) === 0).map((a) => a.body)],
+      examples: alive ? [] : [...letters, ...known.filter((_, i) => i % Math.ceil(known.length / EXAMPLES) === 0).map((a) => a.body)],
       // What has just been decided is worth more than a guess by a few words.
       say: wish?.news ? [] : now.filter((a) => a.kind !== 'default' && a.kind !== 'always' && !a.signals.length).map((a) => a.body.replace(SIGNATURE, '')),
-      moves: [...(news ? [news] : now.filter((a) => a.signals.length > 0).map((a) => a.body.replace(SIGNATURE, ''))), ...(tone ? [tone] : []), ...(wish?.news ? [wish.news] : [])],
+      moves: [...(news ? [news] : now.filter((a) => a.signals.length > 0).map((a) => a.body.replace(SIGNATURE, ''))), ...(tone && !alive ? [tone] : []), ...(wish?.news ? [wish.news] : [])],
       ...(mood && { mood: [mood.states[moodAt(run, person)].tells, ...(slipping(run, person) || wasSlipping(run, person) ? [mood.fear!.tells] : [])].join('\n\n') }),
       ...(asks && { question: { mail: whole, ...asks, text: asks.text + earlierMail } }),
       ...(wish?.question && { wish: { mail: whole, ...wish.question, text: wish.question.text + earlierMail } }),
       must: [...now.flatMap((a) => a.must), ...(wish?.address ? [wish.address] : [])],
       ...(wish?.hint && { hint: wish.hint }),
+      ...(alive && { alive: { letters, ...(tone && { lands: tone }), still: earlier.length % 3 === 2 } }),
       last: !mood?.talk && now.some((a) => a.kind === 'always'),
       addresses: [...run.addresses, ...knows.flatMap((k) => k.match(ADDRESS) ?? []), ...now.flatMap((a) => a.must.filter((m) => m.includes('@'))), ...(wish?.address ? [wish.address] : [])],
     }

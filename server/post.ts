@@ -33,8 +33,10 @@ export function createPost(story: Story, { moodAt, requestFor }: ReturnType<type
     Object.assign(w, { asked: true, held: clock() + hold, turn: (w.turn ?? 0) + 1 })
     const { from: person } = w.mail, isNew = isReplaced(run, person), voice = isNew ? `${person}-new` : person
     p.models ??= {}
-    const failed = w.failed ?? []
-    if (!band.includes(p.models[voice]) || failed.includes(p.models[voice])) {
+    const failed = w.failed ?? [], fit = (story.alive?.[voice] ?? []).filter((m) => band.includes(m)), best = fit.find((m) => !failed.includes(m))
+    if (fit.includes(p.models[voice]) && !failed.includes(p.models[voice])) { /* keeps the one that has their voice */ }
+    else if (best) p.models[voice] = best
+    else if (!band.includes(p.models[voice]) || failed.includes(p.models[voice])) {
       // A replaced person gets another model, if there is one. The voice changes for real.
       const fresh = band.filter((m) => !failed.includes(m)), able = fresh.length ? fresh : band, others = able.filter((m) => !isNew || m !== p.models![person]), left = others.length ? others : able
       p.models[voice] = left[Math.floor(random() * left.length)]

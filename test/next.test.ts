@@ -282,7 +282,7 @@ test('Bett cannot be saved, and she is herself until day 3', () => {
   for (const verdict of ['sees', 'chat', 'doubts']) {
     const g = live(3, (g) => { write(g, 'bett', 'Hm.', verdict) })
     const last = write(g, 'bett', 'How are you?', 'chat')
-    assert.equal(last.ask.voice, 'bett'); assert.match(last.told, /don't remember writing it/)
+    assert.equal(last.ask.voice, 'bett2'); assert.match(last.told, /don't remember writing it/)
     sleep(g); assert.deepEqual(g.p.run.taken, { bett: 4 })
   }
 })
@@ -687,5 +687,38 @@ test('Bett comes back on the evening of day 6 if her name was said three times, 
     const { e, p } = play(named)
     assert.equal(p.run.taken?.bett, 4)
     assert.ok(e.view('1', p).mail.some((m) => m.subject === 'Dinner'))
+  }
+})
+
+test('Bett has a life of her own: no scripted notes, all her mails, and the models that fit her voice', () => {
+  const g = fresh(), models = ['claude-haiku', 'qwen-flash', 'deepseek-flash']
+  const send = (body: string, answer: string | null, verdict: string | null = 'chat') => { g.e.act(g.p, mail('kowal.b', body)); const first = g.e.ask(g.p, models)!, ask = g.e.judged(g.p, first, verdict, 'none') ?? first; g.e.answered(g.p, ask, answer); return ask }
+  // The dinner and the parrot are words that the script knows.
+  const first = send('How many people are at that dinner? And the parrot?', 'Five. Marek took the good pans.\n\nBett'), told = instructions(texts, first)
+  assert.deepEqual([first.voice, first.say, first.moves, first.must, first.examples, first.model], ['bett2', [], [], [], [], 'deepseek-flash'])
+  assert.match(told, /Hania/); assert.match(told, /freely/); assert.doesNotMatch(told, /by a few words|Never longer than 110/)
+  // Every third mail stops without a question.
+  assert.deepEqual([1, 2, 3, 4].map((i) => / No question in this mail/.test(instructions(texts, send(`Mail ${i}`, 'Yes.\n\nBett')))), [false, true, false, false])
+  for (let i = 0; i < 10; i++) send(`And ${i}?`, 'Hm.\n\nBett')
+  assert.ok(send('Who took the pans?', 'Marek.\n\nBett').mails.some((m) => m.text.includes('Marek took the good pans')), 'what she made up in the first mail')
+  // How a mail feels to her isn't something that she has to say.
+  const seen = send('I count five, too.', null, 'sees')
+  assert.deepEqual(seen.moves, []); assert.match(instructions(texts, seen), /How their mail feels to you/)
+  assert.equal(g.e.ask(g.p, models)!.model, 'qwen-flash', 'the next one that has her voice')
+  assert.ok(check(`${'soup '.repeat(400)}\n\nBett`, seen)); assert.equal(check(`${'soup '.repeat(400)}\n\nNev`, { ...seen, alive: undefined }), null)
+})
+
+test('whoever comes back never wrote what somebody else sent from their address', () => {
+  const g = fresh(); toDay(g, 4); write(g, 'bett', 'Is this you?', null, null)
+  g.p.run.back = { bett: { since: 4, mails: g.p.run.mail.length } }; delete g.p.run.taken!.bett
+  const { ask, told } = write(g, 'bett', 'Welcome back.', 'chat')
+  assert.equal(ask.voice, 'bett2'); assert.equal(ask.mails.length, 1); assert.ok(!told.includes(next.mails.goodmorning.subject)); assert.deepEqual(ask.alive!.letters.filter((l) => l === next.mails.goodmorning.body), [])
+})
+
+test('what Bett calls today is only said on that day', () => {
+  for (const day of [1, 2, 3, 6]) {
+    const today = next.knows!.bett2.filter((f) => f.from <= day && day <= f.to), of = (words: RegExp) => today.filter((f) => words.test(f.text)).length
+    assert.deepEqual([of(/An ordinary day/), of(/nice kettle/), of(/today's desk picture/), of(/gone for three days/)], [[1, 0, 0, 0], [0, 1, 0, 0], [0, 1, 1, 0], [], [], [0, 0, 0, 1]][day - 1], `day ${day}`)
+    assert.ok(of(/five people in it/))
   }
 })

@@ -38,7 +38,24 @@ export function createWriter(models: Models, store: Store, prompts: Record<strin
   return { band: models.band, write, judge: createJudge(deciders, pay) }
 }
 
+/** Somebody who has a life of their own: who they are and what is going on, and hardly anything that they have to say. */
+function living(prompts: Record<string, string>, ask: Ask): string {
+  const { letters, lands, still } = ask.alive!, list = (all: string[]) => all.map((k) => `- ${k}`).join('\n')
+  return [
+    prompts.alive, prompts[ask.voice],
+    ...(ask.knows.length ? [`WHAT IS TRUE TODAY\n\nYou know this. You decide whether any of it comes up. Most of it doesn't.\n\n${list(ask.knows)}`] : []),
+    ...(letters.length ? [`Mails that you wrote to the player on your own:\n\n${letters.join('\n---\n')}`] : []),
+    `It is workday number ${ask.day}. ${ask.met ? 'You have written to each other before, and you remember it.' : 'This is their first mail to you.'}`,
+    ...(ask.days ? [`What has passed between the two of you, by day. Don't recite it:\n\n${ask.days}`] : []),
+    ...(ask.mood ? [ask.mood] : []), ...(lands ? [`How their mail feels to you: ${lands}`] : []),
+    ...(ask.moves.length ? [`This has just happened, and your mail has to make it clear, in your own words:\n\n${ask.moves.join('\n\n')}`] : []),
+    ...(ask.must.length ? [`They will need these words, so they have to be in your mail exactly like this: ${ask.must.map((m) => `"${m}"`).join(', ')}`] : []),
+    `Read what they really wrote, and answer that.${still ? ' No question in this mail.' : ''}`,
+  ].join('\n\n')
+}
+
 export function instructions(prompts: Record<string, string>, ask: Ask): string {
+  if (ask.alive) return living(prompts, ask)
   const notes = ask.say.length && `Notes on what the character might say. They were found by a few words in the player's mail, so they may miss the point. Use only what answers the player, in your own words, and leave out the rest:\n\n${ask.say.join('\n\n')}`
   const now = ask.moves.length
     ? [`This mail changes something in the story. Your answer has to make the following clear, in your own words, in the character's voice, and so that it fits what the player wrote:\n\n${ask.moves.join('\n\n')}`, notes].filter(Boolean).join('\n\n')
@@ -83,7 +100,7 @@ export function misleads(text: string, { line, others }: NonNullable<Ask['hint']
 export function check(raw: string, ask: Ask): string | null {
   let text = raw.replace(/\r/g, '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s*[\u2013\u2014]\s*/g, ', ').replace(/\u2026/g, '...')
     .replace(/\*+/g, '').replace(/^\s*subject:.*\n+/i, '').replace(/\n{3,}/g, '\n\n').trim()
-  if (!text || text.length > 1200 || OUT_OF_CHARACTER.test(text)) return null
+  if (!text || text.length > (ask.alive ? 2400 : 1200) || OUT_OF_CHARACTER.test(text)) return null
   // It may not hand out addresses the player hasn't seen, or links.
   if ((text.match(/[\w.-]+@[\w.-]+/g) ?? []).some((a) => !ask.addresses.includes(a.toLowerCase().replace(/\.$/, ''))) || /https?:|www\./i.test(text)) return null
   // Nobody ever writes the word down. A clever model could guess it from the hints.

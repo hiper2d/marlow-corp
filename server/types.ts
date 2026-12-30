@@ -60,6 +60,8 @@ export type Story = Content & {
   edition?: 2
   /** Voice to the name of the prompt and the facts that it has in this version. */
   as?: Record<string, string>
+  /** Who has a life of their own (content/next/prompts/alive.txt): they make up their private life and keep to it, and get no scripted notes. With the models that fit their voice, the best first. */
+  alive?: Record<string, string[]>
   /** Day number to the state it starts in. */
   days: Record<number, string>
   states: Record<string, State>
@@ -142,6 +144,8 @@ export type Ask = {
   examples: string[]
   /** What is true today and the character knows. */
   knows: string[]
+  /** Somebody with a life of their own. `letters`: mails they wrote first. `lands`: how the player's mail feels to them. `still`: no question this time, or every mail ends with one. */
+  alive?: { letters: string[]; lands?: string; still: boolean }
   /** What the script would say now, found by a few words in the player's mail, so it may miss the point. */
   say: string[]
   /** What has to come across, because it moves the story. */
