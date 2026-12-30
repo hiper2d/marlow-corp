@@ -11,7 +11,7 @@ const ADDRESS = /[a-z0-9.]+@marlow\.corp/g
 const EXAMPLES = 10
 /** How much of the mail before the judge gets to see. */
 const CONTEXT = 600
-/** How many of the player's earlier mails a model sees, with the answers. Whoever makes up their own life has to see all of it, or it doesn't stay true. */
+/** How many of the player's earlier mails a model sees, with the answers. Whoever makes up their own life has to see all of it, or it doesn't stay true. So does whoever takes over from them. */
 const EARLIER = 8, WHOLE_LIFE = 60
 
 type Needs = {
@@ -74,7 +74,7 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
     const earlierMail = story.edition && (asks || wish?.question) ? context(run, person, sent) : ''
     // The subject of a reply is somebody else's words.
     const whole = /^(re:|\(no subject\)$)/i.test(sent.subject) ? sent.body : `${sent.subject}\n\n${sent.body}`
-    const earlier = run.sent.filter((s) => s.to === sent.to && s.id !== re && Number(s.id.slice(1)) < Number(re.slice(1)) && !run.mail.some((m) => 're' in m && m.re === s.id && byOther(run, person, m))).slice(alive ? -WHOLE_LIFE : -EARLIER)
+    const earlier = run.sent.filter((s) => s.to === sent.to && s.id !== re && Number(s.id.slice(1)) < Number(re.slice(1)) && !run.mail.some((m) => 're' in m && m.re === s.id && byOther(run, person, m))).slice(story.alive?.[person] ? -WHOLE_LIFE : -EARLIER)
     // Mails the story sent count as said, too.
     const letters = run.mail.filter((m) => 'text' in m && story.mails[m.text].from === person && !byOther(run, person, m) && !(since && (story.replacedWhen?.[person] || m.day! < since))).slice(-2).map((m) => fill(run, story.mails[(m as { text: string }).text].body))
     return {

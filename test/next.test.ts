@@ -470,9 +470,9 @@ test('the squares above a set say which labels stood, from the day on which they
 
 test('day 6: whoever a train took writes about it, and Gordon counts who is left', () => {
   const evening = (keep: string[]) => { const g = fresh(); while (g.p.run.day < 6) { if (g.p.run.day > 1) for (const x of keep) write(g, x, 'Hello', 'chat'); toDay(g, g.p.run.day + 1) } for (const x of keep) write(g, x, 'Hello', 'chat'); assert.ok(workDay(g.e, g.p, any(0))); return g.p.run.mail.flatMap((m) => 'text' in m && m.day === 6 && !m.text.startsWith('warning') ? [m.text] : []) }
-  assert.deepEqual(evening([]), ['day6', 'rutarested', 'colmrested', 'bettseat', 'trainnev', 'trainwendy', 'mugsnone'])
-  assert.deepEqual(evening(['ruta']), ['day6', 'colmrested', 'fourteen', 'bettback', 'rutaseven', 'trainruta', 'mugsone'])
-  assert.deepEqual(evening(['ruta', 'colm']), ['day6', 'fourteen', 'colmnote', 'bettseat', 'rutachair', 'trainruta', 'traincolm', 'mugsboth'])
+  assert.deepEqual(evening([]), ['day6', 'rutarested', 'colmrested', 'trainnev', 'trainwendy', 'mugsnone', 'bettseat'])
+  assert.deepEqual(evening(['ruta']), ['day6', 'colmrested', 'fourteen', 'rutaseven', 'trainruta', 'mugsone', 'bettback'])
+  assert.deepEqual(evening(['ruta', 'colm']), ['day6', 'fourteen', 'colmnote', 'rutachair', 'trainruta', 'traincolm', 'mugsboth', 'bettseat'])
 })
 
 test('whoever was taken over lies, except where the truth costs a colleague', () => {
@@ -702,6 +702,8 @@ test('Bett has a life of her own: no scripted notes, all her mails, and the mode
   assert.deepEqual([1, 2, 3, 4].map((i) => / No question in this mail/.test(instructions(texts, send(`Mail ${i}`, 'Yes.\n\nBett')))), [false, true, false, false])
   for (let i = 0; i < 10; i++) send(`And ${i}?`, 'Hm.\n\nBett')
   assert.ok(send('Who took the pans?', 'Marek.\n\nBett').mails.some((m) => m.text.includes('Marek took the good pans')), 'what she made up in the first mail')
+  const other = structuredClone(g.p); Object.assign(other.run, { day: 4, taken: { bett: 4 } }); g.e.act(other, mail('kowal.b', 'And who took the pans?'))
+  const lie = g.e.ask(other, models)!; assert.equal(lie.voice, 'bett-new'); assert.ok(lie.mails.some((m) => m.text.includes('Marek took the good pans')), 'whoever takes over knows it, too')
   // How a mail feels to her isn't something that she has to say.
   const seen = send('I count five, too.', null, 'sees')
   assert.deepEqual(seen.moves, []); assert.match(instructions(texts, seen), /How their mail feels to you/)

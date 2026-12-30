@@ -113,11 +113,13 @@ export const next: Story = {
       day: 6,
       title: 'The mugs', about: 'Whoever a train took writes about it: one person or two, by the track that the player gave the fifth train. Gordon has gone through the list: both are still there, or one, or none.',
       enter: [
-        { free: 'bett', when: BETT_OUT }, { oneOf: [{ when: BETT_OUT, mail: 'bettback' }, { mail: 'bettseat' }] },
+        { free: 'bett', when: BETT_OUT },
         { mail: 'rutaseven', when: { all: [SEVEN, no({ taken: 'ruta' })] } }, { mail: 'rutachair', when: no({ any: [SEVEN, { taken: 'ruta' }] }) },
         ...Object.entries(TRAINS).map(([routed, mail]) => ({ mail, when: { routed } })),
         { oneOf: [{ when: { all: [no({ taken: 'ruta' }), no({ taken: 'colm' })] }, mail: 'mugsboth' }, { when: { all: [{ taken: 'ruta' }, { taken: 'colm' }] }, mail: 'mugsnone' }, { mail: 'mugsone' }] },
         { mail: 'nosound', when: { all: [{ slipping: 'ruta' }, no({ got: 'nosound' })] } }, { mail: 'colmquiet', when: { all: [{ slipping: 'colm' }, no({ got: 'colmquiet' })] } },
+        // The last one, so that it lies on top.
+        { oneOf: [{ when: BETT_OUT, mail: 'bettback' }, { mail: 'bettseat' }] },
       ],
       clockOut: [{ all: [{ read: 'day6' }, { any: ['mugsboth', 'mugsone', 'mugsnone'].map((read) => ({ read })) }, ...['bettback', 'bettseat', 'rutaseven', 'rutachair', 'rutarested', 'colmrested', 'fourteen', 'colmnote', 'nosound', 'colmquiet', ...Object.values(TRAINS)].map(readIfGot)] }],
       blocked: 'You have unread mail.',
