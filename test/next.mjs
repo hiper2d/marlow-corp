@@ -36,9 +36,9 @@ const write = async (who, body, shot) => {
   await to('write'); await until('document.querySelector("form.write textarea")')
   await p.eval('(() => { const set = (e, v) => { Object.getOwnPropertyDescriptor(e.constructor.prototype, "value").set.call(e, v); e.dispatchEvent(new Event("input", { bubbles: true })) }; window.fill = set; return 1 })()')
   await p.eval(`fill(document.querySelector('form.write input'), ${JSON.stringify(who)})`); await p.eval(`fill(document.querySelector('form.write textarea'), ${JSON.stringify(body)})`)
-  const before = (await act({ type: 'look' })).mail.length
+  const before = (await fast({ type: 'look' })).mail.length
   await click('form.write .primary')
-  for (let i = 0; ; i++) { view = await act({ type: 'look' }); if (view.mail.length > before) break; if (i > 200) throw new Error(`no answer from ${who}`); await p.wait(100) }
+  for (let i = 0; ; i++) { view = await fast({ type: 'look' }); if (view.mail.length > before) break; if (i > 200) { await p.shot(`${D}next-fail-${size}.png`); throw new Error(`no answer from ${who}: ${JSON.stringify(view.sent?.at(-1))}`) }; await p.wait(100) }
   const mail = view.mail.at(-1); console.log(`${size} ${++n}. to ${who}: ${body}\n   ${mail.body.replace(/\n+/g, ' / ')}`)
   if (shot) { await to('inbox'); await click('.list a'); await p.wait(300); await p.shot(`${D}${shot}-${size}.png`) }
 }
@@ -70,7 +70,15 @@ const work = async () => {
     else view = await fast({ type: 'clockOut' })
   }
 }
-while (view.day < 4 && !view.ending) { await work(); view = await act({ type: 'clockIn' }) }
+while (view.day < 4 && !view.ending) {
+  if (view.day === 3) {
+    // Ruta makes up her own mails, but this question has to arrive.
+    await write('sandell.r', 'What did you pick today?')
+    if (!/he is waiting.*he has been told to wait/s.test(view.mail.at(-1).body)) throw new Error('Ruta did not ask about the bus stop')
+    await write('sandell.r', 'He is waiting. Take that one.', 'next-ruta')
+  }
+  await work(); view = await act({ type: 'clockIn' })
+}
 console.log(size, 'day', view.day, 'ending', view.ending)
 await p.eval('location.reload(), 1').catch(() => 0); await has('Day 4')
 await write('kowal.b', 'Which line did you take here? I am stuck.', 'next-newbett'); await until('document.querySelector(".badge img")?.naturalWidth>0')
@@ -84,6 +92,7 @@ await work(); console.log(size, 'evening:', view.mail.slice(-3).map((m) => m.sub
 view = await act({ type: 'clockIn' }); console.log(size, 'day 5:', view.mail.slice(-3).map((m) => m.subject), view.ending)
 await p.eval('location.reload(), 1').catch(() => 0); await has('Day 5')
 await to('inbox'); await until('document.querySelector(".list a")'); await p.shot(`${D}next-day5-${size}.png`)
+await write('sandell.r', 'I believe you. I heard the radio, too.', 'next-ruta5'); await until('document.querySelector(".badge img")?.naturalWidth>0'); await p.shot(`${D}next-ruta5-${size}.png`)
 while (view.work[0].task.picture !== 'p42') view = await fast({ type: 'pick', picture: view.work[0].task.picture, description: right[view.work[0].task.picture] })
 await p.eval('location.reload(), 1').catch(() => 0); await has('Nev again'); await to('labeling/1'); await until('document.querySelector("img.picture")?.naturalWidth>0'); await p.shot(`${D}next-whisper-${size}.png`)
 await work(); console.log(size, 'evening 5:', view.mail.slice(-3).map((m) => m.subject), 'can go home:', view.clockedOut)
