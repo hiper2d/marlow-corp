@@ -17,7 +17,8 @@
     "numbers": "node tools/numbers.ts",
     "test:live": "node test/live.ts",
     "test:live:next": "node test/live-next.ts",
-    "test:live:bett": "node test/live-bett.ts",
+    "test:live:bett": "node test/live-alive.ts bett",
+    "test:live:ruta": "node test/live-alive.ts ruta",
     "check": "concurrently -g -n types,content,tests \"tsc --noEmit\" \"node content/check.mjs\" \"node --test \\\"test/*.test.ts\\\"\""
   },
   "dependencies": {

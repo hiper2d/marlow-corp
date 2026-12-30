@@ -61,7 +61,7 @@ export type Story = Content & {
   edition?: 2
   /** Voice to the name of the prompt and the facts that it has in this version. */
   as?: Record<string, string>
-  /** Who has a life of their own (content/next/prompts/alive.txt): they make up their private life and keep to it, and get no scripted notes. With the models that fit their voice, the best first. */
+  /** Who has a life of their own (content/next/prompts/alive.txt): they make up their private life and keep to it, and get no scripted notes, except for words that the player needs. With the models that fit their voice, the best first. */
   alive?: Record<string, string[]>
   /** Day number to the state it starts in. */
   days: Record<number, string>

@@ -64,8 +64,8 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
     const wish = favors.told(run, person, sent.id), small = run.verdicts.find((v) => v.sent === re && v.request === talkOf(person)), tone = small && mood?.talk?.answers[small.answer]?.now
     const felt = feelings(run), inMood = (a: Answer) => a.needs.every((n) => !moodNames.includes(n.replace('-', '')) || felt.includes(n.replace('-', '')) !== n.startsWith('-'))
     const known = voices(run, person).slice(-1).flatMap((f) => story.answers[f]).filter((a) => a.kind !== 'always' && !a.signals.length && inMood(a)), all = Object.values(story.answers).flat().filter((a) => w.mail.said.includes(a.id))
-    // The mail was for somebody else, who didn't get to answer it.
-    const alive = !!story.alive?.[voice], now = alive || since && sent.day < since ? [] : all.filter((a) => inMood(a) && !a.signals.some((s) => unsure.includes(s) || !run.signals.includes(s)))
+    // The mail was for somebody else, who didn't get to answer it. Whoever has a life of their own gets no notes, except where the player needs certain words (Ruta's two lines for the bus stop).
+    const alive = !!story.alive?.[voice], now = since && sent.day < since ? [] : all.filter((a) => inMood(a) && (!alive || a.signals.length > 0 && a.must.length > 0) && !a.signals.some((s) => unsure.includes(s) || !run.signals.includes(s)))
     // For what the character knows: signals, finished sets, and what became of people. What this mail sets off hasn't happened yet for them.
     const facts = [...felt, ...(run.routed ?? []).map((r) => `${r.person}_routed`), ...run.mail.flatMap((m) => 'text' in m ? [`got_${m.text}`] : []), ...run.signals.filter((x) => !now.some((a) => a.signals.includes(x))), ...Object.keys(story.sets).filter((id) => finished(run, id)).map((id) => `done_${id}`), ...Object.keys(story.people).filter((x) => fate(run, x) !== 'here').map((x) => `${x}_${fate(run, x)}`)]
     const knows = (story.knows?.[story.as?.[voice] ?? voice] ?? []).filter((f) => f.from <= run.day && run.day <= f.to && f.needs.every((n) => n.startsWith('-') ? !facts.includes(n.slice(1)) : facts.includes(n))).map((f) => f.text)
@@ -95,7 +95,7 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
       ...(wish?.question && { wish: { mail: whole, ...wish.question, text: wish.question.text + earlierMail } }),
       must: [...now.flatMap((a) => a.must), ...(wish?.address ? [wish.address] : [])],
       ...(wish?.hint && { hint: wish.hint }),
-      ...(alive && { alive: { letters, ...(tone && { lands: tone }), still: earlier.length % 3 === 2 } }),
+      ...(alive && { alive: { letters, ...(tone && { lands: tone }), still: earlier.length % 3 === 2 && !now.length } }),
       last: !mood?.talk && now.some((a) => a.kind === 'always'),
       addresses: [...run.addresses, ...knows.flatMap((k) => k.match(ADDRESS) ?? []), ...now.flatMap((a) => a.must.filter((m) => m.includes('@'))), ...(wish?.address ? [wish.address] : [])],
     }

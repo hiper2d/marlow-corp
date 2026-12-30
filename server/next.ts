@@ -51,9 +51,9 @@ export const next: Story = {
   ...story, ...parts,
   answers: Object.fromEntries(Object.entries(parts.answers).map(([file, all]) => [file, all.filter((a) => !UNSAID.includes(a.id))])),
   edition: 2,
-  as: { helpdesk: 'nev', wendy: 'wendy2', bett: 'bett2', colm: 'colm2', 'colm-new': 'colm2-new', dunstan: 'pike' },
-  // Simona's trial, 2026-12-29: these three had her voice. The tidy models are too polite for her.
-  alive: { bett: ['deepseek-flash', 'glm-flash', 'qwen-flash'] },
+  as: { helpdesk: 'nev', wendy: 'wendy2', bett: 'bett2', ruta: 'ruta2', colm: 'colm2', 'colm-new': 'colm2-new', dunstan: 'pike' },
+  // Simona's trial, 2026-12-29: these three had Bett's voice. The tidy models are too polite for her. Ruta hasn't been tried yet: she gets the same three, in another order, so that two people don't sound like one.
+  alive: { bett: ['deepseek-flash', 'glm-flash', 'qwen-flash'], ruta: ['glm-flash', 'deepseek-flash', 'qwen-flash'] },
   days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5', 6: 'day6' },
   states: {
     day1, day1done, day2: also(day2, { mail: 'colm' }), day2done,

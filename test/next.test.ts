@@ -786,6 +786,39 @@ test('Bett has a life of her own: no scripted notes, all her mails, and the mode
   assert.ok(check(`${'soup '.repeat(400)}\n\nBett`, seen)); assert.equal(check(`${'soup '.repeat(400)}\n\nNev`, { ...seen, alive: undefined }), null)
 })
 
+test('Ruta has a life of her own, and what the story needs from her still arrives', () => {
+  const g = fresh(), models = ['claude-haiku', 'glm-flash', 'deepseek-flash']
+  const send = (body: string, answer = 'Hm.\n\nRuta', verdict: string | null = 'chat') => { g.e.act(g.p, mail('sandell.r', body)); const first = g.e.ask(g.p, models)!, ask = g.e.judged(g.p, first, verdict, 'none') ?? first; g.e.answered(g.p, ask, answer); return ask }
+  toDay(g, 2)
+  const first = send('Does that telephone ring?', 'Liv has a cat called Radar.\n\nRuta'), told = instructions(texts, first)
+  assert.deepEqual([first.voice, first.say, first.moves, first.must, first.examples, first.model], ['ruta2', [], [], [], [], 'glm-flash'])
+  assert.match(told, /Anders/); assert.match(told, /An ordinary day/); assert.doesNotMatch(told, /we can see your light|by a few words/)
+  for (const _ of [1, 2]) send('And?')
+  // The man at the bus stop: she asks with both lines, also in a mail that would have had no question in it.
+  toDay(g, 3); send('Hello')
+  while (g.p.run.sent.filter((s) => s.to === next.people.ruta.address).length % 3 !== 2) send('Thank you for the woman at the window')
+  g.p.run.signals = g.p.run.signals.filter((s) => s !== 'rutaAsked')
+  const asks = send('What did you pick?', '"he is waiting" or "he has been told to wait"?\n\nRuta')
+  assert.deepEqual([asks.must, asks.moves.length, asks.alive!.still], [['he is waiting', 'he has been told to wait'], 1, false])
+  assert.doesNotMatch(asks.knows.join(), /You asked the player/, 'she is only asking now')
+  assert.equal(check('Can I ask you something?\n\nRuta', asks), null)
+  const thanks = send('he is waiting')
+  assert.ok(g.p.run.signals.includes('rutaWaits')); assert.deepEqual([thanks.must, thanks.moves], [[], []]); assert.match(thanks.knows.join(), /you will take that/)
+  assert.ok(thanks.mails.some((m) => m.text.includes('Radar')), 'what she made up in the first mail')
+  // Whoever takes over has her mails and not her life.
+  const other = structuredClone(g.p); Object.assign(other.run, { day: 5, taken: { ruta: 5 } }); g.e.act(other, mail('sandell.r', 'How is the cat?'))
+  const lie = g.e.ask(other, models)!, says = instructions(texts, lie)
+  assert.equal(lie.voice, 'ruta-new'); assert.equal(lie.alive, undefined); assert.ok(lie.mails.some((m) => m.text.includes('Radar'))); assert.doesNotMatch(says, /Anders|lifeboat|crispbread/)
+})
+
+test('what Ruta calls today is only said on that day', () => {
+  for (const day of [2, 3, 4, 5, 6]) {
+    const today = next.knows!.ruta2.filter((f) => f.from <= day && day <= f.to), of = (words: RegExp) => today.filter((f) => words.test(f.text)).length
+    assert.deepEqual([of(/An ordinary day/), of(/tomatoes has turned/), of(/reading her old mails/), of(/this morning about the radio/), of(/stairs now/)], [2, 3, 4, 5, 6].map((d) => d === day ? 1 : 0), `day ${day}`)
+    assert.equal(of(/she moves/), day < 4 ? 0 : 1, 'the rule about the name')
+  }
+})
+
 test('whoever comes back never wrote what somebody else sent from their address', () => {
   const g = fresh(); toDay(g, 4); write(g, 'bett', 'Is this you?', null, null)
   g.p.run.back = { bett: { since: 4, mails: g.p.run.mail.length } }; delete g.p.run.taken!.bett

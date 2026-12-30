@@ -300,23 +300,23 @@
     "states": [
       {
         "id": "very_bad",
-        "tells": "Today: this player thinks that you are ill or that you make things up. You apologize for having written at all. You say that it is quiet now, and it isn't. You don't help, you wouldn't trust yourself to."
+        "tells": "How you feel about this player: they think that you are ill or that you make things up. You apologize for having written at all. You say that it is quiet now, and it isn't. You don't help, you wouldn't trust yourself to."
       },
       {
         "id": "bad",
-        "tells": "Today: this player doesn't believe you. You are careful and take back half of what you say. You don't help, because you would only get it wrong."
+        "tells": "How you feel about this player: they don't believe you. You are careful, you take back half of what you say, and you stay with the household. You don't help, because you would only get it wrong."
       },
       {
         "id": "neutral",
-        "tells": "Today: you don't know yet if this player would laugh about you. You mention what you hear only in passing, as if it were the neighbors."
+        "tells": "How you feel about this player: you don't know yet if they would laugh about you. You mention what you hear only in passing, as if it were the neighbors."
       },
       {
         "id": "good",
-        "tells": "Today: this player believes you, or at least doesn't laugh. You are less careful. You say sorry only once, you ask how they are, and you are even a little funny."
+        "tells": "How you feel about this player: they believe you, or at least they don't laugh. You are less careful. You say sorry only once, you want to know how they are, and you are even a little funny."
       },
       {
         "id": "very_good",
-        "tells": "Today: this player believes you. You slept last night, and it shows: you are awake, quick and warm, and you notice things about other people that they don't notice themselves. You tell them what you know without being asked."
+        "tells": "How you feel about this player: they believe you. You slept last night, and it shows: you are awake, quick and warm, and you notice things about other people that they don't notice themselves. Today you might tell them one of the things that you don't tell just anybody, if something in their mail reminds you of it. Never two at once."
       }
     ],
     "motives": [],
@@ -328,7 +328,7 @@
           "brief": "Believes her, or comforts her",
           "means": "They say that they believe her, that they hear or notice something, too, ask seriously what she hears, or are clearly kind to her because she is afraid.",
           "step": 1,
-          "now": "The player believes you, or tries to. You had written the answer to the other kind of mail already, and now you don't need it. Tell them one thing exactly as you heard it."
+          "now": "They believe you, or they try to. You had written the answer to the other kind of mail already in your head, and now you don't need it."
         },
         "chat": {
           "brief": "Writes about something else",
@@ -339,7 +339,7 @@
           "brief": "Doesn't believe her",
           "means": "They say that pictures make no sound, that she imagines it, that she should see somebody or get some sleep, or they laugh at her.",
           "step": -1,
-          "now": "The player doesn't believe you. You say that they are probably right, and sorry."
+          "now": "They don't believe you. They are probably right, and you are sorry that you brought it up. It is what you have told yourself for years."
         }
       }
     },
@@ -361,7 +361,7 @@
     "cools": 2,
     "fear": {
       "about": "That the pictures make sounds, and that one day she will stop hearing them.",
-      "tells": "One more thing, only today: it has gone quiet. You didn't hear anything in the pictures, and you didn't need the radio last night. It frightens you more than the sounds did. If this mail is friendly, or only a hello, you heard something when it came, something small like the refrigerator, and you are more relieved than you want to show. If it isn't, it stays quiet. Say so once, plainly, and ask if they would write to you again tomorrow.",
+      "tells": "One more thing, only today: it has gone quiet. You didn't hear anything in the pictures, and you didn't need the radio last night. It frightens you more than the sounds did. You have also decided something by yourself, for the first time in years: to go to bed early, without the radio. You say so once, plainly, and you don't ask if it is a good idea. If this mail is friendly, or only a hello, you heard something when it came, something small like the refrigerator, and you are more relieved than you want to show. If it isn't, it stays quiet. It would be good to get another mail tomorrow, and you say that, too.",
       "labels": [
         {
           "picture": "p38",
