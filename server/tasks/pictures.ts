@@ -25,6 +25,11 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
   /** How many times the player has said somebody's name where it counts. */
   const named = (run: Run, person: string) => run.picks.filter((p) => { const set = story.sets[p.set]; return set?.type === 'picture' && taskOf(set, p.picture)?.names?.[p.description] === person }).length
     + imageTasks.filter((t) => t.names?.[run.choices[t.id]] === person).length
+  /** After somebody's name was said: what it did to them, by how often it was said until now. */
+  function stirred(run: Run, person: string | undefined): { moved?: string } {
+    const all = person && story.stirs?.[person]
+    return all ? { moved: all[Math.min(named(run, person), all.length) - 1] } : {}
+  }
   /** It goes by what was done before the picture, so it doesn't change under the player's own label. */
   function lookOf(run: Run, t: SetTask) {
     if (!t.looks) return undefined
@@ -74,7 +79,7 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
     if (isRight(run, pick)) return null
     if (isHeld(run, pick.picture)) return { text: said[pick.description], stuck: true, full: false }
     const { mercy } = story, minds = mercy?.day === run.day && moodAt(run, mercy.person) <= rank(mercy.person, mercy.grudge)
-    return { text: said[wanted(run, set, task)[0]], stuck: false, full: !!task.stays?.includes(pick.description), ...(minds && { sigh: picksIn(run, set).filter((p) => !isRight(run, p)).length > 1 ? 2 as const : 1 as const }) }
+    return { text: said[wanted(run, set, task)[0]], stuck: false, full: !!task.stays?.includes(pick.description), ...(minds && { sigh: picksIn(run, set).filter((p) => !isRight(run, p)).length > 1 ? 2 as const : 1 as const }), ...stirred(run, task.names?.[pick.description]) }
   }
   /** The same for the whole set, for the squares above the picture. At 100% it is the only sign that a label was right. */
   const marks = (run: Run, set: PictureSet): Work['marks'] => set.corrects ? picksIn(run, set).map((p) => isRight(run, p) || run.spared === p.picture ? 'kept' : isHeld(run, p.picture) ? 'stuck' : 'changed') : null
@@ -120,5 +125,5 @@ export function createPictures({ story, holds }: Tools, { moodAt, rank, feelsLik
     },
     after: (run, set) => ({ corrected: corrected(run, set), marks: marks(run, set), guessed: guessed(run, set) }),
   }
-  return { kind, named, isHeld, isRight, picked, corrected, answerTo, lieTo, linesOf, mend }
+  return { kind, named, stirred, isHeld, isRight, picked, corrected, answerTo, lieTo, linesOf, mend }
 }

@@ -8,7 +8,7 @@ const src = (photo: string) => `${import.meta.env.BASE_URL}p/${photo}.jpg`
 export const Changed = ({ work }: { work: Work }) => work.changed && (
   <figure className="corrected changed" role="status">
     <img src={src(work.changed.photo)} alt={work.changed.alt} />
-    <figcaption>Your last choice has been corrected. This is the one: <b>{work.changed.line}</b></figcaption>
+    <figcaption>Your last choice has been corrected. This is the one: <b>{work.changed.line}</b>{work.changed.moved && ` ${work.changed.moved}`}</figcaption>
   </figure>
 )
 

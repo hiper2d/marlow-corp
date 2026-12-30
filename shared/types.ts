@@ -80,7 +80,7 @@ export type Work = {
   /** Shown after the survey. */
   feedback: Comment[] | null
   /** The last label was not the one that was wanted. This is what it says now, or, if it is `stuck`, still. */
-  corrected: { text: string; stuck: boolean; /** It would have held, but another one does already. */ full: boolean; /** Nobody felt like correcting it, and it costs nothing. */ left?: true; /** Somebody had to correct it and minds: 1 for the first time, 2 for later ones. */ sigh?: 1 | 2 } | null
+  corrected: { text: string; stuck: boolean; /** It would have held, but another one does already. */ full: boolean; /** Nobody felt like correcting it, and it costs nothing. */ left?: true; /** Somebody had to correct it and minds: 1 for the first time, 2 for later ones. */ sigh?: 1 | 2; /** The label said the name of somebody in the picture, and this is what it did. */ moved?: string } | null
   /** What became of each label so far, where the portal corrects them: it stands, it was changed, or it could not be. */
   marks: ('kept' | 'changed' | 'stuck')[] | null
   /** On level 4: which line it had written down before the player took one, what it thinks of them, and how often it was right so far. */
@@ -92,7 +92,7 @@ export type Work = {
   /** Why the last found thing should have gone somewhere else. */
   why: string | null
   /** The photo that the last wrong choice was changed to. */
-  changed: { line: string; photo: string; alt: string } | null
+  changed: { line: string; photo: string; alt: string; /** The other photo would have said that somebody is there, and this is what it did. */ moved?: string } | null
   /** The last floor the player finished. */
   lastFloor: Floor | null
   /** The last sentence the player finished, with the guess. */

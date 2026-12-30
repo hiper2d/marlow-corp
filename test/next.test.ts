@@ -702,6 +702,21 @@ test('saying the name of somebody gets them out: it is counted, and the picture 
   assert.equal(createEngine(next).view('1', play('')).work.length, 1)
 })
 
+test('the portal says that something moved when her name is said, and more each time', () => {
+  const { stirs } = next, e = createEngine(next, () => 0, () => 0, HOLD), p = e.start()
+  const label = (day: number, set: string, picture: string, description: string) => {
+    const s = next.sets[set]; if (s.type !== 'picture') throw new Error(set)
+    Object.assign(p.run, { day, state: `day${day}`, training: null, sets: [set] }); p.run.picks = [...p.run.picks.filter((x) => x.set !== set), ...s.tasks.slice(0, s.tasks.findIndex((t) => t.picture === picture)).map((t) => ({ day, set, picture: t.picture, description: t.right[0] }))]
+    e.act(p, { type: 'pick', picture, description }); return e.view('1', p).work[0].corrected
+  }
+  assert.equal(label(3, 'set03', 'p21', 'd')!.moved, undefined, 'another wrong line does nothing')
+  assert.equal(label(3, 'set03', 'p21', 'b')!.moved, stirs!.bett[0]); assert.equal(label(4, 'set04', 'p24', 'c')!.moved, stirs!.bett[1])
+  assert.equal(label(4, 'set04', 'p24', 'd'), null); label(4, 'set04', 'p24', 'c')
+  Object.assign(p.run, { day: 5, state: 'day5', sets: ['image01'], choices: { v01: 'a', v02: 'b', v03: 'd' } })
+  e.act(p, { type: 'choose', pair: 'v04', option: 'b' }); assert.equal(e.view('1', p).work[0].changed!.moved, stirs!.bett[2])
+  for (const s of stirs!.bett) assert.match(s, /^[\x20-\x7e]+$/)
+})
+
 test('Bett comes back on the evening of day 6 if her name was said three times, and not with two', () => {
   const inHer: Record<string, string> = { p21: 'b', p24: 'c', n06: 'd' }
   const play = (named: string[]) => {

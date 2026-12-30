@@ -21,7 +21,7 @@ const idOf = (t: Current) => t.type === 'picture' ? t.task.picture : t.task.id
 
 export function createTasks(tools: Tools, moods: ReturnType<typeof createMoods>) {
   const { story } = tools, pictures = createPictures(tools, moods)
-  const kinds: { [T in TaskType]: Kind<T> } = { picture: pictures.kind, lights: lights(tools), sentence: sentence(tools), person: person(tools), lost: lost(tools), speaking: speaking(tools), train: train(tools, moods), image: image(tools) }
+  const kinds: { [T in TaskType]: Kind<T> } = { picture: pictures.kind, lights: lights(tools), sentence: sentence(tools), person: person(tools), lost: lost(tools), speaking: speaking(tools), train: train(tools, moods), image: image(tools, pictures) }
   // A set always meets the kind of its own type. TypeScript can't see that, so it is said once, here.
   const kindOf = (type: TaskType) => kinds[type] as unknown as Any
 

@@ -99,6 +99,8 @@ export type Story = Content & {
   /** What somebody who was taken over does when they are asked for help: always, at once, and not well. */
   impostor?: Favors
   whispers?: Whisper[]
+  /** What the portal adds when it corrects a label that said this person's name, for the first time, the second and so on. So one can see that it did something. */
+  stirs?: Record<string, string[]>
   rules: {
     right: number
     wrong: number

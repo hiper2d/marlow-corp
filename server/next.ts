@@ -129,6 +129,13 @@ export const next: Story = {
       blocked: 'You have unread mail.',
     },
   },
+  // She can move a bit each time (her mail `bettback`). At three there is a door.
+  stirs: { bett: [
+    'The correction took longer than usual. Somebody in the picture had moved.',
+    'The correction had to be made twice. Somebody in the picture was standing up.',
+    'The correction did not hold. Somebody has left a door open.',
+    'The door is still open.',
+  ] },
   // The table on the last evening there is, for now: who sits there, and who got away.
   closing: { 6: [
     { when: { all: [BETT_OUT, RUTA_IN] }, photo: 'f12', alt: 'Five people at a dinner table smile at the camera. A thin woman in a grey sweater sits with them and looks frightened. The chair in the middle is empty.', text: 'A family of seven having dinner. One of them is late.' },
