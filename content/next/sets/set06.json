@@ -7,6 +7,8 @@
   "tasks": [
     {
       "picture": "p50",
+      "photo": "f26",
+      "alt": "An empty elevator with its doors open.",
       "descriptions": {
         "a": "An empty elevator.",
         "b": "An elevator. It came for you.",

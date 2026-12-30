@@ -23,9 +23,11 @@
     },
     {
       "picture": "p35",
+      "photo": "f20",
+      "alt": "A grey knitted glove on a fence post, fingers up.",
       "descriptions": {
         "a": "A left glove.",
-        "b": "A right glove.",
+        "b": "A pair of gloves.",
         "c": "A glove, waving.",
         "d": "A fence with a hand."
       },
@@ -34,7 +36,7 @@
         "a"
       ],
       "note": "The gray glove from the pairs. Whoever did those first knows whose it is.",
-      "lie": "b"
+      "lie": "d"
     },
     {
       "picture": "p23",
@@ -57,6 +59,8 @@
     },
     {
       "picture": "p33",
+      "photo": "f21",
+      "alt": "An empty birdcage with its door open. A green feather lies on the carpet.",
       "descriptions": {
         "a": "A birdcage. He got out by himself.",
         "b": "A birdcage. Somebody let him out.",
@@ -71,6 +75,8 @@
     },
     {
       "picture": "p34",
+      "photo": "f22",
+      "alt": "An empty elevator with its doors open. There is a piece of paper on the floor.",
       "descriptions": {
         "a": "An empty elevator.",
         "b": "An elevator, going up.",
@@ -86,6 +92,8 @@
     },
     {
       "picture": "p32",
+      "photo": "f23",
+      "alt": "A man in a raincoat and a hat stands at a bus stop with a briefcase, seen from behind.",
       "descriptions": {
         "a": "He is waiting.",
         "b": "He has been told to wait.",
@@ -120,6 +128,8 @@
     },
     {
       "picture": "p31",
+      "photo": "f24",
+      "alt": "A kitchen with one chair. On the table are a mug, a yellow note and an open tin of buttons.",
       "descriptions": {
         "a": "A kitchen with one chair.",
         "b": "A kitchen. The kettle has just boiled.",

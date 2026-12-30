@@ -252,3 +252,26 @@ The people in t4 have to be six different ones, in pairs. That is the expensive 
 
 `building-dark` (edit of it, for day 7, after the light is off)
 > Edit this photograph. Switch off the light in the one lit window on the top floor: that window is now as dark as all the others, and nobody can be seen in it. Everything else stays exactly the same: the same building, the same framing, the same dark windows, parking lot, street lamp, light and film grain. Photorealistic, the same photograph.
+
+## Days 4 to 6 (2026-12-30)
+
+**f20** (p35, midjourney, `glove-0`)
+> amateur 35mm film snapshot from the early 1990s, slightly faded color, film grain, a single grey knitted glove stuck upright on top of a wooden fence post, fingers up as if waving, wet winter morning, empty suburban garden behind it, overcast light, nobody there --ar 4:3 --v 8.2 --raw
+
+**f21** (p33, midjourney, `birdcage-3`)
+> amateur 35mm film snapshot from the early 1990s, slightly faded color, film grain, an empty birdcage on a stand in an ordinary living room, its little door hanging open, one bright green feather on the brown carpet below it, direct flash, no bird, nobody there --ar 4:3 --v 8.2 --raw
+
+**f22** (p34, midjourney, `elevator-2`)
+> amateur 35mm film snapshot from the early 1990s, slightly faded color, film grain, an empty elevator with its doors open, seen straight from a dim office hallway, bare steel walls inside, fluorescent light, one crumpled piece of paper on the elevator floor, nobody there, no text, no numbers --ar 4:3 --v 8.2 --raw
+
+**f23** (p32, midjourney, `busstop-2`)
+> amateur 35mm film snapshot from the early 1990s, slightly faded color, film grain, a man in a grey raincoat and hat with a briefcase stands alone at a suburban bus stop on a grey afternoon, seen from across the empty road, his face too far away to make out, plain bus stop sign without text --ar 4:3 --v 8.2 --raw
+
+**f24** (p31, midjourney, `onechair-0`)
+> amateur 35mm film snapshot from the early 1990s, slightly faded color, film grain, a small old kitchen, a table with exactly one wooden chair, on the table a mug, a blank yellow sticky note and an open biscuit tin full of buttons, a kettle on the stove, evening, lamp light, nobody there --ar 4:3 --v 8.2 --raw
+
+**f25** (p44, edit, `busstop-gone`)
+> Edit this photograph. Remove the man completely. Only his brown briefcase is left, standing upright on the pavement exactly where he stood. Nobody is in the picture. Everything else stays exactly the same: the same framing, light, colors and film grain. Photorealistic, the same photograph.
+
+**f26** (p50, edit, `elevator-clean`)
+> Edit this photograph. Remove the crumpled piece of paper from the elevator floor. The floor is clean and empty. Everything else stays exactly the same: the same framing, light, colors and film grain. Photorealistic, the same photograph.

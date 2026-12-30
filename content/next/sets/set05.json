@@ -112,6 +112,8 @@
     },
     {
       "picture": "p44",
+      "photo": "f25",
+      "alt": "A bus stop. A briefcase stands on the pavement. Nobody is there.",
       "descriptions": {
         "a": "A bus stop. Nobody is waiting.",
         "b": "A bus stop. He ran after it.",
