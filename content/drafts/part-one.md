@@ -6,7 +6,7 @@ Written 2026-12-29. It replaces days 1 to 9 of the second version and `next-days
 
 **The one rule the player has to learn:** say their name. In every picture with a coworker in it, one line names them, and it costs points.
 
-**Built so far (2026-12-29):** the dinner, all the way. Two differences: the desk with the cardigan is on day 3 and not on day 2, and Bett writes on the evening of day 6, because no day 7 exists yet. Odile, Abel and the old days 2 to 6 around it are still there. "Seven" has no consequence for Ruta yet, and the offices of day 5 are one photo and four lines.
+**Built so far (2026-12-29):** the dinner, all the way. Two differences: the desk with the cardigan is on day 3 and not on day 2, and Bett writes on the evening of day 6, because no day 7 exists yet. The old days 2 to 6 around it are still there. Pike is in since 2026-12-30: he can't be lost, Colm (very good, any day) and Nev (good, from day 5) give his address, and it can be guessed. He says that there is a way to the machine and that he won't put it into a mail this week. **Day 7 or later has to keep that promise.** "Seven" has no consequence for Ruta yet, and the offices of day 5 are one photo and four lines.
 
 ## One line a day
 
@@ -97,9 +97,7 @@ Everything for the story: day 2, 4, 5, 6 cost 5 each, Colm 15, each train 5, the
 
 ## What goes
 
-Odile, Abel, Lost property, the paranoia numbers, the last train that ignores the choice, the radio, the lost note, writing samples.
-
-What hangs on Odile and Abel in days 1 to 6: list it with a search before taking them out. Abel's joke about the wrong lines moves to Pike.
+Odile and Abel (gone since 2026-12-30), Lost property, the paranoia numbers, the last train that ignores the choice, the radio, the lost note, writing samples.
 
 ## The first piece: the dinner, all the way
 

@@ -17,7 +17,9 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
   - [ ] round 3, all six days, with Choose the image, the last picture and Wendy's mail about the score
   - [x] "A family of seven" costs Ruta (2026-12-29): after clocking out on day 6 the portal shows the table once more, with whoever sits at it. Four pictures. Once day 7 exists, she has to be gone that morning, too
   - [x] "Choose the image" on day 5 (2026-12-29), four rounds, in place of Lost property. `server/tasks/image.ts`, `content/next/sets/image01.json`. No stranger has played it yet
-  - [ ] take out Odile and Abel. What hangs on them (searched 2026-12-29): `people.json`, `moods.json` (Wendy and Nev give Odile's address, Colm gives Abel's), `voices` and `TRAINS` in `server/next.ts`, two prompts, a facts page and two answer pages, two evening mails, the signs in `train01.json`, one pair in `surveys/set05.json` (Odile), the drawing in `Rails.tsx`, lines in `knows/nev.txt` and `knows/wendy2.txt`, 25 places in `test/next.test.ts`, the fake writer and the live test. The remarks of day 2 don't use her name but her signature (`day2.txt`, survey 2). Colm gets Pike's address to give, in the same step
+  - [x] take out Odile and Abel, Pike comes in (2026-12-30): `pike` in `content/next/`, four badge photos. He was let go seven years ago, the work came anyway, and he writes the three wrong lines. Some of them are simply true, for whoever is in the picture. Colm and Nev lead to him, a remark on day 5 gives a reason to ask. **Nobody has read a real mail of his yet** (seven lines in `test:live:next`)
+  - [x] the portal says that somebody moved, each time Bett's name is said (2026-12-30, `stirs` in `server/next.ts`). A remark from round 2
+  - [x] review, 2026-12-30: whoever let Wendy put the label with the name right lost Bett by it, and on day 6 Ruta, too. Now the points come back and what was said stays said (`was` in a pick)
   - [x] the living Bett (step 6): built 2026-12-29. **Nobody has read a real mail of hers from the game yet:** `npm run test:live:bett`
   - [ ] fear and friendship still take Ruta and Colm (`fearAt`). On paper they no longer decide that, only labels do. So a player who saves Bett and never writes to Ruta finds Ruta at the table. Change it together with day 7
   - [ ] real models have to write one full game (Simona or Alex: needs keys)
@@ -41,7 +43,7 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
   - **After being saved:** ruder, not grateful, still writing. Each knows something about where the AI is, but never the only source.
   - **Taken again:** once, late, never by chance: a picture with an empty place and a line with their name. Twice is for good, and somebody says so before.
   - **Colm:** the light with his name can be kept on (costs points), or a train brings him back later.
-- To solve on paper: Odile and Abel are built into days 1 to 6 (hints, remarks, moods, tests). List what hangs on them before taking them out. What happens to the replacement when the real one comes back?
+- To solve on paper: what happens to the replacement when the real one comes back?
 
 **Anchors (Alex, 2026-12-29, high (Alex)).** "Your story details and connections are often too tiny. The core things have to be simpler." The measure is the dinner: an empty chair, a scared coworker, then she sits in it. He never saw that the falling number had to do with the photos. Rules for step 2 and everything after it:
 
@@ -102,7 +104,7 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 
 *The one who cares about people finished, too, was never bored, and got Bett back.* "Five was the truth from day 1." Both felt relieved and proud at the last picture, and both worry about "Gordon says good night. We asked him."
 - [x] Took the lamps for a way to stop the train, and waited. The page says now that nothing stops a train.
-- [ ] Thought that saving Bett had failed until her mail came, because every label was "corrected". Only Ruta's sentence says otherwise. The dinner of day 6 shows it, but not everybody trusts it. Perhaps the box after such a label should sound different.
+- [x] Thought that saving Bett had failed until her mail came, because every label was "corrected". The box says now that somebody in the picture moved, stood up, left a door open (2026-12-30).
 - [ ] Their score fell to 5% and stopped mattering. The notices were what frightened them. Is a score of 5% a game at all?
 - [ ] Glove (day 4): left or right can't be seen, and friends didn't know (stand-in answers). Look at it with real ones.
 - Declined: "Nev gave me a wrong line for the elevator". Two lines are right there, and it was one of them.

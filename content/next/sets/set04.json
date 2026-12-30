@@ -7,6 +7,8 @@
   "tasks": [
     {
       "picture": "p36",
+      "photo": "f19",
+      "alt": "An office building at night. All windows are dark except one on the top floor. Nobody can be seen in it.",
       "descriptions": {
         "a": "An office building at night. Somebody is working late.",
         "b": "An office building at night. The cleaners have just arrived.",

@@ -241,3 +241,14 @@ Alex likes the drawn style and wants it for all of them (2026-12-28). Kept in ca
 | t4 | Edit of t0: on **each** track one adult in office clothes lies across the rails, tied with rope, awake and unhurt, looking up. The train is still far away. |
 
 The people in t4 have to be six different ones, in pairs. That is the expensive part: one edit per person and track, put together by a script.
+
+## The building, for days 4 and 7 (2026-12-30)
+
+`building-night-1` (midjourney, for day 7: the man in the window is only a shape, so Colm keeps his four faces)
+> amateur 35mm film snapshot from the early 1990s, a plain concrete office building at night seen from the street, eight floors, every window dark except one single lit window on the top floor, the small dark silhouette of a man standing in that window, empty parking lot, one street lamp, film grain, slight blur, unsettling and quiet --ar 4:3 --v 8.2 --raw
+
+**f19** (edit of it, day 4)
+> Edit this photograph. Remove the man from the lit window on the top floor. The window stays lit in the same warm orange, and the room behind it is empty, nobody is there. Everything else stays exactly the same: the same building, the same framing, the same dark windows, parking lot, street lamp, light and film grain. Photorealistic, the same photograph.
+
+`building-dark` (edit of it, for day 7, after the light is off)
+> Edit this photograph. Switch off the light in the one lit window on the top floor: that window is now as dark as all the others, and nobody can be seen in it. Everything else stays exactly the same: the same building, the same framing, the same dark windows, parking lot, street lamp, light and film grain. Photorealistic, the same photograph.
