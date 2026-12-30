@@ -168,12 +168,16 @@ function Portal({ view, error, act }: PageProps) {
   )
 }
 
+/** The grey row above a list. On a phone the list has one column and no row. */
+export const Columns = ({ names }: { names: [string, string] }) => <div className="columns" aria-hidden="true">{names.map((n) => <span key={n}>{n}</span>)}</div>
+
 function Inbox({ mail, late }: { mail: Mail[]; late: string[] }) {
   return (
     <>
       <h2>Inbox</h2>
       <p className="row"><a className="button" href="#write">Write a mail</a><a className="button" href="#sent">Sent mail</a></p>
       {late.length > 0 && <p role="status">The mail is slow today. Not opened yet: {late.length === 1 ? 'your mail' : 'your mails'} to {[...new Set(late)].join(', ')}. You don't need to send {late.length === 1 ? 'it' : 'them'} again.</p>}
+      <Columns names={['From', 'Subject']} />
       <ul className="well list">
         {[...mail].reverse().map((m, i, all) => (
           <li key={m.id}>
@@ -237,6 +241,7 @@ function WorkList({ work }: { work: Work[] }) {
     <>
       <h2>Today's work</h2>
       {work.length === 0 && <p className="well body">There is nothing to label today.</p>}
+      {work.length > 0 && <Columns names={['Task', 'Status']} />}
       <ul className="well list work">
         {work.map((w) => (
           <li key={w.number}><a href={`#labeling/${w.number}`} className={w.finished ? '' : 'unread'}>
@@ -305,7 +310,7 @@ function Guessed({ work }: { work: Work }) {
 function Quality({ now }: { now: number }) {
   const last = useRef(now), [step, setStep] = useState(0)
   useEffect(() => { if (now !== last.current) { setStep(now - last.current); last.current = now } }, [now])
-  return <span className="well">Quality {now}%{step !== 0 && <b key={now} className={step < 0 ? 'lost' : 'won'} onAnimationEnd={() => setStep(0)}>{step < 0 ? `-${-step}` : `+${step}`}</b>}</span>
+  return <span className="well quality">Quality {now}%{step !== 0 && <b key={now} className={step < 0 ? 'lost' : 'won'} onAnimationEnd={() => setStep(0)}>{step < 0 ? `-${-step}` : `+${step}`}</b>}</span>
 }
 
 /** If a picture can't be loaded, the frame says what is in it. */

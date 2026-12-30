@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Training, View } from '../../shared/types.ts'
-import type { PageProps } from './App.tsx'
+import { Columns, type PageProps } from './App.tsx'
 
 /** How far the player has read, so that a look at the mail or a reload doesn't start the slides again. Gone with the tab. */
 const READ = 'marlow-slide'
@@ -64,6 +64,7 @@ export function Trainings({ view, number }: { view: View; number?: string }) {
       <h2>Training</h2>
       <p>{view.training ? 'One training is waiting for you.' : 'You have finished every training there is today.'}</p>
       {view.training && <p><a className="button primary" href="#training">Go to training</a></p>}
+      {view.courses.length > 0 && <Columns names={['Training', 'Status']} />}
       <ul className="well list work">
         {view.courses.map((c, i) => <li key={i}><a href={`#training/${i + 1}`}><span>{c.title}</span><span>Finished. Read it again</span></a></li>)}
         {view.courses.length === 0 && <li className="none">Nothing finished yet.</li>}

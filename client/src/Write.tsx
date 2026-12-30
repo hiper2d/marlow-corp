@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { DOMAIN, MAIL_LIMITS, type Mail, type SentMail, type View } from '../../shared/types.ts'
-import { go, type PageProps } from './App.tsx'
+import { Columns, go, type PageProps } from './App.tsx'
 
 type Draft = { key: string; to: string; subject: string; body: string }
 const DRAFT = 'marlow-draft:'
@@ -78,6 +78,7 @@ export function Sent({ mail }: { mail: SentMail[] }) {
     <>
       <h2>Sent mail</h2>
       <p><a className="button" href="#inbox">Back to inbox</a></p>
+      {mail.length > 0 && <Columns names={['To', 'Subject']} />}
       <ul className="well list">
         {mail.length === 0 && <li className="none">You have not written to anyone.</li>}
         {[...mail].reverse().map((m) => <li key={m.id}><a href={`#sent/${m.id}`}><span>{name(m.to)}</span><span>{m.subject} ({m.state.toLowerCase()})<small>{m.body}</small></span></a></li>)}
