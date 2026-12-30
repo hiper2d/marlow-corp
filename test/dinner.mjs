@@ -1,5 +1,5 @@
 // node test/dinner.mjs: the dinner all the way, in a real browser. Bett's name is clicked wherever she is in the picture, and on the evening of day 6 she writes.
-// "desk" says her name four times and "phone" only twice, so both endings of it are seen. Screenshots land in shots/.
+// "desk" says her name three times, only after Ruta has explained the rule, and "phone" twice, so both endings of it are seen. Screenshots land in shots/.
 import { spawn } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -14,7 +14,7 @@ const servers = [['test/ai-server.ts'], ['node_modules/vite/bin/vite.js', 'clien
 process.on('exit', () => { servers.forEach((s) => s.kill()); rmSync(dir, { recursive: true, force: true }) })
 for (let i = 0; !await fetch(`http://127.0.0.1:${PORT}/api/health`).then((r) => r.ok, () => false); i++) { if (i > 100) throw new Error('the servers did not start'); await new Promise((r) => setTimeout(r, 100)) }
 
-await Promise.all([['desk', 1280, 900, 'localhost', ['p21', 'p24', 'v04', 'n06'], 'who had my CUP'], ['phone', 390, 844, '127.0.0.1', ['p24', 'v04'], 'Dinner']].map(async ([size, w, h, host, named, last]) => {
+await Promise.all([['desk', 1280, 900, 'localhost', ['n07', 'v04', 'n06'], 'who had my CUP'], ['phone', 390, 844, '127.0.0.1', ['p24', 'v04'], 'Dinner']].map(async ([size, w, h, host, named, last]) => {
   const url = `http://${host}:${PORT}/?next`, p = await open(url, w, h), seen = []
   const until = async (js) => { for (let i = 0; i < 300; i++) { if (await p.eval(`!!(${js})`).catch(() => false)) return; await p.wait(50) } await p.shot(`${D}dinner-fail-${size}.png`); throw new Error(`${size}, never: ${js}`) }
   const has = (t) => until(`document.body.innerText.includes(${JSON.stringify(t)})`)
