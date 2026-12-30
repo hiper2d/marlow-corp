@@ -133,6 +133,17 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 - [ ] Felt guilty about Bett without knowing why, and suspects "An empty desk" again. Ruta's mail about it comes later on day 4.
 - Declined: Helpdesk refuses a request nobody made (that is the joke).
 
+*The impatient one on a phone played the FIRST version, days 1 to 6, and would go on at once ("I want Ruta back").* Best: "Your last label could not be corrected", then "It's on". Stopped caring about the score after the radio, ended on 76%. All of this is about the version that is online:
+- [ ] Day 6: only the last line of the Letters mail says that there is room for one label. A skimmer learns it after using it and feels tricked. Say it earlier in the mail.
+- [ ] Day 5, the table with the soup: the wanted line was the player's own "chair free next to the window", and there is no window. Cost 5 points.
+- [ ] Day 3: "costs you nothing" comes after the wedding, the next odd pick costs 5.
+- [ ] Clock out on day 5 lists an optional task next to the unread mail as if it had to be done.
+- [ ] After a set the Labeling button stays on the remarks page.
+- [ ] A reload starts the training slides from the beginning.
+- [ ] Phone, day 6: the second and third calls open scrolled down, the title is hidden.
+- [ ] Boring: the second round of Lights out on day 4, the slides on day 1, "Who is speaking?" (just alternates 1, 2, 1, 2).
+- Test plays: give every stranger a folder of their own. Two shared `$TMPDIR` and one overwrote the other's script.
+
 - Round 1 asked for round 2: start on day 4 (`test/strangers.ts 4 2`), one of them kind to Bett, and more time.
 
 ## The rework (Alex's file is ready, 2026-12-28)
