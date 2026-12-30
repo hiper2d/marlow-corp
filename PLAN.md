@@ -120,7 +120,7 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 - [x] "Be quiet" to the parrot promised silence until tomorrow, and then it spoke again. It says "unless it matters" now (also online).
 - [ ] "Spare lamps: 3" says what lamps don't do, not where they come from.
 - [ ] Wanted to write to the anonymous one who liked "He ran after it". Good sign. Could be a way into the next days.
-- [ ] Maybe Colm's note arrived twice. Not seen by me; check it.
+- [x] Maybe Colm's note arrived twice. It doesn't: a test goes through four different games and no mail of the story comes twice. I think it was their script.
 - The false Nev felt worst of all. That is what it's for.
 
 - Round 1 asked for round 2: start on day 4 (`test/strangers.ts 4 2`), one of them kind to Bett, and more time.

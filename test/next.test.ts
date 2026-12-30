@@ -837,3 +837,13 @@ test('whoever has a low score on day 5 hears what it leads to', () => {
   const comes = (score: number) => { const g = fresh(); toDay(g, 4); assert.ok(workDay(g.e, g.p, any(0))); g.p.run.quality = score; g.p.run.notices = 0; g.e.act(g.p, { type: 'clockIn' }); return g.p.run.mail.some((m) => 'text' in m && m.text === 'yournumber') }
   assert.deepEqual([comes(79), comes(80)], [true, false])
 })
+
+// A stranger thought that they had seen Colm's note twice.
+test('no mail from the story comes twice, whatever one answers', () => {
+  for (const from of [0, 1, 2, 3]) {
+    const g = fresh(); toDay(g, 6, from); g.p.run.notices = 0; assert.ok(workDay(g.e, g.p, any(from)))
+    const sent = g.p.run.mail.flatMap((m) => 'text' in m && !m.text.startsWith('warning') ? [m.text] : []) // the test takes back every notice, so they repeat
+    assert.ok(sent.includes('day6') && sent.length > 20, `${sent.length} mails`)
+    assert.deepEqual(sent.filter((t, i) => sent.indexOf(t) !== i), [], `answers from ${from}`)
+  }
+})
