@@ -9,16 +9,19 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
 - [x] 0. Keep the first version before it changes: `docs/first-version/`, an article with pictures and GIFs (2026-12-29).
 - [x] 1. **The menu** (2026-12-29): online with the first version, played by three strangers.
 - [x] 2. **The design on paper:** `content/drafts/part-one.md` (2026-12-29). It says what is built and where that differs. What Alex says about it wins. The rule was: every set with its days, lines, logic and what happens if the player does nothing; who can be lost and how they come back; the way to the server day by day, with a second source for every piece. A task that doesn't take or save somebody, show what the AI wants or lead to the server goes.
-- [ ] 3. **The pictures:** the dinner of days 1 to 4 and 6, the desk, one office and six badges are in the game (`art/PROMPTS.md`, first chapter). Missing: scared and replaced photos for Ruta and Colm, Pike, three empty offices, the building, the trains.
+- [ ] 3. **The pictures:** the dinner of days 1 to 4 and 6, the desk, one office and six badges are in the game (`art/PROMPTS.md`, first chapter). Ruta's scared and replaced photos, four last tables, a kitchen, a hallway and three empty offices came on 2026-12-29 (evening). Missing: scared and replaced photos for Colm, Pike, the building, the trains.
 - [x] 4. A short version to Alex: in the report of 2026-12-29. Then build piece by piece.
 - [ ] 5. **The first piece he can play: the dinner, all the way.** In work, step 2 (test plays). Built: photos, badges, the line with her name, Ruta's plain mail, Bett's return on the evening of day 6. Tests: `test/next.test.ts`, `npm run play:dinner`. Left:
   - [x] round 1 of strangers, remarks below
-  - [ ] round 2, in which somebody gets her back
-  - [ ] "A family of seven" has to cost Ruta something, or stop looking like it does
-  - [ ] "Choose the image" as a task of its own for day 5 (one line, four offices)
+  - [x] round 2, in which somebody gets her back (2026-12-29, the skimmer did)
+  - [ ] round 3, all six days, with Choose the image, the last picture and Wendy's mail about the score
+  - [x] "A family of seven" costs Ruta (2026-12-29): after clocking out on day 6 the portal shows the table once more, with whoever sits at it. Four pictures. Once day 7 exists, she has to be gone that morning, too
+  - [x] "Choose the image" on day 5 (2026-12-29), four rounds, in place of Lost property. `server/tasks/image.ts`, `content/next/sets/image01.json`. No stranger has played it yet
   - [ ] take out Odile and Abel. What hangs on them (searched 2026-12-29): `people.json`, `moods.json` (Wendy and Nev give Odile's address, Colm gives Abel's), `voices` and `TRAINS` in `server/next.ts`, two prompts, a facts page and two answer pages, two evening mails, the signs in `train01.json`, one pair in `surveys/set05.json` (Odile), the drawing in `Rails.tsx`, lines in `knows/nev.txt` and `knows/wendy2.txt`, 25 places in `test/next.test.ts`, the fake writer and the live test. The remarks of day 2 don't use her name but her signature (`day2.txt`, survey 2). Colm gets Pike's address to give, in the same step
-  - [ ] the living Bett (step 6), then real models have to write one full game (Simona or Alex: needs keys)
-- [ ] 6. **Living characters,** `handoffs/in/2026-12-29-simona-living-characters.md` and the folder `2026-12-29-bett-trial/`: a life for each, they may invent private things, what they invent is saved, goals instead of messages. After the menu, Bett first. Simona goes on working on the stories. Martin's desk stays Martin's, only the cardigan on it is Bett's, so what saves her is that the cardigan stays hers.
+  - [x] the living Bett (step 6): built 2026-12-29. **Nobody has read a real mail of hers from the game yet:** `npm run test:live:bett`
+  - [ ] fear and friendship still take Ruta and Colm (`fearAt`). On paper they no longer decide that, only labels do. So a player who saves Bett and never writes to Ruta finds Ruta at the table. Change it together with day 7
+  - [ ] real models have to write one full game (Simona or Alex: needs keys)
+- [ ] 6. **Living characters,** `handoffs/in/2026-12-29-simona-living-characters.md` and the folder `2026-12-29-bett-trial/`: a life for each, they may invent private things, what they invent is saved, goals instead of messages. After the menu, Bett first: **she is built** (`alive` in `server/next.ts`, rules in `content/next/prompts/alive.txt`). What she invents isn't collected in a list, she simply sees all her mails (60 at most): nothing to extract, nothing to lose. Next, once Alex likes her: Ruta, then the new Bett with a page of her own. Simona goes on working on the stories. Martin's desk stays Martin's, only the cardigan on it is Bett's, so what saves her is that the cardigan stays hers.
 
 **Where it stops (Alex, 2026-12-29, 14:14 UTC, high (Alex)).** "We don't need the full version yet - we stop at the terminal and the command. Once connected - we'll see what should be there. It will be the second part of the story." So:
 
@@ -55,7 +58,7 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 
 **Attitudes on a debug page (Alex, 2026-12-29, 18:54 UTC, high (Alex)): done.** `MARLOW_DEBUG`, on with `npm run dev` and `dev:next`, never online. The taskbar says what the last mail did, a click shows every step with its reason. His reaction is missing. What it showed at once:
 
-- [ ] Whoever never writes to Wendy is at "can't stand you" on the morning of day 3 and again on day 4, without having done anything. Look at it: is that meant for a player who is only quiet?
+- [x] Whoever never writes to Wendy was at "can't stand you" on day 3. In the second version silence goes no lower than "doesn't like you" now (2026-12-29).
 - [ ] The fear isn't on the page. Offered to Alex.
 - [x] Alex restarted and saw nothing new (19:22 UTC): his saved game was one of the first version. With `dev:next` every new game is now the second version, the login window says so, and the taskbar shows the version.
 
@@ -67,16 +70,36 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 
 - [x] Odile's remark on day 5 was about swings that are no longer in the set. It's the bus stop now.
 - [x] Gordon's rule for day 6 ("take the line with that somebody in it") was wrong for the dinner. He now says that the chairs are still counted.
-- [ ] Both took "An empty desk" on day 3 and then thought that they had caused it. It happens anyway. Good feeling, wrong rule: Ruta's mail or the badge has to say that it can still be undone.
-- [ ] The score has no visible consequence at 66%, so chasing points felt hollow. Then naming her isn't a sacrifice either. Important.
+- [x] (Ruta says now that she took it, too, and that it isn't too late) Both took "An empty desk" on day 3 and then thought that they had caused it. It happens anyway. Good feeling, wrong rule: Ruta's mail or the badge has to say that it can still be undone.
+- [x] (On day 5 Wendy writes what happens below 70, if the score is under 80. See if it is enough) The score has no visible consequence at 66%, so chasing points felt hollow. Then naming her isn't a sacrifice either.
 - [ ] Pictures of days 2 and 3 with several fitting lines are no fun for somebody who doesn't write. Fewer of them, or none.
 - [ ] The pairs on day 4 are "the same again". They are to become the talk with the AI anyway.
 - [ ] Boring: training on day 1, the middle of day 2.
-- [ ] Wendy's face goes from "likes you" to "doesn't know you well" after a refusal. The words sound like a bug.
-- [ ] "Clock out" says "not finished" without saying where, and needs a second press.
+- [x] (It says "isn't sure about you" now) Wendy's face goes from "likes you" to "doesn't know you well" after a refusal. The words sound like a bug.
+- [x] "Clock out" says "not finished" without saying where: it lists what is left, with links (also online). The second press stays, it is a question before leaving.
 - [ ] A picture's description gives away what one should see. AI strangers read it, so tell them not to, or they notice too much.
 - Declined: the pickles in Lost property (goes anyway), Nev's wrong answer on day 5 (meant like that).
-- For round 2: start on day 4 (`test/strangers.ts 4 2`), one of them kind to Bett, and more time.
+
+**The dinner, round 2 (2026-12-29, evening).** Two strangers from day 4 on, fake writer, still with Lost property on day 5.
+
+*The skimmer on a phone finished, wrote two mails, and got Bett back.* Said why: "each time I said her name she could move a bit". Best shock: Bett behind the glass. Remembers the four dinners. Would go on "right away".
+- [x] Bett's mail was one of five that evening and nearly missed. It comes last now and lies on top.
+- [x] Lost property: "the driest part". Gone from day 5.
+- [ ] The score fell from 89 to 51 and "only a notice followed, so I stopped caring". They played without Wendy's new mail. Ask the next ones.
+- [ ] The last train that ignores the choice: "unfair, but good unfair". On paper the choice counts. Think again before changing it. One line of text is easy to miss, a picture would help.
+- [ ] The false Nev on day 5: the correction showed a third line, so it looked like a mistake and not like a lie.
+- [ ] "You" pictures on day 6 where all four lines say "you" are a guess for somebody who doesn't write.
+- Not clear to them, and all right: who Martin is, whether Colm can come back.
+
+*The one who cares about people finished, too, was never bored, and got Bett back.* "Five was the truth from day 1." Both felt relieved and proud at the last picture, and both worry about "Gordon says good night. We asked him."
+- [x] Took the lamps for a way to stop the train, and waited. The page says now that nothing stops a train.
+- [ ] Thought that saving Bett had failed until her mail came, because every label was "corrected". Only Ruta's sentence says otherwise. The dinner of day 6 shows it, but not everybody trusts it. Perhaps the box after such a label should sound different.
+- [ ] Their score fell to 5% and stopped mattering. The notices were what frightened them. Is a score of 5% a game at all?
+- [ ] Glove (day 4): left or right can't be seen, and friends didn't know (stand-in answers). Look at it with real ones.
+- Declined: "Nev gave me a wrong line for the elevator". Two lines are right there, and it was one of them.
+- Good: naming her, the radio and the stairs were understood as saving people. Odile's bus stop, Terry and Martin stayed riddles.
+
+- Round 1 asked for round 2: start on day 4 (`test/strangers.ts 4 2`), one of them kind to Bett, and more time.
 
 ## The rework (Alex's file is ready, 2026-12-28)
 

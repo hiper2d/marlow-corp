@@ -54,8 +54,6 @@
 - **Fifth stranger (2026-12-26), day 5 only,** started from a prepared save and read the inbox first. Could see the pictures. Understood the radio before the pick, because of Ruta's mail that morning. "Best moment of the day."
   After it they feared for whoever belonged to the next picture (the table for one) and gave up points for nobody. That fear is worth more than the radio. Day 6 can use it.
   The score was back at 100 in the evening, so the price was gone. **A sacrifice that heals by itself isn't one.** Now the best possible score stays five lower, and Gordon's is 85.
-  "The soup was too the wrong shoe" looks broken to a careful player: endings carried over from day 3 are nonsense if the player played nonsense. Pairs still too easy, "the warm, tidy one is always the machine".
-  A save prepared by a script makes a good test of one single day: four minutes instead of twelve.
 
 ## Days 6 and 7 (2026-12-26)
 - **Holding somebody has to be done again every day,** and there is one more person than there are hands. That is the whole second week. It needs no new rule, only the old one and a second name.
@@ -98,10 +96,6 @@ bottom, backside or rear, with "basket", with or without a space or a dash. Nobo
 ## Tasks
 At L1 and L2 a game must be solvable without guessing, or people blame the game and not MARLOW.
 
-## Training, guests, music (2026-12-25)
-- Training repairs the score. Without it a rebel is simply fired; with it, disagreeing has a price instead of an
-  end. Its quiz also shows what the company calls right this week, which is a clue.
-
 ## Moods (2026-12-26)
 - A misjudged mail reads like a bug, not like a mood. Sentences that depend on a verdict must also be true if the verdict is wrong.
 - Bett's "lovely to hear from you" is what she would never say, and on day 4 she says it. Wait for somebody to notice.
@@ -138,7 +132,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 ## Open
 - Can a player tell "it's getting weird" from "it's broken"? In a game more than in a text. The portal should
   confirm the wrong thing in its own calm voice ("Rooms occupied: 3. Rooms occupied: 4.").
-- Too much of a pattern: every task 1, 2, 3, 4. One of them should stay normal to the end, and that should bother you.
 - Being fired must feel earned, never like a parser misread a mail. Warnings come first, always.
 
 ## Tech notes
@@ -169,3 +162,8 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 
 **2026-12-29, who writes the wrong lines.** The secret coworker does, and they are ways out. That is why a wrong answer can save somebody. One person now does what two did, and the rule of the whole game has a face.
 - "Nobody is in this office", and the photo they want is the one with Bett in it. The player has to call her nobody. That needs no explanation at all.
+
+**2026-12-29, evening.** Bett counted children in school photographs for nineteen years, and once there was one too many, and she signed. That is why she won't write six. One reason in the past does more for a person than ten facts about the company. Everybody needs one: what is Ruta's? Whose radio was it?
+- The second office photo without her was lying around from the first try. The same room, the same lamps, only nobody at the glass. I didn't plan the twin, and it is the scariest thing on that page.
+- The best state of the last table is the picture from day 1. Five people, an empty chair, and the form has to admit it: "This label could not be corrected."
+- An edit of an edit had turned one of the five into somebody famous. Go back to the first picture, always, and look at every face, not only at the new one.

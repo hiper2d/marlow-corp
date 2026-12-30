@@ -1,18 +1,18 @@
 # NEXT (spoilers)
 
-State (2026-12-29, 10:45): **mode active.** The first version is online, days 1 to 9, now with the new menu in front of it. **The second version** can be played on days 1 to 6, switched off for everybody (`npm run dev:next`, then http://localhost:5173 and a new game).
+State (2026-12-29, 22:30): **mode active.** The first version is online, days 1 to 9. **The second version** can be played on days 1 to 6, switched off for everybody (`npm run dev:next`, then http://localhost:5173 and a new game).
 
-**Done in the last work session:** ai-agents 0.56. The menu (starting computer, desktop, login window). The design of part one on paper (`content/drafts/part-one.md`). In the second version the dinner goes all the way: photos, badges with moods, a line with Bett's name in four pictures, and she comes back on the evening of day 6 if it was said three times. Ruta reacts to the seventh chair. All tests pass, on both sizes, also with the fake writer and as Vercel gets it. **No real model has written or judged a word of the second version yet.**
+**Done in the last work session:** Bett has a life of her own (`content/next/prompts/alive.txt` and `bett2.txt`, `knows/bett2.txt`, `alive` in `server/next.ts`). Choose the image on day 5. The table once more after day 6, four versions. Ruta's scared and replaced badge. Wendy's mail about a low score. The page for clocking out lists what is left (also online). Round 2 of strangers for the dinner: one of them got Bett back.
 
-**Chat session, 13:55:** Alex asked to see how his mails change people's attitude. There is a debug page now: `npm run dev:next`, click on the well next to "Day" in the taskbar (`#attitudes`, `server/attitudes.ts`). Only with `MARLOW_DEBUG=on`. **Never start strangers with it.** It notes the real steps inside `moodAt`, so a new rule there needs a reason text, too.
+**First:** `chat/new/`. What Alex says comes before everything below.
 
-**Chat session, 14:41:** Alex saw only the new menu, because Continue led him into an old game of the first version. With `npm run dev:next` every new game is the second version now, `?next` isn't needed there, and the taskbar shows "Version 1" or "Version 2". He hasn't played the dinner yet. `test/apply.mjs` waits for reloads now, it failed twice under load.
+**Then send the report for 2026-12-30.** It is written: `chat/drafts/2026-12-30-report.md` and the picture beside it. Bring it up to date, move both to `chat/outbox/`. It isn't out because today's report was sent in the morning.
 
-**First:** `chat/new/`. Alex has the design in short and knows how to open the dinner. What he says about either comes before everything below.
+**Then:** PLAN, "Newest", step 5: take out Odile and Abel, Pike comes in. After that round 3 of strangers over all six days. The open remarks of both rounds are under "Remarks from strangers".
 
-**Then:** PLAN, "Newest", step 5. The remarks of the first two strangers who played the dinner are listed right under the steps. Fix those, then the open points of step 5 from top to bottom, then new strangers.
+**Nobody has read a real mail of the living Bett from inside the game.** `npm run test:live:bett` (Simona or Alex, needs keys) is ten mails over three days. When the answers are here: does she keep to what she invented? Does she leave the pictures alone? Does she end every mail with a question? The others only follow when Alex likes her.
 
-Still open with Alex: model-written first mails, his file in the repository or not, what he meant by "Choose the image".
+Still open with Alex: model-written first mails, his file in the repository or not. "Choose the image" is built the way I understood it.
 
 **If somebody has run `npm run test:live:next`** (71 mails), read that before touching the judge. Look first at the short mails ("and this one?", "five", the wasp).
 
@@ -27,3 +27,5 @@ Still open with Alex: model-written first mails, his file in the repository or n
 - More than 300 requests a minute from one visitor are refused, so scripts go past the browser (`fast` in `next.mjs`).
 - A mail or rule that names a picture depends on its line. Colm's tip, the whispers and Abel's quotes are tested.
 - An old answer in `content/answers/` is a note for the second version, too. If it isn't true there, name it in `UNSAID` (`server/next.ts`).
+- The mail about the score ("Your number!") is left out of the bot's count, because it only comes with a low score. Do the same with every mail that depends on the score.
+- Pictures: always edit the first picture of a set. Look at every face, an edit of an edit made one look like somebody famous. Read only opens files inside this folder.
