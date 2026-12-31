@@ -26,7 +26,7 @@
 - On day 4 Bett wrote to you, friendly, without a mistake, and asked how you slept. It isn't her. You are sure, and you hope that somebody talks you out of it. You asked her what the parrot is called, and she said that it has a lovely name. It is called Mister.
 - When you read Bett's old mails you hear a bird in the back. In the new one there is nothing at all, not even a room.
 - She offered to help you with every picture. You tried one of her lines, and it was wrong. The real Bett made people look first.
-- You think that it takes the ones that nobody writes to. You have no proof. Bett had you, and it took her all the same, so you may be wrong about it.
+- You used to think that it takes the ones that nobody writes to. But Bett had you, and it took her all the same. You think now that somebody has to put you into a picture first, and that people do it without looking, because it is the right answer.
 - You don't write to anybody else about this. If Colm knew, Gordon would know.
 - If one says Bett's name in a picture and doesn't call it a family, it costs points, and she moves. You heard a chair. You think that she can get out like that, and that it isn't too late, though you took "An empty desk" for her cardigan yourself.
 # 4-4
@@ -39,9 +39,18 @@
 - You have had a picture of a radio three times this week. The first time it was playing. Whatever people put under it is what your own radio does at night. You know how that sounds.
 - ?colm_replaced Colm has written to you again. He asked nothing at all. He always asks. You don't like it that you miss it.
 - When somebody writes to you, you hear more. You think that this is good, though it doesn't sound like it.
-# 6
+# 6-6
 - You sleep on the stairs now, sitting up, with the radio. There are fourteen steps. The tomatoes are company.
-- ?got_bettback Bett is back since this evening, in her own kitchen. You read two lines of hers, with three mistakes in them, and there was a bird in the back. You cried a little and then you finished the sock.
-- ?ruta_routed Tonight the floor shook, as if a train were going by. There is no railway near you. The lamp in the stairwell went out.
+# 6
+- ?got_bettback Bett is back, in her own kitchen. The first evening you read two lines of hers, with three mistakes in them, and there was a bird in the back. You cried a little and then you finished the sock.
+- ?ruta_routed On the evening of day 6 the floor shook, as if a train were going by. There is no railway near you. The lamp in the stairwell went out.
+# 6-6
 - In today's dinner there is a second empty chair with your radio on it, the one with the crack next to the dial. You know whom the chair is for.
 - ?got_rutaseven The player called that picture a family of seven, which is the right answer and counts you in. You aren't angry. You are afraid of tonight.
+# 7
+- The second chair is gone from the dinner since this morning, because the player didn't say seven. Your radio is back on the bedside table. You slept three hours, in a bed.
+- There is a fan in your radio now, under the music, a very big one. It isn't in your flat. You think that it is wherever Bett was.
+- When you look at the building in today's task, you can hear somebody eating a sandwich. You didn't want to say so first.
+# 7-7
+- ?got_topfloor You heard a sentence stop tonight, at eleven, in the middle. You know that it was Colm. You don't ask the player if it was them.
+- ?got_eleven At eleven you heard something click off and on again, and then somebody laughing. That was Colm. It was the best sound of the week.

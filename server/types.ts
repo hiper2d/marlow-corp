@@ -17,9 +17,8 @@ export type Condition =
   | { mood: string; from?: string; to?: string } // a person, and how they feel about the player: this or better, this or worse
   | { held: string } // a picture whose label could not be corrected
   | { loose: string } // a picture that has its label, and nothing holds it
-  | { taken: string } // a person whom their fear has got: somebody else answers now
+  | { taken: string } // a person who was taken, by their fear or by a label: somebody else answers now
   | { routed: string } // a train took this person's track today
-  | { slipping: string } // a person who will be somebody else tomorrow, if nothing changes today
   | { named: string; from: number } // a person, and how many times the player has taken a line that says their name
   | { scoreBelow: number } // the quality score, in percent
   | { not: Condition }
@@ -91,6 +90,8 @@ export type Story = Content & {
   voices: Record<number, Record<string, string>>
   /** How long somebody takes to answer, by day: person to a number of finished tasks. The latest one counts. Whoever isn't named answers at once; empty means that nobody waits. */
   pace: Record<number, Record<string, number>>
+  /** Person to the first day of their automatic reply: from then on nobody writes for them, and it comes once a day. */
+  away?: Record<string, number>
   /** Person to the day somebody else took over the address. Nothing the first one would have said is said after that. */
   replaced: Record<string, number>
   /** Only if this is true. The new voice is then `person-new` in `voices`, because the old one may speak on the same day. */

@@ -25,7 +25,7 @@ type Needs = {
   fill: (run: Run, text: string) => string
 }
 
-export function createBrief(story: Story, { requestsOf, standing, moodAt, feelings, requestFor, questionFor, slipping, wasSlipping }: ReturnType<typeof createMoods>, favors: ReturnType<typeof createFavors>, { replacedOn, fate, finished, voices, fill }: Needs) {
+export function createBrief(story: Story, { requestsOf, standing, moodAt, feelings, requestFor, questionFor, slipping }: ReturnType<typeof createMoods>, favors: ReturnType<typeof createFavors>, { replacedOn, fate, finished, voices, fill }: Needs) {
   const moodNames = Object.entries(story.moods ?? {}).flatMap(([x, m]) => moodFacts(x, m)), isReplaced = (run: Run, person: string) => replacedOn(run, person) !== undefined
 
   /** Written from their address while somebody else had it. They are back now and never wrote that. */
@@ -90,7 +90,7 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
       // What has just been decided is worth more than a guess by a few words.
       say: wish?.news ? [] : now.filter((a) => a.kind !== 'default' && a.kind !== 'always' && !a.signals.length).map((a) => a.body.replace(SIGNATURE, '')),
       moves: [...(news ? [news] : now.filter((a) => a.signals.length > 0).map((a) => a.body.replace(SIGNATURE, ''))), ...(tone && !alive ? [tone] : []), ...(wish?.news ? [wish.news] : [])],
-      ...(mood && { mood: [mood.states[moodAt(run, person)].tells, ...(slipping(run, person) || wasSlipping(run, person) ? [mood.fear!.tells] : [])].join('\n\n') }),
+      ...(mood && { mood: [mood.states[moodAt(run, person)].tells, ...(slipping(run, person) ? [mood.fear!.tells] : [])].join('\n\n') }),
       ...(asks && { question: { mail: whole, ...asks, text: asks.text + earlierMail } }),
       ...(wish?.question && { wish: { mail: whole, ...wish.question, text: wish.question.text + earlierMail } }),
       must: [...now.flatMap((a) => a.must), ...(wish?.address ? [wish.address] : [])],

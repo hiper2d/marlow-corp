@@ -59,7 +59,7 @@ Which decision leads where is in [states.html](states.html), under "Who is left"
 
 After each of the good ones people come back, ruder, full of typos and not grateful.
 
-## The second version, days 1 to 6
+## The second version, days 1 to 7
 
 Everything above is the version that is online. The new one keeps the machine and most of the people, and tells one thing: **the machine takes coworkers and puts them into the pictures. The answers that the company wants keep them there, and wrong ones can get them out.**
 
@@ -71,10 +71,14 @@ Everything above is the version that is online. The new one keeps the machine an
 | 4 | Bett sits in the chair. Somebody cheerful writes from her address. Ruta says what a name does | The dinner, mail |
 | 5 | "Nobody is in this office", and the photo they want is the one with Bett behind the glass | Four offices |
 | 6 | A second empty chair, with Ruta's radio on it, and "a family of seven" is right. Trains go over people the player knows | The dinner, the tracks |
+| 7 | Colm works late on the top floor, and the player is told to switch off all the lights. If his goes out, Nev finds a dark floor without a switch. If it stays on, Colm has seen a number over the door | The building at night, mail |
 
 - **Bett** can't be kept on day 4, but she can be brought back. In five pictures one line has her name in it. Said three times, she writes on the evening of day 6, annoyed about her cup.
 - **Bett, before this:** she counted children in school photographs for nineteen years. Once there was one too many, and she signed. That is why she won't write six.
 - **Ruta, before this:** she listened at a radio station on the coast. One night she heard a voice, was believed, and nobody was found. The next night she heard it again and wrote "nothing heard". She tells that only to somebody who believes her.
 - **Colm** passes names on and doesn't know what for.
 - **Dunstan Pike** ran the servers and was let go seven years ago. He still writes the wrong lines, every night, and nobody has switched him off. They are the ways out, and that is why a wrong answer can help somebody.
-- **How it ends for now:** after day 6 the portal shows the table once more. Four pictures: both women sit there, one of them, or nobody but the five from day 1.
+- **Ruta** is lost overnight if the player called it a family of seven. Then the mail on day 7 is from somebody who slept very well. Otherwise the second chair is gone, her radio is back, and there is a big fan to be heard in it.
+- **Bett, if she is back,** has counted nineteen lights in a hallway without windows. Each of them is somebody.
+- **Gordon** only sends an automatic reply from day 7 on. Nobody knows where he is.
+- **The last pictures:** on day 6 the table, with both women, one of them, or nobody but the five from day 1. On day 7 the building, dark or with one lit window. The story isn't written further yet.

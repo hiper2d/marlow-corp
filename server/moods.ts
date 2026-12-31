@@ -2,7 +2,7 @@
 import { moodFacts, type Motive } from './content.ts'
 import type { Question } from './judge.ts'
 import type { AttitudeStep } from '../shared/types.ts'
-import { saidIn, type Run, type SavedSent, type Story, type Verdict } from './types.ts'
+import type { Run, SavedSent, Story, Verdict } from './types.ts'
 
 /** One thing that somebody has asked for, and why they want it. */
 export type Request = Motive['requests'][number] & { motive: Motive }
@@ -10,10 +10,8 @@ export type Request = Motive['requests'][number] & { motive: Motive }
 /** Under this name the verdicts on small talk are saved. */
 export const talkOf = (person: string) => `${person}:talk`
 
-/** How far a fear can go, and the first day on which it can go that far. Bett's doesn't wait for it. */
-const TAKEN = 5, NOT_BEFORE = 5
-/** What a night adds to it, by how somebody feels about the player: the worst state first. */
-const NIGHT = [2, 2, 1, 0, -1]
+/** How far a fear can go. */
+const TAKEN = 5
 
 export function createMoods(story: Story) {
   const got = (run: Run, mail: string) => run.mail.some((m) => 'text' in m && m.text === mail)
@@ -63,28 +61,14 @@ export function createMoods(story: Story) {
     }
     return at
   }
-  /** The night after `day`. */
-  function grown(run: Run, person: string, at: number, day: number): number {
-    const { always, labels } = story.moods![person].fear!
-    if (always) return Math.min(TAKEN, at + always)
-    const said = run.picks.filter((p) => p.day === day).flatMap((p) => (labels ?? []).filter((l) => l.picture === p.picture && l.as.includes(saidIn(p)))).reduce((n, l) => n + l.step, 0) + (run.routed ?? []).filter((r) => r.person === person && r.day === day).length
-    const mood = moodAt(run, person, day), start = rank(person, story.moods![person].start), wrote = run.sent.some((s) => s.day === day && s.to === story.people[person].address)
-    // Nobody gets worse on a day on which they weren't alone: liked, or at least written to and not hurt.
-    const more = NIGHT[mood] + said, by = mood > start || mood === start && wrote ? Math.min(0, more) : more
-    return Math.max(0, Math.min(day + 1 < NOT_BEFORE ? TAKEN - 1 : TAKEN, at + by))
-  }
-  /** How far the fear of this person has gone by this morning. */
+  /** How far the fear of this person has gone by this morning. Friendship doesn't stop it: whoever isn't lost to it can only be lost by a label (`take` in the story). */
   function fearAt(run: Run, person: string): number {
     const fear = story.moods?.[person]?.fear
-    let at = fear?.start ?? 0
-    if (fear) for (let day = 1; day < run.day; day++) at = grown(run, person, at, day)
-    return at
+    return fear ? Math.min(TAKEN, fear.start + fear.always * (run.day - 1)) : 0
   }
   const isLost = (run: Run, person: string) => fearAt(run, person) >= TAKEN
-  /** Whether it will happen tonight, if nothing changes today. */
-  const slipping = (run: Run, person: string) => !!story.moods?.[person]?.fear && !run.taken?.[person] && !run.back?.[person] && grown(run, person, fearAt(run, person), run.day) >= TAKEN
-  /** The same, as if the player hadn't written today. Whoever has just been saved still says how close it was. */
-  const wasSlipping = (run: Run, person: string) => slipping({ ...run, sent: run.sent.filter((s) => s.day < run.day), verdicts: run.verdicts.filter((v) => v.day < run.day) }, person)
+  /** Whether it will happen tonight. */
+  const slipping = (run: Run, person: string) => !!story.moods?.[person]?.fear && !run.taken?.[person] && !run.back?.[person] && isLost({ ...run, day: run.day + 1 }, person)
   const feels = (run: Run, person: string) => story.moods![person].states[moodAt(run, person)].id
   const feelsLike = (run: Run, person: string, from: string) => moodAt(run, person) >= rank(person, from)
   const feelings = (run: Run) => Object.entries(story.moods ?? {}).flatMap(([x, m]) => moodFacts(x, m, moodAt(run, x)))
@@ -102,5 +86,5 @@ export function createMoods(story: Story) {
     const { other, ...asked } = means(r.motive.answers)
     return { text: r.motive.judge.replace('{asked}', r.text), answers: talk ? { ...asked, ...means(talk.answers) } : { ...asked, ...(other && { other }) } }
   }
-  return { questionFor, allRequests, requestsOf, standing, moodAt, rank, feels, feelsLike, feelings, requestFor, fearAt, isLost, slipping, wasSlipping }
+  return { questionFor, allRequests, requestsOf, standing, moodAt, rank, feels, feelsLike, feelings, requestFor, fearAt, isLost, slipping }
 }

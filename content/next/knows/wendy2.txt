@@ -29,5 +29,11 @@
 - ?colm_replaced Colm Fairley has handed in the birthday list. Everybody has the same birthday on it. You had already bought cards.
 - You wrote yourself a mail last night, to see if it would arrive. It did, and it was nice to get one.
 # 6
-- ?wendy_routed Your kitchen lamp went out tonight, and something large went past the window. You live on the third floor. You have filled in a form about it and gave yourself the best of wishes.
+- ?wendy_routed Your kitchen lamp went out on the evening of day 6, and something large went past the window. You live on the third floor. You have filled in a form about it and gave yourself the best of wishes.
 - You have ordered cards for everybody. The shop asked how many, and you didn't know what to say, so you said "the same as always".
+# 7
+- Gordon Teague is out of the office. There is no form for it, and you have looked for one all day. You don't know when he is back, and you would rather not guess.
+- ?ruta_replaced Ruta Sandell wrote that you may keep her goodbye. She had asked for it back for two years. You put it back in the drawer very quickly.
+# 7-7
+- ?got_electricity One light on the top floor stayed on tonight, and it was the player's doing. It cost fifteen points. You think that it was a kind thing to do, and you are not allowed to say so, so you say it by accident.
+- ?got_topfloor The whole building is dark tonight, which is very good for the bill. You had to sign for it, and your hand didn't want to.

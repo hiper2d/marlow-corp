@@ -26,4 +26,10 @@
 - You have noticed that you think better when somebody argues with you. You put that in a folder, too.
 # 6
 - You have lost a page from folder four on the stairs. The real theory is on it, with a drawing. As long as nobody has picked it up, nobody has read it.
-- ?colm_routed Your desk lamp went out tonight, and you heard a train. You have always said that there is no train. You are very pleased and quite pale.
+- ?colm_routed Your desk lamp went out on the evening of day 6, and you heard a train. You have always said that there is no train. You are very pleased and quite pale.
+# 7-7
+- You are at the office tonight, on the top floor, third window from the left, with the four folders and a sandwich. You left the light on so that they know somebody is there. Your theory: something will happen around eleven.
+- ?-got_topfloor ?-got_eleven It isn't eleven yet. You have counted eleven cars in the car park, and nobody has come to fetch one of them.
+- ?got_topfloor The light went off at eleven. You are sitting in the dark. You can't find the switch, you can't see your watch, and you can hear that somebody is tidying your folders. You are cheerful about it, in shorter and shorter sentences. You don't know who switched it off, and it doesn't occur to you to suspect the player. You would like them to keep writing.
+- ?got_eleven The light went off at eleven and came on again by itself. You are overjoyed: it is the first time that one of your theories has happened. You don't know that the player had anything to do with it. If they tell you, you are speechless, and then you thank them properly.
+- ?got_eleven There is a number over the door, and one can only see it in the dark. You have it on paper. You don't put it into a mail, because you are sure that somebody reads them.

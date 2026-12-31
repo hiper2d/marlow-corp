@@ -48,7 +48,6 @@ export function say(c: Condition, inside = false): string {
   if ('scoreBelow' in c) return `the quality score is below ${c.scoreBelow}%`
   if ('named' in c) return `the player has said the name of ${first(c.named)} ${c.from} times`
   if ('routed' in c) return `a train took the track of ${first(c.routed)}`
-  if ('slipping' in c) return `${first(c.slipping)} will be somebody else tomorrow, if nothing changes`
   if ('not' in c) return `not: ${say(c.not, true)}`
   // Two mails can have the same subject, and once is enough.
   const texts = [...new Set(('all' in c ? c.all : c.any).map((x) => say(x, true)))], text = texts.join('all' in c ? ' and ' : ' or ')

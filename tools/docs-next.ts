@@ -15,7 +15,8 @@ const first = (person: string) => story.people[person].name.split(' ')[0]
 const states = Object.entries(story.states), days = Object.keys(story.days).map(Number)
 const mailsOf = (e: Effect): { mail: string; when?: Condition }[] => 'mail' in e ? [e] : 'oneOf' in e ? e.oneOf : 'drawn' in e ? e.drawn.map((mail) => ({ mail })) : []
 /** Whoever can be replaced. */
-const AFRAID = Object.keys(story.moods ?? {}).filter((x) => story.moods![x].fear)
+const TAKES = Object.values(story.states).flatMap((s) => (s.enter ?? []).flatMap((e) => 'take' in e ? [{ ...e, day: s.day }] : []))
+const AFRAID = Object.keys(story.moods ?? {}).filter((x) => story.moods![x].fear || TAKES.some((t) => t.take === x))
 
 // ---- The games ----
 
@@ -99,14 +100,14 @@ function say(c: Condition, inside = false): string {
   if ('scoreBelow' in c) return `the quality score is below ${c.scoreBelow}%`
   if ('named' in c) return `the player has said the name of ${first(c.named)} ${c.from} times`
   if ('routed' in c) return `a train took the track of ${first(c.routed)}`
-  if ('slipping' in c) return `${first(c.slipping)} will be replaced tonight unless the player does something`
-  if ('not' in c) return 'taken' in c.not ? `${first(c.not.taken)} is still there` : 'got' in c.not ? `${subject(c.not.got)} has not come yet` : 'slipping' in c.not ? `${first(c.not.slipping)} is in no danger tonight` : `not: ${say(c.not, true)}`
+  if ('not' in c) return 'taken' in c.not ? `${first(c.not.taken)} is still there` : 'got' in c.not ? `${subject(c.not.got)} has not come yet` : `not: ${say(c.not, true)}`
   if ('all' in c || 'any' in c) {
     // "Whoever got it has read it" is one thing, not two.
     if ('any' in c && c.any.length === 2 && 'not' in c.any[0] && 'got' in c.any[0].not && 'read' in c.any[1]) return `${subject(c.any[1].read)} is read, if it came`
     const texts = [...new Set(('all' in c ? c.all : c.any).map((x) => say(x, true)))], text = texts.join('all' in c ? ' and ' : ' or ')
     return inside && texts.length > 1 ? `(${text})` : text
   }
+  if ('chose' in c && story.sets.night01.tasks.some((t) => 'id' in t && t.id === c.chose)) return `the player ${c.as.includes('off') ? 'switched off' : 'left on'} the light on the top floor`
   if ('picked' in c) return `the player labeled ${choices[c.picked]?.name ?? c.picked}`
   return JSON.stringify(c)
 }
@@ -150,8 +151,8 @@ export function page(all: Played[]): string {
 <h2>The whole game</h2><p>Click a state to open it below. The arrow to the right is the night.</p>
 <div class="wide"><div class="map">${days.map((d) => `<div><h3>Day ${d}</h3>${states.filter(([, s]) => s.day === d).map(([id, s]) => `<a href="#${id}">${esc(s.title ?? id)}</a>`).join('')}</div>`).join('')}</div></div>
 <div class="ends"><div><b>Fired</b><br>The third bad night. The first two bring a notice.</div><div><b>After day ${Math.max(...days)}</b><br>The story is not written further yet.</div></div>
-<h2>Who gets replaced, and when</h2><p>${AFRAID.map(first).join(', ')} each have a fear from 0 to 5. At 5 somebody else answers from their address the next morning, for good. The game never shows the number.</p>
-<ul><li>A night adds 2 if they feel bad about the player, 1 if they feel neutral and had no mail that day.</li><li>It adds nothing if they like the player, or had a mail that day that didn't hurt. If they like the player very much, it takes 1 away.</li><li>Some labels, and the track a train takes, move it by 1.</li><li>Nobody is replaced before day 5, except ${AFRAID.filter((x) => story.moods![x].fear!.always).map(first).join(', ')}, who is lost whatever the player does.</li></ul>
+<h2>Who gets replaced, and when</h2><p>Somebody else answers from their address from that morning on. Only a label can cause it, never a mail that wasn't written. ${AFRAID.filter((x) => story.moods![x].fear).map(first).join(', ')} is the exception: she is lost on day 4 whatever the player does, and labels can bring her back.</p>
+<ul>${TAKES.map((t) => `<li>${first(t.take)}, on the morning of day ${t.day}${t.when ? `, if ${esc(say(t.when))}` : ''}</li>`).join('')}</ul>
 <h2>What people want</h2><div class="wide"><table><tr><th></th><th>Wants</th><th>One step up</th><th>One step down</th><th>Does for a friend</th><th>Is afraid</th></tr>${people()}</table></div>
 <h2>Day by day</h2>${days.map((d) => `<h3>Day ${d}</h3>${states.filter(([, s]) => s.day === d).map(([id, s]) => detail(id, s, all)).join('')}`).join('')}
 </main><script>

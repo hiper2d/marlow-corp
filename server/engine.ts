@@ -52,7 +52,6 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if ('loose' in c) return run.picks.some((p) => p.picture === c.loose) && !isHeld(run, c.loose)
     if ('taken' in c) return !!run.taken?.[c.taken]
     if ('routed' in c) return !!run.routed?.some((r) => r.person === c.routed && r.day === run.day)
-    if ('slipping' in c) return slipping(run, c.slipping)
     if ('scoreBelow' in c) return run.quality < c.scoreBelow
     if ('named' in c) return tasks.pictures.named(run, c.named) >= c.from
     if ('not' in c) return !holds(run, c.not)
@@ -78,6 +77,10 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     run.mail.push({ id: `m${run.mail.length + 1}`, read: false, day: run.day, ...mail })
   }
 
+  /** A label of today will cost this person tomorrow. */
+  const leaving = (run: Run, person: string) => !run.taken?.[person] && !run.back?.[person] && !!story.states[story.days[run.day + 1]]?.enter?.some((e) => 'take' in e && e.take === person && (!e.when || holds(run, e.when)))
+  const isAway = (run: Run, person: string) => (story.away?.[person] ?? Infinity) <= run.day
+
   /** What the player wrote in the mail that raised a signal. */
   function wrote(run: Run, name: string): string {
     const judged = Object.keys(story.moods ?? {}).flatMap(allRequests).map((r) => ({ verdict: standing(run, r), r })).find(({ verdict, r }) => verdict && r.signals?.[verdict.answer] === name)?.verdict
@@ -91,7 +94,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
 
   /** The photo is of whoever wrote that mail. Whoever has taken over always looks happiest, and on the day before one can see that somebody is afraid. */
   function badgeOf(run: Run, person: string, id: string, day = run.day): Mail['badge'] {
-    const back = run.back?.[person], since = back?.since ?? replacedOn(run, person), other = since !== undefined && day >= since && !(back && Number(id.slice(1)) > back.mails), afraid = since === undefined ? day === run.day && slipping(run, person) : day === since - 1
+    const back = run.back?.[person], since = back?.since ?? replacedOn(run, person), other = since !== undefined && day >= since && !(back && Number(id.slice(1)) > back.mails), afraid = since === undefined ? day === run.day && (slipping(run, person) || leaving(run, person)) : day === since - 1
     const found = story.badges?.[other ? `${person}-new` : afraid && story.badges[`${person}-scared`] ? `${person}-scared` : person]
     const photo = Array.isArray(found) ? shuffled(`${run.seed}${person}`, found.map((x): [string, string] => [x, x]))[0][1] : found
     if (!photo) return undefined
@@ -150,7 +153,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
 
   /** The files a person speaks from today, the oldest first. Whoever took over an address knows nothing from before. */
   function voices(run: Run, person: string): string[] {
-    const taken = run.taken?.[person], own = taken || isReplaced(run, person) && story.replacedWhen?.[person] ? `${person}-new` : person, from = taken ? 1 : replacedOn(run, person) ?? 1
+    const taken = run.taken?.[person], own = taken || isReplaced(run, person) && story.replacedWhen?.[person] ? `${person}-new` : person, from = taken ? 1 : isAway(run, person) ? story.away![person] : replacedOn(run, person) ?? 1
     return Object.keys(story.voices).map(Number).filter((d) => from <= d && d <= run.day).flatMap((d) => story.voices[d][own] ?? [])
   }
 
@@ -175,7 +178,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if (!found.length) return
     const mail = { from: person, re: sent.id, body: join(found), said: found.map((a) => a.id) }, pace = latest(story.pace, run.day, person) ?? 0
     // Chosen now, so the story never depends on when it arrives.
-    if (hold && !story.scripted?.includes(person)) run.waiting.push({ mail, pace: 0, step: run.steps, since: clock(), held: clock() })
+    if (hold && !story.scripted?.includes(person) && !isAway(run, person)) run.waiting.push({ mail, pace: 0, step: run.steps, since: clock(), held: clock() })
     else if (pace) run.waiting.push({ mail, pace, step: run.steps, since: clock() })
     else deliver(run, mail)
     run.signals = [...new Set([...run.signals, ...found.flatMap((a) => a.signals)])]

@@ -119,12 +119,10 @@ export type Favors = {
   wishes: Record<string, { does: 'label' | 'score' | 'notices' | 'address' | 'hint' | 'lie'; means: string; given: string; nothing: string; once?: true; /** Only from this state on, and what they say below it. */ from?: string; cold?: string; /** Whose address. The first one the player doesn't have, if they name nobody. */ who?: string[]; /** Not before this day. */ later?: Record<string, number> }>
 }
 /**
- * What somebody is afraid of, from 0 to 5. At 5 somebody else answers from their address. It grows overnight by how they feel about the player, and friendship stops it.
+ * What somebody is afraid of, from 0 to 5. At 5 somebody else answers from their address. It begins at `start` and grows by `always` every night, whatever the player does.
  * `about` is for people who read the map. `tells` is what the model is told on the last day before it happens, so that the player can see it coming.
- * `labels`: what the player says about a picture moves it, too, on the night of that day.
- * `always`: it grows by this much whatever the player does, and nothing can stop it.
  */
-export type Fear = { about: string; tells: string; start?: number; always?: number; labels?: { picture: string; as: string[]; step: number }[] }
+export type Fear = { about: string; tells: string; start: number; always: number }
 export type Motive = {
   id: string
   /** For people who read the map. */

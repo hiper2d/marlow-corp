@@ -83,7 +83,7 @@ A new kind needs its file, a line in `index.ts`, a type in `content.ts` and `sha
 
 A save with `edition: 2` belongs to the second version and always goes on in it. `app.ts` picks the engine for each save. A new game of the second version needs both `MARLOW_NEXT=on` on the server and `?next` in the address. Each version has its own map of the states. The counting knows only the first one.
 
-Who is afraid of what is in `content/next/moods.json` (`fear`), the rules are in `server/moods.ts` (`fearAt`, `slipping`). What somebody replaced does when asked for help is in `content/next/impostor.json`. What the assistant says for others is in `content/next/whispers.json`. A picture can name the wrong line they give (`lie`).
+Who is lost by which label is in the states in `server/next.ts` (`take`). Only Bett has a `fear` of her own in `content/next/moods.json`, with the rule in `server/moods.ts` (`fearAt`). What somebody replaced does when asked for help is in `content/next/impostor.json`. What the assistant says for others is in `content/next/whispers.json`. A picture can name the wrong line they give (`lie`).
 
 Photos: `photo` in a picture task is a file in `client/public/p/`, `content/next/badges.json` names the files in `client/public/b/`. `tools/photo.py` makes the small versions. In a picture task, `names` says which line names whom, `looks` gives another photo and other lines by how often somebody was named. The condition is `{ named, from }`, the effect that brings somebody back is `{ free }`. It moves them from `run.taken` to `run.back`.
 

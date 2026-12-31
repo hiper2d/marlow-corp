@@ -66,6 +66,7 @@ const work = async () => {
     else if (t?.type === 'person') view = await fast({ type: 'choose', pair: t.id, option: 'ab'[i % 2] })
     else if (t?.type === 'lost') view = await fast({ type: 'sort', item: t.id, box: t.boxes[i % t.boxes.length].id })
     else if (t?.type === 'train') view = await fast({ type: 'route', train: t.id, track: 'a' })
+    else if (t?.type === 'switch') view = await fast({ type: 'choose', pair: t.id, option: t.id === 's04' && size === 'desk' ? 'on' : 'off' })
     else if (open?.survey) view = await fast({ type: 'survey', work: open.number, answers: open.survey.map((q) => q.options[0].id) })
     else view = await fast({ type: 'clockOut' })
   }
@@ -105,6 +106,20 @@ for (let i = 1; i < 7; i++) {
 }
 await has('We have written down that this was your choice'); await p.shot(`${D}next-train7-${size}.png`)
 view = await fast({ type: 'look' }); await work(); console.log(size, 'evening 6:', view.mail.slice(-2).map((m) => m.subject), 'can go home:', view.clockedOut)
+// Day 7: the desktop leaves Colm's light on, the phone switches it off.
+view = await act({ type: 'clockIn' }); console.log(size, 'day 7:', view.day, view.mail.filter((m) => m.day === 7).map((m) => m.subject), view.ending)
+const read = async (subject, name) => { const m = view.mail.findLast((x) => x.subject === subject); if (!m) throw new Error(`${size}: no "${subject}"`); await p.eval('location.reload(), 1').catch(() => 0); await to(`inbox/${m.id}`); await has(m.body.split('\n')[0]); await until('document.querySelector(".badge img")?.naturalWidth>0'); await p.shot(`${D}${name}-${size}.png`) }
+await p.eval('location.reload(), 1').catch(() => 0); await has('Day 7'); await to('inbox'); await until('document.querySelector(".list a")'); await p.shot(`${D}next-day7-${size}.png`)
+await read('Working late tonight', 'next-colmlate')
+while (view.work[0].task) view = await fast({ type: 'pick', picture: view.work[0].task.picture, description: right[view.work[0].task.picture] })
+await p.eval('location.reload(), 1').catch(() => 0); await to('labeling/1'); await has('Is anybody still in the building?'); await p.shot(`${D}next-survey7-${size}.png`)
+for (let i = 0; view.work.some((x) => !x.finished); i++) { const o = view.work.find((x) => !x.finished); if (i > 20) throw new Error('day 7 does not end'); view = o.survey ? await fast({ type: 'survey', work: o.number, answers: o.survey.map((q) => q.options[0].id) }) : await fast({ type: 'choose', pair: o.task.id, option: o.task.id === 's04' && size === 'desk' ? 'on' : 'off' }) }
+await read(size === 'desk' ? 'SOMETHING HAPPENED AT ELEVEN' : 'Top floor', 'next-eleven')
+await write('fairley.c', 'Are you all right up there?', 'next-colm7'); await write('teague.g', 'Where are you?')
+if (!/automatic reply/.test(view.mail.at(-1).body)) throw new Error('Gordon is not away')
+await work(); console.log(size, 'evening 7:', view.closing, view.goodbye, view.quality)
+if (view.closing?.photo !== (size === 'desk' ? 'f33' : 'f34')) throw new Error('the wrong building')
+await p.eval('location.reload(), 1').catch(() => 0); await until('document.querySelector(".closing img")?.naturalWidth>0'); await p.shot(`${D}next-building-${size}.png`)
 console.log(size, 'page errors:', p.logs.filter((l) => /^ERROR|^error/.test(l)))
 await p.close()
 }))

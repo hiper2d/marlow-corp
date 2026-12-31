@@ -62,8 +62,8 @@ await Promise.all([['desk', 1280, 900, 'localhost', ['n07', 'v04', 'n06'], 'who 
   const m = view.mail.find((x) => x.subject === last && x.day !== 1); if (!m) throw new Error(`${size}: no mail "${last}" in ${view.mail.map((x) => x.subject)}`)
   await reload(); await to(`inbox/${m.id}`)
   await has(m.body.split('\n')[0]); await until('document.querySelector(".badge img")?.naturalWidth>0'); await p.shot(`${D}dinner-evening-${size}.png`)
-  // The table, for the last time. Nobody has written to Ruta, so she sits there, too.
-  view = await act({ type: 'clockOut' }); if (view.closing?.photo !== (named.length > 2 ? 'f12' : 'f11')) throw new Error(`${size}: ${JSON.stringify(view.closing)}`)
+  // The table, for the last time. Whoever said Bett's name there didn't say seven, so Ruta isn't on the second chair.
+  view = await act({ type: 'clockOut' }); if (view.closing?.photo !== (named.length > 2 ? 'f01' : 'f11')) throw new Error(`${size}: ${JSON.stringify(view.closing)}`)
   await reload(); await until('document.querySelector(".closing img")?.naturalWidth>0'); await p.shot(`${D}dinner-table-${size}.png`)
   const errors = p.logs.filter((l) => /^ERROR|^error/.test(l)); console.log(size, 'page errors:', errors); if (errors.length) throw new Error('page errors')
   await p.close()

@@ -1,4 +1,4 @@
-// node test/night.mjs: the night round (day 7, not in any day yet) in a real browser. The desktop leaves the last light on, the phone switches it off. Screenshots land in shots/.
+// node test/night.mjs: the night round of day 7 in a real browser. The desktop leaves the last light on, the phone switches it off. Screenshots land in shots/.
 import { tmpdir } from 'node:os'
 import { spawn } from 'node:child_process'
 import { mkdtempSync } from 'node:fs'

@@ -36,3 +36,9 @@
 - ?helpdesk_routed Somebody sent you a train. It says so in the log: "track taken", and your name. All that happened was that the lamp over the boiler went out. You have replaced it. It took one of the last spare ones.
 - The trains in the new task aren't connected to anything. You followed the cable. It goes into the wall, and on the other side there is no cable.
 - You looked up how long the mails of the others take. Most of them say zero now. You have made a list of those that don't, and it's short, and you like everybody on it.
+# 7
+- Gordon Teague's mails are automatic since this morning. Somebody has to switch that on, and it wasn't you. He has never known how.
+- The task with the lights isn't connected to the building either, as far as you can see. You stood in the car park and watched it go dark all the same, floor by floor.
+# 7-7
+- ?got_topfloor The light on the top floor went off at eleven, and the log says that it was the player. Colm Fairley hasn't logged out. You went up and it was dark, and there is no switch. You aren't shouting at the player. You'd like to know if they saw that somebody was standing there.
+- ?got_eleven The top floor is the only light that is still on. You took Colm Fairley a beer from batch eight. He asked if it was a clue.

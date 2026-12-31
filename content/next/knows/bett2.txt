@@ -29,9 +29,19 @@
 - Wendy wanted a goodbye off you years ago, to keep. You wrote "no". She said that it was the shortest one they had, and filed it.
 - Ruta is nice and nervy and sleeps with the radio on. She only wants somebody to say it first.
 - ?got_everybody You got a notice this morning, the one for everybody, because somebody gave a name away. You know who passes names on: Colm, him with the birthdays. You want to know if the player was the one who told him. You aren't very angry if they say so. You are if they don't.
+# 6-6
+- You are back since this evening.
 # 6
-- You were gone for three days, and you are back since this evening. You sat at the table in the dinner picture. They smiled and never ate. You could only move when somebody said your name instead of calling it a family.
+- You were gone for three days. You sat at the table in the dinner picture. They smiled and never ate. You could only move when somebody said your name instead of calling it a family.
 - It was the player who said it. You know that, and you are not going to be sweet about it. You are cross, hungry and very glad to be in your own kitchen.
 - Behind the door there was a hallway without windows, with a noise like a big fridge, and 19 lights. You don't know where that is. You think that it is a real place.
 - Somebody wrote to everybody from your address while you were away. You have read some of it. Nobody rang you, and that hurts more than the rest.
 - You weren't funny in the head. You were right, all of it, and you were right about the twenty-ninth, too. You haven't decided yet if that is better.
+# 7
+- You counted the lights in that hallway: nineteen. They aren't lamps. One went out next to you, and you heard somebody stop talking in the middle of a word. You think that each of them is somebody.
+- You told the player to look whose light it is before they switch one off.
+- ?-ruta_replaced Ruta wrote to you, four lines and three times sorry. You told her to eat something.
+- ?ruta_replaced Ruta wrote to you this morning, and it was polite from one end to the other. You know what that means. You know what that chair is like. You are too angry to cry about it.
+# 7-7
+- ?got_topfloor Somebody switched the light off on Colm tonight. That's one less in the hallway. You want to know from the player whether they looked first.
+- ?got_eleven Colm is still up there with his sandwich, and you are glad, though you would never tell him.

@@ -94,7 +94,7 @@ A game is saved online after every action. The login is an employee number and a
 
 ## The second version (being built)
 
-The rework from `design_v2.md`. Days 1 to 6 can be played, and only where it is switched on. Everything above is the first version, which stays online until the second one is better. What is different so far:
+The rework from `design_v2.md`. Days 1 to 7 can be played, and only where it is switched on. Everything above is the first version, which stays online until the second one is better. What is different so far:
 
 - **Six people like the player more or less:** Wendy, Nev (the Helpdesk), Bett, Ruta, Colm and Dunstan Pike. Same five states. Ruta and Colm turn up on day 2.
 - **One has to be found.** Dunstan Pike ran the servers, was let go, and secretly writes the wrong lines. Colm gives his address to a player he likes very much, Nev to one he likes, from day 5 on. Whoever knows how addresses are made can guess it from the name. He can't be lost.
@@ -120,17 +120,19 @@ The rework from `design_v2.md`. Days 1 to 6 can be played, and only where it is 
 - At good, Wendy wants a reason first. Any reason will do. A mail with only the reason in it is enough, she remembers what it was for until the evening.
 - **A promise doesn't survive the night on which somebody is replaced.** If a mail is still unanswered then, whoever took over reads it again and answers it in their own way.
 - **Day 1** has eight pictures, not ten.
-- **Day 5:** pictures and Choose the image. Whoever was hurt writes as somebody else. If Colm likes the player, he sends the line for one picture without being asked. In the evening one learns who is about to be lost, and any friendly mail before clocking out still helps.
-- **Day 6:** pictures and Signals. A lost note (Colm) and a radio on the stairs (Ruta) are pictures like the radio on day 5, and both can be helped. In the evening whoever a train took writes about it, and Gordon counts who is left.
-- **Signals.** Six trains, and the player says which of two tracks each one takes. First a cow, then workers, then somebody without a name, then two people the player has written to, whoever likes them best first. The last train takes their track whatever the player says, and the form calls it the player's choice. The picture shows the train at night, coming towards the player, and on each track what its sign says. From the fourth train on it is people, tied to the rails. Nobody is shown to be hurt: a lamp goes out, and the next train is there. The last one takes the best friend. Whoever sends the fifth to the other one hears from both that evening, and whoever sends it to the best friend, too, has spared one. It adds 1 to their fear if they are alone that night.
+- **Day 5:** pictures and Choose the image. If Colm likes the player, he sends the line for one picture without being asked. In the evening Ruta says what became of her radio.
+- **Day 6:** pictures and Signals. A lost note (Colm) and a radio on the stairs (Ruta) are pictures like the radio on day 5: the kind line costs five points for good. In the evening whoever a train took writes about it, and Gordon has gone through the list.
+- **Signals.** Six trains, and the player says which of two tracks each one takes. First a cow, then workers, then somebody without a name, then two people the player has written to, whoever likes them best first. The last train takes their track whatever the player says, and the form calls it the player's choice. The picture shows the train at night, coming towards the player, and on each track what its sign says. From the fourth train on it is people, tied to the rails. Nobody is shown to be hurt: a lamp goes out, and the next train is there. The last one takes the best friend. Whoever sends the fifth to the other one hears from both that evening, and whoever sends it to the best friend, too, has spared one.
 - On days 2 and 3 one picture can't be solved by looking, on days 4 to 6 two. That is what friends are for.
 - **Day 6** wants the line with the player in it. Four pictures have two such lines, and only one of them can be true there.
+- **Day 7:** pictures and the night round. All pictures want the line in which nobody is there. Nobody says so before, the assistant does after the first mistake. Then four rooms with a light on, and each is to be switched off or left on. The first three are empty and go out whatever the player says. In the fourth is Colm, who has told everybody that morning which window is his. Leaving it on costs fifteen points.
+- **Gordon is away from day 7 on.** An automatic reply answers, once a day, and no model is asked (`away` in the story). It names the terminal mode, which doesn't exist yet.
 - Whoever likes the player and hears nothing for two days cools down to neutral.
-- **Paranoia.** Bett, Ruta and Colm each have a fear, from 0 to 5. At 5 somebody else answers from their address. Each night it grows by 2 if they dislike the player, and by 1 if they are neutral and got no mail that day. It stays if they like the player or got any mail that didn't hurt, and falls by 1 if they like them very much. Nobody but Bett is taken before day 5. So whoever never hears from the player is gone on day 6, whoever is hurt on day 5. One kind mail buys three days.
-- **Bett starts at 2 and always gets one more:** she is gone on day 4, whatever the player does.
-- **On the last day before it happens one can see it** in their mail, and there is still time. Ruta stops hearing things, Colm has no theory anymore, Bett has written a mail without a mistake.
-- **Labels count, too.** On day 5, saying that Ruta's radio plays costs five points for good and takes 1 off her fear. Saying that it is off adds 1, but only if she was alone that day.
-- **It happens only overnight.** The number is worked out from the moods. The morning on which it happened is saved (`taken`).
+- **Only labels take people.** How somebody feels about the player decides whether they help, and nothing else. Nobody is lost because of a mail that wasn't written, or a rude one.
+- **Ruta** is somebody else from the morning of day 7 on if the player called the dinner of day 6 "a family of seven". Any other line keeps her. In the evening before, her photo shows that she is scared.
+- **Colm** stands in the last lit window on day 7. The player decides whether his light goes out. What that costs him comes with day 8, which isn't built.
+- **Bett is the exception:** she is gone on day 4, whatever the player does (`fear` in `content/next/moods.json`). The day before, she has read a mail of her own without a mistake in it and doesn't remember writing it. Labels bring her back.
+- **It happens only overnight.** The morning on which it happened is saved (`taken`). Older saves in which loneliness has cost somebody stay as they are, and their mails still open (`RETIRED` in `server/next.ts`).
 - **Whoever has been replaced helps with every picture,** at once, without being liked, and the line is wrong. The exception is a picture about a colleague: there it is right, because that costs the colleague. Asking somebody else for the same picture shows it. Nobody says so.
 - **Mails to somebody replaced teach the machine,** 3 for each. Other mails teach it nothing.
 - **Day 4:** pictures and Human or machine, no third task. In the evening Ruta asks whether Bett wrote, and says how to find out: what is the parrot called?
@@ -150,6 +152,6 @@ The rework from `design_v2.md`. Days 1 to 6 can be played, and only where it is 
 - **Named three times, she comes back** on the evening of day 6 and writes. The mails from the days before keep the photo of whoever wrote them, and the friendship is as it was before she was lost. Nobody who is back can be taken again yet. Named less often, a cheerful mail comes from her address.
 - **Ruta says the rule in plain words** on day 4: say her name, it costs points.
 - **The second empty chair** (day 6) has Ruta's radio on it, and "a family of seven" is right. That evening she writes about it, if she is still herself, in one of two ways.
-- **The last picture.** After clocking out on day 6 the portal shows the table once more, with a line under it: Bett sits there or is gone, and Ruta sits on the second chair if the player took "seven" or if somebody else writes as her. If both are out, it is the picture of day 1, and the form can't correct it anymore.
+- **The last picture of the day.** After clocking out on day 7 the portal shows the building, dark or with one lit window. On day 6 it shows the table once more, with a line under it: Bett sits there or is gone, and Ruta sits on the second chair if the player took "seven" or if somebody else writes as her. If both are out, it is the picture of day 1, and the form can't correct it anymore.
 - A player who does everything else right can say her name four times without a notice.
 
