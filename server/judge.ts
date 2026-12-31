@@ -23,6 +23,8 @@ export function createJudge(deciders: Decider[], pay: Pay): Judge {
     for (const d of deciders) {
       const said = await pay(`judge: ${d.name}`, d.most(letters), () => d.decide(q))
       if (said?.answer && Object.hasOwn(q.answers, said.answer) && said.confidence >= SURE) return said.answer
+      // Without a verdict nothing moves, so it should be possible to find out why. Never the mail itself.
+      if (said) console.log(`judge: ${d.name}: ${said.answer ? `not sure (${said.answer}, ${said.confidence.toFixed(2)})` : 'no answer'}`)
     }
     return null
   }

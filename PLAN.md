@@ -178,6 +178,14 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 
 - Round 1 asked for round 2: start on day 4 (`test/strangers.ts 4 2`), one of them kind to Bett, and more time.
 
+**Alex, 2026-12-31, 04:30 UTC.** From playing. His screenshot didn't arrive.
+- [x] Lost property was red and the book white on white: the `.lost` of the score chip hit the page, since d28aa36, online too. Fixed, `npm run play:pages` looks for it now
+- [x] HR and Helpdesk are always in the mail form (`offices` in the story)
+- [x] What moves an attitude: the debug page says it under "What moves it?"
+- [x] Bett: telling her what one counted or saw is "sees" now. Not yet judged by a real model
+- [ ] **High: mails without a verdict.** In his save of 2026-12-30 (day 2) 6 of 16 have none, among them the clearest: "that picture was weird" to Bett, the compliment and the invitation to Wendy, "The actual sound?" to Ruta, both questions about the request to Nev. Not known why: timeout, declined, or under 0.6. The server's console says it now (`judge: ...`). Needs a run with real models (Simona or Alex). Then decide: lower `SURE`, more time, or simpler questions
+- The assistant as two parrots is meant like that: it is his answer to the refrigerator on day 1
+
 **Day 7, round 1 (2026-12-30, night).** Two strangers, days 6 and 7, fake writer.
 
 The skimmer (phone, first lines of mails, wants the points) finished, took "seven" and lost Ruta, left Colm's light on. Can say in one sentence what happened to whom, on both days. Strongest moment: the last picture of day 6 with Ruta on the chair. "I turned off three lights without thinking, then left this one on." Found the terminal through Gordon's reply and wants to ask Nev and Colm for the number.

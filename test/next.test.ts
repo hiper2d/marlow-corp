@@ -984,3 +984,10 @@ test('points: whoever saves everybody and makes no other mistake gets no notice,
   assert.deepEqual([p.run.ending, p.run.notices, p.run.taken], [null, 0, {}])
   assert.ok(p.run.quality >= next.rules.noticeBelow && p.run.quality <= 85, String(p.run.quality))
 })
+
+test('HR and the Helpdesk can be written to from the start, the Helpdesk only once it answers', () => {
+  const known = (s: typeof story, day: number) => { const e = createEngine(s), p = e.start(); p.run.day = day; return e.view('1', p).addresses }
+  assert.deepEqual(known(next, 1), ['aldous.w@marlow.corp', 'helpdesk@marlow.corp'])
+  assert.deepEqual(known(story, 1), ['aldous.w@marlow.corp'])
+  assert.deepEqual(known(story, 2), ['aldous.w@marlow.corp', 'helpdesk@marlow.corp'])
+})

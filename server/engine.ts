@@ -457,6 +457,9 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     return last ? { photo: last.photo, alt: last.alt, text: last.text } : null
   }
 
+  /** Nobody has to find these. Only once they would answer: in the first version the Helpdesk is silent on day 1. */
+  const offices = (run: Run) => (story.offices ?? []).filter((x) => voices(run, x).length).map((x) => story.people[x].address)
+
   /** Built field by field: nothing reaches the client unless it is named here. */
   function view(employee: string, p: Progress): View {
     const { run } = p
@@ -478,7 +481,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       nextMail: run.waiting.length ? Math.max(0, Math.ceil(Math.min(...run.waiting.map((w) => hold && w.held !== undefined ? (open(w) ? hold : w.held - clock()) : w.since + patience(w) - clock())) / 1000)) : null,
       writing: hold > 0 && run.waiting.some(open),
       late: hold ? run.waiting.filter((w) => w.pauses).length : 0,
-      addresses: run.addresses.filter((a) => !Object.keys(story.gone).some((x) => story.people[x].address === a && isGone(run, x))),
+      addresses: [...new Set([...offices(run), ...run.addresses])].filter((a) => !Object.keys(story.gone).some((x) => story.people[x].address === a && isGone(run, x))),
       mailsLeft: MAIL_LIMITS.perDay - sentToday(run).length,
       helper: helper(run),
       screen: run.screen ? { open: run.screen.open, lines: run.screen.lines } : null,

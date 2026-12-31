@@ -253,6 +253,7 @@ export const story: Story = {
   },
   notices: ['warning1', 'warning2'],
   favor: { person: 'wendy', from: 'very_good', mail: 'drawer' },
+  offices: ['wendy', 'helpdesk'],
   mercy: { person: 'helpdesk', from: 'good', grudge: 'bad', day: 3 },
   voices: {
     1: { gordon: 'gordon-1', wendy: 'wendy-1', bett: 'bett-1' },

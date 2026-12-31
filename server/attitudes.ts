@@ -19,6 +19,7 @@ export function createAttitudes(story: Story, { moodAt, rank }: ReturnType<typeo
     const order = (id?: string) => id ? run.sent.findIndex((s) => s.id === id) : -1
     return {
       name, mood: since === undefined ? at : null, top: mood.states.length - 1, start: rank(person, mood.start),
+      ...(mood.talk && { wants: mood.talk.wants }), moves: Object.values(mood.talk?.answers ?? {}).flatMap((a) => a.step ? [{ by: a.step, when: a.means }] : []),
       steps: steps.sort((a, b) => a.day - b.day || order(a.sent) - order(b.sent)).map((s) => {
         const wish = run.wishes?.find((w) => w.sent === s.sent && w.person === person)
         return { ...s, ...(s.sent && { mail: run.sent.find((x) => x.id === s.sent)?.body }), ...(wish && wish.outcome !== 'none' && { wish: `${wish.wish}: ${OUTCOMES[wish.outcome]}` }) }

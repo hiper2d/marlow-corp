@@ -54,7 +54,7 @@ A link in the menu, ten questions, about three minutes, no login. Nobody fails i
 
 ## Mail
 
-- The player can write to any address inside the company, 20 mails a day. Unknown addresses bounce. No page lists the people: one finds addresses in mails and remarks, or guesses the pattern.
+- The player can write to any address inside the company, 20 mails a day. Unknown addresses bounce. The mail form always has a button for HR and one for the Helpdesk (in the first version the Helpdesk from day 2 on, when it begins to answer). No page lists anybody else: one finds addresses in mails and remarks, or guesses the pattern.
 - Mails that the story sends are written by hand.
 - **Answers are written by a model.** The game looks for words in the player's mail and gives the model what the character might say, as notes. The model answers what the player really asked.
 - **What a character knows** is written down by person and day, in `content/knows/`. The model gets only what is true on that day of that game.

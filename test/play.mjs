@@ -139,7 +139,7 @@ for (const [i,t] of ['The game isn','Every morning is saved','180 days','Nobody 
   await p.click('nav a:nth-child(4)'); await has('unread mail')
   await p.click('nav a:nth-child(1)'); await until('document.querySelectorAll(".list a").length===4'); await p.click('.list li:nth-child(2) a'); await has('first set in'); await p.shot(D+n+'5.png')
   // Mail: to somebody known, then to nobody. The draft survives a look at the inbox.
-  await p.click('nav a:nth-child(1)'); await p.click('a[href="#write"]'); await p.click('.known button:first-child'); await field('.write > label:nth-of-type(2) input','The dinner'); await field('textarea','Who is the sixth?\nI counted five.')
+  await p.click('nav a:nth-child(1)'); await p.click('a[href="#write"]'); await p.eval('[...document.querySelectorAll(".known button")].find((b) => b.textContent === "teague.g").click()'); await field('.write > label:nth-of-type(2) input','The dinner'); await field('textarea','Who is the sixth?\nI counted five.')
   await p.shot(D+n+'-write.png'); await p.click('nav a:nth-child(1)'); await p.click('a[href="#write"]'); await until('document.querySelector("textarea")?.value.includes("counted")'); await p.click('.write .primary')
   await has('Sent mail'); await until('document.querySelectorAll(".list a").length===2'); await answered('Gordon'); await p.click('nav a:nth-child(1)'); await has('Re: The dinner')
   await p.click('.list li:first-child a'); await has('count them again'); await p.shot(D+n+'-gordon.png')

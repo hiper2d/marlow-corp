@@ -75,6 +75,8 @@ export type Story = Content & {
   /** The first bad night is forgiven if this person feels like this or better. The mail comes in place of the notice. */
   favor?: { person: string; from: string; mail: string }
   /** On this day one wrong label costs nothing and isn't corrected, if this person feels like this or better. If they feel like `grudge` or worse, they say what each correction costs them. */
+  /** People whose address every player has from the start. */
+  offices?: string[]
   mercy?: { person: string; from: string; grudge: string; day: number }
   /** Person to the photo on their badge. `person-scared` is for the day before they are taken, `person-new` is what it shows once somebody else writes as them. Of several photos every game has one. */
   badges?: Record<string, string | string[]>

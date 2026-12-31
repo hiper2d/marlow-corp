@@ -8,6 +8,8 @@ State (2026-12-30, 22:30): **mode active.** The first version is online, days 1 
 
 **The report for 2026-12-30 was out before all this.** The report of 2026-12-31 has to tell: day 7 with what to try (the last light, and Pike and the terminal), that nobody is lost anymore for want of a mail, what was new in the session before (eight pictures on day 1, the score shows what the last answer did), and that no new story comes before he has played. Good picture for it: `shots/next-building-desk.png`, behind spoiler bars in the text.
 
+**Chat session, 2026-12-30, 23:45:** Alex has begun to play. Answered and fixed, see "Alex, 2026-12-31" in `PLAN.md`. Open from it: many of his mails got no verdict from the judge, so attitudes didn't move. Ask for the `judge:` lines of his console before changing `SURE`. The report of 2026-12-31 is still to be written, the answer to him was none.
+
 **First:** `chat/new/`. Alex is going to play with Bett and Ruta: what he says about them comes before everything below.
 
 **Then:** finish the feature: the open remarks of "Day 7, round 1" in `PLAN.md`, a second round if they were serious, then the review and "What comes next". Three story parts then wait for him (dinner, living characters, day 7), so an improvement round or a technical feature is next, not day 8.

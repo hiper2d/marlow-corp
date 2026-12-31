@@ -95,6 +95,7 @@ Photos: `photo` in a picture task is a file in `client/public/p/`, `content/next
 | `npm run play:next` | Its first day and days 4 to 6 in a real browser, with the fake writer |
 | `npm run play:dinner` | Days 1 to 6 in a real browser: one player says Bett's name four times and gets her back, the other one twice and doesn't |
 | `npm run play:night` | The night round in a browser. No day has it yet, so the script puts it into a game by itself |
+| `npm run play:pages` | Lost property, the mail form and the attitudes page in a browser. Fails if a text can't be read on its background |
 | `node test/strangers.ts 4 2` | For test plays of the second version: starts it with the fake writer and prints two logins on the morning of day 4. One player per host name (`127.0.0.1`, `localhost`), because the browser shares the login |
 | `npm run test:live:next` | Real models and the real judge, 71 mails, the last 12 about days 3 to 5. Needs keys and costs money. `-- --dry` costs nothing |
 

@@ -129,8 +129,8 @@ nav a[aria-current] { box-shadow: var(--in); background: #dcdcdc; }
 .attitude { padding: 12px; margin-bottom: 12px; }
 .attitude h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
 .attitude ol { margin: 0; padding: 0; list-style: none; }
-.attitude li { display: grid; grid-template-columns: 60px 40px 1fr; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--shade); }
-.attitude li > :nth-child(n + 4) { grid-column: 3; overflow-wrap: anywhere; }
+.attitude ol li { display: grid; grid-template-columns: 60px 40px 1fr; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--shade); }
+.attitude ol li > :nth-child(n + 4) { grid-column: 3; overflow-wrap: anywhere; }
 .list { list-style: none; margin: 0; padding: 2px; }
 .list a { display: grid; grid-template-columns: 200px 1fr; gap: 2px 12px; padding: 12px; color: #000; text-decoration: none; }
 .columns { display: grid; grid-template-columns: 214px 1fr; }
@@ -193,9 +193,10 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .choices p { margin: 0; }
 .choices button { text-align: left; }
 .choices.loading button { color: #000; text-shadow: none; }
-.well .lost, .well .won { margin-left: 6px; padding: 0 4px; animation: step 6s forwards; }
-.lost { background: #a00000; color: #fff; }
-.won { background: #006000; color: #fff; }
+/* Only in the status bar: the page of the lost things is called .lost, too. */
+.quality .lost, .quality .won { margin-left: 6px; padding: 0 4px; animation: step 6s forwards; }
+.quality .lost { background: #a00000; color: #fff; }
+.quality .won { background: #006000; color: #fff; }
 @keyframes step { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
 .choices .picked:disabled { box-shadow: var(--in); color: #000; text-shadow: none; }
 

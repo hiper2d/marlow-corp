@@ -5,6 +5,8 @@ import { Columns, go, type PageProps } from './App.tsx'
 type Draft = { key: string; to: string; subject: string; body: string }
 const DRAFT = 'marlow-draft:'
 const name = (address: string) => address.replace(DOMAIN, '')
+/** The offices everybody may write to go by what they are. Everybody else goes by their address. */
+const OFFICES: Record<string, string> = { 'aldous.w': 'HR', helpdesk: 'Helpdesk' }
 const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('')
 
 export function Write({ view, act, answer, to }: { view: View; act: PageProps['act']; answer?: Mail; to?: string }) {
@@ -54,7 +56,7 @@ export function Write({ view, act, answer, to }: { view: View; act: PageProps['a
       </label>
       {view.addresses.length > 0 && !answer && (
         <div className="row known" role="group" aria-label="Addresses you know">
-          {view.addresses.map((a) => <button type="button" key={a} onClick={() => setDraft({ ...draft, to: name(a) })}>{name(a)}</button>)}
+          {view.addresses.map((a) => <button type="button" key={a} onClick={() => setDraft({ ...draft, to: name(a) })}>{OFFICES[name(a)] ?? name(a)}</button>)}
         </div>
       )}
       <label>Subject

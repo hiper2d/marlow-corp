@@ -254,7 +254,7 @@
       "answers": {
         "sees": {
           "brief": "Sees it, too",
-          "means": "They agree that something in the pictures is wrong, point at something odd themselves, say that they believe her, or ask seriously what she saw.",
+          "means": "They say that she is right about a picture, agree that something in the pictures is wrong, tell her what they counted or saw in a picture themselves, point at something odd, say that they believe her, or ask seriously what she saw.",
           "step": 1,
           "now": "They see it, or they want to know what you saw. You hadn't expected that."
         },
