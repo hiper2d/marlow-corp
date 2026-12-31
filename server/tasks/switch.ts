@@ -18,7 +18,8 @@ export const night = ({ story }: Tools): Kind<'switch'> => ({
   after(run, set) {
     const last = set.tasks.filter((t) => Object.hasOwn(run.choices, t.id)).at(-1)
     if (!last) return {}
-    const off = run.choices[last.id] === OFF
-    return { room: { text: off ? last.off : last.on, dark: off, photo: off ? last.dark ?? last.photo : last.photo, alt: last.alt, dimmed: off && !last.dark } }
+    // An empty room goes dark whatever the player says: somebody else sees to it. Only the light that costs something can stay on.
+    const off = run.choices[last.id] === OFF, dark = off || !last.cost
+    return { room: { text: off ? last.off : last.on, dark, photo: dark ? last.dark ?? last.photo : last.photo, alt: last.alt, dimmed: dark && !last.dark } }
   },
 })

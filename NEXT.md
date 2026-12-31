@@ -4,7 +4,7 @@ State (2026-12-30, 22:30): **mode active.** The first version is online, days 1 
 
 **Done in the last work session:** day 7, steps 1 to 5 of `content/drafts/day7.md`. "A family of seven" costs Ruta overnight, Gordon is an automatic reply, Colm stands in the last lit window, the building is the last picture. **Only labels cost somebody now,** fear is gone except for Bett. "Restart in terminal mode" is in the Start menu (second version only), Pike gives the command away from day 7 on, and nothing answers it yet. Colm has four smiling photos, for day 8.
 
-STRANGERS
+**Strangers, round 1:** the skimmer finished and has a paragraph in `PLAN.md` ("Day 7, round 1"). The careful one finished, too. No serious remark is open, six small ones are in the list. Round 2 needs somebody who switches Colm's light off and somebody who finds Pike (his mail with the command has only been played by the scripts).
 
 **The report for 2026-12-30 was out before all this.** The report of 2026-12-31 has to tell: day 7 with what to try (the last light, and Pike and the terminal), that nobody is lost anymore for want of a mail, what was new in the session before (eight pictures on day 1, the score shows what the last answer did), and that no new story comes before he has played. Good picture for it: `shots/next-building-desk.png`, behind spoiler bars in the text.
 
@@ -24,6 +24,7 @@ Still open with Alex: model-written first mails, his file in the repository or n
 - `bot.ts` counts every click when it picks a line, so one more mail shifts all its answers. If a test about day 6 fails after a new mail, look at that first.
 - In a picture task the lines can depend on what happened (`looks`). Scripts have to take them from the view and not from the file.
 - **The dev server doesn't see changed files here.** Restart it before every round of strangers.
+- Test plays: a careful stranger needs more than fifteen minutes for two days. Start them first and build afterwards, or give each of them one day.
 - For test plays from day 1: `MARLOW_NEXT=on DATA_DIR=<a folder in $TMPDIR> PORT=8490 CLIENT_PORT=5490 sh -c 'node test/ai-server.ts & exec node node_modules/vite/bin/vite.js client'` in the background. `mktemp -d` without a folder doesn't work in the sandbox. From day 4: `node test/strangers.ts 4 2`. One player per host name (`127.0.0.1`, `localhost`).
 - A training with `when` goes before its mail in `enter`, because the mail is what makes the condition false. It lands in `run.trained` when it's finished.
 - A new CSS class can hit the whole portal. No test sees that, only a screenshot does.

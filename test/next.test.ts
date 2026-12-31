@@ -915,6 +915,8 @@ test('night round: every light goes out for points, and leaving the one with a n
     return { step: p.run.quality - before, room: work().room, done: work().done }
   }
   const off = play('off'), on = play('on')
+  const kept = createEngine(next, () => 0, () => 0, HOLD), q = kept.start(); Object.assign(q.run, { training: null, sets: ['night01'] }); kept.act(q, { type: 'choose', pair: 's01', option: 'on' })
+  assert.deepEqual([kept.view('1', q).work[0].room?.dark, kept.view('1', q).work[0].room?.dimmed], [true, true], 'somebody has switched it off for you')
   assert.deepEqual([off.step, off.room?.photo, off.room?.dimmed, off.done], [next.rules.right, 'f34', false, 4])
   assert.deepEqual([on.step, on.room?.photo, on.room?.dark], [-15, 'f33', false]); assert.match(on.room!.text, /still working/)
 })

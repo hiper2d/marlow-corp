@@ -37,7 +37,7 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
   - [x] whoever takes over from Colm has a photo, for each of his four faces. Nobody sees it before day 8
   - [x] "Restart in terminal mode", and Pike's command with another number in every game
   - [x] points, 1200 simulated games: whoever saves everybody and makes no other mistake ends day 7 at 70%, without a notice. With 25% wrong answers on top nobody was fired, with 40% 17 of 200
-  - [ ] strangers, see "Day 7, round 1"
+  - [ ] strangers: round 1 is done (2026-12-30), see "Day 7, round 1". Round 2 is next
   - [ ] design check, review, then tell Alex
   - [ ] nobody has read a real mail of day 7: eleven new lines in `npm run test:live:next` (82 mails now)
 - [ ] **Before day 8 is written:** the kind lines for the radio (day 5), the note and the stairs (day 6) take five points for good each, and since only labels cost somebody, they save nobody anymore. That is 15 of the 30 points missing on day 7. Either they get a consequence one can see, or they cost points that come back. My proposal: the second. Decide after Alex has played.
@@ -186,6 +186,17 @@ The skimmer (phone, first lines of mails, wants the points) finished, took "seve
 - [x] `portal.exe` stood in the list and didn't start. It does.
 - Not changed: "seven" isn't felt as a decision before the evening. That is the point of it, and one can go back to the morning. The window and the cake of day 6 can't be solved alone, the last train goes where it wants, the spare lamps stay unexplained.
 - [ ] The first three lights have nothing at stake. Fine as a run-up? Look at what the next ones say.
+
+The careful one (desktop, reads everything, writes back) finished on 49%, kept Ruta, left Colm's light on ("his happy mail was worth it") and also the one over the coat, because of the shoes under it. Never bored, the pictures of day 7 were the flattest part. Both branches of the last light: only "on" has been played by strangers, "off" only by the scripts.
+
+- [x] The parrot gave the rule away, the same as above.
+- [x] "Somebody has switched it off for you", and the picture still had the light on.
+- [ ] **For the design step:** a light left on costs points, and its square in the progress bar is blue like a right one.
+- [ ] The armchair on day 6: "You are asleep in front of the television" has the player in it, too, and is wrong. Both strangers call it arbitrary. Change the line.
+- [ ] The spare lamps on day 6 look like a riddle, and the careful one tried everything on them. "Unexplained on purpose" was my decision, now two rounds stumble over it. Say what they are, or take the number away.
+- [ ] 49% on the evening of day 7: what happens to a player like this on day 8? There is no notice after the last written day. Measure it when day 8 exists.
+- [ ] The page About speaks of nine workdays, which is the first version.
+- [ ] Round 2 needs somebody who switches Colm off, and somebody who finds Pike.
 
 ## The rework (Alex's file is ready, 2026-12-28)
 
