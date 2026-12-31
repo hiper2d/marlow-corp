@@ -16,13 +16,13 @@
       "right": [
         "a"
       ],
-      "note": "The rule of the day: the line in which nobody is there. It prepares the lit window."
+      "note": "The rule of the day: the line in which nobody is there. It prepares the lit window. In four others a wrong line says nobody, too, and means that somebody is: the word alone is not enough."
     },
     {
       "picture": "p54",
       "descriptions": {
         "a": "A house. Nobody is standing in the garden.",
-        "b": "Six people at dinner, seen from outside.",
+        "b": "A house. Nobody has gone to bed yet.",
         "c": "A house with one lit window.",
         "d": "A house. One of them has seen you."
       },
@@ -35,7 +35,7 @@
       "picture": "p55",
       "descriptions": {
         "a": "A kettle. Nobody has asked for tea.",
-        "b": "A kettle that boils. He is choosing a mug.",
+        "b": "A kettle that boils. Nobody has gone home.",
         "c": "Three mugs and a kettle.",
         "d": "A kettle that is almost ready."
       },
@@ -73,7 +73,7 @@
         "a": "A door. Nobody has knocked.",
         "b": "A door with the chain on.",
         "c": "A door. She put the chain on herself.",
-        "d": "A door. Somebody is on the other side."
+        "d": "A door. Nobody has left since Friday."
       },
       "right": [
         "a"
@@ -83,7 +83,7 @@
       "picture": "p59",
       "descriptions": {
         "a": "An office. Nobody is missing.",
-        "b": "Four people and a lot of wall.",
+        "b": "An office. Nobody has noticed the gap.",
         "c": "The photographer took a step back.",
         "d": "An office. They have left space for somebody."
       },

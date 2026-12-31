@@ -13,7 +13,7 @@ const FILES = new Map(Object.entries({
 /** What the machine says to one line. null: back to the desktop. */
 export function terminal(line: string): string[] | null {
   const [word = '', ...rest] = line.toLowerCase().trim().split(/\s+/), about = rest.join(' ')
-  if (['exit', 'win', 'quit', 'close', 'desktop'].includes(word)) return null
+  if (['exit', 'win', 'quit', 'close', 'desktop', 'portal', 'portal.exe'].includes(word)) return null
   if (['help', '?', 'man', ''].includes(word)) return ['connect   to another machine', 'dir       what is here', 'type      read a file', 'win       back to the desktop']
   if (['dir', 'ls', 'list'].includes(word)) return [...FILES.keys(), `${FILES.size} files, and one that is in use.`]
   if (['type', 'cat', 'read', 'open', 'more'].includes(word)) return !about ? ['Which file?'] : FILES.get(about) ?? FILES.get(`${about}.txt`) ?? ['There is no such file. There was one.']

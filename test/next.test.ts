@@ -930,10 +930,12 @@ test('a label can cost somebody: from that morning on somebody else has the addr
   assert.deepEqual([morning('off'), morning('on'), morning('off', { ruta: { since: 1, mails: 0 } })], [2, undefined, undefined])
 })
 
-test('day 7 wants the line in which nobody is there, and it is always only one', () => {
+test('day 7 wants the line in which nobody is there, and the word alone does not give it away', () => {
   const set = next.sets.set07
   assert.ok(set.type === 'picture')
-  for (const t of set.tasks) assert.deepEqual(Object.keys(t.descriptions).filter((k) => /nobody/i.test(t.descriptions[k])), t.right)
+  for (const t of set.tasks) { assert.equal(t.right.length, 1); assert.match(t.descriptions[t.right[0]], /nobody/i) }
+  assert.equal(set.tasks.filter((t) => Object.values(t.descriptions).filter((d) => /nobody/i.test(d)).length > 1).length, 4)
+  for (const l of next.helper.lines.filter((l) => l.day === 7 && ['start', 'wrong'].includes(l.when))) assert.doesNotMatch(l.text, /nobody/i)
 })
 
 test('the terminal answers every line in plain words, lets nobody in yet, and gives nothing away', () => {
@@ -941,7 +943,7 @@ test('the terminal answers every line in plain words, lets nobody in yet, and gi
   for (const l of [HELLO, ...lines.map((x) => terminal(x)!)].flat()) assert.match(l, /^[\x20-\x7e]*$/)
   assert.match(terminal('connect marlow-4417')!.join(), /No route. Try again after work/); assert.deepEqual(terminal('constructor'), ['Bad command or file name']); assert.match(terminal('type constructor')!.join(), /no such file/)
   assert.doesNotMatch(lines.flatMap((x) => terminal(x)!).filter((l) => !l.startsWith('Calling')).join(), /marlow-|Pike/, 'the name and the number have to be asked for')
-  assert.equal(terminal('win'), null)
+  assert.equal(terminal('win'), null); assert.equal(terminal('portal.exe'), null)
   assert.equal(fresh().e.view('1', fresh().p).terminal, true); const old = createEngine(story); assert.equal(old.view('1', old.start()).terminal, undefined)
 })
 

@@ -178,6 +178,15 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 
 - Round 1 asked for round 2: start on day 4 (`test/strangers.ts 4 2`), one of them kind to Bett, and more time.
 
+**Day 7, round 1 (2026-12-30, night).** Two strangers, days 6 and 7, fake writer.
+
+The skimmer (phone, first lines of mails, wants the points) finished, took "seven" and lost Ruta, left Colm's light on. Can say in one sentence what happened to whom, on both days. Strongest moment: the last picture of day 6 with Ruta on the chair. "I turned off three lights without thinking, then left this one on." Found the terminal through Gordon's reply and wants to ask Nev and Colm for the number.
+
+- [x] The parrot gave away the rule of day 7 in the first minute, so the pictures were eight clicks on "Nobody". It says less now, and in four pictures a wrong line says "nobody", too.
+- [x] `portal.exe` stood in the list and didn't start. It does.
+- Not changed: "seven" isn't felt as a decision before the evening. That is the point of it, and one can go back to the morning. The window and the cake of day 6 can't be solved alone, the last train goes where it wants, the spare lamps stay unexplained.
+- [ ] The first three lights have nothing at stake. Fine as a run-up? Look at what the next ones say.
+
 ## The rework (Alex's file is ready, 2026-12-28)
 
 `docs/design_v2.md` is his direction. He pointed me to it on 2026-12-28 ("check the design_v2.md file"). It is his file: don't edit it, and don't commit it before he says so. The same goes for his change in `.gitignore`. My answers and proposals went out the same night (`chat/sent/`, "your-file", "people", "tasks"). Whatever he doesn't object to is built like that.
