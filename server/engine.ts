@@ -5,15 +5,15 @@ import { bounce, MAILER } from './bounce.ts'
 import { createScreen } from './screen.ts'
 import { lockOf } from '../shared/machine.ts'
 import { isWord } from './terminal.ts'
-import type { LightsSet } from './content.ts'
 import { createBrief } from './brief.ts'
 import { createFavors } from './favors.ts'
 import { createAttitudes } from './attitudes.ts'
 import { createMoods } from './moods.ts'
+import { createHelper } from './helper.ts'
 import { createPost } from './post.ts'
 import { createTasks, TITLES } from './tasks/index.ts'
 import { shuffled } from './tasks/draw.ts'
-import { layout, lying } from './tasks/lights.ts'
+import { layout } from './tasks/lights.ts'
 import { saidIn, type Condition, type State, type Story, type SavedMail, type SavedText, type Waiting, type SavedSent, type Run, type Progress } from './types.ts'
 
 export type * from './types.ts'
@@ -24,9 +24,10 @@ const ADDRESS = /[a-z0-9.]+@marlow\.corp/g
 
 export function createEngine(story: Story, random: () => number = Math.random, clock: () => number = Date.now, /** How long one try of a model may take, in milliseconds. 0: there is no model, and the script answers. */ hold = 0) {
   const moods = createMoods(story), { allRequests, standing, moodAt, rank, feels, feelsLike, feelings, requestFor, isLost, slipping } = moods
-  const tasks = createTasks({ story, holds }, moods), { setOf, doneIn, labeled, currentTasks } = tasks, { isHeld, isRight, picked, corrected } = tasks.pictures
+  const tasks = createTasks({ story, holds }, moods), { setOf, doneIn, labeled } = tasks, { isHeld, isRight, picked } = tasks.pictures
   const favors = createFavors(story, moods, tasks, { score, best, voiced: (run, person) => voices(run, person).length > 0, replacedOn: (run, person) => replacedOn(run, person) })
   const brief = createBrief(story, moods, favors, { replacedOn: (run, person) => replacedOn(run, person), fate: (run, person) => fate(run, person), finished: (run, id) => finished(run, id), voices, fill: (run, text) => fill(run, text) })
+  const { moments, helper } = createHelper(story, moods, tasks, { finished: (run, id) => finished(run, id), worked: (run) => worked(run), canClockOut: (run) => canClockOut(run), replacedOn: (run, person) => replacedOn(run, person), isGone })
   const type = createScreen(story, { isGone, isReplaced, signal })
   const { open, ask, judged, answered } = createPost(story, moods, favors, { brief, decide, deliver, isGone, isReplaced }, { random, clock, hold })
   const stateOf = (run: Run): State => {
@@ -412,48 +413,6 @@ export function createEngine(story: Story, random: () => number = Math.random, c
         }) : null,
       }
     })
-  }
-
-  /** The moments the assistant can speak at. */
-  function moments(run: Run): Record<string, boolean> {
-    const pick = run.picks.at(-1), set = pick && story.sets[pick.set], open = currentTasks(run)
-    const labels = run.sets.map((id) => story.sets[id]).map((s) => s.type === 'picture' ? corrected(run, s) : null)
-    // It has no address, but it reads what comes back.
-    const toIt = (s: SavedSent) => /^(assistant|helper|parrot)@/.test(s.to)
-    const seen = (type: string) => open.some((t) => t.type === type && doneIn(run, setOf(run, t.set)) === 0)
-    return {
-      // Until the player has done something today.
-      start: worked(run) === 0 && !run.mail.some((m) => m.read && run.day === 1),
-      training: !!run.training, firstPicture: !run.training && !run.picks.length, shaped: pick?.picture === story.helper.shapedBy,
-      wrong: !!pick && pick.day === run.day && set?.type === 'picture' && !isRight(run, pick) && run.spared !== pick.picture,
-      waiting: run.waiting.length > 0 && open.length > 0, bounced: run.mail.some((m) => 'bounce' in m && m.day === run.day && !run.sent.some((s) => s.id === m.bounce && toIt(s))), setDone: run.sets.some((id) => finished(run, id)), addresses: run.addresses.length >= 3,
-      canLeave: canClockOut(run), notice: run.notices > 0, lights: open.some((t) => t.type === 'lights' && !!run.floors[t.task.id]), sentence: seen('sentence') && !open.some((t) => t.type !== 'sentence' && doneIn(run, setOf(run, t.set)) > 0),
-      wroteToIt: run.sent.some(toIt), neverWrote: !run.sent.length, wrote: run.sent.length > 0 && !run.sent.some(toIt), newBett: Object.keys(story.people).some((p) => isReplaced(run, p) && run.mail.some((m) => m.read && (m.day ?? 0) >= replacedOn(run, p)! && 'text' in m && story.mails[m.text].from === p)),
-      stuck: labels.some((l) => l?.stuck), full: labels.some((l) => l?.full), opened: run.signals.includes('opened') && !run.screen,
-      // The only signs there are that writing teaches it.
-      known: run.sent.length > 0 && run.closeness >= story.rules.promotedAt * .55, nearlyKnown: run.closeness >= story.rules.promotedAt * .8, gone: Object.keys(story.gone).some((x) => run.addresses.includes(story.people[x].address) && isGone(run, x)),
-      fell: open.some((t) => t.type === 'lights' && lying(run, setOf(run, t.set) as LightsSet, t.task) !== null),
-    }
-  }
-  /** Somebody uses the assistant to say which line to take. */
-  function whisper(run: Run, heard = false) {
-    for (const t of run.training ? [] : currentTasks(run)) {
-      const w = t.type === 'picture' && story.whispers?.find((x) => x.picture === t.task.picture && run.heard.includes(x.id) === heard && (!x.person || !isReplaced(run, x.person) && feelsLike(run, x.person, x.from!))), set = setOf(run, t.set)
-      if (w && t.type === 'picture' && set.type === 'picture') return { id: w.id, text: (w.first && !story.whispers!.some((x) => x !== w && run.heard.includes(x.id)) ? w.first : w.text).replace('{line}', () => tasks.pictures[w.lie ? 'lieTo' : 'answerTo'](run, set, t.task)), important: true as const }
-    }
-  }
-  function helper(run: Run): View['helper'] {
-    const now = moments(run), lines = story.helper.lines.filter((l) => (l.day ?? run.day) === run.day && now[l.when] && !run.heard.includes(l.id)), n = run.sent.length
-    // What matters doesn't wait behind small talk, or a player who has told it to be quiet would never get to hear it.
-    const line = whisper(run) ?? lines.find((l) => l.important) ?? lines[0]
-    const say = (text: string) => text.replace('{mails}', n === 1 ? 'one mail' : `${n} mails`)
-    // A line for the open picture first. Of the others only today's: a good morning from yesterday helps nobody. The one of day 1 only says that the score went down, the later ones say what is wanted.
-    const last = whisper(run, true)?.text ?? run.heard.map((id) => story.helper.lines.find((l) => l.id === id && l.day === run.day && (l.id !== 'wrong' || now.wrong))).findLast((l) => l)?.text ?? story.helper.idle
-    return {
-      again: say(last),
-      shape: run.picks.find((p) => p.picture === story.helper.shapedBy)?.description ?? null,
-      line: line ? { id: line.id, text: say(line.text), important: !!line.important } : null,
-    }
   }
 
   function closing(run: Run): View['closing'] {

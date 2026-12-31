@@ -20,6 +20,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `server/moods.ts` | How people feel about the player, worked out from what the judge said |
 | `server/attitudes.ts` | The debug page about that: every step, and the mail or the night behind it |
 | `server/brief.ts` | What a model gets when it answers a mail: what the character knows, how they feel, what was just decided |
+| `server/helper.ts` | The assistant: when it may speak, and what it says |
 | `server/screen.ts`, `server/terminal.ts` | The white page of the first version, and the machine behind it |
 | `shared/machine.ts` | The terminal mode in front of the portal, second version. The browser answers by itself |
 | `server/post.ts` | Mails that a model still has to write: who is asked next, the judge's verdict, and the pauses when nobody can |
