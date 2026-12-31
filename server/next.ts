@@ -119,8 +119,8 @@ export const next: Story = {
       title: 'The mugs', about: 'Whoever a train took writes about it: one person or two, by the track that the player gave the fifth train. Gordon has gone through the list, and everybody is still on it. Ruta writes about the second chair, and somebody writes from the address of Bett: herself, if her name was said three times.',
       enter: [
         { free: 'bett', when: BETT_OUT },
-        { mail: 'rutaseven', when: { all: [SEVEN, no({ taken: 'ruta' })] } }, { mail: 'rutachair', when: no({ any: [SEVEN, { taken: 'ruta' }] }) },
         ...Object.entries(TRAINS).map(([routed, mail]) => ({ mail, when: { routed } })),
+        { mail: 'rutaseven', when: { all: [SEVEN, no({ taken: 'ruta' })] } }, { mail: 'rutachair', when: no({ any: [SEVEN, { taken: 'ruta' }] }) },
         { mail: 'mugsboth', when: { all: [no({ taken: 'ruta' }), no({ taken: 'colm' })] } },
         // The last one, so that it lies on top.
         { oneOf: [{ when: BETT_OUT, mail: 'bettback' }, { mail: 'bettseat' }] },

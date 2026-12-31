@@ -286,6 +286,9 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
   .question { grid-template-columns: 1fr auto; }
   .messages { grid-template-columns: 1fr; }
   .messages button { min-height: 110px; }
+  /* Three questions and the button under them fit on one screen. */
+  fieldset { margin-bottom: 8px; }
+  .option { min-height: 40px; }
   .picture, .choices { grid-column: 1 / -1; }
   .picture { aspect-ratio: 3 / 2; }
   /* A correction takes room, and the last answer should stay in sight. */

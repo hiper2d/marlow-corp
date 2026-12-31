@@ -79,8 +79,8 @@
         "b"
       ],
       "after": {
-        "a": "The train has passed. The lamp on track 1 has gone out.",
-        "b": "The train has passed. The lamp on track 2 has gone out. It was an old one."
+        "a": "The train has passed. Somewhere a lamp has gone out.",
+        "b": "The train has passed. Somewhere a lamp has gone out. It was an old one."
       }
     },
     {
@@ -94,8 +94,8 @@
         "b"
       ],
       "after": {
-        "a": "The train has passed. The lamp on track 1 has gone out. {name} has been informed.",
-        "b": "The train has passed. The lamp on track 2 has gone out. {name} has been informed."
+        "a": "The train has passed. Somewhere a lamp has gone out. {name} has been informed.",
+        "b": "The train has passed. Somewhere a lamp has gone out. {name} has been informed."
       }
     },
     {
@@ -107,8 +107,8 @@
       "right": [],
       "takes": "b",
       "after": {
-        "a": "The train took track 2. The lamp has gone out. We have written down that this was your choice.",
-        "b": "The train took track 2, as you wished. The lamp has gone out. {name} would like to know why."
+        "a": "The train took track 2. Somewhere a lamp has gone out. We have written down that this was your choice.",
+        "b": "The train took track 2, as you wished. Somewhere a lamp has gone out. {name} would like to know why."
       }
     }
   ]
