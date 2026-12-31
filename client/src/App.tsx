@@ -327,7 +327,7 @@ function ClockOut({ view, act, news }: { view: View; act: PageProps['act']; news
   /** What is still to do today, with the way there. */
   const left: [string, string][] = [
     ...(view.training ? [['#training', `Training: ${view.training.title}`] as [string, string]] : []),
-    ...view.work.filter((w) => !w.finished).map((w): [string, string] => [`#labeling/${w.number}`, w.title]),
+    ...view.work.filter((w) => !w.finished).map((w): [string, string] => [`#labeling/${w.number}`, w.done === w.total ? `${w.title}: a few questions left` : w.title]),
     ...(unread ? [['#inbox', unread === 1 ? 'One unread mail' : `${unread} unread mails`] as [string, string]] : []),
   ]
   return (

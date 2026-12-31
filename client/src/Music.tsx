@@ -64,6 +64,8 @@ export function Music({ mood }: { mood: Mood }) {
     }
   }, [on])
 
+  // It would lie on the next page.
+  useEffect(() => { const shut = () => setOpen(false); addEventListener('hashchange', shut); return () => removeEventListener('hashchange', shut) }, [])
   const change = (v: number) => { localStorage.setItem(KEY, String(v)); setVolume(v); setLevel(v) }
   return (
     <div className="sound">

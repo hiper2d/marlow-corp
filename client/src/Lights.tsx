@@ -100,7 +100,7 @@ export function Lights({ work, day, act }: { work: Work; day: number; act: PageP
       )}
       <p className="hint" role="status">{say}</p>
       {!showLast ? (
-        <div className="row">
+        <div className="row tools">
           <button aria-pressed={!marking} className={marking ? '' : 'down'} onClick={() => setMarking(false)}>Switch off</button>
           <button aria-pressed={marking} className={marking ? 'down' : ''} onClick={() => setMarking(true)}>Mark: somebody is here</button>
           <button onClick={ask}>Show me an empty room</button>

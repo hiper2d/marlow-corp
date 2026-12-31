@@ -638,3 +638,16 @@ test('a telephone call: the whole call is right or wrong, and a line that is nob
   mark(2, () => 2); assert.equal(p.run.quality, 79)
   assert.equal(real.view('1', p).work[0].finished, true)
 })
+
+test('the assistant announces the sentences when they are next, and forgets that the score went down', () => {
+  const e = createEngine(story), p = e.start(), line = () => e.moments(p.run).sentence
+  Object.assign(p.run, { day: 3, training: null, sets: ['set03', 'sentence01'] })
+  assert.equal(line(), true)
+  e.act(p, { type: 'pick', picture: 'p25', description: 'a' })
+  assert.equal(line(), false, 'the player is in the middle of the pictures')
+  const q = e.start(), again = () => e.view('1', q).helper.again
+  Object.assign(q.run, { training: null, sets: ['set01'] })
+  const pick = (right: boolean) => { const v = e.view('1', q).work[0].task as { picture: string }, set = story.sets.set01; const t = set.type === 'picture' && set.tasks.find((t) => t.picture === v.picture); if (t) e.act(q, { type: 'pick', picture: t.picture, description: 'abcd'.split('').find((x) => t.right.includes(x) === right)! }) }
+  pick(false); e.act(q, { type: 'heard', line: 'wrong' }); assert.match(again(), /score went down/)
+  pick(true); assert.doesNotMatch(again(), /score went down/)
+})

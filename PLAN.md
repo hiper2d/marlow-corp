@@ -105,7 +105,7 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 *The skimmer on a phone finished, wrote two mails, and got Bett back.* Said why: "each time I said her name she could move a bit". Best shock: Bett behind the glass. Remembers the four dinners. Would go on "right away".
 - [ ] The score fell from 89 to 51 and "only a notice followed, so I stopped caring". They played without Wendy's new mail. Ask the next ones.
 - [ ] The last train that ignores the choice: "unfair, but good unfair". On paper the choice counts. Think again before changing it. One line of text is easy to miss, a picture would help.
-- [ ] The false Nev on day 5: the correction showed a third line, so it looked like a mistake and not like a lie.
+- [x] (2026-12-31, Nev writes to everybody in the evening) The false Nev on day 5: the correction showed a third line, so it looked like a mistake and not like a lie.
 - [ ] "You" pictures on day 6 where all four lines say "you" are a guess for somebody who doesn't write.
 - Not clear to them, and all right: who Martin is, whether Colm can come back.
 
@@ -121,8 +121,8 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 - The false Nev felt worst of all. That is what it's for.
 
 *The trusting one (days 1 to 3 and the first picture of day 4, in 9 minutes) would go on "at once", to find out what happened to Bett.* Best: five people looking at the player, and the cardigan mail. Saw at once that the new Bett isn't Bett. "The lines seem to decide what is true, not describe it."
-- [ ] Wendy goes from "likes you" to "isn't sure" on day 3 and nothing says why.
-- [ ] The parrot's bubble covers text of the inbox on days 3 and 4.
+- Declined 2026-12-31: Wendy goes from "likes you" to "isn't sure" on day 3 and nothing says why. Alex wants to guess what moves people.
+- [x] (2026-12-31, it sits under the menu now) The parrot's bubble covers text of the inbox on days 3 and 4.
 - [ ] The new Bett offers help with all pictures, and a question about four lines got only "Noted." Maybe the stand-in answers. Look at it.
 - [ ] Felt guilty about Bett without knowing why, and suspects "An empty desk" again. Ruta's mail about it comes later on day 4.
 - Declined: Helpdesk refuses a request nobody made (that is the joke).
@@ -149,7 +149,7 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 - **How a mail is judged: he works it out with Simona. Don't change `judge.ts`, `SURE` or the `talk` questions in `moods.json` before that.** His remark, "small talk question is too aggressive", as I read it: too much is put down as small talk and counts for nothing. It says so in the data: a greeting, small talk, a question about people or work and a request for help are all step 0 for everybody but the Helpdesk. For their talk: (1) two questions in place of one, how friendly the mail is and whether it touches what this person cares about; (2) friendly mails add up slowly, the right kind moves at once; (3) mails under `SURE` move nothing today, a clear first and second place could.
 - **UI testing. Why nobody saw the red page:** the color came on 2026-12-30 with a change for the second version. The page is only in the first one, and every stranger since then played the second. `play.mjs` had pictures of it, and nobody looked.
   - [x] `test/looks.mjs`: every screenshot of every browser play is a check now (text that can't be read, missing pictures, a page wider than the window). With the bug put back, `play.mjs` fails at the red page. It found one more at once: with the debug items the music button was off the screen on a phone
-  - [ ] a sheet of all screens, both versions, computer and phone, side by side. Before every push that touches `style.css` or a shared component a tester who knows nothing looks at the whole sheet with one question: what looks broken?
+  - [x] (2026-12-31) `npm run plays` and `npm run sheet`: 64 screens on a computer, 61 on a phone, side by side. Two testers have looked, see "The sheet" below. The rule: before every push that touches `style.css` or a shared component a tester who knows nothing looks at the whole sheet with one question: what looks broken?
   - [ ] `test/next.mjs` failed once in seven runs, on day 7, because the server refused a request. It didn't say why; now it prints the server's message (300 requests a minute?)
   - [ ] after such a change one stranger plays the version that is online, too, on a phone
   - [ ] every stranger says about every new page what looks wrong, before they say anything about the story. Put it into the briefing
@@ -178,14 +178,14 @@ The dutiful one (phone) finished on 100%, took "seven" and lost Ruta, and **swit
 The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left Colm's light on ("his happy mail was worth it"), **got Pike's address from Nev and the command from Pike, and typed it in.** "I want to know what answers there." Best: the last train that writes down "that this was your choice". Would go on at once.
 - [x] An invented machine got the same answer as the right one. I had just changed that, this player still had the old one.
 - [x] "Try again after work", after clocking out. It says "No route today" now, and Pike says that he never found out what it's waiting for.
-- [ ] **20 mails a day are too few for somebody who likes people** (the second version is about writing): used up on day 6 before the two pictures that need a friend. There is a warning from five left on, but it doesn't help then. Measure what a mail costs, then raise it for the second version only, or keep one hint free. The 5 dollars stay.
+- [x] (2026-12-31: 40 in the second version, see "The mail limit" below) **20 mails a day are too few for somebody who likes people** (the second version is about writing): used up on day 6 before the two pictures that need a friend. There is a warning from five left on, but it doesn't help then. Measure what a mail costs, then raise it for the second version only, or keep one hint free. The 5 dollars stay.
 - [ ] "They took the coat", and in the small dark picture it still hangs there.
 - [ ] The train never moves, the picture just changes.
 - Declined: the parrot repeats its last line when clicked (wanted like that).
 
 **Round 3 (2026-12-31), day 7 only,** an honest one on a desktop, with the new lines and the light panel. From 95% to 65%, left Colm's light on, would go on: "I want that address." Refused all three untrue lines. "You are sitting in front of it. I won't sign myself away. Best one." Best scare: somebody took the coat. Worked out alone who writes which lines. Tried the terminal, asked Colm and the Helpdesk for the address, and didn't think of asking for whoever writes the lines.
 - [x] "This light could not be switched off", but it was the player who left it on.
-- [ ] The third picture is still dull. Two harmless ones less would do, but they carry points (see "Before day 8 is written").
+- [x] (2026-12-31, its lines are about the player's own room now) The third picture is still dull. Two harmless ones less would do, but they carry points (see "Before day 8 is written").
 - [ ] D.P. in the terminal is the only trace of Pike for somebody who has never heard of him. Look at it with real answers: does Nev lead there?
 - Declined: `portal.exe` leaves without a word (it starts the portal), a fresh reply doesn't hold anybody back at clocking out.
 
@@ -199,6 +199,25 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 4. Moods that change without a word (Wendy on day 3), the false Nev on day 5 that looks like a mistake, the guesses on day 6.
 5. One stranger plays days 1 to 7 in one go. Nobody has.
 6. `docs/` against the game, `IDEA.md` step 0, the tech debt.
+
+### The improvement round, what was looked at
+
+**The sheet (2026-12-31).** A tester who knows nothing looked at all screens, I fixed what was ugly, a second one looked again.
+- [x] The assistant lay on the mail list on a computer: it sits under the menu now (a window lower than 720 keeps the old place). On phones the silenced one stood in a teal hole
+- [x] Round buttons in the surveys and scrollbars looked like 2026. The tag on a string had no outline on its slanted side. Grey strips beside photos on phones. No space between a correction and "Set finished"
+- Declined: the black square in the progress bar (the label that can't be corrected), the bubble's round corners, the bar that cuts off a button on a phone (the page scrolls free), the white page
+- The portal four times in one picture (`night-1-desk`) was the camera, not the game: it can happen when many plays run at once. Take the picture again before looking for a bug
+
+**The version that is online, on a phone (2026-12-31).** An impatient one, days 1 to 3 in ten minutes, 74%. Would go on because of the cardigan mail on day 3, "without that probably not".
+- [x] Lights out: the rules pushed the buttons off the screen. They stay at the bottom now
+- [x] A correction and the assistant together made the picture tiny. The assistant explained the sentences during the pictures, and repeated "Your score went down" at 100%
+- [x] Clock out said "not finished" after 10 of 10: it says "a few questions left". The music panel stayed open on the next page. The envelope had its flap upside down
+- Declined: answers move by a line after a correction, the training starts at its first slide after a reload, nothing happens to whoever ignores Wendy on days 1 to 3, the Helpdesk refuses a request nobody made (the joke)
+- [ ] Known and waiting: "Show me an empty room" is free, anything counts in Finish the sentence ("asdf"). Both are gone in the second version
+
+**The mail limit (2026-12-31).** Worked out from the prices of the models and the real length of the prompts, with a guess of 700 tokens for each answer: a mail costs about 0.1 cents, to Bett or Ruta after sixty mails 0.25, the judge 0.01 to 0.02. A player who uses all 40 costs about 5 cents a day, so 5 dollars are enough for about 100 of them. Not measured with real models.
+- [x] 40 a day in the second version (`rules.mails`), the first keeps 20
+- [x] **Found by it:** every morning kept a copy of all mails before it. A player with 20 long mails a day had a save of 574 KB on day 7, sent twice with every click. Now 160 KB, and 297 with 40 a day (`writeSave`, save version 7, older ones are brought up to date)
 
 ## The rework (Alex's file is ready, 2026-12-28)
 

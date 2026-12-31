@@ -75,6 +75,8 @@ A new kind needs its file, a line in `index.ts`, a type in `content.ts` and `sha
 | `node test/play.mjs --ai` | The same with a fake writer that fails every third time, and a fake judge (`test/ai-server.ts`). Takes `--part`, too |
 | `node test/apply.mjs` | A guest takes the aptitude test twice, on desktop and phone |
 | `npm run play:built` | The same with the finished build |
+| `npm run plays` | All browser plays of both versions side by side, then the sheet. About two minutes |
+| `npm run sheet` | Every kind of screen, both versions, computer and phone, in a few big pictures (`shots/sheet-*.png`), made from the pictures of the plays. After a change to `style.css` or a shared component somebody who knows nothing looks at all of them |
 | `npm run build` | Writes `.vercel/output` |
 | `npm run test:live` | Lets real models answer. Needs keys and costs money |
 | `npm run numbers -- 7` | How far the games of the last 7 days got. Needs the database's settings, only reads |

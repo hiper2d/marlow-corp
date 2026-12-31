@@ -425,7 +425,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       training: !!run.training, firstPicture: !run.training && !run.picks.length, shaped: pick?.picture === story.helper.shapedBy,
       wrong: !!pick && pick.day === run.day && set?.type === 'picture' && !isRight(run, pick) && run.spared !== pick.picture,
       waiting: run.waiting.length > 0 && open.length > 0, bounced: run.mail.some((m) => 'bounce' in m && m.day === run.day && !run.sent.some((s) => s.id === m.bounce && toIt(s))), setDone: run.sets.some((id) => finished(run, id)), addresses: run.addresses.length >= 3,
-      canLeave: canClockOut(run), notice: run.notices > 0, lights: open.some((t) => t.type === 'lights' && !!run.floors[t.task.id]), sentence: seen('sentence'),
+      canLeave: canClockOut(run), notice: run.notices > 0, lights: open.some((t) => t.type === 'lights' && !!run.floors[t.task.id]), sentence: seen('sentence') && !open.some((t) => t.type !== 'sentence' && doneIn(run, setOf(run, t.set)) > 0),
       wroteToIt: run.sent.some(toIt), neverWrote: !run.sent.length, wrote: run.sent.length > 0 && !run.sent.some(toIt), newBett: Object.keys(story.people).some((p) => isReplaced(run, p) && run.mail.some((m) => m.read && (m.day ?? 0) >= replacedOn(run, p)! && 'text' in m && story.mails[m.text].from === p)),
       stuck: labels.some((l) => l?.stuck), full: labels.some((l) => l?.full), opened: run.signals.includes('opened') && !run.screen,
       // The only signs there are that writing teaches it.
@@ -445,8 +445,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     // What matters doesn't wait behind small talk, or a player who has told it to be quiet would never get to hear it.
     const line = whisper(run) ?? lines.find((l) => l.important) ?? lines[0]
     const say = (text: string) => text.replace('{mails}', n === 1 ? 'one mail' : `${n} mails`)
-    // A line for the open picture first. Of the others only today's: a good morning from yesterday helps nobody.
-    const last = whisper(run, true)?.text ?? run.heard.map((id) => story.helper.lines.find((l) => l.id === id && l.day === run.day)).findLast((l) => l)?.text ?? story.helper.idle
+    // A line for the open picture first. Of the others only today's: a good morning from yesterday helps nobody. The one of day 1 only says that the score went down, the later ones say what is wanted.
+    const last = whisper(run, true)?.text ?? run.heard.map((id) => story.helper.lines.find((l) => l.id === id && l.day === run.day && (l.id !== 'wrong' || now.wrong))).findLast((l) => l)?.text ?? story.helper.idle
     return {
       again: say(last),
       shape: run.picks.find((p) => p.picture === story.helper.shapedBy)?.description ?? null,
