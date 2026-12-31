@@ -9,16 +9,9 @@ export function Attitudes({ people }: { people: Attitude[] }) {
     <>
       <h2>Attitudes (debug)</h2>
       <p>Not part of the game, and not on the website. Only people whose address you have. The newest step comes first.</p>
-      {people.map(({ name, mood, top, start, steps, wants, moves }) => (
+      {people.map(({ name, mood, top, start, steps }) => (
         <section className="well attitude" key={name}>
           <h3>{mood === null ? <>{name}: somebody else answers from this address now</> : <><Face mood={mood} />{name} {SAYS[mood]} ({mood + 1} of {top + 1})</>}</h3>
-          {moves.length > 0 && (
-            <details>
-              <summary>What moves it? (spoiler)</summary>
-              <p>{wants}. A mail of the first kind counts once a day.</p>
-              <ul>{moves.map((m) => <li key={m.when}><b>{sign(m.by)}</b> {m.when}</li>)}</ul>
-            </details>
-          )}
           <ol>
             {[...steps].reverse().map((s, i) => (
               <li key={steps.length - i}>

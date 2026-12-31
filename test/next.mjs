@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { open } from '../browser.mjs'
+import { open } from './looks.mjs'
 import { next } from '../server/next.ts'
 /** So that nobody is fired on the way. */
 const right = Object.fromEntries(Object.values(next.sets).flatMap((s) => s.type === 'picture' ? s.tasks.map((t) => [t.picture, t.right[0]]) : []))
@@ -28,7 +28,7 @@ const token = await p.eval('localStorage.getItem("marlow-token")')
 /** Straight to the server what other tests do by hand. */
 const act = (a) => api('me/action', a, token)
 /** Past the browser, because the server counts how much each visitor asks for in a minute. */
-const fast = async (a) => (await fetch(`http://${host}:${API}/api/me/action`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(a) })).json()
+const fast = async (a) => (await fetch(`http://${host}:${API}/api/me/action`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(a) })).json().then((v) => { if (v.error) throw new Error(`${size}, ${a.type}: ${v.error}`); return v })
 let view = await act({ type: 'look' }), n = 0
 while (view.training) for (const o of view.training.options) view = await act({ type: 'train', number: view.training?.number ?? 0, option: o.id })
 /** Writes a mail in the portal, waits for the answer and reads it. */

@@ -426,7 +426,7 @@ test('the debug page tells every step, ends where the mood is, and the website n
   const g = fresh()
   write(g, STORY, 'did')
   const wendy = () => g.e.attitudes(g.p.run).find((a) => a.name === story.people.wendy.name)!
-  assert.deepEqual(wendy().steps.map((s) => [s.why, s.by, s.mail]), [['Does what was asked for', 1, STORY]])
+  assert.deepEqual(wendy().steps.map((s) => [s.why, s.by, s.mail]), [['Your mail', 1, STORY]])
   write(g, 'What is the soup today?', null)
   assert.match(wendy().steps.at(-1)!.why, /^No verdict/)
   for (let day = 1; day < 5; day++) {

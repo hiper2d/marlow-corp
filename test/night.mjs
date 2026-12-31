@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process'
 import { mkdtempSync } from 'node:fs'
 import { join } from 'node:path'
 const R = new URL('../', import.meta.url).pathname
-const { open } = await import(R+'browser.mjs'), { next } = await import(R+'server/next.ts'), { commandOf, createEngine } = await import(R+'server/engine.ts'), { FileStore, SAVE_VERSION } = await import(R+'server/store.ts'), { HOLD } = await import(R+'server/ai.ts')
+const { open } = await import(R+'test/looks.mjs'), { next } = await import(R+'server/next.ts'), { commandOf, createEngine } = await import(R+'server/engine.ts'), { FileStore, SAVE_VERSION } = await import(R+'server/store.ts'), { HOLD } = await import(R+'server/ai.ts')
 const dir=mkdtempSync(join(tmpdir(),'night-')),PORT=5433,API=8433,store=new FileStore(dir)
 const SEED=createEngine(next,()=>0,Date.now,HOLD).start().run.seed
 for (const n of [1,2]) { const p=createEngine(next,()=>0,Date.now,HOLD).start(); Object.assign(p.run,{training:null,sets:['night01'],heard:['hello','pictures','shape','wrong','remarks','addresses','home1','training']}); p.run.mail.forEach(m=>{m.read=true}); await store.create({version:SAVE_VERSION,employee:'80000'+n,password:'night-'+n,tokens:[],progress:p}) }

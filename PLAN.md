@@ -143,6 +143,17 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 - [ ] **High: mails without a verdict.** In his save of 2026-12-30 (day 2) 6 of 16 have none, among them the clearest: "that picture was weird" to Bett, the compliment and the invitation to Wendy, "The actual sound?" to Ruta, both questions about the request to Nev. Not known why: timeout, declined, or under 0.6. The server's console says it now (`judge: ...`), since 2026-12-31 also when a call is refused or the day's money is gone. Needs a run with real models (Simona or Alex). Then decide: lower `SURE`, more time, or simpler questions
 - The assistant as two parrots is meant like that: it is his answer to the refrigerator on day 1
 
+**Alex, 2026-12-31, 13:29 UTC (high (Alex)).** The picture of the red page is here now, the fix covers it.
+
+- [x] **What people want is a secret,** also on the debug page: the list "What moves it?" and what a mail was taken for are gone. The step, the mail and "No verdict" stay. Never explain a motive to him, not even behind spoiler bars.
+- **How a mail is judged: he works it out with Simona. Don't change `judge.ts`, `SURE` or the `talk` questions in `moods.json` before that.** His remark, "small talk question is too aggressive", as I read it: too much is put down as small talk and counts for nothing. It says so in the data: a greeting, small talk, a question about people or work and a request for help are all step 0 for everybody but the Helpdesk. For their talk: (1) two questions in place of one, how friendly the mail is and whether it touches what this person cares about; (2) friendly mails add up slowly, the right kind moves at once; (3) mails under `SURE` move nothing today, a clear first and second place could.
+- **UI testing. Why nobody saw the red page:** the color came on 2026-12-30 with a change for the second version. The page is only in the first one, and every stranger since then played the second. `play.mjs` had pictures of it, and nobody looked.
+  - [x] `test/looks.mjs`: every screenshot of every browser play is a check now (text that can't be read, missing pictures, a page wider than the window). With the bug put back, `play.mjs` fails at the red page. It found one more at once: with the debug items the music button was off the screen on a phone
+  - [ ] a sheet of all screens, both versions, computer and phone, side by side. Before every push that touches `style.css` or a shared component a tester who knows nothing looks at the whole sheet with one question: what looks broken?
+  - [ ] `test/next.mjs` failed once in seven runs, on day 7, because the server refused a request. It didn't say why; now it prints the server's message (300 requests a minute?)
+  - [ ] after such a change one stranger plays the version that is online, too, on a phone
+  - [ ] every stranger says about every new page what looks wrong, before they say anything about the story. Put it into the briefing
+
 **Day 7, round 1 (2026-12-30, night).** Two strangers, days 6 and 7, fake writer.
 
 The skimmer (phone, first lines of mails, wants the points) finished, took "seven" and lost Ruta, left Colm's light on. Can say in one sentence what happened to whom, on both days. Strongest moment: the last picture of day 6 with Ruta on the chair. "I turned off three lights without thinking, then left this one on." Found the terminal through Gordon's reply and wants to ask Nev and Colm for the number.
@@ -182,7 +193,7 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 
 **What comes next, decided 2026-12-31: an improvement round over days 1 to 7 of the second version.** Three done story parts wait for Alex's reaction (the dinner, the living Bett and Ruta, day 7), so no day 8. No waiting feature that is high (Alex) can go on without real answers or him. The technical ones wait for an answer from him, too. The round, in this order:
 
-1. What Alex says while he plays, always first. Then the mails without a verdict, as soon as there are `judge:` lines.
+1. What Alex says while he plays, always first. Now that is the rest of UI testing (his message of 13:29 UTC). The mails without a verdict wait for him and Simona.
 2. The mail limit (round 2 above), because it hits exactly the players this version is for.
 3. The dull places that several players named: the middle of day 1, the third picture of day 7.
 4. Moods that change without a word (Wendy on day 3), the false Nev on day 5 that looks like a mistake, the guesses on day 6.

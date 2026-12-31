@@ -32,7 +32,7 @@ export function createMoods(story: Story) {
     return at
   }
   /** Always counted again from what the player did, day by day, so it can't get lost or run away. Without an answer from the judge nothing moves. */
-  function moodAt(run: Run, person: string, until = run.day, /** Is told every step and the reason, for the debug page. */ note?: (step: AttitudeStep) => void): number {
+  function moodAt(run: Run, person: string, until = run.day, /** Is told every step and what caused it, for the debug page. Never what the mail was taken for: Alex plays too, and wants to guess what moves people (2026-12-31). */ note?: (step: AttitudeStep) => void): number {
     const mood = story.moods![person], { address } = story.people[person], mine = requestsOf(run, person), liked = new Set<string>()
     let at = rank(person, mood.start)
     const top = mood.states.length - 1, talk = talkOf(person)
@@ -44,7 +44,7 @@ export function createMoods(story: Story) {
       // The morning after: did it stay at that, or did nothing come at all?
       for (const r of mine) if (r.day === day - 1) {
         const last = standing(run, r, run.verdicts.filter((v) => v.day < day))
-        if (last) move(r.motive.answers[last.answer]?.over, day, `Overnight: it stayed at "${r.motive.answers[last.answer]?.brief}"`)
+        if (last) move(r.motive.answers[last.answer]?.over, day, 'Overnight: they thought about your last mail')
         // In the second version silence only disappoints. Hatred has to be earned.
         else if (!run.sent.some((s) => s.to === address && s.day === r.day) && !(story.edition && at <= 1)) move(r.motive.silent, day, 'Overnight: no answer to what they had written')
       }
@@ -54,7 +54,7 @@ export function createMoods(story: Story) {
         const said = v.request === talk ? mood.talk?.answers[v.answer] : undefined, once = said ? `${talk} ${day}` : v.request
         const answer = said ?? mine.find((r) => r.id === v.request)?.motive.answers[v.answer], also = mood.also?.find((x) => x.signal === v.request), step = answer?.step ?? also?.step ?? 0
         if (!answer && !also) continue
-        const again = step > 0 && liked.has(once), why = answer?.brief ?? 'Somebody else told them about a mail'
+        const again = step > 0 && liked.has(once), why = answer ? 'Your mail' : 'Somebody else told them about a mail'
         if (step > 0) liked.add(once)
         move(again ? 0 : step, day, again ? `${why} (it has counted ${said ? 'today' : ''} already)`.replace('  ', ' ') : why, v.sent)
       }

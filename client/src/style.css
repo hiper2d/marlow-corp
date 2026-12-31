@@ -266,6 +266,8 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
   nav a { flex: 1; flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 14px; }
   .portal footer .well, .music { padding: 6px 8px; font-size: 14px; }
   .portal footer .well { display: grid; align-content: center; grid-auto-flow: column; }
+  /* With the debug page there is too much for one row. */
+  .portal footer:has(a.well) { flex-wrap: wrap; }
   .music { min-height: 44px; }
   .volume { top: calc(100% + 4px); bottom: auto; }
   .page { padding: 14px; }

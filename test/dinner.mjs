@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { open } from '../browser.mjs'
+import { open } from './looks.mjs'
 import { next } from '../server/next.ts'
 const IMAGES = next.sets.image01.tasks
 const tasks = Object.values(next.sets).flatMap((s) => s.type === 'picture' ? s.tasks : []), taskOf = (id) => tasks.find((t) => t.picture === id)

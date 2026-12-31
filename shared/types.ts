@@ -131,8 +131,6 @@ export type Attitude = {
   name: string
   /** From 0, the worst, to `top`. null: somebody else answers from this address. */
   mood: number | null; top: number; start: number
-  /** What this person wants, and which kinds of mail move them up or down. */
-  wants?: string; moves: { by: number; when: string }[]
   /** `mail`: what the player wrote. `wish`: what they asked for in it, and what came of that. */
   steps: (AttitudeStep & { mail?: string; wish?: string })[]
 }

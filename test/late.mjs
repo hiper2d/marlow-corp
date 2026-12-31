@@ -2,7 +2,7 @@
 import { spawn } from 'node:child_process'
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { open } from '../browser.mjs'
+import { open } from './looks.mjs'
 const env = { ...process.env, PORT: '8955', CLIENT_PORT: '5355', FAKE_AI: 'down', DATA_DIR: mkdtempSync(`${tmpdir()}/late-`) }
 const s = [['test/ai-server.ts'], ['node_modules/vite/bin/vite.js', 'client']].map((a) => spawn(process.execPath, a, { env, stdio: 'ignore' }))
 const U = 'http://127.0.0.1:5355'

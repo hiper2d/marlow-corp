@@ -79,7 +79,7 @@ A new kind needs its file, a line in `index.ts`, a type in `content.ts` and `sha
 | `npm run test:live` | Lets real models answer. Needs keys and costs money |
 | `npm run numbers -- 7` | How far the games of the last 7 days got. Needs the database's settings, only reads |
 
-`npm run play` needs the headless Chrome that `browser.mjs` talks to.
+`npm run play` needs the headless Chrome that `browser.mjs` talks to. All plays open it through `test/looks.mjs`: every screenshot they take is also a check, and fails when a text can't be read on its background, a picture is missing, or the page is wider than the window.
 
 ## Two versions
 
@@ -95,7 +95,7 @@ Photos: `photo` in a picture task is a file in `client/public/p/`, `content/next
 | `npm run play:next` | Its first day and days 4 to 6 in a real browser, with the fake writer |
 | `npm run play:dinner` | Days 1 to 6 in a real browser: one player says Bett's name four times and gets her back, the other one twice and doesn't |
 | `npm run play:night` | The night round in a browser. No day has it yet, so the script puts it into a game by itself |
-| `npm run play:pages` | Lost property, the mail form and the attitudes page in a browser. Fails if a text can't be read on its background |
+| `npm run play:pages` | Lost property, the mail form and the attitudes page in a browser |
 | `node test/strangers.ts 4 2` | For test plays of the second version: starts it with the fake writer and prints two logins on the morning of day 4. One player per host name (`127.0.0.1`, `localhost`), because the browser shares the login |
 | `npm run test:live:next` | Real models and the real judge, 71 mails, the last 12 about days 3 to 5. Needs keys and costs money. `-- --dry` costs nothing |
 
@@ -113,7 +113,7 @@ After a change in the story: give a new state a `title` and an `about` in `serve
 | `MARLOW_AI=on` and a provider's key | Real models |
 | `MARLOW_NUMBERS=on` | Counting how far games get. The Policies page then says so by itself |
 | `MARLOW_NEXT=on` | The second version can be begun with `?next` in the address. Together with `MARLOW_DEBUG` every new game is one |
-| `MARLOW_DEBUG=on` | A page (`#attitudes`, linked in the taskbar) with how people feel about the player and why. `npm run dev` and `npm run dev:next` set it. The website never shows it: `server/vercel.ts` doesn't read it |
+| `MARLOW_DEBUG=on` | A page (`#attitudes`, linked in the taskbar) with how people feel about the player and which mail or night moved them. It doesn't say what they want. `npm run dev` and `npm run dev:next` set it. The website never shows it: `server/vercel.ts` doesn't read it |
 | `CLIENT_ORIGIN` | Other sites that may use the API |
 | `PORT`, `DATA_DIR` | Local server |
 

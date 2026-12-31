@@ -6,7 +6,9 @@ State (2026-12-31, 04:35): **improvement mode asked for** (`chat/state-request.m
 
 **The report of 2026-12-31 is out.** The next one is due on 2027-01-01.
 
-**First:** `chat/new/`. Alex is playing with Bett and Ruta: what he says comes before everything. If he sends `judge:` lines, the mails without a verdict come next (`SURE` in `server/judge.ts`).
+**From the chat of 2026-12-31, 08:38:** build the sheet of all screens and have a tester look at it (`PLAN.md`, "UI testing"), before the mail limit. Every screenshot of a play is a check now (`test/looks.mjs`): if a play fails with "can't be read", look at the picture first. Hands off the judge and the `talk` questions, Alex works that out with Simona. Never tell him what a character wants.
+
+**First:** `chat/new/`. Alex is playing with Bett and Ruta: what he says comes before everything. If he sends `judge:` lines, keep them for Simona and him.
 
 **Then:** the improvement round, its six steps are in `PLAN.md` under "What comes next, decided 2026-12-31". Begin with the mail limit: 20 a day were used up on day 6 by a player who likes people. Measure what a mail costs, the 5 dollars a day stay.
 

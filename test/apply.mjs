@@ -1,6 +1,6 @@
 // node test/apply.mjs: a guest takes the aptitude test twice, on desktop and phone at once. Screenshots land in shots/.
 import { spawn } from 'node:child_process'
-import { open } from '../browser.mjs'
+import { open } from './looks.mjs'
 import { QUESTIONS } from '../shared/apply.ts'
 const PORT = Number(process.env.CLIENT_PORT ?? 5491), D = new URL('../shots/', import.meta.url).pathname
 const vite = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'client'], { cwd: new URL('..', import.meta.url).pathname, env: { ...process.env, CLIENT_PORT: String(PORT) }, stdio: ['ignore', 'ignore', 'inherit'] })
