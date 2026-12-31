@@ -61,10 +61,16 @@ export const next: Story = {
   alive: { bett: ['deepseek-flash', 'glm-flash', 'qwen-flash'], ruta: ['glm-flash', 'deepseek-flash', 'qwen-flash'] },
   days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5', 6: 'day6', 7: 'day7' },
   states: {
-    day1, day1done, day2: also(day2, { mail: 'colm' }), day2done,
+    day1: { ...day1, about: day1.about!.replace('ten easy pictures', 'eight easy pictures') }, day1done,
+    day2: { ...also(day2, { mail: 'colm' }), about: 'Wendy returns the sample with one sentence more in it. Whoever wrote none gets one anyway, made from their own label. She also asks for something that the player would never say. Colm writes for the first time and wants names. Eight pictures and Lost property.' }, day2done,
     // Whoever has given Colm a name finds out the next morning where it went, or the same day if it is the last one.
-    day3: also(pairs(day3), ...NOTICE),
-    day3cardigan: also(pairs(day3cardigan), ...NOTICE),
+    day3: also({ ...pairs(day3), about: 'Two pictures from day 1 return, changed to match what the player said about them. Wendy would like to have a goodbye, for later. Human or machine starts.' }, ...NOTICE),
+    day3cardigan: also({
+      ...pairs(day3cardigan), about: 'Bett recognizes her own cardigan at a desk she never had. It is her last mail before somebody else writes from her address. Ruta asks the player to pick for her, and helping her counts as much as the second task.',
+      // Whoever has written to her about it already isn't asked if they have seen it.
+      enter: [{ oneOf: [{ when: { wroteTo: 'bett', today: ['cardigan', 'yellow', 'your desk'] }, mail: 'cardiganstill' }, { when: { wroteTo: 'bett' }, mail: 'cardigan' }, { mail: 'cardigannew' }] }, { mail: 'ticketopen', when: { signal: 'passedOn' } }],
+      clockOut: [{ all: [{ read: 'day3' }, { any: ['cardigan', 'cardigannew', 'cardiganstill'].map((read) => ({ read })) }, { any: [{ setDone: 'person01' }, { signal: 'rutaWaits' }, { signal: 'rutaTold' }] }] }],
+    }, ...NOTICE),
     day4: {
       ...day4,
       about: 'Somebody else answers from her address and nobody says so. She helps with every picture, at once and for nothing, and her lines are wrong.',

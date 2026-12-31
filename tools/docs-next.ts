@@ -47,7 +47,7 @@ function play(ways: Record<string, string>, from: number, luck: number, does: Re
     for (const [person, way] of Object.entries(ways)) {
       const step = WAYS[way][Math.min(day, WAYS[way].length) - 1], answers = story.moods![person].talk!.answers
       if (step === null) continue
-      engine.act(p, { type: 'sendMail', key: `map-${++n}-xxxxxx`, to: story.people[person].address.split('@')[0], subject: 'Hello', body: 'How are you today?' })
+      engine.act(p, { type: 'sendMail', key: `map-${++n}-xxxxxx`, to: story.people[person].address.split('@')[0], subject: 'Hello', body: person === 'bett' && luck < .5 ? 'Is that your cardigan?' : 'How are you today?' })
       const sent = p.run.sent.at(-1)
       if (sent?.day === day) p.run.verdicts.push({ day, request: talkOf(person), answer: Object.keys(answers).find((a) => answers[a].step === step)!, sent: sent.id })
     }
@@ -94,7 +94,7 @@ function say(c: Condition, inside = false): string {
   if ('workDone' in c) return 'all tasks of the day are finished'
   if ('sets' in c) return c.sets === 1 ? 'one task is finished' : `${c.sets} tasks are finished`
   if ('signal' in c) return `the player ${signals[c.signal]?.text ?? c.signal}`
-  if ('wroteTo' in c) return `the player has written to ${first(c.wroteTo)}`
+  if ('wroteTo' in c) return `the player has written to ${first(c.wroteTo)}${c.today ? ` today about ${c.today[0]}` : ''}`
   if ('mood' in c) return `${first(c.mood)}'s feelings for the player are ${[c.from && `${plain(c.from)} or better`, c.to && `${plain(c.to)} or worse`].filter(Boolean).join(' and ')}`
   if ('taken' in c) return `${first(c.taken)} has been replaced`
   if ('scoreBelow' in c) return `the quality score is below ${c.scoreBelow}%`

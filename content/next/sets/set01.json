@@ -86,13 +86,13 @@
       "descriptions": {
         "a": "A hallway with three closed doors.",
         "b": "A staircase down to a swimming pool.",
-        "c": "A door shop on its busiest day.",
+        "c": "A hallway with four doors.",
         "d": "The inside of a mailbox."
       },
       "right": [
         "a"
       ],
-      "note": "True, but it leaves out the fourth door. MARLOW will take that seriously."
+      "note": "There are four, and c says so and costs points. Bett took it. MARLOW takes the three seriously."
     },
     {
       "picture": "p10",

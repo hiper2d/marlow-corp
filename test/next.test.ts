@@ -1030,3 +1030,20 @@ test('a question of her own in the same mail as a hint is no wrong hint, and a m
   nextDay(g); assert.equal(g.p.run.waiting.length, 1, 'somebody may still answer this morning')
   nextDay(g); assert.equal(g.p.run.waiting.length, 0); assert.equal(g.e.view('1', g.p).late, 0)
 })
+
+test('Bett asks whether one has seen the cardigan only if nobody has told her about it', () => {
+  const cardigan = (body?: string, day = 3) => {
+    const g = fresh(); toDay(g, day); if (body) write(g, 'bett', body, 'sees'); toDay(g, 3)
+    assert.ok(workDay(g.e, g.p, any(0)))
+    return g.p.run.mail.flatMap((m) => 'text' in m && m.text.startsWith('cardigan') ? [m.text] : [])
+  }
+  assert.deepEqual(cardigan(), ['cardigannew'])
+  assert.deepEqual(cardigan('I counted five.'), ['cardigan'])
+  assert.deepEqual(cardigan('Is that your CARDIGAN on the chair?'), ['cardiganstill'])
+  assert.deepEqual(cardigan('I own a cardigan, too.', 2), ['cardigan'], 'only on the day of the picture')
+})
+
+test('whoever switches off the light over the coat for the player takes the coat', () => {
+  const photo = (option: string) => { const g = fresh(); Object.assign(g.p.run, { day: 7, state: 'day7', training: null, sets: ['night01'] }); for (const id of ['s01', 's02']) g.e.act(g.p, { type: 'choose', pair: id, option }); return g.e.view('1', g.p).work[0].room }
+  assert.deepEqual([photo('off')?.photo, photo('on')?.photo], ['f15', 'f35']); assert.match(photo('on')!.text, /took the coat/)
+})

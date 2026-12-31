@@ -256,6 +256,9 @@ The people in t4 have to be six different ones, in pairs. That is the expensive 
 **f34** (`building-dark`, edit of it, for day 7, after the light is off)
 > Edit this photograph. Switch off the light in the one lit window on the top floor: that window is now as dark as all the others, and nobody can be seen in it. Everything else stays exactly the same: the same building, the same framing, the same dark windows, parking lot, street lamp, light and film grain. Photorealistic, the same photograph.
 
+**f35** (`coats-gone`, edit of f15, for day 7, after somebody else has switched off the light)
+> Edit this photograph. The coat is gone: the wooden coat rack on the wall is completely empty, only bare hooks. Exactly one pair of shoes still stands on the floor below it, in the same place. Keep the same hallway, the same framing, the same closed front door, light, colors and film grain. Nobody is in the picture. Photorealistic, the same photograph.
+
 ## Days 4 to 6 (2026-12-30)
 
 **f20** (p35, midjourney, `glove-0`)

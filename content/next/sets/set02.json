@@ -17,32 +17,6 @@
       ]
     },
     {
-      "picture": "p11",
-      "descriptions": {
-        "a": "A mailbox with its flag up.",
-        "b": "A mailbox with its flag down.",
-        "c": "A mailbox at number 41.",
-        "d": "A very small garage."
-      },
-      "right": [
-        "a"
-      ],
-      "note": "The number is 14. It is the player's first reason to read a picture."
-    },
-    {
-      "picture": "p16",
-      "descriptions": {
-        "a": "A picnic for three.",
-        "b": "A picnic nobody has touched.",
-        "c": "A flooded basement.",
-        "d": "A picnic for four."
-      },
-      "right": [
-        "d"
-      ],
-      "note": "One sandwich has a bite out of it."
-    },
-    {
       "picture": "p17",
       "descriptions": {
         "a": "A couple returning a house.",

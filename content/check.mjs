@@ -71,7 +71,7 @@ for (const [f, path] of all) {
   if (set.type === 'switch') {
     for (const t of set.tasks) {
       for (const k of ['alt', 'line', 'off', 'on']) if (!t[k] || /[^\x20-\x7e]/.test(t[k] + set.intro)) bad(`${f} ${t.id}`, `needs ${k}, in plain ASCII`)
-      for (const x of [t.photo, t.dark ?? t.photo]) { try { readFileSync(new URL(`../client/public/p/${x}.jpg`, import.meta.url)) } catch { bad(`${f} ${t.id}`, `photo ${x} is missing`) } }
+      for (const x of [t.photo, t.dark ?? t.photo, t.gone ?? t.photo]) { try { readFileSync(new URL(`../client/public/p/${x}.jpg`, import.meta.url)) } catch { bad(`${f} ${t.id}`, `photo ${x} is missing`) } }
     }
     continue
   }

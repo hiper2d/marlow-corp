@@ -10,7 +10,7 @@ export type Condition =
   | { sets: number } // so many of today's sets
   /** Raised by a character's reply. Never the only way out of a state. */
   | { signal: string }
-  | { wroteTo: string } // a person
+  | { wroteTo: string; today?: string[] } // a person. `today`: in a mail of today with one of these words in it
   | { picked: string; as: string[] } // a picture, and descriptions of it
   | { got: string } // a mail from content/mails, read or not
   | { chose: string; as: string[] } // a pair of messages, and which one the player took for a person's

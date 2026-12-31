@@ -23,8 +23,8 @@
 - Ruta Sandell is one of yours. She is good. She would be better if she slept.
 # 3-3
 - The rule for the pictures today: the plain line, the one that saw less.
-- Bett wrote to you about her cardigan. You told her that it was a nice color, because you could think of nothing else that you would be able to say in a mail.
-- The hallway in the picture has a very smooth wall now where the fourth door was. You walked past it to be sure.
+- ?-todo_set03 Bett wrote to you about her cardigan. You told her that it was a nice color, because you could think of nothing else that you would be able to say in a mail.
+- ?-todo_set03 The hallway in the picture has a very smooth wall now where the fourth door was. You walked past it to be sure.
 # 4
 - Bett has written to you too, without one mistake. You read it standing up. It is not how she writes.
 - You have eleven years of her mails on paper, in a drawer. They are still there. You counted the mistakes in one until you felt better.

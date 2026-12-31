@@ -496,7 +496,8 @@ test('every possible draw can be played to the end of the days that exist, and e
 })
 
 test('day 2 holds up against different players, and remembers day 1', () => {
-  assert.deepEqual(choose(story.answers['gordon-3'], 'whose desk was it', [], [], ['day3']).map(shortId), ['desk', 'whose desk was'])
+  assert.deepEqual(choose(story.answers['gordon-3'], 'whose desk was it', [], [], ['day3']).map(shortId), ['desk?-todo_set03', 'whose desk was'])
+  assert.ok(!choose(story.answers['gordon-3'], 'whose cardigan is on the desk?', [], [], ['day3', 'todo_set03']).some((a) => /desk was cleared/.test(a.body)), 'not before the picture is open')
   assert.equal(choose(story.answers['ruta-3'], 'what happened on the other days, what did it say about you', [], [], ['day3']).map(shortId)[0], 'other days')
   const older: Record<string, string[]> = { gordon: ['gordon-1'], wendy: ['wendy-1'], bett: ['bett-1'], helpdesk: [] }
   const said = (who: string, text: string, ...facts: string[]) =>

@@ -26,7 +26,7 @@ export function Survey({ questions, work, act }: { questions: Question[]; work: 
           ))}
         </fieldset>
       ))}
-      <button className="primary" disabled={!ready || busy}>Send answers</button>
+      <div className="send"><button className="primary" disabled={!ready || busy}>Send answers</button></div>
     </form>
   )
 }

@@ -47,7 +47,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if ('workDone' in c) return run.sets.every((id) => finished(run, id))
     if ('sets' in c) return run.sets.filter((id) => finished(run, id)).length >= c.sets
     if ('signal' in c) return run.signals.includes(c.signal)
-    if ('wroteTo' in c) return run.sent.some((s) => s.to === story.people[c.wroteTo].address)
+    if ('wroteTo' in c) return run.sent.some((s) => s.to === story.people[c.wroteTo].address && (!c.today || s.day === run.day && c.today.some((w) => `${s.subject}\n${s.body}`.toLowerCase().includes(w))))
     if ('picked' in c) return run.picks.some((p) => p.picture === c.picked && c.as.includes(saidIn(p)))
     if ('chose' in c) return c.as.includes(run.choices[c.chose])
     if ('mood' in c) return (!c.from || feelsLike(run, c.mood, c.from)) && (!c.to || moodAt(run, c.mood) <= rank(c.mood, c.to))
@@ -171,7 +171,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       ...run.signals, ...feelings(run), `day${run.day}`,
       ...(run.sent.some((s) => s.to === sent.to && s.day < run.day) ? ['met'] : []),
       ...(run.sets.some((id) => finished(run, id)) ? ['worked'] : []),
-      ...run.sets.filter((id) => labeled(run, id)).map((id) => `did_${id}`), ...run.sets.filter((id) => finished(run, id)).map((id) => `done_${id}`),
+      ...run.sets.map((id) => `${labeled(run, id) ? 'did' : 'todo'}_${id}`), ...run.sets.filter((id) => finished(run, id)).map((id) => `done_${id}`),
     ]
     // The subject of a reply is somebody else's words.
     const text = /^re:/i.test(sent.subject) ? sent.body : `${sent.subject}\n${sent.body}`

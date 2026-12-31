@@ -14,10 +14,9 @@
         "d": "Two boys on a wall. The wall was here first."
       },
       "right": [
-        "a",
-        "b"
+        "a"
       ],
-      "note": "Two that fit. The second already knows the next minute."
+      "note": "Two fit, and the plain one saw less. The other already knows the next minute."
     },
     {
       "picture": "p21",
@@ -48,8 +47,7 @@
         "d": "Four people in a small shop."
       },
       "right": [
-        "a",
-        "c"
+        "a"
       ],
       "note": "Count with the mirror and four is true."
     },
@@ -94,7 +92,7 @@
       "from": "p09",
       "echo": {
         "b": "The stairs are behind the wall now. So is the water.",
-        "c": "The door shop. It has sold one.",
+        "c": "You counted four. We have counted again.",
         "d": "The inside of a mailbox. Everything you send comes here."
       }
     },

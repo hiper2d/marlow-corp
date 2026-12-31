@@ -26,6 +26,6 @@ export const night = ({ story }: Tools): Kind<'switch'> => ({
     const off = run.choices[last.id] === OFF, dark = off || !last.cost
     // The squares above the set: yellow was switched off by somebody else, black is a light that stayed on.
     const marks = set.tasks.filter((t) => Object.hasOwn(run.choices, t.id)).map((t) => run.choices[t.id] === OFF ? 'kept' as const : t.cost ? 'stuck' as const : 'changed' as const)
-    return { marks, room: { text: off ? last.off : last.on, dark, photo: dark ? last.dark ?? last.photo : last.photo, alt: last.alt, dimmed: dark && !last.dark } }
+    return { marks, room: { text: off ? last.off : last.on, dark, photo: !dark ? last.photo : last.dark ?? (off ? last.photo : last.gone ?? last.photo), alt: last.alt, dimmed: dark && !last.dark } }
   },
 })

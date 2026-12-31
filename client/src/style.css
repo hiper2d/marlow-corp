@@ -182,6 +182,8 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .question h2 { margin: 0; }
 .corrected { margin: 0 0 4px; padding: 8px 12px; background: #ffffe1; border: 1px solid #000; }
 .corrected + h2, .corrected + .survey { margin-top: 14px; }
+/* A correction above the questions pushes the button off the screen. */
+.survey .send { position: sticky; bottom: -20px; margin: 0 -20px -20px; padding: 10px 20px; background: var(--face); }
 .question .corrected { grid-column: 1 / -1; margin: 0; }
 .progress { justify-self: end; display: flex; gap: 2px; padding: 3px; background: #fff; box-shadow: var(--in); }
 .progress span { width: 12px; height: 16px; }
@@ -339,7 +341,7 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .night .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .night .head h2 { margin: 0; }
 .night .picture { display: block; margin-bottom: 10px; }
-.dimmed { filter: brightness(.12); }
+.dimmed { filter: brightness(.22); }
 .images { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .images button { padding: 5px; }
 /* All four at once, also on a low screen: one of them may matter. */

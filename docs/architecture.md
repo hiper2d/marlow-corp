@@ -96,10 +96,10 @@ Photos: `photo` in a picture task is a file in `client/public/p/`, `content/next
 | `npm run dev:next` | As `dev`, with the second version switched on: every new game at http://localhost:5173 is one. A saved game stays in the version it began in. The taskbar says which |
 | `npm run play:next` | Its first day and days 4 to 6 in a real browser, with the fake writer |
 | `npm run play:dinner` | Days 1 to 6 in a real browser: one player says Bett's name four times and gets her back, the other one twice and doesn't |
-| `npm run play:night` | The night round in a browser. No day has it yet, so the script puts it into a game by itself |
+| `npm run play:night` | The night round of day 7 in a browser: the desktop leaves the last light on, the phone switches it off |
 | `npm run play:pages` | Lost property, the mail form and the attitudes page in a browser |
 | `node test/strangers.ts 4 2` | For test plays of the second version: starts it with the fake writer and prints two logins on the morning of day 4. One player per host name (`127.0.0.1`, `localhost`), because the browser shares the login |
-| `npm run test:live:next` | Real models and the real judge, 71 mails, the last 12 about days 3 to 5. Needs keys and costs money. `-- --dry` costs nothing |
+| `npm run test:live:next` | Real models and the real judge, about 80 mails, the last eleven about day 7. Needs keys and costs money. `-- --dry` costs nothing |
 
 ## The map of the states
 

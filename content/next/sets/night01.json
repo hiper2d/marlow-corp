@@ -5,7 +5,7 @@
   "intro": "Some lights are still on in the building. Nobody should be there at this hour. Please go through the rooms and switch them off.",
   "tasks": [
     { "id": "s01", "photo": "f16", "alt": "An office at night with rows of desks and nobody there.", "line": "Second floor. Everybody has gone home.", "off": "The second floor is dark. Thank you.", "on": "Somebody has switched it off for you." },
-    { "id": "s02", "photo": "f15", "alt": "A narrow hallway with one coat on the rack.", "line": "Third floor. Somebody forgot a coat.", "off": "The third floor is dark. The coat will be taken care of.", "on": "Somebody has switched it off for you. They took the coat." },
+    { "id": "s02", "photo": "f15", "gone": "f35", "alt": "A narrow hallway with one coat on the rack.", "line": "Third floor. Somebody forgot a coat.", "off": "The third floor is dark. The coat will be taken care of.", "on": "Somebody has switched it off for you. They took the coat." },
     { "id": "s03", "photo": "f18", "alt": "An office at night with a closed door and nobody there.", "line": "Fourth floor. The door was open a moment ago.", "off": "The fourth floor is dark. There is one light left.", "on": "Somebody has switched it off for you. There is one light left." },
     { "id": "s04", "photo": "f33", "dark": "f34", "alt": "An office building at night. One window on the top floor is lit, and a man is standing in it.", "line": "Top floor. Colm Fairley is working late.", "off": "The building is dark. Nobody is working late anymore.", "on": "You have left this light on, and nobody else can switch it off. Colm Fairley is still working.", "cost": 15 }
   ]
