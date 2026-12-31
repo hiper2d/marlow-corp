@@ -120,7 +120,7 @@ label { display: block; margin-bottom: 12px; }
 .sound { position: relative; display: grid; }
 .volume { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 2; width: 260px; padding: 14px; }
 .volume input { min-height: 44px; padding: 0; background: none; box-shadow: none; accent-color: var(--title); }
-.page { grid-area: page; padding: 20px 20px 90px; overflow-y: auto; }
+.page { grid-area: page; padding: 20px 20px 30px; overflow-y: auto; }
 nav a { display: flex; align-items: center; gap: 12px; padding: 10px; color: #000; text-decoration: none; }
 nav a[aria-current] { box-shadow: var(--in); background: #dcdcdc; }
 
@@ -150,7 +150,9 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.5 
 fieldset { border: 0; margin: 0 0 16px; padding: 0; max-width: 480px; }
 legend { padding: 0; margin-bottom: 6px; font-weight: bold; }
 .option { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; cursor: pointer; }
-.option input { width: 20px; height: 20px; min-height: 0; margin: 0; box-shadow: none; accent-color: var(--title); }
+/* Round and sunken, like everything one can fill in. */
+.option input { appearance: none; flex: none; width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0; border: 2px solid; border-color: #808080 #fff #fff #808080; border-radius: 50%; box-shadow: inset 1px 1px 0 #000; }
+.option input:checked { background: radial-gradient(circle, #000 4px, #fff 4.6px); }
 .comment { margin-bottom: 10px; max-width: 720px; white-space: pre-wrap; }
 .comment footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; color: #404040; }
 .training { max-width: 640px; }
@@ -179,7 +181,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .question { display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr); gap: 12px 20px; max-width: 1000px; }
 .question h2 { margin: 0; }
 .corrected { margin: 0 0 4px; padding: 8px 12px; background: #ffffe1; border: 1px solid #000; }
-.corrected + h2 { margin-top: 14px; }
+.corrected + h2, .corrected + .survey { margin-top: 14px; }
 .question .corrected { grid-column: 1 / -1; margin: 0; }
 .progress { justify-self: end; display: flex; gap: 2px; padding: 3px; background: #fff; box-shadow: var(--in); }
 .progress span { width: 12px; height: 16px; }
@@ -221,8 +223,10 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .train .boxes { margin-bottom: 12px; }
 .lost { max-width: 720px; }
 .lost h3 { margin: 18px 0 6px; font-size: 16px; }
-/* A label on a string. */
-.tag { margin: 14px 0; padding: 20px 20px 20px 56px; border: 1px solid #000; font-size: 19px; line-height: 1.4; background: radial-gradient(circle at 28px 50%, var(--face) 8px, #000 8.5px, #000 9.5px, transparent 10px) #f4ecd0; clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%); }
+/* A label on a string. The black one underneath is its outline. It is a gradient, so that nothing takes it for the color behind the text. */
+.tag { position: relative; isolation: isolate; margin: 14px 0; padding: 21px 21px 21px 57px; font-size: 19px; line-height: 1.4; background: linear-gradient(#000, #000); }
+.tag, .tag::before { clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%); }
+.tag::before { content: ""; position: absolute; z-index: -1; inset: 1px 1px 1px 1.5px; background: radial-gradient(circle at 27px 50%, var(--face) 8px, #000 8.5px, #000 9.5px, transparent 10px) #f4ecd0; }
 .boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
 .boxes button { min-height: 52px; }
 .book { margin: 0; padding: 8px 14px 8px 32px; line-height: 1.5; }
@@ -250,11 +254,9 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .helper button, .bubble { pointer-events: auto; }
 .face { width: 52px; min-height: 52px; padding: 4px; background: none; box-shadow: none; }
 .face:active:not(:disabled) { box-shadow: none; }
-.away .face { opacity: .45; }
+.away .face svg { opacity: .45; }
 .bubble { width: 270px; padding: 10px 12px; background: #ffffe1; border: 1px solid #000; border-radius: 6px; }
 .bubble p { margin-bottom: 8px; }
-/* So that whatever lies under it can be scrolled free. On a phone it has a row of its own. */
-@media (min-width: 701px) { .portal:has(.bubble) .page { padding-bottom: 230px; } }
 .told { margin: 0; padding: 6px 10px; background: #ffffe1; border: 1px solid #000; }
 .bubble button { min-height: 44px; padding: 8px 14px; }
 .down { box-shadow: var(--in); background: #dcdcdc; }
@@ -292,10 +294,11 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
   fieldset { margin-bottom: 8px; }
   .option { min-height: 40px; }
   .picture, .choices { grid-column: 1 / -1; }
-  .picture { aspect-ratio: 3 / 2; }
+  /* As high as a picture of 3 to 2 would be, but without grey strips beside it. */
+  .question .picture { justify-self: center; width: 89%; }
   /* A correction takes room, and the last answer should stay in sight. */
-  .question:has(.corrected) .picture { aspect-ratio: 13 / 7; }
-  .portal:has(.bubble) .question:has(.corrected) .picture { aspect-ratio: 5 / 2; }
+  .question:has(.corrected) .picture { width: 72%; }
+  .portal:has(.bubble) .question:has(.corrected) .picture { width: 54%; }
   .portal:has(.bubble) .question:has(.corrected) .choices > p { display: none; }
 }
 
@@ -339,6 +342,19 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .images button { padding: 5px; }
 .images img { display: block; width: 100%; height: auto; }
 .images .picked { box-shadow: var(--in); }
-.changed { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+/* Not the squares of the progress bar, they are called .changed, too. */
+.corrected.changed { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
 .changed img { width: 160px; height: 120px; flex: none; }
 @media (max-width: 700px) { .night .round { grid-template-columns: 1fr; gap: 14px; } .floors { padding: 0 8px 8px; } .floors ul { display: grid; grid-template-columns: 1fr 1fr; } .floors li { padding: 4px 8px; } .images { gap: 6px; } .images button { padding: 3px; } .changed img { width: 96px; height: 72px; } }
+/* A phone keeps its own. */
+@media (min-width: 701px) {
+  ::-webkit-scrollbar { width: 18px; height: 18px; }
+  ::-webkit-scrollbar-track { background: repeating-conic-gradient(#fff 0 25%, var(--face) 0 50%) 0 0 / 2px 2px; }
+  ::-webkit-scrollbar-thumb { background-color: var(--face); box-shadow: var(--out); }
+}
+/* Under the menu, where nothing is that it could cover. A low window has no room there, so there it stays on the right, and whatever lies under it can be scrolled free. */
+@media (min-width: 701px) and (max-height: 719px) { .portal:has(.bubble) .page { padding-bottom: 230px; } }
+@media (min-width: 701px) and (min-height: 720px) {
+  .helper { right: auto; left: 14px; bottom: 62px; width: 184px; flex-direction: column; align-items: flex-start; }
+  .bubble, .told { width: 184px; }
+}
