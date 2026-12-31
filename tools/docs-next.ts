@@ -7,7 +7,7 @@ import { createEngine, TITLES, type Condition, type Effect, type State } from '.
 import { next as story } from '../server/next.ts'
 import { talkOf } from '../server/moods.ts'
 import { workDay } from '../test/bot.ts'
-import { choices, phrases, signals } from './meanings.ts'
+import { phrases, signals } from './meanings.ts'
 
 export const FILE = fileURLToPath(new URL('../docs/states-next.html', import.meta.url))
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -108,7 +108,10 @@ function say(c: Condition, inside = false): string {
     return inside && texts.length > 1 ? `(${text})` : text
   }
   if ('chose' in c && story.sets.night01.tasks.some((t) => 'id' in t && t.id === c.chose)) return `the player ${c.as.includes('off') ? 'switched off' : 'left on'} the light on the top floor`
-  if ('picked' in c) return `the player labeled ${choices[c.picked]?.name ?? c.picked}`
+  if ('picked' in c) {
+    const lines = Object.values(story.sets).flatMap((x) => x.type === 'picture' ? x.tasks : []).findLast((t) => t.picture === c.picked)?.descriptions ?? {}
+    return `the player took ${c.as.map((x) => `"${lines[x]}"`).join(' or ')}`
+  }
   return JSON.stringify(c)
 }
 const mailBox = (id: string, when: string) => `<details class="mail"><summary><b>${esc(first(story.mails[id].from))}</b> "${esc(story.mails[id].subject)}"${when && `<span>${esc(when)}</span>`}</summary><pre>${esc(story.mails[id].body)}</pre></details>`
@@ -136,7 +139,7 @@ const steps = (all: Record<string, { step: number; brief: string }>, by: (n: num
 const people = () => Object.entries(story.moods ?? {}).map(([x, m]) => `<tr><th>${esc(first(x))}</th><td>${esc(m.talk?.wants ?? '')}</td><td>${esc(m.talk ? steps(m.talk.answers, (n) => n > 0) : '')}</td><td>${esc(m.talk ? steps(m.talk.answers, (n) => n < 0) : '')}</td><td>${Object.values(m.favors?.wishes ?? {}).map((w) => ({ hint: 'a hint', label: 'corrects a label', score: 'lifts the score', notices: 'loses a notice', address: 'gives an address' } as Record<string, string>)[w.does] ?? w.does).join(', ')}</td><td>${esc(m.fear?.about ?? '')}</td></tr>`).join('')
 
 const CSS = `*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;color:#1d2526;background:#f4f5f3}main{max-width:1100px;margin:auto;padding:24px 16px 80px}h1{margin:0;font-size:26px}h2{margin:30px 0 8px;font-size:20px}h4{margin:14px 0 4px}a{color:#0b5f5b}
-.warn{background:#fff3c9;border:1px solid #d8bd5c;padding:8px 12px;border-radius:4px}.wide{overflow-x:auto}.map{display:grid;grid-template-columns:repeat(${days.length},minmax(140px,1fr));gap:22px;min-width:900px}.map>div{position:relative}.map>div+div:before{content:"\\2192";position:absolute;left:-19px;top:46px}
+.warn{background:#fff3c9;border:1px solid #d8bd5c;padding:8px 12px;border-radius:4px}.wide{overflow-x:auto}.map{display:grid;grid-template-columns:repeat(${days.length},minmax(120px,1fr));gap:22px;min-width:900px}.map>div{position:relative}.map>div+div:before{content:"\\2192";position:absolute;left:-19px;top:46px}
 .map h3{margin:0 0 8px;background:#1d2526;color:#fff;text-align:center;border-radius:4px;font-size:14px;padding:3px}.map a{display:block;background:#e9f2f1;border:1px solid #5f8f8c;border-radius:4px;padding:10px 8px;text-align:center;text-decoration:none;color:inherit}.map a:hover{background:#cfe5e2}.map a+a{margin-top:26px;position:relative}.map a+a:before{content:"\\2193";position:absolute;top:-25px;left:0;right:0}
 .ends{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:16px}.ends div{border:1px solid #b56a5b;background:#f7dfda;border-radius:4px;padding:8px 12px}.ends div+div{background:#fff;border:1px dashed #8a9391}
 details{background:#fff;border:1px solid #cdd3d1;border-radius:5px;margin:6px 0;padding:8px 12px}summary{cursor:pointer}summary span{display:block;color:#59605f;font-size:14px}.state[open]{border-color:#0b6e69}.one{border-left:3px solid #5f8f8c;padding-left:10px}p{margin:6px 0}ul{margin:4px 0;padding-left:20px}pre{white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif}
