@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { open } from './looks.mjs'
 import { createEngine } from '../server/engine.ts'
+import { parseSave, writeSave } from '../server/store.ts'
 import { story } from '../server/story.ts'
 import { workDay } from './bot.ts'
 import { fakeUpstash } from './fakes.ts'
@@ -92,7 +93,7 @@ await Promise.all(PLAYERS.flatMap((x)=>PARTS.map((n)=>[x[0],x[1],x[2],n===1?x[3]
     if(shots) { await p.click('.work a'); await has('What you do'); await p.click('.training .row button:nth-child(2)'); await has('An example'); await p.click('.training .row a'); await has('Read it again'); await p.shot(D+n+'-trainings.png') }
     await p.click('.page > .button')
   }
-  const edit=(change)=>{const file=join(DATA_DIR,a+'.json'), entry=redis?.data.get('marlow:save:'+a), save=JSON.parse(entry?entry.value:readFileSync(file,'utf8')); change(save.progress); if(entry)entry.value=JSON.stringify(save); else writeFileSync(file,JSON.stringify(save))}
+  const edit=(change)=>{const file=join(DATA_DIR,a+'.json'), entry=redis?.data.get('marlow:save:'+a), save=parseSave(entry?entry.value:readFileSync(file,'utf8')); change(save.progress); if(entry)entry.value=writeSave(save); else writeFileSync(file,writeSave(save))}
   const peek=()=>JSON.parse(redis?redis.data.get('marlow:save:'+a).value:readFileSync(join(DATA_DIR,a+'.json'),'utf8')).progress; let fell=false
   const field=async(sel,t)=>{await p.click(sel); await p.type(t)}
   const quiet=async()=>{if(size==='desk') return p.click('.bubble button:last-child'); await p.click('.bubble button:first-child'); await until('!document.querySelector(".bubble")'); await p.click('.face'); await p.click('.bubble.again button:last-child')}

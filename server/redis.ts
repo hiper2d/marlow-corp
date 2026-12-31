@@ -1,4 +1,4 @@
-import { KEEP_NUMBERS, parseSave, type Save, type Store } from './store.ts'
+import { KEEP_NUMBERS, parseSave, writeSave, type Save, type Store } from './store.ts'
 
 /** Saves nobody touched for this long disappear. Every change starts the time again. */
 const KEEP_SECONDS = 180 * 24 * 60 * 60
@@ -48,7 +48,7 @@ export class RedisStore implements Store {
   async create(save: Save): Promise<boolean> {
     const key = this.key(save.employee)
     if (!key) throw new Error('an employee number has six digits')
-    return await this.run('SET', key, JSON.stringify(save), 'EX', KEEP_SECONDS, 'NX') === 'OK'
+    return await this.run('SET', key, writeSave(save), 'EX', KEEP_SECONDS, 'NX') === 'OK'
   }
 
   async read(employee: string): Promise<Save | null> {
@@ -60,7 +60,7 @@ export class RedisStore implements Store {
       const found = await this.raw(employee)
       if (!found) return null
       const result = change(found.save)
-      const text = JSON.stringify(found.save)
+      const text = writeSave(found.save)
       if (text === found.text || await this.run('EVAL', SWAP, 1, found.key, found.text, text, KEEP_SECONDS) === 1) return result
       await new Promise((r) => setTimeout(r, Math.random() * 40 * (i + 1)))
     }

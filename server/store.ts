@@ -2,9 +2,10 @@ import { mkdir, open, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { Counter } from './counter.ts'
 import type { Progress } from './engine.ts'
+import type { Run } from './types.ts'
 
 /** Raise it when the save's shape changes, and teach parseSave the step from the version before. */
-export const SAVE_VERSION = 6
+export const SAVE_VERSION = 7
 
 export type Save = {
   version: number
@@ -17,6 +18,27 @@ export type Save = {
 }
 
 type OldRun = { set?: string | null; mail: { file?: string; said?: string[] }[] }
+
+/** Every morning holds all the mails before it, so they would be stored once for each day. A morning only says how many of them are the same as in the game as it is now, and keeps the rest. */
+const LISTS = ['mail', 'sent'] as const
+type Packed = { same: number; rest: unknown[] }
+
+function pack(morning: Run, now: Run): object {
+  return { ...morning, ...Object.fromEntries(LISTS.map((k) => {
+    const mine = morning[k], all: unknown[] = now[k], other = mine.findIndex((x, i) => JSON.stringify(x) !== JSON.stringify(all[i])), same = other < 0 ? mine.length : other
+    return [k, { same, rest: mine.slice(same) } satisfies Packed]
+  })) }
+}
+function unpack(morning: Run, now: Run, k: typeof LISTS[number]) {
+  const { same, rest } = morning[k] as unknown as Packed
+  Object.assign(morning, { [k]: [...structuredClone(now[k].slice(0, same)), ...rest] })
+}
+
+/** The text that is stored. Only parseSave can read it. */
+export function writeSave(save: Save): string {
+  const { progress } = save
+  return JSON.stringify({ ...save, progress: { ...progress, mornings: progress.mornings.map((m) => pack(m, progress.run)) } })
+}
 
 /** Reads a stored save. Older ones are brought up to date here; one that can't be is null. */
 export function parseSave(text: string): Save | null {
@@ -55,6 +77,8 @@ export function parseSave(text: string): Save | null {
     }
     save.version = 6
   }
+  if (save.version === 6) save.version = 7 // before the mornings were packed
+  else if (save.version === SAVE_VERSION) for (const m of save.progress.mornings) for (const k of LISTS) unpack(m, save.progress.run, k)
   return save.version === SAVE_VERSION ? save : null
 }
 
@@ -98,7 +122,7 @@ export class FileStore implements Store {
     await mkdir(this.dir, { recursive: true })
     try {
       const file = await open(path, 'wx')
-      await file.writeFile(JSON.stringify(save))
+      await file.writeFile(writeSave(save))
       await file.close()
       return true
     } catch (e) {
@@ -125,7 +149,7 @@ export class FileStore implements Store {
       const result = change(save)
       // Written beside the save and moved over it, so a crash can't leave half a file.
       const path = this.path(employee)!
-      await writeFile(`${path}.tmp`, JSON.stringify(save))
+      await writeFile(`${path}.tmp`, writeSave(save))
       await rename(`${path}.tmp`, path)
       return result
     }

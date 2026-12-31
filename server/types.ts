@@ -112,6 +112,8 @@ export type Story = Content & {
     startled: number
     /** How much a mail teaches MARLOW. */
     mail: number
+    /** How many mails the player can write in a day. Without it MAIL_LIMITS.perDay. */
+    mails?: number
     /** How much more, if somebody else has taken over the address. */
     taught?: number
     /** A night with a quality score below this brings a notice. */

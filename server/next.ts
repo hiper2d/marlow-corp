@@ -187,7 +187,8 @@ export const next: Story = {
   replaced: {}, replacedWhen: undefined, gone: {},
   // Writing to people is the game now, so it teaches nothing, except to somebody who isn't one.
   // Five right ones of eight keep the score where it is, so whoever is honest about three pictures a day isn't ruined by it.
-  rules: { ...story.rules, right: 3, mail: 0, taught: 3 },
+  // It is about writing, so there are more mails. One costs about 0.1 cents, 0.25 at the end of a long friendship (2026-12-31).
+  rules: { ...story.rules, right: 3, mail: 0, taught: 3, mails: 40 },
   // Lights out and the telephone calls are gone. Whether Lost property stays is open.
   pool: ['lost'],
 }

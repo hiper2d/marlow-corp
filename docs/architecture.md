@@ -60,7 +60,7 @@ A new kind needs its file, a line in `index.ts`, a type in `content.ts` and `sha
 
 ## A save
 
-`Progress` in `server/types.ts`: the current run, a copy of it for every morning, the drawn tasks, and which model writes for whom. When its shape changes, raise `SAVE_VERSION` in `server/store.ts` and add the step to `parseSave`.
+`Progress` in `server/types.ts`: the current run, a copy of it for every morning, the drawn tasks, and which model writes for whom. When its shape changes, raise `SAVE_VERSION` in `server/store.ts` and add the step to `parseSave`. In the stored text a morning only says how many mails are the same as in the run (`writeSave`), so a long friendship doesn't fill the database.
 
 ## Running it
 

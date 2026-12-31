@@ -140,10 +140,11 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     return (waiting ? progress(run, waiting) >= 0.5 : latest(story.voices, s.day, person)) ? 'Opened' : 'Delivered'
   }
 
+  const perDay = story.rules.mails ?? MAIL_LIMITS.perDay
   const sentToday = (run: Run) => run.sent.filter((s) => s.day === run.day)
 
   function send(run: Run, a: Extract<Action, { type: 'sendMail' }>) {
-    if (run.sent.some((s) => s.key === a.key) || sentToday(run).length >= MAIL_LIMITS.perDay) return
+    if (run.sent.some((s) => s.key === a.key) || sentToday(run).length >= perDay) return
     const to = a.to + DOMAIN, id = `s${run.sent.length + 1}`
     run.sent.push({ id, key: a.key, day: run.day, to, subject: a.subject, body: a.body })
     // It reads every mail. The last day has to know that it has seen the word.
@@ -483,7 +484,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       writing: hold > 0 && run.waiting.some(open),
       late: hold ? run.waiting.filter((w) => w.pauses).length : 0,
       addresses: [...new Set([...offices(run), ...run.addresses])].filter((a) => !Object.keys(story.gone).some((x) => story.people[x].address === a && isGone(run, x))),
-      mailsLeft: MAIL_LIMITS.perDay - sentToday(run).length,
+      mailsLeft: perDay - sentToday(run).length,
       helper: helper(run),
       screen: run.screen ? { open: run.screen.open, lines: run.screen.lines } : null,
       training: training(run),

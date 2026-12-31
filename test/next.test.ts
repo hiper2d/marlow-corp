@@ -9,7 +9,7 @@ import { HOLD, prompts } from '../server/ai.ts'
 import { createApp } from '../server/app.ts'
 import { commandOf, createEngine } from '../server/engine.ts'
 import { next, RETIRED, UNSAID } from '../server/next.ts'
-import { FileStore } from '../server/store.ts'
+import { FileStore, parseSave, writeSave } from '../server/store.ts'
 import { story } from '../server/story.ts'
 import type { State, Story } from '../server/types.ts'
 import { check, instructions, misleads, type Writer } from '../server/writer.ts'
@@ -995,4 +995,27 @@ test('HR and the Helpdesk can be written to from the start, the Helpdesk only on
   assert.deepEqual(known(next, 1), ['aldous.w@marlow.corp', 'helpdesk@marlow.corp'])
   assert.deepEqual(known(story, 1), ['aldous.w@marlow.corp'])
   assert.deepEqual(known(story, 2), ['aldous.w@marlow.corp', 'helpdesk@marlow.corp'])
+})
+
+test('forty mails a day, and a save holds each of them once', () => {
+  const g = fresh(), save = () => ({ version: 7, employee: '123456', password: 'x', tokens: [], progress: g.p })
+  for (let day = 1; day <= 4; day++) {
+    if (day > 1) nextDay(g)
+    g.p.run.notices = 0
+    for (let i = 0; i < 45; i++) g.e.act(g.p, mail('nobody.n', `This is mail ${i} of day ${day}.`))
+    assert.equal(g.p.run.sent.length, 40 * day)
+    assert.equal(g.e.view('1', g.p).mailsLeft, 0)
+  }
+  const text = writeSave(save())
+  assert.equal(text.split('This is mail 7 of day 1.').length, 2)
+  assert.deepEqual(parseSave(text)!.progress, JSON.parse(JSON.stringify(g.p)), 'nothing is lost')
+  // A mail that was read later is still unread in its morning, and the morning can be changed alone.
+  const { progress } = parseSave(text)!
+  progress.mornings[2].mail[0].read = false
+  const again = parseSave(writeSave({ ...save(), progress }))!.progress
+  assert.deepEqual([again.mornings[2].mail[0].read, again.run.mail[0].read, again.mornings[1].mail[0].read], [false, true, true])
+  g.e.act(again, { type: 'goBack', day: 3 })
+  assert.equal(again.run.sent.length, 80)
+  // From before the mornings were packed.
+  assert.deepEqual(parseSave(JSON.stringify({ ...save(), version: 6 }))!.progress, JSON.parse(JSON.stringify(g.p)))
 })

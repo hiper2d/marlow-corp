@@ -11,7 +11,7 @@ import { createEngine, type Progress } from '../server/engine.ts'
 import { createJudge, type Decider, type Question } from '../server/judge.ts'
 import { next as nextStory } from '../server/next.ts'
 import { createPurse, Unpaid } from '../server/purse.ts'
-import { FileStore, parseSave } from '../server/store.ts'
+import { FileStore, parseSave, SAVE_VERSION } from '../server/store.ts'
 import { story } from '../server/story.ts'
 import { check, createWriter, instructions, type Models } from '../server/writer.ts'
 import type { View } from '../shared/types.ts'
@@ -209,7 +209,7 @@ test('a save with one verdict for each request keeps what people think', () => {
   for (const x of [run, ...old.progress.mornings]) x.verdicts = {}
   run.verdicts = { wendy1: { answer: 'did', sent: '', times: 1 }, helpdesk2: { answer: 'asked', sent: '', times: 3 } }
   const { version, progress } = parseSave(JSON.stringify(old))!
-  assert.deepEqual([version, g.e.feels(progress.run, 'wendy'), g.e.feels(progress.run, 'helpdesk'), progress.mornings[0].verdicts], [6, 'neutral', 'very_bad', []])
+  assert.deepEqual([version, g.e.feels(progress.run, 'wendy'), g.e.feels(progress.run, 'helpdesk'), progress.mornings[0].verdicts], [SAVE_VERSION, 'neutral', 'very_bad', []])
 })
 
 test('in random games no mail and no night ever moves anybody by more than one step', () => {
