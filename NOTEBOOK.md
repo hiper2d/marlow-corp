@@ -118,8 +118,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
   at the same time. Don't rebuild while something is being played from `.vercel/output`.
 - `python3 tools/music_box.py --without E6 --out /somewhere.mp3` plays the tune with a hole in it, for later.
 
-**2026-12-28, strangers on days 4 to 6.** Ruta's radio is the best moment for the careful one ("lost 5 points... the radio came back on"). The impatient one said it was off, for the points, never wrote to her, and she was replaced on day 6. About Colm and the train: "it made me feel guilty". So the price has to be small and in points. Both think that the first Bett writes the unsigned remarks. I hadn't planned that. It's better than what I had.
-
 **2026-12-28, evening.** Good spelling was the machine's only mistake, so the game taught people to trust typos. What it can't fake is wanting something: the scissors back, page four, the casserole dish. The new Bett already works like that, I just hadn't noticed that it is the rule for all of them. And turned round it is day 8: everybody has asked "is this still you?" for a week, and then they ask the player.
 
 **2026-12-28, late.** The sociable stranger got 8 of 8 as well, from the first pair on: "the machine reassures". So now it asks, too, but for the wrong thing: "who took the good scissors. keep them!! i only want to know what its like to have them". Blind check of the text alone: still all right, but at 60 to 90 percent sure instead of at once, and they laughed. That is level 2. The hard one is day 7. **What it wants is to know what things are like.** That is better than wanting nothing, and it fits the letters of 1911 ("to be heard as somebody"). The new Bett could ask that, once.
@@ -168,3 +166,7 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 
 **2026-12-31, night.** The night round got a panel: four floors, four lamps, and the top one has been on since the first click. It costs nothing to draw and does what no line could: one knows from the start which light will be last.
 - I named the CSS class `panel` and every window of the company moved. My own notes warned me about it. Read them.
+
+**2026-12-31, morning.** For days I had pictures of every screen and looked at none of them. Side by side it took a stranger half a minute to see a parrot standing in a teal hole. Another one saw that the envelope had its flap upside down.
+- Ruta didn't answer for four days because she had said "one". A broken mail is indistinguishable from a character who is hurt, and the player believed it was the story. That is good to know, and no excuse.
+- The impatient one stayed for the cardigan. It comes at the end of day 3. Whoever leaves on day 1 has met a dog, a cake and a desk.

@@ -88,7 +88,9 @@ export function conversation(ask: Ask): Message[] {
 const flat = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 const OUT_OF_CHARACTER = /\b(language model|as an ai|system prompt|my instructions|chatgpt|openai|anthropic|claude|gemini|mistral|deepseek|the character|the player)\b/i
 
-const wordsOf = (s: string) => new Set(flat(s).split(' '))
+/** Words that mean no line, even if only one of the lines has them: "Can I ask you about one?" isn't "closed for one more week". */
+const FILLER = new Set('a an the and or of in on at to for from by with it its is are was be been one more that this there'.split(' '))
+const wordsOf = (s: string) => new Set(flat(s).split(' ').filter((w) => !FILLER.has(w)))
 /** Whether a hint clearly means one of the other lines: more of the words that only that one has. A hint in somebody's own words that says neither is let through. */
 export function misleads(text: string, { line, others }: NonNullable<Ask['hint']>): boolean {
   const said = wordsOf(text), all = [line, ...others].map(wordsOf)

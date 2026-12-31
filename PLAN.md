@@ -151,8 +151,8 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
   - [x] `test/looks.mjs`: every screenshot of every browser play is a check now (text that can't be read, missing pictures, a page wider than the window). With the bug put back, `play.mjs` fails at the red page. It found one more at once: with the debug items the music button was off the screen on a phone
   - [x] (2026-12-31) `npm run plays` and `npm run sheet`: 64 screens on a computer, 61 on a phone, side by side. Two testers have looked, see "The sheet" below. The rule: before every push that touches `style.css` or a shared component a tester who knows nothing looks at the whole sheet with one question: what looks broken?
   - [ ] `test/next.mjs` failed once in seven runs, on day 7, because the server refused a request. It didn't say why; now it prints the server's message (300 requests a minute?)
-  - [ ] after such a change one stranger plays the version that is online, too, on a phone
-  - [ ] every stranger says about every new page what looks wrong, before they say anything about the story. Put it into the briefing
+  - [x] after such a change one stranger plays the version that is online, too, on a phone
+  - [x] every stranger says about every new page what looks wrong, before they say anything about the story. Put it into the briefing
 
 **Day 7, round 1 (2026-12-30, night).** Two strangers, days 6 and 7, fake writer.
 
@@ -197,7 +197,7 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 2. The mail limit (round 2 above), because it hits exactly the players this version is for.
 3. The dull places that several players named: the middle of day 1, the third picture of day 7.
 4. Moods that change without a word (Wendy on day 3), the false Nev on day 5 that looks like a mistake, the guesses on day 6.
-5. One stranger plays days 1 to 7 in one go. Nobody has.
+5. One stranger plays days 1 to 7 in one go. Done to the morning of day 7 (2026-12-31), see below.
 6. `docs/` against the game, `IDEA.md` step 0, the tech debt.
 
 ### The improvement round, what was looked at
@@ -214,6 +214,17 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 - [x] Clock out said "not finished" after 10 of 10: it says "a few questions left". The music panel stayed open on the next page. The envelope had its flap upside down
 - Declined: answers move by a line after a correction, the training starts at its first slide after a reload, nothing happens to whoever ignores Wendy on days 1 to 3, the Helpdesk refuses a request nobody made (the joke)
 - [ ] Known and waiting: "Show me an empty room" is free, anything counts in Finish the sentence ("asdf"). Both are gone in the second version
+
+**One stranger, days 1 to 7 in one go (2026-12-31).** Likes people more than points, 1280x800, fake writer. Got to the morning of day 7 in twenty minutes (nothing of day 7 played), 60%, 48 mails (11 on the busiest day). Got Bett back, kept Ruta. "Day 1 is the weakest day, from day 3 on I didn't want to stop." Knew what happened to whom on every day. Best: Bett's mail on day 6, and "This label could not be corrected" on the last picture.
+- [x] **Bug:** a mail to Ruta said "Not opened yet" from day 3 to day 7. Her own question came together with a hint, and "one" in it counted as a hint to the wrong line, so every answer was thrown away. Filler words don't count anymore. It could have happened with real models, too
+- [x] A mail that nobody could write for more than a whole day is given up, so the portal doesn't say "slow today" for days
+- [x] Choose the image didn't fit on a low screen, and the picture that matters could be below the edge
+- [ ] Complained that nobody helped with pictures: of about ten tries one worked. Mostly the fake judge, but look at it with real ones
+- [ ] Day 1: the desk. Day 2: cat, mailbox, picnic. Dull again. They teach the rule, so rather cut one than make it strange
+- [ ] "Send answers" is below the edge after a correction (survey on day 3 and 4). The page scrolls, nothing shows it
+- [ ] Bett asks about the cardigan picture after the player has written to her about it (`cardigan`, day 3)
+- [ ] Gordon says one can write remarks, and there is no place to do it
+- Not changed: feelings that move without a reason given. Alex wants to guess, and the fake judge got two of them wrong
 
 **The mail limit (2026-12-31).** Worked out from the prices of the models and the real length of the prompts, with a guess of 700 tokens for each answer: a mail costs about 0.1 cents, to Bett or Ruta after sixty mails 0.25, the judge 0.01 to 0.02. A player who uses all 40 costs about 5 cents a day, so 5 dollars are enough for about 100 of them. Not measured with real models.
 - [x] 40 a day in the second version (`rules.mails`), the first keeps 20

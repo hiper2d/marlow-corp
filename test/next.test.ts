@@ -1019,3 +1019,14 @@ test('forty mails a day, and a save holds each of them once', () => {
   // From before the mornings were packed.
   assert.deepEqual(parseSave(JSON.stringify({ ...save(), version: 6 }))!.progress, JSON.parse(JSON.stringify(g.p)))
 })
+
+test('a question of her own in the same mail as a hint is no wrong hint, and a mail nobody can write is given up after a day', () => {
+  const pool = { line: 'A swimming pool, closed since the summer before last.', others: ['A swimming pool, closed for one more week.', 'A swimming pool, closed since September.'] }
+  assert.ok(!misleads('It has been quiet there since the summer. Can I ask you about one of mine?', pool))
+  assert.ok(!misleads('Can I ask you about one?', pool)); assert.ok(misleads('It is closed one more week.', pool))
+  const g = fresh()
+  g.e.act(g.p, mail(ADDRESS.bett, 'Hello?'))
+  Object.assign(g.p.run.waiting[0], { pauses: 1 })
+  nextDay(g); assert.equal(g.p.run.waiting.length, 1, 'somebody may still answer this morning')
+  nextDay(g); assert.equal(g.p.run.waiting.length, 0); assert.equal(g.e.view('1', g.p).late, 0)
+})

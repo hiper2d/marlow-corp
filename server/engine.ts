@@ -322,6 +322,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if (run.ending) return
     if (a.type === 'clockIn') {
       if (run.clockedOut) night(p)
+      // Nobody could write it for more than a whole day. Then it stays unanswered, and the mail isn't "slow today" for ever.
+      run.waiting = run.waiting.filter((w) => !w.pauses || run.sent.find((s) => s.id === w.mail.re)!.day >= run.day - 1)
       return
     }
     if (run.clockedOut) return

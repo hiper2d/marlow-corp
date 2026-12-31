@@ -342,6 +342,8 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .dimmed { filter: brightness(.12); }
 .images { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .images button { padding: 5px; }
+/* All four at once, also on a low screen: one of them may matter. */
+@media (min-width: 701px) { .images { max-width: max(420px, calc((100dvh - 330px) * 4 / 3)); } }
 .images img { display: block; width: 100%; height: auto; }
 .images .picked { box-shadow: var(--in); }
 /* Not the squares of the progress bar, they are called .changed, too. */
