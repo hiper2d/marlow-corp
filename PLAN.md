@@ -226,7 +226,7 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 **The round is over (2026-12-31).** Looked at: all screens of both versions, the version that is online, days 1 to 7 in one go, days 1 to 3 again, the mail limit, the docs, the debts. What is open needs real answers or Alex.
 
 **What comes next, decided 2026-12-31, afternoon: the technical feature "Clues without pictures and sounds".** Three story parts wait for Alex's reaction (the dinner, the living Bett and Ruta, day 7), so no day 8. Accounts, profile, payment, languages and the pages outside each wait for an answer from him. This one needs nobody, and it checks every description of a picture against the photo, which is where the cardigan went wrong. Steps:
-1. [ ] Every photo next to its text in `pictures.json`, `alt` in the sets and what people say about it in their mails. A sheet with all of them, looked at by eye
+1. [ ] Every photo next to its text in `pictures.json`, `alt` in the sets and what people say about it in their mails. Descriptions of all 42 done (2026-12-31): the radio, the soup, the shoes under the coat and the button were wrong or missing. Left: what the mails and `knows/` say, and the drawings
 2. [ ] A stranger plays days 1 to 3 with the text alone, no pictures
 3. [ ] A stranger plays them with the keyboard alone: where is the focus after every answer?
 4. [ ] Then review, docs, done, and an improvement round or whatever Alex wants by then
