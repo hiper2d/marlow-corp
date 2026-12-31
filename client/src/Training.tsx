@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Training, View } from '../../shared/types.ts'
-import { Columns, type PageProps } from './App.tsx'
+import { Columns, goOn, type PageProps } from './App.tsx'
 
 /** How far the player has read, so that a look at the mail or a reload doesn't start the slides again. Gone with the tab. */
 const READ = 'marlow-slide'
@@ -13,7 +13,8 @@ export function TrainingPage({ training: t, act }: { training: Training; act: Pa
   const [busy, setBusy] = useState(false)
   /** Wrong answers to this question, so a second wrong one is seen too. */
   const [tried, setTried] = useState<string[]>([])
-  const now = t.slides[slide]
+  const now = t.slides[slide], reading = !!now
+  useEffect(() => { goOn(document.querySelector<HTMLElement>('.training h2')) }, [reading])
   if (now) {
     return (
       <div className="training">

@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { DOMAIN, type Comment, type Question } from '../../shared/types.ts'
-import type { PageProps } from './App.tsx'
+import { useTop, type PageProps } from './App.tsx'
 
 export function Survey({ questions, work, act }: { questions: Question[]; work: number; act: PageProps['act'] }) {
   const [chosen, setChosen] = useState<Record<string, string>>({})
@@ -13,7 +13,7 @@ export function Survey({ questions, work, act }: { questions: Question[]; work: 
   }
   return (
     <form className="survey" onSubmit={submit}>
-      <h2>Set finished</h2>
+      <h2 ref={useTop<HTMLHeadingElement>()} aria-describedby="corrected">Set finished</h2>
       <p>Before you go on, please answer {questions.length} short questions.</p>
       {questions.map((q) => (
         <fieldset key={q.id}>
@@ -33,8 +33,7 @@ export function Survey({ questions, work, act }: { questions: Question[]; work: 
 
 export function Feedback({ comments, more }: { comments: Comment[]; more: boolean }) {
   // The questions were long, and the button was at their end.
-  const top = useRef<HTMLHeadingElement>(null)
-  useEffect(() => { top.current?.closest('.page')?.scrollTo(0, 0) }, [])
+  const top = useTop<HTMLHeadingElement>()
   return (
     <>
       <h2 ref={top}>Thank you. Your set is finished.</h2>

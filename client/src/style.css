@@ -92,6 +92,12 @@ button:active:not(:disabled), .button:active { box-shadow: var(--in); }
 button:disabled { color: var(--shade); text-shadow: 1px 1px #fff; cursor: default; }
 button.primary, .button.primary { font-weight: bold; }
 :focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+/* Only a place for the keyboard to go on from. */
+a.news:focus-visible { outline-color: #fff; }
+.images button:focus-visible { outline: 3px dashed var(--title); outline-offset: -3px; }
+/* With the arrow keys one gets to answers that would be behind the bar with the button. */
+.page:has(.survey) { scroll-padding-bottom: 90px; }
+h1[tabindex]:focus, h2[tabindex]:focus, main[tabindex]:focus { outline: none; }
 
 input { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 10px; border: 0; border-radius: 0; background: #fff; box-shadow: var(--in); font: inherit; }
 label { display: block; margin-bottom: 12px; }

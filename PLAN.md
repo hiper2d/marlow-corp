@@ -227,8 +227,14 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 
 **What comes next, decided 2026-12-31, afternoon: the technical feature "Clues without pictures and sounds".** Three story parts wait for Alex's reaction (the dinner, the living Bett and Ruta, day 7), so no day 8. Accounts, profile, payment, languages and the pages outside each wait for an answer from him. This one needs nobody, and it checks every description of a picture against the photo, which is where the cardigan went wrong. Steps:
 1. [ ] Every photo next to its text in `pictures.json`, `alt` in the sets and what people say about it in their mails. Descriptions of all 42 done (2026-12-31): the radio, the soup, the shoes under the coat and the button were wrong or missing. Left: what the mails and `knows/` say, and the drawings
-2. [ ] A stranger plays days 1 to 3 with the text alone, no pictures
-3. [ ] A stranger plays them with the keyboard alone: where is the focus after every answer?
+2. [x] A stranger played days 4 and 5 with the text alone (2026-12-31): finished, never helpless, understood both days. Fixed: the score is announced, a correction is read with the next heading, unread mails say so
+   - [ ] The badge only says "Photo of Bett Kowal". It needs what one sees: who the woman at the dinner is hangs on it. And the scared and the replaced photo each need a text of their own
+   - [ ] The kitchen of day 4 has no kettle in its text, the window of day 5 no light
+   - [ ] "Choose the image" ends without a word about the last answer
+   - Not changed: "its dial is lit" gives the radio away. One sees that at once, too
+3. [x] A stranger played them with the keyboard alone: nothing out of reach. After every answer the focus is on the next heading now (`npm run play:keys`). Fixed: the last answer behind the bar of the survey, the invisible focus on "New mail from" and on the photos
+   - [ ] From the inbox one needs 31 Tabs to get past all mails, and 9 back to the answers after closing the bubble. A link "Skip to the page"?
+   - [ ] "New mail from Bett Kowal" opens the inbox and not the mail
 4. [ ] Then review, docs, done, and an improvement round or whatever Alex wants by then
 
 **The mail limit (2026-12-31).** Worked out from the prices of the models and the real length of the prompts, with a guess of 700 tokens for each answer: a mail costs about 0.1 cents, to Bett or Ruta after sixty mails 0.25, the judge 0.01 to 0.02. A player who uses all 40 costs about 5 cents a day, so 5 dollars are enough for about 100 of them. Not measured with real models.
@@ -343,7 +349,7 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 | Payment | Days 1 to 4 are free, the rest is not | technical | low | waiting for accounts and day 10. Asked Alex about the price |
 | Languages | Players who don't read English | technical | low | waiting. Much smaller once no reply is scripted. Asked Alex which one |
 | Moods for everybody else, and on days 4 to 9 | The same for Gordon, Bett, Ruta, Colm and the others | story | medium | part of the rework, step 2 |
-| Clues without pictures and sounds | Try the game with a screen reader and a keyboard, on every task. Does every photo show what the texts say? | technical | medium | **in work** since 2026-12-31, nothing built yet, see "What comes next" |
+| Clues without pictures and sounds | Try the game with a screen reader and a keyboard, on every task. Does every photo show what the texts say? | technical | medium | **in work** since 2026-12-31, steps 1 to 3 mostly done, see "What comes next" |
 | Later trainings | A course that comes back, repairs the score and gets weirder | story | low | waiting |
 | Days 1 to 3 | | story | | done. **Feedback** 2026-12-25: fired too fast, rules unclear. Fixed |
 | Night porter, levels 2 to 4 | His idea | story | | done, no feedback |

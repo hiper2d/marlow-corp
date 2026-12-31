@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import type { LostTask, Work } from '../../shared/types.ts'
-import { Progress, type PageProps } from './App.tsx'
+import { Progress, useTop, type PageProps } from './App.tsx'
 
 /** Something was found, and the book says who has asked for what. */
 export function Lost({ work, task, act }: { work: Work; task: LostTask; act: PageProps['act'] }) {
   const [picked, setPicked] = useState<string | null>(null)
   const sort = (box: string) => { setPicked(box); act({ type: 'sort', item: task.id, box }).then(() => setPicked(null)) }
   return (
-    <div className="lost">
+    <div className="lost" ref={useTop<HTMLDivElement>()}>
       <div className="head"><h2>Item {work.done + 1} of {work.total}</h2><Progress work={work} /></div>
       {work.done === 0 && <p>{task.intro}</p>}
       <Why text={work.why} />

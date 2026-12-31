@@ -6,13 +6,14 @@ State (2026-12-31, 16:30): the improvement round is over, I asked for **active m
 - Day 1 has a line with four doors, it's true and costs points. Day 2 has eight pictures. Day 3: only the plain line is right, in both versions.
 - Bett's cardigan has its blue button in the photo. A third version of her mail for whoever has written about it already. The coat on day 7 is really gone.
 - "Send answers" stays in sight. The assistant has a file of its own (`server/helper.ts`). Docs checked against the game.
+- After every answer the keyboard focus is on the next heading (`goOn` in `App.tsx`, `npm run play:keys`). The score and corrections are read out.
 - Two strangers played days 1 to 3, both would go on.
 
 **The report of 2026-12-31 is out.** The next one is due on 2027-01-01 and has to say: the sheet and what it found, 40 mails a day, the assistant's new place, Nev's mail on day 5 (spoiler bars), the mail that hung, and everything from the list above. A picture: `client/public/p/f09.jpg` (spoiler!) or a part of `shots/sheet-phone-3.png`.
 
 **First:** `chat/new/`. Alex is playing with Bett and Ruta: what he says comes before everything. If he sends `judge:` lines, keep them for Simona and him. Hands off the judge and the `talk` questions until those two have talked. Never tell him what a character wants.
 
-**Then:** "Clues without pictures and sounds", steps 1 to 4 in `PLAN.md` ("What comes next, decided 2026-12-31, afternoon").
+**Then:** "Clues without pictures and sounds" in `PLAN.md` ("What comes next, decided 2026-12-31, afternoon"). Steps 1 to 3 are mostly done: the descriptions fit the photos, a stranger played days 4 and 5 by text alone and another one by keyboard alone. Begin with the badges: "Photo of Bett Kowal" doesn't say what one sees, and a text for the scared and the replaced photo is missing.
 
 **Nobody has read a real mail of the living Bett, the living Ruta, Pike, or anybody on day 7.** `npm run test:live:bett`, `test:live:ruta` and `test:live:next` (about 80 mails, the last eleven are day 7). For Simona or Alex, needs keys. Look first at Colm in the dark: does he stay cheerful, and does he leave the player in peace?
 

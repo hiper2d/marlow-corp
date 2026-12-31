@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { TrainTask, Work } from '../../shared/types.ts'
-import { Progress, type PageProps } from './App.tsx'
+import { Progress, useTop, type PageProps } from './App.tsx'
 import { Rails } from './Rails.tsx'
 
 /** Signals. The player says which track the next train takes. */
@@ -9,7 +9,7 @@ export function Train({ work, task, act }: { work: Work; task: TrainTask; act: P
   const route = (track: string) => { setPicked(track); act({ type: 'route', train: task.id, track }).then(() => setPicked(null)) }
   const at = task.tracks.findIndex((t) => t.id === picked)
   return (
-    <div className="train">
+    <div className="train" ref={useTop<HTMLDivElement>()}>
       <div className="head"><h2>Train {work.done + 1} of {work.total}</h2><Progress work={work} /></div>
       {work.done === 0 && <p>{task.intro}</p>}
       <Report text={work.report} />

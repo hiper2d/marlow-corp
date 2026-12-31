@@ -99,6 +99,7 @@ Photos: `photo` in a picture task is a file in `client/public/p/`, `content/next
 | `npm run play:dinner` | Days 1 to 6 in a real browser: one player says Bett's name four times and gets her back, the other one twice and doesn't |
 | `npm run play:night` | The night round of day 7 in a browser: the desktop leaves the last light on, the phone switches it off |
 | `npm run play:pages` | Lost property, the mail form and the attitudes page in a browser |
+| `npm run play:keys` | The first day of the second version with the keyboard alone: after every answer the focus has to be on the heading of what comes next (`goOn` in `App.tsx`) |
 | `node test/strangers.ts 4 2` | For test plays of the second version: starts it with the fake writer and prints two logins on the morning of day 4. One player per host name (`127.0.0.1`, `localhost`), because the browser shares the login |
 | `npm run test:live:next` | Real models and the real judge, about 80 mails, the last eleven about day 7. Needs keys and costs money. `-- --dry` costs nothing |
 

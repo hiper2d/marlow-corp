@@ -123,6 +123,8 @@ function useNews(view: View, inInbox: boolean): string | null {
 
 function Portal({ view, error, act }: PageProps) {
   const [page, id] = useRoute()
+  const main = useRef<HTMLElement>(null)
+  useEffect(() => { goOn(main.current?.querySelector('h2') ?? main.current) }, [page, id, view])
   const news = useNews(view, !['labeling', 'training', 'clock-out', 'write', 'sent'].includes(page))
   const unread = view.mail.filter((m) => !m.read).length
   const open = page === 'inbox' ? view.mail.find((m) => m.id === id) : undefined
@@ -147,7 +149,7 @@ function Portal({ view, error, act }: PageProps) {
           </a>
         ))}
       </nav>
-      <main className="panel page">
+      <main className="panel page" ref={main}>
         {error && <p className="error" role="alert">{error}</p>}
         {current === 'labeling' ? <Labeling view={view} act={act} number={id} /> : current === 'training' ? (view.training && !id ? <TrainingPage training={view.training} act={act} /> : <Trainings key={id} view={view} number={id} />)
           : current === 'clock-out' ? <ClockOut view={view} act={act} news={news} />
@@ -183,7 +185,7 @@ function Inbox({ mail, late }: { mail: Mail[]; late: string[] }) {
         {[...mail].reverse().map((m, i, all) => (
           <li key={m.id}>
             {m.day && m.day !== all[i - 1]?.day && <h3>Day {m.day}</h3>}
-            <a href={`#inbox/${m.id}`} className={m.read ? '' : 'unread'}>
+            <a href={`#inbox/${m.id}`} className={m.read ? '' : 'unread'} aria-label={m.read ? undefined : `Not read yet: ${m.subject}, from ${m.from}`}>
               <span>{m.from}</span><span>{m.subject}{m.answers && <small>You wrote: {m.answers}</small>}</span>
             </a>
           </li>
@@ -264,10 +266,20 @@ export function Progress({ work }: { work: Work }) {
   )
 }
 
-/** The next piece of work starts at the top, also on a phone where the last button was far down. */
+/** What had the focus isn't there anymore, so the keyboard goes on from here. */
+export function goOn(from?: HTMLElement | null) {
+  if (!from || document.activeElement !== document.body) return
+  from.tabIndex = -1
+  from.focus({ preventScroll: true })
+}
+
+/** The next piece of work starts at the top, also on a phone where the last button was far down. The button that was pressed is gone by then, so the keyboard goes on from the heading, and a screen reader says it. */
 export function useTop<T extends HTMLElement>() {
   const top = useRef<T>(null)
-  useEffect(() => { top.current?.closest('.page')?.scrollTo(0, 0) }, [])
+  useEffect(() => {
+    top.current?.closest('.page')?.scrollTo(0, 0)
+    goOn(top.current?.matches('h2') ? top.current : top.current?.querySelector('h2'))
+  }, [])
   return top
 }
 
@@ -283,7 +295,7 @@ function PictureQuestion({ work, task, act }: { work: Work; task: PictureTask; a
   }
   return (
     <div className="question">
-      <h2 ref={top}>Picture {work.done + 1} of {work.total}</h2>
+      <h2 ref={top} aria-describedby="corrected">Picture {work.done + 1} of {work.total}</h2>
       <Progress work={work} />
       <Corrected label={work.corrected} />
       <Guessed work={work} />
@@ -299,7 +311,7 @@ function PictureQuestion({ work, task, act }: { work: Work; task: PictureTask; a
 }
 
 function Corrected({ label }: { label: Work['corrected'] }) {
-  return label && <p className="corrected" role="status">{label.left ? 'Your last label was not what we expected. The Helpdesk has looked at it and left it as it is: ' : label.stuck ? 'Your last label could not be corrected. It still says: ' : 'Your last label has been corrected. It now says: '}<b>{label.text}</b>{label.left && ' It costs you nothing.'}{label.full && ' Only one at a time, please.'}{label.sigh && (label.sigh === 1 ? ' The Helpdesk had to get up for this.' : ' The Helpdesk had to get up again.')}{label.moved && ` ${label.moved}`}</p>
+  return label && <p className="corrected" id="corrected" role="status">{label.left ? 'Your last label was not what we expected. The Helpdesk has looked at it and left it as it is: ' : label.stuck ? 'Your last label could not be corrected. It still says: ' : 'Your last label has been corrected. It now says: '}<b>{label.text}</b>{label.left && ' It costs you nothing.'}{label.full && ' Only one at a time, please.'}{label.sigh && (label.sigh === 1 ? ' The Helpdesk had to get up for this.' : ' The Helpdesk had to get up again.')}{label.moved && ` ${label.moved}`}</p>
 }
 
 /** Nothing fits anymore, so what counts is whether it knew the player. */
@@ -312,7 +324,7 @@ function Guessed({ work }: { work: Work }) {
 function Quality({ now }: { now: number }) {
   const last = useRef(now), [step, setStep] = useState(0)
   useEffect(() => { if (now !== last.current) { setStep(now - last.current); last.current = now } }, [now])
-  return <span className="well quality">Quality {now}%{step !== 0 && <b key={now} className={step < 0 ? 'lost' : 'won'} onAnimationEnd={() => setStep(0)}>{step < 0 ? `-${-step}` : `+${step}`}</b>}</span>
+  return <span className="well quality" role="status">Quality {now}%{step !== 0 && <b key={now} className={step < 0 ? 'lost' : 'won'} onAnimationEnd={() => setStep(0)}>{step < 0 ? `-${-step}` : `+${step}`}</b>}</span>
 }
 
 /** If a picture can't be loaded, the frame says what is in it. */
