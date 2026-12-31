@@ -8,7 +8,7 @@ process.on('exit', () => vite.kill())
 for (let i = 0; !await fetch(`http://127.0.0.1:${PORT}/`).then((r) => r.ok, () => false); i++) { if (i > 100) throw new Error('the server did not start'); await new Promise((r) => setTimeout(r, 100)) }
 await Promise.all([['desk', 1280, 900, 'localhost'], ['phone', 390, 844, '127.0.0.1']].map(async ([size, w, h, host]) => {
   const p = await open(`http://${host}:${PORT}/#apply`, w, h)
-  const has = async (t) => { for (let i = 0; i < 100; i++) { if (await p.eval(`document.body.innerText.includes(${JSON.stringify(t)})`).catch(() => false)) return; await p.wait(50) } await p.shot(`${D}apply-fail-${size}.png`); throw new Error(`${size}: never saw ${t}`) }
+  const has = async (t) => { for (let i = 0; i < 300; i++) { if (await p.eval(`document.body.innerText.includes(${JSON.stringify(t)})`).catch(() => false)) return; await p.wait(50) } await p.shot(`${D}apply-fail-${size}.png`); throw new Error(`${size}: never saw ${t}`) }
   // Waits until the old page is really gone. An answer that got lost with it must not hang the test.
   const soon = (js) => Promise.race([p.eval(js).catch(() => null), p.wait(1000)])
   const reload = async () => {

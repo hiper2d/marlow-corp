@@ -946,7 +946,7 @@ test('the terminal answers every line in plain words, lets nobody in yet, and gi
   const lines = ['help', '', 'dir', 'type', 'type cellar', 'TYPE README.TXT', 'type constructor', 'type x', 'connect', 'connect marlow-4417', 'del *.*', 'constructor', 'whoami', 'cellar.txt']
   for (const l of [HELLO, ...lines.map((x) => terminal(x)!)].flat()) assert.match(l, /^[\x20-\x7e]*$/)
   const lock = lockOf('4417')
-  for (const l of ['connect marlow-4417', 'CONNECT  marlow 4417', 'connect 4417']) assert.match(terminal(l, lock)!.join(), /ringing.*No route. Try again after work/, l)
+  for (const l of ['connect marlow-4417', 'CONNECT  marlow 4417', 'connect 4417']) assert.match(terminal(l, lock)!.join(), /ringing.*No route today/, l)
   for (const l of ['connect marlow-4418', 'connect mallow-4417', 'connect 44170', 'connect home']) assert.match(terminal(l, lock)!.join(), /no machine with that name/, l)
   assert.match(terminal('connect marlow-4417')!.join(), /no machine/, 'without a game there is nothing to find'); assert.deepEqual(terminal('constructor'), ['Bad command or file name']); assert.match(terminal('type constructor')!.join(), /no such file/)
   assert.doesNotMatch(lines.flatMap((x) => terminal(x)!).filter((l) => !l.startsWith('Calling')).join(), /marlow-|Pike/, 'the name and the number have to be asked for')

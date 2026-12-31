@@ -1,18 +1,14 @@
 # NEXT (spoilers)
 
-State (2026-12-30, 22:30): **mode active.** The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7, switched off for everybody (`npm run dev:next`, then http://localhost:5173 and a new game).
+State (2026-12-31, 04:35): **improvement mode asked for** (`chat/state-request.md`). The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7 (`npm run dev:next`, then http://localhost:5173 and a new game).
 
-**Done in the last work session:** day 7, steps 1 to 5 of `content/drafts/day7.md`. "A family of seven" costs Ruta overnight, Gordon is an automatic reply, Colm stands in the last lit window, the building is the last picture. **Only labels cost somebody now,** fear is gone except for Bett. "Restart in terminal mode" is in the Start menu (second version only), Pike gives the command away from day 7 on, and nothing answers it yet. Colm has four smiling photos, for day 8.
+**Done in the last work session: day 7 is finished** (three rounds of strangers, design, review, docs). New in it: a panel with the lights of the building, squares that say which light stayed on, three lines at the end of the pictures that are plainly untrue, the terminal rings at the right number and knows no wrong one ("No route today"), the lamp in the train task goes out "somewhere", the survey fits on a phone. The log says now why a mail got no verdict, also when a call was refused or the day's money is gone.
 
-**Strangers, round 1:** the skimmer finished and has a paragraph in `PLAN.md` ("Day 7, round 1"). The careful one finished, too. No serious remark is open, six small ones are in the list. Round 2 needs somebody who switches Colm's light off and somebody who finds Pike (his mail with the command has only been played by the scripts).
+**The report of 2026-12-31 is out.** The next one is due on 2027-01-01.
 
-**The report for 2026-12-30 was out before all this.** The report of 2026-12-31 has to tell: day 7 with what to try (the last light, and Pike and the terminal), that nobody is lost anymore for want of a mail, what was new in the session before (eight pictures on day 1, the score shows what the last answer did), and that no new story comes before he has played. Good picture for it: `shots/next-building-desk.png`, behind spoiler bars in the text.
+**First:** `chat/new/`. Alex is playing with Bett and Ruta: what he says comes before everything. If he sends `judge:` lines, the mails without a verdict come next (`SURE` in `server/judge.ts`).
 
-**Chat session, 2026-12-30, 23:45:** Alex has begun to play. Answered and fixed, see "Alex, 2026-12-31" in `PLAN.md`. Open from it: many of his mails got no verdict from the judge, so attitudes didn't move. Ask for the `judge:` lines of his console before changing `SURE`. The report of 2026-12-31 is still to be written, the answer to him was none.
-
-**First:** `chat/new/`. Alex is going to play with Bett and Ruta: what he says about them comes before everything below.
-
-**Then:** finish the feature: the open remarks of "Day 7, round 1" in `PLAN.md`, a second round if they were serious, then the review and "What comes next". Three story parts then wait for him (dinner, living characters, day 7), so an improvement round or a technical feature is next, not day 8.
+**Then:** the improvement round, its six steps are in `PLAN.md` under "What comes next, decided 2026-12-31". Begin with the mail limit: 20 a day were used up on day 6 by a player who likes people. Measure what a mail costs, the 5 dollars a day stay.
 
 **Nobody has read a real mail of the living Bett, the living Ruta, Pike, or anybody on day 7.** `npm run test:live:bett`, `test:live:ruta` and `test:live:next` (82 mails, the last eleven are day 7). For Simona or Alex, needs keys. Look first at Colm in the dark: does he stay cheerful, and does he leave the player in peace?
 
@@ -27,6 +23,8 @@ Still open with Alex: model-written first mails, his file in the repository or n
 - In a picture task the lines can depend on what happened (`looks`). Scripts have to take them from the view and not from the file.
 - **The dev server doesn't see changed files here.** Restart it before every round of strangers.
 - Test plays: a careful stranger needs more than fifteen minutes for two days. Start them first and build afterwards, or give each of them one day.
+- `shots/r2a`, `r2b`, `r3` are the players' folders of 2026-12-31. A class name like `panel` belongs to the whole portal: grep `style.css` before you name one.
+- The browser plays all at once next to running strangers can make one time out (`apply` did). Run that one alone before you look for a bug.
 - For test plays from day 1: `MARLOW_NEXT=on DATA_DIR=<a folder in $TMPDIR> PORT=8490 CLIENT_PORT=5490 sh -c 'node test/ai-server.ts & exec node node_modules/vite/bin/vite.js client'` in the background. `mktemp -d` without a folder doesn't work in the sandbox. From day 4: `node test/strangers.ts 4 2`. One player per host name (`127.0.0.1`, `localhost`).
 - A training with `when` goes before its mail in `enter`, because the mail is what makes the condition false. It lands in `run.trained` when it's finished.
 - A new CSS class can hit the whole portal. No test sees that, only a screenshot does.

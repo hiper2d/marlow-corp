@@ -29,7 +29,7 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
   - Whoever takes over her address knows the mails, not the life (tested).
   - Played in the browser on days 1 to 6 with the fake writer (`node test/next.mjs` writes to both). Alex has been told how to try them.
   - [ ] **Nobody has read a real mail of hers:** `npm run test:live:ruta` (eleven mails, days 2 to 5). Her order of models is a guess, glm-flash first, so that she doesn't sound like Bett.
-- [ ] **Day 7, the building: steps 1 to 5 of the draft are built (2026-12-30, evening), step 6 is going on.** Everything is written out in `content/drafts/day7.md`. The dinner is the only finished story without Alex's feedback, so this day is all right, and no further one before he has played.
+- [x] **Day 7, the building: done 2026-12-31.** Three rounds with five strangers, design checked on both sizes, reviewed, documented. Everything is written out in `content/drafts/day7.md`. Every branch has been played by strangers: Ruta kept and lost, Colm's light on and off, Pike found, the command typed in. No feedback from Alex yet.
   - [x] the night round (`server/tasks/switch.ts`, `Night.tsx`, `night01.json`), `npm run play:night`
   - [x] the effect `take`, the eight pictures (`set07`), the day itself: mails, two states, a survey and assistant lines of its own (the ones of the first version had slipped in), the building as the last picture
   - [x] **only labels cost somebody now.** Fear is gone for Ruta and Colm. Six mails about slipping are retired, their files stay for older saves (`RETIRED` in `server/next.ts`)
@@ -37,8 +37,7 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
   - [x] whoever takes over from Colm has a photo, for each of his four faces. Nobody sees it before day 8
   - [x] "Restart in terminal mode", and Pike's command with another number in every game
   - [x] points, 1200 simulated games: whoever saves everybody and makes no other mistake ends day 7 at 70%, without a notice. With 25% wrong answers on top nobody was fired, with 40% 17 of 200
-  - [ ] strangers: round 1 is done (2026-12-30), see "Day 7, round 1". Round 2 is next
-  - [ ] design check, review, then tell Alex
+  - [x] strangers, design check, review, 2026-12-31. New by it: the light panel, three untrue lines at the end of the pictures, a terminal that knows the right number
   - [ ] nobody has read a real mail of day 7: eleven new lines in `npm run test:live:next` (82 mails now)
 - [ ] **Before day 8 is written:** the kind lines for the radio (day 5), the note and the stairs (day 6) take five points for good each, and since only labels cost somebody, they save nobody anymore. That is 15 of the 30 points missing on day 7. Either they get a consequence one can see, or they cost points that come back. My proposal: the second. Decide after Alex has played.
 - [ ] 6. **Living characters,** `handoffs/in/2026-12-29-simona-living-characters.md` and the folder `2026-12-29-bett-trial/`: a life for each, they may invent private things, what they invent is saved, goals instead of messages. After the menu, Bett first: **she is built** (`alive` in `server/next.ts`, rules in `content/next/prompts/alive.txt`). What she invents isn't collected in a list, she simply sees all her mails (60 at most): nothing to extract, nothing to lose. Ruta is built, too (2026-12-30). Next, after Alex has met both: the new Bett with a page of her own. Simona goes on working on the stories. Martin's desk stays Martin's, only the cardigan on it is Bett's, so what saves her is that the cardigan stays hers.
@@ -97,23 +96,13 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 
 **The dinner, round 1 (2026-12-29).** Two strangers, fake writer. The careful one got to the start of day 4, the impatient one (phone, always the wanted answer, no mails) to day 6. **Neither named Bett, so her return has only been played by the script.** Both can say what happens to her. The impatient one remembers her on the chair, staring, and saw the line with her name "and still took the points".
 
-- [x] Odile's remark on day 5 was about swings that are no longer in the set. It's the bus stop now.
-- [x] Gordon's rule for day 6 ("take the line with that somebody in it") was wrong for the dinner. He now says that the chairs are still counted.
-- [x] (Ruta says now that she took it, too, and that it isn't too late) Both took "An empty desk" on day 3 and then thought that they had caused it. It happens anyway. Good feeling, wrong rule: Ruta's mail or the badge has to say that it can still be undone.
-- [x] (On day 5 Wendy writes what happens below 70, if the score is under 80. See if it is enough) The score has no visible consequence at 66%, so chasing points felt hollow. Then naming her isn't a sacrifice either.
-- [x] Pictures of days 2 and 3 with several fitting lines are no fun for somebody who doesn't write. One a day is left (2026-12-30).
-- [x] (six instead of eight) The pairs on day 4 are "the same again". They are to become the talk with the AI anyway.
 - [ ] Boring: training on day 1, the middle of day 2.
-- [x] (It says "isn't sure about you" now) Wendy's face goes from "likes you" to "doesn't know you well" after a refusal. The words sound like a bug.
-- [x] "Clock out" says "not finished" without saying where: it lists what is left, with links (also online). The second press stays, it is a question before leaving.
 - [ ] A picture's description gives away what one should see. AI strangers read it, so tell them not to, or they notice too much.
 - Declined: the pickles in Lost property (goes anyway), Nev's wrong answer on day 5 (meant like that).
 
 **The dinner, round 2 (2026-12-29, evening).** Two strangers from day 4 on, fake writer, still with Lost property on day 5.
 
 *The skimmer on a phone finished, wrote two mails, and got Bett back.* Said why: "each time I said her name she could move a bit". Best shock: Bett behind the glass. Remembers the four dinners. Would go on "right away".
-- [x] Bett's mail was one of five that evening and nearly missed. It comes last now and lies on top.
-- [x] Lost property: "the driest part". Gone from day 5.
 - [ ] The score fell from 89 to 51 and "only a notice followed, so I stopped caring". They played without Wendy's new mail. Ask the next ones.
 - [ ] The last train that ignores the choice: "unfair, but good unfair". On paper the choice counts. Think again before changing it. One line of text is easy to miss, a picture would help.
 - [ ] The false Nev on day 5: the correction showed a third line, so it looked like a mistake and not like a lie.
@@ -121,9 +110,6 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 - Not clear to them, and all right: who Martin is, whether Colm can come back.
 
 *The one who cares about people finished, too, was never bored, and got Bett back.* "Five was the truth from day 1." Both felt relieved and proud at the last picture, and both worry about "Gordon says good night. We asked him."
-- [x] Took the lamps for a way to stop the train, and waited. The page says now that nothing stops a train.
-- [x] Thought that saving Bett had failed until her mail came, because every label was "corrected". The box says now that somebody in the picture moved, stood up, left a door open (2026-12-30).
-- [x] (the same) Their score fell to 5% and stopped mattering. The notices were what frightened them. Is a score of 5% a game at all?
 - [ ] Glove (day 4): left or right can't be seen, and friends didn't know (stand-in answers). Look at it with real ones.
 - Declined: "Nev gave me a wrong line for the elevator". Two lines are right there, and it was one of them.
 - Good: naming her, the radio and the stairs were understood as saving people. Odile's bus stop, Terry and Martin stayed riddles.
@@ -131,20 +117,10 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 **The dinner, round 3 (2026-12-30).** Two strangers were to play from day 1, but **I gave them the address without `?next`, so they got the first version.** What they say about it is under "Remarks, open". Only a third one played the second version, days 4 to 6. A fourth one then played days 1 to 3 of it. **Giving Colm a name is still untested by strangers.**
 
 *The suspicious one (days 4 to the middle of 6, stopped by the time) would go on "at once".* Best: "It's on", and Bett behind the glass. The sentences about somebody moving were read the way they are meant.
-- [x] Whoever learned the rule from Ruta (evening of day 4) had only two chances left, and three are needed. Bett's kitchen on day 5 has a line with her name now.
-- [x] The glove and the pile of paper did little. The glove is a pair in an easy line now, and a photo.
-- [x] (the same) Bored in the middle of the pairs on day 4 (the same as in round 1).
-- [x] (a right one gives 3 in the second version, so five right ones carry three wrong ones) The score fell from 76 to 31: a wrong one costs 5, a right one gives 2, so honesty never recovers. But they were proud of the points they lost after the radio. Decide together with the 5% from round 2.
-- [x] "Be quiet" to the parrot promised silence until tomorrow, and then it spoke again. It says "unless it matters" now (also online).
-- [ ] "Spare lamps: 3" says what lamps don't do, not where they come from.
 - [ ] Wanted to write to the anonymous one who liked "He ran after it". Good sign. Could be a way into the next days.
-- [x] Maybe Colm's note arrived twice. It doesn't: a test goes through four different games and no mail of the story comes twice. I think it was their script.
 - The false Nev felt worst of all. That is what it's for.
 
 *The trusting one (days 1 to 3 and the first picture of day 4, in 9 minutes) would go on "at once", to find out what happened to Bett.* Best: five people looking at the player, and the cardigan mail. Saw at once that the new Bett isn't Bett. "The lines seem to decide what is true, not describe it."
-- [x] **Colm's second ask didn't come** after a polite no on day 2. It was the fake writer: it says "Noted." to everything. A real model is told to ask again until the third no (2026-12-30).
-- [x] (day 1 has eight pictures, the pairs on day 3 are six, and two of them are turned round. No stranger has seen it yet) Boring: Lost property, the second half of day 1, "Sounds like a person" (8 of 8, too easy). Day 1 was named in round 1, too.
-- [x] Guesses that cost 5%: the classroom (day 2) and the waving woman (day 3) can be solved by looking now (2026-12-30). The gutters (day 2) followed after round 4. The two sisters on day 2 and the pool on day 3 stay, one a day, for a friend to help with. Nev gives away the pool.
 - [ ] Wendy goes from "likes you" to "isn't sure" on day 3 and nothing says why.
 - [ ] The parrot's bubble covers text of the inbox on days 3 and 4.
 - [ ] The new Bett offers help with all pictures, and a question about four lines got only "Noted." Maybe the stand-in answers. Look at it.
@@ -152,59 +128,66 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 - Declined: Helpdesk refuses a request nobody made (that is the joke).
 
 *The impatient one on a phone played the FIRST version, days 1 to 6, and would go on at once ("I want Ruta back").* Best: "Your last label could not be corrected", then "It's on". Stopped caring about the score after the radio, ended on 76%. All of this is about the version that is online:
-- [ ] Day 6: only the last line of the Letters mail says that there is room for one label. A skimmer learns it after using it and feels tricked. Say it earlier in the mail.
-- [x] (the line ends with "You said so.") Day 5, the table with the soup: the wanted line was the player's own "chair free next to the window", and there is no window. Cost 5 points.
 - [ ] Day 3: "costs you nothing" comes after the wedding, the next odd pick costs 5.
-- [ ] Clock out on day 5 lists an optional task next to the unread mail as if it had to be done.
+- Declined: Clock out on day 5 lists an optional task as if it had to be done. The second version has no optional tasks.
 - Declined: after a set the Labeling button stays on the remarks page. With one set a day there is nothing else to show.
-- [x] A reload starts the training slides from the beginning.
-- [x] Phone, day 6: the second and third calls open scrolled down, the title is hidden.
 - [ ] Boring: the second round of Lights out on day 4, the slides on day 1, "Who is speaking?" (just alternates 1, 2, 1, 2).
 - Test plays: give every stranger a folder of their own. Two shared `$TMPDIR` and one overwrote the other's script.
 
 **The dinner, round 4 (2026-12-30, morning).** Two strangers, days 1 to 3 of the second version from the start, fake writer: an open one who tells everything (stopped in the middle of day 3 by the time), and a private one on a phone who refuses everything (finished). Both would go on at once. **Giving Colm a name and refusing it have both been played now.** The open one gave three names, got the notice and the training, and "understood at once that it was Colm". Best: "An empty desk" ("it counted as fine, and I felt bad"), and five people looking at the player. The new office photo works: closed eyes and the cardigan were connected with the empty desk without help.
-- [x] The gutters: both said "He has just started", because they are full of leaves, and lost 5 points. That is the right line now.
-- [x] The classroom: both solved it by looking, "satisfying".
-- [x] (one line less and a smaller picture, it fits on 390x844. On a very short phone one has to scroll) Phone, hallway on day 3: with a correction and the parrot's bubble the fourth answer is still partly hidden.
-- [x] (it says what they like now) The parrot says "Take the plain one" after the pool, which has no plain one.
-- [x] (his prompt asks for it, look at real ones) "Helpdesk doesn't like you" after one polite question about the request. Alex wants it like that (no questions about requests), but nothing says why. One word in Nev's answer is enough, look at real ones.
-- [x] "It doesn't count toward the three that you know about": a player without a notice doesn't know about any three.
-- [x] (now "The chair is empty, but the plate isn't.") Day 3, "There's an empty chair" is true and plain, and it is corrected. Gordon's rule doesn't lead to "a family of six".
-- [x] (-5 or +3 stands next to the score for six seconds, also online) A wrong answer on day 2 shows only as a small number at the bottom. Remarked in the menu round, too.
-- [x] (it keeps its place, also online) Whoever leaves the training for the mail has to click through all slides again. Second time, so do it.
-- [x] (the answers wait for it, also online) A picture can stay grey for a moment while the answers can be clicked already.
 - Bored again: the middle of day 1 (bus, fish, desk), third round. "Sounds like a person" is 8 of 8 again.
 - Declined: "Three people and a house" is true and costs points. It is what Bett writes about.
 
-- Round 1 asked for round 2: start on day 4 (`test/strangers.ts 4 2`), one of them kind to Bett, and more time.
 
 **Alex, 2026-12-31, 04:30 UTC.** From playing. His screenshot didn't arrive.
-- [x] Lost property was red and the book white on white: the `.lost` of the score chip hit the page, since d28aa36, online too. Fixed, `npm run play:pages` looks for it now
-- [x] HR and Helpdesk are always in the mail form (`offices` in the story)
-- [x] What moves an attitude: the debug page says it under "What moves it?"
-- [x] Bett: telling her what one counted or saw is "sees" now. Not yet judged by a real model
-- [ ] **High: mails without a verdict.** In his save of 2026-12-30 (day 2) 6 of 16 have none, among them the clearest: "that picture was weird" to Bett, the compliment and the invitation to Wendy, "The actual sound?" to Ruta, both questions about the request to Nev. Not known why: timeout, declined, or under 0.6. The server's console says it now (`judge: ...`). Needs a run with real models (Simona or Alex). Then decide: lower `SURE`, more time, or simpler questions
+- [ ] **High: mails without a verdict.** In his save of 2026-12-30 (day 2) 6 of 16 have none, among them the clearest: "that picture was weird" to Bett, the compliment and the invitation to Wendy, "The actual sound?" to Ruta, both questions about the request to Nev. Not known why: timeout, declined, or under 0.6. The server's console says it now (`judge: ...`), since 2026-12-31 also when a call is refused or the day's money is gone. Needs a run with real models (Simona or Alex). Then decide: lower `SURE`, more time, or simpler questions
 - The assistant as two parrots is meant like that: it is his answer to the refrigerator on day 1
 
 **Day 7, round 1 (2026-12-30, night).** Two strangers, days 6 and 7, fake writer.
 
 The skimmer (phone, first lines of mails, wants the points) finished, took "seven" and lost Ruta, left Colm's light on. Can say in one sentence what happened to whom, on both days. Strongest moment: the last picture of day 6 with Ruta on the chair. "I turned off three lights without thinking, then left this one on." Found the terminal through Gordon's reply and wants to ask Nev and Colm for the number.
 
-- [x] The parrot gave away the rule of day 7 in the first minute, so the pictures were eight clicks on "Nobody". It says less now, and in four pictures a wrong line says "nobody", too.
-- [x] `portal.exe` stood in the list and didn't start. It does.
-- Not changed: "seven" isn't felt as a decision before the evening. That is the point of it, and one can go back to the morning. The window and the cake of day 6 can't be solved alone, the last train goes where it wants, the spare lamps stay unexplained.
+- Not changed: "seven" isn't felt as a decision before the evening. That is the point of it, and one can go back to the morning. The window and the cake of day 6 can't be solved alone, the last train goes where it wants. The spare lamps are gone since 2026-12-31.
 - [ ] The first three lights have nothing at stake. Fine as a run-up? Look at what the next ones say.
 
 The careful one (desktop, reads everything, writes back) finished on 49%, kept Ruta, left Colm's light on ("his happy mail was worth it") and also the one over the coat, because of the shoes under it. Never bored, the pictures of day 7 were the flattest part. Both branches of the last light: only "on" has been played by strangers, "off" only by the scripts.
 
-- [x] The parrot gave the rule away, the same as above.
-- [x] "Somebody has switched it off for you", and the picture still had the light on.
-- [ ] **For the design step:** a light left on costs points, and its square in the progress bar is blue like a right one.
-- [ ] The armchair on day 6: "You are asleep in front of the television" has the player in it, too, and is wrong. Both strangers call it arbitrary. Change the line.
-- [ ] The spare lamps on day 6 look like a riddle, and the careful one tried everything on them. "Unexplained on purpose" was my decision, now two rounds stumble over it. Say what they are, or take the number away.
 - [ ] 49% on the evening of day 7: what happens to a player like this on day 8? There is no notice after the last written day. Measure it when day 8 exists.
-- [ ] The page About speaks of nine workdays, which is the first version.
-- [ ] Round 2 needs somebody who switches Colm off, and somebody who finds Pike.
+- [ ] The page About speaks of nine workdays, which is the first version. Right as long as that one is online (a test holds it), so change it on the day the second one replaces it
+
+**Day 7, round 2 (2026-12-31).** Days 6 and 7, fake writer.
+
+The dutiful one (phone) finished on 100%, took "seven" and lost Ruta, and **switched Colm's light off**. "The form said so. Leave it on was there, so that one is on me. 100% felt like an accusation." Best: Ruta on the chair at clocking out, and Nev who can't find the switch. Would replay day 7 and leave the light on.
+- [x] A lamp went out in the text and both were lit in the next picture. It goes out somewhere else now, as their mails say.
+- [x] "Was that you?" lay above "That was my radio". Turned round.
+- [x] The button under the survey was cut off on a phone.
+- [x] Flat pictures on day 7, the third player who says so. The last three want a line that is untrue now, and the last of them is about the player.
+- [x] (nobody had said it, I noticed) The right command and a wrong one got the same answer. The right one rings now.
+
+The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left Colm's light on ("his happy mail was worth it"), **got Pike's address from Nev and the command from Pike, and typed it in.** "I want to know what answers there." Best: the last train that writes down "that this was your choice". Would go on at once.
+- [x] An invented machine got the same answer as the right one. I had just changed that, this player still had the old one.
+- [x] "Try again after work", after clocking out. It says "No route today" now, and Pike says that he never found out what it's waiting for.
+- [ ] **20 mails a day are too few for somebody who likes people** (the second version is about writing): used up on day 6 before the two pictures that need a friend. There is a warning from five left on, but it doesn't help then. Measure what a mail costs, then raise it for the second version only, or keep one hint free. The 5 dollars stay.
+- [ ] "They took the coat", and in the small dark picture it still hangs there.
+- [ ] The train never moves, the picture just changes.
+- Declined: the parrot repeats its last line when clicked (wanted like that).
+
+**Round 3 (2026-12-31), day 7 only,** an honest one on a desktop, with the new lines and the light panel. From 95% to 65%, left Colm's light on, would go on: "I want that address." Refused all three untrue lines. "You are sitting in front of it. I won't sign myself away. Best one." Best scare: somebody took the coat. Worked out alone who writes which lines. Tried the terminal, asked Colm and the Helpdesk for the address, and didn't think of asking for whoever writes the lines.
+- [x] "This light could not be switched off", but it was the player who left it on.
+- [ ] The third picture is still dull. Two harmless ones less would do, but they carry points (see "Before day 8 is written").
+- [ ] D.P. in the terminal is the only trace of Pike for somebody who has never heard of him. Look at it with real answers: does Nev lead there?
+- Declined: `portal.exe` leaves without a word (it starts the portal), a fresh reply doesn't hold anybody back at clocking out.
+
+- Declined, from round 2: the small picture after a correction (or the fourth answer isn't in sight), the first mistake on day 7 (it is how one learns the rule), the coat in a hallway that looks like a home (it should).
+
+**What comes next, decided 2026-12-31: an improvement round over days 1 to 7 of the second version.** Three done story parts wait for Alex's reaction (the dinner, the living Bett and Ruta, day 7), so no day 8. No waiting feature that is high (Alex) can go on without real answers or him. The technical ones wait for an answer from him, too. The round, in this order:
+
+1. What Alex says while he plays, always first. Then the mails without a verdict, as soon as there are `judge:` lines.
+2. The mail limit (round 2 above), because it hits exactly the players this version is for.
+3. The dull places that several players named: the middle of day 1, the third picture of day 7.
+4. Moods that change without a word (Wendy on day 3), the false Nev on day 5 that looks like a mistake, the guesses on day 6.
+5. One stranger plays days 1 to 7 in one go. Nobody has.
+6. `docs/` against the game, `IDEA.md` step 0, the tech debt.
 
 ## The rework (Alex's file is ready, 2026-12-28)
 
@@ -229,46 +212,15 @@ The careful one (desktop, reads everything, writes back) finished on 49%, kept R
 **Next, chosen 2026-12-28:** nothing new after day 6 before a real model has written some of these mails (`npm run test:live:next`, 71 mails) or Alex has played. Six days stand on friendship, and nobody has felt it yet. Until then:
 - [x] The map of the states for the second version. A page of its own, `tools/docs-next.ts`, made from 148 played games. `npm run check` fails when it is out of date or a mail can't be reached.
 - [x] Strangers for what doesn't need a model, three rounds, finished 2026-12-28. **Round 1 on 2026-12-28**, two of them, days 4 to 6 with placeholder replies: the impatient one finished, the careful one stopped in the middle of day 6. Trains 4 to 6 were read by nobody carefully. Neither asked the new Bett and got a wrong line. Round 3 didn't either. What they said:
-  - [x] The page for clocking out says "You have unread mail" without a way there: it has a link now (also online).
-  - [x] "One of the two", which two? Gordon names Ruta and Colm now.
-  - [x] The message game is too easy, both 8 of 8. Rewritten 2026-12-28: the machine has typos, some people are formal. What helps is that people want something and the machine wants nothing. Round 2: with Gordon's hint about it still 8 of 8, so the hint is gone.
-  - [x] Day 6: whoever has understood it only looked for the line with "you". Four pictures have two such lines now, and the picture shows which one can't be true.
-  - [x] Day 5: "Nev again" came to players who had never heard Nev there. They get a line that says who he is. After OK, a click on the assistant brings its last line back.
-  - [x] The lamps looked like buttons. They are signal lamps on posts now (2026-12-28). "Spare lamps: 3" stays unexplained on purpose.
-  - [x] Clicking the parrot for help muted it. Now it says its last line again, and only the button "Be quiet" mutes it (also online).
-  - [x] "One of your mails has not been opened yet": it says to whom (also online).
   - Not changed: the last train ignores the choice and costs points (that is the point of it), the 100% cap.
 - [x] **Round 2 on 2026-12-28**, a careful one and a suspicious one, days 4 to 6 with placeholder replies (`test/strangers.ts`). Both finished. Best moment for both: Ruta's radio coming back on. Both saw through the false Nev on day 5 because of the exclamation mark ("my proudest moment").
-  - [x] The message game, 8 of 8 again: Gordon's hint gave the rule away. It is gone. See round 3.
-  - [x] The assistant said "no room for another one" on day 6, a rule of the old version. The second version has its own lines in `content/next/helper.json`.
-  - [x] After the trains Gordon wrote as if nothing had happened to the two. He has seen their names on the signs now. Both strangers thought that a train has no consequence, so whoever the last one took writes about it that evening now (six mails). Not seen by a stranger yet.
-  - [x] "You are standing in it" (elevator) felt unfair, the doors decide it now.
-  - [x] On a phone the bubble hid the fourth answer when a correction was showing, too: the picture is lower then (also online).
-  - [x] Odile signs her remark, and the page said "No name given". It says "No address given" now (also online).
-  - [x] At 100% a right label changes nothing on the screen. Since 2026-12-28 the squares above a set say it, from day 3 on: blue stands, yellow was changed, black could not be changed (also online).
   - [ ] Lost property is dull in the middle, both say so. Waits for Alex's answer whether it stays.
   - Not changed: the window and the cake on day 6 can't be solved alone (that is what friends are for), and nobody explains the spare lamps.
 - [x] **Round 3 on 2026-12-28**, an impatient one who hardly writes (phone) and a sociable one who asks for help (desktop), days 4 to 6 with placeholder replies. Both finished, both want to go on at once. Nothing serious. Best moment again Ruta's radio: one lost it for the points, one saved it. Nobody was bored for long.
-  - [x] The message game, 8 of 8 a third time: "the machine always says that everything is fine". Now it asks for things, too, but wants to know what they are like, and some people say that it's all right. Checked with the text alone by somebody new: 11 of 11, but at 60 to 90% sure, and amused. **Enough for level 2.** The hard one is level 3, day 7.
-  - [x] The fifth train: whoever it takes writes that evening, too. One player saved Ruta with it, one Nev. Both understood it, and both heard from two people.
-  - [x] The squares above a set: both read them right without help, the black one as a small victory.
-  - [x] Pure guessing on day 6 (window, cake): Gordon says now that he had to ask somebody.
-  - [x] On a phone the bubble still hid part of the fourth answer. The picture gets lower. Measured on all eight pictures of day 6 (also online).
-  - [x] The page after the survey opened scrolled down (also online).
-  - [x] A remark on day 6 pointed to the page about the terminal, which this version doesn't have, and the old Colm wrote on day 5. Days 5 and 6 have their own remarks now.
-  - [x] Gordon spoke of "two notices" to a player who had none. The model is told now that he means it in general.
   - Not changed: a fresh reply doesn't hold anybody back at clocking out. In the trains all squares are blue, because no label is corrected there. "Spare lamps" stays unexplained.
   - Waits for Alex: Lost property, called dull or flat by all four players of rounds 2 and 3.
   - **Played by strangers in days 4 to 6:** radio off and on, Ruta's and Colm's label both ways, fifth train on both tracks, the false Nev followed and caught, the real friends asked for lines. **Only by scripts:** asking the new Bett for a line, Odile and Abel, somebody replaced on day 5 because they were hurt.
 - [x] **Review of the second version, 2026-12-29** (step 4 of a feature): engine, favors, brief, writer, store, next, all texts in `content/next/`. Found and fixed:
-  - [x] Wendy asks for a reason, and a mail with only the reason in it ("a wasp sat on the button") counted as nothing. Now it is enough.
-  - [x] Every short answer had that problem: the judge saw one mail alone, so "and this one?" or "five" meant nothing. In the second version it also gets the mail that the player is answering. **Not tried with a real judge yet,** six such mails are in `test:live:next`.
-  - [x] Whoever asked Colm for an address, got no answer that day (all models slow) and lost him overnight had a game in which no mail was ever answered again. Whoever takes over reads the old mail anew now.
-  - [x] "I write with Ruta. Who else is there?" gave Ruta's address.
-  - [x] On day 4 one could clock out without having read Colm's warning.
-  - [x] Old answers that aren't true in this version: about Lights out and the sentence game, Gordon and the new Bett about a Ruta who is gone. Taken out by name (`UNSAID` in `server/next.ts`). The new Bett has her own facts.
-  - [x] Remarks on day 5 were signed by Odile, or written like Colm, when somebody else had taken over.
-  - [x] Mails that a model still has to write are in `server/post.ts` now.
   - Measured with 400 random games each, nobody written to: whoever labels everything right that can be seen gets no notice at all, even if they guess every hard picture, every pair and all of Lost property. With 2 of 10 ordinary pictures wrong a quarter is fired by day 5, with 3 of 10 more than half. So the hard pictures punish nobody for being alone, only being careless does.
 - [x] A friend's hint in the model's own words could describe the wrong line, and that would look like betrayal. Such a mail isn't sent now (`misleads` in `server/writer.ts`). `test:live:next` marks them.
 - [ ] Is it too easy? One friend at "very good" solves all pictures of a day, as Alex's file says. What the others are for is saving them. Look at it with real answers.
@@ -330,7 +282,7 @@ The careful one (desktop, reads everything, writes back) finished on 49%, kept R
 
 | Feature | What it is for | Kind | Priority | State |
 |---|---|---|---|---|
-| **The rework** (`docs/design_v2.md`) | People one can befriend, who really help, and who can be saved | story | high (Alex) | **in work** since 2026-12-28, days 1 to 6 can be played, switched off |
+| **The rework** (`docs/design_v2.md`) | People one can befriend, who really help, and who can be saved | story | high (Alex) | **in work** since 2026-12-28, days 1 to 7 can be played, only with `?next` or `dev:next`. Alex has begun to play (2026-12-30) |
 | Docs and the map of the states | See what the game does, and notice when something can't be reached | technical | high (Alex) | **done** 2026-12-26, asked for it again 2026-12-26, got a picture of days 1 to 3 (`tools/peek.ts`). No feedback yet |
 | People with a mood: Wendy and the Helpdesk | Alex, 2026-12-27: a model judges what the player wrote, and people like the player more or less. Days 1 to 3 | story | high | **done** 2026-12-27 except for reading real answers. Three rounds of strangers. No feedback on the built version yet |
 | Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | paused for the rework. More than half done. Step 1 needs somebody to read real answers |

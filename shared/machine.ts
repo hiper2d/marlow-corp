@@ -16,7 +16,7 @@ export const lockOf = (number: string) => [...`marlow-${number}`].reduce((h, c) 
 /** Whoever has the number may type it without the name. A wrong one is told so: the right one is a find. */
 function call(about: string, lock: string): string[] {
   const number = /^(?:marlow)?[\s-]*(\d{4})$/.exec(about)?.[1]
-  return [`Calling ${about.slice(0, 30)} ...`, ...(number && lockOf(number) === lock ? ['It is ringing. The machine is in use.', 'No route. Try again after work.'] : ['There is no machine with that name.'])]
+  return [`Calling ${about.slice(0, 30)} ...`, ...(number && lockOf(number) === lock ? ['It is ringing. The machine is in use.', 'No route today.'] : ['There is no machine with that name.'])]
 }
 
 /** What the machine says to one line. null: back to the desktop. `lock` belongs to the game on this device. */

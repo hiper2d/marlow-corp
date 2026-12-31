@@ -86,7 +86,7 @@ Two things: **where the terminal is, and the command.** Both are knowledge. The 
 | 9 | Both, if they are still missing | An invitation from the AI |
 
 - **Nobody can get stuck.** Wendy, Nev and Pike can't be lost, Gordon's mail reaches everybody, and on day 9 it invites the player. Coming by invitation is remembered for part two.
-- **Too early:** before day 6 the machine answers "No route. Try again after work."
+- **Too early:** before day 6 the machine answers "No route today."
 - **The end.** It connects, and says one line: "Operator ...... found". The player has seen it when the computer started. Then a plain page: this was part one, your game is kept.
 
 ## Points
