@@ -32,10 +32,10 @@ export const hasToken = () => localStorage.getItem(KEY) !== null
 export const employee = () => localStorage.getItem(KEY)?.split('.')[0] ?? null
 export const logOut = () => { localStorage.removeItem(KEY); localStorage.removeItem(TERMINAL) }
 /** Whether the game on this device has a terminal mode. The desktop is in front of the portal, so it only knows what the last visit told it. */
-export const hasTerminal = () => localStorage.getItem(TERMINAL) !== null
+export const terminalLock = () => localStorage.getItem(TERMINAL)
 /** With ?next in the address the second version of the game begins, if this server has it switched on. */
 export const hire = () => call<Slip>('hire', { next: new URLSearchParams(location.search).has('next') })
-export const getView = () => call<View>('me/view').then((v) => { if (v.terminal) localStorage.setItem(TERMINAL, '1'); else localStorage.removeItem(TERMINAL); return v })
+export const getView = () => call<View>('me/view').then((v) => { if (v.terminal) localStorage.setItem(TERMINAL, v.terminal); else localStorage.removeItem(TERMINAL); return v })
 export const send = (a: Action) => call<View>('me/action', a)
 /** Lets somebody finish the mail they are writing. */
 export const getAnswer = () => call<View>('me/answer', {})

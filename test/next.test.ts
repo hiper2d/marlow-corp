@@ -13,7 +13,7 @@ import { FileStore } from '../server/store.ts'
 import { story } from '../server/story.ts'
 import type { State, Story } from '../server/types.ts'
 import { check, instructions, misleads, type Writer } from '../server/writer.ts'
-import { HELLO, terminal } from '../shared/machine.ts'
+import { HELLO, lockOf, terminal } from '../shared/machine.ts'
 import type { View } from '../shared/types.ts'
 import { workDay } from './bot.ts'
 
@@ -945,10 +945,13 @@ test('day 7 wants the line in which nobody is there, and the word alone does not
 test('the terminal answers every line in plain words, lets nobody in yet, and gives nothing away', () => {
   const lines = ['help', '', 'dir', 'type', 'type cellar', 'TYPE README.TXT', 'type constructor', 'type x', 'connect', 'connect marlow-4417', 'del *.*', 'constructor', 'whoami', 'cellar.txt']
   for (const l of [HELLO, ...lines.map((x) => terminal(x)!)].flat()) assert.match(l, /^[\x20-\x7e]*$/)
-  assert.match(terminal('connect marlow-4417')!.join(), /No route. Try again after work/); assert.deepEqual(terminal('constructor'), ['Bad command or file name']); assert.match(terminal('type constructor')!.join(), /no such file/)
+  const lock = lockOf('4417')
+  for (const l of ['connect marlow-4417', 'CONNECT  marlow 4417', 'connect 4417']) assert.match(terminal(l, lock)!.join(), /ringing.*No route. Try again after work/, l)
+  for (const l of ['connect marlow-4418', 'connect mallow-4417', 'connect 44170', 'connect home']) assert.match(terminal(l, lock)!.join(), /no machine with that name/, l)
+  assert.match(terminal('connect marlow-4417')!.join(), /no machine/, 'without a game there is nothing to find'); assert.deepEqual(terminal('constructor'), ['Bad command or file name']); assert.match(terminal('type constructor')!.join(), /no such file/)
   assert.doesNotMatch(lines.flatMap((x) => terminal(x)!).filter((l) => !l.startsWith('Calling')).join(), /marlow-|Pike/, 'the name and the number have to be asked for')
   assert.equal(terminal('win'), null); assert.equal(terminal('portal.exe'), null)
-  assert.equal(fresh().e.view('1', fresh().p).terminal, true); const old = createEngine(story); assert.equal(old.view('1', old.start()).terminal, undefined)
+  const g = fresh(); assert.match(terminal(commandOf(g.p.run.seed), g.e.view('1', g.p).terminal)!.join(), /ringing/); assert.ok(!JSON.stringify(g.e.view('1', g.p)).includes(commandOf(g.p.run.seed).slice(-4))); const old = createEngine(story); assert.equal(old.view('1', old.start()).terminal, undefined)
 })
 
 test('the command has another number in every game, and Pike says it from day 7 on, whoever writes his mail', () => {

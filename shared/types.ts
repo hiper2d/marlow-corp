@@ -176,8 +176,8 @@ export type View = {
   courses: Course[]
   /** null when the player may clock out, otherwise what the portal says is missing. */
   clockOutBlocked: string | null
-  /** The computer in front of the portal can be restarted in terminal mode. Only in the second version. */
-  terminal?: true
+  /** The computer in front of the portal can be restarted in terminal mode. Only in the second version. Recognizes the right number (`lockOf` in machine.ts). */
+  terminal?: string
   /** Only on a computer that was started with MARLOW_DEBUG, never on the website. */
   attitudes?: Attitude[]
   /** The same. Which version of the game this save belongs to. */

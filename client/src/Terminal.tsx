@@ -1,12 +1,13 @@
 // "Restart in terminal mode": a black screen in front of the portal. Everything it says is in shared/machine.ts.
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { terminalLock } from './api.ts'
 import { HELLO, LINE_MAX, terminal } from '../../shared/machine.ts'
 
 export function Terminal({ onLeave }: { onLeave: () => void }) {
   const [lines, setLines] = useState(HELLO), [line, setLine] = useState(''), end = useRef<HTMLDivElement>(null)
   useEffect(() => { end.current?.scrollIntoView() }, [lines])
   const say = (text: string) => {
-    const said = terminal(text)
+    const said = terminal(text, terminalLock() ?? '')
     if (!said) return onLeave()
     setLines((all) => [...all, `C:\\>${text}`, ...said, ''].slice(-60)); setLine('')
   }

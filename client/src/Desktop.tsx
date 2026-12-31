@@ -1,6 +1,6 @@
 // The old computer around the game: it starts, and then there is a desktop with icons, one window and a taskbar.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { employee, hasTerminal } from './api.ts'
+import { employee, terminalLock } from './api.ts'
 import { go } from './App.tsx'
 import { Icon, type IconName } from './Icon.tsx'
 import { Terminal } from './Terminal.tsx'
@@ -102,7 +102,7 @@ export function Desktop({ title, children }: { title: string; children: ReactNod
       <main>{children}</main>
       <p className="print">A game about a quiet job, done from home, on an old computer. Marlow Corp is a fictional company. Any resemblance to a real one is a coincidence.</p>
       <footer className="panel taskbar">
-        <Start onShutDown={() => { sessionStorage.removeItem(ON); setState('off') }} onTerminal={number && hasTerminal() ? () => setState('terminal') : undefined} />
+        <Start onShutDown={() => { sessionStorage.removeItem(ON); setState('off') }} onTerminal={number && terminalLock() ? () => setState('terminal') : undefined} />
         <span className="task">{title}</span>
         <Clock />
       </footer>

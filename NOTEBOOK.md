@@ -40,7 +40,6 @@
   and it is what the company does. Two days later the same box says that it could not. Nothing new had to be invented for the best moment of day 5.
 - A rule of the day makes disagreeing a decision. Without a known rule, a wrong answer is only an accident.
 - "Nobody" as a sender in the old mails is colder than a mail that says she's gone. The list does it, not the text.
-- The player's own mail as one of two messages: they have to pick it to prove that they are a person. Later, on level 4, it loses.
 - Don't explain why the radio label holds. The Helpdesk says two people were holding it. That is the rule for the ending with the people (everybody leaves the same set unanswered), planted here.
 
 - **Fifth stranger (2026-12-26), day 5 only,** started from a prepared save and read the inbox first. Could see the pictures. Understood the radio before the pick, because of Ruta's mail that morning. "Best moment of the day."
@@ -50,8 +49,6 @@
 ## Days 6 and 7 (2026-12-26)
 - **Holding somebody has to be done again every day,** and there is one more person than there are hands. That is the whole second week. It needs no new rule, only the old one and a second name.
 - The rule of the day moved from "sees less" to "nobody worries" to "quiet" to "you" to "we". That row is the plot. Day 8 has to go somewhere after "we": probably the player's own habit.
-- The nicest accident: the word changed in Gordon's mail ("fits you") is the rule. Whoever reads it closely doesn't need the first mistake.
-- Perpetua and Pike are the first two who help, and both only answer the right question. She is alive and sounds like a machine. He is a machine, and the kindest voice in the game.
 - The other porter: he isn't a threat, he's company, and he walks over the letters while you try to read them. That came by itself.
 - Writing teaches MARLOW, and the player can't know. A player with 16 mails a day would have been "promoted" after day 6 without any sign. **It needs a sign before it needs a number.** Counted again with nine days: 260 now, because ten mails a day would have ended the game one evening before the last day.
 
@@ -60,9 +57,7 @@
 - **After days of holding others, it turns around and looks at the player.** Nobody has to be kept, "they're busy with you". That is the relief that isn't one.
 - A row of ordinary pictures, each one step closer, beats any scary picture. No line says so. **Eighth stranger** (day 8, phone, nine mails): suspected it at the door, sure in the hallway, "the best thing in the day". Remembered first: the back of their own head.
   The "we" lines walk along with it ("We have taken our shoes off"). That came from writing them in order.
-- Being guessed is the scary thing, and the way out of it is the same trick as in the sentence game. They tried to be unguessable and were still known three times out of eight. They saw at the sixth picture that it goes by the last pick.
 - **Level 4 of the night porter is my favorite minute so far.** Alex's idea, nearly unchanged: one person on the floor, and each press brings him one room closer. No puzzle left, only the choice to go on pressing.
-- Day 9 asks again what the player said on the first days. It wants to know if they meant it. Whoever lied then has to remember the lie, and that is the weapon for the last day.
 - The letter: "The difference between a question and a form" is that nobody knows the right answer. So the box takes everything that is long enough and never judges it. Whoever writes nonsense knows that they did.
 - Ruta's grandmother wrote back: "You're not him, but sit down." That is the ending with the letter, in seven words.
 - The new Bett: decided. She is getting warmer, for real, because somebody asks her things. It isn't a trick. If the old one comes back there are two and one kitchen.
@@ -82,7 +77,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 ## Moods (2026-12-26)
 - A misjudged mail reads like a bug, not like a mood. Sentences that depend on a verdict must also be true if the verdict is wrong.
 - Bett's "lovely to hear from you" is what she would never say, and on day 4 she says it. Wait for somebody to notice.
-- Five states made favors cheaper to write and dearer to get: a name is worth one yes, a lost notice two. Between the two lies the player who only did it once.
 - The Helpdesk rewards not playing. Whoever shrugs is liked more than whoever says nothing. I like that this game has a person in it who wants you to stop.
 - **A real failure has to step out of the story, or it becomes a bad puzzle.**
 - Wendy's goodbyes should come back. "I'll keep it in a safe place, with the others." Whose voice reads them out?
@@ -122,7 +116,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
   are saved runs too, so change them as well. Players online keep their saves.
 - Online: `npm run play:built` plays the exact folder Vercel gets, with a fake Upstash. `play` and `play:built` can run
   at the same time. Don't rebuild while something is being played from `.vercel/output`.
-- Tabs in the shared headless Chrome hide each other; music is silent in a hidden one. The play test turns that off.
 - `python3 tools/music_box.py --without E6 --out /somewhere.mp3` plays the tune with a hole in it, for later.
 
 **2026-12-28, strangers on days 4 to 6.** Ruta's radio is the best moment for the careful one ("lost 5 points... the radio came back on"). The impatient one said it was off, for the points, never wrote to her, and she was replaced on day 6. About Colm and the train: "it made me feel guilty". So the price has to be small and in points. Both think that the first Bett writes the unsigned remarks. I hadn't planned that. It's better than what I had.
@@ -172,3 +165,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - The old day 7 was still underneath the new one: its survey, its assistant. **When a day gets new pictures, look at everything that comes with a day.**
 - One survey question asked whether anybody was at home with the player. It would have worked, and it was the wrong kind of scary: it asks the person and not the employee.
 - The four smiling Colms were in another order than the four Colms. I only saw it because I put them above each other.
+
+**2026-12-31, night.** The night round got a panel: four floors, four lamps, and the top one has been on since the first click. It costs nothing to draw and does what no line could: one knows from the start which light will be last.
+- I named the CSS class `panel` and every window of the company moved. My own notes warned me about it. Read them.

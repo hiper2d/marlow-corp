@@ -3,6 +3,7 @@ import { DOMAIN, MAIL_LIMITS, type Action, type Mail, type SentMail, type View, 
 import { choose, join } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
 import { createScreen } from './screen.ts'
+import { lockOf } from '../shared/machine.ts'
 import { isWord } from './terminal.ts'
 import type { LightsSet } from './content.ts'
 import { createBrief } from './brief.ts'
@@ -469,7 +470,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       clockedOut: run.clockedOut,
       goodbye: run.clockedOut ? story.goodbyes[run.day] ?? '' : '',
       closing: closing(run),
-      ...(story.edition && { terminal: true as const }),
+      ...(story.edition && { terminal: lockOf(commandOf(run.seed).slice(-4)) }),
       nextDay: story.days[run.day + 1] !== undefined,
       ending: run.ending,
       easy: run.ending === 'promoted' ? (story.easy ?? []).map(([picture, text]) => ({ picture, alt: story.pictures[picture], text })) : [],

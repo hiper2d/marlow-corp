@@ -4,8 +4,9 @@ import { spawn } from 'node:child_process'
 import { mkdtempSync } from 'node:fs'
 import { join } from 'node:path'
 const R = new URL('../', import.meta.url).pathname
-const { open } = await import(R+'browser.mjs'), { next } = await import(R+'server/next.ts'), { createEngine } = await import(R+'server/engine.ts'), { FileStore, SAVE_VERSION } = await import(R+'server/store.ts'), { HOLD } = await import(R+'server/ai.ts')
+const { open } = await import(R+'browser.mjs'), { next } = await import(R+'server/next.ts'), { commandOf, createEngine } = await import(R+'server/engine.ts'), { FileStore, SAVE_VERSION } = await import(R+'server/store.ts'), { HOLD } = await import(R+'server/ai.ts')
 const dir=mkdtempSync(join(tmpdir(),'night-')),PORT=5433,API=8433,store=new FileStore(dir)
+const SEED=createEngine(next,()=>0,Date.now,HOLD).start().run.seed
 for (const n of [1,2]) { const p=createEngine(next,()=>0,Date.now,HOLD).start(); Object.assign(p.run,{training:null,sets:['night01'],heard:['hello','pictures','shape','wrong','remarks','addresses','home1','training']}); p.run.mail.forEach(m=>{m.read=true}); await store.create({version:SAVE_VERSION,employee:'80000'+n,password:'night-'+n,tokens:[],progress:p}) }
 const sv=[['test/ai-server.ts'],['node_modules/vite/bin/vite.js','client']].map(a=>spawn(process.execPath,a,{cwd:R,env:{...process.env,MARLOW_NEXT:'on',DATA_DIR:dir,PORT:String(API),CLIENT_PORT:String(PORT)},stdio:['ignore','ignore','inherit']}))
 process.on('exit',()=>sv.forEach(s=>s.kill()))
@@ -21,7 +22,7 @@ await Promise.all([['desk',1280,900,'localhost',1,'on'],['phone',390,844,'127.0.
  // The way out in front: the desktop, and the terminal behind it.
  await p.eval('location.hash="menu",1');await until('document.querySelector(".start button")');await p.click('.start button');await until('document.querySelectorAll(".start nav button").length===2');await S('start')
  await p.eval('[...document.querySelectorAll(".start nav button")].find(b=>/terminal/.test(b.innerText)).click(),1');await until('document.querySelector(".screen.black input")')
- for(const l of ['dir','type cellar.txt','connect marlow-4417']){await p.eval(`(()=>{const i=document.querySelector('.screen input');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,${JSON.stringify(l)});i.dispatchEvent(new Event('input',{bubbles:true}));return 1})()`);await p.wait(60);await p.click('.screen form button')}
+ for(const l of ['dir','type cellar.txt','connect marlow-0000',commandOf(SEED)]){await p.eval(`(()=>{const i=document.querySelector('.screen input');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,${JSON.stringify(l)});i.dispatchEvent(new Event('input',{bubbles:true}));return 1})()`);await p.wait(60);await p.click('.screen form button')}
  await until('document.body.innerText.includes("No route")');await S('terminal');await p.click('.keys button:last-child');await until('document.querySelector(".boot,.desktop")')
  console.log(size,p.logs.filter(l=>/error/i.test(l)));await p.close()
 }))
