@@ -60,11 +60,11 @@ export type PersonTask = { type: 'person'; id: string; intro: string; options: {
 export type CallTask = { type: 'speaking'; id: string; intro: string; title: string; lines: string[] }
 /** Something was found. The book is the same for the whole set. */
 export type LostTask = { type: 'lost'; id: string; intro: string; item: string; book: string[]; boxes: { id: string; text: string }[] }
-/** Two tracks, and what is on them. `lamps`: how many spare ones are left. */
+/** Two tracks, and what is on them. */
 export type ImageTask = { type: 'image'; id: string; intro: string; line: string; images: { id: string; photo: string; alt: string }[] }
-export type TrainTask = { type: 'train'; id: string; intro: string; tracks: { id: string; text: string; /** What the picture shows there: a thing, or the id of somebody the player knows. */ on?: string }[]; lamps: number }
+export type TrainTask = { type: 'train'; id: string; intro: string; tracks: { id: string; text: string; /** What the picture shows there: a thing, or the id of somebody the player knows. */ on?: string }[] }
 /** One light that is on, somewhere in the building. */
-export type SwitchTask = { type: 'switch'; id: string; intro: string; photo: string; alt: string; line: string }
+export type SwitchTask = { type: 'switch'; id: string; intro: string; photo: string; alt: string; line: string; /** The panel next to it, the highest floor first. */ floors: { name: string; lit: boolean; here: boolean }[] }
 export type Opened = { id: string; start: string; ending: string; guess: string; same: boolean; said: string }
 
 /** One set of today's work. The player picks the order. */

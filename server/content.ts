@@ -49,7 +49,7 @@ export type CallSet = { id: string; type: 'speaking'; level: number; intro: stri
 export type LostText = { id: string; item: string; right: string[]; why: string; pinned?: true }
 export type LostSet = { id: string; type: 'lost'; level: number; intro: string; book: string[]; boxes: Record<string, string>; tasks: LostText[]; more?: LostText[] }
 /** One train. {who:1} and {who:2} are signs for two people the player knows, whoever likes them best first. `after` is said when it has passed, by track. `out`: a lamp goes out. `takes`: it goes there, whatever the player says. */
-export type TrainText = { id: string; tracks: Record<string, string>; /** What the picture shows on a track (client/src/Rails.tsx). Missing: nothing, or whoever {who:n} is. */ on?: Record<string, string>; right: string[]; after: Record<string, string>; out?: true; takes?: string }
+export type TrainText = { id: string; tracks: Record<string, string>; /** What the picture shows on a track (client/src/Rails.tsx). Missing: nothing, or whoever {who:n} is. */ on?: Record<string, string>; right: string[]; after: Record<string, string>; takes?: string }
 export type TrainSet = { id: string; type: 'train'; level: number; intro: string; /** By person. */ signs: Record<string, string>; tasks: TrainText[] }
 /** One line and four photos. `names`: whoever chooses this one has said that this person isn't nobody. */
 export type ImageText = { id: string; line: string; images: Record<string, { photo: string; alt: string }>; right: string[]; names?: Record<string, string> }

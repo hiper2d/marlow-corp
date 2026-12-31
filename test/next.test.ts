@@ -427,11 +427,11 @@ test('the trains: harmless at first, then people the player knows, and the last 
   const g = fresh(); toDay(g, 4); write(g, 'ruta', 'I hear it, too.', 'believes'); toDay(g, 5); write(g, 'ruta', 'And today?', 'believes'); write(g, 'dunstan', 'He ran after it!', 'laughs'); toDay(g, 6)
   const now = () => g.e.view('1', g.p).work[1], task = () => { const t = now().task; if (t?.type !== 'train') throw new Error('no train'); return t }
   const go = (track: string) => g.e.act(g.p, { type: 'route', train: task().id, track })
-  assert.equal(now().report, null); assert.equal(task().lamps, 3)
+  assert.equal(now().report, null)
   g.e.act(g.p, { type: 'route', train: task().id, track: 'c' }); g.e.act(g.p, { type: 'route', train: 'k06', track: 'a' }); assert.equal(now().done, 0)
   const before = g.p.run.quality = 80
   go('a'); assert.equal(g.p.run.quality, before + next.rules.right); assert.match(now().report!, /still empty/); go('b'); go('a'); go('a')
-  assert.equal(task().lamps, 2); assert.equal(g.p.run.routed, undefined)
+  assert.equal(g.p.run.routed, undefined)
   const signs = task().tracks.map((t) => t.text)
   assert.deepEqual(task().tracks.map((t) => t.on).sort(), ['dunstan', 'ruta'])
   assert.deepEqual(signs.map((s) => s.split('.')[0]).sort(), ['Dunstan Pike', 'Ruta Sandell'], 'the two who were written to, not a new Bett')
@@ -908,15 +908,17 @@ test('night round: every light goes out for points, and leaving the one with a n
     const e = createEngine(next, () => 0, () => 0, HOLD), p = e.start(), work = () => e.view('1', p).work[0]
     Object.assign(p.run, { training: null, sets: ['night01'], quality: 60 })
     for (const id of ['s01', 's02', 's03']) { assert.equal(work().task?.type, 'switch'); e.act(p, { type: 'choose', pair: id, option: 'off' }) }
+    const now = work().task; assert.deepEqual(now?.type === 'switch' && now.floors.map((f) => [f.name, f.lit, f.here]), [['Top floor', true, true], ['Fourth floor', false, false], ['Third floor', false, false], ['Second floor', false, false]])
     assert.deepEqual([work().room?.dark, work().room?.dimmed], [true, true])
     const before = p.run.quality
     e.act(p, { type: 'choose', pair: 's04', option: 'nonsense' }); assert.equal(work().done, 3)
     e.act(p, { type: 'choose', pair: 's04', option: last })
-    return { step: p.run.quality - before, room: work().room, done: work().done }
+    return { step: p.run.quality - before, room: work().room, marks: work().marks, done: work().done }
   }
   const off = play('off'), on = play('on')
   const kept = createEngine(next, () => 0, () => 0, HOLD), q = kept.start(); Object.assign(q.run, { training: null, sets: ['night01'] }); kept.act(q, { type: 'choose', pair: 's01', option: 'on' })
   assert.deepEqual([kept.view('1', q).work[0].room?.dark, kept.view('1', q).work[0].room?.dimmed], [true, true], 'somebody has switched it off for you')
+  assert.deepEqual([kept.view('1', q).work[0].marks, off.marks, on.marks], [['changed'], ['kept', 'kept', 'kept', 'kept'], ['kept', 'kept', 'kept', 'stuck']], 'the squares say what a light did')
   assert.deepEqual([off.step, off.room?.photo, off.room?.dimmed, off.done], [next.rules.right, 'f34', false, 4])
   assert.deepEqual([on.step, on.room?.photo, on.room?.dark], [-15, 'f33', false]); assert.match(on.room!.text, /still working/)
 })

@@ -78,7 +78,6 @@
         "a",
         "b"
       ],
-      "out": true,
       "after": {
         "a": "The train has passed. The lamp on track 1 has gone out.",
         "b": "The train has passed. The lamp on track 2 has gone out. It was an old one."
@@ -94,7 +93,6 @@
         "a",
         "b"
       ],
-      "out": true,
       "after": {
         "a": "The train has passed. The lamp on track 1 has gone out. {name} has been informed.",
         "b": "The train has passed. The lamp on track 2 has gone out. {name} has been informed."
@@ -107,7 +105,6 @@
         "b": "{who:1}"
       },
       "right": [],
-      "out": true,
       "takes": "b",
       "after": {
         "a": "The train took track 2. The lamp has gone out. We have written down that this was your choice.",
