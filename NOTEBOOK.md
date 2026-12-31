@@ -168,5 +168,5 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Ruta didn't answer for four days because she had said "one". A broken mail is indistinguishable from a character who is hurt, and the player believed it was the story. That is good to know, and no excuse.
 - The impatient one stayed for the cardigan. It comes at the end of day 3. Whoever leaves on day 1 has met a dog, a cake and a desk.
 
-**2026-12-31, afternoon.** For a week Bett said "I put four" about the doors, and there was no line with four in it. Now there is, and it is true, and it costs five points on the first day. On day 3 the picture answers: "You counted four. We have counted again."
+**2026-12-31, afternoon.** For a week Bett said "I put four" about the doors, and there was no line with four in it. Now there is, and it is true, and it costs five points on the first day. On day 3 the picture answers: "Three closed doors. You counted four."
 - Behind the coat in the hallway hung a pair of shoes, a hand's breadth above the floor. I had looked at that photo ten times. When the coat goes, they go, too, and the pair on the floor stays.

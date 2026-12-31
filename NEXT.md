@@ -1,23 +1,22 @@
 # NEXT (spoilers)
 
-State (2026-12-31, 11:10): **improvement mode**. The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7 (`npm run dev:next`, then http://localhost:5173 and a new game).
+State (2026-12-31, 16:30): the improvement round is over, I asked for **active mode**. The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7 (`npm run dev:next`, then http://localhost:5173 and a new game).
 
-**Done in the last work session** (improvement round, steps 1 to 3 of `PLAN.md`):
-- `npm run plays` runs all browser plays (two minutes) and makes the sheet: all screens, both versions, side by side in `shots/sheet-*.png`. Two testers looked at it, one played the version that is online on a phone. What they found is fixed or declined in `PLAN.md`, "The improvement round".
-- 40 mails a day in the second version. Saves hold every mail once (save version 7, older ones are brought up to date).
-- Day 5: Nev writes in the evening that it wasn't him in the assistant. Day 7: new lines on the third picture.
-- The assistant sits under the menu on a computer.
-- One stranger played days 1 to 6 in one go and found a real bug: a mail to Ruta that hung for four days. Fixed.
+**Done in the last work session:**
+- Day 1 has a line with four doors, it's true and costs points. Day 2 has eight pictures. Day 3: only the plain line is right, in both versions.
+- Bett's cardigan has its blue button in the photo. A third version of her mail for whoever has written about it already. The coat on day 7 is really gone.
+- "Send answers" stays in sight. The assistant has a file of its own (`server/helper.ts`). Docs checked against the game.
+- Two strangers played days 1 to 3, both would go on.
 
-**The report of 2026-12-31 is out.** The next one is due on 2027-01-01 and has to say: the sheet and what it found, 40 mails a day, the assistant's new place, Nev's mail on day 5 (behind spoiler bars), one stranger played days 1 to 6 in one go, the mail that hung. A picture: `shots/sheet-phone-3.png` or a part of it.
+**The report of 2026-12-31 is out.** The next one is due on 2027-01-01 and has to say: the sheet and what it found, 40 mails a day, the assistant's new place, Nev's mail on day 5 (spoiler bars), the mail that hung, and everything from the list above. A picture: `client/public/p/f09.jpg` (spoiler!) or a part of `shots/sheet-phone-3.png`.
 
 **First:** `chat/new/`. Alex is playing with Bett and Ruta: what he says comes before everything. If he sends `judge:` lines, keep them for Simona and him. Hands off the judge and the `talk` questions until those two have talked. Never tell him what a character wants.
 
-**Then:** the rest of the round, see `PLAN.md`: the open points of the stranger who played days 1 to 6, step 6 (docs against the game, tech debt), and then decide what comes next.
+**Then:** "Clues without pictures and sounds", steps 1 to 4 in `PLAN.md` ("What comes next, decided 2026-12-31, afternoon").
 
-**Nobody has read a real mail of the living Bett, the living Ruta, Pike, or anybody on day 7.** `npm run test:live:bett`, `test:live:ruta` and `test:live:next` (82 mails, the last eleven are day 7). For Simona or Alex, needs keys. Look first at Colm in the dark: does he stay cheerful, and does he leave the player in peace?
+**Nobody has read a real mail of the living Bett, the living Ruta, Pike, or anybody on day 7.** `npm run test:live:bett`, `test:live:ruta` and `test:live:next` (about 80 mails, the last eleven are day 7). For Simona or Alex, needs keys. Look first at Colm in the dark: does he stay cheerful, and does he leave the player in peace?
 
-Still open with Alex: model-written first mails, his file in the repository or not. "Choose the image" is built the way I understood it.
+Still open with Alex: model-written first mails, his file in the repository or not, Lost property. "Choose the image" is built the way I understood it.
 
 **Careful**
 - Alex's `docs/design_v2.md` is staged, `.gitignore` has a change of his, and `.idea/` is his. Never `git add .` (also not with `-N`). Commit with paths, as a zsh array: `P=(a b); git commit -- $P`. New files need `git add` first. Five pictures in `docs/first-version/` aren't in version control and no page mentions them. I didn't touch them.
@@ -35,6 +34,8 @@ Still open with Alex: model-written first mails, his file in the repository or n
 - A new CSS class can hit the whole portal. No test sees that, only a screenshot does.
 - Whoever writes a life looks at the badge photo first. Ruta was 57 for an hour.
 - More than 300 requests a minute from one visitor are refused, so scripts go past the browser (`fast` in `next.mjs`).
+- `?-todo_set03` in `answers/` and `knows/`: only once that set of today is done. `wroteTo` with `today: [words]`: written today, about that.
+- Strangers in the same browser: tell each to use a folder of their own, and expect an old game in it.
 - A mail or rule that names a picture depends on its line. Colm's tip, the whispers and Pike's quotes are tested.
 - An old answer in `content/answers/` is a note for the second version, too. If it isn't true there, name it in `UNSAID` (`server/next.ts`).
 - The mail about the score ("Your number!") is left out of the bot's count, because it only comes with a low score. Do the same with every mail that depends on the score.

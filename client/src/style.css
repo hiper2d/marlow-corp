@@ -183,7 +183,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .corrected { margin: 0 0 4px; padding: 8px 12px; background: #ffffe1; border: 1px solid #000; }
 .corrected + h2, .corrected + .survey { margin-top: 14px; }
 /* A correction above the questions pushes the button off the screen. */
-.survey .send { position: sticky; bottom: -17px; margin: 0 -17px -17px; padding: 10px 17px; background: var(--face); }
+.survey .send { position: sticky; bottom: -17px; margin: 0 -17px -17px; padding: 12px 17px 10px; background: var(--face); box-shadow: inset 0 1px var(--shade), inset 0 2px var(--light); }
 .question .corrected { grid-column: 1 / -1; margin: 0; }
 .progress { justify-self: end; display: flex; gap: 2px; padding: 3px; background: #fff; box-shadow: var(--in); }
 .progress span { width: 12px; height: 16px; }

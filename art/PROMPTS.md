@@ -44,8 +44,9 @@ This is what the game really uses. Files `f..` are in `client/public/p/`, badges
 **k02** (midjourney)
 > amateur 35mm staff ID portrait photo from the early 1990s, plain grey backdrop, soft flash, head and shoulders, slightly faded color, film grain, a friendly man of 41, reddish curly hair, round glasses, checked shirt buttoned up to the top, bright curious eyes, leaning slightly forward --ar 4:5 --v 8.2 --raw
 
-**f09** (midjourney)
+**f09** (`desk-1`, midjourney, then an edit of it, `desk-button`)
 > amateur 35mm film photo from the early 1990s, an empty office desk with a beige CRT computer that is switched off, a wooden office chair, a chunky mustard yellow cable knit cardigan hanging over the back of the chair, no people, fluorescent light, dull office at night, slightly faded color, film grain --ar 4:3 --v 8.2 --raw
+> Edit this photograph. The yellow cable knit cardigan hangs over the back of the chair with its button band towards the camera: down the front edge there is a row of five round buttons. Four of them are mustard yellow like the wool, and the one in the middle is bright blue, clearly visible. The rest of the cardigan stays the same yellow wool with the same cable pattern. Keep the same desk, the same beige computer that is switched off, the same chair, framing, light, colors and film grain. Nobody is in the picture. Photorealistic, the same photograph.
 
 **f07** (edit)
 > Edit this photograph. The older woman in the yellow cardigan (the second image shows her face) no longer sits at the table. She stands at the door in the back wall with her hand on the handle and looks back over her shoulder, frightened. Her chair in front is empty. The other five no longer smile, they all look at her. On the right front side of the table, closest to the camera, there is one more wooden chair, empty, with a small old portable radio standing on its seat. Keep the same room, the same framing, candlelight, clothes, food and table, and the same five other people. Photorealistic, the same photograph.

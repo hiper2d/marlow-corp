@@ -56,7 +56,7 @@
       "descriptions": {
         "a": "A wedding.",
         "b": "A wedding. The person on the left was asked to stand closer.",
-        "c": "Two people.",
+        "c": "Two people, a moment before somebody called out.",
         "d": "A wedding, some time ago."
       },
       "right": [
@@ -91,9 +91,9 @@
       ],
       "from": "p09",
       "echo": {
-        "b": "The stairs are behind the wall now. So is the water.",
-        "c": "You counted four. We have counted again.",
-        "d": "The inside of a mailbox. Everything you send comes here."
+        "b": "Three closed doors. The stairs are behind the wall now.",
+        "c": "Three closed doors. You counted four.",
+        "d": "Three closed doors. The mailbox is behind one of them."
       }
     },
     {

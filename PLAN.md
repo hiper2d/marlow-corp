@@ -147,7 +147,7 @@ Only what is open or declined. What was fixed is in version control.
 
 - **How a mail is judged: he works it out with Simona. Don't change `judge.ts`, `SURE` or the `talk` questions in `moods.json` before that.** His remark, "small talk question is too aggressive", as I read it: too much is put down as small talk and counts for nothing. It says so in the data: a greeting, small talk, a question about people or work and a request for help are all step 0 for everybody but the Helpdesk. For their talk: (1) two questions in place of one, how friendly the mail is and whether it touches what this person cares about; (2) friendly mails add up slowly, the right kind moves at once; (3) mails under `SURE` move nothing today, a clear first and second place could.
 - **UI testing. Why nobody saw the red page:** the color came on 2026-12-30 with a change for the second version. The page is only in the first one, and every stranger since then played the second. `play.mjs` had pictures of it, and nobody looked.
-  - [ ] `test/next.mjs` failed once in seven runs, on day 7, because the server refused a request. It didn't say why; now it prints the server's message (300 requests a minute?)
+  - [x] (2026-12-31) `test/next.mjs` failed now and then: it asked more than 300 times a minute whether a mail is there. It asks less often now
 
 **Day 7, round 1 (2026-12-30, night).** Two strangers, days 6 and 7, fake writer.
 
@@ -209,6 +209,27 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 - [x] (2026-12-31) Bett asked about the cardigan after the player had written to her about it. A third version of the mail, `cardiganstill`
 - [x] (2026-12-31) Gordon said that one can write remarks. He says now that new people don't get a field for it yet
 - Not changed: feelings that move without a reason given. Alex wants to guess, and the fake judge got two of them wrong
+
+**Two strangers, days 1 to 3 (2026-12-31, afternoon),** second version, fake writer: a curious one on a computer who wrote to everybody, an impatient one on a phone. Both finished all three days in under ten minutes and would go on, "for Bett and the door". Day 3 is the best for both, day 2 a little long, day 1 right.
+- [x] The photo of the cardigan had no buttons, and Bett writes about the blue one. Both looked for it. The photo has it now (0.07 dollars)
+- [x] "Three closed doors" on day 3 felt arbitrary: whoever had been wrong about the doors on day 1 got a strange line in place of the plain one. It says "Three closed doors" first now
+- [x] "Two people" saw less than "A wedding" and cost points. It's another line now
+- [x] The bar under the survey cut into the frame and hid an answer without a sign. It has an edge now
+- "Four doors" costs points: "unfair, there are four. Good unfair, though." Both said that, stays
+- [ ] Lost property is two items too long, both say so. Waits for Alex: does it stay at all?
+- [ ] An unread mail blocks clocking out on day 1, an unread reply doesn't on day 3. Meant like that (only mails of the story count), but nothing says so
+- [ ] On a phone the training is the dullest part, still
+- Declined: the buttons under the remarks of day 2 are below the edge (the page scrolls, and nobody has to press them), the rules of Lost property are gone after the first item
+
+**Docs against the game (2026-12-31).** `docs/design.md`, `docs/architecture.md` and the map of the second version against the code. Wrong and corrected: the night round "has no day yet", day 1 "ten pictures" in the map of the second version, tasks on days 2 and 3 there that this version doesn't have, the number of mails in `test:live:next`. `docs/plot.md` fits. New: buttons and pictures without a name for a screen reader fail the browser plays.
+
+**The round is over (2026-12-31).** Looked at: all screens of both versions, the version that is online, days 1 to 7 in one go, days 1 to 3 again, the mail limit, the docs, the debts. What is open needs real answers or Alex.
+
+**What comes next, decided 2026-12-31, afternoon: the technical feature "Clues without pictures and sounds".** Three story parts wait for Alex's reaction (the dinner, the living Bett and Ruta, day 7), so no day 8. Accounts, profile, payment, languages and the pages outside each wait for an answer from him. This one needs nobody, and it checks every description of a picture against the photo, which is where the cardigan went wrong. Steps:
+1. [ ] Every photo next to its text in `pictures.json`, `alt` in the sets and what people say about it in their mails. A sheet with all of them, looked at by eye
+2. [ ] A stranger plays days 1 to 3 with the text alone, no pictures
+3. [ ] A stranger plays them with the keyboard alone: where is the focus after every answer?
+4. [ ] Then review, docs, done, and an improvement round or whatever Alex wants by then
 
 **The mail limit (2026-12-31).** Worked out from the prices of the models and the real length of the prompts, with a guess of 700 tokens for each answer: a mail costs about 0.1 cents, to Bett or Ruta after sixty mails 0.25, the judge 0.01 to 0.02. A player who uses all 40 costs about 5 cents a day, so 5 dollars are enough for about 100 of them. Not measured with real models.
 - [x] 40 a day in the second version (`rules.mails`), the first keeps 20
@@ -322,7 +343,7 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 | Payment | Days 1 to 4 are free, the rest is not | technical | low | waiting for accounts and day 10. Asked Alex about the price |
 | Languages | Players who don't read English | technical | low | waiting. Much smaller once no reply is scripted. Asked Alex which one |
 | Moods for everybody else, and on days 4 to 9 | The same for Gordon, Bett, Ruta, Colm and the others | story | medium | part of the rework, step 2 |
-| Clues without pictures and sounds | Try the game with a screen reader and a keyboard, on every task | technical | low | waiting, my idea |
+| Clues without pictures and sounds | Try the game with a screen reader and a keyboard, on every task. Does every photo show what the texts say? | technical | medium | **in work** since 2026-12-31, nothing built yet, see "What comes next" |
 | Later trainings | A course that comes back, repairs the score and gets weirder | story | low | waiting |
 | Days 1 to 3 | | story | | done. **Feedback** 2026-12-25: fired too fast, rules unclear. Fixed |
 | Night porter, levels 2 to 4 | His idea | story | | done, no feedback |

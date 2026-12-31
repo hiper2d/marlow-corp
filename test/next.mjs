@@ -38,7 +38,7 @@ const write = async (who, body, shot) => {
   await p.eval(`fill(document.querySelector('form.write input'), ${JSON.stringify(who)})`); await p.eval(`fill(document.querySelector('form.write textarea'), ${JSON.stringify(body)})`)
   const before = (await fast({ type: 'look' })).mail.length
   await click('form.write .primary')
-  for (let i = 0; ; i++) { view = await fast({ type: 'look' }); if (view.mail.length > before) break; if (i > 200) { await p.shot(`${D}next-fail-${size}.png`); throw new Error(`no answer from ${who}: ${JSON.stringify(view.sent?.at(-1))}`) }; await p.wait(100) }
+  for (let i = 0; ; i++) { view = await fast({ type: 'look' }); if (view.mail.length > before) break; if (i > 60) { await p.shot(`${D}next-fail-${size}.png`); throw new Error(`no answer from ${who}: ${JSON.stringify(view.sent?.at(-1))}`) }; await p.wait(350) }
   const mail = view.mail.at(-1); console.log(`${size} ${++n}. to ${who}: ${body}\n   ${mail.body.replace(/\n+/g, ' / ')}`)
   if (shot) { await to('inbox'); await click('.list a'); await p.wait(300); await p.shot(`${D}${shot}-${size}.png`) }
 }
