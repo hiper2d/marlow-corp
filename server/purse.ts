@@ -19,13 +19,13 @@ export function createPurse(store: Store, now: () => number = Date.now, perDay =
     const day = new Date(now()).toISOString().slice(0, 10)
     const take = async (n: number) => await store.count(`spent:${day}`, 2 * DAY, n) <= perDay * MILLION
     try {
-      if (!await take(most)) { await take(-most); return null }
+      if (!await take(most)) { await take(-most); console.log(`${who}: not asked, today's limit is reached`); return null }
       const result = await call()
       if (result.cost !== null) await take(Math.ceil(result.cost * MILLION) - most)
       return result
     } catch (e) {
       // When it isn't clear whether it was billed, it counts as billed. The player's mail doesn't belong into a log.
-      console.error(`${who}: ${e instanceof Error ? e.name : 'failed'}`)
+      console.error(`${who}: ${e instanceof Unpaid ? `refused, ${e.message}` : e instanceof Error ? e.name : 'failed'}`)
       if (e instanceof Unpaid) await take(-most).catch(() => {})
       return null
     }

@@ -337,6 +337,18 @@ test('the judge pays out of the same 5 dollars', () => quietly(async () => {
   assert.equal(late.calls, 0)
 }))
 
+test('a mail without a verdict leaves its reason in the log, and never the mail', async () => {
+  const { error, log } = console, lines: string[] = []
+  console.error = console.log = (...x: unknown[]) => { lines.push(x.join(' ')) }
+  try {
+    const store = new FileStore(dir), today = () => Date.UTC(2027, 0, 3), pay = createPurse(store, today), sure = () => ({ answer: 'did', confidence: 1 })
+    await createJudge([decider('a', () => { throw new Unpaid('429') }), decider('b', () => ({ answer: 'did', confidence: 0.4 })), decider('c', () => ({ answer: null, confidence: 0 }))], pay)({ ...Q, mail: 'my secret' })
+    await store.count('spent:2027-01-03', 1000, 5_000_000)
+    await createJudge([decider('d', sure)], pay)(Q)
+  } finally { Object.assign(console, { error, log }) }
+  assert.deepEqual(lines, ['judge: a: refused, 429', 'judge: b: not sure (did, 0.40)', 'judge: c: no answer', "judge: d: not asked, today's limit is reached"])
+})
+
 test('what the two decision models get, and what we make of their answers', async () => {
   const { fetch } = globalThis
   let reply: [number, unknown] = [200, {}], sent: { url: string; key: string; body: any } | undefined
