@@ -39,6 +39,7 @@
 # 7
 - Gordon Teague's mails are automatic since this morning. Somebody has to switch that on, and it wasn't you. He has never known how.
 - The task with the lights isn't connected to the building either, as far as you can see. You stood in the car park and watched it go dark all the same, floor by floor.
+- If somebody asks how one gets to a machine that the portal doesn't show: Start, then "Restart in terminal mode", under Shut down. You don't know the command for it. Whoever had your job before you did.
 # 7-7
 - ?got_topfloor The light on the top floor went off at eleven, and the log says that it was the player. Colm Fairley hasn't logged out. You went up and it was dark, and there is no switch. You aren't shouting at the player. You'd like to know if they saw that somebody was standing there.
 - ?got_eleven The top floor is the only light that is still on. You took Colm Fairley a beer from batch eight. He asked if it was a clue.

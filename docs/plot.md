@@ -80,5 +80,6 @@ Everything above is the version that is online. The new one keeps the machine an
 - **Dunstan Pike** ran the servers and was let go seven years ago. He still writes the wrong lines, every night, and nobody has switched him off. They are the ways out, and that is why a wrong answer can help somebody.
 - **Ruta** is lost overnight if the player called it a family of seven. Then the mail on day 7 is from somebody who slept very well. Otherwise the second chair is gone, her radio is back, and there is a big fan to be heard in it.
 - **Bett, if she is back,** has counted nineteen lights in a hallway without windows. Each of them is somebody.
+- **The way to the machine:** Pike says the command from day 7 on, if one asks him. It is typed in terminal mode, and nobody answers yet. A file there, signed D.P., says that there are twelve machines in the cellar and eleven on the list.
 - **Gordon** only sends an automatic reply from day 7 on. Nobody knows where he is.
 - **The last pictures:** on day 6 the table, with both women, one of them, or nobody but the five from day 1. On day 7 the building, dark or with one lit window. The story isn't written further yet.

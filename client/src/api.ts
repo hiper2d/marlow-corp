@@ -2,7 +2,7 @@ import type { Action, Slip, View } from '../../shared/types.ts'
 
 // Empty means "same origin". A wrapped phone app sets VITE_API_URL at build time.
 const BASE = import.meta.env.VITE_API_URL ?? ''
-const KEY = 'marlow-token'
+const KEY = 'marlow-token', TERMINAL = 'marlow-terminal'
 
 /** Said plainly, so that nobody takes it for a part of the story. */
 const OFFLINE = "The game can't be reached. This is not part of the story. Please check your connection and try again."
@@ -30,10 +30,12 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
 export const hasToken = () => localStorage.getItem(KEY) !== null
 /** The number this device plays as. It is the first part of the token. */
 export const employee = () => localStorage.getItem(KEY)?.split('.')[0] ?? null
-export const logOut = () => localStorage.removeItem(KEY)
+export const logOut = () => { localStorage.removeItem(KEY); localStorage.removeItem(TERMINAL) }
+/** Whether the game on this device has a terminal mode. The desktop is in front of the portal, so it only knows what the last visit told it. */
+export const hasTerminal = () => localStorage.getItem(TERMINAL) !== null
 /** With ?next in the address the second version of the game begins, if this server has it switched on. */
 export const hire = () => call<Slip>('hire', { next: new URLSearchParams(location.search).has('next') })
-export const getView = () => call<View>('me/view')
+export const getView = () => call<View>('me/view').then((v) => { if (v.terminal) localStorage.setItem(TERMINAL, '1'); else localStorage.removeItem(TERMINAL); return v })
 export const send = (a: Action) => call<View>('me/action', a)
 /** Lets somebody finish the mail they are writing. */
 export const getAnswer = () => call<View>('me/answer', {})

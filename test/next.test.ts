@@ -7,12 +7,13 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { HOLD, prompts } from '../server/ai.ts'
 import { createApp } from '../server/app.ts'
-import { createEngine } from '../server/engine.ts'
+import { commandOf, createEngine } from '../server/engine.ts'
 import { next, RETIRED, UNSAID } from '../server/next.ts'
 import { FileStore } from '../server/store.ts'
 import { story } from '../server/story.ts'
 import type { State, Story } from '../server/types.ts'
 import { check, instructions, misleads, type Writer } from '../server/writer.ts'
+import { HELLO, terminal } from '../shared/machine.ts'
 import type { View } from '../shared/types.ts'
 import { workDay } from './bot.ts'
 
@@ -933,4 +934,39 @@ test('day 7 wants the line in which nobody is there, and it is always only one',
   const set = next.sets.set07
   assert.ok(set.type === 'picture')
   for (const t of set.tasks) assert.deepEqual(Object.keys(t.descriptions).filter((k) => /nobody/i.test(t.descriptions[k])), t.right)
+})
+
+test('the terminal answers every line in plain words, lets nobody in yet, and gives nothing away', () => {
+  const lines = ['help', '', 'dir', 'type', 'type cellar', 'TYPE README.TXT', 'type constructor', 'type x', 'connect', 'connect marlow-4417', 'del *.*', 'constructor', 'whoami', 'cellar.txt']
+  for (const l of [HELLO, ...lines.map((x) => terminal(x)!)].flat()) assert.match(l, /^[\x20-\x7e]*$/)
+  assert.match(terminal('connect marlow-4417')!.join(), /No route. Try again after work/); assert.deepEqual(terminal('constructor'), ['Bad command or file name']); assert.match(terminal('type constructor')!.join(), /no such file/)
+  assert.doesNotMatch(lines.flatMap((x) => terminal(x)!).filter((l) => !l.startsWith('Calling')).join(), /marlow-|Pike/, 'the name and the number have to be asked for')
+  assert.equal(terminal('win'), null)
+  assert.equal(fresh().e.view('1', fresh().p).terminal, true); const old = createEngine(story); assert.equal(old.view('1', old.start()).terminal, undefined)
+})
+
+test('the command has another number in every game, and Pike says it from day 7 on, whoever writes his mail', () => {
+  assert.ok(new Set(Array.from({ length: 200 }, (_, i) => commandOf(i * 7777 + 1))).size > 190)
+  for (const seed of [0, 1, 2 ** 31 - 1]) assert.match(commandOf(seed), /^connect marlow-\d{4}$/)
+  const g = fresh(), command = commandOf(g.p.run.seed); toDay(g, 6)
+  const early = write(g, 'dunstan', 'How do I get to the machine?', 'chat'); assert.ok(!early.told.includes(command)); assert.match(early.told, /not going to put it into a mail this week/)
+  g.p.run.waiting = []; toDay(g, 7); const morning = structuredClone(g.p)
+  const now = write(g, 'dunstan', 'How do I get to the machine?', 'chat')
+  assert.deepEqual(now.ask.must, [command]); assert.ok(now.told.includes(command) && !now.told.includes('{command}')); assert.doesNotMatch(now.told, /this week\. If somebody/)
+  assert.equal(check('No.\n\nD. Pike', now.ask), null, 'a mail without it is not sent'); assert.ok(check(`It is ${command}.\n\nD. Pike`, now.ask))
+  // Without a model the script says it.
+  const e = createEngine(next, () => 0.3), p = morning; e.act(p, mail(ADDRESS.dunstan, 'What is the command?'))
+  assert.ok(p.run.mail.some((m) => 'body' in m && m.body.includes(command)))
+  assert.ok(write(g, 'dunstan', 'And your cat?', 'chat').told.includes(command), 'he knows it all day')
+  assert.match(write(g, 'helpdesk', 'How do I get to that machine?', 'work').told, /Restart in terminal mode/)
+})
+
+test('whoever takes over from Colm has his face', () => {
+  const list = next.badges!.colm as string[], smile = next.badges!['colm-new'] as string[]
+  assert.equal(list.length, smile.length)
+  for (let seed = 1; seed < 20; seed++) {
+    const g = fresh(); Object.assign(g.p.run, { seed, day: 8, taken: { colm: 8 } })
+    g.p.run.mail = [7, 8].map((day) => ({ id: `m${day}`, day, read: true, text: 'colmlate' }))
+    const [before, after] = g.e.view('1', g.p).mail.map((m) => m.badge!.photo); assert.equal(smile.indexOf(after), list.indexOf(before))
+  }
 })

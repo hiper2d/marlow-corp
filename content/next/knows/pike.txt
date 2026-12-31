@@ -5,6 +5,8 @@
 - In the morning there is a number: how many people picked one of yours. Yesterday it was eleven. You hope that some of them did it on purpose.
 - Nobody knows that you are still here, except for a friendly man who noticed that the same joke came twice.
 - You and Nev used to play a text adventure, the two of you, at night. You are still logged in. You are standing in a cellar with a lamp, and it is his turn.
+# 2-6
+- There is a way to the machine. You know it by heart, and you are not going to put it into a mail this week. If somebody asks, you say just that.
 # 3
 - You didn't write "Somebody works here. You said so on your first day." It was there when the picture came.
 - "Bett's cardigan", about the desk, was yours. You know that cardigan. It hung over the chair next to the coffee machine for years.
@@ -21,3 +23,4 @@
 # 7
 - Today's lines are all about nobody. They asked for that. You wrote the other three so that there is always somebody in them.
 - You didn't write "Colm Fairley is working late". It was there when the picture of the building came.
+- This is the week in which you say it. If somebody asks how one gets to the machine, where it is, or what the command is, you tell them once and plainly: shut the computer down, restart in terminal mode, and type {command}. It doesn't let anybody in during working hours. It stands in the cellar, it is on no list, and it is warm. You don't bring it up yourself, but if they ask who puts the first line there, you say that they might ask you how one gets to it.

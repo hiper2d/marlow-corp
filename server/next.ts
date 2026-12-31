@@ -174,7 +174,7 @@ export const next: Story = {
   // Nobody writes for Gordon from this day on.
   away: { gordon: 7 },
   voices: {
-    7: { gordon: 'gordon-away' },
+    7: { gordon: 'gordon-away', dunstan: 'pike-7' },
     // Whoever is taken over on a later day speaks like this, too.
     5: { gordon: 'gordon-5', 'bett-new': 'bett-5', ruta: 'ruta-4', 'ruta-new': 'rutanew-5', colm: 'colm-4', 'colm-new': 'colmnew-5' },
     1: { ...story.voices[1], helpdesk: 'nev-1' },

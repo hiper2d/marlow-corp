@@ -68,7 +68,7 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
     const alive = !!story.alive?.[voice], now = since && sent.day < since ? [] : all.filter((a) => inMood(a) && (!alive || a.signals.length > 0 && a.must.length > 0) && !a.signals.some((s) => unsure.includes(s) || !run.signals.includes(s)))
     // For what the character knows: signals, finished sets, and what became of people. What this mail sets off hasn't happened yet for them.
     const facts = [...felt, ...(run.routed ?? []).map((r) => `${r.person}_routed`), ...run.mail.flatMap((m) => 'text' in m ? [`got_${m.text}`] : []), ...run.signals.filter((x) => !now.some((a) => a.signals.includes(x))), ...Object.keys(story.sets).filter((id) => finished(run, id)).map((id) => `done_${id}`), ...Object.keys(story.people).filter((x) => fate(run, x) !== 'here').map((x) => `${x}_${fate(run, x)}`)]
-    const knows = (story.knows?.[story.as?.[voice] ?? voice] ?? []).filter((f) => f.from <= run.day && run.day <= f.to && f.needs.every((n) => n.startsWith('-') ? !facts.includes(n.slice(1)) : facts.includes(n))).map((f) => f.text)
+    const knows = (story.knows?.[story.as?.[voice] ?? voice] ?? []).filter((f) => f.from <= run.day && run.day <= f.to && f.needs.every((n) => n.startsWith('-') ? !facts.includes(n.slice(1)) : facts.includes(n))).map((f) => fill(run, f.text))
     if (mood) for (const r of requestsOf(run, person)) knows.push(`${r.day === run.day ? 'Today' : `On day ${r.day}`} ${r.motive.line.replace('{asked}', r.text)} ${r.motive.answers[standing(run, r)?.answer ?? '']?.knows ?? r.motive.open[r.day === run.day ? 0 : 1]}`.trim())
     if (wish?.unsure) knows.push(wish.unsure)
     const earlierMail = story.edition && (asks || wish?.question) ? context(run, person, sent) : ''
@@ -86,14 +86,14 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
       ],
       knows,
       // Only for the voice, so a few from all over the list are enough.
-      examples: alive ? [] : [...letters, ...known.filter((_, i) => i % Math.ceil(known.length / EXAMPLES) === 0).map((a) => a.body)],
+      examples: alive ? [] : [...letters, ...known.filter((_, i) => i % Math.ceil(known.length / EXAMPLES) === 0).map((a) => fill(run, a.body))],
       // What has just been decided is worth more than a guess by a few words.
-      say: wish?.news ? [] : now.filter((a) => a.kind !== 'default' && a.kind !== 'always' && !a.signals.length).map((a) => a.body.replace(SIGNATURE, '')),
+      say: wish?.news ? [] : now.filter((a) => a.kind !== 'default' && a.kind !== 'always' && !a.signals.length).map((a) => fill(run, a.body.replace(SIGNATURE, ''))),
       moves: [...(news ? [news] : now.filter((a) => a.signals.length > 0).map((a) => a.body.replace(SIGNATURE, ''))), ...(tone && !alive ? [tone] : []), ...(wish?.news ? [wish.news] : [])],
       ...(mood && { mood: [mood.states[moodAt(run, person)].tells, ...(slipping(run, person) ? [mood.fear!.tells] : [])].join('\n\n') }),
       ...(asks && { question: { mail: whole, ...asks, text: asks.text + earlierMail } }),
       ...(wish?.question && { wish: { mail: whole, ...wish.question, text: wish.question.text + earlierMail } }),
-      must: [...now.flatMap((a) => a.must), ...(wish?.address ? [wish.address] : [])],
+      must: [...now.flatMap((a) => a.must.map((m) => fill(run, m))), ...(wish?.address ? [wish.address] : [])],
       ...(wish?.hint && { hint: wish.hint }),
       ...(alive && { alive: { letters, ...(tone && { lands: tone }), still: earlier.length % 3 === 2 && !now.length } }),
       last: !mood?.talk && now.some((a) => a.kind === 'always'),

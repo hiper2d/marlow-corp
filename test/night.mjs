@@ -18,6 +18,11 @@ await Promise.all([['desk',1280,900,'localhost',1,'on'],['phone',390,844,'127.0.
  await p.eval(`localStorage.clear(),sessionStorage.clear(),sessionStorage.setItem("marlow-on","1"),localStorage.setItem("marlow-token",${JSON.stringify(token)})`);await p.goto(url+'#labeling')
  for(let i=1;i<5;i++){await until(`document.body.innerText.includes("Light ${i} of 4")&&document.querySelector(".night .picture")?.naturalWidth>0&&!document.querySelector(".night .row button").disabled`);await S(i);await p.click(`.night [data-id=${i===4?last:'off'}]`)}
  await until('document.querySelector(".changed img")?.naturalWidth>0&&!document.querySelector(".night")');await S('end')
+ // The way out in front: the desktop, and the terminal behind it.
+ await p.eval('location.hash="menu",1');await until('document.querySelector(".start button")');await p.click('.start button');await until('document.querySelectorAll(".start nav button").length===2');await S('start')
+ await p.eval('[...document.querySelectorAll(".start nav button")].find(b=>/terminal/.test(b.innerText)).click(),1');await until('document.querySelector(".screen.black input")')
+ for(const l of ['dir','type cellar.txt','connect marlow-4417']){await p.eval(`(()=>{const i=document.querySelector('.screen input');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,${JSON.stringify(l)});i.dispatchEvent(new Event('input',{bubbles:true}));return 1})()`);await p.wait(60);await p.click('.screen form button')}
+ await until('document.body.innerText.includes("No route")');await S('terminal');await p.click('.keys button:last-child');await until('document.querySelector(".boot,.desktop")')
  console.log(size,p.logs.filter(l=>/error/i.test(l)));await p.close()
 }))
 process.exit(0)

@@ -1,8 +1,9 @@
 // The old computer around the game: it starts, and then there is a desktop with icons, one window and a taskbar.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { employee } from './api.ts'
+import { employee, hasTerminal } from './api.ts'
 import { go } from './App.tsx'
 import { Icon, type IconName } from './Icon.tsx'
+import { Terminal } from './Terminal.tsx'
 
 const ON = 'marlow-on'
 /** The computer is on until the tab is closed, or until somebody shuts it down. */
@@ -51,7 +52,7 @@ const START: { to: string; icon: IconName; label: string }[] = [
   { to: 'policies', icon: 'test', label: 'Policies' }, { to: 'profile', icon: 'person', label: 'Profile' },
 ]
 
-function Start({ onShutDown }: { onShutDown: () => void }) {
+function Start({ onShutDown, onTerminal }: { onShutDown: () => void; /** Only for a game of the second version. */ onTerminal?: () => void }) {
   const [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!open) return
@@ -70,6 +71,7 @@ function Start({ onShutDown }: { onShutDown: () => void }) {
             {START.map((i) => <a key={i.to} href={`#${i.to}`} onClick={() => setOpen(false)}><Icon name={i.icon} />{i.label}</a>)}
             <hr />
             <button onClick={onShutDown}><Icon name="computer" />Shut down</button>
+            {onTerminal && <button onClick={onTerminal}><Icon name="computer" />Restart in terminal mode</button>}
           </div>
         </nav>
       )}
@@ -79,11 +81,12 @@ function Start({ onShutDown }: { onShutDown: () => void }) {
 
 /** `title` is the open window, for the taskbar. */
 export function Desktop({ title, children }: { title: string; children: ReactNode }) {
-  const [state, setState] = useState<'off' | 'starting' | 'on'>(() => isOn() ? 'on' : 'starting'), again = useRef(false)
+  const [state, setState] = useState<'off' | 'starting' | 'on' | 'terminal'>(() => isOn() ? 'on' : 'starting'), again = useRef(false)
   // It stays the same function, or the computer would never get past its first line.
   const started = useRef(() => { sessionStorage.setItem(ON, '1'); setState('on') })
   if (state === 'starting') return <Boot again={again.current} onDone={started.current} />
   if (state === 'off') return <Off onStart={() => { again.current = true; go('menu'); setState('starting') }} />
+  if (state === 'terminal') return <Terminal onLeave={() => { again.current = true; go('menu'); setState('starting') }} />
   const number = employee()
   const icons: { to: string; icon: IconName; label: string }[] = [
     { to: 'new', icon: 'paper', label: 'New game' },
@@ -99,7 +102,7 @@ export function Desktop({ title, children }: { title: string; children: ReactNod
       <main>{children}</main>
       <p className="print">A game about a quiet job, done from home, on an old computer. Marlow Corp is a fictional company. Any resemblance to a real one is a coincidence.</p>
       <footer className="panel taskbar">
-        <Start onShutDown={() => { sessionStorage.removeItem(ON); setState('off') }} />
+        <Start onShutDown={() => { sessionStorage.removeItem(ON); setState('off') }} onTerminal={number && hasTerminal() ? () => setState('terminal') : undefined} />
         <span className="task">{title}</span>
         <Clock />
       </footer>

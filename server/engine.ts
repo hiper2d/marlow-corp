@@ -89,14 +89,15 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const id = judged?.sent ?? (mail && 're' in mail ? mail.re : ''), body = run.sent.find((s) => s.id === id)?.body ?? ''
     return /[.!?"')]$/.test(body) ? body : `${body}.`
   }
-  /** {wrote:signal} and {pick:picture} put the player's own words into a mail. */
-  const fill = (run: Run, body: string) => body.replace(/\{(wrote|pick):(\w+)\}/g, (_, what, id) => what === 'wrote' ? wrote(run, id) : picked(run, id))
+  /** {wrote:signal} and {pick:picture} put the player's own words into a mail. {command} is the way to the machine, with another number in every game. */
+  const fill = (run: Run, body: string) => body.replaceAll('{command}', commandOf(run.seed)).replace(/\{(wrote|pick):(\w+)\}/g, (_, what, id) => what === 'wrote' ? wrote(run, id) : picked(run, id))
 
   /** The photo is of whoever wrote that mail. Whoever has taken over always looks happiest, and on the day before one can see that somebody is afraid. */
   function badgeOf(run: Run, person: string, id: string, day = run.day): Mail['badge'] {
     const back = run.back?.[person], since = back?.since ?? replacedOn(run, person), other = since !== undefined && day >= since && !(back && Number(id.slice(1)) > back.mails), afraid = since === undefined ? day === run.day && (slipping(run, person) || leaving(run, person)) : day === since - 1
     const found = story.badges?.[other ? `${person}-new` : afraid && story.badges[`${person}-scared`] ? `${person}-scared` : person]
-    const photo = Array.isArray(found) ? shuffled(`${run.seed}${person}`, found.map((x): [string, string] => [x, x]))[0][1] : found
+    // Drawn by the first set of photos, so that whoever takes over has the same face.
+    const photo = Array.isArray(found) ? shuffled(`${run.seed}${person}`, found.map((x, i): [string, string] => [[story.badges![person]].flat()[i] ?? x, x]))[0][1] : found
     if (!photo) return undefined
     return { photo, ...(other ? { mood: 4 } : (since === undefined || back) && story.moods?.[person] && { mood: moodAt(run, person) }) }
   }
@@ -176,7 +177,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     // Whoever has had enough for today still reads what they asked for.
     if (!found.length && hold && (requestFor(run, person, sent) || story.moods?.[person]?.talk)) found = now.filter((a) => a.kind === 'always')
     if (!found.length) return
-    const mail = { from: person, re: sent.id, body: join(found), said: found.map((a) => a.id) }, pace = latest(story.pace, run.day, person) ?? 0
+    const mail = { from: person, re: sent.id, body: fill(run, join(found)), said: found.map((a) => a.id) }, pace = latest(story.pace, run.day, person) ?? 0
     // Chosen now, so the story never depends on when it arrives.
     if (hold && !story.scripted?.includes(person) && !isAway(run, person)) run.waiting.push({ mail, pace: 0, step: run.steps, since: clock(), held: clock() })
     else if (pace) run.waiting.push({ mail, pace, step: run.steps, since: clock() })
@@ -485,6 +486,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       clockedOut: run.clockedOut,
       goodbye: run.clockedOut ? story.goodbyes[run.day] ?? '' : '',
       closing: closing(run),
+      ...(story.edition && { terminal: true as const }),
       nextDay: story.days[run.day + 1] !== undefined,
       ending: run.ending,
       easy: run.ending === 'promoted' ? (story.easy ?? []).map(([picture, text]) => ({ picture, alt: story.pictures[picture], text })) : [],
@@ -513,6 +515,9 @@ export function createEngine(story: Story, random: () => number = Math.random, c
 
   return { attitudes, start, act, ask, judged, decide, requestFor, feels, answered, signal, view, moments, fate, isHeld }
 }
+/** An invented address. The number is the one that Colm sees over the door. */
+export const commandOf = (seed: number) => `connect marlow-${1000 + (seed % 9000 * 7919 + 3417) % 9000}`
+
 export type Engine = ReturnType<typeof createEngine>
 
 const reply = (subject: string) => /^re:/i.test(subject) ? subject : `Re: ${subject}`
