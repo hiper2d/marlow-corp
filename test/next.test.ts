@@ -970,3 +970,13 @@ test('whoever takes over from Colm has his face', () => {
     const [before, after] = g.e.view('1', g.p).mail.map((m) => m.badge!.photo); assert.equal(smile.indexOf(after), list.indexOf(before))
   }
 })
+
+test('points: whoever saves everybody and makes no other mistake gets no notice, and whoever leaves it at that has little left', () => {
+  // Her name wherever it is, the radio plays, nobody has read the note, somebody sits on the stairs, and the light stays on.
+  const kind: Record<string, string> = { p21: 'b', p24: 'c', n07: 'd', n06: 'd', p38: 'a', p46: 'b', p47: 'b' }, tasks = Object.values(next.sets).flatMap((s) => s.type === 'picture' ? s.tasks : []), images = Object.values(next.sets).flatMap((s) => s.type === 'image' ? s.tasks : [])
+  const e = createEngine(next, () => 0, () => 0, 0), p = e.start()
+  const engine = { ...e, act: ((q, a) => e.act(q, a.type === 'pick' ? { ...a, description: kind[a.picture] ?? tasks.find((t) => t.picture === a.picture)!.right[0] } : a.type === 'choose' && a.pair.startsWith('v') ? { ...a, option: a.pair === 'v04' ? 'a' : images.find((t) => t.id === a.pair)!.right[0] } : a.type === 'choose' && a.pair.startsWith('s') ? { ...a, option: a.pair === 's04' ? 'on' : 'off' } : a)) as typeof e.act }
+  for (;;) { assert.ok(workDay(engine, p, () => 'a'), p.run.state); if (p.run.day === 7) break; engine.act(p, { type: 'clockIn' }) }
+  assert.deepEqual([p.run.ending, p.run.notices, p.run.taken], [null, 0, {}])
+  assert.ok(p.run.quality >= next.rules.noticeBelow && p.run.quality <= 85, String(p.run.quality))
+})

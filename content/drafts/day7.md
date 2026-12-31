@@ -1,5 +1,7 @@
 # Day 7 on paper: the building (full spoilers). Not loaded by the game
 
+**Built on 2026-12-30, steps 1 to 5.** What the game does is in `docs/`. Still only here: the morning of day 8 for Colm, and his number as a second source for the command.
+
 Written 2026-12-30, to be built from. One line: **Colm works late on the top floor, and you are told to switch off all the lights.**
 
 ## What changes with it in the rules

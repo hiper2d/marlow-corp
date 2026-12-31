@@ -25,21 +25,15 @@
   normal" and cut it: it told the player where to look. Bett is the one who brings it up.
 
 ## Phase 1, played by strangers (2026-12-25), what still holds
-- They guessed that labels become the truth, and would come back for Bett, not for the pictures.
 - **When a line makes the player ask something, write the answer to that question first.** Two follow-ups for each open hook. After that it's filler, and scripts can't win that race.
 
 ## Phases 2 and 3 (2026-12-25)
-- Set 2 works the other way round from set 1: the wrong answers make you look. "The footprints of whoever built it" sends you to the snow, and
-  there are none. Better than any line about it. **A wrong answer is the cheapest pointer there is.**
 - The house picture turns the dinner around. There the company saw one too many, here it refuses to see one.
 - The best line of day 2 is the player's own label coming back as "your writing sample". No writing needed, just their pick.
 - Martin is the lad before the player. He couldn't spell, and then one day he could. That is what "replaced" looks like, told on day 2, shown on day 4.
 - **Alex plays (2026-12-25), three days, the first human.** Day 1: 8 of 10 wrong, probably on purpose, for the jokes. Day 2: 8 of 10 right, and still the second
   notice, because the score was 69 and the line is 70. "I tried to do everything right." Day 3: 3 of 8, fired. He read the sentence game backwards and tried to
   hit the guess ("morning", "cup"). The rule stood on the first page only. **A rule that turns the usual one around has to stand on every page.**
-- He took the wrong answers on day 3 that sound like the game talking. A player who looks for the story picks those, and pays for it. That is the squeeze, but on day 3 it is too early to pay that much.
-- **The falling number, built (2026-12-25).** The best part wasn't planned: when the 1 is gone the room is a zero, so half the floor goes dark by itself, one wave. The person's light is somewhere in it and you can't say which.
-- The assistant is whatever the player called the parrot. "I'm good at empty rooms" is the first line of it that isn't cute. It should go on being right for a long time.
 
 ## Day 5 and the correction box (2026-12-26)
 - **Teaching the player and scaring them turned out to be the same box.** "Your last label has been corrected. It now says: A swimming pool, closed for the winter." It explains the rule better than any mail,
@@ -172,3 +166,9 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - The stiff message can be the real one. "It is not the same umbrella. I hope that this can stay between us." is more of a person than any typo.
 - The score said nothing when it fell, and three rounds of strangers told me so before I listened.
 
+**2026-12-30, night.** Loneliness doesn't take anybody anymore, only a label does. The game got simpler and meaner: before, one could lose somebody by forgetting them. Now one has to do it oneself, for three points.
+- Gordon's automatic reply comes once a day, to every mail, whatever it says. It is the first person in the game who can't be reached, and nobody calls it that.
+- Colm sits in the dark and goes on writing, cheerful, in shorter and shorter sentences. He never suspects the player. That is worse than a reproach.
+- The old day 7 was still underneath the new one: its survey, its assistant. **When a day gets new pictures, look at everything that comes with a day.**
+- One survey question asked whether anybody was at home with the player. It would have worked, and it was the wrong kind of scary: it asks the person and not the employee.
+- The four smiling Colms were in another order than the four Colms. I only saw it because I put them above each other.

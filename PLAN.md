@@ -21,7 +21,7 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
   - [x] the portal says that somebody moved, each time Bett's name is said (2026-12-30, `stirs` in `server/next.ts`). A remark from round 2
   - [x] review, 2026-12-30: whoever let Wendy put the label with the name right lost Bett by it, and on day 6 Ruta, too. Now the points come back and what was said stays said (`was` in a pick)
   - [x] the living Bett (step 6): built 2026-12-29. **Nobody has read a real mail of hers from the game yet:** `npm run test:live:bett`
-  - [ ] (first step of day 7) fear and friendship still take Ruta and Colm (`fearAt`). On paper they no longer decide that, only labels do. So a player who saves Bett and never writes to Ruta finds Ruta at the table. Change it together with day 7
+  - [x] (2026-12-30, with day 7) fear and friendship still took Ruta and Colm (`fearAt`). On paper they no longer decide that, only labels do. So a player who saves Bett and never writes to Ruta finds Ruta at the table. Change it together with day 7
   - [ ] real models have to write one full game (Simona or Alex: needs keys)
 - [x] **The living Ruta (Alex, 2026-12-30, high (Alex)): built the same day.** Prompt `content/next/prompts/ruta2.txt`, her days in `content/next/knows/ruta2.txt`, models in `alive` (`server/next.ts`).
   - Whoever has a life of their own still gets no notes, except for lines with words that the player needs: her question about the bus stop (day 3) always arrives with both answers, and never in a mail that is told to have no question.
@@ -29,10 +29,18 @@ The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where
   - Whoever takes over her address knows the mails, not the life (tested).
   - Played in the browser on days 1 to 6 with the fake writer (`node test/next.mjs` writes to both). Alex has been told how to try them.
   - [ ] **Nobody has read a real mail of hers:** `npm run test:live:ruta` (eleven mails, days 2 to 5). Her order of models is a guess, glm-flash first, so that she doesn't sound like Bett.
-- [ ] **Day 7, the building: in work, step 1 (since 2026-12-30, afternoon).** Everything is written out in `content/drafts/day7.md`, with the order of building. Why this one: it belongs to the rework (high, Alex), it keeps Pike's promise, and it is the day on which "only labels take people" becomes true. The dinner is the only new story without his feedback, so one more day is all right, and no further one before he has played.
-  - [x] the night round (`server/tasks/switch.ts`, `Night.tsx`, `night01.json`), no day has it yet, `npm run play:night`
-  - [x] step 1: the effect `take` and the eight pictures (`set07`), in no day yet
-  - [ ] steps 2 to 6 of the draft. Fear goes in the same commit that opens day 7
+- [ ] **Day 7, the building: steps 1 to 5 of the draft are built (2026-12-30, evening), step 6 is going on.** Everything is written out in `content/drafts/day7.md`. The dinner is the only finished story without Alex's feedback, so this day is all right, and no further one before he has played.
+  - [x] the night round (`server/tasks/switch.ts`, `Night.tsx`, `night01.json`), `npm run play:night`
+  - [x] the effect `take`, the eight pictures (`set07`), the day itself: mails, two states, a survey and assistant lines of its own (the ones of the first version had slipped in), the building as the last picture
+  - [x] **only labels cost somebody now.** Fear is gone for Ruta and Colm. Six mails about slipping are retired, their files stay for older saves (`RETIRED` in `server/next.ts`)
+  - [x] Gordon is an automatic reply from day 7 on (`away`)
+  - [x] whoever takes over from Colm has a photo, for each of his four faces. Nobody sees it before day 8
+  - [x] "Restart in terminal mode", and Pike's command with another number in every game
+  - [x] points, 1200 simulated games: whoever saves everybody and makes no other mistake ends day 7 at 70%, without a notice. With 25% wrong answers on top nobody was fired, with 40% 17 of 200
+  - [ ] strangers, see "Day 7, round 1"
+  - [ ] design check, review, then tell Alex
+  - [ ] nobody has read a real mail of day 7: eleven new lines in `npm run test:live:next` (82 mails now)
+- [ ] **Before day 8 is written:** the kind lines for the radio (day 5), the note and the stairs (day 6) take five points for good each, and since only labels cost somebody, they save nobody anymore. That is 15 of the 30 points missing on day 7. Either they get a consequence one can see, or they cost points that come back. My proposal: the second. Decide after Alex has played.
 - [ ] 6. **Living characters,** `handoffs/in/2026-12-29-simona-living-characters.md` and the folder `2026-12-29-bett-trial/`: a life for each, they may invent private things, what they invent is saved, goals instead of messages. After the menu, Bett first: **she is built** (`alive` in `server/next.ts`, rules in `content/next/prompts/alive.txt`). What she invents isn't collected in a list, she simply sees all her mails (60 at most): nothing to extract, nothing to lose. Ruta is built, too (2026-12-30). Next, after Alex has met both: the new Bett with a page of her own. Simona goes on working on the stories. Martin's desk stays Martin's, only the cardigan on it is Bett's, so what saves her is that the cardigan stays hers.
 
 **Where it stops (Alex, 2026-12-29, 14:14 UTC, high (Alex)).** "We don't need the full version yet - we stop at the terminal and the command. Once connected - we'll see what should be there. It will be the second part of the story." So:
