@@ -404,7 +404,7 @@ Fixed 2026-12-26: the four things from day 9 (Gordon on the toaster, Bett's "som
 ## Tech debt
 
 - ai-agents logs mails to the console, silenced in `server/models.ts`. Alex has the spec (channel, 2026-12-26). When a new version is out: update, use `content: false`, remove the workaround, keep the test.
-- `engine.ts` has 485 lines since the waiting mails moved to `server/post.ts` (2026-12-29). Next could be the white page (`type`, `kept`).
+- `engine.ts` has about 500 lines, since the white page moved to `server/screen.ts` (2026-12-30). Next could be what the player sees (`view`, `letter`, `badgeOf`, `helper`).
 - The judge of the first version still sees one mail alone. If the change works with real answers in the second, take the `story.edition` out of `earlierMail` in `server/brief.ts`.
 - A pressed button is disabled at once in the tasks. Tried with a keyboard on 2026-12-28: nothing has the focus then, but Tab goes on inside the new task, so one can play. What a screen reader says is still untested (feature "Clues without pictures and sounds").
 - The map is generated in one long file (`tools/docs.ts`), fine for now.

@@ -2,7 +2,8 @@
 import { DOMAIN, MAIL_LIMITS, type Action, type Mail, type SentMail, type View, type Work } from '../shared/types.ts'
 import { choose, join } from './answers.ts'
 import { bounce, MAILER } from './bounce.ts'
-import { answer as machine, isWord } from './terminal.ts'
+import { createScreen } from './screen.ts'
+import { isWord } from './terminal.ts'
 import type { LightsSet } from './content.ts'
 import { createBrief } from './brief.ts'
 import { createFavors } from './favors.ts'
@@ -25,6 +26,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   const tasks = createTasks({ story, holds }, moods), { setOf, doneIn, labeled, currentTasks } = tasks, { isHeld, isRight, picked, corrected } = tasks.pictures
   const favors = createFavors(story, moods, tasks, { score, best, voiced: (run, person) => voices(run, person).length > 0, replacedOn: (run, person) => replacedOn(run, person) })
   const brief = createBrief(story, moods, favors, { replacedOn: (run, person) => replacedOn(run, person), fate: (run, person) => fate(run, person), finished: (run, id) => finished(run, id), voices, fill: (run, text) => fill(run, text) })
+  const type = createScreen(story, { isGone, isReplaced, signal })
   const { open, ask, judged, answered } = createPost(story, moods, favors, { brief, decide, deliver, isGone, isReplaced }, { random, clock, hold })
   const stateOf = (run: Run): State => {
     const state = story.states[run.state]
@@ -305,28 +307,6 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   }
   /** What is finished today, for the answers. A floor takes as long as three pictures. */
   const worked = (run: Run) => run.sets.reduce((n, id) => n + doneIn(run, setOf(run, id)) * (story.sets[id].type === 'lights' ? 3 : 1), 0)
-
-  /** Who is kept in the machine: everybody who is gone, or somebody else by now. Bett said so herself, on day 5. */
-  function kept(run: Run): [string, number][] {
-    const file = (id: string) => { const [first, last] = story.people[id].name.split(' '); return `${last} ${first[0]}` }
-    const lost = Object.keys(story.people).filter((id) => isGone(run, id) || isReplaced(run, id))
-    return [...story.kept ?? [], ...lost].map((id): [string, number] => [file(id), 1 + run.mail.filter((m) => ('text' in m ? story.mails[m.text].from : 're' in m ? m.from : '') === id).length])
-  }
-  function type(p: Progress, line: string) {
-    const { run } = p, screen = run.screen
-    if (!screen) return
-    // On the white page nothing answers, whatever is typed, except for one word.
-    if (!screen.open) { if (/^\W*open\W*$/i.test(line)) { run.screen = { open: true, lines: ['bureau', 'Everything is where it was.', 'list, count, close'] }; signal(p, 'opened') } else { const tries = (screen.tries ?? 0) + 1; run.screen = { open: false, lines: tries < 3 ? [] : ['There is a page about this in Training, at the bottom of the list.'], tries } } return }
-    // It learns from the second time, as Pike says.
-    if (isWord(line)) {
-      const again = run.signals.includes('typedWord')
-      run.screen = { open: true, lines: [...screen.lines, `> ${line}`, again ? 'Thank you. We have it now.' : 'We do not know that word. Could you write it again, please?'].slice(-40) }
-      return signal(p, again ? 'taughtWord' : 'typedWord')
-    }
-    const said = machine({ employee: 'YOU', kept: kept(run), answered: run.signals.includes('answeredLetter') }, line)
-    if (said) run.screen = { open: true, lines: [...screen.lines, `> ${line}`, ...said].slice(-40) }
-    else delete run.screen
-  }
 
   function change(p: Progress, a: Action): void {
     if (a.type === 'goBack') {
