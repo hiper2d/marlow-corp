@@ -92,6 +92,8 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 
 ### Remarks from strangers
 
+Only what is open or declined. What was fixed is in version control.
+
 **The menu, three strangers.** Fixed: Log in was clickable while empty, no New game in the Start menu, no login after turning on, "Tap to skip" on phones, the taskbar covered the focus, Escape, and a starting slip that was lost with the tab. Declined: the Policies are long (that is the joke). Later: arrow keys in the Start menu, no message after a wrong label on day 1, "Music 6" says nothing, the assistant's empty shape looks like a missing picture, Continue opens the inbox and not the picture.
 
 **The dinner, round 1 (2026-12-29).** Two strangers, fake writer. The careful one got to the start of day 4, the impatient one (phone, always the wanted answer, no mails) to day 6. **Neither named Bett, so her return has only been played by the script.** Both can say what happens to her. The impatient one remembers her on the chair, staring, and saw the line with her name "and still took the points".
@@ -105,7 +107,6 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 *The skimmer on a phone finished, wrote two mails, and got Bett back.* Said why: "each time I said her name she could move a bit". Best shock: Bett behind the glass. Remembers the four dinners. Would go on "right away".
 - [ ] The score fell from 89 to 51 and "only a notice followed, so I stopped caring". They played without Wendy's new mail. Ask the next ones.
 - [ ] The last train that ignores the choice: "unfair, but good unfair". On paper the choice counts. Think again before changing it. One line of text is easy to miss, a picture would help.
-- [x] (2026-12-31, Nev writes to everybody in the evening) The false Nev on day 5: the correction showed a third line, so it looked like a mistake and not like a lie.
 - [ ] "You" pictures on day 6 where all four lines say "you" are a guess for somebody who doesn't write.
 - Not clear to them, and all right: who Martin is, whether Colm can come back.
 
@@ -122,7 +123,6 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 
 *The trusting one (days 1 to 3 and the first picture of day 4, in 9 minutes) would go on "at once", to find out what happened to Bett.* Best: five people looking at the player, and the cardigan mail. Saw at once that the new Bett isn't Bett. "The lines seem to decide what is true, not describe it."
 - Declined 2026-12-31: Wendy goes from "likes you" to "isn't sure" on day 3 and nothing says why. Alex wants to guess what moves people.
-- [x] (2026-12-31, it sits under the menu now) The parrot's bubble covers text of the inbox on days 3 and 4.
 - [ ] The new Bett offers help with all pictures, and a question about four lines got only "Noted." Maybe the stand-in answers. Look at it.
 - [ ] Felt guilty about Bett without knowing why, and suspects "An empty desk" again. Ruta's mail about it comes later on day 4.
 - Declined: Helpdesk refuses a request nobody made (that is the joke).
@@ -145,14 +145,9 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 
 **Alex, 2026-12-31, 13:29 UTC (high (Alex)).** The picture of the red page is here now, the fix covers it.
 
-- [x] **What people want is a secret,** also on the debug page: the list "What moves it?" and what a mail was taken for are gone. The step, the mail and "No verdict" stay. Never explain a motive to him, not even behind spoiler bars.
 - **How a mail is judged: he works it out with Simona. Don't change `judge.ts`, `SURE` or the `talk` questions in `moods.json` before that.** His remark, "small talk question is too aggressive", as I read it: too much is put down as small talk and counts for nothing. It says so in the data: a greeting, small talk, a question about people or work and a request for help are all step 0 for everybody but the Helpdesk. For their talk: (1) two questions in place of one, how friendly the mail is and whether it touches what this person cares about; (2) friendly mails add up slowly, the right kind moves at once; (3) mails under `SURE` move nothing today, a clear first and second place could.
 - **UI testing. Why nobody saw the red page:** the color came on 2026-12-30 with a change for the second version. The page is only in the first one, and every stranger since then played the second. `play.mjs` had pictures of it, and nobody looked.
-  - [x] `test/looks.mjs`: every screenshot of every browser play is a check now (text that can't be read, missing pictures, a page wider than the window). With the bug put back, `play.mjs` fails at the red page. It found one more at once: with the debug items the music button was off the screen on a phone
-  - [x] (2026-12-31) `npm run plays` and `npm run sheet`: 64 screens on a computer, 61 on a phone, side by side. Two testers have looked, see "The sheet" below. The rule: before every push that touches `style.css` or a shared component a tester who knows nothing looks at the whole sheet with one question: what looks broken?
   - [ ] `test/next.mjs` failed once in seven runs, on day 7, because the server refused a request. It didn't say why; now it prints the server's message (300 requests a minute?)
-  - [x] after such a change one stranger plays the version that is online, too, on a phone
-  - [x] every stranger says about every new page what looks wrong, before they say anything about the story. Put it into the briefing
 
 **Day 7, round 1 (2026-12-30, night).** Two strangers, days 6 and 7, fake writer.
 
@@ -169,23 +164,12 @@ The careful one (desktop, reads everything, writes back) finished on 49%, kept R
 **Day 7, round 2 (2026-12-31).** Days 6 and 7, fake writer.
 
 The dutiful one (phone) finished on 100%, took "seven" and lost Ruta, and **switched Colm's light off**. "The form said so. Leave it on was there, so that one is on me. 100% felt like an accusation." Best: Ruta on the chair at clocking out, and Nev who can't find the switch. Would replay day 7 and leave the light on.
-- [x] A lamp went out in the text and both were lit in the next picture. It goes out somewhere else now, as their mails say.
-- [x] "Was that you?" lay above "That was my radio". Turned round.
-- [x] The button under the survey was cut off on a phone.
-- [x] Flat pictures on day 7, the third player who says so. The last three want a line that is untrue now, and the last of them is about the player.
-- [x] (nobody had said it, I noticed) The right command and a wrong one got the same answer. The right one rings now.
 
 The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left Colm's light on ("his happy mail was worth it"), **got Pike's address from Nev and the command from Pike, and typed it in.** "I want to know what answers there." Best: the last train that writes down "that this was your choice". Would go on at once.
-- [x] An invented machine got the same answer as the right one. I had just changed that, this player still had the old one.
-- [x] "Try again after work", after clocking out. It says "No route today" now, and Pike says that he never found out what it's waiting for.
-- [x] (2026-12-31: 40 in the second version, see "The mail limit" below) **20 mails a day are too few for somebody who likes people** (the second version is about writing): used up on day 6 before the two pictures that need a friend. There is a warning from five left on, but it doesn't help then. Measure what a mail costs, then raise it for the second version only, or keep one hint free. The 5 dollars stay.
-- [ ] "They took the coat", and in the small dark picture it still hangs there.
 - [ ] The train never moves, the picture just changes.
 - Declined: the parrot repeats its last line when clicked (wanted like that).
 
 **Round 3 (2026-12-31), day 7 only,** an honest one on a desktop, with the new lines and the light panel. From 95% to 65%, left Colm's light on, would go on: "I want that address." Refused all three untrue lines. "You are sitting in front of it. I won't sign myself away. Best one." Best scare: somebody took the coat. Worked out alone who writes which lines. Tried the terminal, asked Colm and the Helpdesk for the address, and didn't think of asking for whoever writes the lines.
-- [x] "This light could not be switched off", but it was the player who left it on.
-- [x] (2026-12-31, its lines are about the player's own room now) The third picture is still dull. Two harmless ones less would do, but they carry points (see "Before day 8 is written").
 - [ ] D.P. in the terminal is the only trace of Pike for somebody who has never heard of him. Look at it with real answers: does Nev lead there?
 - Declined: `portal.exe` leaves without a word (it starts the portal), a fresh reply doesn't hold anybody back at clocking out.
 
@@ -220,10 +204,10 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 - [x] A mail that nobody could write for more than a whole day is given up, so the portal doesn't say "slow today" for days
 - [x] Choose the image didn't fit on a low screen, and the picture that matters could be below the edge
 - [ ] Complained that nobody helped with pictures: of about ten tries one worked. Mostly the fake judge, but look at it with real ones
-- [ ] Day 1: the desk. Day 2: cat, mailbox, picnic. Dull again. They teach the rule, so rather cut one than make it strange
-- [ ] "Send answers" is below the edge after a correction (survey on day 3 and 4). The page scrolls, nothing shows it
-- [ ] Bett asks about the cardigan picture after the player has written to her about it (`cardigan`, day 3)
-- [ ] Gordon says one can write remarks, and there is no place to do it
+- [x] (2026-12-31) Day 2: mailbox and picnic are cut, eight pictures are left. The desk of day 1 stays, day 3 needs it
+- [x] (2026-12-31) "Send answers" was below the edge after a correction. It stays at the bottom now
+- [x] (2026-12-31) Bett asked about the cardigan after the player had written to her about it. A third version of the mail, `cardiganstill`
+- [x] (2026-12-31) Gordon said that one can write remarks. He says now that new people don't get a field for it yet
 - Not changed: feelings that move without a reason given. Alex wants to guess, and the fake judge got two of them wrong
 
 **The mail limit (2026-12-31).** Worked out from the prices of the models and the real length of the prompts, with a guess of 700 tokens for each answer: a mail costs about 0.1 cents, to Bett or Ruta after sixty mails 0.25, the judge 0.01 to 0.02. A player who uses all 40 costs about 5 cents a day, so 5 dollars are enough for about 100 of them. Not measured with real models.
@@ -408,10 +392,10 @@ For the improvement round over days 1 to 9:
 
 - From a sociable stranger, 2026-12-30, first version, days 1 to 5 ("I never wanted to stop"; best moment the radio that could not be corrected):
   - [x] Ruta introduced herself on day 4 to somebody who had written with her for a day. She has a fourth mail now, online.
-  - [ ] Day 3: two labels that aren't plain weren't corrected, later ones were. The rule looks random (p25 has two right lines).
-  - [ ] Gordon's answer on day 3 speaks of the cardigan and the waving woman before the pictures are open.
-  - [ ] Bett says "I put four" about the doors, and there is no such line.
-  - [ ] Starting a new game makes the browser forget the old employee.
+  - [x] (2026-12-31) Day 3: labels that aren't plain weren't corrected in p25 and p26. Only the plain line is right now, in both versions.
+  - [x] (2026-12-31) Gordon spoke of the cardigan before the picture was open. He waits until the set is done (`?-todo_set03`).
+  - [x] (2026-12-31) Bett says "I put four" about the doors, and there was no such line. Now there is one. It is true and costs five points, and on day 3 the picture answers it.
+  - Declined: starting a new game makes the browser forget the old employee. It says so and asks first.
   - Dull: pictures 5 to 9 of day 1, Lost property. Couldn't write to whoever signs nothing in the remarks, and wanted to.
 
 - A warning before MARLOW wins (`known`, `nearlyKnown`): does a player understand it?
@@ -425,7 +409,7 @@ Fixed 2026-12-26: the four things from day 9 (Gordon on the toaster, Bett's "som
 ## Tech debt
 
 - ai-agents logs mails to the console, silenced in `server/models.ts`. Alex has the spec (channel, 2026-12-26). When a new version is out: update, use `content: false`, remove the workaround, keep the test.
-- `engine.ts` has about 500 lines, since the white page moved to `server/screen.ts` (2026-12-30). Next could be what the player sees (`view`, `letter`, `badgeOf`, `helper`).
+- `engine.ts` has about 470 lines, since the assistant moved to `server/helper.ts` (2026-12-31). Next could be the rest of what the player sees (`view`, `letter`, `badgeOf`).
 - The judge of the first version still sees one mail alone. If the change works with real answers in the second, take the `story.edition` out of `earlierMail` in `server/brief.ts`.
 - A pressed button is disabled at once in the tasks. Tried with a keyboard on 2026-12-28: nothing has the focus then, but Tab goes on inside the new task, so one can play. What a screen reader says is still untested (feature "Clues without pictures and sounds").
 - The map is generated in one long file (`tools/docs.ts`), fine for now.

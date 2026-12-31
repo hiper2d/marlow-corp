@@ -1,8 +1,6 @@
 # Designer's notebook (spoilers)
 
 ## Decisions
-- Rejected first idea: the AI is trapped and begs the labeler for help. Everyone made that one.
-  Here a person begs, and it looks like the AI's trick.
 - Replacement = same history, swapped system prompt, plus the traits the player picked.
 - Alex, 2026-12-25: psychologically disturbing, slow burn, evil mystery, mystical. No gore,
   no physical hurt, nothing sexual. No windows, no clock.
@@ -49,7 +47,6 @@
 ## Days 6 and 7 (2026-12-26)
 - **Holding somebody has to be done again every day,** and there is one more person than there are hands. That is the whole second week. It needs no new rule, only the old one and a second name.
 - The rule of the day moved from "sees less" to "nobody worries" to "quiet" to "you" to "we". That row is the plot. Day 8 has to go somewhere after "we": probably the player's own habit.
-- The other porter: he isn't a threat, he's company, and he walks over the letters while you try to read them. That came by itself.
 - Writing teaches MARLOW, and the player can't know. A player with 16 mails a day would have been "promoted" after day 6 without any sign. **It needs a sign before it needs a number.** Counted again with nine days: 260 now, because ten mails a day would have ended the game one evening before the last day.
 
 
@@ -170,3 +167,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 **2026-12-31, morning.** For days I had pictures of every screen and looked at none of them. Side by side it took a stranger half a minute to see a parrot standing in a teal hole. Another one saw that the envelope had its flap upside down.
 - Ruta didn't answer for four days because she had said "one". A broken mail is indistinguishable from a character who is hurt, and the player believed it was the story. That is good to know, and no excuse.
 - The impatient one stayed for the cardigan. It comes at the end of day 3. Whoever leaves on day 1 has met a dog, a cake and a desk.
+
+**2026-12-31, afternoon.** For a week Bett said "I put four" about the doors, and there was no line with four in it. Now there is, and it is true, and it costs five points on the first day. On day 3 the picture answers: "You counted four. We have counted again."
+- Behind the coat in the hallway hung a pair of shoes, a hand's breadth above the floor. I had looked at that photo ten times. When the coat goes, they go, too, and the pair on the floor stays.

@@ -1,4 +1,4 @@
-// browser.mjs for the plays: every screenshot is also a check of the page. It fails when a text can't be read on what is behind it, when a photo is missing, or when the page is wider than the window.
+// browser.mjs for the plays: every screenshot is also a check of the page. It fails when a text can't be read on what is behind it, when a photo is missing, when the page is wider than the window, or when a button or a picture has no name for a screen reader.
 // Lost property was red for a day (2026-12-30) although two scripts had pictures of it: nobody looked at them.
 import { basename } from 'node:path'
 import { open as plain } from '../browser.mjs'
@@ -12,8 +12,11 @@ const LOOK = `(() => {
   const texts = [...document.querySelectorAll('body *')].filter((e) => !e.closest('svg, script, style, .stripe, :disabled') && [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) && seen(e))
   const pale = texts.filter((e) => { const b = behind(e); if (!b) return false; const [x, y] = [light(getComputedStyle(e).color), light(b)].sort((a, b) => b - a); return (x + .05) / (y + .05) < 3 })
   const gone = [...document.images].filter((i) => i.complete && !i.naturalWidth && seen(i))
+  // What a screen reader would say about it. A picture of nothing has alt="".
+  const name = (e) => (e.getAttribute('aria-label') || e.innerText || e.title || [...e.labels ?? []].map((l) => l.innerText).join(' ') || [...e.querySelectorAll('img[alt], svg[aria-label]')].map((i) => i.alt || i.getAttribute('aria-label')).join(' ')).trim()
+  const mute = [...document.querySelectorAll('button, a[href], input, textarea, select')].filter((e) => seen(e) && !name(e)), blind = [...document.images].filter((i) => !i.hasAttribute('alt'))
   const wide = document.documentElement.scrollWidth - innerWidth
-  return [...pale.map((e) => 'can\\'t be read: ' + e.textContent.trim().slice(0, 40)), ...gone.map((i) => 'missing picture: ' + i.src), ...(wide > 0 ? ['wider than the window by ' + wide] : [])]
+  return [...pale.map((e) => 'can\\'t be read: ' + e.textContent.trim().slice(0, 40)), ...gone.map((i) => 'missing picture: ' + i.src), ...mute.map((e) => 'has no name: ' + e.outerHTML.slice(0, 80)), ...blind.map((i) => 'no alt: ' + i.src), ...(wide > 0 ? ['wider than the window by ' + wide] : [])]
 })()`
 
 export async function open(...args) {
