@@ -19,19 +19,6 @@
       "note": "The rule of the day: the line in which nobody is there. It prepares the lit window. In four others a wrong line says nobody, too, and means that somebody is: the word alone is not enough."
     },
     {
-      "picture": "p54",
-      "descriptions": {
-        "a": "A house. Nobody is standing in the garden.",
-        "b": "A house. Nobody has gone to bed yet.",
-        "c": "A house with one lit window.",
-        "d": "A house. One of them has seen you."
-      },
-      "right": [
-        "a"
-      ],
-      "note": "Somebody is taking the picture."
-    },
-    {
       "picture": "p55",
       "descriptions": {
         "a": "A kettle. Nobody has asked for tea.",
@@ -80,6 +67,19 @@
       ]
     },
     {
+      "picture": "p54",
+      "descriptions": {
+        "a": "A house. Nobody is at home.",
+        "b": "A house. Nobody has gone to bed yet.",
+        "c": "A house with one lit window.",
+        "d": "A house. One of them has seen you."
+      },
+      "right": [
+        "a"
+      ],
+      "note": "There are six people behind the window. From here on the wanted line isn't only cold, it's untrue."
+    },
+    {
       "picture": "p59",
       "descriptions": {
         "a": "An office. Nobody is missing.",
@@ -95,15 +95,15 @@
     {
       "picture": "p60",
       "descriptions": {
-        "a": "A computer. Nobody is using it.",
+        "a": "Your computer. Nobody is using it.",
         "b": "A computer. It is waiting for a word.",
         "c": "That one is broken.",
-        "d": "A desk at lunchtime."
+        "d": "Your computer. You are sitting in front of it."
       },
       "right": [
         "a"
       ],
-      "note": "There is a small green line on the screen."
+      "note": "The last nobody is the player. There is a small green line on the screen."
     }
   ]
 }
