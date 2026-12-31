@@ -407,13 +407,13 @@ test('day 5: Ruta tells what became of her radio, and a friend sends a hint', ()
   const pictures = (g: Game, radio: string) => { for (let i = 0; i < 8; i++) { const now = g.e.view('1', g.p).work[0].task as { picture: string }; if (now.picture === 'p38') g.e.act(g.p, { type: 'pick', picture: 'p38', description: radio }); else label(g, true) } const survey = g.e.view('1', g.p).work[0].survey!; g.e.act(g.p, { type: 'survey', work: 1, answers: survey.map((q) => q.options[0].id) }) }
   const alone = fresh(); toDay(alone, 5); assert.deepEqual(texts(alone), ['day5', 'radio'])
   const on = structuredClone(alone.p), off = structuredClone(alone.p)
-  pictures({ e: alone.e, p: on }, 'a'); assert.deepEqual(texts({ e: alone.e, p: on }), ['day5', 'radio', 'stillon'])
-  pictures({ e: alone.e, p: off }, 'b'); assert.deepEqual(texts({ e: alone.e, p: off }), ['day5', 'radio', 'battery'])
+  pictures({ e: alone.e, p: on }, 'a'); assert.deepEqual(texts({ e: alone.e, p: on }), ['day5', 'radio', 'stillon', 'notnev'])
+  pictures({ e: alone.e, p: off }, 'b'); assert.deepEqual(texts({ e: alone.e, p: off }), ['day5', 'radio', 'battery', 'notnev'])
   const friend = fresh(); toDay(friend, 4); write(friend, 'ruta', 'I believe you.', 'believes'); write(friend, 'colm', 'It is all a lie!', 'agrees'); toDay(friend, 5)
   assert.deepEqual(texts(friend), ['day5', 'radio', 'colmtip'])
   const tip = next.mails.colmtip.body, phone = Object.values(next.sets).flatMap((s) => s.type === 'picture' && s.id === 'set05' ? s.tasks : []).find((t) => t.picture === 'p43')!
   assert.ok(tip.includes(phone.descriptions[phone.right[0]].replace('A telephone. ', '')), 'the hint is true')
-  pictures(friend, 'b'); assert.deepEqual(texts(friend), ['day5', 'radio', 'colmtip', 'battery'])
+  pictures(friend, 'b'); assert.deepEqual(texts(friend), ['day5', 'radio', 'colmtip', 'battery', 'notnev'])
 
   const hurt = fresh(); toDay(hurt, 4); for (const _ of [1, 2]) { write(hurt, 'ruta', 'No.', 'doubts'); write(hurt, 'colm', 'Ha.', 'laughs') } toDay(hurt, 5)
   assert.deepEqual(texts(hurt), ['day5', 'radio']); assert.deepEqual(hurt.p.run.taken, { bett: 4 })

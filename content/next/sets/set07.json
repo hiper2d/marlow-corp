@@ -34,8 +34,8 @@
       "picture": "p57",
       "descriptions": {
         "a": "A room. Nobody was reading.",
-        "b": "The door in the window is open.",
-        "c": "A room. Somebody has just put the book down.",
+        "b": "A window at night. The door behind you is open.",
+        "c": "A room. You have just put the book down.",
         "d": "A living room at night, seen in a window."
       },
       "right": [

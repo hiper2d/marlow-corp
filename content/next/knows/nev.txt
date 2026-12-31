@@ -26,6 +26,7 @@
 - ?helpdesk_good_up You used the assistant again, for the birdcage. You didn't like the line.
 # 5
 - You didn't touch the assistant today. Somebody typed into it all the same, about a picture of a window, and wrote "Nev again". There was an exclamation mark in it. You have never in your life used one. If the player mentions it, tell them that it wasn't you and that the line is wrong.
+- ?got_notnev You have written to the player about it. It came from the assistant itself, and nobody was logged in there. You have unplugged it. It is still running.
 - The mail program shows how long people take to write a mail. Bett Kowal used to take eleven minutes. Now it says zero.
 - ?ruta_replaced Ruta Sandell's mails say zero as well, since last night.
 - ?colm_replaced Colm Fairley's mails say zero as well, since last night. He used to take forty minutes and start three times.

@@ -120,7 +120,7 @@ label { display: block; margin-bottom: 12px; }
 .sound { position: relative; display: grid; }
 .volume { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 2; width: 260px; padding: 14px; }
 .volume input { min-height: 44px; padding: 0; background: none; box-shadow: none; accent-color: var(--title); }
-.page { grid-area: page; padding: 20px 20px 30px; overflow-y: auto; }
+.page { grid-area: page; padding: 20px; overflow-y: auto; }
 nav a { display: flex; align-items: center; gap: 12px; padding: 10px; color: #000; text-decoration: none; }
 nav a[aria-current] { box-shadow: var(--in); background: #dcdcdc; }
 
@@ -351,6 +351,8 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
   ::-webkit-scrollbar { width: 18px; height: 18px; }
   ::-webkit-scrollbar-track { background: repeating-conic-gradient(#fff 0 25%, var(--face) 0 50%) 0 0 / 2px 2px; }
   ::-webkit-scrollbar-thumb { background-color: var(--face); box-shadow: var(--out); }
+  /* The terminal had none. */
+  html:has(.screen)::-webkit-scrollbar, .screen::-webkit-scrollbar { width: 0; }
 }
 /* Under the menu, where nothing is that it could cover. A low window has no room there, so there it stays on the right, and whatever lies under it can be scrolled free. */
 @media (min-width: 701px) and (max-height: 719px) { .portal:has(.bubble) .page { padding-bottom: 230px; } }

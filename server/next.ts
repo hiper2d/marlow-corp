@@ -95,12 +95,14 @@ export const next: Story = {
     },
     day5evening: {
       day: 5,
-      title: 'Is the radio on?', about: 'Ruta says what became of her radio.',
+      title: 'Is the radio on?', about: 'Ruta says what became of her radio, and Nev that somebody else used his name in the assistant.',
       enter: [
         { mail: 'stillon', when: { all: [RADIO_ON, no({ taken: 'ruta' })] } },
         { mail: 'battery', when: { all: [RADIO_OFF, no({ taken: 'ruta' })] } },
+        // Two test players took the wrong line for a mistake of the game, so somebody says it.
+        { mail: 'notnev' },
       ],
-      clockOut: [{ all: [{ workDone: true }, { read: 'day5' }, ...['yournumber', 'radio', 'stillon', 'battery'].map(readIfGot)] }],
+      clockOut: [{ all: [{ workDone: true }, { read: 'day5' }, ...['yournumber', 'radio', 'stillon', 'battery', 'notnev'].map(readIfGot)] }],
       blocked: 'Your work for today is not finished, or you have unread mail.',
     },
     day6: {
