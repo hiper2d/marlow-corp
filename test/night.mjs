@@ -1,4 +1,4 @@
-// node test/night.mjs: the night round of day 7 in a real browser. The desktop leaves the last light on, the phone switches it off. Screenshots land in shots/.
+// node test/night.mjs: the night round of day 7 in a real browser. The desktop leaves every light on, the phone switches every one off. Screenshots land in shots/.
 import { tmpdir } from 'node:os'
 import { spawn } from 'node:child_process'
 import { mkdtempSync } from 'node:fs'
@@ -17,7 +17,7 @@ await Promise.all([['desk',1280,900,'localhost',1,'on'],['phone',390,844,'127.0.
  const text=await fetch(`http://${host}:${API}/api/login`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({employee:'80000'+n,password:'night-'+n})}).then(r=>r.text())
  const token=JSON.parse(text).token; if(!token) throw new Error(text)
  await p.eval(`localStorage.clear(),sessionStorage.clear(),sessionStorage.setItem("marlow-on","1"),localStorage.setItem("marlow-token",${JSON.stringify(token)})`);await p.goto(url+'#labeling')
- for(let i=1;i<5;i++){await until(`document.body.innerText.includes("Light ${i} of 4")&&document.querySelector(".night .picture")?.naturalWidth>0&&!document.querySelector(".night .row button").disabled`);await S(i);await p.click(`.night [data-id=${i===4?last:'off'}]`)}
+ for(let i=1;i<5;i++){await until(`document.body.innerText.includes("Light ${i} of 4")&&document.querySelector(".night .picture")?.naturalWidth>0&&!document.querySelector(".night .row button").disabled`);await S(i);await p.click(`.night [data-id=${last}]`)}
  await until('document.querySelector(".changed img")?.naturalWidth>0&&!document.querySelector(".night")');await S('end')
  // The way out in front: the desktop, and the terminal behind it.
  await p.eval('location.hash="menu",1');await until('document.querySelector(".start button")');await p.click('.start button');await until('document.querySelectorAll(".start nav button").length===2');await S('start')

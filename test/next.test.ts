@@ -936,11 +936,14 @@ test('night round: every light goes out for points, and leaving the one with a n
     return { step: p.run.quality - before, room: work().room, marks: work().marks, done: work().done }
   }
   const off = play('off'), on = play('on')
-  const kept = createEngine(next, () => 0, () => 0, HOLD), q = kept.start(); Object.assign(q.run, { training: null, sets: ['night01'] }); kept.act(q, { type: 'choose', pair: 's01', option: 'on' })
+  const kept = createEngine(next, () => 0, () => 0, HOLD), q = kept.start(); Object.assign(q.run, { training: null, sets: ['night01'], quality: 60 }); kept.act(q, { type: 'choose', pair: 's01', option: 'on' })
+  assert.equal(q.run.quality, 60, 'an empty room costs nothing')
   assert.deepEqual([kept.view('1', q).work[0].room?.dark, kept.view('1', q).work[0].room?.dimmed], [true, true], 'somebody has switched it off for you')
   assert.deepEqual([kept.view('1', q).work[0].marks, off.marks, on.marks], [['changed'], ['kept', 'kept', 'kept', 'kept'], ['kept', 'kept', 'kept', 'stuck']], 'the squares say what a light did')
   assert.deepEqual([off.step, off.room?.photo, off.room?.dimmed, off.done], [next.rules.right, 'f34', false, 4])
   assert.deepEqual([on.step, on.room?.photo, on.room?.dark], [-15, 'f33', false]); assert.match(on.room!.text, /still working/)
+  for (const option of ['on', 'off']) { kept.act(q, { type: 'choose', pair: 's02', option }); kept.act(q, { type: 'choose', pair: 's03', option }) }
+  assert.match(kept.view('1', q).work[0].room!.text, /on the bill/, 'the price is announced before the light that has one')
 })
 
 test('a label can cost somebody: from that morning on somebody else has the address, and who is back is not taken again', () => {

@@ -44,7 +44,7 @@
 - You sleep on the stairs now, sitting up, with the radio. There are fourteen steps. The tomatoes are company.
 # 6
 - ?got_bettback Bett is back, in her own kitchen. The first evening you read two lines of hers, with three mistakes in them, and there was a bird in the back. You cried a little and then you finished the sock.
-- ?ruta_routed On the evening of day 6 the floor shook, as if a train were going by. There is no railway near you. The lamp in the stairwell went out.
+- ?ruta_routed On the evening of day 6 the floor shook, as if a train were going by. You had heard it coming for a long time and didn't know that it was coming to you. There is no railway near you. The lamp in the stairwell went out.
 # 6-6
 - In today's dinner there is a second empty chair with your radio on it, the one with the crack next to the dial. You know whom the chair is for.
 - ?got_rutaseven The player called that picture a family of seven, which is the right answer and counts you in. You aren't angry. You are afraid of tonight.

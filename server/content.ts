@@ -54,7 +54,7 @@ export type TrainSet = { id: string; type: 'train'; level: number; intro: string
 /** One line and four photos. `names`: whoever chooses this one has said that this person isn't nobody. */
 export type ImageText = { id: string; line: string; images: Record<string, { photo: string; alt: string }>; right: string[]; names?: Record<string, string> }
 export type ImageSet = { id: string; type: 'image'; level: number; intro: string; /** Said at the end, if the last answer was the one that is wanted. */ outro?: string; tasks: ImageText[] }
-/** One light that is on. `off` and `on`: what is said after switching it off or leaving it on. `dark`: the photo without the light; if it's missing, the page dims the first one. `cost`: what leaving it on costs, if it isn't the usual. */
+/** One light that is on. `off` and `on`: what is said after switching it off or leaving it on. `dark`: the photo without the light; if it's missing, the page dims the first one. `cost`: what leaving it on costs. Without one it costs nothing, and somebody else switches it off. */
 /** `gone`: the photo that is dimmed if somebody else has switched it off, because they took something with them. */
 export type SwitchText = { id: string; photo: string; dark?: string; gone?: string; alt: string; line: string; off: string; on: string; cost?: number }
 export type SwitchSet = { id: string; type: 'switch'; level: number; intro: string; tasks: SwitchText[] }

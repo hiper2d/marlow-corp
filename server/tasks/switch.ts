@@ -15,9 +15,8 @@ export const night = ({ story }: Tools): Kind<'switch'> => ({
     const now = a.type === 'choose' && find(a.pair)
     if (!now || ![OFF, ON].includes(a.option)) return null
     run.choices[a.pair] = a.option
-    // Every light is supposed to go out. A person costs more than a lamp.
-    const right = a.option === OFF
-    return !right && now.task.cost ? { points: -now.task.cost, learned: 0 } : marked(story, right)
+    // Every light is supposed to go out. An empty room left on costs nothing, somebody else sees to it. A person does.
+    return a.option === OFF ? marked(story, true) : { points: -(now.task.cost ?? 0), learned: 0 }
   },
   after(run, set) {
     const last = set.tasks.filter((t) => Object.hasOwn(run.choices, t.id)).at(-1)
