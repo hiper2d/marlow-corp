@@ -110,6 +110,20 @@ export function createView(story: Story, { moodAt, slipping }: ReturnType<typeof
   /** Nobody has to find these. Only once they would answer: in the first version the Helpdesk is silent on day 1. */
   const offices = (run: Run) => (story.offices ?? []).filter((x) => voices(run, x).length).map((x) => story.people[x].address)
 
+  /** The mails that a condition wants read and that lie unread in the inbox. */
+  const unread = (run: Run, c: Condition): SavedMail[] => 'all' in c ? c.all.flatMap((x) => unread(run, x)) : 'any' in c ? c.any.flatMap((x) => unread(run, x))
+    : 'read' in c ? run.mail.filter((m) => 'text' in m && m.text === c.read && !m.read) : []
+
+  /** Why one can't go home yet. Once the work is done it says which mail, or that it is the training. */
+  function missing(run: Run): string {
+    const { clockOut, blocked } = stateOf(run)
+    if (clockOut.some((c) => holds(run, c))) return 'Your training is not finished.'
+    const mails = [...new Set(clockOut.flatMap((c) => unread(run, c)))]
+    if (!mails.length || !run.sets.every((id) => finished(run, id))) return blocked
+    const { from, subject } = letter(run, '', mails[0]), more = mails.length - 1
+    return `You have unread mail: "${subject}" from ${from}${more ? `, and ${more} more` : ''}.`
+  }
+
   /** Built field by field: nothing reaches the client unless it is named here. */
   function view(employee: string, p: Progress): View {
     const { run } = p
@@ -125,7 +139,7 @@ export function createView(story: Story, { moodAt, slipping }: ReturnType<typeof
       easy: run.ending === 'promoted' ? (story.easy ?? []).map(([picture, text]) => ({ picture, alt: story.pictures[picture], text })) : [],
       quality: run.quality,
       mornings: p.mornings.map((m) => m.day),
-      clockOutBlocked: canClockOut(run) ? null : stateOf(run).blocked,
+      clockOutBlocked: canClockOut(run) ? null : missing(run),
       mail: run.mail.map((m) => ({ ...letter(run, employee, m), day: m.day })),
       sent: run.sent.map((s) => ({ id: s.id, to: s.to, subject: s.subject, body: s.body, state: sentState(run, s) })),
       nextMail: run.waiting.length ? Math.max(0, Math.ceil(Math.min(...run.waiting.map(due)) / 1000)) : null,

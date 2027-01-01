@@ -1070,3 +1070,16 @@ test('whoever switches off the light over the coat for the player takes the coat
   const photo = (option: string) => { const g = fresh(); Object.assign(g.p.run, { day: 7, state: 'day7', training: null, sets: ['night01'] }); for (const id of ['s01', 's02']) g.e.act(g.p, { type: 'choose', pair: id, option }); return g.e.view('1', g.p).work[0].room }
   assert.deepEqual([photo('off')?.photo, photo('on')?.photo], ['f15', 'f35']); assert.match(photo('on')!.text, /took the coat/)
 })
+
+test('the page for clocking out says which mail is missing, and that an extra training is', () => {
+  const g = fresh(); toDay(g, 6)
+  const why = () => g.e.view('1', g.p).clockOutBlocked
+  assert.equal(why(), 'Your work for today is not finished.')
+  Object.assign(g.p.run, { state: 'day6evening', sets: [], training: null })
+  g.p.run.mail = ['day6', 'mugsboth', 'bettseat'].map((text, i) => ({ id: `m${i + 1}`, day: 6, read: i === 0, text }))
+  assert.equal(why(), `You have unread mail: "${next.mails.mugsboth.subject}" from Gordon Teague, and 1 more.`)
+  g.e.act(g.p, { type: 'readMail', id: 'm2' }); assert.equal(why(), `You have unread mail: "${next.mails.bettseat.subject}" from Bett Kowal.`)
+  g.p.run.training = { id: 'names', right: 0, missed: false }
+  g.e.act(g.p, { type: 'readMail', id: 'm3' }); assert.equal(why(), 'Your training is not finished.')
+  g.p.run.training = null; assert.equal(why(), null)
+})
