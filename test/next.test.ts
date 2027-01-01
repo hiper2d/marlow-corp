@@ -497,8 +497,8 @@ test('day 6: whoever a train took writes about it, and Gordon counts who is left
   assert.deepEqual(evening(['ruta', 'colm']), ['day6', 'fourteen', 'colmnote', 'trainruta', 'traincolm', 'rutachair', 'mugsboth', 'bettseat'])
 })
 
-test('whoever was taken over lies, except about a radio or a note, where the wanted line is the unkind one', () => {
-  for (const s of Object.values(next.sets)) if (s.type === 'picture') for (const t of s.tasks) if (t.lie) assert.equal(t.right.includes(t.lie), ['p38', 'p46', 'p47'].includes(t.picture) && s.id !== 'set07', t.picture)
+test('whoever was taken over lies, except about a radio, a note or the chair with the radio, where the wanted line is the unkind one', () => {
+  for (const s of Object.values(next.sets)) if (s.type === 'picture') for (const t of s.tasks) if (t.lie) assert.equal(t.right.includes(t.lie), ['p38', 'p46', 'p47', 'n06'].includes(t.picture) && s.id !== 'set07', t.picture)
 })
 
 test('every state is described and can be reached, and no mail lies around unused', async () => {
@@ -763,7 +763,7 @@ test('Bett comes back on the evening of day 6 if her name was said three times, 
     }
   }
   // The first: whoever learns the rule from Ruta, on the evening of day 4.
-  for (const named of [['n07', 'v04', 'n06'], ['p21', 'p24', 'v04'], ['p24', 'v04', 'n06'], ['p21', 'p24', 'v04', 'n06']]) {
+  for (const named of [['n07', 'v04', 'n06'], ['p21', 'p24', 'v04'], ['p24', 'v04', 'n06'], ['p21', 'p24', 'v04', 'n06'], ['p21', 'p24', 'n07', 'v04', 'n06']]) {
     const { e, p } = play(named), mail = e.view('1', p).mail
     assert.equal(p.run.taken?.bett, undefined, named.join())
     assert.equal(p.run.ending, null); assert.equal(p.run.notices, 0, `${named.join()}: ${p.run.quality}`)
@@ -830,6 +830,14 @@ test('what Ruta calls today is only said on that day', () => {
     assert.deepEqual([of(/An ordinary day/), of(/tomatoes has turned/), of(/reading her old mails/), of(/this morning about the radio/), of(/stairs now/)], [2, 3, 4, 5, 6].map((d) => d === day ? 1 : 0), `day ${day}`)
     assert.equal(of(/she moves/), day < 4 ? 0 : 1, 'the rule about the name')
   }
+})
+
+test('a friend who comes back is still a friend, and only cools down for silence after that', () => {
+  const g = fresh(); toDay(g, 2); write(g, 'bett', 'I counted five, too.', 'sees'); toDay(g, 4)
+  const { run } = g.p; assert.equal(run.taken!.bett, 4)
+  const on = (day: number, back: boolean) => feels({ ...g, p: { ...g.p, run: { ...run, day, mail: [...run.mail, { id: 'm99', read: true, day: 6, text: 'bettback' }], ...(back && { taken: {}, back: { bett: { since: 4, mails: run.mail.length } } }) } } }, 'bett')
+  assert.deepEqual([on(6, true), on(7, true), on(8, true), on(9, true)], ['good', 'good', 'good', 'neutral'])
+  assert.equal(on(6, false), 'neutral', 'whoever is not back is not kept warm')
 })
 
 test('whoever comes back never wrote what somebody else sent from their address', () => {
