@@ -15,7 +15,11 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 - Fixed: a message on day 4 was cut off in the middle of a quote. Nobody knew on day 5 who Nev is: the mail of day 2 is signed by him now. Colm was forgotten between days 2 and 6: everybody gets a mail from him on day 5 (`threecats`). The training and Lost property were too long. Day 7 has seven pictures, because once one knows the rule the middle is dull. "A pair of gloves" cost points on day 4
 - Declined: "four doors" and "three people" are true and cost points (that is the game, and Bett redeems it). The last train costs five even for "Nobody" (good unfair). The box with the last correction stays on the page (one has to be able to read it). No rule on the morning of day 7 (Gordon is away). The repeated lines of the assistant and "Noted." come from the fake writer
 - Open: the gutters (day 2), the pool (day 3) and the window (day 6) are guesses for whoever has no friend. With the fake writer a friend answers "Noted.", so I can't tell if it feels fair. Only real models can show that
-- **Still to do:** nobody has gone through days 6 and 7 at a careful pace after days 1 to 5. Then the rest of the round: bugs and weak places in the code of the last two weeks, read as if somebody else had written it
+- A third, careful one on days 6 and 7 (the same day): cared most about Colm, found nothing broken. Fixed: the new Bett wrote of one more chair after it was gone. Open:
+  - Day 6, train 5: "She can hear it" sounds like the workers of train 2, who had heard it and stepped aside. So they sent it to Ruta to spare her. A strong trick or an unfair one? I like it, ask the next stranger
+  - Day 6, evening: two trains went over Ruta, and Gordon is glad that everybody is still there. They couldn't tell if the trains mattered. He could say that he heard them
+  - Day 7: "nobody else can switch it off", and then it goes off and on by itself. The first three lights cost five and have nothing at stake
+- **Still to do:** those three. Then "What comes next"
 
 ## What Alex has decided (high (Alex))
 

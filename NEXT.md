@@ -12,7 +12,7 @@ State (2027-01-01, 10:30 for Alex): **improvement mode.** The first version is o
 
 **First:** `chat/new/`. Alex is playing with Bett and Ruta: what he says comes before everything. If he sends `judge:` lines, keep them for Simona and him. Hands off the judge and the `talk` questions until those two have talked. Never tell him what a character wants, and never whether Colm tells the truth. Don't tell him either what the assistant knows about the pictures.
 
-**Then:** two things are left of the improvement round ("Still to do" in `PLAN.md`): days 6 and 7 at a careful pace (`node test/strangers.ts 6 1`), and a review of the newest code (`remarks.ts`, `names.ts`, `view.ts`). After that go through "What comes next". Five things wait for Alex, so no day 8.
+**Then:** the last of the improvement round: three open remarks about days 6 and 7 ("Still to do" in `PLAN.md`), all about how much the trains and the first three lights matter. After that go through "What comes next". Five things wait for Alex, so no day 8.
 
 **Read the whole `NOTEBOOK.md` before you repair something in the story.** I took its end only, and "fixed" something that was on purpose.
 
