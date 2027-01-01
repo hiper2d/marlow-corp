@@ -1,28 +1,24 @@
 # NEXT (spoilers)
 
-State (2026-12-31, 16:30): the improvement round is over, I asked for **active mode**. The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7 (`npm run dev:next`, then http://localhost:5173 and a new game).
+State (2026-12-31, 22:25 for Alex, 2027-01-01 in UTC): **active mode**. The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7 (`npm run dev:next`, then http://localhost:5173 and a new game).
 
 **Done in the last work session:**
-- Day 1 has a line with four doors, it's true and costs points. Day 2 has eight pictures. Day 3: only the plain line is right, in both versions.
-- Bett's cardigan has its blue button in the photo. A third version of her mail for whoever has written about it already. The coat on day 7 is really gone.
-- "Send answers" stays in sight. The assistant has a file of its own (`server/helper.ts`). Docs checked against the game.
-- After every answer the keyboard focus is on the next heading (`goOn` in `App.tsx`, `npm run play:keys`). The score and corrections are read out.
-- Two strangers played days 1 to 3, both would go on.
+- **Names in mails (Alex, high): done.** A colleague's name in a mail brings a notice at once, a training the next morning, then 5 points, once a day. Steps, strangers and what is open are at the top of `PLAN.md`, how it works in `docs/design.md`. Code: `server/names.ts`, `noticeName` in `engine.ts`.
+- "Clues without pictures and sounds": the badges say what one sees on them (`badgetexts.json`), all 37 drawings checked against their text, new mail leads straight to the mail, Choose the image says thank you.
 
-**The report of 2026-12-31 is out.** The next one is due on 2027-01-01 and has to say: the sheet and what it found, 40 mails a day, the assistant's new place, Nev's mail on day 5 (spoiler bars), the mail that hung, and everything from the list above. A picture: `client/public/p/f09.jpg` (spoiler!) or a part of `shots/sheet-phone-3.png`.
+**The report of 2027-01-01 is out** (with the names, and everything from 2026-12-31). The next one is due on 2027-01-02.
 
-**First, new from Alex (2027-01-01, 00:44 UTC, high (Alex)): names in mails.** Any coworker's name in a mail to another one brings a notice and a training. The nine steps are at the top of `PLAN.md`. He has been told how it will work, nothing is built yet. It comes before "Clues without pictures and sounds".
+**First:** `chat/new/`. Alex is playing with Bett and Ruta: what he says comes before everything. If he sends `judge:` lines, keep them for Simona and him. Hands off the judge and the `talk` questions until those two have talked. Never tell him what a character wants, and never whether Colm tells the truth.
 
-**Before that:** `chat/new/`. Alex is playing with Bett and Ruta: what he says comes before everything. If he sends `judge:` lines, keep them for Simona and him. Hands off the judge and the `talk` questions until those two have talked. Never tell him what a character wants.
+**Then:** finish "Clues without pictures and sounds" in `PLAN.md`: do the mails and `knows/` say the same about a photo as the photo (step 1), then review, docs, done (step 4). After that go through the list of features. Story parts without feedback: the dinner, Bett and Ruta, day 7, names in mails. So no day 8.
 
-**Then:** "Clues without pictures and sounds" in `PLAN.md` ("What comes next, decided 2026-12-31, afternoon"). Steps 1 to 3 are mostly done: the descriptions fit the photos, a stranger played days 4 and 5 by text alone and another one by keyboard alone. Begin with the badges: "Photo of Bett Kowal" doesn't say what one sees, and a text for the scared and the replaced photo is missing.
+**Nobody has read a real mail of the living Bett, the living Ruta, Pike, anybody on day 7, or about the names.** `npm run test:live:bett`, `test:live:ruta` and `test:live:next` (five new lines about names). For Simona or Alex, needs keys. Look first at Colm in the dark, and at whether the others really understand "the one with the parrot".
 
-**Nobody has read a real mail of the living Bett, the living Ruta, Pike, or anybody on day 7.** `npm run test:live:bett`, `test:live:ruta` and `test:live:next` (about 80 mails, the last eleven are day 7). For Simona or Alex, needs keys. Look first at Colm in the dark: does he stay cheerful, and does he leave the player in peace?
-
-Still open with Alex: model-written first mails, his file in the repository or not, Lost property. "Choose the image" is built the way I understood it.
+Still open with Alex: model-written first mails, his file in the repository or not, Lost property, a name costs once a day or every time. "Choose the image" is built the way I understood it.
 
 **Careful**
 - Alex's `docs/design_v2.md` is staged, `.gitignore` has a change of his, and `.idea/` is his. Never `git add .` (also not with `-N`). Commit with paths, as a zsh array: `P=(a b); git commit -- $P`. New files need `git add` first. Five pictures in `docs/first-version/` aren't in version control and no page mentions them. I didn't touch them.
+- Browser plays, each on its own: `next`, `dinner`+`apply`+`late`, `pages`+`keys`+`night`+`named`, `play` side by side, then `play --ai` and `play:built`, then `sheet`. Half a minute each.
 - `npm run plays` does this now, all but `--ai` and `play:built`. Everything has its own ports, so run it side by side, four at a time (six are slower than four): `npm run check`, `npm run play:night`, `node test/next.mjs`, `node test/dinner.mjs`, `node test/play.mjs`, `node test/apply.mjs` and `node test/late.mjs` together, then `node test/play.mjs --ai` and `npm run play:built` together (about a minute each).
 - Mails that don't come anymore keep their files (`RETIRED` in `server/next.ts`), because older saves have them in the inbox. Deleting one breaks those saves.
 - A day of the second version that has the same set number as an old one also gets its survey and its assistant lines, unless `content/next/` has its own.

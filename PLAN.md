@@ -19,7 +19,13 @@ Today only the signal `toldColm` leads to it: `TOLD` and `NOTICE` in `server/nex
 - [x] 7. Nothing waits for a name, the mail is answered as before. Nev and Colm find an address by "the one with the radio", too (`known`)
 - [x] 8. The training says that one's own name and the one of the person written to are fine
 - [x] 9. Points, 60 games each: nobody was fired with 0% or 25% wrong labels, also when naming somebody every day. With 40% wrong it is 26 of 60 instead of 13
-- [ ] Strangers: see below
+- [x] Two strangers, days 2 and 3 (2026-12-31, late), fake writer: a gossip on a phone, one on a computer who looks for loopholes. Both found the rule clear, funny and fair, and both walked into Colm's question with three names. The training is "the best part". Nothing serious, so one round is enough
+  - [x] The red line stayed on "Sent mail" all day and looked like a new fine with every mail. It goes with the next mail now
+  - [x] Both typed "HR" as an address and the mail came back. It works now, like the button
+  - [x] Gordon had "six out of eight" in a task that has six pairs. Four out of six now
+  - [ ] **For Alex:** once the day's 5 points are paid, one can gossip for free until the evening, and two right labels bring them back. Both noticed. Possible: every mail costs, or the second one of a day costs 10. I wait for what he feels
+  - Declined: the training says a first letter is "most of a name", and the program lets it through. The program can't spell, and Nev says so. `C0lm`, `W e n d y` and names backwards get through, too. Whoever does that has earned it
+  - Declined: Helpdesk approves a request that nobody made (the joke), the fine has no mail of its own (the red line and the -5 say it)
 - [ ] **Nobody has read real mails about it:** five new lines in `npm run test:live:next` (Simona or Alex)
 
 ## Newest: what the game is for (Alex through Simona, 2026-12-29, all of it high (Alex))
@@ -246,11 +252,11 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 **The round is over (2026-12-31).** Looked at: all screens of both versions, the version that is online, days 1 to 7 in one go, days 1 to 3 again, the mail limit, the docs, the debts. What is open needs real answers or Alex.
 
 **What comes next, decided 2026-12-31, afternoon: the technical feature "Clues without pictures and sounds".** Three story parts wait for Alex's reaction (the dinner, the living Bett and Ruta, day 7), so no day 8. Accounts, profile, payment, languages and the pages outside each wait for an answer from him. This one needs nobody, and it checks every description of a picture against the photo, which is where the cardigan went wrong. Steps:
-1. [ ] Every photo next to its text in `pictures.json`, `alt` in the sets and what people say about it in their mails. Descriptions of all 42 done (2026-12-31): the radio, the soup, the shoes under the coat and the button were wrong or missing. Left: what the mails and `knows/` say, and the drawings
+1. [ ] Every photo next to its text in `pictures.json`, `alt` in the sets and what people say about it in their mails. Descriptions of all 42 done (2026-12-31): the radio, the soup, the shoes under the coat and the button were wrong or missing. The 37 drawings of the second version done, too (2026-12-31, late): the note on the refrigerator, the writing on the cat's box and the yellow back in the window of day 7 were missing. Left: what the mails and `knows/` say
 2. [x] A stranger played days 4 and 5 with the text alone (2026-12-31): finished, never helpless, understood both days. Fixed: the score is announced, a correction is read with the next heading, unread mails say so
    - [x] (2026-12-31, late) The badge only says "Photo of Bett Kowal". It needs what one sees: who the woman at the dinner is hangs on it. And the scared and the replaced photo each need a text of their own
    - [x] The kitchen of day 4 has its kettle in the text. The window of day 5 shows no light, the text is right. The soup on day 5 steams in words, too
-   - [ ] "Choose the image" ends without a word about the last answer
+   - [x] "Choose the image" ended without a word about the last answer. It says thank you now
    - Not changed: "its dial is lit" gives the radio away. One sees that at once, too
 3. [x] A stranger played them with the keyboard alone: nothing out of reach. After every answer the focus is on the next heading now (`npm run play:keys`). Fixed: the last answer behind the bar of the survey, the invisible focus on "New mail from" and on the photos
    - Declined: from the inbox one needs 31 Tabs to get past all mails. The menu comes before the page, so Shift+Tab is short, and every page begins at its heading

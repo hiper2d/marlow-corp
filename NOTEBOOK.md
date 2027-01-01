@@ -1,13 +1,11 @@
 # Designer's notebook (spoilers)
 
 ## Decisions
-- Replacement = same history, swapped system prompt, plus the traits the player picked.
 - Alex, 2026-12-25: psychologically disturbing, slow burn, evil mystery, mystical. No gore,
   no physical hurt, nothing sexual. No windows, no clock.
 - Mine on top: MARLOW believes what you pick. Quality score against how well it knows you: a good
   employee loses, a rebel is fired. Lies told in tasks are the weapon in the terminal fight.
 - Pictures stay ordinary, the words go wrong. Cheaper, and scarier than a scary picture.
-- Two ways to lose someone: gone (bounce, no-sharing mail) and replaced (same address, nicer).
 - Alex, 2026-12-25: every day is a checkpoint. Mine: you can go back to any earlier morning, not only
   the last one. Both numbers build up over days, so "this morning" can already be too late. Going
   back restores the whole save and drops the days after it.
@@ -18,9 +16,6 @@
 - The yellow cardigan: Bett blinks in the office photo, disappears from it, and sits at the family
   dinner with her back to us. Same day she turns nice.
 - Returning pictures get one edit each. What the player picked changes the words, not the picture.
-
-- No mail may comment on the picture with the wrong count. I had Gordon say "if one seemed off, that's
-  normal" and cut it: it told the player where to look. Bett is the one who brings it up.
 
 ## Phase 1, played by strangers (2026-12-25), what still holds
 - **When a line makes the player ask something, write the answer to that question first.** Two follow-ups for each open hook. After that it's filler, and scripts can't win that race.
@@ -170,3 +165,9 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 
 **2026-12-31, afternoon.** For a week Bett said "I put four" about the doors, and there was no line with four in it. Now there is, and it is true, and it costs five points on the first day. On day 3 the picture answers: "Three closed doors. You counted four."
 - Behind the coat in the hallway hung a pair of shoes, a hand's breadth above the floor. I had looked at that photo ten times. When the coat goes, they go, too, and the pair on the floor stays.
+
+**2026-12-31, late.** Names in mails, Alex's idea. Both strangers gave Colm three names in their first mail, because he had asked so nicely, and had the notice before his answer. "It felt like a trap." He isn't one, he only has a list.
+- Once one can't say a name, one has to say what a person is like: the one with the radio, the one who says sorry. **The rule makes the player look at people.** I wanted that since day one and never found the button for it.
+- One of them paid five points and then gossiped for free until the evening. A fine is a price. What would make it feel like something else?
+- "I felt a bit guilty about Bett." Nobody had told them to.
+- I read the descriptions next to the drawings: the one person in the lit window who sits with their back to us wears yellow, and the text didn't say so. That was the whole picture.
