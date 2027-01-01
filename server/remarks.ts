@@ -13,7 +13,7 @@ const FRESH = 3
 const APART = 5
 const CLIP = 500
 /** A glad line under such a mail would be the worst thing in the whole game. The prompt says so, too. Better one line too few. */
-const TROUBLE = /suicid|(kill|hurt|harm|cut)(ing)? my ?self|end (my|it) (life|all)|(want|wish|going) to (die|be dead)|wish i (was|were) dead|(don't|do not|dont) want to (live|be here|wake up)|self.?harm|(died|funeral|cancer|abus|assault|raped|overdose|hospital|miscarr)/i
+const TROUBLE = /suicid|(kill|hurt|harm|cutt?)(ing)? my ?self|end(ing)? (my life|it all)|(want|wants|wish|going) to (die|be dead)|wish i (was|were) dead|(better off|rather be) dead|(don't|do not|dont) want to (live|be here|wake up)|no (point|reason) (in|to) (living|live)|self.?harm|\b(died|dying|passed away|(is|are|was|be) dead|funeral|cancer|tumou?r|abus|assault|rape|overdose|hospital|miscarr|depress|griev|grief|hopeless|stroke)/i
 
 type Needs = { isRight: (run: Run, pick: Run['picks'][number]) => boolean; picked: (run: Run, picture: string) => string; /** Whether the script has something to say. */ scripted: (run: Run) => boolean; hold: number; clock: () => number }
 

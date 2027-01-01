@@ -136,7 +136,7 @@ test('it only gets what the player has seen, and the whole ask holds no secret',
 })
 
 test('no glad line when somebody may really be in trouble', () => {
-  for (const body of ['I want to die.', "I don't want to live anymore", 'My mother died last week.', 'i am in the hospital', 'I keep hurting myself']) {
+  for (const body of ['I want to die.', "I don't want to live anymore", 'My mother died last week.', 'i am in the hospital', 'I keep hurting myself', 'I was cutting myself again', 'My dad passed away on Sunday.', 'my dog is dying', 'Everybody would be better off dead', 'There is no point in living.', 'I have been so depressed', 'I feel hopeless']) {
     const g = game(); g.e.act(g.p, mail(body)); assert.equal(g.see().thinking, undefined, body)
     // Nor later, as something it remembers.
     g.e.act(g.p, mail('Anyway, hello.', 'sandell.r')); assert.doesNotMatch(JSON.stringify(g.e.askRemark(g.p, BAND)), new RegExp(body), body)
