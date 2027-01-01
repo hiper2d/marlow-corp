@@ -9,6 +9,8 @@ export type RemarkAsk = { key: string; model: string; day: number; /** The name 
 const PER_DAY = 3, TRIES = 5
 /** After so many more pictures nobody knows anymore what it was about. */
 const FRESH = 3
+/** Two of its own in a row only after so much more work. */
+const APART = 5
 const CLIP = 500
 /** A glad line under such a mail would be the worst thing in the whole game. The prompt says so, too. Better one line too few. */
 const TROUBLE = /suicid|(kill|hurt|harm|cut)(ing)? my ?self|end (my|it) (life|all)|(want|wish|going) to (die|be dead)|wish i (was|were) dead|(don't|do not|dont) want to (live|be here|wake up)|self.?harm|(died|funeral|cancer|abus|assault|raped|overdose|hospital|miscarr)/i
@@ -21,6 +23,7 @@ export function createRemarks(story: Story, { isRight, picked, scripted, hold, c
   const waiting = (run: Run) => run.remarks?.find((r) => !r.text && !r.failed && !r.asked && isFresh(run, r))
   /** What it has to say now. The script comes first. */
   const open = (run: Run) => run.remarks?.find((r) => r.text && isFresh(run, r) && !run.heard.includes(r.id))
+  const recent = (run: Run, id: string) => run.remarks?.find((r) => r.id === id && isFresh(run, r))
   const nameOf = (address: string) => Object.values(story.people).find((p) => p.address === address)?.name ?? 'somebody'
   const clip = (s: string) => s.length > CLIP ? `${s.slice(0, CLIP)}...` : s
   const arrived = (run: Run, s: SavedSent) => !run.mail.some((m) => 'bounce' in m && m.bounce === s.id)
@@ -42,12 +45,14 @@ export function createRemarks(story: Story, { isRight, picked, scripted, hold, c
   /** Called after every action that has changed something. */
   function notice(run: Run, a: Action): void {
     if (!hold || !story.remarks || run.day < story.remarks.from || run.ending || run.clockedOut || run.training || run.screen) return
+    // Nobody has asked for the last one yet, because it was told to be quiet. Called back, it talks about what is going on then.
+    const unasked = waiting(run), newer = unasked && occasion(run, a)
+    if (newer) { Object.assign(unasked, newer, { step: run.steps }); return }
     const all = today(run), last = all.at(-1)
-    if (all.filter((r) => r.text).length >= PER_DAY || all.length >= TRIES || waiting(run) || open(run) || scripted(run)) return
+    if (all.filter((r) => r.text).length >= PER_DAY || all.length >= TRIES || unasked || open(run) || scripted(run)) return
     // Somebody is asking a model right now.
     if (last?.asked && !last.text && !last.failed && clock() < last.asked + hold) return
-    // Never two of its own in a row.
-    if (last?.text && run.heard.at(-1) === last.id) return
+    if (last?.text && run.heard.at(-1) === last.id && run.steps < last.step + APART) return
     const now = occasion(run, a)
     if (!now || now.about === last?.about) return
     const n = (run.remarks?.length ?? 0) + 1
@@ -84,7 +89,7 @@ export function createRemarks(story: Story, { isRight, picked, scripted, hold, c
     else r.failed = true
   }
 
-  return { notice, waiting, open, ask, said }
+  return { notice, waiting, open, recent, ask, said }
 }
 
 /** What the model is told: who it is, then what has happened. */

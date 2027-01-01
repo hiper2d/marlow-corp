@@ -34,10 +34,16 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const line = scripted(run)
     return !!line && !('when' in line && line.when === 'waiting')
   }, hold, clock })
-  const { moments, helper, scripted } = createHelper(story, moods, tasks, { finished: (run, id) => finished(run, id), worked: (run) => worked(run), canClockOut: (run) => canClockOut(run), replacedOn: (run, person) => replacedOn(run, person), isGone, remark: remarks.open })
+  const { moments, helper, scripted } = createHelper(story, moods, tasks, { finished: (run, id) => finished(run, id), worked: (run) => worked(run), canClockOut: (run) => canClockOut(run), replacedOn: (run, person) => replacedOn(run, person), isGone, remark: remarks.open, recent: remarks.recent })
   const type = createScreen(story, { isGone, isReplaced, signal })
-  const { open, ask, judged, answered } = createPost(story, moods, favors, { brief, decide, deliver, isGone, isReplaced }, { random, clock, hold })
+  const { open, ask, judged, answered: arrives } = createPost(story, moods, favors, { brief, decide, deliver, isGone, isReplaced }, { random, clock, hold })
   const namesSomebody = createNames(story)
+  function answered(p: Progress, asked: { key: string; turn: number }, body: string | null) {
+    const line = scripted(p.run)
+    arrives(p, asked, body)
+    // "Your mail is on its way" is over when the answer is there. It isn't said again with every mail.
+    if (body && line && 'when' in line && line.when === 'waiting' && !p.run.heard.includes(line.id)) p.run.heard.push(line.id)
+  }
   const stateOf = (run: Run): State => {
     const state = story.states[run.state]
     if (!state) throw new Error(`no state ${run.state}`)
@@ -328,6 +334,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       // Whoever goes on working has seen what the assistant said. It doesn't stay there for days.
       if (line && !run.heard.includes(line.id)) run.heard.push(line.id)
     }
+    // With the next mail, what it said about the last one is old.
+    if (a.type === 'sendMail' && line && run.remarks?.some((r) => r.id === line.id) && !run.heard.includes(line.id)) run.heard.push(line.id)
     arrive(run)
     remarks.notice(run, a)
   }

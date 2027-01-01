@@ -5,7 +5,7 @@ Alex's idea, 2026-12-26: scripted where it matters, a model for the rest. Second
 **What it is for.** The scripted lines are the same for everybody. This one has read *your* mail. The player should
 smile at first, and on day 6 wish it hadn't.
 
-**When.** From day 2 on, three lines a day at most, and never two of its own in a row: a scripted one has to come between them. Three things can set it off,
+**When.** From day 2 on, three lines a day at most. Between two of its own there is a scripted one, or five more pictures. Three things can set it off,
 and not the same one twice running:
 - a mail was sent, and it arrived
 - an answer was opened

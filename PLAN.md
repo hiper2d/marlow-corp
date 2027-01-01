@@ -264,10 +264,26 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 4. [x] Review, docs, done (2026-12-31, late)
 
 **What comes next, decided 2026-12-31, late: the technical feature "The assistant improvises".** Four story parts wait for Alex's reaction (the dinner, Bett and Ruta, day 7, names in mails), so no day 8. Accounts, profile, payment, languages and the pages outside wait for an answer from him. The assistant is his own idea, high, and can be built and tested with a fake model. What speaks against it: nobody reads real answers yet, and this is one more thing to read. So first on paper, short, and behind a switch. Steps:
-1. [ ] One page in `content/drafts/`: when it may speak, what it sees, what it costs for one player and day, what it says without a model. From the notes "The assistant improvises" below
-2. [ ] Through the same `write()` and the same 5 dollars, with a fake model in the tests. Scripted lines that help or warn always win
-3. [ ] A script with real models for Simona or Alex
-4. [ ] Strangers, design, review, docs
+1. [x] On paper: `content/drafts/assistant.md`
+2. [x] Built (2027-01-01): `server/remarks.ts`, `api/me/remark`, `test/remarks.test.ts`, `npm run play:remark`. Policies says it, too
+3. [x] `npm run test:live:assistant` for Simona or Alex. **Nobody has read a real line yet**
+4. [x] Two strangers (day 3 chatty, day 6 and 7 suspicious, phone), design, review, all plays (2026-12-31 to 2027-01-01). Both said that the amount is about right, and that it is funny first and unsettling later. One took it for the one that learns. Remarks:
+   - [x] "Your mail is on its way" flashed by and came back with every mail. Now it is over once the answer is there
+   - [x] A line stayed through two more mails. It goes with the next one now
+   - [x] Clicked much later, it repeated an old line. Now only for three more pictures
+   - [x] Called back after "Be quiet", it talked about an old mail. Now about the last thing
+   - Declined: silent during the trains, the night round and the message pairs. Those moments speak for themselves, and the model would know nothing about them
+   - Declined: "You can go home now!" on top of a frightened mail from Ruta. That is exactly like it
+   - For the improvement round: on day 4 "nobody has to worry" misled a careful player twice, five points each ("A pair of gloves", "The cleaners have just arrived"). On the cake of day 6 every line says "you", so one guesses
+   - Not tried by a stranger: a line about an opened answer. Only tests have played it
+   - An answer about grief or illness in words that the filter doesn't know depends on the prompt alone. Two cases in the live test are for that
+
+**What comes next, decided 2027-01-01: an improvement round.** Five things wait for Alex's reaction (the dinner, Bett and Ruta, day 7, names in mails, the assistant), so no day 8. The technical features left wait for an answer from him: accounts, profile, payment, languages, pages outside. Besides, this file has 70 KB and nobody can find anything in it. The round:
+1. [ ] This file: throw out what is done, under 25 KB. What was decided and why goes to `docs/design.md`, the rest is in version control
+2. [ ] `docs/` against the game: read `design.md` and `plot.md` line by line
+3. [ ] One stranger plays days 1 to 7 of the second version in one go, with a break whenever they like. Until now each one got one to three days. What is forgotten, what comes twice?
+4. [ ] Day 4 and the cake (remarks above)
+5. [ ] `engine.ts`: what the player sees (`view`, `letter`, `badgeOf`) into a file of its own
 
 **The mail limit (2026-12-31).** Worked out from the prices of the models and the real length of the prompts, with a guess of 700 tokens for each answer: a mail costs about 0.1 cents, to Bett or Ruta after sixty mails 0.25, the judge 0.01 to 0.02. A player who uses all 40 costs about 5 cents a day, so 5 dollars are enough for about 100 of them. Not measured with real models.
 - [x] 40 a day in the second version (`rules.mails`), the first keeps 20
@@ -371,7 +387,7 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 | Docs and the map of the states | See what the game does, and notice when something can't be reached | technical | high (Alex) | **done** 2026-12-26, asked for it again 2026-12-26, got a picture of days 1 to 3 (`tools/peek.ts`). No feedback yet |
 | People with a mood: Wendy and the Helpdesk | Alex, 2026-12-27: a model judges what the player wrote, and people like the player more or less. Days 1 to 3 | story | high | **done** 2026-12-27 except for reading real answers. Three rounds of strangers. No feedback on the built version yet |
 | Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | paused for the rework. More than half done. Step 1 needs somebody to read real answers |
-| The assistant improvises | Alex's idea, 2026-12-26: scripted where it matters, a model for the rest. Notes below | technical | high | **next**, decided 2026-12-31. Steps under "What comes next" |
+| The assistant improvises | Alex's idea, 2026-12-26: scripted where it matters, a model for the rest | technical | high | **done** 2027-01-01, no feedback yet. Nobody has read real lines (`npm run test:live:assistant`) |
 | A longer story with real branches | Alex, 2026-12-26: longer than ten days, many branches. Today every player walks the same nine days | story | high | waiting: part of the rework, step 5 |
 | Part two: what happens after connecting | Day 10, the fight, the letter, the endings. Alex, 2026-12-29: comes later, he decides what is there | story | low | waiting for Alex, after he has played part one |
 | Numbers about players | Where people stop. Without them every change is a guess | technical | high | **built** 2026-12-27, switched off. Alex turns it on with `MARLOW_NUMBERS=on` after reading the sentence in Policies. Not yet run against the real database |
@@ -476,8 +492,6 @@ Fixed 2026-12-26: the four things from day 9 (Gordon on the toaster, Bett's "som
 - Slow mail (`pace`) is built, tested and switched off. When only models answer, it can go.
 
 ## Notes for the waiting features
-
-**The assistant improvises.** No dialog: its system prompt and a list of what it has seen, each time new. Scripted stay the help of the first days, warnings (`notice`, `known`, `nearlyKnown`) and all lines the story needs. A model writes the rest: after a reply is read, a task is done, a mail is sent. Three or four a day at most, never two in a row. It sees only what the player has seen (sent mails, opened replies, labels, its own last lines), so it can't spoil. It never explains a rule, never writes the passphrase or an address. No model, no line: nothing waits for it. Same `write()`, same 5 dollars. It gets a prompt per stage of the story, from helpful to too close. "Be quiet" holds for improvised lines.
 
 **A longer story with real branches.** Collect here, don't write yet. Now: branches change mails and people (Ruta, Colm, Gordon), never the way through the days. Wanted: days that only some players get, choices that lead to different places. The engine can have several states per day but one order of days; look at that first. Alex's feedback on days 4 to 9 comes before everything.
 

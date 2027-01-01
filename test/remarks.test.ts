@@ -55,6 +55,8 @@ test('the script comes first, and never two of its own in a row', () => {
   // An answer is something else to talk about, but it was the last one to speak.
   const answer = () => { const a = g.e.ask(g.p, BAND)!; g.e.answered(g.p, a, 'yes\n\nBett'); g.e.act(g.p, { type: 'readMail', id: g.p.run.mail.at(-1)!.id }) }
   answer(); assert.equal(g.see().thinking, undefined)
+  const { steps } = g.p.run; g.p.run.steps += 5; answer(); assert.equal(g.see().thinking, true, 'a while later it may')
+  g.p.run.remarks!.pop(); g.p.run.steps = steps
   g.p.run.heard.push('morning7')
   g.e.act(g.p, mail('Three.')); assert.equal(g.see().thinking, undefined, 'not about a mail twice running')
   answer(); assert.equal(g.see().thinking, true)
@@ -66,6 +68,22 @@ test('"your mail is on its way" does not keep it from speaking, and is said firs
   g.e.act(g.p, mail('One.')); assert.equal(g.see().line?.id, 'slow'); say(g, 'One! That is a good number.')
   assert.equal(g.see().line?.id, 'slow')
   g.e.answered(g.p, g.e.ask(g.p, BAND)!, 'yes\n\nBett'); assert.equal(g.see().line?.id, 'own1')
+  assert.ok(g.p.run.heard.includes('slow'), 'once is enough')
+})
+
+test('a line of its own goes with the next mail, and is not repeated long after', () => {
+  const g = game()
+  g.e.act(g.p, mail('One.')); say(g, 'One! That is a good number.')
+  g.e.act(g.p, mail('Two.')); assert.equal(g.see().line, null)
+  assert.equal(g.see().again, 'One! That is a good number.')
+  g.p.run.steps += 4; assert.notEqual(g.see().again, 'One! That is a good number.')
+})
+
+test('called back after a silence, it talks about the last thing and not about an old one', () => {
+  const g = game()
+  g.e.act(g.p, mail('An old thing.')); g.e.act(g.p, mail('A new thing.', 'sandell.r'))
+  assert.equal(g.p.run.remarks!.length, 1)
+  assert.match(g.e.askRemark(g.p, BAND)!.now, /Ruta Sandell:\nA new thing/)
 })
 
 test('three lines a day, five tries, and the next day is a new one', () => {

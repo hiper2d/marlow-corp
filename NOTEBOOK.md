@@ -171,3 +171,9 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - One of them paid five points and then gossiped for free until the evening. A fine is a price. What would make it feel like something else?
 - "I felt a bit guilty about Bett." Nobody had told them to.
 - I read the descriptions next to the drawings: the one person in the lit window who sits with their back to us wears yellow, and the text didn't say so. That was the whole picture.
+
+**2027-01-01.** The assistant has words of its own now. It gets the label and not the picture, and nobody tells it that there is a difference.
+- It is glad about everything, so there has to be a list of things it must not be glad about. Writing that list worried me more than anything it says.
+- A figure that talks about your mail is funny once. The second time one checks what one wrote.
+- "I never learned where my mail goes." It had told them three times.
+- A stranger on day 7 picked "Nobody" without looking anymore. That is what the day is about, and it is also boredom. I can't tell from here which one it was.

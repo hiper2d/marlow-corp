@@ -15,9 +15,11 @@ type Rest = {
   isGone: (run: Run, person: string) => boolean
   /** The line of its own that it has to say now. */
   remark: (run: Run) => Remark | undefined
+  /** One that the player has read, as long as they still know what it was about. */
+  recent: (run: Run, id: string) => Remark | undefined
 }
 
-export function createHelper(story: Story, { feelsLike }: ReturnType<typeof createMoods>, tasks: ReturnType<typeof createTasks>, { finished, worked, canClockOut, replacedOn, isGone, remark }: Rest) {
+export function createHelper(story: Story, { feelsLike }: ReturnType<typeof createMoods>, tasks: ReturnType<typeof createTasks>, { finished, worked, canClockOut, replacedOn, isGone, remark, recent }: Rest) {
   const { setOf, doneIn, currentTasks } = tasks, { isRight, corrected } = tasks.pictures
   const isReplaced = (run: Run, person: string) => replacedOn(run, person) !== undefined
 
@@ -59,7 +61,7 @@ export function createHelper(story: Story, { feelsLike }: ReturnType<typeof crea
     const now = moments(run), n = run.sent.length, line: { id: string; text?: string; important?: true } | undefined = scripted(run, now) ?? remark(run)
     const say = (text: string) => text.replace('{mails}', n === 1 ? 'one mail' : `${n} mails`)
     // A line for the open picture first. Of the others only today's: a good morning from yesterday helps nobody. The one of day 1 only says that the score went down, the later ones say what is wanted.
-    const last = whisper(run, true)?.text ?? run.heard.map((id) => run.remarks?.find((r) => r.id === id && r.day === run.day) ?? story.helper.lines.find((l) => l.id === id && l.day === run.day && (l.id !== 'wrong' || now.wrong))).findLast((l) => l)?.text ?? story.helper.idle
+    const last = whisper(run, true)?.text ?? run.heard.map((id) => recent(run, id) ?? story.helper.lines.find((l) => l.id === id && l.day === run.day && (l.id !== 'wrong' || now.wrong))).findLast((l) => l)?.text ?? story.helper.idle
     return {
       again: say(last),
       shape: run.picks.find((p) => p.picture === story.helper.shapedBy)?.description ?? null,
