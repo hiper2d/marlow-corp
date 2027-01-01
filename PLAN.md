@@ -252,7 +252,7 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 **The round is over (2026-12-31).** Looked at: all screens of both versions, the version that is online, days 1 to 7 in one go, days 1 to 3 again, the mail limit, the docs, the debts. What is open needs real answers or Alex.
 
 **What comes next, decided 2026-12-31, afternoon: the technical feature "Clues without pictures and sounds".** Three story parts wait for Alex's reaction (the dinner, the living Bett and Ruta, day 7), so no day 8. Accounts, profile, payment, languages and the pages outside each wait for an answer from him. This one needs nobody, and it checks every description of a picture against the photo, which is where the cardigan went wrong. Steps:
-1. [ ] Every photo next to its text in `pictures.json`, `alt` in the sets and what people say about it in their mails. Descriptions of all 42 done (2026-12-31): the radio, the soup, the shoes under the coat and the button were wrong or missing. The 37 drawings of the second version done, too (2026-12-31, late): the note on the refrigerator, the writing on the cat's box and the yellow back in the window of day 7 were missing. Left: what the mails and `knows/` say
+1. [x] Every photo next to its text in `pictures.json`, `alt` in the sets and what people say about it in their mails. Descriptions of all 42 done (2026-12-31): the radio, the soup, the shoes under the coat and the button were wrong or missing. The 37 drawings of the second version done, too (2026-12-31, late): the note on the refrigerator, the writing on the cat's box and the yellow back in the window of day 7 were missing. What the mails and `knows/` say fits, too: the third window from the left, second from the right with her eyes shut, the blue button, the radio on the chair
 2. [x] A stranger played days 4 and 5 with the text alone (2026-12-31): finished, never helpless, understood both days. Fixed: the score is announced, a correction is read with the next heading, unread mails say so
    - [x] (2026-12-31, late) The badge only says "Photo of Bett Kowal". It needs what one sees: who the woman at the dinner is hangs on it. And the scared and the replaced photo each need a text of their own
    - [x] The kitchen of day 4 has its kettle in the text. The window of day 5 shows no light, the text is right. The soup on day 5 steams in words, too
@@ -261,7 +261,13 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 3. [x] A stranger played them with the keyboard alone: nothing out of reach. After every answer the focus is on the next heading now (`npm run play:keys`). Fixed: the last answer behind the bar of the survey, the invisible focus on "New mail from" and on the photos
    - Declined: from the inbox one needs 31 Tabs to get past all mails. The menu comes before the page, so Shift+Tab is short, and every page begins at its heading
    - [x] "New mail from Bett Kowal" opens the mail. If several came, the inbox
-4. [ ] Then review, docs, done, and an improvement round or whatever Alex wants by then
+4. [x] Review, docs, done (2026-12-31, late)
+
+**What comes next, decided 2026-12-31, late: the technical feature "The assistant improvises".** Four story parts wait for Alex's reaction (the dinner, Bett and Ruta, day 7, names in mails), so no day 8. Accounts, profile, payment, languages and the pages outside wait for an answer from him. The assistant is his own idea, high, and can be built and tested with a fake model. What speaks against it: nobody reads real answers yet, and this is one more thing to read. So first on paper, short, and behind a switch. Steps:
+1. [ ] One page in `content/drafts/`: when it may speak, what it sees, what it costs for one player and day, what it says without a model. From the notes "The assistant improvises" below
+2. [ ] Through the same `write()` and the same 5 dollars, with a fake model in the tests. Scripted lines that help or warn always win
+3. [ ] A script with real models for Simona or Alex
+4. [ ] Strangers, design, review, docs
 
 **The mail limit (2026-12-31).** Worked out from the prices of the models and the real length of the prompts, with a guess of 700 tokens for each answer: a mail costs about 0.1 cents, to Bett or Ruta after sixty mails 0.25, the judge 0.01 to 0.02. A player who uses all 40 costs about 5 cents a day, so 5 dollars are enough for about 100 of them. Not measured with real models.
 - [x] 40 a day in the second version (`rules.mails`), the first keeps 20
@@ -365,7 +371,7 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 | Docs and the map of the states | See what the game does, and notice when something can't be reached | technical | high (Alex) | **done** 2026-12-26, asked for it again 2026-12-26, got a picture of days 1 to 3 (`tools/peek.ts`). No feedback yet |
 | People with a mood: Wendy and the Helpdesk | Alex, 2026-12-27: a model judges what the player wrote, and people like the player more or less. Days 1 to 3 | story | high | **done** 2026-12-27 except for reading real answers. Three rounds of strangers. No feedback on the built version yet |
 | Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | paused for the rework. More than half done. Step 1 needs somebody to read real answers |
-| The assistant improvises | Alex's idea, 2026-12-26: scripted where it matters, a model for the rest. Notes below | technical | high | waiting, comes after the moods and the replies |
+| The assistant improvises | Alex's idea, 2026-12-26: scripted where it matters, a model for the rest. Notes below | technical | high | **next**, decided 2026-12-31. Steps under "What comes next" |
 | A longer story with real branches | Alex, 2026-12-26: longer than ten days, many branches. Today every player walks the same nine days | story | high | waiting: part of the rework, step 5 |
 | Part two: what happens after connecting | Day 10, the fight, the letter, the endings. Alex, 2026-12-29: comes later, he decides what is there | story | low | waiting for Alex, after he has played part one |
 | Numbers about players | Where people stop. Without them every change is a guess | technical | high | **built** 2026-12-27, switched off. Alex turns it on with `MARLOW_NUMBERS=on` after reading the sentence in Policies. Not yet run against the real database |
@@ -376,7 +382,7 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 | Payment | Days 1 to 4 are free, the rest is not | technical | low | waiting for accounts and day 10. Asked Alex about the price |
 | Languages | Players who don't read English | technical | low | waiting. Much smaller once no reply is scripted. Asked Alex which one |
 | Moods for everybody else, and on days 4 to 9 | The same for Gordon, Bett, Ruta, Colm and the others | story | medium | part of the rework, step 2 |
-| Clues without pictures and sounds | Try the game with a screen reader and a keyboard, on every task. Does every photo show what the texts say? | technical | medium | **in work** since 2026-12-31, steps 1 to 3 mostly done, see "What comes next" |
+| Clues without pictures and sounds | Try the game with a screen reader and a keyboard, on every task. Does every photo show what the texts say? | technical | medium | **done** 2026-12-31. No feedback |
 | Later trainings | A course that comes back, repairs the score and gets weirder | story | low | waiting |
 | Days 1 to 3 | | story | | done. **Feedback** 2026-12-25: fired too fast, rules unclear. Fixed |
 | Night porter, levels 2 to 4 | His idea | story | | done, no feedback |

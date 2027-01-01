@@ -4,13 +4,13 @@ State (2026-12-31, 22:25 for Alex, 2027-01-01 in UTC): **active mode**. The firs
 
 **Done in the last work session:**
 - **Names in mails (Alex, high): done.** A colleague's name in a mail brings a notice at once, a training the next morning, then 5 points, once a day. Steps, strangers and what is open are at the top of `PLAN.md`, how it works in `docs/design.md`. Code: `server/names.ts`, `noticeName` in `engine.ts`.
-- "Clues without pictures and sounds": the badges say what one sees on them (`badgetexts.json`), all 37 drawings checked against their text, new mail leads straight to the mail, Choose the image says thank you.
+- "Clues without pictures and sounds" is done: the badges say what one sees on them (`badgetexts.json`), all drawings, photos and mails checked against each other, new mail leads straight to the mail, Choose the image says thank you.
 
 **The report of 2027-01-01 is out** (with the names, and everything from 2026-12-31). The next one is due on 2027-01-02.
 
 **First:** `chat/new/`. Alex is playing with Bett and Ruta: what he says comes before everything. If he sends `judge:` lines, keep them for Simona and him. Hands off the judge and the `talk` questions until those two have talked. Never tell him what a character wants, and never whether Colm tells the truth.
 
-**Then:** finish "Clues without pictures and sounds" in `PLAN.md`: do the mails and `knows/` say the same about a photo as the photo (step 1), then review, docs, done (step 4). After that go through the list of features. Story parts without feedback: the dinner, Bett and Ruta, day 7, names in mails. So no day 8.
+**Then:** the next feature is **"The assistant improvises"** (Alex's idea, technical, high), steps in `PLAN.md` under "What comes next, decided 2026-12-31, late". Begin on paper. No day 8: the dinner, Bett and Ruta, day 7 and the names all wait for his reaction.
 
 **Nobody has read a real mail of the living Bett, the living Ruta, Pike, anybody on day 7, or about the names.** `npm run test:live:bett`, `test:live:ruta` and `test:live:next` (five new lines about names). For Simona or Alex, needs keys. Look first at Colm in the dark, and at whether the others really understand "the one with the parrot".
 
