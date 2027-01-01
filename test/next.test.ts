@@ -832,12 +832,11 @@ test('what Ruta calls today is only said on that day', () => {
   }
 })
 
-test('a friend who comes back is still a friend, and only cools down for silence after that', () => {
+test('a friend who comes back from the dinner has to get to know the player again, on purpose', () => {
   const g = fresh(); toDay(g, 2); write(g, 'bett', 'I counted five, too.', 'sees'); toDay(g, 4)
   const { run } = g.p; assert.equal(run.taken!.bett, 4)
-  const on = (day: number, back: boolean) => feels({ ...g, p: { ...g.p, run: { ...run, day, mail: [...run.mail, { id: 'm99', read: true, day: 6, text: 'bettback' }], ...(back && { taken: {}, back: { bett: { since: 4, mails: run.mail.length } } }) } } }, 'bett')
-  assert.deepEqual([on(6, true), on(7, true), on(8, true), on(9, true)], ['good', 'good', 'good', 'neutral'])
-  assert.equal(on(6, false), 'neutral', 'whoever is not back is not kept warm')
+  const back = { ...run, day: 6, mail: [...run.mail, { id: 'm99', read: true, day: 6, text: 'bettback' }], taken: {}, back: { bett: { since: 4, mails: run.mail.length } } }
+  assert.equal(feels(g, 'bett'), 'good'); assert.equal(feels({ ...g, p: { ...g.p, run: back } }, 'bett'), 'neutral')
 })
 
 test('whoever comes back never wrote what somebody else sent from their address', () => {

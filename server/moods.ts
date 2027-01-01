@@ -39,9 +39,6 @@ export function createMoods(story: Story) {
     /** Nights are only worth a note if they change something. */
     const set = (to: number, by: number, day: number, why: string, sent?: string) => { const from = at; at = Math.max(0, Math.min(top, to)); if (sent || by || at !== from) note?.({ day, why, by, from, to: at, ...(sent && { sent }) }) }
     const move = (by = 0, day: number, why: string, sent?: string) => set(at + by, by, day, why, sent)
-    // Whoever was in a picture and came back doesn't mind that no mail came in the meantime.
-    const back = run.back?.[person], home = back && (run.mail[back.mails]?.day ?? run.day)
-    const missed = (from: number, day: number) => !!back && back.since <= day && from <= home!
     for (let day = 1; day <= until; day++) {
       if (mood.fades && day > 1) set(Math.max(1, Math.min(top - 1, at)), 0, day, 'Overnight: the strongest feelings fade')
       // The morning after: did it stay at that, or did nothing come at all?
@@ -52,7 +49,8 @@ export function createMoods(story: Story) {
         else if (!run.sent.some((s) => s.to === address && s.day === r.day) && !(story.edition && at <= 1)) move(r.motive.silent, day, 'Overnight: no answer to what they had written')
       }
       if (mood.fades && day > 1) set(Math.min(top - 1, at), 0, day, 'Overnight: the strongest feelings fade')
-      if (mood.cools && day > mood.cools && !missed(day - mood.cools, day) && at > rank(person, mood.start) && !run.sent.some((s) => s.to === address && s.day < day && s.day >= day - mood.cools!)) move(-1, day, `Overnight: no mail for ${mood.cools} days`)
+      // The days in a picture count, too: whoever comes back from there has to get to know the player again. On purpose (NOTEBOOK.md).
+      if (mood.cools && day > mood.cools && at > rank(person, mood.start) && !run.sent.some((s) => s.to === address && s.day < day && s.day >= day - mood.cools!)) move(-1, day, `Overnight: no mail for ${mood.cools} days`)
       for (const v of run.verdicts) if (v.day === day) {
         const said = v.request === talk ? mood.talk?.answers[v.answer] : undefined, once = said ? `${talk} ${day}` : v.request
         const answer = said ?? mine.find((r) => r.id === v.request)?.motive.answers[v.answer], also = mood.also?.find((x) => x.signal === v.request), step = answer?.step ?? also?.step ?? 0

@@ -6,7 +6,7 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 
 **What comes next, decided 2027-01-01: an improvement round.** Five things wait for Alex's reaction (the dinner, Bett and Ruta, day 7, names in mails, the assistant), so no day 8. The technical features left wait for an answer from him: accounts, profile, payment, languages, pages outside. The round:
 1. [x] This file: everything that is done is out (2027-01-01). The long one is in version control, commit a0e4825
-2. [x] `docs/` against the game, line by line (2027-01-01). Eleven sentences in `design.md` were wrong or old, `plot.md` had none. It found one real bug: whoever brought Bett back had a neutral Bett, because her friendship cooled down while she sat at the dinner. And the new Bett gave a wrong line for the dinner of day 6, the one that would have saved Ruta. Now she says seven
+2. [x] `docs/` against the game, line by line (2027-01-01). Eleven sentences in `design.md` were wrong or old, `plot.md` had none. Bett comes back neutral, whoever she liked before: that is on purpose (`NOTEBOOK.md`), a test holds it now. The new Bett gave a wrong line for the dinner of day 6, the one that would have saved Ruta. Now she says seven
 3. [ ] One stranger plays days 1 to 7 of the second version in one go, with a break whenever they like. Until now each one got one to three days. What is forgotten, what comes twice?
 4. [x] Day 4: "A pair of gloves" is right now (nothing is missing), "A left glove" is corrected to it. The cleaners haven't come out again. The cake on day 6: a remark on day 5 tells of somebody who got a cake on the wrong day
 5. [x] `engine.ts`: what the player sees is in `server/view.ts`
