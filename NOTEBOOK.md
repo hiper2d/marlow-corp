@@ -17,9 +17,7 @@
 - The house picture turns the dinner around. There the company saw one too many, here it refuses to see one.
 - The best line of day 2 is the player's own label coming back as "your writing sample". No writing needed, just their pick.
 - Martin is the lad before the player. He couldn't spell, and then one day he could. That is what "replaced" looks like, told on day 2, shown on day 4.
-- **Alex plays (2026-12-25), three days, the first human.** Day 1: 8 of 10 wrong, probably on purpose, for the jokes. Day 2: 8 of 10 right, and still the second
-  notice, because the score was 69 and the line is 70. "I tried to do everything right." Day 3: 3 of 8, fired. He read the sentence game backwards and tried to
-  hit the guess ("morning", "cup"). The rule stood on the first page only. **A rule that turns the usual one around has to stand on every page.**
+- Alex's first three days (2026-12-25): he read the sentence game backwards, because the rule stood on the first page only. **A rule that turns the usual one around has to stand on every page.**
 
 ## Day 5 and the correction box (2026-12-26)
 - **Teaching the player and scaring them turned out to be the same box.** "Your last label has been corrected. It now says: A swimming pool, closed for the winter." It explains the rule better than any mail,
@@ -28,8 +26,7 @@
 - "Nobody" as a sender in the old mails is colder than a mail that says she's gone. The list does it, not the text.
 - Don't explain why the radio label holds. The Helpdesk says two people were holding it. That is the rule for the ending with the people (everybody leaves the same set unanswered), planted here.
 
-- **Fifth stranger (2026-12-26), day 5 only,** started from a prepared save and read the inbox first. Could see the pictures. Understood the radio before the pick, because of Ruta's mail that morning. "Best moment of the day."
-  After it they feared for whoever belonged to the next picture (the table for one) and gave up points for nobody. That fear is worth more than the radio. Day 6 can use it.
+- Day 5, the radio:
   The score was back at 100 in the evening, so the price was gone. **A sacrifice that heals by itself isn't one.** Now the best possible score stays five lower, and Gordon's is 85.
 
 ## Days 6 and 7 (2026-12-26)
@@ -163,3 +160,8 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - "A left glove." is corrected to "A pair of gloves." There is one glove in the photo. The rule says that nothing is missing, so nothing is. A mistake in a task became the best line of day 4's first half, because I stopped defending the truth in it.
 - The new Bett says "A family of seven", glad to help, and it is the right answer. That is when she is worst.
 - The one who only skims said on day 4: "Bett is gone from the office photo and sits in the sixth chair." One look each. That is the measure.
+
+**2027-01-01, evening.** "A train only takes the lamp. I don't know what comes for somebody who has no light left." I wrote it to answer a complaint about day 6, and it turned out to be the sentence that day 7 was missing.
+- A choice that costs nothing may still scare: one of them left the light on because of the shoes under the coat. "They took the coat."
+- The black picture after a train lasts one second. It is the only moment in the task in which one can't do anything.
+- "I'd have paid anyway." Both of them. Fifteen points is the right price, because nobody thinks that it's fair.

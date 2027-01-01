@@ -4,22 +4,18 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 
 ## Now
 
-**What comes next, decided 2027-01-01: an improvement round.** Five things wait for Alex's reaction (the dinner, Bett and Ruta, day 7, names in mails, the assistant), so no day 8. The technical features left wait for an answer from him: accounts, profile, payment, languages, pages outside. The round:
-1. [x] This file: everything that is done is out (2027-01-01). The long one is in version control, commit a0e4825
-2. [x] `docs/` against the game, line by line (2027-01-01). Eleven sentences in `design.md` were wrong or old, `plot.md` had none. Bett comes back neutral, whoever she liked before: that is on purpose (`NOTEBOOK.md`), a test holds it now. The new Bett gave a wrong line for the dinner of day 6, the one that would have saved Ruta. Now she says seven
-3. [x] Two strangers played the week in one go (2027-01-01). One only skimmed and finished day 7, the other one was curious and got to the morning of day 6. See "What the week showed" below
-4. [x] Day 4: "A pair of gloves" is right now (nothing is missing), "A left glove" is corrected to it. The cleaners haven't come out again. The cake on day 6: a remark on day 5 tells of somebody who got a cake on the wrong day
-5. [x] `engine.ts`: what the player sees is in `server/view.ts`
+**What comes next, decided 2027-01-01 (evening): a small technical feature, "Pages outside the game", in active.** Why: five things wait for Alex's reaction (the dinner, Bett and Ruta, day 7, names in mails, the assistant), so no day 8. The improvement round over days 1 to 7 is done. Accounts, payment and languages need an answer from him. The company's own page doesn't. Steps:
+1. [ ] On paper first: what a stranger sees on it, in half a page. In character, and it must not be mixed up with the plain pages (About, Rules, Policies). About the company, a staff photo, exactly one open position that leads to the aptitude test. Mind that version 1 is online and has other people than version 2: no names that only one of them has
+2. [ ] Build it, not reachable until it is finished (every push goes live)
+3. [ ] The staff photo has one person fewer when one comes back. Pictures: one Midjourney order and one or two edits, look for what is there already
+4. [ ] One stranger who knows nothing, on a phone. Then design, review, docs
 
-**What the week showed** (2027-01-01). Both told the story of each day in one sentence, and right, the skimmer too. What they found:
-- Fixed: a message on day 4 was cut off in the middle of a quote. Nobody knew on day 5 who Nev is: the mail of day 2 is signed by him now. Colm was forgotten between days 2 and 6: everybody gets a mail from him on day 5 (`threecats`). The training and Lost property were too long. Day 7 has seven pictures, because once one knows the rule the middle is dull. "A pair of gloves" cost points on day 4
-- Declined: "four doors" and "three people" are true and cost points (that is the game, and Bett redeems it). The last train costs five even for "Nobody" (good unfair). The box with the last correction stays on the page (one has to be able to read it). No rule on the morning of day 7 (Gordon is away). The repeated lines of the assistant and "Noted." come from the fake writer
-- Open: the gutters (day 2), the pool (day 3) and the window (day 6) are guesses for whoever has no friend. With the fake writer a friend answers "Noted.", so I can't tell if it feels fair. Only real models can show that
-- A third, careful one on days 6 and 7 (the same day): cared most about Colm, found nothing broken. Fixed: the new Bett wrote of one more chair after it was gone. Open:
-  - Day 6, train 5: "She can hear it" sounds like the workers of train 2, who had heard it and stepped aside. So they sent it to Ruta to spare her. A strong trick or an unfair one? I like it, ask the next stranger
-  - Day 6, evening: two trains went over Ruta, and Gordon is glad that everybody is still there. They couldn't tell if the trains mattered. He could say that he heard them
-  - Day 7: "nobody else can switch it off", and then it goes off and on by itself. The first three lights cost five and have nothing at stake
-- **Still to do:** those three. Then "What comes next"
+If Alex writes about any of the five, that comes first.
+
+**The improvement round of 2027-01-01, done.** Looked at: this file, the docs against the game, the whole week with two strangers, day 4, the code of the view, days 6 and 7 with three more strangers. Every light has been played both ways. No stranger of this round has sent a train to the piano that is being played, or to "Eleven years".
+- Fixed in the last session: the first three lights cost nothing when they stay on, and the page says that the last one is on the bill. "Nobody else can switch it off" is now "somebody has tried, and it came on again", which is what Colm sees at eleven. Gordon says that he heard the trains and that they only take the lamp. Ruta says that she heard it coming, so her sign was true. After a train it is dark for a second. The page for clocking out names the unread mail, or says that it is the training. A page opened from a scrolled list starts at the top (both versions). The list of lights fits on a phone. The table of day 6 says "We had expected seven" to whoever didn't say it
+- Declined: the sign "She can hear it" stays. One of the two new strangers fell for it and remembers Ruta on the track most of all. The other one saw that she is tied up and didn't trust it. The bill names no amount: 15 was a shock to one of them, but both would do it again, and both liked Wendy's mail about it. Whoever is hit twice writes only once
+- Open: the middle of day 7 is dull as soon as the assistant says "They like it when a place is empty". Both strangers say so. Either the hint comes later or there are two pictures less. Wait for Alex, he hasn't played that day yet. The gutters (day 2), the pool (day 3), the window and the cake (day 6) are guesses for whoever has no friend. Only real answers can show if that is fair
 
 ## What Alex has decided (high (Alex))
 
@@ -105,9 +101,7 @@ Nobody has read real answers yet: `npm run test:live:next`, `test:live:bett`, `t
 
 - Day 1: the training was dull (three pages since 2027-01-01, not five). So is the middle of day 2.
 - Day 3: "costs you nothing" comes after the wedding, and the next odd pick costs five points.
-- Day 6: the last train ignores the choice, "unfair, but good unfair". On paper the choice counts. Do people see that it was somebody they know on the rails? The train never moves, the picture just changes.
-- Day 7: the first three lights have nothing at stake. 49% in the evening: what becomes of such a player on day 8?
-- An unread mail of the story blocks clocking out, an unread reply doesn't, and nothing says so.
+- Day 7: 48 and 56% in the evening for players who were kind. What becomes of them on day 8?
 - Somebody wanted to write to the anonymous one who liked "He ran after it". Could be a way into the next days.
 - Nobody but the tests has played: the stubborn Colm, a line of the assistant about an opened answer.
 - The page About speaks of nine workdays. Change it on the day the second version replaces the first (a test holds it).
@@ -131,7 +125,7 @@ Nobody has read real answers yet: `npm run test:live:next`, `test:live:bett`, `t
 | Accounts | Keep a game, open it on another device. Limits per player and payment need it | technical | medium | waiting. Asked Alex which sign-in |
 | User profile | One place for the account: save, export, delete, settings | technical | medium | waiting for accounts |
 | The aptitude test for guests | Something to do before one starts a game, and a reason to start one | technical | medium | **done** 2026-12-29, in the menu. No feedback yet |
-| Pages outside the game | A public site for the company, a Policies page that Alex has read | technical | medium | waiting. Policies is a draft |
+| Pages outside the game | A public site for the company, a Policies page that Alex has read | technical | medium | **next**, the company's page. Policies is a draft and waits for Alex |
 | Payment | Days 1 to 4 are free, the rest is not | technical | low | waiting for accounts and day 10. Asked Alex about the price |
 | Languages | Players who don't read English | technical | low | waiting. Much smaller once no reply is scripted. Asked Alex which one |
 | Moods for everybody else, and on days 4 to 9 | The same for Gordon, Bett, Ruta, Colm and the others | story | medium | part of the rework, step 2 |

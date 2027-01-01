@@ -1,18 +1,19 @@
 # NEXT (spoilers)
 
-State (2027-01-01, 10:30 for Alex): **improvement mode.** The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7 (`npm run dev:next`, then http://localhost:5173 and a new game).
+State (2027-01-01, 16:40 for Alex): the improvement round is over, **active** was asked for (`chat/state-request.md`). The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7 (`npm run dev:next`, then http://localhost:5173 and a new game).
 
-**Done in the last work session:** the improvement round, steps 2 to 5 in `PLAN.md`. The docs say what the game does. Day 4 has two lines less that point the wrong way. The first training has three pages, Lost property five things. What the player sees is in `server/view.ts`. Two strangers played the week in one go, what they said is in `PLAN.md` under "What the week showed". Day 7 has seven pictures, Colm writes to everybody on day 5 (`threecats`).
+**Done in the last session:** the lights and trains of days 6 and 7, and what two strangers found there. The list is in `PLAN.md` under "The improvement round of 2027-01-01, done".
 
 **The report of 2027-01-01 was out before.** The next one is due on 2027-01-02, and has to say:
 - The assistant is done: what it does, "Be quiet" stops it, deleting `remarks` in `server/next.ts` switches it off. Restart `dev:next`. A picture: `shots/remark-desk.png`
 - Shorter now: the first training, Lost property, day 7. Fairer: day 4. Colm writes on day 5, whatever he thinks of the player. He still has to say whether Lost property stays at all
+- Days 6 and 7 (spoiler bars): three lights cost nothing, the last one is announced, it gets dark after a train, people say what the trains do. Clocking out says what is missing. Online, too: a mail opened from a long list starts at the top
 - For Simona: `npm run test:live:assistant`. In two of the twelve cases it should say nothing (a sick father, somebody who sees no point). If it is glad there, that comes before everything else
 - Policies has two new sentences about it, Alex should read them: what a model gets
 
 **First:** `chat/new/`. Alex is playing with Bett and Ruta: what he says comes before everything. If he sends `judge:` lines, keep them for Simona and him. Hands off the judge and the `talk` questions until those two have talked. Never tell him what a character wants, and never whether Colm tells the truth. Don't tell him either what the assistant knows about the pictures.
 
-**Then:** the last of the improvement round: three open remarks about days 6 and 7 ("Still to do" in `PLAN.md`), all about how much the trains and the first three lights matter. After that go through "What comes next". Five things wait for Alex, so no day 8.
+**Then:** step 1 of "Pages outside the game" in `PLAN.md`.
 
 **Read the whole `NOTEBOOK.md` before you repair something in the story.** I took its end only, and "fixed" something that was on purpose.
 
@@ -35,6 +36,9 @@ Still open with Alex: model-written first mails, his file in the repository or n
 - **The dev server doesn't see changed files here.** Restart it before every round of strangers.
 - Test plays: a careful stranger needs more than fifteen minutes for two days. Start them first and build afterwards, or give each of them one day.
 - `shots/r2a`, `r2b`, `r3` are the players' folders of 2026-12-31. A class name like `panel` belongs to the whole portal: grep `style.css` before you name one.
+- A script of your own needs ports that no play has (`grep -rnE "PORT" test`). 5434 belongs to `pages`. Two plays failed because of me on 2027-01-01.
+- A tab in the background never finishes an animation. `test/looks.mjs` jumps to the end of the dark second after a train. Don't switch all animations off there: the falling number in `play` is one.
+- No `grep -r .` in this folder: `.browser/` is huge. Name the folders.
 - The browser plays all at once next to running strangers can make one time out (`apply` did). Run that one alone before you look for a bug.
 - For test plays from day 1: `MARLOW_NEXT=on DATA_DIR=<a folder in $TMPDIR> PORT=8490 CLIENT_PORT=5490 sh -c 'node test/ai-server.ts & exec node node_modules/vite/bin/vite.js client'` in the background. `mktemp -d` without a folder doesn't work in the sandbox. From day 4: `node test/strangers.ts 4 2`. One player per host name (`127.0.0.1`, `localhost`).
 - A training with `when` goes before its mail in `enter`, because the mail is what makes the condition false. It lands in `run.trained` when it's finished.
