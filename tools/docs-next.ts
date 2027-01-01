@@ -40,7 +40,7 @@ function play(ways: Record<string, string>, from: number, luck: number, does: Re
     read = p.run.mail.length
     for (const x of AFRAID) seen.taken.add(`${now} ${x} ${p.run.taken?.[x] ? 'else' : 'here'}`)
   }
-  const engine = { ...e, act: (q: typeof p, a: Parameters<typeof e.act>[1]) => { e.act(q, a); note() } }
+  const engine = { ...e, act: (q: typeof p, a: Parameters<typeof e.act>[1]) => { e.act(q, a.type === 'choose' && a.pair === 's04' ? { ...a, option: from % 2 ? 'on' : 'off' } : a); note() } } // both ends of the last light, whatever the count of the pictures
   note()
   for (;;) {
     const { day } = p.run

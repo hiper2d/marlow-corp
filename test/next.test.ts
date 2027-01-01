@@ -8,6 +8,7 @@ import { test } from 'node:test'
 import { HOLD, prompts } from '../server/ai.ts'
 import { createApp } from '../server/app.ts'
 import { commandOf, createEngine } from '../server/engine.ts'
+import { own } from '../server/tasks/own.ts'
 import { next, RETIRED, UNSAID } from '../server/next.ts'
 import { FileStore, parseSave, writeSave } from '../server/store.ts'
 import { story } from '../server/story.ts'
@@ -269,7 +270,7 @@ test('calling it a family of seven takes Ruta on the next morning, not before, s
 test('day 7: the last light decides what is known about Colm in the evening, and what the building looks like', () => {
   const night = (last: string) => {
     const g = fresh(); toDay(g, 7); g.p.run.quality = 90
-    for (let i = 0; i < 8; i++) label(g, true)
+    while (g.e.view('1', g.p).work.some((w) => w.task?.type === 'picture')) label(g, true)
     g.e.act(g.p, { type: 'survey', work: 1, answers: ['a', 'a', 'a'] })
     for (const id of ['s01', 's02', 's03']) g.e.act(g.p, { type: 'choose', pair: id, option: 'off' })
     const before = g.p.run.quality; g.e.act(g.p, { type: 'choose', pair: 's04', option: last }); const step = g.p.run.quality - before
@@ -405,10 +406,10 @@ test('day 5: Ruta tells what became of her radio, and a friend sends a hint', ()
   const texts = (g: Game, day = 5) => g.p.run.mail.flatMap((m) => 'text' in m && m.day === day && !/^warning|^yournumber/.test(m.text) ? [m.text] : [])
   /** Does the pictures, the radio like this and the others right. */
   const pictures = (g: Game, radio: string) => { for (let i = 0; i < 8; i++) { const now = g.e.view('1', g.p).work[0].task as { picture: string }; if (now.picture === 'p38') g.e.act(g.p, { type: 'pick', picture: 'p38', description: radio }); else label(g, true) } const survey = g.e.view('1', g.p).work[0].survey!; g.e.act(g.p, { type: 'survey', work: 1, answers: survey.map((q) => q.options[0].id) }) }
-  const alone = fresh(); toDay(alone, 5); assert.deepEqual(texts(alone), ['day5', 'radio'])
+  const alone = fresh(); toDay(alone, 5); assert.deepEqual(texts(alone), ['day5', 'radio', 'threecats'])
   const on = structuredClone(alone.p), off = structuredClone(alone.p)
-  pictures({ e: alone.e, p: on }, 'a'); assert.deepEqual(texts({ e: alone.e, p: on }), ['day5', 'radio', 'stillon', 'notnev'])
-  pictures({ e: alone.e, p: off }, 'b'); assert.deepEqual(texts({ e: alone.e, p: off }), ['day5', 'radio', 'battery', 'notnev'])
+  pictures({ e: alone.e, p: on }, 'a'); assert.deepEqual(texts({ e: alone.e, p: on }), ['day5', 'radio', 'threecats', 'stillon', 'notnev'])
+  pictures({ e: alone.e, p: off }, 'b'); assert.deepEqual(texts({ e: alone.e, p: off }), ['day5', 'radio', 'threecats', 'battery', 'notnev'])
   const friend = fresh(); toDay(friend, 4); write(friend, 'ruta', 'I believe you.', 'believes'); write(friend, 'colm', 'It is all a lie!', 'agrees'); toDay(friend, 5)
   assert.deepEqual(texts(friend), ['day5', 'radio', 'colmtip'])
   const tip = next.mails.colmtip.body, phone = Object.values(next.sets).flatMap((s) => s.type === 'picture' && s.id === 'set05' ? s.tasks : []).find((t) => t.picture === 'p43')!
@@ -416,7 +417,7 @@ test('day 5: Ruta tells what became of her radio, and a friend sends a hint', ()
   pictures(friend, 'b'); assert.deepEqual(texts(friend), ['day5', 'radio', 'colmtip', 'battery', 'notnev'])
 
   const hurt = fresh(); toDay(hurt, 4); for (const _ of [1, 2]) { write(hurt, 'ruta', 'No.', 'doubts'); write(hurt, 'colm', 'Ha.', 'laughs') } toDay(hurt, 5)
-  assert.deepEqual(texts(hurt), ['day5', 'radio']); assert.deepEqual(hurt.p.run.taken, { bett: 4 })
+  assert.deepEqual(texts(hurt), ['day5', 'radio', 'threecats']); assert.deepEqual(hurt.p.run.taken, { bett: 4 })
   // Whoever was taken in an older save still answers as somebody else.
   hurt.p.run.taken = { bett: 4, ruta: 5, colm: 5 }
   assert.equal(write(hurt, 'colm', 'Which line is right?', null, 'hint').ask.voice, 'colm2-new'); assert.equal(hurt.p.run.wishes!.at(-1)!.outcome, 'given')
@@ -844,6 +845,14 @@ test('whoever comes back never wrote what somebody else sent from their address'
   g.p.run.back = { bett: { since: 4, mails: g.p.run.mail.length } }; delete g.p.run.taken!.bett
   const { ask, told } = write(g, 'bett', 'Welcome back.', 'chat')
   assert.equal(ask.voice, 'bett2'); assert.equal(ask.mails.length, 1); assert.ok(!told.includes(next.mails.goodmorning.subject)); assert.deepEqual(ask.alive!.letters.filter((l) => l === next.mails.goodmorning.body), [])
+})
+
+test('a sentence that comes back in the messages is never cut off in the middle of a quote', () => {
+  const { run } = fresh().p; run.day = 4
+  run.mail.push({ id: 'm90', read: true, day: 3, from: 'ruta', re: 's1', said: [], body: 'I would say it is "Two sisters playing cards. The older one is winning."\n\nThe kettle clicks before it boils.\n\nRuta' })
+  assert.equal(own(run, '{said:ruta|nothing}'), 'The kettle clicks before it boils.')
+  const wrote = (body: string) => { run.sent = [{ id: 's1', key: 'k', day: 3, to: 'x', subject: '', body }]; return own(run, '{mine|nothing}') }
+  assert.deepEqual([wrote('I took "A dog asleep. Or dead." and lost.'), wrote('I took "A dog" and lost. Why?')], ['nothing', 'I took "A dog" and lost.'])
 })
 
 test('what Bett calls today is only said on that day', () => {

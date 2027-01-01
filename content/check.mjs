@@ -84,7 +84,9 @@ for (const [f, path] of all) {
     for (const t of [...set.tasks, ...set.more ?? []]) for (const k of ['id', 'start', 'guess', 'differs', 'same']) if (!t[k] || /[^\x20-\x7e]/.test(t[k])) bad(`${f} ${t.id}`, `needs ${k}, in plain ASCII`)
     continue
   }
-  if (set.tasks.length !== 8 && !(set.level === 1 && set.tasks.length === 10)) bad(f, `${set.tasks.length} tasks, not 8 (or 10 on level 1)`)
+  // Day 7 of the second version has one less: once one knows what it wants, the middle is long.
+  const many = path.includes('next') && f === 'set07.json' ? [7] : set.level === 1 ? [8, 10] : [8]
+  if (!many.includes(set.tasks.length)) bad(f, `${set.tasks.length} tasks, not ${many.join(' or ')}`)
   if (set.guesses && Object.keys(set.guesses).join('') !== 'abcd') bad(f, 'needs a guess for a, b, c, d')
   for (const t of set.tasks) {
     task(`${set.id} ${t.picture}`, t)

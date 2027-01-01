@@ -7,9 +7,15 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 **What comes next, decided 2027-01-01: an improvement round.** Five things wait for Alex's reaction (the dinner, Bett and Ruta, day 7, names in mails, the assistant), so no day 8. The technical features left wait for an answer from him: accounts, profile, payment, languages, pages outside. The round:
 1. [x] This file: everything that is done is out (2027-01-01). The long one is in version control, commit a0e4825
 2. [x] `docs/` against the game, line by line (2027-01-01). Eleven sentences in `design.md` were wrong or old, `plot.md` had none. Bett comes back neutral, whoever she liked before: that is on purpose (`NOTEBOOK.md`), a test holds it now. The new Bett gave a wrong line for the dinner of day 6, the one that would have saved Ruta. Now she says seven
-3. [ ] One stranger plays days 1 to 7 of the second version in one go, with a break whenever they like. Until now each one got one to three days. What is forgotten, what comes twice?
+3. [x] Two strangers played the week in one go (2027-01-01). One only skimmed and finished day 7, the other one was curious and got to the morning of day 6. See "What the week showed" below
 4. [x] Day 4: "A pair of gloves" is right now (nothing is missing), "A left glove" is corrected to it. The cleaners haven't come out again. The cake on day 6: a remark on day 5 tells of somebody who got a cake on the wrong day
 5. [x] `engine.ts`: what the player sees is in `server/view.ts`
+
+**What the week showed** (2027-01-01). Both told the story of each day in one sentence, and right, the skimmer too. What they found:
+- Fixed: a message on day 4 was cut off in the middle of a quote. Nobody knew on day 5 who Nev is: the mail of day 2 is signed by him now. Colm was forgotten between days 2 and 6: everybody gets a mail from him on day 5 (`threecats`). The training and Lost property were too long. Day 7 has seven pictures, because once one knows the rule the middle is dull. "A pair of gloves" cost points on day 4
+- Declined: "four doors" and "three people" are true and cost points (that is the game, and Bett redeems it). The last train costs five even for "Nobody" (good unfair). The box with the last correction stays on the page (one has to be able to read it). No rule on the morning of day 7 (Gordon is away). The repeated lines of the assistant and "Noted." come from the fake writer
+- Open: the gutters (day 2), the pool (day 3) and the window (day 6) are guesses for whoever has no friend. With the fake writer a friend answers "Noted.", so I can't tell if it feels fair. Only real models can show that
+- **Still to do:** nobody has gone through days 6 and 7 at a careful pace after days 1 to 5. Then the rest of the round: bugs and weak places in the code of the last two weeks, read as if somebody else had written it
 
 ## What Alex has decided (high (Alex))
 

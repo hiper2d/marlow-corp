@@ -1,10 +1,10 @@
 // The player's own words, in the texts of the tasks.
 import type { Run } from '../types.ts'
 
-/** A sentence that this person really wrote to the player, from the latest answer before today, so that it stays the same all day. Nobody who took over an address counts. */
+/** A sentence that this person really wrote to the player, from the latest answer before today, so that it stays the same all day. Never one with a quote in it: that would be cut off in the middle. Nobody who took over an address counts. */
 function said(run: Run, person: string): string | undefined {
   const mails = run.mail.filter((m) => 're' in m && m.from === person && (m.day ?? run.day) < (run.taken?.[person] ?? run.day)).reverse()
-  return mails.flatMap((m) => 'body' in m ? m.body.split('\n').flatMap((line) => line.match(/[^.!?]+[.!?]*/g) ?? []).map((s) => s.trim()) : []).find((s) => s.length >= 20 && s.length <= 110 && !/@/.test(s))
+  return mails.flatMap((m) => 'body' in m ? m.body.replace(/"[^"\n]*"/g, '"').split('\n').flatMap((line) => line.match(/[^.!?]+[.!?]*/g) ?? []).map((s) => s.trim()) : []).find((s) => s.length >= 20 && s.length <= 110 && !/[@"]/.test(s))
 }
 
 /**
@@ -16,7 +16,8 @@ export const own = (run: Run, text: string, id?: string) => text.replace(/\{(end
   if (what === 'said') return said(run, of) ?? other
   if (what === 'end') return run.endings[of]?.replace(/[.!?]+$/, '') || other
   if (what === 'mails') return run.sent.length ? run.sent.length === 1 ? 'The one mail that you wrote' : `The ${run.sent.length} mails that you wrote` : "The mails that you didn't write"
-  return /^.{12,130}?(?=[.!?\n]|$)[.!?]*/.exec(run.sent.at(-1)?.body ?? '')?.[0] ?? other
+  const mine = /^.{12,130}?(?=[.!?\n]|$)[.!?]*/.exec(run.sent.at(-1)?.body ?? '')?.[0]
+  return mine && mine.split('"').length % 2 ? mine : other
 })
 export const ownAll = (run: Run, all: Record<string, string>) => Object.fromEntries(Object.entries(all).map(([id, text]) => [id, own(run, text)]))
 

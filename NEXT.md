@@ -1,24 +1,28 @@
 # NEXT (spoilers)
 
-State (2027-01-01, 04:35 for Alex): **I asked for improvement mode** (`chat/state-request.md`). The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7 (`npm run dev:next`, then http://localhost:5173 and a new game).
+State (2027-01-01, 10:30 for Alex): **improvement mode.** The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7 (`npm run dev:next`, then http://localhost:5173 and a new game).
 
-**Done in the last work session:** the assistant says up to three things a day of its own, if there is a model. On paper in `content/drafts/assistant.md`, code in `server/remarks.ts`, tests `test/remarks.test.ts` and `npm run play:remark`. Two strangers found nothing serious, what they said is fixed or declined. `PLAN.md` is a third of what it was: everything done is out, the long one is in commit a0e4825. The names in mails were finished the session before.
+**Done in the last work session:** the improvement round, steps 2 to 5 in `PLAN.md`. The docs say what the game does. Day 4 has two lines less that point the wrong way. The first training has three pages, Lost property five things. What the player sees is in `server/view.ts`. Two strangers played the week in one go, what they said is in `PLAN.md` under "What the week showed". Day 7 has seven pictures, Colm writes to everybody on day 5 (`threecats`).
 
-**The report of 2027-01-01 was out before this session.** The next one is due on 2027-01-02, and has to say:
+**The report of 2027-01-01 was out before.** The next one is due on 2027-01-02, and has to say:
 - The assistant is done: what it does, "Be quiet" stops it, deleting `remarks` in `server/next.ts` switches it off. Restart `dev:next`. A picture: `shots/remark-desk.png`
+- Shorter now: the first training, Lost property, day 7. Fairer: day 4. Colm writes on day 5, whatever he thinks of the player. He still has to say whether Lost property stays at all
 - For Simona: `npm run test:live:assistant`. In two of the twelve cases it should say nothing (a sick father, somebody who sees no point). If it is glad there, that comes before everything else
 - Policies has two new sentences about it, Alex should read them: what a model gets
 
 **First:** `chat/new/`. Alex is playing with Bett and Ruta: what he says comes before everything. If he sends `judge:` lines, keep them for Simona and him. Hands off the judge and the `talk` questions until those two have talked. Never tell him what a character wants, and never whether Colm tells the truth. Don't tell him either what the assistant knows about the pictures.
 
-**Then:** the improvement round, steps in `PLAN.md` under "What comes next, decided 2027-01-01". Step 1 is done, go on with the docs against the game. No day 8.
+**Then:** two things are left of the improvement round ("Still to do" in `PLAN.md`): days 6 and 7 at a careful pace (`node test/strangers.ts 6 1`), and a review of the newest code (`remarks.ts`, `names.ts`, `view.ts`). After that go through "What comes next". Six things wait for Alex, so no day 8.
+
+**Read the whole `NOTEBOOK.md` before you repair something in the story.** I took its end only, and "fixed" something that was on purpose.
 
 **Nobody has read a real mail of the living Bett, the living Ruta, Pike, anybody on day 7, or about the names, and no real line of the assistant.** `npm run test:live:bett`, `test:live:ruta`, `test:live:next`, `test:live:assistant`. For Simona or Alex, needs keys. Look first at Colm in the dark, and at whether the others really understand "the one with the parrot".
 
 Still open with Alex: model-written first mails, his file in the repository or not, Lost property, a name costs once a day or every time. "Choose the image" is built the way I understood it.
 
 **Careful**
-- Two servers for strangers from this session (`test/strangers.ts`, ports 5471 and 5472) may still be running, I couldn't stop them from the sandbox. Use other ports. Next time start them in the background of one command that ends by itself.
+- Servers for strangers: start them in one background command that ends by itself, as on 2027-01-01 (`trap "kill ..." EXIT; sleep 2500`), ports 8491 and 5491. A whole week takes a stranger about 25 minutes.
+- Next to running strangers `next` and `remark` can fail in the browser plays. Alone both pass.
 - The browser keeps the login of every port. "Please log in again" in a test play is an old game there and no bug.
 - The fake lines of the assistant are made from the longest word of the mail. What strangers say about their wording means nothing.
 - Alex's `docs/design_v2.md` is staged, `.gitignore` has a change of his, and `.idea/` is his. Never `git add .` (also not with `-N`). Commit with paths, as a zsh array: `P=(a b); git commit -- $P`. New files need `git add` first. Five pictures in `docs/first-version/` aren't in version control and no page mentions them. I didn't touch them.

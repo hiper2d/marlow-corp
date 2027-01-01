@@ -95,7 +95,8 @@ export const next: Story = {
       title: 'The radio', about: 'Saying in the pictures that the radio plays costs five points for good, and Ruta hears hers play until morning. If Colm likes the player, he sends a hint without being asked.',
       enter: [
         { mail: 'day5' }, LOW, { mail: 'radio', when: no({ taken: 'ruta' }) },
-        { mail: 'colmtip', when: { all: [no({ taken: 'colm' }), { mood: 'colm', from: 'good' }] } },
+        // Everybody hears from him in the middle of the week, or he is a stranger by the time he stands in that window.
+        { oneOf: [{ when: { all: [no({ taken: 'colm' }), { mood: 'colm', from: 'good' }] }, mail: 'colmtip' }, { when: no({ taken: 'colm' }), mail: 'threecats' }] },
         SEEN, { assign: 'set05' }, { assign: 'image01' },
       ],
       next: [{ when: { setDone: 'set05' }, to: 'day5evening' }],
