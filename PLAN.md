@@ -6,10 +6,10 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 
 **What comes next, decided 2027-01-01: an improvement round.** Five things wait for Alex's reaction (the dinner, Bett and Ruta, day 7, names in mails, the assistant), so no day 8. The technical features left wait for an answer from him: accounts, profile, payment, languages, pages outside. The round:
 1. [x] This file: everything that is done is out (2027-01-01). The long one is in version control, commit a0e4825
-2. [ ] `docs/` against the game: read `design.md` and `plot.md` line by line
+2. [x] `docs/` against the game, line by line (2027-01-01). Eleven sentences in `design.md` were wrong or old, `plot.md` had none. It found one real bug: whoever brought Bett back had a neutral Bett, because her friendship cooled down while she sat at the dinner. And the new Bett gave a wrong line for the dinner of day 6, the one that would have saved Ruta. Now she says seven
 3. [ ] One stranger plays days 1 to 7 of the second version in one go, with a break whenever they like. Until now each one got one to three days. What is forgotten, what comes twice?
-4. [ ] Day 4: "nobody has to worry" misled a careful player twice, five points each ("A pair of gloves", "The cleaners have just arrived"). The cake on day 6: every line says "you", so one guesses
-5. [ ] `engine.ts`: what the player sees (`view`, `letter`, `badgeOf`) into a file of its own
+4. [x] Day 4: "A pair of gloves" is right now (nothing is missing), "A left glove" is corrected to it. The cleaners haven't come out again. The cake on day 6: a remark on day 5 tells of somebody who got a cake on the wrong day
+5. [x] `engine.ts`: what the player sees is in `server/view.ts`
 
 ## What Alex has decided (high (Alex))
 
@@ -72,7 +72,7 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 ## Waits for Alex
 
 - His reaction to: the dinner, the living Bett and Ruta, day 7, names in mails, the assistant.
-- Lost property: keep or cut? Every stranger calls it dull or too long.
+- Lost property: keep or cut? Every stranger calls it dull or too long. Since 2027-01-01 it has five things and not eight.
 - A name in a mail costs once a day. After that one can gossip for free until the evening. Every mail instead?
 - Model-written first mails, yes or no. The design is in `content/drafts/waiting.md`.
 - `IDEA.md` out of his file: the draft is `content/drafts/idea2.md`, the short version went to him on 2026-12-28.
@@ -88,12 +88,12 @@ Nobody has read real answers yet: `npm run test:live:next`, `test:live:bett`, `t
 - The names: do the others understand "the one with the parrot"?
 - Colm in the dark on day 7. Does Nev lead to Pike? Does Ruta sound like Bett?
 - Is it too easy? One kind mail makes "good", and one friend at "very good" solves all pictures of a day.
-- Help with pictures: of ten tries one worked, with the fake judge. The glove on day 4: left or right can't be seen, do friends know?
+- Help with pictures: of ten tries one worked, with the fake judge. 
 - The new Bett: does she say a wrong line when asked about four?
 
 ## Open remarks from strangers
 
-- Day 1: the training is dull, above all on a phone. So is the middle of day 2.
+- Day 1: the training was dull (three pages since 2027-01-01, not five). So is the middle of day 2.
 - Day 3: "costs you nothing" comes after the wedding, and the next odd pick costs five points.
 - Day 6: the last train ignores the choice, "unfair, but good unfair". On paper the choice counts. Do people see that it was somebody they know on the rails? The train never moves, the picture just changes.
 - Day 7: the first three lights have nothing at stake. 49% in the evening: what becomes of such a player on day 8?
@@ -156,7 +156,6 @@ Don't do 3 before 1 has happened: until then the scripts are the only answers th
 - "Taught" is 3 per mail to somebody replaced (`rules.taught`). Work out 260 again when all days exist.
 - The costs are worked out, not measured: about 0.1 cents for a mail, 0.25 to Bett or Ruta after sixty, 5 cents a day for a player who uses all 40. So 5 dollars are enough for about 100 of them.
 - ai-agents logs mails to the console, silenced in `server/models.ts`. Alex has the spec (channel, 2026-12-26). When a new version is out: update, use `content: false`, remove the workaround, keep the test.
-- `engine.ts` has about 470 lines, since the assistant moved to `server/helper.ts` (2026-12-31). Next could be the rest of what the player sees (`view`, `letter`, `badgeOf`).
 - The judge of the first version still sees one mail alone. If the change works with real answers in the second, take the `story.edition` out of `earlierMail` in `server/brief.ts`.
 - A pressed button is disabled at once in the tasks. Tried with a keyboard on 2026-12-28: nothing has the focus then, but Tab goes on inside the new task, so one can play. What a screen reader says is still untested (feature "Clues without pictures and sounds").
 - The map is generated in one long file (`tools/docs.ts`), fine for now.
