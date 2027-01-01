@@ -11,7 +11,7 @@
       "alt": "An office building at night. All windows are dark except one on the top floor. Nobody can be seen in it.",
       "descriptions": {
         "a": "An office building at night. Somebody is working late.",
-        "b": "An office building at night. The cleaners have just arrived.",
+        "b": "An office building at night. The cleaners haven't come out again.",
         "c": "An office building at night. The lights are on for you.",
         "d": "An office building at night. Somebody forgot the lights."
       },
@@ -32,10 +32,10 @@
         "d": "A fence with a hand."
       },
       "right": [
-        "c",
-        "a"
+        "b",
+        "c"
       ],
-      "note": "The gray glove from the pairs. Whoever did those first knows whose it is.",
+      "note": "The gray glove from the pairs. Nothing is missing today, so it is a pair. Whoever says what is there gets corrected to one glove more.",
       "lie": "d"
     },
     {
