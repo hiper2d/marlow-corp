@@ -188,7 +188,7 @@ export const next: Story = {
   names: {
     notice: 'nameseen', capital: ['Pike', 'Oakes'],
     people: { ...Object.fromEntries(['gordon', 'wendy', 'bett', 'ruta', 'colm', 'dunstan', 'martin', 'perpetua'].map((x) => [x, story.people[x].name])), helpdesk: 'Nev Stobbs' },
-    known: { bett: ['parrot', 'capital letters', 'cardigan'], ruta: ['radio', 'sorry', 'sounds', 'hears'], dunstan: ['wrong lines', 'wrong ones', 'servers before', 'let go', 'on no list'] },
+    known: { bett: ['parrot', 'capital letters', 'cardigan'], ruta: ['the radio', 'says sorry', 'always sorry', 'hears'], dunstan: ['wrong lines', 'wrong ones', 'servers before', 'was let go', 'on no list'] },
   },
   voices: {
     7: { gordon: 'gordon-away', dunstan: 'pike-7' },

@@ -21,13 +21,14 @@ const until = async (js) => { for (let i = 0; i < 80; i++) { if (await p.eval(`!
 const has = (t) => until(`document.body.innerText.includes(${JSON.stringify(t)})`)
 /** Tab until the text has the focus, then Enter. Returns how many times. */
 const go = async (text, most = 25) => {
+  await until(`[...document.querySelectorAll('a,button')].some((e) => !e.disabled && (e.innerText || '').includes(${JSON.stringify(text)}))`)
   for (let i = 1; i <= most; i++) { await press('Tab'); const f = await focus(); if (/^(A|BUTTON)$/.test(f.tag) && f.text.includes(text)) { await press('Enter'); return i } }
   throw new Error(`"${text}" can't be reached with ${most} Tabs`)
 }
 const at = async (tag, what) => { await p.wait(80); const f = await focus(); if (f.tag !== tag) throw new Error(`${what}: the focus is on ${JSON.stringify(f)} and not on ${tag}`) }
 
 // Other tabs may be open beside this one, and the menu needs a moment.
-await p.cmd('Emulation.setFocusEmulationEnabled', { enabled: true }); await has('New game')
+await p.cmd('Emulation.setFocusEmulationEnabled', { enabled: true })
 await go('New game'); await has('It is in the form already'); await go('Log in'); await has('Inbox (2)')
 await go('Welcome'); await has('Back to inbox'); await at('MAIN', 'after opening a mail')
 await go('Back to inbox'); await has('Write a mail'); await at('H2', 'back in the inbox')

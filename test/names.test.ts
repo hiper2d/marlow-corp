@@ -72,8 +72,8 @@ test('a name for Colm is one notice for the player, and the others hear of it in
 })
 
 test('an address can be asked for without the name', () => {
-  for (const [body, address] of [['What is the address of the one with the radio?', 'sandell.r'], ['Who is the one with the parrot?', 'kowal.b'], ['How do I reach Ruta?', 'sandell.r']]) {
-    const g = fresh(); night(g)
+  for (const [body, address] of [['What is the address of the one with the radio?', 'sandell.r'], ['Who is the one with the parrot?', 'kowal.b'], ['How do I reach Ruta?', 'sandell.r'], ['Sorry, whom could I write to?', 'kowal.b']]) {
+    const g = fresh(); night(g); g.p.run.addresses = ['sandell.r@marlow.corp']
     g.e.act(g.p, { type: 'sendMail', key: `names-${++n}-xxxxxx`, to: 'helpdesk', subject: 'Hello', body })
     const s = { ...next, moods: { ...next.moods!, helpdesk: { ...next.moods!.helpdesk, start: 'very_good' } } }, e = createEngine(s, () => 0.3, () => 0, HOLD)
     const ask = e.judged(g.p, e.ask(g.p, ['one'])!, null, 'address')!

@@ -8,15 +8,19 @@ His words: "We can make names of coworkers are detected automatically in emails.
 
 Today only the signal `toldColm` leads to it: `TOLD` and `NOTICE` in `server/next.ts`, the mail `everybody`, the training `names`, both the next morning.
 
-- [ ] 1. The check, when a mail is sent: subject and body, first names and surnames from `people.json` and the second version's own people (Nev Stobbs, too), whole words, also "Bett's". Not the person written to (whoever took over an address has the same name). Helpdesk, Letters, Box 1 and Nobody aren't names. No model. "pike" and "oakes" only with a capital, or a fish in a picture gets somebody a notice. (M) Gordon and Wendy count, too. (M) A misspelled name gets through: that's a way around it, and Nev could know it
-- [ ] 2. A quoted or forwarded mail: only what the player typed counts
-- [ ] 3. (M) The mail arrives and is answered. The notice comes at once, a mail of its own from Wendy, to the player only. It says that a name was seen, not which mail was read. The training waits for the next morning, before the pictures, and comes once
-- [ ] 4. (M) The first time costs nothing. After that 5 points, once a day at most, and the portal says so. Never one of the three notices that end the game
-- [ ] 5. Colm: giving him a name is now caught by the check as well. One notice and one training, not two. The mail `everybody` and what Colm and Wendy know about it (`knows/colm2.txt`, `wendy2.txt`) have to fit both ways of being caught
-- [ ] 6. The others have to understand "the one with the parrot" and may say that they got such a notice once. They name people themselves all the time: one line in `knows/` why that is (nobody checks theirs, or they stopped caring). No character may ask for a name as if nothing could happen, except Colm. Look at mails that ask the player about somebody: answering must be possible without the name
-- [ ] 7. Hints, favors and signals that wait for a name in the player's mail (asking Nev or Colm about Pike, asking Ruta about Bett) still work, and there is a way without the name
-- [ ] 8. The training `names`: its first slide fits. Read the rest again with this rule, it should say that one's own name and the addressee's are fine
-- [ ] 9. Tests, the points measured again (`rules`), strangers: one who names everybody, one who tries to talk around it. Docs and map
+**Built 2026-12-31 (late evening, 2027-01-01 UTC).** How it works: `docs/design.md`, "No colleague's name in a mail". Code: `server/names.ts`, `noticeName` in `engine.ts`, `names` in `server/next.ts`. Tests: `test/names.test.ts`, `npm run play:named`, `node test/points.ts`.
+
+- [x] 1. The check. Martin and Perpetua count, too. The player may sign with a name or say "I'm Martin", because somebody may really be called that. A mail that only consists of a name counts
+- [x] 2. Quotes: lines with ">", and lines or quotation marks with words that the player really got in a mail or sees in today's pictures
+- [x] 3. The notice comes at once (`nameseen`), the training on the next morning, once
+- [x] 4. Free the first time. Then 5 points, once a day, and never before the notice is read or a night has passed. "Sent mail" says so in red
+- [x] 5. Colm: the player's notice is the one that comes at once. The others hear of it the next morning and talk about it (`notice_out` in `knows/`). The mail `everybody` only comes for "I write with the helpdesk", which is no name
+- [x] 6. One line for each in `knows/`: they understand "the one with the parrot", don't ask for names, and have a reason why they say names themselves. No mail of the story forces the player to name somebody: I read all with a question
+- [x] 7. Nothing waits for a name, the mail is answered as before. Nev and Colm find an address by "the one with the radio", too (`known`)
+- [x] 8. The training says that one's own name and the one of the person written to are fine
+- [x] 9. Points, 60 games each: nobody was fired with 0% or 25% wrong labels, also when naming somebody every day. With 40% wrong it is 26 of 60 instead of 13
+- [ ] Strangers: see below
+- [ ] **Nobody has read real mails about it:** five new lines in `npm run test:live:next` (Simona or Alex)
 
 ## Newest: what the game is for (Alex through Simona, 2026-12-29, all of it high (Alex))
 
@@ -244,13 +248,13 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 **What comes next, decided 2026-12-31, afternoon: the technical feature "Clues without pictures and sounds".** Three story parts wait for Alex's reaction (the dinner, the living Bett and Ruta, day 7), so no day 8. Accounts, profile, payment, languages and the pages outside each wait for an answer from him. This one needs nobody, and it checks every description of a picture against the photo, which is where the cardigan went wrong. Steps:
 1. [ ] Every photo next to its text in `pictures.json`, `alt` in the sets and what people say about it in their mails. Descriptions of all 42 done (2026-12-31): the radio, the soup, the shoes under the coat and the button were wrong or missing. Left: what the mails and `knows/` say, and the drawings
 2. [x] A stranger played days 4 and 5 with the text alone (2026-12-31): finished, never helpless, understood both days. Fixed: the score is announced, a correction is read with the next heading, unread mails say so
-   - [ ] The badge only says "Photo of Bett Kowal". It needs what one sees: who the woman at the dinner is hangs on it. And the scared and the replaced photo each need a text of their own
-   - [ ] The kitchen of day 4 has no kettle in its text, the window of day 5 no light
+   - [x] (2026-12-31, late) The badge only says "Photo of Bett Kowal". It needs what one sees: who the woman at the dinner is hangs on it. And the scared and the replaced photo each need a text of their own
+   - [x] The kitchen of day 4 has its kettle in the text. The window of day 5 shows no light, the text is right. The soup on day 5 steams in words, too
    - [ ] "Choose the image" ends without a word about the last answer
    - Not changed: "its dial is lit" gives the radio away. One sees that at once, too
 3. [x] A stranger played them with the keyboard alone: nothing out of reach. After every answer the focus is on the next heading now (`npm run play:keys`). Fixed: the last answer behind the bar of the survey, the invisible focus on "New mail from" and on the photos
-   - [ ] From the inbox one needs 31 Tabs to get past all mails, and 9 back to the answers after closing the bubble. A link "Skip to the page"?
-   - [ ] "New mail from Bett Kowal" opens the inbox and not the mail
+   - Declined: from the inbox one needs 31 Tabs to get past all mails. The menu comes before the page, so Shift+Tab is short, and every page begins at its heading
+   - [x] "New mail from Bett Kowal" opens the mail. If several came, the inbox
 4. [ ] Then review, docs, done, and an improvement round or whatever Alex wants by then
 
 **The mail limit (2026-12-31).** Worked out from the prices of the models and the real length of the prompts, with a guess of 700 tokens for each answer: a mail costs about 0.1 cents, to Bett or Ruta after sixty mails 0.25, the judge 0.01 to 0.02. A player who uses all 40 costs about 5 cents a day, so 5 dollars are enough for about 100 of them. Not measured with real models.
@@ -351,7 +355,7 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 | Feature | What it is for | Kind | Priority | State |
 |---|---|---|---|---|
 | **The rework** (`docs/design_v2.md`) | People one can befriend, who really help, and who can be saved | story | high (Alex) | **in work** since 2026-12-28, days 1 to 7 can be played, only with `?next` or `dev:next`. Alex has begun to play (2026-12-30) |
-| Names in mails | Naming a coworker to another one brings a notice and a training. One has to talk around people | story | high (Alex) | waiting, **next**. Steps at the top of this file |
+| Names in mails | Naming a coworker to another one brings a notice and a training. One has to talk around people | story | high (Alex) | **done** 2026-12-31 (late), no feedback yet. At the top of this file |
 | Docs and the map of the states | See what the game does, and notice when something can't be reached | technical | high (Alex) | **done** 2026-12-26, asked for it again 2026-12-26, got a picture of days 1 to 3 (`tools/peek.ts`). No feedback yet |
 | People with a mood: Wendy and the Helpdesk | Alex, 2026-12-27: a model judges what the player wrote, and people like the player more or less. Days 1 to 3 | story | high | **done** 2026-12-27 except for reading real answers. Three rounds of strangers. No feedback on the built version yet |
 | Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | paused for the rework. More than half done. Step 1 needs somebody to read real answers |
