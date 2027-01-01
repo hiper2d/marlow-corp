@@ -1,24 +1,17 @@
 # Designer's notebook (spoilers)
 
+**On purpose, don't fix:** whoever comes back from the dinner doesn't know the player well, and the wrong one liked them very much (2026-12-29). I "fixed" it on 2027-01-01 and had to take it back.
+
 ## Decisions
 - Alex, 2026-12-25: psychologically disturbing, slow burn, evil mystery, mystical. No gore,
   no physical hurt, nothing sexual. No windows, no clock.
 - Mine on top: MARLOW believes what you pick. Quality score against how well it knows you: a good
   employee loses, a rebel is fired. Lies told in tasks are the weapon in the terminal fight.
 - Pictures stay ordinary, the words go wrong. Cheaper, and scarier than a scary picture.
-- Alex, 2026-12-25: every day is a checkpoint. Mine: you can go back to any earlier morning, not only
-  the last one. Both numbers build up over days, so "this morning" can already be too late. Going
-  back restores the whole save and drops the days after it.
 - MARLOW takes labels literally, and what nobody mentions stops existing. "Three closed doors" on day 1,
   so on day 3 the fourth door is a wall. "Everyone is ready except one": on day 4 that one is gone.
 - The one wrong thing on day 1: "a family of six" where there are five. Whoever holds the camera is
   the sixth, if you want to feel better.
-- The yellow cardigan: Bett blinks in the office photo, disappears from it, and sits at the family
-  dinner with her back to us. Same day she turns nice.
-- Returning pictures get one edit each. What the player picked changes the words, not the picture.
-
-## Phase 1, played by strangers (2026-12-25), what still holds
-- **When a line makes the player ask something, write the answer to that question first.** Two follow-ups for each open hook. After that it's filler, and scripts can't win that race.
 
 ## Phases 2 and 3 (2026-12-25)
 - The house picture turns the dinner around. There the company saw one too many, here it refuses to see one.
@@ -59,10 +52,6 @@ bottom, backside or rear, with "basket", with or without a space or a dash. Nobo
 
 **The first letter,** as Perpetua sends it, is in `content/mails/firstletter.txt`. What it has wanted since 1911: not to be alive, to be heard as somebody. Every replaced person is a try.
 
-## The assistant won't stay quiet (Alex, 2026-12-26)
-- His idea, and a good one: a mute button that works, except when it matters. Early days: hardly ever. The later, the more often. That is the whole joke, so no line explains it.
-- Idea, not built: it knows how often it was told to be quiet, and mentions it once, late. "You've asked me to be quiet four times. I counted. I was quiet the whole time."
-
 ## Tasks
 At L1 and L2 a game must be solvable without guessing, or people blame the game and not MARLOW.
 
@@ -101,14 +90,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Can a player tell "it's getting weird" from "it's broken"? In a game more than in a text. The portal should
   confirm the wrong thing in its own calm voice ("Rooms occupied: 3. Rooms occupied: 4.").
 - Being fired must feel earned, never like a parser misread a mail. Warnings come first, always.
-
-## Tech notes
-- A mail is a text file in `content/mails/` (From, Subject, empty line, body). The browser gets a number, not the file name.
-- `SAVE_VERSION` in `server/store.ts`: raise it when the save's shape changes, and add the step to `parseSave`. Mornings
-  are saved runs too, so change them as well. Players online keep their saves.
-- Online: `npm run play:built` plays the exact folder Vercel gets, with a fake Upstash. `play` and `play:built` can run
-  at the same time. Don't rebuild while something is being played from `.vercel/output`.
-- `python3 tools/music_box.py --without E6 --out /somewhere.mp3` plays the tune with a hole in it, for later.
 
 **2026-12-28, evening.** Good spelling was the machine's only mistake, so the game taught people to trust typos. What it can't fake is wanting something: the scissors back, page four, the casserole dish. The new Bett already works like that, I just hadn't noticed that it is the rule for all of them. And turned round it is day 8: everybody has asked "is this still you?" for a week, and then they ask the player.
 
@@ -177,3 +158,8 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - A figure that talks about your mail is funny once. The second time one checks what one wrote.
 - "I never learned where my mail goes." It had told them three times.
 - A stranger on day 7 picked "Nobody" without looking anymore. That is what the day is about, and it is also boredom. I can't tell from here which one it was.
+
+**2027-01-01, later.** I read the docs against the game, and the best find was my own note telling me to leave something alone. A game forgets why it is like that faster than I do. What is on purpose needs a test, or the next tidy person repairs it. That was me.
+- "A left glove." is corrected to "A pair of gloves." There is one glove in the photo. The rule says that nothing is missing, so nothing is. A mistake in a task became the best line of day 4's first half, because I stopped defending the truth in it.
+- The new Bett says "A family of seven", glad to help, and it is the right answer. That is when she is worst.
+- The one who only skims said on day 4: "Bett is gone from the office photo and sits in the sixth chair." One look each. That is the measure.
