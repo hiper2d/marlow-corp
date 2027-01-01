@@ -7,7 +7,7 @@ import { createEngine } from '../server/engine.ts'
 import { FileStore } from '../server/store.ts'
 import { next } from '../server/next.ts'
 import { story } from '../server/story.ts'
-import { check, type Writer } from '../server/writer.ts'
+import { check, tidyRemark, type Writer } from '../server/writer.ts'
 
 /** So that a refusal doesn't get a thank you: a test player takes that for a bug. */
 const wendy = (moves: string) => /keeps refusing/.test(moves) ? 'You know what you want, and I love that! There is a whole page of it in your file now.' : /second time/.test(moves) ? "How clear you are! There's a form for that, and I've filled it in for you. Would you like to write it after all?"
@@ -28,6 +28,16 @@ const old: Writer['judge'] = async ({ mail, answers }) => process.env.FAKE_AI ==
 const writer: Writer = {
   judge,
   band: ['fake-a', 'fake-b', 'fake-c', 'fake-d'],
+  // Not what a model would say, but it is about the right thing.
+  async remark({ now, stage }) {
+    await new Promise((ok) => setTimeout(ok, 300))
+    if (process.env.FAKE_AI === 'down') return null
+    const text = now.slice(now.indexOf(now.startsWith('The player said') ? '"' : '\n') + 1).replace(/\n\n\S+( \S+)?$/, ''), word = text.match(/[a-z]{4,}/gi)?.sort((a, b) => b.length - a.length)[0]?.toLowerCase()
+    const all = now.startsWith('The player said') ? [`So that's what it is! I was hoping for "${word}".`, `"${word}"! I've put it next to the other things you told me.`, `We always end up at "${word}"! I don't mind.`]
+      : now.startsWith('The player wrote') ? [`You wrote "${word}"! I read it twice. It was even nicer the second time.`, `"${word}" again! You do like that one.`, `We wrote a lovely mail! I knew "${word}" would be in it.`]
+        : [`Somebody answered you! I liked the part with "${word}".`, `They wrote "${word}"! It sounds like something you said.`, `"${word}"! That's what we thought, isn't it?`]
+    return word ? tidyRemark(all[['assistant-early', 'assistant-middle', 'assistant-late'].indexOf(stage)], { said: [] }) : null
+  },
   async write(ask) {
     await new Promise((ok) => setTimeout(ok, 50))
     if (process.env.FAKE_AI === 'down' || ++n % 3 === 0) return null

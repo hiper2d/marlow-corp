@@ -4,7 +4,7 @@ import type { LightsSet } from './content.ts'
 import type { createMoods } from './moods.ts'
 import type { createTasks } from './tasks/index.ts'
 import { lying } from './tasks/lights.ts'
-import type { Run, SavedSent, Story } from './types.ts'
+import type { Remark, Run, SavedSent, Story } from './types.ts'
 
 type Rest = {
   finished: (run: Run, id: string) => boolean
@@ -13,9 +13,11 @@ type Rest = {
   canClockOut: (run: Run) => boolean
   replacedOn: (run: Run, person: string) => number | undefined
   isGone: (run: Run, person: string) => boolean
+  /** The line of its own that it has to say now. */
+  remark: (run: Run) => Remark | undefined
 }
 
-export function createHelper(story: Story, { feelsLike }: ReturnType<typeof createMoods>, tasks: ReturnType<typeof createTasks>, { finished, worked, canClockOut, replacedOn, isGone }: Rest) {
+export function createHelper(story: Story, { feelsLike }: ReturnType<typeof createMoods>, tasks: ReturnType<typeof createTasks>, { finished, worked, canClockOut, replacedOn, isGone, remark }: Rest) {
   const { setOf, doneIn, currentTasks } = tasks, { isRight, corrected } = tasks.pictures
   const isReplaced = (run: Run, person: string) => replacedOn(run, person) !== undefined
 
@@ -47,19 +49,23 @@ export function createHelper(story: Story, { feelsLike }: ReturnType<typeof crea
       if (w && t.type === 'picture' && set.type === 'picture') return { id: w.id, text: (w.first && !story.whispers!.some((x) => x !== w && run.heard.includes(x.id)) ? w.first : w.text).replace('{line}', () => tasks.pictures[w.lie ? 'lieTo' : 'answerTo'](run, set, t.task)), important: true as const }
     }
   }
-  function helper(run: Run): View['helper'] {
-    const now = moments(run), lines = story.helper.lines.filter((l) => (l.day ?? run.day) === run.day && now[l.when] && !run.heard.includes(l.id)), n = run.sent.length
+  /** What was written for this moment. */
+  function scripted(run: Run, now = moments(run)) {
+    const lines = story.helper.lines.filter((l) => (l.day ?? run.day) === run.day && now[l.when] && !run.heard.includes(l.id))
     // What matters doesn't wait behind small talk, or a player who has told it to be quiet would never get to hear it.
-    const line = whisper(run) ?? lines.find((l) => l.important) ?? lines[0]
+    return whisper(run) ?? lines.find((l) => l.important) ?? lines[0]
+  }
+  function helper(run: Run): View['helper'] {
+    const now = moments(run), n = run.sent.length, line: { id: string; text?: string; important?: true } | undefined = scripted(run, now) ?? remark(run)
     const say = (text: string) => text.replace('{mails}', n === 1 ? 'one mail' : `${n} mails`)
     // A line for the open picture first. Of the others only today's: a good morning from yesterday helps nobody. The one of day 1 only says that the score went down, the later ones say what is wanted.
-    const last = whisper(run, true)?.text ?? run.heard.map((id) => story.helper.lines.find((l) => l.id === id && l.day === run.day && (l.id !== 'wrong' || now.wrong))).findLast((l) => l)?.text ?? story.helper.idle
+    const last = whisper(run, true)?.text ?? run.heard.map((id) => run.remarks?.find((r) => r.id === id && r.day === run.day) ?? story.helper.lines.find((l) => l.id === id && l.day === run.day && (l.id !== 'wrong' || now.wrong))).findLast((l) => l)?.text ?? story.helper.idle
     return {
       again: say(last),
       shape: run.picks.find((p) => p.picture === story.helper.shapedBy)?.description ?? null,
-      line: line ? { id: line.id, text: say(line.text), important: !!line.important } : null,
+      line: line ? { id: line.id, text: say(line.text!), important: !!line.important } : null,
     }
   }
 
-  return { moments, helper }
+  return { moments, helper, scripted }
 }

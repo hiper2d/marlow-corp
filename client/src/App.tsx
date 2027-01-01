@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Action, Mail, PictureTask, View, Work } from '../../shared/types.ts'
-import { getAnswer, getView, hasToken, LoggedOut, logOut, send } from './api.ts'
+import { getAnswer, getRemark, getView, hasToken, LoggedOut, logOut, send } from './api.ts'
 import { Icon, type IconName } from './Icon.tsx'
 import { Attitudes, LastStep } from './Attitudes.tsx'
 import { BadgeCard } from './Badge.tsx'
@@ -78,6 +78,9 @@ function Inside() {
     getAnswer().then((v) => { asking.current = false; setView(v) }, () => { asking.current = false })
   }, [view, writing])
 
+  // Only the assistant is taken from the answer: the player has gone on in the meantime, and nothing else may jump back. If it fails, it just says nothing.
+  const think = useCallback(() => { getRemark().then((v) => setView((now) => now && now.day === v.day ? { ...now, helper: v.helper } : now), () => {}) }, [])
+
   if (loading) return <main className="center"><p className="panel pad">Connecting to the portal...</p></main>
   if (!view && hasToken()) {
     return (
@@ -93,7 +96,7 @@ function Inside() {
   if (view.ending) return <Ended view={view} error={error} act={act} onLeave={() => { logOut(); setError(''); setView(null); go('login') }} />
   if (view.clockedOut) return <ClockedOut view={view} error={error} act={act} />
   if (view.screen) return <Screen screen={view.screen} act={act} />
-  return <Portal view={view} error={error} act={act} />
+  return <Portal view={view} error={error} act={act} think={think} />
 }
 
 /** The one button that isn't part of the story. */
@@ -122,7 +125,7 @@ function useNews(view: View, inInbox: boolean): News | null {
   return news
 }
 
-function Portal({ view, error, act }: PageProps) {
+function Portal({ view, error, act, think }: PageProps & { think: () => void }) {
   const [page, id] = useRoute()
   const main = useRef<HTMLElement>(null)
   useEffect(() => { goOn(main.current?.querySelector('h2') ?? main.current) }, [page, id, view])
@@ -159,7 +162,7 @@ function Portal({ view, error, act }: PageProps) {
             : sent ? <SentPage mail={sent} /> : page === 'sent' ? <Sent mail={view.sent} named={view.named} />
               : open ? <MailPage key={open.id} mail={open} act={act} /> : <Inbox mail={view.mail} late={view.late ? view.sent.filter((s) => s.state === 'Not opened yet').map((s) => s.to) : []} />}
       </main>
-      <Helper helper={view.helper} day={view.day} act={act} />
+      <Helper helper={view.helper} day={view.day} act={act} think={think} />
       <footer className="panel">
         <span className="well">Employee {view.employee}</span>
         <Quality key={view.day} now={view.quality} />

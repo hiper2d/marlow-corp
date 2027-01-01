@@ -185,5 +185,15 @@ export function createApp(engine: Engine, store: Store, { origins = [], visitor 
     }))
   })
 
+  /** The assistant says something of its own. The portal asks for it only if the player lets it talk. */
+  app.post('/api/me/remark', async (c) => {
+    const employee = c.get('employee'), ask = writer && await store.update(employee, (save) => engineOf(save).askRemark(save.progress, writer.band))
+    const text = ask ? await writer!.remark(ask) : null
+    return c.json(await store.update(employee, (save) => {
+      if (ask) engineOf(save).remarked(save.progress, ask.key, text)
+      return viewOf(save)
+    }))
+  })
+
   return app
 }

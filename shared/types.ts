@@ -166,7 +166,7 @@ export type View = {
   /** Mails whose answer takes much longer than it should. */
   late: number
   /** The assistant. `shape` is the description the player gave of one picture. */
-  helper: { shape: string | null; line: { id: string; text: string; /** Is said even if the player wants it quiet. */ important: boolean } | null; /** What it says to whoever clicks on it when there is nothing new: the last line once more, if that still helps. */ again: string }
+  helper: { shape: string | null; line: { id: string; text: string; /** Is said even if the player wants it quiet. */ important: boolean } | null; /** What it says to whoever clicks on it when there is nothing new: the last line once more, if that still helps. */ again: string; /** It would like to say something of its own. The client asks for it at api/me/remark. */ thinking?: true }
   /** Today's sets. None can be worked on while there is a training. */
   work: Work[]
   /** The portal hasn't loaded. White until the player has typed the right word, then what the machine behind it says. */

@@ -64,6 +64,8 @@ export type Story = Content & {
   as?: Record<string, string>
   /** Who has a life of their own (content/next/prompts/alive.txt): they make up their private life and keep to it, and get no scripted notes, except for words that the player needs. With the models that fit their voice, the best first. */
   alive?: Record<string, string[]>
+  /** From this day on the assistant also says things of its own, if there is a model (remarks.ts). */
+  remarks?: { from: number }
   /** Day number to the state it starts in. */
   days: Record<number, string>
   states: Record<string, State>
@@ -193,6 +195,9 @@ export type Pick = { day: number; set: string; picture: string; description: str
 /** What the player said about a picture, whatever the paper says by now. */
 export const saidIn = (p: Pick) => p.was ?? p.description
 
+/** `ref`: the mail, the answer or the picture it is about. `step`: how much was done by then. `asked`: when a model was asked. Without `text` there is nothing to read yet, or never will be (`failed`). */
+export type Remark = { id: string; key: string; day: number; step: number; about: 'mail' | 'answer' | 'label'; ref: string; asked?: number; text?: string; failed?: true }
+
 /** Everything that happened to one player so far. A checkpoint is a copy of this. */
 export type Run = {
   /** Drawn when somebody is hired, so that a new game looks different. 0 is the game as it is written. */
@@ -240,7 +245,9 @@ export type Run = {
   favor?: true
   /** Whose track the train took, and when. */
   routed?: { person: string; day: number }[]
-  /** Lines of the assistant that the player has read. */
+  /** What the assistant said of its own, or wanted to. */
+  remarks?: Remark[]
+  /** Lines of the assistant that the player has read, its own ones too. */
   heard: string[]
   addresses: string[]
   /** While the portal isn't there: what is on the screen instead. */

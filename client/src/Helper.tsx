@@ -5,10 +5,13 @@ import type { PageProps } from './App.tsx'
 const AWAY = 'marlow-helper'
 
 /** The assistant in the corner. Its lines come from the server; it never covers the menu. Told to be quiet, it is quiet for the rest of the workday, except when a line is important. */
-export function Helper({ helper, day, act }: { helper: View['helper']; day: number; act: PageProps['act'] }) {
+export function Helper({ helper, day, act, think }: { helper: View['helper']; day: number; act: PageProps['act']; /** Lets it find something of its own to say. */ think: () => void }) {
   const [quietOn, setQuietOn] = useState(localStorage.getItem(AWAY)), [busy, setBusy] = useState(false)
   const keep = (value: string) => { localStorage.setItem(AWAY, value); setQuietOn(value) }
   const quiet = quietOn === String(day), line = quiet && !helper.line?.important ? null : helper.line, away = quiet && !line
+  // Nobody is asked for a line that won't be shown.
+  const thinking = !!helper.thinking && !quiet
+  useEffect(() => { if (thinking) think() }, [thinking, think])
   // Whoever clicks on it wants help, so it says its last line once more. Only a button silences it.
   const [asked, setAsked] = useState<string | null>(null), again = !line && !away && asked === helper.again
   // Whoever has silenced it should know how to get it back.

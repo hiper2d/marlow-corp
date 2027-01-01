@@ -2,6 +2,7 @@
 import type { Ask } from './engine.ts'
 import { createJudge, type Decider, type Judge } from './judge.ts'
 import { createPurse, SPENDING } from './purse.ts'
+import { checkRemark, remarkPrompt, type RemarkAsk } from './remarks.ts'
 import type { Store } from './store.ts'
 import { isWord } from './terminal.ts'
 
@@ -17,12 +18,14 @@ export type Models = {
 }
 
 /** Thinking is billed as output, so this has to hold both. */
-export const MAX_TOKENS = 4000
+export const MAX_TOKENS = 4000, REMARK_TOKENS = 2000
 
 export type Writer = {
   band: string[]
   /** Null means that this model couldn't. */
   write: (ask: Ask) => Promise<string | null>
+  /** A line for the assistant. Null: it says nothing. */
+  remark: (ask: RemarkAsk) => Promise<string | null>
   /** What the player did in a mail. Null if nobody could say. */
   judge: Judge
 }
@@ -35,7 +38,12 @@ export function createWriter(models: Models, store: Store, prompts: Record<strin
     const said = await pay(`writer: ${ask.model}`, models.price(ask.model, Math.ceil(letters / 3), MAX_TOKENS), () => models.call(ask.model, ask.name, system, messages, MAX_TOKENS))
     return said && check(said.text, ask)
   }
-  return { band: models.band, write, judge: createJudge(deciders, pay) }
+  async function remark(ask: RemarkAsk): Promise<string | null> {
+    const { system, message } = remarkPrompt(prompts, ask)
+    const said = await pay(`assistant: ${ask.model}`, models.price(ask.model, Math.ceil((system.length + message.length) / 3), REMARK_TOKENS), () => models.call(ask.model, 'Assistant', system, [{ role: 'user', content: message }], REMARK_TOKENS))
+    return said && tidyRemark(said.text, ask)
+  }
+  return { band: models.band, write, remark, judge: createJudge(deciders, pay) }
 }
 
 /** Somebody who has a life of their own: who they are and what is going on, and hardly anything that they have to say. */
@@ -98,10 +106,13 @@ export function misleads(text: string, { line, others }: NonNullable<Ask['hint']
   return theirs.some((n) => n > mine)
 }
 
+/** What models like to put into a text and nobody here would type. */
+const tidy = (raw: string) => raw.replace(/\r/g, '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s*[\u2013\u2014]\s*/g, ', ').replace(/\u2026/g, '...').replace(/\*+/g, '')
+export const tidyRemark = (raw: string, ask: Pick<RemarkAsk, 'said'>) => checkRemark(raw, ask, tidy, (s) => OUT_OF_CHARACTER.test(s) || isWord(s))
+
 /** Tidies a model's mail. Null if it can't be sent. */
 export function check(raw: string, ask: Ask): string | null {
-  let text = raw.replace(/\r/g, '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s*[\u2013\u2014]\s*/g, ', ').replace(/\u2026/g, '...')
-    .replace(/\*+/g, '').replace(/^\s*subject:.*\n+/i, '').replace(/\n{3,}/g, '\n\n').trim()
+  let text = tidy(raw).replace(/^\s*subject:.*\n+/i, '').replace(/\n{3,}/g, '\n\n').trim()
   if (!text || text.length > (ask.alive ? 2400 : 1200) || OUT_OF_CHARACTER.test(text)) return null
   // It may not hand out addresses the player hasn't seen, or links.
   if ((text.match(/[\w.-]+@[\w.-]+/g) ?? []).some((a) => !ask.addresses.includes(a.toLowerCase().replace(/\.$/, ''))) || /https?:|www\./i.test(text)) return null

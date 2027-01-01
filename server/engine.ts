@@ -12,6 +12,7 @@ import { createMoods } from './moods.ts'
 import { createHelper } from './helper.ts'
 import { createNames } from './names.ts'
 import { createPost } from './post.ts'
+import { createRemarks } from './remarks.ts'
 import { createTasks, TITLES } from './tasks/index.ts'
 import { shuffled } from './tasks/draw.ts'
 import { layout } from './tasks/lights.ts'
@@ -28,7 +29,12 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   const tasks = createTasks({ story, holds }, moods), { setOf, doneIn, labeled } = tasks, { isHeld, isRight, picked } = tasks.pictures
   const favors = createFavors(story, moods, tasks, { score, best, voiced: (run, person) => voices(run, person).length > 0, replacedOn: (run, person) => replacedOn(run, person) })
   const brief = createBrief(story, moods, favors, { replacedOn: (run, person) => replacedOn(run, person), fate: (run, person) => fate(run, person), finished: (run, id) => finished(run, id), voices, fill: (run, text) => fill(run, text) })
-  const { moments, helper } = createHelper(story, moods, tasks, { finished: (run, id) => finished(run, id), worked: (run) => worked(run), canClockOut: (run) => canClockOut(run), replacedOn: (run, person) => replacedOn(run, person), isGone })
+  const remarks = createRemarks(story, { isRight, picked, scripted: (run) => {
+    // "Your mail is on its way" goes by itself when the answer is there, so there is room for another line after it.
+    const line = scripted(run)
+    return !!line && !('when' in line && line.when === 'waiting')
+  }, hold, clock })
+  const { moments, helper, scripted } = createHelper(story, moods, tasks, { finished: (run, id) => finished(run, id), worked: (run) => worked(run), canClockOut: (run) => canClockOut(run), replacedOn: (run, person) => replacedOn(run, person), isGone, remark: remarks.open })
   const type = createScreen(story, { isGone, isReplaced, signal })
   const { open, ask, judged, answered } = createPost(story, moods, favors, { brief, decide, deliver, isGone, isReplaced }, { random, clock, hold })
   const namesSomebody = createNames(story)
@@ -323,6 +329,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       if (line && !run.heard.includes(line.id)) run.heard.push(line.id)
     }
     arrive(run)
+    remarks.notice(run, a)
   }
   /** What is finished today, for the answers. A floor takes as long as three pictures. */
   const worked = (run: Run) => run.sets.reduce((n, id) => n + doneIn(run, setOf(run, id)) * (story.sets[id].type === 'lights' ? 3 : 1), 0)
@@ -358,7 +365,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     } else if (a.type === 'sendMail') {
       send(run, a)
     } else if (a.type === 'heard') {
-      if ([...story.helper.lines, ...story.whispers ?? []].some((l) => l.id === a.line) && !run.heard.includes(a.line)) run.heard.push(a.line)
+      if ([...story.helper.lines, ...story.whispers ?? [], ...(run.remarks ?? []).filter((r) => r.text)].some((l) => l.id === a.line) && !run.heard.includes(a.line)) run.heard.push(a.line)
     } else if (a.type === 'train') {
       if (!run.training || a.number !== run.training.right + 1) return
       const { questions } = story.trainings[run.training.id], q = questions[run.training.right]
@@ -463,7 +470,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       addresses: [...new Set([...offices(run), ...run.addresses])].filter((a) => !Object.keys(story.gone).some((x) => story.people[x].address === a && isGone(run, x))),
       mailsLeft: perDay - sentToday(run).length,
       ...(story.names && { named: run.names?.find((n) => n.sent === run.sent.at(-1)?.id)?.cost ?? 0 }),
-      helper: helper(run),
+      helper: { ...helper(run), ...(remarks.waiting(run) && { thinking: true as const }) },
       screen: run.screen ? { open: run.screen.open, lines: run.screen.lines } : null,
       training: training(run),
       courses: courses(run),
@@ -476,7 +483,10 @@ export function createEngine(story: Story, random: () => number = Math.random, c
 
   const attitudes = createAttitudes(story, moods, replacedOn)
 
-  return { attitudes, start, act, ask, judged, decide, requestFor, feels, answered, signal, view, moments, fate, isHeld }
+  /** The assistant would like to say something, and a model is asked for the line. */
+  const askRemark = (p: Progress, band: string[]) => remarks.ask(p.run, p.models ??= {}, band, random), remarked = (p: Progress, key: string, text: string | null) => remarks.said(p.run, key, text)
+
+  return { askRemark, remarked, attitudes, start, act, ask, judged, decide, requestFor, feels, answered, signal, view, moments, fate, isHeld }
 }
 /** An invented address. The number is the one that Colm sees over the door. */
 export const commandOf = (seed: number) => `connect marlow-${1000 + (seed % 9000 * 7919 + 3417) % 9000}`

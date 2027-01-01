@@ -13,6 +13,7 @@
     "play:next": "node test/next.mjs",
     "play:dinner": "node test/dinner.mjs",
     "play:named": "node test/named.mjs",
+    "play:remark": "node test/remark.mjs",
     "play:night": "node test/night.mjs",
     "play:pages": "node test/pages.mjs",
     "play:keys": "node test/keys.mjs",
@@ -23,6 +24,7 @@
     "numbers": "node tools/numbers.ts",
     "test:live": "node test/live.ts",
     "test:live:next": "node test/live-next.ts",
+    "test:live:assistant": "node test/live-assistant.ts",
     "test:live:bett": "node test/live-alive.ts bett",
     "test:live:ruta": "node test/live-alive.ts ruta",
     "check": "concurrently -g -n types,content,tests \"tsc --noEmit\" \"node content/check.mjs\" \"node --test \\\"test/*.test.ts\\\"\""

@@ -595,7 +595,7 @@ test('the new texts are plain, and every picture has four different lines that f
 test('it can only be begun where it is open, and both versions live side by side', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'marlow-next-'))
   try {
-    const asked: string[] = [], writer: Writer = { band: BAND, async judge(q) { asked.push(Object.keys(q.answers).join()); return 'none' in q.answers ? 'none' : 'friend' }, async write(ask) { return check('Batch seven.', ask) } }
+    const asked: string[] = [], writer: Writer = { band: BAND, async judge(q) { asked.push(Object.keys(q.answers).join()); return 'none' in q.answers ? 'none' : 'friend' }, async write(ask) { return check('Batch seven.', ask) }, async remark() { return null } }
     const store = new FileStore(dir), engines = [story, next].map((s) => createEngine(s, Math.random, Date.now, HOLD))
     const app = (open: boolean) => createApp(engines[0], store, { writer, next: { engine: engines[1], open } })
     const call = async (open: boolean, path: string, body: unknown, token = '') => (await app(open).request(`/api/${path}`, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` } })).json()

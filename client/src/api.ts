@@ -39,6 +39,8 @@ export const getView = () => call<View>('me/view').then((v) => { if (v.terminal)
 export const send = (a: Action) => call<View>('me/action', a)
 /** Lets somebody finish the mail they are writing. */
 export const getAnswer = () => call<View>('me/answer', {})
+/** Lets the assistant say something of its own. */
+export const getRemark = () => call<View>('me/remark', {})
 /** What this server does, for the Policies page. `next`: a computer at home where every new game is the second version. */
 export const serverDoes = () => call<{ ai?: boolean; numbers?: boolean; next?: boolean }>('health').then((h) => ({ ai: h.ai === true, numbers: h.numbers === true, next: h.next === true }))
 export async function logIn(slip: Slip): Promise<View> {

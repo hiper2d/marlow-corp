@@ -182,6 +182,7 @@ export const next: Story = {
     { photo: 'f34', alt: 'An office building at night. All the windows are dark.', text: 'An office building at night. Nobody is working late.' },
   ] },
   goodbyes: { ...story.goodbyes, 7: 'Thank you for your work. Please leave the building in the dark.' },
+  remarks: { from: 2 },
   // Nobody writes for Gordon from this day on.
   away: { gordon: 7 },
   // Martin and Perpetua count as well: Bett and the mail program know them.
