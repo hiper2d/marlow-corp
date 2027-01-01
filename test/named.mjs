@@ -28,6 +28,9 @@ await Promise.all([['desk', 1280, 900, 'localhost'], ['phone', 390, 844, '127.0.
   await has('I only have one kind of paper'); await p.wait(300); await p.shot(`${D}named-notice-${size}.png`)
   await write('kowal.b', 'And what about Gordon?'); await has('This cost 5 points'); await has('Quality 95%'); await p.shot(`${D}named-cost-${size}.png`)
   await write('kowal.b', 'The one with the radio, then.'); await has('Quality 95%')
+  // One new mail: the news leads straight to it.
+  await to('inbox'); await has('Write a mail'); await write('kowal.b', 'Good night!'); await until('document.querySelector("a.news")?.hash.startsWith("#inbox/m")')
+  await p.click('a.news'); await has('Back to inbox'); await until('/yellow knitted cardigan/.test(document.querySelector(".badge img")?.alt)')
   const errors = p.logs.filter((l) => /^ERROR|^error/.test(l)); if (errors.length) throw new Error(errors.join('\n'))
   console.log(size, 'ok'); await p.close()
 }))

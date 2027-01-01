@@ -21,7 +21,7 @@ export function BadgeCard({ badge, name }: { badge: Badge; name: string }) {
   const first = name.split(' ')[0]
   return (
     <figure className="badge">
-      <img src={`${import.meta.env.BASE_URL}b/${badge.photo}.jpg`} alt={`Photo of ${name}`} width={120} height={150} />
+      <img src={`${import.meta.env.BASE_URL}b/${badge.photo}.jpg`} alt={`Photo of ${name}.${badge.alt ? ` ${badge.alt}` : ''}`} width={120} height={150} />
       <figcaption><b>{name}</b>{badge.mood !== undefined && <span><Face mood={badge.mood} />{first} {SAYS[badge.mood]}.</span>}</figcaption>
     </figure>
   )

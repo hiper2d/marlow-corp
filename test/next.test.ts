@@ -631,7 +631,7 @@ test('what Pike says about his lines is about lines that are really there', () =
 })
 
 test('a mail shows the badge of whoever wrote it, and the first version shows none', () => {
-  const g = createEngine({ ...next, badges: { bett: 'x1', 'bett-new': 'x2', gordon: 'x3' } }), p = g.start()
+  const g = createEngine({ ...next, badgeTexts: { bett: 'Nearly smiles.' }, badges: { bett: 'x1', 'bett-new': 'x2', gordon: 'x3' } }), p = g.start()
   const mails = (story: typeof g) => story.view('1', p).mail
   p.run.mail.push({ id: 'old', read: true, day: 3, from: 'bett', re: 's', body: 'five', said: [] } as never)
   p.run.sent.push({ id: 's', to: next.people.bett.address, subject: 'Hi', body: 'Hi', day: 3 } as never)
@@ -643,7 +643,7 @@ test('a mail shows the badge of whoever wrote it, and the first version shows no
   p.run.day = 4; p.run.taken = { bett: 4 }
   p.run.mail.push({ id: 'new', read: true, day: 4, from: 'bett', re: 's', body: 'six', said: [] } as never)
   assert.deepEqual(mails(g).find((m) => m.id === 'new')!.badge, { photo: 'x2', mood: 4 })
-  assert.deepEqual(mails(g).find((m) => m.id === 'old')!.badge, { photo: 'x1' })
+  assert.deepEqual(mails(g).find((m) => m.id === 'old')!.badge, { photo: 'x1', alt: 'Nearly smiles.' })
   const h = createEngine({ ...next, badges: { bett: 'x1', 'bett-new': 'x2', 'bett-scared': 'x4' } })
   assert.equal(mails(h).find((m) => m.id === 'old')!.badge!.photo, 'x4')
   assert.ok(createEngine(story).view('1', createEngine(story).start()).mail.every((m) => !m.badge))
@@ -684,7 +684,9 @@ test('Nev minds every question about requests, on any day', () => {
   assert.equal(feels(g, 'helpdesk'), 'neutral')
 })
 
-test('every badge belongs to somebody and has a photo', () => {
+test('every badge belongs to somebody, has a photo, and says what is on it', () => {
+  assert.deepEqual(Object.keys(next.badgeTexts!).sort(), Object.keys(next.badges!).sort())
+  for (const text of Object.values(next.badgeTexts!)) assert.match(text, /^[\x20-\x7e]+\.$/)
   for (const [who, photos] of Object.entries(next.badges!)) for (const photo of [photos].flat()) {
     assert.ok(next.people[who.replace(/-(new|scared)$/, '')], who)
     assert.ok(readFileSync(new URL(`../client/public/b/${photo}.jpg`, import.meta.url)).length > 1000, photo)

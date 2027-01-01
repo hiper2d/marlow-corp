@@ -159,7 +159,7 @@ for (const [i,t] of ['The game isn','Every morning is saved','180 days','Nobody 
   await p.click('nav a:nth-child(1)'); await p.click('.list li:first-child a'); await has('You came back')
   await p.click('nav a:nth-child(1)'); await p.click('a[href="#write"]'); await field('.to input','kowal.b'); await field('textarea','How is your parrot today?'); await p.click('.write .primary'); await has('Sent mail')
   await p.click('nav a:nth-child(2)'); await has("Today's work"); await p.shot(D+n+'-day2-work.png')
-  await p.click('.work li:first-child a'); await has('Picture 1 of 10'); await p.click('.choices button[data-id=c]'); await has('New mail from Bett'); await has('Picture 2 of 10'); await p.shot(D+n+'-news2.png'); await p.click('.news'); await p.click('.list li:first-child a'); await has('How is your parrot'); await until('!document.querySelector(".news")'); await p.click('nav a:nth-child(2)')
+  await p.click('.work li:first-child a'); await has('Picture 1 of 10'); await p.click('.choices button[data-id=c]'); await has('New mail from Bett'); await has('Picture 2 of 10'); await p.shot(D+n+'-news2.png'); await p.click('.news'); await has('How is your parrot'); await until('!document.querySelector(".news")'); await p.click('nav a:nth-child(2)')
   await p.click('.work li:nth-child(2) a'); await has('Second floor'); await p.shot(D+n+'-lights1.png')
   for (const [i,f] of LIGHTS.entries()) {
     await has(f.name); const rooms=[...f.map.join('')], P=rooms.flatMap((c,j)=>c==='P'?[j]:[])

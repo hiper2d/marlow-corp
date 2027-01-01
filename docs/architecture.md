@@ -91,7 +91,7 @@ A save with `edition: 2` belongs to the second version and always goes on in it.
 
 Who is lost by which label is in the states in `server/next.ts` (`take`). Only Bett has a `fear` of her own in `content/next/moods.json`, with the rule in `server/moods.ts` (`fearAt`). What somebody replaced does when asked for help is in `content/next/impostor.json`. What the assistant says for others is in `content/next/whispers.json`. A picture can name the wrong line they give (`lie`).
 
-Photos: `photo` in a picture task is a file in `client/public/p/`, `content/next/badges.json` names the files in `client/public/b/`. `tools/photo.py` makes the small versions. In a picture task, `names` says which line names whom, `looks` gives another photo and other lines by how often somebody was named. The condition is `{ named, from }`, the effect that brings somebody back is `{ free }`. It moves them from `run.taken` to `run.back`.
+Photos: `photo` in a picture task is a file in `client/public/p/`, `content/next/badges.json` names the files in `client/public/b/` and `badgetexts.json` says what one sees on them. `tools/photo.py` makes the small versions. In a picture task, `names` says which line names whom, `looks` gives another photo and other lines by how often somebody was named. The condition is `{ named, from }`, the effect that brings somebody back is `{ free }`. It moves them from `run.taken` to `run.back`.
 
 | Command | What it does |
 |---|---|

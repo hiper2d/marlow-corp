@@ -26,6 +26,8 @@ const go = async (text, most = 25) => {
 }
 const at = async (tag, what) => { await p.wait(80); const f = await focus(); if (f.tag !== tag) throw new Error(`${what}: the focus is on ${JSON.stringify(f)} and not on ${tag}`) }
 
+// Other tabs may be open beside this one, and the menu needs a moment.
+await p.cmd('Emulation.setFocusEmulationEnabled', { enabled: true }); await has('New game')
 await go('New game'); await has('It is in the form already'); await go('Log in'); await has('Inbox (2)')
 await go('Welcome'); await has('Back to inbox'); await at('MAIN', 'after opening a mail')
 await go('Back to inbox'); await has('Write a mail'); await at('H2', 'back in the inbox')

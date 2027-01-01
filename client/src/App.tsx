@@ -97,10 +97,10 @@ function Inside() {
 }
 
 /** The one button that isn't part of the story. */
-function TitleBar({ news }: { news?: string | null }) {
+function TitleBar({ news }: { news?: News | null }) {
   return (
     <div className="title">
-      {news ? <a className="news" href="#inbox"><Icon name="mail" size={16} />New mail from {news}</a>
+      {news ? <a className="news" href={news.href}><Icon name="mail" size={16} />New mail from {news.from}</a>
         : <h1><Icon name="computer" size={16} />Marlow Corp Employee Portal</h1>}
       <a className="exit" href="#menu">Exit</a>
     </div>
@@ -109,14 +109,15 @@ function TitleBar({ news }: { news?: string | null }) {
 
 export type PageProps = { view: View; error: string; act: (a: Action) => Promise<boolean> }
 
+type News = { from: string; /** Straight to the mail, or to the inbox if there are several. */ href: string }
 /** Who has just written, until the player looks into the inbox. The mails of a new morning are no news. */
-function useNews(view: View, inInbox: boolean): string | null {
-  const last = useRef({ day: view.day, count: view.mail.length }), [news, setNews] = useState<string | null>(null)
+function useNews(view: View, inInbox: boolean): News | null {
+  const last = useRef({ day: view.day, count: view.mail.length }), [news, setNews] = useState<News | null>(null)
   useEffect(() => {
     const { day, count } = last.current
     last.current = { day: view.day, count: view.mail.length }
     if (inInbox || view.day !== day) setNews(null)
-    else if (view.mail.length > count) setNews(view.mail.at(-1)!.from)
+    else if (view.mail.length > count) { const { from, id } = view.mail.at(-1)!; setNews((old) => ({ from, href: old || view.mail.length > count + 1 ? '#inbox' : `#inbox/${id}` })) }
   }, [view, inInbox])
   return news
 }
@@ -334,7 +335,7 @@ function Picture({ id, photo, alt, onReady }: { id: string; photo?: string; alt:
   return <img className="picture well" src={`${import.meta.env.BASE_URL}p/${photo ? `${photo}.jpg` : `${id}.svg`}`} alt={alt} onLoad={onReady} onError={() => { setMissing(true); onReady?.() }} />
 }
 
-function ClockOut({ view, act, news }: { view: View; act: PageProps['act']; news: string | null }) {
+function ClockOut({ view, act, news }: { view: View; act: PageProps['act']; news: News | null }) {
   const unread = view.mail.filter((m) => !m.read).length
   /** What is still to do today, with the way there. */
   const left: [string, string][] = [
@@ -347,7 +348,7 @@ function ClockOut({ view, act, news }: { view: View; act: PageProps['act']; news
       <h2>Clock out</h2>
       <p>{view.clockOutBlocked ?? 'Your work for today is done.'}</p>
       {view.clockOutBlocked && left.length > 0 && <ul className="left">{left.map(([to, text]) => <li key={text}><a href={to}>{text}</a></li>)}</ul>}
-      {news && !view.clockOutBlocked && <p>A mail from {news} has just come in. You can <a href="#inbox">read it</a> or clock out.</p>}
+      {news && !view.clockOutBlocked && <p>A mail from {news.from} has just come in. You can <a href={news.href}>read it</a> or clock out.</p>}
       <button className="primary" disabled={!!view.clockOutBlocked} onClick={() => act({ type: 'clockOut' })}>
         Clock out
       </button>

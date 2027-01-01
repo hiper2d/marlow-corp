@@ -3,7 +3,7 @@ export type Slip = { employee: string; password: string }
 
 export type Mail = { id: string; from: string; address: string; subject: string; body: string; read: boolean; /** When it came in. Older saves don't know. */ day?: number; headers?: string; /** What the player had written. */ answers?: string; /** Their badge, and how they feel about the player. */ badge?: Badge }
 /** `photo` is a file in client/public/b. `mood`: 0 (very bad) to 4 (very good). Missing for whoever has no feelings about it. */
-export type Badge = { photo: string; mood?: number }
+export type Badge = { photo: string; /** What one sees on it. */ alt?: string; mood?: number }
 /** `to` is a whole address. */
 export type SentMail = { id: string; to: string; subject: string; body: string; state: 'Not delivered' | 'Delivered' | 'Not opened yet' | 'Opened' | 'Answered' }
 

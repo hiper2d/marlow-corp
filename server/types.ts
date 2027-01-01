@@ -81,6 +81,8 @@ export type Story = Content & {
   mercy?: { person: string; from: string; grudge: string; day: number }
   /** Person to the photo on their badge. `person-scared` is for the day before they are taken, `person-new` is what it shows once somebody else writes as them. Of several photos every game has one. */
   badges?: Record<string, string | string[]>
+  /** What one sees on them, by the same keys, for whoever can't see the photo. */
+  badgeTexts?: Record<string, string>
   /** People whose letters are in the machine from the beginning. */
   kept?: string[]
   /** Pictures and their only line, for whoever was promoted. */

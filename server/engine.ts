@@ -102,11 +102,11 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   /** The photo is of whoever wrote that mail. Whoever has taken over always looks happiest, and on the day before one can see that somebody is afraid. */
   function badgeOf(run: Run, person: string, id: string, day = run.day): Mail['badge'] {
     const back = run.back?.[person], since = back?.since ?? replacedOn(run, person), other = since !== undefined && day >= since && !(back && Number(id.slice(1)) > back.mails), afraid = since === undefined ? day === run.day && (slipping(run, person) || leaving(run, person)) : day === since - 1
-    const found = story.badges?.[other ? `${person}-new` : afraid && story.badges[`${person}-scared`] ? `${person}-scared` : person]
+    const key = other ? `${person}-new` : afraid && story.badges?.[`${person}-scared`] ? `${person}-scared` : person, found = story.badges?.[key], alt = story.badgeTexts?.[key]
     // Drawn by the first set of photos, so that whoever takes over has the same face.
     const photo = Array.isArray(found) ? shuffled(`${run.seed}${person}`, found.map((x, i): [string, string] => [[story.badges![person]].flat()[i] ?? x, x]))[0][1] : found
     if (!photo) return undefined
-    return { photo, ...(other ? { mood: 4 } : (since === undefined || back) && story.moods?.[person] && { mood: moodAt(run, person) }) }
+    return { photo, ...(alt && { alt }), ...(other ? { mood: 4 } : (since === undefined || back) && story.moods?.[person] && { mood: moodAt(run, person) }) }
   }
 
   function letter(run: Run, employee: string, m: SavedMail): Mail {
