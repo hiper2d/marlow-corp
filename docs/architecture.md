@@ -14,7 +14,8 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `shared/floor.ts` | The rules of Lights out |
 | `shared/apply.ts`, `client/src/Apply.tsx` | The aptitude test for guests. It runs in the browser alone, the server knows nothing about it |
 | `server/app.ts` | The API: login, limits, checking what comes in |
-| `server/engine.ts` | The state machine: days, mails, conditions, the view. Runs any story, knows none |
+| `server/engine.ts` | The state machine: days, mails, conditions. Runs any story, knows none |
+| `server/view.ts` | What the player sees of a game, built field by field: mails with their badges, today's tasks, the rest of the page. Changes nothing |
 | `server/tasks/` | The tasks. One file for each kind, `index.ts` puts them together, `kind.ts` says what each has to be able to do |
 | `server/types.ts` | What a story is made of, and what a save holds |
 | `server/moods.ts` | How people feel about the player, worked out from what the judge said |
@@ -45,7 +46,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 2. `parseAction` keeps only known fields. Anything else is refused.
 3. `store.update` loads the save, and `engine.act` changes it. An action that makes no sense does nothing, so a repeated request is harmless.
 4. The engine checks whether the state leads on. Entering a state sends its mails and hands out its tasks.
-5. `engine.view` builds the answer field by field. Nothing reaches the browser unless it is named there.
+5. `engine.view` (in `server/view.ts`) builds the answer field by field. Nothing reaches the browser unless it is named there.
 
 **A mail, with AI switched on:** the action saves the mail, moves the story and notes what the character might say. The client then calls `POST /api/me/answer`. The server hands the mail out once, asks the models outside of the save, and stores the result. If the mail may be an answer to somebody's request, the judge comes first (`engine.judged`), so the writer already knows the new mood. The judge has three seconds, and without a verdict the mail is written all the same. After a failure the client asks again and gets another model, or a pause. If nobody comes back within 45 seconds, the mail is handed out again.
 

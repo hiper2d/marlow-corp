@@ -1,9 +1,7 @@
 // The state machine. The story is data (story.ts); this file only knows how to run it.
-import { DOMAIN, MAIL_LIMITS, type Action, type Mail, type SentMail, type View, type Work } from '../shared/types.ts'
+import { DOMAIN, MAIL_LIMITS, type Action } from '../shared/types.ts'
 import { choose, join } from './answers.ts'
-import { bounce, MAILER } from './bounce.ts'
 import { createScreen } from './screen.ts'
-import { lockOf } from '../shared/machine.ts'
 import { isWord } from './terminal.ts'
 import { createBrief } from './brief.ts'
 import { createFavors } from './favors.ts'
@@ -13,10 +11,11 @@ import { createHelper } from './helper.ts'
 import { createNames } from './names.ts'
 import { createPost } from './post.ts'
 import { createRemarks } from './remarks.ts'
+import { createView } from './view.ts'
 import { createTasks, TITLES } from './tasks/index.ts'
 import { shuffled } from './tasks/draw.ts'
 import { layout } from './tasks/lights.ts'
-import { saidIn, type Condition, type State, type Story, type SavedMail, type SavedText, type Waiting, type SavedSent, type Run, type Progress } from './types.ts'
+import { saidIn, type Condition, type State, type Story, type SavedText, type Waiting, type SavedSent, type Run, type Progress } from './types.ts'
 
 export type * from './types.ts'
 export { TITLES, layout }
@@ -25,7 +24,7 @@ export { drawTasks } from './tasks/draw.ts'
 const ADDRESS = /[a-z0-9.]+@marlow\.corp/g
 
 export function createEngine(story: Story, random: () => number = Math.random, clock: () => number = Date.now, /** How long one try of a model may take, in milliseconds. 0: there is no model, and the script answers. */ hold = 0) {
-  const moods = createMoods(story), { allRequests, standing, moodAt, rank, feels, feelsLike, feelings, requestFor, isLost, slipping } = moods
+  const moods = createMoods(story), { allRequests, standing, moodAt, rank, feels, feelsLike, feelings, requestFor, isLost } = moods
   const tasks = createTasks({ story, holds }, moods), { setOf, doneIn, labeled } = tasks, { isHeld, isRight, picked } = tasks.pictures
   const favors = createFavors(story, moods, tasks, { score, best, voiced: (run, person) => voices(run, person).length > 0, replacedOn: (run, person) => replacedOn(run, person) })
   const brief = createBrief(story, moods, favors, { replacedOn: (run, person) => replacedOn(run, person), fate: (run, person) => fate(run, person), finished: (run, id) => finished(run, id), voices, fill: (run, text) => fill(run, text) })
@@ -96,8 +95,6 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     run.mail.push({ id: `m${run.mail.length + 1}`, read: false, day: run.day, ...mail })
   }
 
-  /** A label of today will cost this person tomorrow. */
-  const leaving = (run: Run, person: string) => !run.taken?.[person] && !run.back?.[person] && !!story.states[story.days[run.day + 1]]?.enter?.some((e) => 'take' in e && e.take === person && (!e.when || holds(run, e.when)))
   const isAway = (run: Run, person: string) => (story.away?.[person] ?? Infinity) <= run.day
 
   /** What the player wrote in the mail that raised a signal. */
@@ -110,28 +107,6 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   }
   /** {wrote:signal} and {pick:picture} put the player's own words into a mail. {command} is the way to the machine, with another number in every game. */
   const fill = (run: Run, body: string) => body.replaceAll('{command}', commandOf(run.seed)).replace(/\{(wrote|pick):(\w+)\}/g, (_, what, id) => what === 'wrote' ? wrote(run, id) : picked(run, id))
-
-  /** The photo is of whoever wrote that mail. Whoever has taken over always looks happiest, and on the day before one can see that somebody is afraid. */
-  function badgeOf(run: Run, person: string, id: string, day = run.day): Mail['badge'] {
-    const back = run.back?.[person], since = back?.since ?? replacedOn(run, person), other = since !== undefined && day >= since && !(back && Number(id.slice(1)) > back.mails), afraid = since === undefined ? day === run.day && (slipping(run, person) || leaving(run, person)) : day === since - 1
-    const key = other ? `${person}-new` : afraid && story.badges?.[`${person}-scared`] ? `${person}-scared` : person, found = story.badges?.[key], alt = story.badgeTexts?.[key]
-    // Drawn by the first set of photos, so that whoever takes over has the same face.
-    const photo = Array.isArray(found) ? shuffled(`${run.seed}${person}`, found.map((x, i): [string, string] => [[story.badges![person]].flat()[i] ?? x, x]))[0][1] : found
-    if (!photo) return undefined
-    return { photo, ...(alt && { alt }), ...(other ? { mood: 4 } : (since === undefined || back) && story.moods?.[person] && { mood: moodAt(run, person) }) }
-  }
-
-  function letter(run: Run, employee: string, m: SavedMail): Mail {
-    const sent = (id: string) => run.sent.find((s) => s.id === id)!
-    if ('bounce' in m) {
-      const { to, day } = sent(m.bounce)
-      return { id: m.id, read: m.read, from: MAILER.name, address: MAILER.address, answers: sent(m.bounce).body, ...bounce(employee + DOMAIN, to, day) }
-    }
-    const { from, subject, body } = 'text' in m ? { ...story.mails[m.text], body: fill(run, story.mails[m.text].body) } : { from: m.from, body: m.body, subject: reply(sent(m.re).subject) }
-    const { name, address } = isGone(run, from) ? { name: 'Nobody', address: 'no address' } : story.people[from]
-    const badge = isGone(run, from) ? undefined : badgeOf(run, from, m.id, m.day)
-    return { id: m.id, read: m.read, from: name, address, subject, body, ...(badge && { badge }), ...('re' in m && { answers: sent(m.re).body }) }
-  }
 
   // Without work left, an answer comes by itself after a while. The day never depends on it.
   // With no pace in the story, mail that is still on its way in an older save comes in right away.
@@ -147,14 +122,6 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   }
   const latest = <T>(byDay: Record<number, Record<string, T>>, day: number, person: string): T | undefined =>
     Object.keys(byDay).map(Number).filter((d) => d <= day && person in byDay[d]).sort((a, b) => b - a).map((d) => byDay[d][person])[0]
-  function sentState(run: Run, s: SavedSent): SentMail['state'] {
-    if (run.mail.some((m) => 'bounce' in m && m.bounce === s.id)) return 'Not delivered'
-    if (run.mail.some((m) => 're' in m && m.re === s.id)) return 'Answered'
-    const waiting = run.waiting.find((w) => w.mail.re === s.id), person = Object.keys(story.people).find((p) => story.people[p].address === s.to)!
-    if (waiting && hold && waiting.held !== undefined) return waiting.pauses ? 'Not opened yet' : 'Opened'
-    // Somebody who answers mail but has nothing to say has still opened it.
-    return (waiting ? progress(run, waiting) >= 0.5 : latest(story.voices, s.day, person)) ? 'Opened' : 'Delivered'
-  }
 
   const perDay = story.rules.mails ?? MAIL_LIMITS.perDay
   const sentToday = (run: Run) => run.sent.filter((s) => s.day === run.day)
@@ -269,6 +236,8 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if (!run.ending) throw new Error(`going in circles at ${run.state}`)
   }
 
+  /** What everybody gets is given in the morning, so every one up to today that isn't open is finished. */
+  const given = (run: Run) => Object.keys(story.days).map(Number).filter((d) => d <= run.day).flatMap((d) => (story.states[story.days[d]].enter ?? []).flatMap((e) => 'train' in e && !e.when ? [e.train] : 'course' in e ? [e.course] : []))
   /** A training that only this player got has to be done, too. */
   const canClockOut = (run: Run) => (!run.training || given(run).includes(run.training.id)) && stateOf(run).clockOut.some((c) => holds(run, c))
 
@@ -417,77 +386,15 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     settle(p)
   }
 
-  function training(run: Run): View['training'] {
-    if (!run.training) return null
-    const { title, slides, questions } = story.trainings[run.training.id], q = questions[run.training.right]
-    return {
-      title, slides, number: run.training.right + 1, total: questions.length, question: q.text,
-      options: Object.entries(q.options).map(([id, text]) => ({ id, text })), hint: run.training.missed ? q.hint : null,
-    }
-  }
-
-  /** What everybody gets is given in the morning, so every one up to today that isn't open is finished. */
-  const given = (run: Run) => Object.keys(story.days).map(Number).filter((d) => d <= run.day).flatMap((d) => (story.states[story.days[d]].enter ?? []).flatMap((e) => 'train' in e && !e.when ? [e.train] : 'course' in e ? [e.course] : []))
-  function courses(run: Run): View['courses'] {
-    return [...given(run), ...run.trained ?? []].filter((id) => id !== run.training?.id).map((id) => ({ title: story.trainings[id].title, slides: story.trainings[id].slides }))
-  }
-
-  function work(run: Run, employee: string): Work[] {
-    return run.sets.map((id, i): Work => {
-      const survey = labeled(run, id) ? story.surveys[id] : undefined, asked = survey && !run.surveys[id]
-      return {
-        number: i + 1, finished: finished(run, id), ...tasks.show(run, id, employee),
-        survey: asked ? survey.questions.map(({ id, text, options }) => ({ id, text, options: Object.entries(options).map(([id, text]) => ({ id, text })) })) : null,
-        feedback: survey && !asked ? survey.feedback.map(({ from, text, taken }) => {
-          const person = from ? story.people[from] : null
-          return { from: person?.name ?? null, address: person?.address ?? null, text: taken && isReplaced(run, taken.person) ? taken.text : text }
-        }) : null,
-      }
-    })
-  }
-
-  function closing(run: Run): View['closing'] {
-    const last = run.clockedOut && story.closing?.[run.day]?.find((x) => !x.when || holds(run, x.when))
-    return last ? { photo: last.photo, alt: last.alt, text: last.text } : null
-  }
-
-  /** Nobody has to find these. Only once they would answer: in the first version the Helpdesk is silent on day 1. */
-  const offices = (run: Run) => (story.offices ?? []).filter((x) => voices(run, x).length).map((x) => story.people[x].address)
-
-  /** Built field by field: nothing reaches the client unless it is named here. */
-  function view(employee: string, p: Progress): View {
-    const { run } = p
-    return {
-      employee,
-      day: run.day,
-      clockedOut: run.clockedOut,
-      goodbye: run.clockedOut ? story.goodbyes[run.day] ?? '' : '',
-      closing: closing(run),
-      ...(story.edition && { terminal: lockOf(commandOf(run.seed).slice(-4)) }),
-      nextDay: story.days[run.day + 1] !== undefined,
-      ending: run.ending,
-      easy: run.ending === 'promoted' ? (story.easy ?? []).map(([picture, text]) => ({ picture, alt: story.pictures[picture], text })) : [],
-      quality: run.quality,
-      mornings: p.mornings.map((m) => m.day),
-      clockOutBlocked: canClockOut(run) ? null : stateOf(run).blocked,
-      mail: run.mail.map((m) => ({ ...letter(run, employee, m), day: m.day })),
-      sent: run.sent.map((s) => ({ id: s.id, to: s.to, subject: s.subject, body: s.body, state: sentState(run, s) })),
-      nextMail: run.waiting.length ? Math.max(0, Math.ceil(Math.min(...run.waiting.map((w) => hold && w.held !== undefined ? (open(w) ? hold : w.held - clock()) : w.since + patience(w) - clock())) / 1000)) : null,
-      writing: hold > 0 && run.waiting.some(open),
-      late: hold ? run.waiting.filter((w) => w.pauses).length : 0,
-      addresses: [...new Set([...offices(run), ...run.addresses])].filter((a) => !Object.keys(story.gone).some((x) => story.people[x].address === a && isGone(run, x))),
-      mailsLeft: perDay - sentToday(run).length,
-      ...(story.names && { named: run.names?.find((n) => n.sent === run.sent.at(-1)?.id)?.cost ?? 0 }),
-      helper: { ...helper(run), ...(remarks.waiting(run) && { thinking: true as const }) },
-      screen: run.screen ? { open: run.screen.open, lines: run.screen.lines } : null,
-      training: training(run),
-      courses: courses(run),
-      work: work(run, employee),
-    }
-  }
-
   /** Whether a person is still who they were. For the map of the states. */
   const fate = (run: Run, person: string): 'here' | 'gone' | 'replaced' => isGone(run, person) ? 'gone' : isReplaced(run, person) ? 'replaced' : 'here'
+
+  const { view, letter } = createView(story, moods, tasks, {
+    holds, stateOf, finished, canClockOut, isGone, replacedOn, given, voices, fill, commandOf, helper, remarks, progress, open, hold,
+    answersOn: (day, person) => latest(story.voices, day, person) !== undefined,
+    due: (w) => hold && w.held !== undefined ? (open(w) ? hold : w.held - clock()) : w.since + patience(w) - clock(),
+    mailsLeft: (run) => perDay - sentToday(run).length,
+  })
 
   const attitudes = createAttitudes(story, moods, replacedOn)
 
@@ -500,8 +407,6 @@ export function createEngine(story: Story, random: () => number = Math.random, c
 export const commandOf = (seed: number) => `connect marlow-${1000 + (seed % 9000 * 7919 + 3417) % 9000}`
 
 export type Engine = ReturnType<typeof createEngine>
-
-const reply = (subject: string) => /^re:/i.test(subject) ? subject : `Re: ${subject}`
 
 function remember(run: Run, addresses: string[]) {
   run.addresses = [...new Set([...run.addresses, ...addresses])]
