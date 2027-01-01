@@ -43,8 +43,9 @@ test('the first name brings a notice at once and a training in the morning, and 
   write(g, 'kowal.b', 'Or Colm?')
   assert.deepEqual([notices(g).length, p.run.quality], [1, 100], 'nobody has read the rule yet')
   const mail = p.run.mail.find((m) => 'text' in m && m.text === 'nameseen')!
-  e.act(p, { type: 'readMail', id: mail.id }); write(g, 'kowal.b', 'And Gordon?'); write(g, 'kowal.b', 'And Nev?')
+  e.act(p, { type: 'readMail', id: mail.id }); write(g, 'kowal.b', 'And Gordon?')
   assert.deepEqual([p.run.quality, e.view('1', p).named], [95, 5])
+  write(g, 'kowal.b', 'And Nev?'); assert.deepEqual([p.run.quality, e.view('1', p).named], [95, 0], 'once a day, and the line is gone')
   night(g)
   assert.equal(p.run.day, 2); assert.equal(e.view('1', p).training?.title, next.trainings.names.title, 'before the pictures'); assert.equal(e.view('1', p).named, 0)
   assert.ok(e.view('1', p).work[0].total)
@@ -84,6 +85,6 @@ test('an address can be asked for without the name', () => {
 test('a save from before the rule still loads, and a new one keeps what was seen', () => {
   const g = fresh(); write(g, 'kowal.b', 'Ruta?')
   const save = { version: SAVE_VERSION, employee: '1', password: 'x', tokens: [], progress: g.p }
-  assert.deepEqual(parseSave(writeSave(save))!.progress.run.names, [{ day: 1, to: 'bett', cost: 0 }])
+  assert.deepEqual(parseSave(writeSave(save))!.progress.run.names, [{ day: 1, to: 'bett', cost: 0, sent: 's1' }])
   const old = fresh(); delete old.p.run.names; night(old); assert.equal(old.p.run.day, 2)
 })

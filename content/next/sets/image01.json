@@ -3,6 +3,7 @@
   "type": "image",
   "level": 2,
   "intro": "This time you get the line. Choose the image that goes with it.",
+  "outro": "Thank you. It is written down that nobody is there.",
   "tasks": [
     {
       "id": "v01",

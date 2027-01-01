@@ -27,7 +27,7 @@ await Promise.all([['desk', 1280, 900, 'localhost'], ['phone', 390, 844, '127.0.
   await to('inbox'); await has('A name was seen!'); await p.eval('[...document.querySelectorAll(".list a")].find((a) => a.innerText.includes("A name was seen")).click(), 1')
   await has('I only have one kind of paper'); await p.wait(300); await p.shot(`${D}named-notice-${size}.png`)
   await write('kowal.b', 'And what about Gordon?'); await has('This cost 5 points'); await has('Quality 95%'); await p.shot(`${D}named-cost-${size}.png`)
-  await write('kowal.b', 'The one with the radio, then.'); await has('Quality 95%')
+  await write('HR', 'I meant the one with the radio.'); await has('Quality 95%'); await until('!document.body.innerText.includes("This cost")&&document.querySelector(".list li").innerText.includes("aldous.w")&&document.querySelector(".list li").innerText.includes("(answered)")')
   // One new mail: the news leads straight to it.
   await to('inbox'); await has('Write a mail'); await write('kowal.b', 'Good night!'); await until('document.querySelector("a.news")?.hash.startsWith("#inbox/m")')
   await p.click('a.news'); await has('Back to inbox'); await until('/yellow knitted cardigan/.test(document.querySelector(".badge img")?.alt)')

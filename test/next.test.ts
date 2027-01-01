@@ -875,6 +875,8 @@ test('choose the image: the right one calls her nobody, and any empty office hel
   take('d'); const before = g.p.run.quality
   g.e.act(g.p, { type: 'choose', pair: 'v01', option: 'b' }); assert.equal(g.p.run.choices.v01, 'a', 'only the open one')
   take('c'); assert.ok(g.p.run.quality < before); assert.equal(open().finished, true); assert.equal(open().changed?.photo, 'f10')
+  assert.equal(open().report, null)
+  g.p.run.choices.v04 = 'd'; assert.deepEqual([open().changed, open().report], [null, 'Thank you. It is written down that nobody is there.'])
   // The page says what is on a photo, and nothing about what is wanted.
   assert.deepEqual(Object.keys(createEngine(next).view('1', (() => { const f = fresh(); toDay(f, 5); return f.p })()).work[1].task!).sort(), ['id', 'images', 'intro', 'line', 'type'])
 })

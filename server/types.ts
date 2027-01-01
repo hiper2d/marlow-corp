@@ -214,7 +214,7 @@ export type Run = {
   /** The training that is open now. `right`: questions answered so far. */
   training: { id: string; right: number; missed: boolean } | null
   /** Mails with a colleague's name in them: when, to whom, and what it cost. */
-  names?: { day: number; to: string; cost: number }[]
+  names?: { day: number; to: string; cost: number; sent: string }[]
   /** Finished trainings that not everybody gets. */
   trained?: string[]
   /** The answers given, by set. */

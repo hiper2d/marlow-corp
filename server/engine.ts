@@ -168,7 +168,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const before = run.names ?? [], { notice } = story.names!
     // Nobody pays for a rule that they haven't heard of: the notice is read, or a night has passed.
     const told = before.some((n) => n.day < run.day) || holds(run, { read: notice }), cost = told && !before.some((n) => n.day === run.day && n.cost) ? Math.min(story.rules.named ?? 0, run.quality) : 0
-    run.names = [...before, { day: run.day, to: person, cost }]
+    run.names = [...before, { day: run.day, to: person, cost, sent: sent.id }]
     if (cost) score(run, -cost)
     if (!before.length) deliver(run, { text: notice })
   }
@@ -462,7 +462,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       late: hold ? run.waiting.filter((w) => w.pauses).length : 0,
       addresses: [...new Set([...offices(run), ...run.addresses])].filter((a) => !Object.keys(story.gone).some((x) => story.people[x].address === a && isGone(run, x))),
       mailsLeft: perDay - sentToday(run).length,
-      ...(story.names && { named: run.names?.find((n) => n.day === run.day && n.cost)?.cost ?? 0 }),
+      ...(story.names && { named: run.names?.find((n) => n.sent === run.sent.at(-1)?.id)?.cost ?? 0 }),
       helper: helper(run),
       screen: run.screen ? { open: run.screen.open, lines: run.screen.lines } : null,
       training: training(run),

@@ -157,7 +157,7 @@ export type View = {
   addresses: string[]
   /** How many more the player can write today. */
   mailsLeft: number
-  /** Points that a colleague's name in a mail has cost today. */
+  /** Points that a colleague's name in the last mail has cost. Gone with the next mail, or it looks like a new fine every time. */
   named?: number
   /** Seconds until an answer comes in by itself. Finished work can bring it sooner. null: none is on its way. */
   nextMail: number | null

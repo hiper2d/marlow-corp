@@ -36,7 +36,9 @@ export function Write({ view, act, answer, to }: { view: View; act: PageProps['a
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
-    const to = name(draft.to.trim().toLowerCase())
+    const typed = name(draft.to.trim().toLowerCase())
+    // The button says HR, so one may write that.
+    const to = Object.keys(OFFICES).find((o) => OFFICES[o].toLowerCase() === typed && view.addresses.includes(o + DOMAIN)) ?? typed
     if (!to) return setProblem('Please say who it is for.')
     if (to.includes('@')) return setProblem('The portal delivers mail inside the company only.')
     if (!/^[a-z0-9._-]+$/.test(to)) return setProblem('That does not look like an address.')
@@ -79,7 +81,7 @@ export function Sent({ mail, named = 0 }: { mail: SentMail[]; named?: number }) 
   return (
     <>
       <h2>Sent mail</h2>
-      {named > 0 && <p className="error" role="status">The name of a colleague was seen in your mail today. This cost {named} points.</p>}
+      {named > 0 && <p className="error" role="status">The name of a colleague was seen in your last mail. This cost {named} points.</p>}
       <p><a className="button" href="#inbox">Back to inbox</a></p>
       {mail.length > 0 && <Columns names={['To', 'Subject']} />}
       <ul className="well list">

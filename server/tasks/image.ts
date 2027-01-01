@@ -15,7 +15,8 @@ export const image = ({ story }: Tools, { stirred }: Pick<ReturnType<typeof crea
   },
   after(run, set) {
     const last = set.tasks.filter((t) => Object.hasOwn(run.choices, t.id)).at(-1)
-    if (!last || last.right.includes(run.choices[last.id])) return {}
+    if (!last) return {}
+    if (last.right.includes(run.choices[last.id])) return last === set.tasks.at(-1) && set.outro ? { report: set.outro } : {}
     return { changed: { line: last.line, ...last.images[last.right[0]], ...stirred(run, last.names?.[run.choices[last.id]]) } }
   },
 })
