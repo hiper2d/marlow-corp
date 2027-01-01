@@ -16,7 +16,7 @@ await Promise.all([['desk', 1280, 900, 'localhost', 1], ['phone', 390, 844, '127
     const { token } = await post('login', { employee: '70000${who}', password: 'stranger-${who}' }); localStorage.clear(); localStorage.setItem('marlow-token', token); sessionStorage.setItem('marlow-on', '1') })()`)
   await p.goto(`${url}?next#inbox`); await until('document.querySelector(".helper")')
   await p.eval(`window.asked = 0, window.real = window.fetch, window.fetch = (u, o) => { if (String(u).endsWith('me/remark')) asked++; return real(u, o) }, window.fill = (e, v) => { Object.getOwnPropertyDescriptor(e.constructor.prototype, "value").set.call(e, v); e.dispatchEvent(new Event("input", { bubbles: true })) }, 1`)
-  const quietNow = async () => { for (let i = 0; i < 12; i++) { await p.wait(150); if (!await p.eval(`!!${bubble}`)) return; await p.click('.helper .bubble button') } throw new Error('it never stops talking') }
+  const quietNow = async () => { for (let i = 0; i < 12; i++) { await p.wait(150); if (!await p.eval(`!!${bubble}`)) return; await p.click('.helper .bubble button').catch(() => {}) /* it can be gone by now */ } throw new Error('it never stops talking') }
   const write = async (to, body) => {
     await p.eval('location.hash = "write", 1'); await until('document.querySelector("form.write textarea")')
     await p.eval(`fill(document.querySelector('form.write input'), ${JSON.stringify(to)}), fill(document.querySelector('form.write textarea'), ${JSON.stringify(body)}), 1`)
