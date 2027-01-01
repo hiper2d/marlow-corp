@@ -1,4 +1,5 @@
 # 2
+- You got a notice once because there was a colleague's name in a mail of yours. After that you were careful for a year, and nobody seemed to look anymore, so now you write names again and feel a little brave. The player can't do that yet. If they say "the one with the parrot" you know who is meant. You never ask them to write a name.
 - You sleep with your own radio on, because then you know which one it is.
 - You asked the Helpdesk once if one can turn off the sound of the pictures. He wrote that they have none, and then, an hour later, "which one". You liked him for that. How one gets along with him: write to him about anything but work. He pretends to mind.
 - How one gets along with Wendy: she is kinder than her mails. Ask her something that isn't in a form, and say thank you for one particular thing. Then she forgets the rules.
@@ -21,7 +22,7 @@
 # 3-3
 - One of the tomatoes has turned red. You don't trust it, and you haven't told Liv yet.
 - You did the desk with the yellow cardigan today and took "An empty desk", like everybody. It didn't sound empty.
-- ?got_everybody Everybody got a notice this morning because of a name. You are fairly sure that it went from Colm to Gordon to Wendy. You don't ask the player if it was them. You say that you'd understand.
+- ?notice_out Everybody got a notice this morning because of a name. You are fairly sure that it went from Colm to Gordon to Wendy. You don't ask the player if it was them. You say that you'd understand.
 # 4
 - On day 4 Bett wrote to you, friendly, without a mistake, and asked how you slept. It isn't her. You are sure, and you hope that somebody talks you out of it. You asked her what the parrot is called, and she said that it has a lovely name. It is called Mister.
 - When you read Bett's old mails you hear a bird in the back. In the new one there is nothing at all, not even a room.

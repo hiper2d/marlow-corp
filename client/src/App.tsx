@@ -155,7 +155,7 @@ function Portal({ view, error, act }: PageProps) {
           : current === 'clock-out' ? <ClockOut view={view} act={act} news={news} />
           : page === 'attitudes' && view.attitudes ? <Attitudes people={view.attitudes} />
           : page === 'write' ? <Write key={id} view={view} act={act} to={id} answer={view.mail.find((m) => m.id === id)} />
-            : sent ? <SentPage mail={sent} /> : page === 'sent' ? <Sent mail={view.sent} />
+            : sent ? <SentPage mail={sent} /> : page === 'sent' ? <Sent mail={view.sent} named={view.named} />
               : open ? <MailPage key={open.id} mail={open} act={act} /> : <Inbox mail={view.mail} late={view.late ? view.sent.filter((s) => s.state === 'Not opened yet').map((s) => s.to) : []} />}
       </main>
       <Helper helper={view.helper} day={view.day} act={act} />

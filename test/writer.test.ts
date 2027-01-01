@@ -130,7 +130,7 @@ test('what a character knows grows with the days and follows what happened', () 
   for (const [voice, facts] of Object.entries({ ...story.knows!, ...next.knows! })) {
     assert.ok(texts[voice], voice)
     // Whoever has read it could say it, so the word can't be in here.
-    for (const f of facts) { assert.ok(!isWord(f.text)); for (const n of f.needs) assert.ok(signals[n.replace('-', '')] || [...Object.keys(story.sets).flatMap((s) => [`done_${s}`, `todo_${s}`]), ...Object.entries({ ...story.moods!, ...next.moods! }).flatMap(([x, m]) => moodFacts(x, m)), ...Object.keys(next.mails).map((m) => `got_${m}`), ...Object.keys(story.gone).map((x) => `${x}_gone`), ...[...Object.keys(story.replaced), ...Object.keys(next.moods!)].flatMap((x) => [`${x}_replaced`, `${x}_routed`])].includes(n.replace('-', '')), `${voice}: ${n}`) }
+    for (const f of facts) { assert.ok(!isWord(f.text)); for (const n of f.needs) assert.ok(signals[n.replace('-', '')] || [...Object.keys(story.sets).flatMap((s) => [`done_${s}`, `todo_${s}`]), ...Object.entries({ ...story.moods!, ...next.moods! }).flatMap(([x, m]) => moodFacts(x, m)), 'notice_out', ...Object.keys(next.mails).map((m) => `got_${m}`), ...Object.keys(story.gone).map((x) => `${x}_gone`), ...[...Object.keys(story.replaced), ...Object.keys(next.moods!)].flatMap((x) => [`${x}_replaced`, `${x}_routed`])].includes(n.replace('-', '')), `${voice}: ${n}`) }
   }
   assert.ok(!isWord(Object.values(texts).join('\n')))
   assert.deepEqual([...new Set([...Object.keys(story.knows!), ...Object.keys(next.knows!)])].sort(), Object.keys(texts).filter((t) => !['rules', 'alive'].includes(t)).sort(), 'everybody who has a prompt knows something')

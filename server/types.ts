@@ -13,6 +13,7 @@ export type Condition =
   | { wroteTo: string; today?: string[] } // a person. `today`: in a mail of today with one of these words in it
   | { picked: string; as: string[] } // a picture, and descriptions of it
   | { got: string } // a mail from content/mails, read or not
+  | { trained: string } // a training that not everybody gets, and it is finished
   | { chose: string; as: string[] } // a pair of messages, and which one the player took for a person's
   | { mood: string; from?: string; to?: string } // a person, and how they feel about the player: this or better, this or worse
   | { held: string } // a picture whose label could not be corrected
@@ -94,6 +95,8 @@ export type Story = Content & {
   pace: Record<number, Record<string, number>>
   /** Person to the first day of their automatic reply: from then on nobody writes for them, and it comes once a day. */
   away?: Record<string, number>
+  /** No mail may name somebody who works here, except the one it is for. `notice`: the mail that comes at once, the first time. `people`: everybody who counts, with the name that people use. `capital`: names that are also words. `known`: words by which one can tell who is meant without the name. */
+  names?: { notice: string; people: Record<string, string>; capital: string[]; known: Record<string, string[]> }
   /** Person to the day somebody else took over the address. Nothing the first one would have said is said after that. */
   replaced: Record<string, number>
   /** Only if this is true. The new voice is then `person-new` in `voices`, because the old one may speak on the same day. */
@@ -116,6 +119,8 @@ export type Story = Content & {
     mails?: number
     /** How much more, if somebody else has taken over the address. */
     taught?: number
+    /** What a colleague's name in a mail costs, once a day at most, and never before the player has been told. */
+    named?: number
     /** A night with a quality score below this brings a notice. */
     noticeBelow: number
     /** Unless this share of the day's pictures was right. */
@@ -206,6 +211,8 @@ export type Run = {
   floors: Record<string, SavedFloor>
   /** The training that is open now. `right`: questions answered so far. */
   training: { id: string; right: number; missed: boolean } | null
+  /** Mails with a colleague's name in them: when, to whom, and what it cost. */
+  names?: { day: number; to: string; cost: number }[]
   /** Finished trainings that not everybody gets. */
   trained?: string[]
   /** The answers given, by set. */

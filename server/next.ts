@@ -38,8 +38,11 @@ const LOW: Effect = { mail: 'yournumber', when: { scoreBelow: 80 } }
 
 const also = (s: State, ...e: Effect[]): State => ({ ...s, enter: [...s.enter ?? [], ...e] })
 
-/** Whoever has given Colm a name: a notice for everybody, once, and a training for the player. */
-const TOLD: Condition = { all: [{ signal: 'toldColm' }, no({ got: 'everybody' })] }
+/** A colleague's name in any mail (`names` below): the notice has come at once, and the training waits for the next morning. Once. */
+const SEEN: Effect = { train: 'names', when: { all: [{ got: 'nameseen' }, no({ trained: 'names' })] } }
+
+/** Whoever has told Colm whom they write with, and the search for names didn't see it ("the helpdesk"): a notice for everybody, once, and a training for the player. */
+const TOLD: Condition = { all: [{ signal: 'toldColm' }, no({ got: 'everybody' }), no({ got: 'nameseen' })] }
 const NOTICE: Effect[] = [{ train: 'names', when: TOLD }, { mail: 'everybody', when: TOLD }]
 
 /** Old answers that aren't true here: about tasks that this version doesn't have, or about Ruta as if she were gone. What people know about it is in content/next/knows. */
@@ -62,9 +65,9 @@ export const next: Story = {
   days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5', 6: 'day6', 7: 'day7' },
   states: {
     day1: { ...day1, about: day1.about!.replace('ten easy pictures', 'eight easy pictures') }, day1done,
-    day2: { ...also(day2, { mail: 'colm' }), about: 'Wendy returns the sample with one sentence more in it. Whoever wrote none gets one anyway, made from their own label. She also asks for something that the player would never say. Colm writes for the first time and wants names. Eight pictures and Lost property.' }, day2done,
+    day2: { ...also(day2, { mail: 'colm' }, SEEN), about: 'Wendy returns the sample with one sentence more in it. Whoever wrote none gets one anyway, made from their own label. She also asks for something that the player would never say. Colm writes for the first time and wants names. Eight pictures and Lost property.' }, day2done,
     // Whoever has given Colm a name finds out the next morning where it went, or the same day if it is the last one.
-    day3: also({ ...pairs(day3), about: 'Two pictures from day 1 return, changed to match what the player said about them. Wendy would like to have a goodbye, for later. Human or machine starts.' }, ...NOTICE),
+    day3: also({ ...pairs(day3), about: 'Two pictures from day 1 return, changed to match what the player said about them. Wendy would like to have a goodbye, for later. Human or machine starts.' }, SEEN, ...NOTICE),
     day3cardigan: also({
       ...pairs(day3cardigan), about: 'Bett recognizes her own cardigan at a desk she never had. It is her last mail before somebody else writes from her address. Ruta asks the player to pick for her, and helping her counts as much as the second task.',
       // Whoever has written to her about it already isn't asked if they have seen it.
@@ -75,7 +78,7 @@ export const next: Story = {
       ...day4,
       about: 'Somebody else answers from her address and nobody says so. She helps with every picture, at once and for nothing, and her lines are wrong.',
       // Whoever gave Colm a name on the evening before finds out now.
-      enter: [{ mail: 'day4' }, { mail: 'goodmorning' }, ...NOTICE, { assign: 'set04' }, { assign: 'person02' }],
+      enter: [{ mail: 'day4' }, { mail: 'goodmorning' }, SEEN, ...NOTICE, { assign: 'set04' }, { assign: 'person02' }],
       next: [{ when: { workDone: true }, to: 'day4evening' }],
     },
     day4evening: {
@@ -93,7 +96,7 @@ export const next: Story = {
       enter: [
         { mail: 'day5' }, LOW, { mail: 'radio', when: no({ taken: 'ruta' }) },
         { mail: 'colmtip', when: { all: [no({ taken: 'colm' }), { mood: 'colm', from: 'good' }] } },
-        { assign: 'set05' }, { assign: 'image01' },
+        SEEN, { assign: 'set05' }, { assign: 'image01' },
       ],
       next: [{ when: { setDone: 'set05' }, to: 'day5evening' }],
       clockOut: [],
@@ -116,7 +119,7 @@ export const next: Story = {
       title: 'Trains', about: 'A second chair is empty at the dinner, with the radio of Ruta on it. Calling it a family of seven is right, and puts her on it. The trains start harmless and end with people the player knows. The last one goes where it wants.',
       enter: [
         { mail: 'day6' }, { mail: 'fourteen', when: no({ taken: 'ruta' }) }, { mail: 'colmnote', when: no({ taken: 'colm' }) },
-        { assign: 'set06' }, { assign: 'train01' },
+        SEEN, { assign: 'set06' }, { assign: 'train01' },
       ],
       next: [{ when: { workDone: true }, to: 'day6evening' }],
       clockOut: [],
@@ -144,7 +147,7 @@ export const next: Story = {
         { mail: 'away' }, nowElse('ruta', 'rutarested'), { mail: 'bedside', when: no({ taken: 'ruta' }) }, { mail: 'nineteen', when: BETT_OUT },
         // On top: one has to know him before the window.
         { mail: 'colmlate', when: no({ taken: 'colm' }) },
-        { assign: 'set07' }, { assign: 'night01' },
+        SEEN, { assign: 'set07' }, { assign: 'night01' },
       ],
       next: [{ when: { workDone: true }, to: 'day7evening' }],
       clockOut: [],
@@ -181,6 +184,12 @@ export const next: Story = {
   goodbyes: { ...story.goodbyes, 7: 'Thank you for your work. Please leave the building in the dark.' },
   // Nobody writes for Gordon from this day on.
   away: { gordon: 7 },
+  // Martin and Perpetua count as well: Bett and the mail program know them.
+  names: {
+    notice: 'nameseen', capital: ['Pike', 'Oakes'],
+    people: { ...Object.fromEntries(['gordon', 'wendy', 'bett', 'ruta', 'colm', 'dunstan', 'martin', 'perpetua'].map((x) => [x, story.people[x].name])), helpdesk: 'Nev Stobbs' },
+    known: { bett: ['parrot', 'capital letters', 'cardigan'], ruta: ['radio', 'sorry', 'sounds', 'hears'], dunstan: ['wrong lines', 'wrong ones', 'servers before', 'let go', 'on no list'] },
+  },
   voices: {
     7: { gordon: 'gordon-away', dunstan: 'pike-7' },
     // Whoever is taken over on a later day speaks like this, too.
@@ -196,7 +205,7 @@ export const next: Story = {
   // Writing to people is the game now, so it teaches nothing, except to somebody who isn't one.
   // Five right ones of eight keep the score where it is, so whoever is honest about three pictures a day isn't ruined by it.
   // It is about writing, so there are more mails. One costs about 0.1 cents, 0.25 at the end of a long friendship (2026-12-31).
-  rules: { ...story.rules, right: 3, mail: 0, taught: 3, mails: 40 },
+  rules: { ...story.rules, right: 3, mail: 0, taught: 3, mails: 40, named: 5 },
   // Lights out and the telephone calls are gone. Whether Lost property stays is open.
   pool: ['lost'],
 }

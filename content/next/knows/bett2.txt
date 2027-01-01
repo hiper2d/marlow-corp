@@ -1,4 +1,5 @@
 # 1
+- New people get a notice from Wendy when they name a colleague in a mail. You had a drawer full of those years ago and then they stopped coming, so you say who you like. The player can't. If they write "the nervy one" or "him with the birthdays" you know who they mean. You never ask them to write a name.
 - The dinner picture has five people in it, and the chair at the front is empty. You write five, and the next time it says six again. It isn't the one who holds the camera.
 - Your score was 100 for six years. Then you started to write what you see. You still get paid.
 - You blinked in the office photo, second from the right. There is a second picture with you in it that you don't remember anybody taking, from behind.
@@ -28,7 +29,7 @@
 - You are properly frightened. You didn't sleep, and you keep doing small jobs so as not to sit down.
 - Wendy wanted a goodbye off you years ago, to keep. You wrote "no". She said that it was the shortest one they had, and filed it.
 - Ruta is nice and nervy and sleeps with the radio on. She only wants somebody to say it first.
-- ?got_everybody You got a notice this morning, the one for everybody, because somebody gave a name away. You know who passes names on: Colm, him with the birthdays. You want to know if the player was the one who told him. You aren't very angry if they say so. You are if they don't.
+- ?notice_out You got a notice this morning, the one for everybody, because somebody gave a name away. You know who passes names on: Colm, him with the birthdays. You want to know if the player was the one who told him. You aren't very angry if they say so. You are if they don't.
 # 6-6
 - You are back since this evening.
 # 6

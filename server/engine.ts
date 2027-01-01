@@ -10,6 +10,7 @@ import { createFavors } from './favors.ts'
 import { createAttitudes } from './attitudes.ts'
 import { createMoods } from './moods.ts'
 import { createHelper } from './helper.ts'
+import { createNames } from './names.ts'
 import { createPost } from './post.ts'
 import { createTasks, TITLES } from './tasks/index.ts'
 import { shuffled } from './tasks/draw.ts'
@@ -30,6 +31,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   const { moments, helper } = createHelper(story, moods, tasks, { finished: (run, id) => finished(run, id), worked: (run) => worked(run), canClockOut: (run) => canClockOut(run), replacedOn: (run, person) => replacedOn(run, person), isGone })
   const type = createScreen(story, { isGone, isReplaced, signal })
   const { open, ask, judged, answered } = createPost(story, moods, favors, { brief, decide, deliver, isGone, isReplaced }, { random, clock, hold })
+  const namesSomebody = createNames(story)
   const stateOf = (run: Run): State => {
     const state = story.states[run.state]
     if (!state) throw new Error(`no state ${run.state}`)
@@ -44,6 +46,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   function holds(run: Run, c: Condition): boolean {
     if ('read' in c) return run.mail.some((m) => 'text' in m && m.text === c.read && m.read)
     if ('got' in c) return run.mail.some((m) => 'text' in m && m.text === c.got)
+    if ('trained' in c) return !!run.trained?.includes(c.trained)
     if ('setDone' in c) return finished(run, c.setDone)
     if ('workDone' in c) return run.sets.every((id) => finished(run, id))
     if ('sets' in c) return run.sets.filter((id) => finished(run, id)).length >= c.sets
@@ -154,7 +157,20 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     run.closeness += story.rules.mail + (person && isReplaced(run, person) ? story.rules.taught ?? 0 : 0)
     if (!person || isGone(run, person)) return deliver(run, { bounce: id })
     remember(run, [to])
+    noticeName(run, person, run.sent.at(-1)!)
     answer(run, person, run.sent.at(-1)!)
+  }
+
+  /** The mail arrives all the same. The first time there is a notice and a training (see the story), after that it costs points. */
+  function noticeName(run: Run, person: string, sent: SavedSent) {
+    const lines = () => run.sets.flatMap((id) => { const s = story.sets[id]; return s.type === 'picture' ? s.tasks.flatMap((t) => [t, ...t.looks ?? [], ...t.instead ?? []].flatMap((x) => Object.values(x.descriptions ?? {}))) : [] })
+    if (!namesSomebody(person, sent, () => [...run.mail.map((m) => letter(run, '', m).body), ...lines()])) return
+    const before = run.names ?? [], { notice } = story.names!
+    // Nobody pays for a rule that they haven't heard of: the notice is read, or a night has passed.
+    const told = before.some((n) => n.day < run.day) || holds(run, { read: notice }), cost = told && !before.some((n) => n.day === run.day && n.cost) ? Math.min(story.rules.named ?? 0, run.quality) : 0
+    run.names = [...before, { day: run.day, to: person, cost }]
+    if (cost) score(run, -cost)
+    if (!before.length) deliver(run, { text: notice })
   }
 
   /** The files a person speaks from today, the oldest first. Whoever took over an address knows nothing from before. */
@@ -446,6 +462,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
       late: hold ? run.waiting.filter((w) => w.pauses).length : 0,
       addresses: [...new Set([...offices(run), ...run.addresses])].filter((a) => !Object.keys(story.gone).some((x) => story.people[x].address === a && isGone(run, x))),
       mailsLeft: perDay - sentToday(run).length,
+      ...(story.names && { named: run.names?.find((n) => n.day === run.day && n.cost)?.cost ?? 0 }),
       helper: helper(run),
       screen: run.screen ? { open: run.screen.open, lines: run.screen.lines } : null,
       training: training(run),

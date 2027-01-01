@@ -66,7 +66,7 @@ Everything above is the version that is online. The new one keeps the machine an
 | Day | What happens | Where one sees it |
 |---|---|---|
 | 1 | Five people and an empty chair, and "a family of six" is right. Bett says that it's five | The dinner |
-| 2 | Ruta and Colm turn up. Colm wants names, and whoever gives him one finds out where it went | Mail |
+| 2 | Ruta and Colm turn up. Colm wants names, and a name in any mail brings a notice | Mail |
 | 3 | Bett's cardigan hangs over a chair in an office where she has never been. Everybody at the table looks at the player | The desk, the dinner |
 | 4 | Bett sits in the chair. Somebody cheerful writes from her address. Ruta says what a name does | The dinner, mail |
 | 5 | "Nobody is in this office", and the photo they want is the one with Bett behind the glass | Four offices |
@@ -77,6 +77,7 @@ Everything above is the version that is online. The new one keeps the machine an
 - **Bett, before this:** she counted children in school photographs for nineteen years. Once there was one too many, and she signed. That is why she won't write six.
 - **Ruta, before this:** she listened at a radio station on the coast. One night she heard a voice, was believed, and nobody was found. The next night she heard it again and wrote "nothing heard". She tells that only to somebody who believes her.
 - **Colm** passes names on and doesn't know what for.
+- **Names in mails** are noticed by the mail program, which tells Wendy. So the player can only talk about people without saying who.
 - **Dunstan Pike** ran the servers and was let go seven years ago. He still writes the wrong lines, every night, and nobody has switched him off. They are the ways out, and that is why a wrong answer can help somebody.
 - **Ruta** is lost overnight if the player called it a family of seven. Then the mail on day 7 is from somebody who slept very well. Otherwise the second chair is gone, her radio is back, and there is a big fan to be heard in it.
 - **Bett, if she is back,** has counted nineteen lights in a hallway without windows. Each of them is somebody.

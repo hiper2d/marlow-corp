@@ -51,8 +51,10 @@ export function createFavors(story: Story, { moodAt, rank }: ReturnType<typeof c
     if (wish.does === 'address') {
       const text = `${sent.subject} ${sent.body}`, here = (wish.who ?? []).filter((x) => voiced(run, x) && run.day >= (wish.later?.[x] ?? 1))
       const named = here.find((x) => story.people[x].name.split(' ').some((n) => new RegExp(`\\b${n}\\b`, 'i').test(text)))
+      // Nobody may write a name, so "the one with the radio" has to do.
+      const meant = here.find((x) => story.names?.known[x]?.some((w) => text.toLowerCase().includes(w)))
       // "I write with Ruta. Who else is there?" doesn't ask for Ruta.
-      const who = (/\b(else|other|others|another|besides|except)\b/i.test(text) ? undefined : named) ?? here.find((x) => !run.addresses.includes(story.people[x].address))
+      const who = (/\b(else|other|others|another|besides|except)\b/i.test(text) ? undefined : named ?? meant) ?? here.find((x) => !run.addresses.includes(story.people[x].address))
       return who ? `${story.people[who].name}, ${story.people[who].address}` : null
     }
     const open = tasks.currentTasks(run).find((t) => t.type === 'picture'), set = open && tasks.setOf(run, open.set)

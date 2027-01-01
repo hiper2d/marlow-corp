@@ -75,10 +75,11 @@ export function Write({ view, act, answer, to }: { view: View; act: PageProps['a
   )
 }
 
-export function Sent({ mail }: { mail: SentMail[] }) {
+export function Sent({ mail, named = 0 }: { mail: SentMail[]; named?: number }) {
   return (
     <>
       <h2>Sent mail</h2>
+      {named > 0 && <p className="error" role="status">The name of a colleague was seen in your mail today. This cost {named} points.</p>}
       <p><a className="button" href="#inbox">Back to inbox</a></p>
       {mail.length > 0 && <Columns names={['To', 'Subject']} />}
       <ul className="well list">

@@ -90,6 +90,7 @@ function say(c: Condition, inside = false): string {
   if (named) return named.replace('Ruta was kept on day 5', 'the player said that the radio plays').replace('Ruta was not kept on day 5', 'the player said that the radio is quiet')
   if ('read' in c) return `${subject(c.read)} is read`
   if ('got' in c) return `${subject(c.got)} has come before`
+  if ('trained' in c) return `the training "${story.trainings[c.trained].title}" is finished`
   if ('setDone' in c) return `the task "${TITLES[story.sets[c.setDone].type]}" is finished`
   if ('workDone' in c) return 'all tasks of the day are finished'
   if ('sets' in c) return c.sets === 1 ? 'one task is finished' : `${c.sets} tasks are finished`
@@ -100,7 +101,7 @@ function say(c: Condition, inside = false): string {
   if ('scoreBelow' in c) return `the quality score is below ${c.scoreBelow}%`
   if ('named' in c) return `the player has said the name of ${first(c.named)} ${c.from} times`
   if ('routed' in c) return `a train took the track of ${first(c.routed)}`
-  if ('not' in c) return 'taken' in c.not ? `${first(c.not.taken)} is still there` : 'got' in c.not ? `${subject(c.not.got)} has not come yet` : `not: ${say(c.not, true)}`
+  if ('not' in c) return 'taken' in c.not ? `${first(c.not.taken)} is still there` : 'trained' in c.not ? `the training "${story.trainings[c.not.trained].title}" has not been done yet` : 'got' in c.not ? `${subject(c.not.got)} has not come yet` : `not: ${say(c.not, true)}`
   if ('all' in c || 'any' in c) {
     // "Whoever got it has read it" is one thing, not two.
     if ('any' in c && c.any.length === 2 && 'not' in c.any[0] && 'got' in c.any[0].not && 'read' in c.any[1]) return `${subject(c.any[1].read)} is read, if it came`
@@ -156,7 +157,7 @@ export function page(all: Played[]): string {
 <div class="ends"><div><b>Fired</b><br>The third bad night. The first two bring a notice.</div><div><b>After day ${Math.max(...days)}</b><br>The story is not written further yet.</div></div>
 <h2>Who gets replaced, and when</h2><p>Somebody else answers from their address from that morning on. Only a label can cause it, never a mail that wasn't written. ${AFRAID.filter((x) => story.moods![x].fear).map(first).join(', ')} is the exception: she is lost on day 4 whatever the player does, and labels can bring her back.</p>
 <ul>${TAKES.map((t) => `<li>${first(t.take)}, on the morning of day ${t.day}${t.when ? `, if ${esc(say(t.when))}` : ''}</li>`).join('')}</ul>
-<h2>What people want</h2><div class="wide"><table><tr><th></th><th>Wants</th><th>One step up</th><th>One step down</th><th>Does for a friend</th><th>Is afraid</th></tr>${people()}</table></div>
+<h2>A name in a mail</h2><p>Every mail is searched for the names of people who work here, by a plain search. The one it is for may be named, and the player too. The first time this notice comes at once, and the training "${esc(story.trainings.names.title)}" on the next morning. After that a name costs ${story.rules.named} points, once a day at most. It never counts as one of the notices that end the job.</p>${mailBox(story.names!.notice, 'on any day, at once')}<h2>What people want</h2><div class="wide"><table><tr><th></th><th>Wants</th><th>One step up</th><th>One step down</th><th>Does for a friend</th><th>Is afraid</th></tr>${people()}</table></div>
 <h2>Day by day</h2>${days.map((d) => `<h3>Day ${d}</h3>${states.filter(([, s]) => s.day === d).map(([id, s]) => detail(id, s, all)).join('')}`).join('')}
 </main><script>
 function open(){const e=document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView()}}

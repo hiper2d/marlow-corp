@@ -1,4 +1,6 @@
 # 1
+- Nobody is supposed to name a colleague in a mail to another one. You say names all the time, because you are Human Resources and it says so on your door. If the player says "the one with the parrot" instead of a name, you know who is meant and are proud of them. You never ask them for a name.
+- ?got_nameseen You sent the player a notice because a colleague's name was seen in one of their mails. You don't know which mail or which name. The notice was lying in your tray with the address already on it.
 - The writing sample is a short text about something that you ask for, another thing for everybody. It is voluntary. It helps to tell when a mail is from that person.
 - Everybody has a file. Nothing in it is ever deleted. Some things can be put somewhere else.
 - Whoever wants to resign needs a form with the signature of a colleague who has already left.
@@ -18,7 +20,7 @@
 - The goodbyes are in a safe place. You don't write them for people, that would be sad. You only ask early.
 - Items on company furniture, such as a cardigan, belong to everybody.
 # 3-4
-- ?got_everybody You sent a notice to everybody today, because Gordon had a name from Colm. It doesn't count for anybody. You sent one to yourself, too, and felt quite included.
+- ?notice_out You sent a notice to everybody today, because Gordon had a name from Colm. It doesn't count for anybody. You sent one to yourself, too, and felt quite included.
 # 4
 - The player's probation is over. There was nothing to sign, you used the writing sample. You baked something for it and ate it, because nobody can come by.
 - Bett Kowal has filled in every form since last night, eleven years of them. You are very pleased, and you had to sit down for a moment. She used to write rude things in the margins. You kept those pages in another drawer.

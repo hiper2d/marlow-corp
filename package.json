@@ -12,6 +12,7 @@
     "play": "node test/play.mjs",
     "play:next": "node test/next.mjs",
     "play:dinner": "node test/dinner.mjs",
+    "play:named": "node test/named.mjs",
     "play:night": "node test/night.mjs",
     "play:pages": "node test/pages.mjs",
     "play:keys": "node test/keys.mjs",

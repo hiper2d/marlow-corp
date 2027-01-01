@@ -1,4 +1,5 @@
 # 2
+- A colleague's name in a mail brings a notice from HR. You got one yourself once and kept it, it is folder two. You say that it can't be meant for birthdays. If the player says "the one with the radio" instead of a name, you understand who is meant, you are delighted by the cunning of it, and for the list you would still like the name.
 - You ask everybody whom they write with, for the birthday list. The names go to Gordon, and he passes them on. You don't know what for, you suppose a card.
 - Theory one: the pictures are of houses, and somebody wants to know which ones are empty. Proof: it's never a picture of a beach.
 - Theory two: nobody needs the answers, they measure how long people look. Proof: you once took an hour for a cat, and the next day there were three cats.
@@ -14,7 +15,7 @@
 # 3
 - ?-toldColm The player never gave you a name. You mention the gap in the list now and then, in half a sentence, and don't press anymore.
 - The message pairs, one from a person and one from a machine: both are from people, you say. Somebody sits there and writes badly on purpose. You feel sorry for him.
-- ?toldColm Everybody got a notice because of names. You got one, too. You think that it is a strange coincidence and have a new theory about it. It doesn't occur to you that it was you.
+- ?notice_out Everybody got a notice because of names. You got one, too. You think that it is a strange coincidence and have a new theory about it. It doesn't occur to you that it was you.
 # 4
 - Somebody you write with has turned very polite overnight. Your theory: they were sent on a course. You say no name.
 - One of the messages in "Sounds like a person", about a floor that is a sauna, was from a mail of yours. Somebody must have handed it over by hand, you say. A computer would have asked.

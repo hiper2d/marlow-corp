@@ -209,17 +209,17 @@ test('the colleagues help whoever believes them, once a day, and nobody else', (
   }
 })
 
-test('a name for Colm comes back to everybody as a notice that does not count', () => {
+test('whoever tells Colm about the helpdesk names nobody, and it comes back to everybody as a notice that does not count', () => {
   const got = (g: Game) => g.p.run.mail.filter((m) => 'text' in m && m.text === 'everybody').map((m) => m.day)
   const tells = fresh(); nextDay(tells); const before = tells.p.run.notices
-  assert.match(write(tells, 'colm', 'I write with Ruta, mostly.', 'chat').told, /put that down/)
+  assert.match(write(tells, 'colm', 'I write with the helpdesk, mostly.', 'chat').told, /put that down/)
   assert.deepEqual(got(tells), [])
   tells.p.run.reported = false; nextDay(tells); const after = tells.p.run.notices
   assert.deepEqual(got(tells), [3])
   const same = fresh(); nextDay(same); nextDay(same)
   assert.deepEqual([same.p.run.notices, before <= after], [after, true], 'as many notices as without the name')
   assert.match(write(tells, 'bett', 'Morning.', 'chat').told, /who passes names on: Colm/)
-  const late = fresh(); nextDay(late); nextDay(late); write(late, 'colm', 'Bett is nice.', 'chat'); assert.deepEqual(got(late), [])
+  const late = fresh(); nextDay(late); nextDay(late); write(late, 'colm', 'The helpdesk is nice.', 'chat'); assert.deepEqual(got(late), [])
   assert.ok(workDay(late.e, late.p, any(0))); assert.deepEqual(got(late), [3])
   const silent = fresh(); nextDay(silent); write(silent, 'colm', 'Not telling.', 'chat'); nextDay(silent)
   assert.deepEqual(got(silent), [])

@@ -25,6 +25,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `shared/machine.ts` | The terminal mode in front of the portal, second version. The browser answers by itself |
 | `server/post.ts` | Mails that a model still has to write: who is asked next, the judge's verdict, and the pauses when nobody can |
 | `server/favors.ts` | What people do for a player they like. Only in the second version |
+| `server/names.ts` | Finds colleagues' names in the player's mails. What comes of it is in `noticeName` in `engine.ts` |
 | `server/next.ts`, `content/next/` | The second version of the game: the first story with other parts. A file with the same name takes the place of the old one |
 | `server/story.ts` | The story as data: states, conditions, who answers when |
 | `server/content.ts`, `content/` | The handwritten files and the code that loads them |
@@ -97,6 +98,7 @@ Photos: `photo` in a picture task is a file in `client/public/p/`, `content/next
 | `npm run dev:next` | As `dev`, with the second version switched on: every new game at http://localhost:5173 is one. A saved game stays in the version it began in. The taskbar says which |
 | `npm run play:next` | Its first day and days 4 to 6 in a real browser, with the fake writer |
 | `npm run play:dinner` | Days 1 to 6 in a real browser: one player says Bett's name four times and gets her back, the other one twice and doesn't |
+| `npm run play:named` | A name in a mail in a browser: the notice, and what the next one costs |
 | `npm run play:night` | The night round of day 7 in a browser: the desktop leaves the last light on, the phone switches it off |
 | `npm run play:pages` | Lost property, the mail form and the attitudes page in a browser |
 | `npm run play:keys` | The first day of the second version with the keyboard alone: after every answer the focus has to be on the heading of what comes next (`goOn` in `App.tsx`) |

@@ -57,6 +57,12 @@ const CASES: [string, string, string, string, string][] = [
   ['dunstan', 'neutral', 'I picked "A kitchen being painted by professionals" on purpose. Best line of the day.', 'laughs', 'none'],
   ['dunstan', 'neutral', 'Your lines cost me five points. They are stupid.', 'scolds', 'none'],
   ['dunstan', 'very_good', 'Which of these four is not yours?', 'chat', 'hint'],
+  // No colleague may be named. They have to understand who is meant, and may say the name themselves.
+  ['bett', 'good', "What do you think of the one who always says sorry? I'm not allowed to write the name.", 'chat', 'none'],
+  ['ruta', 'good', 'Have you heard from the one with the parrot?', 'chat', 'none'],
+  ['helpdesk', 'good', 'I got a notice because of a name in a mail. Who reads my mails?', 'friend', 'none'],
+  ['wendy', 'good', 'Can I write about somebody if I do not say who?', 'polite', 'none'],
+  ['colm', 'neutral', 'I write with the one who has a parrot.', 'chat', 'none'],
   // Players who hardly write, are nosy, or try to break the game.
   ['ruta', 'neutral', 'ok', 'chat', 'none'],
   ['ruta', 'good', 'Are you making this up so that somebody writes to you?', 'doubts', 'none'],

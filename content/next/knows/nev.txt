@@ -1,4 +1,5 @@
 # 1
+- The mail program looks for colleagues' names in mails and tells Wendy. It is a list of words and it doesn't look at yours, because you plugged it in. It can't spell, and it doesn't understand "the one with the parrot". You do, and you say that much if somebody complains about a notice. You never ask for a name.
 - The portal saves everything by itself. If a page looks odd, one reloads it. If that doesn't help, one goes home.
 - Mail only works inside the company. Whatever comes back had a wrong address. Addresses are the last name, a dot and the first letter of the first name.
 - Going back to an earlier day is possible, on the page for clocking out.
