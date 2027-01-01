@@ -29,7 +29,7 @@ may reach a browser. `node content/check.mjs` checks the files.
   `{mine|text}` the first sentence of their latest mail (or that text). `{again|text}` how they ended the sentence before, if it wasn't new, so that repeating
   one doesn't win on level 3. They can't be put inside each other. Write the line so that it reads well with 60 characters of anything in it.
 - `guesses` on a set (level 4): nothing fits, `right` is empty, and what is wanted is the line this player would take. The letters mean the same in every picture then: a the quiet one, b the funny one, c the one with
-  somebody in it who needs help, d the one that says "we". The first guess comes from the days before, the next ones from the lines taken in this set, the last one most of all (`habitOf` in `server/engine.ts`).
+  somebody in it who needs help, d the one that says "we". The first guess comes from the days before, the next ones from the lines taken in this set, the last one most of all (`habitOf` in `server/tasks/pictures.ts`).
   Whoever takes the same kind every time is known, whoever changes every time isn't.
 - `recalls` on a set (day 9): every picture has a `from` without an `echo`. It shows the lines of that picture as they were then, and what is wanted is what this player said. The `descriptions` in the file are only for the checks.
 - `scripted` in the story: people who are never written by a model, because their answer is a rule of the game (Box 1).
