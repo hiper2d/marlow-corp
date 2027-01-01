@@ -361,7 +361,7 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 /* Not the squares of the progress bar, they are called .changed, too. */
 .corrected.changed { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
 .changed img { width: 160px; height: 120px; flex: none; }
-@media (max-width: 700px) { .night .round { grid-template-columns: 1fr; gap: 14px; } .floors { padding: 0 8px 8px; } .floors ul { display: grid; grid-template-columns: 1fr 1fr; } .floors li { padding: 4px 8px; } .images { gap: 6px; } .images button { padding: 3px; } .changed img { width: 96px; height: 72px; } }
+@media (max-width: 700px) { .night .round { grid-template-columns: 1fr; gap: 10px; } .night:has(.changed) .picture { width: 80%; margin-inline: auto; } .floors { padding: 0 8px 8px; } .floors ul { display: grid; grid-template-columns: 1fr 1fr; } .floors li { padding: 4px 8px; } .images { gap: 6px; } .images button { padding: 3px; } .changed img { width: 96px; height: 72px; } }
 /* A phone keeps its own. */
 @media (min-width: 701px) {
   ::-webkit-scrollbar { width: 18px; height: 18px; }

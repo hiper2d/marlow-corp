@@ -25,7 +25,7 @@ import { Sent, SentPage, Write } from './Write.tsx'
 export function useRoute(): string[] {
   const [hash, setHash] = useState(location.hash)
   useEffect(() => {
-    const on = () => { setHash(location.hash); window.scrollTo(0, 0) }
+    const on = () => { setHash(location.hash); window.scrollTo(0, 0); document.querySelector('.page')?.scrollTo(0, 0) }
     addEventListener('hashchange', on)
     return () => removeEventListener('hashchange', on)
   }, [])

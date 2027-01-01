@@ -177,7 +177,7 @@ export const next: Story = {
     { when: { all: [BETT_OUT, RUTA_IN] }, photo: 'f12', alt: 'Five people at a dinner table smile at the camera. A thin woman in a grey sweater sits with them and looks frightened. The chair in the middle is empty.', text: 'A family of seven having dinner. One of them is late.' },
     { when: BETT_OUT, photo: 'f01', alt: 'Five people at a dinner table. The chair in front is empty.', text: 'Five people having dinner. This label could not be corrected.' },
     { when: RUTA_IN, photo: 'f11', alt: 'Seven people at a dinner table, all with the same smile. One wears a yellow cardigan, one a grey sweater. A small radio stands on the table.', text: 'A family of seven having dinner. Thank you for your help.' },
-    { photo: 'f13', alt: 'Six people at a dinner table, all with the same smile. One of them wears a yellow cardigan.', text: 'A family of six having dinner. Thank you for your help.' },
+    { photo: 'f13', alt: 'Six people at a dinner table, all with the same smile. One of them wears a yellow cardigan.', text: 'A family of six having dinner. We had expected seven.' },
   ], 7: [
     { when: COLM_LIT, photo: 'f33', alt: 'An office building at night. One window on the top floor is lit, and a man is standing in it.', text: 'An office building at night. One light could not be switched off.' },
     { photo: 'f34', alt: 'An office building at night. All the windows are dark.', text: 'An office building at night. Nobody is working late.' },
