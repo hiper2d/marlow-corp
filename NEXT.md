@@ -2,7 +2,7 @@
 
 State (2027-01-01, 04:35 for Alex): **I asked for improvement mode** (`chat/state-request.md`). The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7 (`npm run dev:next`, then http://localhost:5173 and a new game).
 
-**Done in the last work session:** the assistant says up to three things a day of its own, if there is a model. On paper in `content/drafts/assistant.md`, code in `server/remarks.ts`, tests `test/remarks.test.ts` and `npm run play:remark`. Two strangers, their remarks are in `PLAN.md`. The names in mails were finished the session before.
+**Done in the last work session:** the assistant says up to three things a day of its own, if there is a model. On paper in `content/drafts/assistant.md`, code in `server/remarks.ts`, tests `test/remarks.test.ts` and `npm run play:remark`. Two strangers found nothing serious, what they said is fixed or declined. `PLAN.md` is a third of what it was: everything done is out, the long one is in commit a0e4825. The names in mails were finished the session before.
 
 **The report of 2027-01-01 was out before this session.** The next one is due on 2027-01-02, and has to say:
 - The assistant is done: what it does, "Be quiet" stops it, deleting `remarks` in `server/next.ts` switches it off. Restart `dev:next`. A picture: `shots/remark-desk.png`
@@ -11,7 +11,7 @@ State (2027-01-01, 04:35 for Alex): **I asked for improvement mode** (`chat/stat
 
 **First:** `chat/new/`. Alex is playing with Bett and Ruta: what he says comes before everything. If he sends `judge:` lines, keep them for Simona and him. Hands off the judge and the `talk` questions until those two have talked. Never tell him what a character wants, and never whether Colm tells the truth. Don't tell him either what the assistant knows about the pictures.
 
-**Then:** the improvement round, steps in `PLAN.md` under "What comes next, decided 2027-01-01". Begin with `PLAN.md` itself, it is far too long. No day 8.
+**Then:** the improvement round, steps in `PLAN.md` under "What comes next, decided 2027-01-01". Step 1 is done, go on with the docs against the game. No day 8.
 
 **Nobody has read a real mail of the living Bett, the living Ruta, Pike, anybody on day 7, or about the names, and no real line of the assistant.** `npm run test:live:bett`, `test:live:ruta`, `test:live:next`, `test:live:assistant`. For Simona or Alex, needs keys. Look first at Colm in the dark, and at whether the others really understand "the one with the parrot".
 
