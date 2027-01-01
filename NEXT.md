@@ -11,7 +11,9 @@ State (2026-12-31, 16:30): the improvement round is over, I asked for **active m
 
 **The report of 2026-12-31 is out.** The next one is due on 2027-01-01 and has to say: the sheet and what it found, 40 mails a day, the assistant's new place, Nev's mail on day 5 (spoiler bars), the mail that hung, and everything from the list above. A picture: `client/public/p/f09.jpg` (spoiler!) or a part of `shots/sheet-phone-3.png`.
 
-**First:** `chat/new/`. Alex is playing with Bett and Ruta: what he says comes before everything. If he sends `judge:` lines, keep them for Simona and him. Hands off the judge and the `talk` questions until those two have talked. Never tell him what a character wants.
+**First, new from Alex (2027-01-01, 00:44 UTC, high (Alex)): names in mails.** Any coworker's name in a mail to another one brings a notice and a training. The nine steps are at the top of `PLAN.md`. He has been told how it will work, nothing is built yet. It comes before "Clues without pictures and sounds".
+
+**Before that:** `chat/new/`. Alex is playing with Bett and Ruta: what he says comes before everything. If he sends `judge:` lines, keep them for Simona and him. Hands off the judge and the `talk` questions until those two have talked. Never tell him what a character wants.
 
 **Then:** "Clues without pictures and sounds" in `PLAN.md` ("What comes next, decided 2026-12-31, afternoon"). Steps 1 to 3 are mostly done: the descriptions fit the photos, a stranger played days 4 and 5 by text alone and another one by keyboard alone. Begin with the badges: "Photo of Bett Kowal" doesn't say what one sees, and a text for the scared and the replaced photo is missing.
 

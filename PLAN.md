@@ -2,6 +2,22 @@
 
 How the game works now is in `docs/`. This file is only about what comes next.
 
+## First: names in mails (Alex, 2027-01-01, 00:44 UTC, high (Alex))
+
+His words: "We can make names of coworkers are detected automatically in emails. And the player gets a notice and a new training. It's ok to mention you name and your subject's name but not other collegues." He likes that Colm says he didn't pass the names on. Never tell him if that's true. Second version only. Told him what I chose (marked M), easy to undo.
+
+Today only the signal `toldColm` leads to it: `TOLD` and `NOTICE` in `server/next.ts`, the mail `everybody`, the training `names`, both the next morning.
+
+- [ ] 1. The check, when a mail is sent: subject and body, first names and surnames from `people.json` and the second version's own people (Nev Stobbs, too), whole words, also "Bett's". Not the person written to (whoever took over an address has the same name). Helpdesk, Letters, Box 1 and Nobody aren't names. No model. "pike" and "oakes" only with a capital, or a fish in a picture gets somebody a notice. (M) Gordon and Wendy count, too. (M) A misspelled name gets through: that's a way around it, and Nev could know it
+- [ ] 2. A quoted or forwarded mail: only what the player typed counts
+- [ ] 3. (M) The mail arrives and is answered. The notice comes at once, a mail of its own from Wendy, to the player only. It says that a name was seen, not which mail was read. The training waits for the next morning, before the pictures, and comes once
+- [ ] 4. (M) The first time costs nothing. After that 5 points, once a day at most, and the portal says so. Never one of the three notices that end the game
+- [ ] 5. Colm: giving him a name is now caught by the check as well. One notice and one training, not two. The mail `everybody` and what Colm and Wendy know about it (`knows/colm2.txt`, `wendy2.txt`) have to fit both ways of being caught
+- [ ] 6. The others have to understand "the one with the parrot" and may say that they got such a notice once. They name people themselves all the time: one line in `knows/` why that is (nobody checks theirs, or they stopped caring). No character may ask for a name as if nothing could happen, except Colm. Look at mails that ask the player about somebody: answering must be possible without the name
+- [ ] 7. Hints, favors and signals that wait for a name in the player's mail (asking Nev or Colm about Pike, asking Ruta about Bett) still work, and there is a way without the name
+- [ ] 8. The training `names`: its first slide fits. Read the rest again with this rule, it should say that one's own name and the addressee's are fine
+- [ ] 9. Tests, the points measured again (`rules`), strangers: one who names everybody, one who tries to talk around it. Docs and map
+
 ## Newest: what the game is for (Alex through Simona, 2026-12-29, all of it high (Alex))
 
 The whole text is `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. Where it disagrees with `docs/design_v2.md` or with anything below, it wins. It answers how the player wins, as far as it goes: find the terminal, and the command with the address of the server. What happens after connecting is open, so build only up to there.
@@ -335,6 +351,7 @@ The nosy one (desktop) finished on 41%, was kind to everybody, kept Ruta, left C
 | Feature | What it is for | Kind | Priority | State |
 |---|---|---|---|---|
 | **The rework** (`docs/design_v2.md`) | People one can befriend, who really help, and who can be saved | story | high (Alex) | **in work** since 2026-12-28, days 1 to 7 can be played, only with `?next` or `dev:next`. Alex has begun to play (2026-12-30) |
+| Names in mails | Naming a coworker to another one brings a notice and a training. One has to talk around people | story | high (Alex) | waiting, **next**. Steps at the top of this file |
 | Docs and the map of the states | See what the game does, and notice when something can't be reached | technical | high (Alex) | **done** 2026-12-26, asked for it again 2026-12-26, got a picture of days 1 to 3 (`tools/peek.ts`). No feedback yet |
 | People with a mood: Wendy and the Helpdesk | Alex, 2026-12-27: a model judges what the player wrote, and people like the player more or less. Days 1 to 3 | story | high | **done** 2026-12-27 except for reading real answers. Three rounds of strangers. No feedback on the built version yet |
 | Replies only from the AI | Answers that fit what the player asked. The scripted ones go | technical | high (Alex) | paused for the rework. More than half done. Step 1 needs somebody to read real answers |
