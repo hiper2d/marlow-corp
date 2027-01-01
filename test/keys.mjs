@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { open } from './looks.mjs'
 import { next } from '../server/next.ts'
 
-const PORT = 5397, API = 8997, dir = mkdtempSync(join(tmpdir(), 'marlow-keys-'))
+const PORT = 5394, API = 8994, dir = mkdtempSync(join(tmpdir(), 'marlow-keys-'))
 const servers = [['test/ai-server.ts'], ['node_modules/vite/bin/vite.js', 'client']].map((args) => spawn(process.execPath, args, { cwd: new URL('..', import.meta.url).pathname, env: { ...process.env, MARLOW_NEXT: 'on', DATA_DIR: dir, PORT: String(API), CLIENT_PORT: String(PORT) }, stdio: ['ignore', 'ignore', 'inherit'] }))
 process.on('exit', () => { servers.forEach((s) => s.kill()); rmSync(dir, { recursive: true, force: true }) })
 const url = `http://127.0.0.1:${PORT}/`

@@ -22,6 +22,8 @@ const LOOK = `(() => {
 export async function open(...args) {
   const p = await plain(...args), shot = p.shot
   p.shot = async (file) => {
+    // After a train it is dark for a second. A tab in the background never gets to the end of it, so it is put there.
+    await p.eval(`document.querySelectorAll('.passed').forEach((e) => e.getAnimations().forEach((a) => a.finish())), 1`)
     await shot(file)
     // The last picture of a play that has already failed.
     if (/fail/.test(basename(file))) return

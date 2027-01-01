@@ -13,7 +13,8 @@ export function Train({ work, task, act }: { work: Work; task: TrainTask; act: P
       <div className="head"><h2>Train {work.done + 1} of {work.total}</h2><Progress work={work} /></div>
       {work.done === 0 && <p>{task.intro}</p>}
       <Report text={work.report} />
-      <Rails on={task.tracks.map((t) => t.on)} picked={at} />
+      {/* A train has just gone by: it is dark for a moment, and then the next one is there. */}
+      <div key={task.id} className={work.done > 0 ? 'passed' : undefined}><Rails on={task.tracks.map((t) => t.on)} picked={at} /></div>
       <div className="boxes">
         {task.tracks.map((t, i) => <button key={t.id} data-id={t.id} disabled={picked !== null} className={picked === t.id ? 'picked' : ''} onClick={() => route(t.id)}><b>Track {i + 1}.</b> {t.text}</button>)}
       </div>

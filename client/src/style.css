@@ -228,6 +228,9 @@ img.picture { display: block; width: 100%; padding: 3px; object-fit: contain; }
 .pair { max-width: 900px; }
 .train { max-width: 700px; }
 .train .signals { display: block; width: 100%; height: auto; margin: 10px 0; padding: 2px; background: #000; }
+.train .passed { animation: passed 1.1s ease-in; }
+@keyframes passed { 0%, 45% { filter: brightness(0); } 100% { filter: brightness(1); } }
+@media (prefers-reduced-motion: reduce) { .train .passed { animation: none; } }
 .train .boxes { margin-bottom: 12px; }
 .lost { max-width: 720px; }
 .lost h3 { margin: 18px 0 6px; font-size: 16px; }
