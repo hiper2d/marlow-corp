@@ -24,15 +24,12 @@
   The score was back at 100 in the evening, so the price was gone. **A sacrifice that heals by itself isn't one.** Now the best possible score stays five lower, and Gordon's is 85.
 
 ## Days 6 and 7 (2026-12-26)
-- **Holding somebody has to be done again every day,** and there is one more person than there are hands. That is the whole second week. It needs no new rule, only the old one and a second name.
 - The rule of the day moved from "sees less" to "nobody worries" to "quiet" to "you" to "we". That row is the plot. Day 8 has to go somewhere after "we": probably the player's own habit.
 
 ## Days 8 and 9 (2026-12-26)
 - **After days of holding others, it turns around and looks at the player.** Nobody has to be kept, "they're busy with you". That is the relief that isn't one.
 - A row of ordinary pictures, each one step closer, beats any scary picture. No line says so. **Eighth stranger** (day 8, phone, nine mails): suspected it at the door, sure in the hallway, "the best thing in the day". Remembered first: the back of their own head.
-  The "we" lines walk along with it ("We have taken our shoes off"). That came from writing them in order.
 - **Level 4 of the night porter is my favorite minute so far.** Alex's idea, nearly unchanged: one person on the floor, and each press brings him one room closer. No puzzle left, only the choice to go on pressing.
-- The letter: "The difference between a question and a form" is that nobody knows the right answer. So the box takes everything that is long enough and never judges it. Whoever writes nonsense knows that they did.
 - Ruta's grandmother wrote back: "You're not him, but sit down." That is the ending with the letter, in seven words.
 - The new Bett: decided. She is getting warmer, for real, because somebody asks her things. It isn't a trick. If the old one comes back there are two and one kitchen.
 
@@ -47,7 +44,6 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 ## Moods (2026-12-26)
 - A misjudged mail reads like a bug, not like a mood. Sentences that depend on a verdict must also be true if the verdict is wrong.
 - Bett's "lovely to hear from you" is what she would never say, and on day 4 she says it. Wait for somebody to notice.
-- The Helpdesk rewards not playing. Whoever shrugs is liked more than whoever says nothing. I like that this game has a person in it who wants you to stop.
 - **A real failure has to step out of the story, or it becomes a bad puzzle.**
 
 ## On paper (2026-12-27)
@@ -162,3 +158,8 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Bett asks "did you say that or didnt you" about a sentence that the player wrote to somebody else. Colm made more of it than it was, so nobody can be sure that they are guilty. That is how it is with real gossip, and it saved me a verdict.
 - One small thing per step: who signs how, who says "we", who takes back what they said about the radio. People notice a missing line under a name sooner than a changed tone.
 - On day 6 the last train always takes the best friend. If that is Wendy, she can't be hurt about the mailbox, because her lamp is out. I left it like that. One sorrow a day.
+
+**2027-01-02, morning.** The company has a page for guests now. Eight people in the staff photo, and seven on the second look.
+- "The position has just become free" stood in the aptitude test for a week and nobody thought about it. It needed a gap beside it.
+- The machine used to give itself away by asking what things are like. Now it says "it was ten past four and you were the only one in the room". Knowing is worse than wanting to know.
+- Wendy's congratulations exist twice. In the cool one she says that there was a nicer one. I still don't know what was in it, and I'm not going to write it.
