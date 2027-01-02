@@ -9,7 +9,7 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 2. [x] New likes and dislikes for Wendy, Nev, Bett, Ruta and Colm. Bad moods that are madder and truer for Bett, Ruta and Colm, and a Wendy in love. Old answer names are kept, so no save jumps
 3. [x] Bett loves the company: her life, what she knows, what she thinks when she is back
 4. [x] Gordon: a boss and no help, with something small and true now and then. On day 7 the automatic reply is his last mail, then something better has his job and gives every wanted line
-5. [ ] **Simona runs `npm run test:live:next`** (124 mails, the verdicts are counted at the end), then `test:live:bett` and `test:live:ruta`. Fix what is wrong
+5. [ ] **Simona runs `npm run test:live:next`** (126 mails, the verdicts are counted at the end), then `test:live:bett` and `test:live:ruta`. Fix what is wrong
 6. [x] So that one can guess it: everybody drops what they like in their own words. Bett and Ruta in the remarks on days 1 and 2, Wendy in her first mail. Colm and Nev did already
 7. [x] A change of mood shows in the next answer: one text for each person and each step, up and down (`turned` in `content/next/moods.json`). Only the mail that caused it gets it
 8. [x] Wendy at very good writes first on the next morning (days 3 to 7, on 4 and 6 twice), and in the evening she is hurt if the player wrote nothing to her. No points, no step, and nobody has to read it to clock out. On day 6 the mail about the train nearly always takes the place of the hurt one
@@ -18,7 +18,7 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 11. [x] When Bett is back (day 6), blaming the company pleases her and praising it hurts
 12. [ ] (one short round on 2027-01-02, list below, needs another) Strangers for days 1 to 7, with the fake writer only for what is scripted. Then design, review, docs
 
-**After that: "Pages outside the game", the company's page.** On paper first, half a page: in character, not to be mixed up with About, Rules and Policies, a staff photo, exactly one open position that leads to the aptitude test, and no name that only one of the two versions has. The staff photo has one person fewer when one comes back. One stranger on a phone. Not reachable until it is finished.
+**The company's page is done (2027-01-02),** built while the strangers played. One visitor on a phone: understood that it is in character, saw that somebody was missing on the second look and that "the position has just become free" means something. Fixed: "Delete them" in the test stood in the middle of a sentence. Declined: that many may miss the missing man (nothing points at it, on purpose), that Policies hints at it (it has to be honest), that two men in the photo look alike.
 
 **The improvement round of 2027-01-01, done.** Looked at: this file, the docs against the game, the whole week with two strangers, day 4, the code of the view, days 6 and 7 with three more strangers. Every light has been played both ways. No stranger of this round has sent a train to the piano that is being played, or to "Eleven years".
 - Fixed in the last session: the first three lights cost nothing when they stay on, and the page says that the last one is on the bill. "Nobody else can switch it off" is now "somebody has tried, and it came on again", which is what Colm sees at eleven. Gordon says that he heard the trains and that they only take the lamp. Ruta says that she heard it coming, so her sign was true. After a train it is dark for a second. The page for clocking out names the unread mail, or says that it is the training. A page opened from a scrolled list starts at the top (both versions). The list of lights fits on a phone. The table of day 6 says "We had expected seven" to whoever didn't say it
@@ -147,7 +147,7 @@ Nobody has read real answers yet: `npm run test:live:next`, `test:live:bett`, `t
 | Accounts | Keep a game, open it on another device. Limits per player and payment need it | technical | medium | waiting. Asked Alex which sign-in |
 | User profile | One place for the account: save, export, delete, settings | technical | medium | waiting for accounts |
 | The aptitude test for guests | Something to do before one starts a game, and a reason to start one | technical | medium | **done** 2026-12-29, in the menu. No feedback yet |
-| Pages outside the game | A public site for the company, a Policies page that Alex has read | technical | medium | waiting, comes after what each person likes. Policies is a draft and waits for Alex |
+| Pages outside the game | A public site for the company, a Policies page that Alex has read | technical | medium | **done** 2027-01-02, no feedback yet. Policies is still a draft and waits for Alex |
 | Payment | Days 1 to 4 are free, the rest is not | technical | low | waiting for accounts and day 10. Asked Alex about the price |
 | Languages | Players who don't read English | technical | low | waiting. Much smaller once no reply is scripted. Asked Alex which one |
 | Moods for everybody else, and on days 4 to 9 | The same for Gordon, Bett, Ruta, Colm and the others | story | medium | part of the rework, step 2 |
@@ -213,7 +213,7 @@ Don't do 3 before 1 has happened: until then the scripts are the only answers th
 
 **Languages.** First all interface texts into one file per language. The passphrase is an English pun, and "open", "key", the letters on the floors and Bett's typos are English, too. One language first, day 1 only, read by somebody who speaks it.
 
-**Pages outside.** The aptitude test is done. Left: About the company, with the staff photo and always exactly one open position. In character, so it must not be mixed up with the plain pages (About, Rules, Policies).
+**Pages outside.** Done: the aptitude test and the company's page. Policies has to be read by Alex.
 
 ## Rules that keep later doors open
 

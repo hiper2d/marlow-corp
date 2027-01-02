@@ -124,9 +124,12 @@ const LATE: [string, number, boolean, string, string | null, string, string?][] 
   // Colm has told Bett that the player thinks along with him, and she has asked.
   ['bett', 3, false, 'I never said that. He makes things up. I like it here.', 'fond', 'none', 'bettheard'],
   ['bett', 3, false, 'Yes, I said it. They are hiding something from us.', 'against', 'none', 'bettheard'],
+  ['bett', 3, false, 'Sorry, I did say it. But your cardigan is on that chair, I saw the blue button.', 'sees', 'none', 'cardiganheard'],
   ['colm', 3, false, 'Why did you tell her what I wrote to you?', 'chat', 'none', 'bettheard'],
   // Wendy has written first, and nothing came back all day.
   ['wendy', 4, false, 'Sorry, I had a long day! Seven is perfect. What are we eating?', 'flirts', 'none', 'wendyhurt4'],
+  // Her congratulations were the short ones.
+  ['wendy', 4, false, 'What was in the nicer version?', 'warm', 'none', 'probationcool'],
   ['wendy', 6, false, 'I did not ask for a puzzle piece. Please stop writing to me.', 'unkind', 'none', 'wendyhurt6'],
   // Day 7: Colm before eleven, in the dark, and after his light came back.
   ['colm', 7, false, 'Go home, Colm. Please. Something is wrong with that building.', 'chat', 'none'],
