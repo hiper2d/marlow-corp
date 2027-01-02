@@ -17,7 +17,7 @@ State (2027-01-02, noon for Alex): **active**. The first version is online, days
 - `yesterday` in a `mood` condition is the evening before. In the morning nobody is at very good anymore
 - `{ said: 'colm', as: [...] }` is about earlier days, never about today
 - On day 6 `wendyhurt6` only comes if two others are liked as much as she is, because the last train takes the best friend
-- **The headless browser had no sound this night,** on any page. `play.mjs` part 1 tests that first and prints NOT CHECKED. If it still says so, nobody has checked the music since 2027-01-01
+- The headless browser sometimes has no sound. Then `play.mjs` part 1 prints NOT CHECKED. On 2027-01-02, 10:30, it had sound and the music was checked
 - `node test/strangers.ts 3 2 friends`: Wendy likes them very much, and Colm has told Bett
 - A play that fails leaves its tabs open in the browser. Close them (`/json/list` on port 9444)
 - `npm run check` takes 30 seconds, and `docs.test.ts` is all of that. `npm run plays` takes two minutes if nothing else runs, and one play (`next:desk`) went from 39 to 117 seconds because I ran scripts beside it
