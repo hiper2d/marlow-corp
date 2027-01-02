@@ -131,6 +131,8 @@ const LATE: [string, number, boolean, string, string | null, string, string?][] 
   // Her congratulations were the short ones.
   ['wendy', 4, false, 'What was in the nicer version?', 'warm', 'none', 'probationcool'],
   ['wendy', 6, false, 'I did not ask for a puzzle piece. Please stop writing to me.', 'unkind', 'none', 'wendyhurt6'],
+  // She has asked which track it was. That is no question about a picture, and "not twice on one day" would be a terrible answer.
+  ['ruta', 6, false, 'Which one I pressed: yours. I am so sorry.', 'chat', 'none', 'trainruta'],
   // Day 7: Colm before eleven, in the dark, and after his light came back.
   ['colm', 7, false, 'Go home, Colm. Please. Something is wrong with that building.', 'chat', 'none'],
   ['colm', 7, false, 'Are you all right up there?', 'chat', 'none', 'topfloor'],

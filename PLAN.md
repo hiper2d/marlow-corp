@@ -9,21 +9,21 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 2. [x] New likes and dislikes for Wendy, Nev, Bett, Ruta and Colm. Bad moods that are madder and truer for Bett, Ruta and Colm, and a Wendy in love. Old answer names are kept, so no save jumps
 3. [x] Bett loves the company: her life, what she knows, what she thinks when she is back
 4. [x] Gordon: a boss and no help, with something small and true now and then. On day 7 the automatic reply is his last mail, then something better has his job and gives every wanted line
-5. [ ] **Simona runs `npm run test:live:next`** (126 mails, the verdicts are counted at the end), then `test:live:bett` and `test:live:ruta`. Fix what is wrong
+5. [ ] **Simona runs `npm run test:live:next`** (127 mails, the verdicts are counted at the end), then `test:live:bett` and `test:live:ruta`. Fix what is wrong
 6. [x] So that one can guess it: everybody drops what they like in their own words. Bett and Ruta in the remarks on days 1 and 2, Wendy in her first mail. Colm and Nev did already
 7. [x] A change of mood shows in the next answer: one text for each person and each step, up and down (`turned` in `content/next/moods.json`). Only the mail that caused it gets it
 8. [x] Wendy at very good writes first on the next morning (days 3 to 7, on 4 and 6 twice), and in the evening she is hurt if the player wrote nothing to her. No points, no step, and nobody has to read it to clock out. On day 6 the mail about the train nearly always takes the place of the hurt one
 9. [x] Colm tells Bett that the player thinks along with him: one mail from her on the morning of day 3, only if the judge said so on day 2 and the player has written to her. He makes more of it than it was, so she asks
 10. [x] Gordon's morning mails on days 2 to 5 are about items, points and deadlines now, with one small true thing in each. Day 6 stays: that is the morning on which he stops pretending
 11. [x] When Bett is back (day 6), blaming the company pleases her and praising it hurts
-12. [ ] (one short round on 2027-01-02, list below, needs another) Strangers for days 1 to 7, with the fake writer only for what is scripted. Then design, review, docs
+12. [ ] Strangers for days 1 to 7: two rounds on 2027-01-02, lists below, every serious point is fixed. Days 1 to 4 have changed since their round. Left: the design check, the review, `docs/plot.md` and `docs/design.md` against the game
 
 **The company's page is done (2027-01-02),** built while the strangers played. One visitor on a phone: understood that it is in character, saw that somebody was missing on the second look and that "the position has just become free" means something. Fixed: "Delete them" in the test stood in the middle of a sentence. Declined: that many may miss the missing man (nothing points at it, on purpose), that Policies hints at it (it has to be honest), that two men in the photo look alike.
 
 **The improvement round of 2027-01-01, done.** Looked at: this file, the docs against the game, the whole week with two strangers, day 4, the code of the view, days 6 and 7 with three more strangers. Every light has been played both ways. No stranger of this round has sent a train to the piano that is being played, or to "Eleven years".
 - Fixed in the last session: the first three lights cost nothing when they stay on, and the page says that the last one is on the bill. "Nobody else can switch it off" is now "somebody has tried, and it came on again", which is what Colm sees at eleven. Gordon says that he heard the trains and that they only take the lamp. Ruta says that she heard it coming, so her sign was true. After a train it is dark for a second. The page for clocking out names the unread mail, or says that it is the training. A page opened from a scrolled list starts at the top (both versions). The list of lights fits on a phone. The table of day 6 says "We had expected seven" to whoever didn't say it
 - Declined: the sign "She can hear it" stays. One of the two new strangers fell for it and remembers Ruta on the track most of all. The other one saw that she is tied up and didn't trust it. The bill names no amount: 15 was a shock to one of them, but both would do it again, and both liked Wendy's mail about it. Whoever is hit twice writes only once
-- Open: the middle of day 7 is dull as soon as the assistant says "They like it when a place is empty". Both strangers say so. Either the hint comes later or there are two pictures less. Wait for Alex, he hasn't played that day yet. The gutters (day 2), the pool (day 3), the window and the cake (day 6) are guesses for whoever has no friend. Only real answers can show if that is fair
+- Done on 2027-01-02: the middle of day 7 is shorter. Open: the gutters (day 2), the pool (day 3), the window and the cake (day 6) are guesses for whoever has no friend. Only real answers can show if that is fair
 
 **Strangers of 2027-01-02.** One played day 1 and half of day 2, one days 3 and 4 as a flirt on a phone. The third wrote to nobody on day 3 and played to the middle of day 5. Days 6 and 7 weren't played.
 - Worked: Colm telling Bett, and every new mail was understood. Two spoons touched them. "I believed it" about Bett at very good
@@ -40,6 +40,21 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 - [x] The sample comes back without the greeting, the name under it and a last question to her (`server/manners.ts`), in both versions
 - [x] Human or machine on day 4: the machine doesn't ask what something is like anymore. It knows something it shouldn't. Declined for the pictures: on day 4 the wanted line can't be seen, that is what friends are for
 - [x] The remark about the bus is about the cake now. Whoever does one favor a day says so with the first one (`limit` in `moods.json`)
+
+**Second round of 2027-01-02.** Days 5 to 7, two strangers: one skims on a phone and wants points, one reads and writes to everybody.
+- Worked (the skimmer): told every day in one sentence, who was taken and by what. Took seven for two points, and remembers the chair with Ruta on it most of all. Left Colm's light on and paid. "We have written down that this was your choice" made them angry, "in a good way"
+- [x] Day 7 dull after "Nobody" is clear: the third stranger who says so. Five pictures, not seven (the mailbox and the door are gone). Easy to undo, told Alex
+- [x] "Please keep doing it" from Gordon was wrong after the player had put Ruta on the chair. He has another mail for that (`mugsseven`)
+- [x] Ruta had white hair on the track and is dark on her photo. Wendy's colors fit hers now, too
+- Worked (the friend): saved Bett, and what stays is "Everybody is here" and "every time you said it I could move a bit". Guessed who the lights are, and that the names are forbidden because they hold people
+- [x] "There's nothing new in Training" on day 6, next to "Training (1)". It says "today" now
+- [x] Choose the image: with the corrected photo on top, the lower two pictures were cut off on a computer
+- [ ] Ruta asks which track it was, and "Which one I pressed" was taken for a question about a picture ("Not twice on one day"). The fake judge goes by single words, the real one reads the whole mail. It's in `test:live:next` now. Look at it first
+- [ ] Wendy likes somebody very much and can't help with pictures, and Gordon says "ask somebody who likes you". Does she say whom to ask? With the real writer
+- [ ] 65% in the evening of day 7 for the kindest player. See "Before day 8"
+- Declined: the window on day 6 has "you" in all four lines. It can't be seen, friends know it, and Gordon says so in the morning
+- Declined: at 100% a right answer shows no "+". Nothing goes up, and a wrong one shows its minus
+- Declined: the doubled full stop in an answer of Gordon comes from the fake writer
 
 ## What Alex has decided (high (Alex))
 
