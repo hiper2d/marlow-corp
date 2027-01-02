@@ -10,11 +10,11 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 3. [x] Bett loves the company: her life, what she knows, what she thinks when she is back
 4. [x] Gordon: a boss and no help, with something small and true now and then. On day 7 the automatic reply is his last mail, then something better has his job and gives every wanted line
 5. [ ] **Simona runs `npm run test:live:next`** (117 mails, the verdicts are counted at the end), then `test:live:bett` and `test:live:ruta`. Fix what is wrong
-6. [ ] So that one can guess it: everybody drops what they like in their own mails. Look at the first mail of each. Bett never writes first before the evening of day 3, and nobody says that she is proud of her work
+6. [x] So that one can guess it: everybody drops what they like in their own words. Bett and Ruta in the remarks on days 1 and 2, Wendy in her first mail. Colm and Nev did already
 7. [ ] A change of mood shows in the next answer: a `now` that says what has just changed, not only how it is
 8. [ ] Wendy at very good writes first, too often, and is hurt when nothing comes. Nothing that costs points, and one can't miss why. She is the trap
 9. [ ] Colm tells Bett what the player said about the company. One mail from her, only if the judge said so
-10. [ ] Gordon's morning mails on days 2 to 6 are still too kind and too helpful for the man in his prompt. Closer to numbers, and the rule of the day has to stay in them
+10. [x] Gordon's morning mails on days 2 to 5 are about items, points and deadlines now, with one small true thing in each. Day 6 stays: that is the morning on which he stops pretending
 11. [ ] When Bett is back (day 6), criticizing the company still counts against the player, although she doesn't defend it anymore. Her two answers about the company need other texts and steps from then on
 12. [ ] Strangers for days 1 to 7, with the fake writer only for what is scripted. Then design, review, docs
 
