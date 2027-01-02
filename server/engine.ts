@@ -175,7 +175,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const over = [now, ...older].flat().filter((a) => a.signals.length > 0 && a.signals.every((s) => run.signals.includes(s)))
     let found = choose(now, text, [...said, ...over].map((s) => s.id), said.filter((s) => s.today).map((s) => s.id), facts, older.flat())
     // Whoever has had enough for today still reads what they asked for.
-    if (!found.length && hold && (requestFor(run, person, sent) || story.moods?.[person]?.talk)) found = now.filter((a) => a.kind === 'always')
+    if (!found.length && hold && (requestFor(run, person, sent) || story.moods?.[person]?.talk || story.impostors?.[person])) found = now.filter((a) => a.kind === 'always')
     if (!found.length) return
     const mail = { from: person, re: sent.id, body: fill(run, join(found)), said: found.map((a) => a.id) }, pace = latest(story.pace, run.day, person) ?? 0
     // Chosen now, so the story never depends on when it arrives.

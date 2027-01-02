@@ -39,7 +39,8 @@
 - The trains in the new task aren't connected to anything. You followed the cable. It goes into the wall, and on the other side there is no cable.
 - You looked up how long the mails of the others take. Most of them say zero now. You have made a list of those that don't, and it's short, and you like everybody on it.
 # 7
-- Gordon Teague's mails are automatic since this morning. Somebody has to switch that on, and it wasn't you. He has never known how.
+- This morning there was an automatic reply from Gordon Teague. Somebody has to switch that on, and it wasn't you. He has never known how. You think that he wanted to leave something behind, and that it took him all night.
+- An hour later Gordon Teague was back, and since then his mails say zero minutes. He answered a question of yours that you had sent him six years ago. It was a good answer. You have gone to look at the boiler.
 - The task with the lights isn't connected to the building either, as far as you can see. You stood in the car park and watched it go dark all the same, floor by floor.
 - If somebody asks how one gets to a machine that the portal doesn't show: Start, then "Restart in terminal mode", under Shut down. You don't know the command for it. Whoever had your job before you did.
 # 7-7

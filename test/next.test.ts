@@ -23,7 +23,7 @@ let n = 0
 const mail = (to: string, body: string) => ({ type: 'sendMail' as const, key: `next-${++n}-xxxxxx`, to, subject: 'Hello', body })
 const fresh = () => { const e = createEngine(next, () => 0.3, () => 0, HOLD), p = e.start(); return { e, p } }
 type Game = ReturnType<typeof fresh>
-const ADDRESS: Record<string, string> = { wendy: 'aldous.w', helpdesk: 'helpdesk', bett: 'kowal.b', ruta: 'sandell.r', colm: 'fairley.c', dunstan: 'pike.d' }
+const ADDRESS: Record<string, string> = { gordon: 'teague.g', wendy: 'aldous.w', helpdesk: 'helpdesk', bett: 'kowal.b', ruta: 'sandell.r', colm: 'fairley.c', dunstan: 'pike.d' }
 /** Writes to somebody. The judge says how it is meant, and what is asked for. */
 function write({ e, p }: Game, person: string, body: string, verdict: string | null, wish: string | null = 'none') {
   e.act(p, mail(ADDRESS[person], body))
@@ -287,7 +287,7 @@ test('calling it a family of seven takes Ruta on the next morning, not before, s
     assert.deepEqual([g.e.fate(g.p.run, 'ruta'), photo()], ['here', next.badges![lost ? 'ruta-scared' : 'ruta']], line)
     nextDay(g); assert.equal(g.p.run.day, 7)
     assert.equal(g.e.fate(g.p.run, 'ruta'), lost ? 'replaced' : 'here', line)
-    const got = g.p.run.mail.flatMap((m) => 'text' in m && m.day === 7 ? [m.text] : [])
+    const got = g.p.run.mail.flatMap((m) => 'text' in m && m.day === 7 && m.text !== 'warning1' ? [m.text] : [])
     assert.deepEqual([got.includes('rutarested'), got.includes('bedside'), got.at(-1)], [lost, !lost, 'colmlate'])
     assert.equal(write(g, 'ruta', 'Hello?', null).ask.voice, lost ? 'ruta-new' : 'ruta2')
     g.e.act(g.p, { type: 'goBack', day: 6 }); assert.equal(g.e.fate(g.p.run, 'ruta'), 'here')
@@ -312,13 +312,19 @@ test('day 7: the last light decides what is known about Colm in the evening, and
   assert.deepEqual([on.evening, on.photo, on.step], [['electricity', 'eleven'], 'f33', -15]); assert.match(on.told, /overjoyed/); assert.doesNotMatch(on.told, /sitting in the dark/)
 })
 
-test('from day 7 on Gordon is an automatic reply: no model is asked, it comes once a day, and it names the terminal', () => {
+test('from day 7 on somebody else is Gordon: the last mail from him names the terminal, and the new boss gives the wanted line, always', () => {
   const g = fresh(); toDay(g, 6); g.e.act(g.p, mail('teague.g', 'How is Ruta?')); assert.equal(g.e.ask(g.p, BAND)!.name, 'Gordon')
   g.p.run.waiting = []; toDay(g, 7)
-  const count = () => g.p.run.mail.filter((m) => 're' in m && m.from === 'gordon').length, before = count()
-  g.e.act(g.p, mail('teague.g', 'How is Bett? And the mugs? And the trains?')); assert.equal(g.e.ask(g.p, BAND), null)
-  assert.equal(count(), before + 1); const last = g.p.run.mail.at(-1)!; assert.ok('body' in last && /automatic reply[^]*restart in terminal mode/.test(last.body))
-  g.e.act(g.p, mail('teague.g', 'Hello?')); assert.equal(count(), before + 1)
+  const got = g.p.run.mail.flatMap((m) => 'text' in m && m.day === 7 && m.text !== 'warning1' ? [m.text] : [])
+  assert.deepEqual(got.slice(0, 2), ['away', 'atonce']); assert.match(next.mails.away.body, /automatic reply[^]*restart in terminal mode/)
+  toWork(g)
+  for (let i = 0; i < 4; i++) {
+    const { ask, told, outcome } = write(g, 'gordon', 'Which line is right here?', null, 'hint')
+    assert.deepEqual([ask.voice, outcome], ['gordon2-new', 'given']); assert.ok(told.includes(lineNow(g))); label(g, true)
+  }
+  assert.equal(write(g, 'gordon', 'Thank you.', null).ask.last, false, 'he never has enough for today')
+  const photo = (id: string) => g.e.view('1', g.p).mail.find((m) => m.subject === next.mails[id].subject)!.badge!.photo
+  assert.notEqual(photo('away'), photo('atonce'), 'the last mail is still from him')
 })
 
 test('a save from the time when loneliness cost somebody goes on, and keeps what it had', () => {

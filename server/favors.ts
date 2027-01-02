@@ -21,7 +21,7 @@ type Needs = {
 
 export function createFavors(story: Story, { moodAt, rank }: ReturnType<typeof createMoods>, tasks: ReturnType<typeof createTasks>, { score, best, voiced, replacedOn }: Needs) {
   const replaced = (run: Run, person: string) => replacedOn(run, person) !== undefined
-  const of = (run: Run, person: string): Favors | undefined => replaced(run, person) ? story.impostor : story.moods?.[person]?.favors
+  const of = (run: Run, person: string): Favors | undefined => replaced(run, person) ? story.impostors?.[person] ?? story.impostor : story.moods?.[person]?.favors
   /** Whoever took over an address keeps no promise from before: an old mail that is still unanswered is read again, by them. */
   const wishes = (run: Run, person: string) => (run.wishes ?? []).filter((w) => w.person === person && w.day >= (replacedOn(run, person) ?? 0))
   /** What they wanted to hear a reason for today, before this mail. */

@@ -17,7 +17,6 @@
 - The house picture turns the dinner around. There the company saw one too many, here it refuses to see one.
 - The best line of day 2 is the player's own label coming back as "your writing sample". No writing needed, just their pick.
 - Martin is the lad before the player. He couldn't spell, and then one day he could. That is what "replaced" looks like, told on day 2, shown on day 4.
-- Alex's first three days (2026-12-25): he read the sentence game backwards, because the rule stood on the first page only. **A rule that turns the usual one around has to stand on every page.**
 
 ## Day 5 and the correction box (2026-12-26)
 - **Teaching the player and scaring them turned out to be the same box.** "Your last label has been corrected. It now says: A swimming pool, closed for the winter." It explains the rule better than any mail,
@@ -131,15 +130,11 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Gordon's automatic reply comes once a day, to every mail, whatever it says. It is the first person in the game who can't be reached, and nobody calls it that.
 - Colm sits in the dark and goes on writing, cheerful, in shorter and shorter sentences. He never suspects the player. That is worse than a reproach.
 - The old day 7 was still underneath the new one: its survey, its assistant. **When a day gets new pictures, look at everything that comes with a day.**
-- One survey question asked whether anybody was at home with the player. It would have worked, and it was the wrong kind of scary: it asks the person and not the employee.
-- The four smiling Colms were in another order than the four Colms. I only saw it because I put them above each other.
 
 **2026-12-31, night.** The night round got a panel: four floors, four lamps, and the top one has been on since the first click. It costs nothing to draw and does what no line could: one knows from the start which light will be last.
-- I named the CSS class `panel` and every window of the company moved. My own notes warned me about it. Read them.
 
 **2026-12-31, morning.** For days I had pictures of every screen and looked at none of them. Side by side it took a stranger half a minute to see a parrot standing in a teal hole. Another one saw that the envelope had its flap upside down.
 - Ruta didn't answer for four days because she had said "one". A broken mail is indistinguishable from a character who is hurt, and the player believed it was the story. That is good to know, and no excuse.
-- The impatient one stayed for the cardigan. It comes at the end of day 3. Whoever leaves on day 1 has met a dog, a cake and a desk.
 
 **2026-12-31, afternoon.** For a week Bett said "I put four" about the doors, and there was no line with four in it. Now there is, and it is true, and it costs five points on the first day. On day 3 the picture answers: "Three closed doors. You counted four."
 - Behind the coat in the hallway hung a pair of shoes, a hand's breadth above the floor. I had looked at that photo ten times. When the coat goes, they go, too, and the pair on the floor stays.
@@ -165,3 +160,8 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - A choice that costs nothing may still scare: one of them left the light on because of the shoes under the coat. "They took the coat."
 - The black picture after a train lasts one second. It is the only moment in the task in which one can't do anything.
 - "I'd have paid anyway." Both of them. Fifteen points is the right price, because nobody thinks that it's fair.
+
+**2027-01-01, night.** Alex gave everybody something to love. Bett loves the company. I had written her as the one who sees through it, and his is better: she reports the mistakes so that somebody can put them right.
+- One sentence, "the company is hiding something", pleases Colm and hurts Bett. I never had a sentence before that costs something only because of whom one sends it to.
+- The new Gordon is the first monster here that does nothing wrong. It thanks you, explains the score and tells you every answer. I had to fix a bug for it: after two mails it fell silent, like the old one.
+- Gordon's automatic reply is now his last mail. He sat up all night to find the switch.

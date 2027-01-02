@@ -4,13 +4,21 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 
 ## Now
 
-**What comes next, decided 2027-01-01 (evening): a small technical feature, "Pages outside the game", in active.** Why: five things wait for Alex's reaction (the dinner, Bett and Ruta, day 7, names in mails, the assistant), so no day 8. The improvement round over days 1 to 7 is done. Accounts, payment and languages need an answer from him. The company's own page doesn't. Steps:
-1. [ ] On paper first: what a stranger sees on it, in half a page. In character, and it must not be mixed up with the plain pages (About, Rules, Policies). About the company, a staff photo, exactly one open position that leads to the aptitude test. Mind that version 1 is online and has other people than version 2: no names that only one of them has
-2. [ ] Build it, not reachable until it is finished (every push goes live)
-3. [ ] The staff photo has one person fewer when one comes back. Pictures: one Midjourney order and one or two edits, look for what is there already
-4. [ ] One stranger who knows nothing, on a phone. Then design, review, docs
+**What each person likes (Alex through Simona, 2027-01-01): part of the rework, active.** The note is `handoffs/in/2027-01-01-simona-what-people-like-and-the-judge.md`, and it has every decision. It comes before the company's page, because it is his feedback on Bett and Ruta. Parts:
+1. [x] The judge: gets the last twenty mails, narrow zero answers, what matters wins over small talk, answers that do the same are added up, the cheapest chat model is asked when it isn't sure (second version only, until Simona has run it)
+2. [x] New likes and dislikes for Wendy, Nev, Bett, Ruta and Colm. Bad moods that are madder and truer for Bett, Ruta and Colm, and a Wendy in love. Old answer names are kept, so no save jumps
+3. [x] Bett loves the company: her life, what she knows, what she thinks when she is back
+4. [x] Gordon: a boss and no help, with something small and true now and then. On day 7 the automatic reply is his last mail, then something better has his job and gives every wanted line
+5. [ ] **Simona runs `npm run test:live:next`** (117 mails, the verdicts are counted at the end), then `test:live:bett` and `test:live:ruta`. Fix what is wrong
+6. [ ] So that one can guess it: everybody drops what they like in their own mails. Look at the first mail of each. Bett never writes first before the evening of day 3, and nobody says that she is proud of her work
+7. [ ] A change of mood shows in the next answer: a `now` that says what has just changed, not only how it is
+8. [ ] Wendy at very good writes first, too often, and is hurt when nothing comes. Nothing that costs points, and one can't miss why. She is the trap
+9. [ ] Colm tells Bett what the player said about the company. One mail from her, only if the judge said so
+10. [ ] Gordon's morning mails on days 2 to 6 are still too kind and too helpful for the man in his prompt. Closer to numbers, and the rule of the day has to stay in them
+11. [ ] When Bett is back (day 6), criticizing the company still counts against the player, although she doesn't defend it anymore. Her two answers about the company need other texts and steps from then on
+12. [ ] Strangers for days 1 to 7, with the fake writer only for what is scripted. Then design, review, docs
 
-If Alex writes about any of the five, that comes first.
+**After that: "Pages outside the game", the company's page.** On paper first, half a page: in character, not to be mixed up with About, Rules and Policies, a staff photo, exactly one open position that leads to the aptitude test, and no name that only one of the two versions has. The staff photo has one person fewer when one comes back. One stranger on a phone. Not reachable until it is finished.
 
 **The improvement round of 2027-01-01, done.** Looked at: this file, the docs against the game, the whole week with two strangers, day 4, the code of the view, days 6 and 7 with three more strangers. Every light has been played both ways. No stranger of this round has sent a train to the piano that is being played, or to "Eleven years".
 - Fixed in the last session: the first three lights cost nothing when they stay on, and the page says that the last one is on the bill. "Nobody else can switch it off" is now "somebody has tried, and it came on again", which is what Colm sees at eleven. Gordon says that he heard the trains and that they only take the lamp. Ruta says that she heard it coming, so her sign was true. After a train it is dark for a second. The page for clocking out names the unread mail, or says that it is the training. A page opened from a scrolled list starts at the top (both versions). The list of lights fits on a phone. The table of day 6 says "We had expected seven" to whoever didn't say it
@@ -53,11 +61,9 @@ What the game is for: `handoffs/in/2026-12-29-simona-what-the-game-is-for.md`. W
 
 Changed by it: Bett can come back. Players see how people feel about them (a face next to the photo). Lights out stays as a single event with a falling coworker. Gordon can't be saved.
 
-**How a mail is judged: he works it out with Simona (2026-12-31).** Don't change `judge.ts`, `SURE` or the `talk` questions in `moods.json` before that. His remark: "small talk question is too aggressive". As I read it, too much is put down as small talk and counts for nothing.
-- In his save of 2026-12-30 6 of 16 mails had no verdict, among them the clearest. Not known why: timeout, declined, or under 0.6. The console says it now (`judge: ...`).
-- For their talk: two questions in place of one (how friendly, and does it touch what this person cares about). Friendly mails add up slowly, the right kind moves at once. Under `SURE` nothing moves today, a clear first place could.
+**How a mail is judged and what everybody likes:** decided 2027-01-01, see "Now". The six mails without a verdict were all under 0.6.
 
-**Motives stay secret (2026-12-31).** Never tell him what a character wants, and never whether Colm tells the truth.
+**Motives stay secret (2026-12-31).** He wrote the likes of 2027-01-01 himself, those he knows. Never tell him what comes on top, and never whether Colm tells the truth.
 
 **The trains stay in the drawn style (2026-12-28).** Living characters (`handoffs/in/2026-12-29-simona-living-characters.md`): Bett and Ruta are built. Next, after he has met both: the new Bett with a page of her own.
 
@@ -77,7 +83,7 @@ Changed by it: Bett can come back. Players see how people feel about them (a fac
 
 ## Waits for Alex
 
-- His reaction to: the dinner, the living Bett and Ruta, day 7, names in mails, the assistant.
+- His reaction to: the dinner, day 7, names in mails, the assistant. For Bett and Ruta he has given it (2027-01-01).
 - Lost property: keep or cut? Every stranger calls it dull or too long. Since 2027-01-01 it has five things and not eight.
 - A name in a mail costs once a day. After that one can gossip for free until the evening. Every mail instead?
 - Model-written first mails, yes or no. The design is in `content/drafts/waiting.md`.
@@ -125,7 +131,7 @@ Nobody has read real answers yet: `npm run test:live:next`, `test:live:bett`, `t
 | Accounts | Keep a game, open it on another device. Limits per player and payment need it | technical | medium | waiting. Asked Alex which sign-in |
 | User profile | One place for the account: save, export, delete, settings | technical | medium | waiting for accounts |
 | The aptitude test for guests | Something to do before one starts a game, and a reason to start one | technical | medium | **done** 2026-12-29, in the menu. No feedback yet |
-| Pages outside the game | A public site for the company, a Policies page that Alex has read | technical | medium | **next**, the company's page. Policies is a draft and waits for Alex |
+| Pages outside the game | A public site for the company, a Policies page that Alex has read | technical | medium | waiting, comes after what each person likes. Policies is a draft and waits for Alex |
 | Payment | Days 1 to 4 are free, the rest is not | technical | low | waiting for accounts and day 10. Asked Alex about the price |
 | Languages | Players who don't read English | technical | low | waiting. Much smaller once no reply is scripted. Asked Alex which one |
 | Moods for everybody else, and on days 4 to 9 | The same for Gordon, Bett, Ruta, Colm and the others | story | medium | part of the rework, step 2 |

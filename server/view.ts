@@ -62,7 +62,7 @@ export function createView(story: Story, { moodAt, slipping }: ReturnType<typeof
     }
     const { from, subject, body } = 'text' in m ? { ...story.mails[m.text], body: fill(run, story.mails[m.text].body) } : { from: m.from, body: m.body, subject: reply(sent(m.re).subject) }
     const { name, address } = isGone(run, from) ? { name: 'Nobody', address: 'no address' } : story.people[from]
-    const badge = isGone(run, from) ? undefined : badgeOf(run, from, m.id, m.day)
+    const badge = isGone(run, from) ? undefined : badgeOf(run, from, m.id, 'text' in m && story.lastWords?.includes(m.text) ? (m.day ?? run.day) - 1 : m.day)
     return { id: m.id, read: m.read, from: name, address, subject, body, ...(badge && { badge }), ...('re' in m && { answers: sent(m.re).body }) }
   }
 

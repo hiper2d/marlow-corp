@@ -1,21 +1,19 @@
 # NEXT (spoilers)
 
-State (2027-01-01, 16:40 for Alex): the improvement round is over, **active** was asked for (`chat/state-request.md`). The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7 (`npm run dev:next`, then http://localhost:5173 and a new game).
+State (2027-01-01, late evening for Alex): **active**. The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7 (`npm run dev:next`, then http://localhost:5173 and a new game).
 
-**Done in the last session:** the lights and trains of days 6 and 7, and what two strangers found there. The list is in `PLAN.md` under "The improvement round of 2027-01-01, done".
+**Done in the last session:** Alex's note about what each person likes (`handoffs/in/2027-01-01-simona-what-people-like-and-the-judge.md`), parts 1 to 4 of it. The list is in `PLAN.md` under "Now". The report of 2027-01-02 (UTC) went out with it.
 
-**The report of 2027-01-01 was out before.** The next one is due on 2027-01-02, and has to say:
-- The assistant is done: what it does, "Be quiet" stops it, deleting `remarks` in `server/next.ts` switches it off. Restart `dev:next`. A picture: `shots/remark-desk.png`
-- Shorter now: the first training, Lost property, day 7. Fairer: day 4. Colm writes on day 5, whatever he thinks of the player. He still has to say whether Lost property stays at all
-- Days 6 and 7 (spoiler bars): three lights cost nothing, the last one is announced, it gets dark after a train, people say what the trains do. Clocking out says what is missing. Online, too: a mail opened from a long list starts at the top
-- For Simona: `npm run test:live:assistant`. In two of the twelve cases it should say nothing (a sick father, somebody who sees no point). If it is glad there, that comes before everything else
-- Policies has two new sentences about it, Alex should read them: what a model gets
+**First:** `chat/new/`, and `handoffs/in/` for what Simona says about `npm run test:live:next`. The last line of it counts the verdicts of the game: ok, same (another answer, the same step), none, WRONG. If the second opinion works, it can be switched on for the first version, too (`second` in `moods.ts` and `brief.ts`).
 
-**First:** `chat/new/`. Alex is playing with Bett and Ruta: what he says comes before everything. If he sends `judge:` lines, keep them for Simona and him. Hands off the judge and the `talk` questions until those two have talked. Never tell him what a character wants, and never whether Colm tells the truth. Don't tell him either what the assistant knows about the pictures.
+**Then:** parts 6 to 10 in `PLAN.md`, 6 first. Everything in them can be written without real models.
 
-**Then:** step 1 of "Pages outside the game" in `PLAN.md`.
-
-**Read the whole `NOTEBOOK.md` before you repair something in the story.** I took its end only, and "fixed" something that was on purpose.
+**New and easy to trip over**
+- `alike` in a question: answers with the same step are added up. Only for `talk`, never for answers to a request, because those do something else in the story
+- The judge gets the conversation in `mail`, with "[The writer's new mail]" before the last one. The fake judge cuts it off there
+- Gordon is `replaced` on day 7 for everybody. His stand-in has its own favors (`content/next/newboss.json`): the wanted line, no lie, no limit. His last mail keeps the old photo (`lastWords`)
+- Gordon's notes are `gordon2.txt` and `gordon2-new.txt` now. The first version has its own `gordon.txt`
+- `npm run plays` is one queue, four at a time, and the long play goes in six parts. Each line says how long it took
 
 **Nobody has read a real mail of the living Bett, the living Ruta, Pike, anybody on day 7, or about the names, and no real line of the assistant.** `npm run test:live:bett`, `test:live:ruta`, `test:live:next`, `test:live:assistant`. For Simona or Alex, needs keys. Look first at Colm in the dark, and at whether the others really understand "the one with the parrot".
 
@@ -27,8 +25,7 @@ Still open with Alex: model-written first mails, his file in the repository or n
 - The browser keeps the login of every port. "Please log in again" in a test play is an old game there and no bug.
 - The fake lines of the assistant are made from the longest word of the mail. What strangers say about their wording means nothing.
 - Alex's `docs/design_v2.md` is staged, `.gitignore` has a change of his, and `.idea/` is his. Never `git add .` (also not with `-N`). Commit with paths, as a zsh array: `P=(a b); git commit -- $P`. New files need `git add` first. Five pictures in `docs/first-version/` aren't in version control and no page mentions them. I didn't touch them.
-- Browser plays, each on its own: `next`, `dinner`+`apply`+`late`, `pages`+`keys`+`night`+`named`+`late`+`remark`, `play` side by side, then `play --ai` and `play:built`, then `sheet`. Half a minute each.
-- `npm run plays` does this now, all but `--ai` and `play:built`. Everything has its own ports, so run it side by side, four at a time (six are slower than four): `npm run check`, `npm run play:night`, `node test/next.mjs`, `node test/dinner.mjs`, `node test/play.mjs`, `node test/apply.mjs` and `node test/late.mjs` together, then `node test/play.mjs --ai` and `npm run play:built` together (about a minute each).
+- `npm run plays` runs all browser plays and the sheet, all but `node test/play.mjs --ai` and `npm run play:built`. Those two together, about a minute each.
 - Mails that don't come anymore keep their files (`RETIRED` in `server/next.ts`), because older saves have them in the inbox. Deleting one breaks those saves.
 - A day of the second version that has the same set number as an old one also gets its survey and its assistant lines, unless `content/next/` has its own.
 - `bot.ts` counts every click when it picks a line, so one more mail shifts all its answers. If a test about day 6 fails after a new mail, look at that first.

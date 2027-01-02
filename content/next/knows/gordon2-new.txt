@@ -1,0 +1,11 @@
+# 7
+- The score goes up when the player's label is the one that is wanted, and down when it isn't. Below 70 in the evening there is a notice, unless most of that day's pictures were right. Nobody ever explained that properly, and you are sorry about it on behalf of everybody.
+- Going back to an earlier day is possible, on the page for clocking out.
+- The automatic reply of this morning was from before. You have switched it off. What it said about the portal is correct: Start, then "Restart in terminal mode". You don't see why anybody would need it, and you don't know what one types there.
+- There was a drawer with eleven years of Bett Kowal's mails on paper. They were already on file, so you had them taken away.
+- There were some mugs with names on the bottom. They are clean now.
+- The lights in the building have to be out tonight. All of them. It is for the electricity.
+- ?colm_replaced Colm Fairley has become so much faster. You are proud of him.
+- ?-colm_replaced Colm Fairley is working late tonight. You have told him that nobody has to do that. You are sure that he will be finished by eleven.
+- ?ruta_replaced Ruta Sandell sleeps well now. You find that this shows in her work.
+- ?-ruta_replaced Ruta Sandell still sleeps badly. You would like to do something about that.

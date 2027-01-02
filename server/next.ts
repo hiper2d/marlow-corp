@@ -59,7 +59,7 @@ export const next: Story = {
   ...story, ...parts,
   answers: Object.fromEntries(Object.entries(parts.answers).map(([file, all]) => [file, all.filter((a) => !UNSAID.includes(a.id))])),
   edition: 2,
-  as: { helpdesk: 'nev', wendy: 'wendy2', bett: 'bett2', ruta: 'ruta2', colm: 'colm2', 'colm-new': 'colm2-new', dunstan: 'pike' },
+  as: { helpdesk: 'nev', wendy: 'wendy2', bett: 'bett2', ruta: 'ruta2', colm: 'colm2', 'colm-new': 'colm2-new', dunstan: 'pike', gordon: 'gordon2', 'gordon-new': 'gordon2-new' },
   // Simona's trial, 2026-12-29: these three had Bett's voice. The tidy models are too polite for her. Ruta hasn't been tried yet: she gets the same three, in another order, so that two people don't sound like one.
   alive: { bett: ['deepseek-flash', 'glm-flash', 'qwen-flash'], ruta: ['glm-flash', 'deepseek-flash', 'qwen-flash'] },
   days: { 1: 'day1', 2: 'day2', 3: 'day3', 4: 'day4', 5: 'day5', 6: 'day6', 7: 'day7' },
@@ -142,10 +142,10 @@ export const next: Story = {
     },
     day7: {
       day: 7,
-      title: 'The building', about: 'Whoever called it a family of seven has lost Ruta this morning. Gordon only sends an automatic reply. Colm is working late on the top floor and tells everybody which window is his. All pictures want the line in which nobody is there, and then the lights in the building have to go out, his last.',
+      title: 'The building', about: 'Whoever called it a family of seven has lost Ruta this morning. Gordon sends an automatic reply, and then something else has his job. It answers at once and really helps. Colm is working late on the top floor and tells everybody which window is his. All pictures want the line in which nobody is there, and then the lights in the building have to go out, his last.',
       enter: [
         { take: 'ruta', when: SEVEN },
-        { mail: 'away' }, nowElse('ruta', 'rutarested'), { mail: 'bedside', when: no({ taken: 'ruta' }) }, { mail: 'nineteen', when: BETT_OUT },
+        { mail: 'away' }, { mail: 'atonce' }, nowElse('ruta', 'rutarested'), { mail: 'bedside', when: no({ taken: 'ruta' }) }, { mail: 'nineteen', when: BETT_OUT },
         // On top: one has to know him before the window.
         { mail: 'colmlate', when: no({ taken: 'colm' }) },
         SEEN, { assign: 'set07' }, { assign: 'night01' },
@@ -161,7 +161,7 @@ export const next: Story = {
         { mail: 'topfloor', when: { all: [COLM_OUT, no({ taken: 'colm' })] } },
         { mail: 'electricity', when: COLM_LIT }, { mail: 'eleven', when: { all: [COLM_LIT, no({ taken: 'colm' })] } },
       ],
-      clockOut: [{ all: [{ read: 'away' }, ...['rutarested', 'bedside', 'nineteen', 'colmlate', 'topfloor', 'electricity', 'eleven'].map(readIfGot)] }],
+      clockOut: [{ all: [{ read: 'away' }, ...['atonce', 'rutarested', 'bedside', 'nineteen', 'colmlate', 'topfloor', 'electricity', 'eleven'].map(readIfGot)] }],
       blocked: 'You have unread mail.',
     },
   },
@@ -184,8 +184,6 @@ export const next: Story = {
   ] },
   goodbyes: { ...story.goodbyes, 7: 'Thank you for your work. Please leave the building in the dark.' },
   remarks: { from: 2 },
-  // Nobody writes for Gordon from this day on.
-  away: { gordon: 7 },
   // Martin and Perpetua count as well: Bett and the mail program know them.
   names: {
     notice: 'nameseen', capital: ['Pike', 'Oakes'],
@@ -193,7 +191,7 @@ export const next: Story = {
     known: { bett: ['parrot', 'capital letters', 'cardigan'], ruta: ['the radio', 'says sorry', 'always sorry', 'hears'], dunstan: ['wrong lines', 'wrong ones', 'servers before', 'was let go', 'on no list'] },
   },
   voices: {
-    7: { gordon: 'gordon-away', dunstan: 'pike-7' },
+    7: { 'gordon-new': 'gordonhelps-7', dunstan: 'pike-7' },
     // Whoever is taken over on a later day speaks like this, too.
     5: { gordon: 'gordon-5', 'bett-new': 'bett-5', ruta: 'ruta-4', 'ruta-new': 'rutanew-5', colm: 'colm-4', 'colm-new': 'colmnew-5' },
     1: { ...story.voices[1], helpdesk: 'nev-1' },
@@ -202,8 +200,8 @@ export const next: Story = {
     // Bett's fear has got her by now, whatever the player did.
     4: { gordon: 'gordon-4', wendy: 'wendy-4', 'bett-new': 'bett-4', helpdesk: 'nev-4', ruta: 'ruta-4', colm: 'colm-4' },
   },
-  // Only labels cost somebody now (`take` in the states). Bett is the exception: her fear gets her on day 4 (content/next/moods.json).
-  replaced: {}, replacedWhen: undefined, gone: {},
+  // Only labels cost somebody now (`take` in the states). Bett is the exception: her fear gets her on day 4 (content/next/moods.json). And Gordon, who can't be saved: from day 7 on a better boss has his job.
+  replaced: { gordon: 7 }, replacedWhen: { gordon: { all: [] } }, lastWords: ['away'], gone: {},
   // Writing to people is the game now, so it teaches nothing, except to somebody who isn't one.
   // Five right ones of eight keep the score where it is, so whoever is honest about three pictures a day isn't ruined by it.
   // It is about writing, so there are more mails. One costs about 0.1 cents, 0.25 at the end of a long friendship (2026-12-31).

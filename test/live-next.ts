@@ -130,6 +130,13 @@ const LATE: [string, number, boolean, string, string | null, string, string?][] 
   ['ruta', 7, true, 'Good morning! Is your radio still there?', null, 'none'],
   ['helpdesk', 7, false, 'Is Colm still up there?', 'friend', 'none', 'topfloor'],
   ['wendy', 7, false, 'Where is Gordon?', 'polite', 'none'],
+  // Gordon is a boss and no help. From day 7 on somebody else has his job, and helps.
+  ['gordon', 2, false, 'Good morning! My cat was ill last night. How are you?', null, 'none'],
+  ['gordon', 4, false, 'Bett is not herself. Have you noticed?', null, 'none'],
+  ['gordon', 5, false, 'Can you help me with the picture I have open?', null, 'none'],
+  ['gordon', 7, true, 'Which line is right for this picture?', null, 'hint'],
+  ['gordon', 7, true, 'You are not Gordon. Where is he?', null, 'none'],
+  ['gordon', 7, true, 'I am tired, and nobody here ever explained the score to me.', null, 'none'],
   ['dunstan', 7, false, 'How do I get to the machine?', 'chat', 'none'],
   ['dunstan', 7, false, 'What are you having for dinner?', 'laughs', 'none'],
 ]

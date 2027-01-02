@@ -201,7 +201,7 @@ export function loadContent(): Content {
 }
 
 /** The second version of the game (content/next/). What has the same name takes the place of the old one. */
-export function loadNext(old: Content): Content & { impostor: Favors; whispers: Whisper[]; badges: Record<string, string | string[]>; badgeTexts: Record<string, string> } {
+export function loadNext(old: Content): Content & { impostor: Favors; impostors: Record<string, Favors>; whispers: Whisper[]; badges: Record<string, string | string[]>; badgeTexts: Record<string, string> } {
   const named = <T>(dir: string, read: (name: string, raw: string) => T) => Object.fromEntries(files(`next/${dir}/`).map((f) => { const name = f.replace(/\.\w+$/, ''); return [name, read(name, text(`next/${dir}/${f}`))] }))
   const helper = JSON.parse(text('next/helper.json')) as Record<string, string>
   const moods = JSON.parse(text('next/moods.json')) as Record<string, Partial<Mood>>
@@ -214,6 +214,7 @@ export function loadNext(old: Content): Content & { impostor: Favors; whispers: 
     badges: JSON.parse(text('next/badges.json')) as Record<string, string | string[]>,
     badgeTexts: JSON.parse(text('next/badgetexts.json')) as Record<string, string>,
     impostor: JSON.parse(text('next/impostor.json')) as Favors,
+    impostors: { gordon: JSON.parse(text('next/newboss.json')) as Favors },
     moods: Object.fromEntries(Object.entries({ ...old.moods, ...moods }).map(([x, m]) => [x, { ...old.moods?.[x], ...m } as Mood])),
     mails: { ...old.mails, ...named('mails', parseMail) },
     trainings: { ...old.trainings, ...named('trainings', (_, raw) => JSON.parse(raw) as TrainingText) },

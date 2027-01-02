@@ -107,7 +107,8 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
       must: [...now.flatMap((a) => a.must.map((m) => fill(run, m))), ...(wish?.address ? [wish.address] : [])],
       ...(wish?.hint && { hint: wish.hint }),
       ...(alive && { alive: { letters, ...(tone && { lands: tone }), still: earlier.length % 3 === 2 && !now.length } }),
-      last: !mood?.talk && now.some((a) => a.kind === 'always'),
+      // The new boss never has enough.
+      last: !mood?.talk && !(isNew && story.impostors?.[person]) && now.some((a) => a.kind === 'always'),
       addresses: [...run.addresses, ...knows.flatMap((k) => k.match(ADDRESS) ?? []), ...now.flatMap((a) => a.must.filter((m) => m.includes('@'))), ...(wish?.address ? [wish.address] : [])],
     }
   }

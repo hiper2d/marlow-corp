@@ -116,7 +116,8 @@ await p.eval('location.reload(), 1').catch(() => 0); await to('labeling/1'); awa
 for (let i = 0; view.work.some((x) => !x.finished); i++) { const o = view.work.find((x) => !x.finished); if (i > 20) throw new Error('day 7 does not end'); view = o.survey ? await fast({ type: 'survey', work: o.number, answers: o.survey.map((q) => q.options[0].id) }) : await fast({ type: 'choose', pair: o.task.id, option: o.task.id === 's04' && size === 'desk' ? 'on' : 'off' }) }
 await read(size === 'desk' ? 'SOMETHING HAPPENED AT ELEVEN' : 'Top floor', 'next-eleven')
 await write('fairley.c', 'Are you all right up there?', 'next-colm7'); await write('teague.g', 'Where are you?')
-if (!/automatic reply/.test(view.mail.at(-1).body)) throw new Error('Gordon is not away')
+if (!/automatic reply/.test(view.mail.find((m) => m.day === 7 && /Gordon/.test(m.from)).body)) throw new Error('no last mail from Gordon')
+if (/automatic reply/.test(view.mail.at(-1).body) || !/Gordon Teague/.test(view.mail.at(-1).from)) throw new Error('nobody has his job')
 await work(); console.log(size, 'evening 7:', view.closing, view.goodbye, view.quality)
 if (view.closing?.photo !== (size === 'desk' ? 'f33' : 'f34')) throw new Error('the wrong building')
 await p.eval('location.reload(), 1').catch(() => 0); await until('document.querySelector(".closing img")?.naturalWidth>0'); await p.shot(`${D}next-building-${size}.png`)

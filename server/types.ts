@@ -103,12 +103,16 @@ export type Story = Content & {
   names?: { notice: string; people: Record<string, string>; capital: string[]; known: Record<string, string[]> }
   /** Person to the day somebody else took over the address. Nothing the first one would have said is said after that. */
   replaced: Record<string, number>
+  /** Mails that came on the day somebody was replaced and are still from the first one. They keep the old photo. */
+  lastWords?: string[]
   /** Only if this is true. The new voice is then `person-new` in `voices`, because the old one may speak on the same day. */
   replacedWhen?: Record<string, Condition>
   /** Person to when they are gone: mail bounces, the address is forgotten, and their old mails are from nobody. */
   gone: Record<string, Condition>
   /** What somebody who was taken over does when they are asked for help: always, at once, and not well. */
   impostor?: Favors
+  /** For somebody in particular, whose stand-in does it differently. */
+  impostors?: Record<string, Favors>
   whispers?: Whisper[]
   /** What the portal adds when it corrects a label that said this person's name, for the first time, the second and so on. So one can see that it did something. */
   stirs?: Record<string, string[]>

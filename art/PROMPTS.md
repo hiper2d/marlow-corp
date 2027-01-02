@@ -108,6 +108,9 @@ This is what the game really uses. Files `f..` are in `client/public/p/`, badges
 **k10** (edit)
 > Edit this staff ID portrait photograph. The same woman, the same grey turtleneck, the same framing, light and grey backdrop. Her hair is neatly combed now and she smiles very happily into the camera, a wide, perfect, slightly too long smile showing her teeth, with wide open calm eyes. Photorealistic, the same photograph.
 
+`k31` to `k34` (the new Gordon, 2027-01-01), one edit each of his four badge photos:
+> Edit this staff ID portrait photograph. The same man, the same thin grey hair, the same clothes, the same framing, light and grey backdrop. His hair is neatly combed now, he is well rested, and he smiles very happily into the camera, a wide, perfect, slightly too long smile showing his teeth, with wide open calm eyes. Photorealistic, the same photograph.
+
 ## New
 
 | id | day | prompt |
