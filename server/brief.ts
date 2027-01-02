@@ -4,6 +4,7 @@ import { SIGNATURE, type Answer } from './answers.ts'
 import { moodFacts } from './content.ts'
 import type { createFavors } from './favors.ts'
 import { talkOf, type createMoods } from './moods.ts'
+import type { AttitudeStep } from '../shared/types.ts'
 import type { Ask, Progress, Run, SavedSent, Story, Waiting } from './types.ts'
 
 const ADDRESS = /[a-z0-9.]+@marlow\.corp/g
@@ -60,6 +61,14 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
     return last.length ? `[Earlier mails between ${person} and the writer, oldest first]\n${last.join('\n---\n')}\n\n[The writer's new mail]\n${whole}` : whole
   }
 
+  /** If this mail has moved them to another state, and nothing has moved them since. Nights are no news: the best feelings fade in every one. */
+  function turned(run: Run, person: string, sent: string): string | undefined {
+    const texts = story.moods?.[person]?.turned
+    if (!texts) return
+    const steps: AttitudeStep[] = [], at = moodAt(run, person, run.day, (s) => steps.push(s)), step = steps.findLast((s) => s.from !== s.to)
+    return step?.sent === sent ? texts[step.to > step.from ? 'up' : 'down'][story.moods![person].states[at].id] : undefined
+  }
+
   /** What the model gets. */
   return function brief(p: Progress, w: Waiting): Ask {
     const { run } = p, { from: person, re } = w.mail, sent = run.sent.find((s) => s.id === re)!, isNew = isReplaced(run, person), voice = isNew ? `${person}-new` : person
@@ -70,7 +79,7 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
     const news = done ? [Array.isArray(react) ? react[Math.min(done.times, react.length) - 1] : react, here!.now?.[done.answer]].filter(Boolean).join(' ') : ''
     // A block that moves the story is no example: a model that likes it would say it when nothing has happened.
     // How they were spoken to, and what became of what the player asked for.
-    const wish = favors.told(run, person, sent.id), small = run.verdicts.find((v) => v.sent === re && v.request === talkOf(person)), tone = small && mood?.talk?.answers[small.answer]?.now
+    const wish = favors.told(run, person, sent.id), small = run.verdicts.find((v) => v.sent === re && v.request === talkOf(person)), tone = small && mood?.talk?.answers[small.answer]?.now, turn = mood && turned(run, person, re)
     const felt = feelings(run), inMood = (a: Answer) => a.needs.every((n) => !moodNames.includes(n.replace('-', '')) || felt.includes(n.replace('-', '')) !== n.startsWith('-'))
     const known = voices(run, person).slice(-1).flatMap((f) => story.answers[f]).filter((a) => a.kind !== 'always' && !a.signals.length && inMood(a)), all = Object.values(story.answers).flat().filter((a) => w.mail.said.includes(a.id))
     // The mail was for somebody else, who didn't get to answer it. Whoever has a life of their own gets no notes, except where the player needs certain words (Ruta's two lines for the bus stop).
@@ -102,6 +111,7 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
       say: wish?.news ? [] : now.filter((a) => a.kind !== 'default' && a.kind !== 'always' && !a.signals.length).map((a) => fill(run, a.body.replace(SIGNATURE, ''))),
       moves: [...(news ? [news] : now.filter((a) => a.signals.length > 0).map((a) => a.body.replace(SIGNATURE, ''))), ...(tone && !alive ? [tone] : []), ...(wish?.news ? [wish.news] : [])],
       ...(mood && { mood: [mood.states[moodAt(run, person)].tells, ...(slipping(run, person) ? [mood.fear!.tells] : [])].join('\n\n') }),
+      ...(turn && { turned: turn }),
       ...(asks && { question: { mail: evidence, ...asks, text: asks.text + rule } }),
       ...(wish?.question && { wish: { mail: evidence, ...wish.question, text: wish.question.text + rule, ...(story.edition && { second: true as const }) } }),
       must: [...now.flatMap((a) => a.must.map((m) => fill(run, m))), ...(wish?.address ? [wish.address] : [])],

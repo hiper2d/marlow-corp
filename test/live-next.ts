@@ -213,7 +213,7 @@ const lines = await all(EVERY, async ({ e, p, title, tone, wish }, i) => {
   // The mail is written as if the judge had been right, so that the two can be read apart.
   const ask = e.judged(p, first, tone, wish)!, came = p.run.wishes?.at(-1)
   said.push(`  written as ${ask.voice}. What became of it: ${came?.outcome ?? 'nothing was asked for'}${came?.what ? `, ${came.what}` : ''}`)
-  if (dry) return [...said, `  ${instructions(texts, ask).length} letters, has to come across: ${ask.moves.join(' ') || 'nothing'}`].join('\n')
+  if (dry) return [...said, `  ${instructions(texts, ask).length} letters, has to come across: ${ask.moves.join(' ') || 'nothing'}${ask.turned ? `\n  has just changed: ${ask.turned}` : ''}`].join('\n')
   const model = models!.band[i % models!.band.length]
   const r = await models!.call(model, ask.name, instructions(texts, ask), conversation(ask), MAX_TOKENS).catch((err: Error) => ({ text: `[FAILED] ${err.name}` }))
   return [...said, `  ${model}:`, check(r.text, ask) ?? `[NOT SENT${ask.hint && misleads(r.text, ask.hint) ? ', it means another line' : ''}] ${r.text}`].join('\n')

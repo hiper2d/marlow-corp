@@ -73,6 +73,30 @@ test('talk is judged on every mail, also without a request, and counts one step 
   assert.equal(feels(g, 'helpdesk'), 'bad')
 })
 
+test('the answer to a mail that moves somebody shows it, and only that answer', () => {
+  const g = fresh(), { up, down } = next.moods!.wendy.turned!, turned = (person: string, body: string, verdict: string | null) => { const { ask, told } = write(g, person, body, verdict); assert.equal(/something has changed between you/.test(told), !!ask.turned); return ask.turned }
+  assert.equal(turned('wendy', 'How was your evening?', 'warm'), up.good)
+  assert.equal(turned('wendy', 'And your morning?', 'warm'), undefined, 'it counts once a day')
+  assert.equal(turned('wendy', 'Thanks', 'polite'), undefined); assert.equal(turned('wendy', 'x', null), undefined)
+  nextDay(g); assert.equal(feels(g, 'wendy'), 'good')
+  assert.equal(turned('wendy', 'I thought of you.', 'flirts'), up.very_good)
+  nextDay(g); assert.equal(feels(g, 'wendy'), 'good')
+  assert.equal(turned('wendy', 'Thanks', 'polite'), undefined, 'the best feelings fade in every night, that is no news')
+  assert.equal(turned('wendy', 'You are fake.', 'unkind'), down.neutral); assert.equal(turned('wendy', 'And stupid.', 'unkind'), down.bad)
+  assert.equal(turned('wendy', 'Go away.', 'unkind'), down.very_bad); assert.equal(turned('wendy', 'I said go away.', 'unkind'), undefined, 'it can\'t get worse')
+  // Those with a life of their own get it, too.
+  assert.ok(next.moods!.ruta.turned!.up[feels(g, 'ruta')] === undefined || turned('ruta', 'I hear it, too.', 'believes'))
+  assert.equal(turned('bett', 'I count five, too.', 'sees') !== undefined, !g.p.run.taken?.bett)
+})
+
+test('there is a text for every way in which a feeling can change, and none of them says it in so many words', () => {
+  for (const [person, { states, turned }] of Object.entries(next.moods!)) {
+    const ids = states.map((s) => s.id)
+    assert.deepEqual([Object.keys(turned!.up), Object.keys(turned!.down)], [ids.slice(1), ids.slice(0, -1).reverse()], person)
+    for (const s of [...Object.values(turned!.up), ...Object.values(turned!.down)]) assert.match(s, /^[\x20-\x7e]+[.?]$/, `${person}: ${s}`)
+  }
+})
+
 test('while Wendy waits for something, doing it and being kind to her are on one list', () => {
   const g = fresh(), { first } = write(g, 'wendy', 'You have a lovely way of writing. How was your day?', 'warm')
   assert.deepEqual(Object.keys(first.question!.answers), ['did', 'refused', 'mocked', 'warm', 'flirts', 'polite', 'unkind'])

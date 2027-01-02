@@ -84,6 +84,8 @@ export type Mood = {
   start: string
   states: { id: string; tells: string }[]
   motives: Motive[]
+  /** What only the one answer shows in which a mail has moved them, by the state they are in now. `states` says how they are from then on. */
+  turned?: Record<'up' | 'down', Record<string, string>>
   /** Steps that come from what somebody else was told: a signal that was pushed. */
   also?: { signal: string; step: number }[]
   /** Overnight the two ends of `states` move one step to the middle, and nothing that happens in the morning leads to the best one. */

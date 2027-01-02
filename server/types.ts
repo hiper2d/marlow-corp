@@ -168,6 +168,8 @@ export type Ask = {
   examples: string[]
   /** What is true today and the character knows. */
   knows: string[]
+  /** What has changed in how they feel about the player, with this very mail. */
+  turned?: string
   /** Somebody with a life of their own. `letters`: mails they wrote first. `lands`: how the player's mail feels to them. `still`: no question this time, or every mail ends with one. */
   alive?: { letters: string[]; lands?: string; still: boolean }
   /** What the script would say now, found by a few words in the player's mail, so it may miss the point. */

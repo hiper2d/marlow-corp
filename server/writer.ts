@@ -71,12 +71,15 @@ function living(prompts: Record<string, string>, ask: Ask): string {
     ...(letters.length ? [`Mails that you wrote to the player on your own:\n\n${letters.join('\n---\n')}`] : []),
     `It is workday number ${ask.day}. ${ask.met ? 'You have written to each other before, and you remember it.' : 'This is their first mail to you.'}`,
     ...(ask.days ? [`What has passed between the two of you, by day. Don't recite it:\n\n${ask.days}`] : []),
-    ...(ask.mood ? [ask.mood] : []), ...(lands ? [`How their mail feels to you: ${lands}`] : []),
+    ...(ask.mood ? [ask.mood] : []), ...(lands ? [`How their mail feels to you: ${lands}`] : []), ...turning(ask),
     ...(ask.moves.length ? [`This has just happened, and your mail has to make it clear, in your own words:\n\n${ask.moves.join('\n\n')}`] : []),
     ...(ask.must.length ? [`They will need these words, so they have to be in your mail exactly like this: ${ask.must.map((m) => `"${m}"`).join(', ')}`] : []),
     `Read what they really wrote, and answer that.${still ? ' No question in this mail.' : ''}`,
   ].join('\n\n')
 }
+
+/** Alex had Wendy from neutral to very good in two days and believed that nothing had changed (2027-01-01). */
+const turning = ({ turned }: Ask) => turned ? [`With this mail something has changed between you and them. They should notice it in this answer, without being told that your feelings have changed:\n\n${turned}`] : []
 
 export function instructions(prompts: Record<string, string>, ask: Ask): string {
   if (ask.alive) return living(prompts, ask)
@@ -92,7 +95,7 @@ export function instructions(prompts: Record<string, string>, ask: Ask): string 
     `What this character has written or could write, as examples of the voice and of what they know:\n\n${ask.examples.join('\n---\n')}`,
     `It is the player's workday number ${ask.day}. ${ask.met ? 'They have written to each other before.' : "This is the player's first mail to this character."}`,
     ...(ask.days ? [`What has passed between the two of you, by day. Don't recite it. It is there so that you know how long ago something was, and whether they were silent:\n\n${ask.days}`] : []),
-    now,
+    now, ...turning(ask),
     "First read what the player really asks or says, and answer that. If they ask several things, every one of them gets something.",
     ...(ask.must.length ? [`The player will need these words, so they have to be in your mail exactly like this: ${ask.must.map((m) => `"${m}"`).join(', ')}`] : []),
   ].join('\n\n')
