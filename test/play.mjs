@@ -112,7 +112,10 @@ for (const [i,t] of ['The game isn','Every morning is saved','180 days','Nobody 
   ;[a,b]=await p.eval('[...document.querySelectorAll(".slip b")].map(x=>x.textContent)')
   if(size==='phone') await p.click('.slip button')
   await p.click('form .primary'); await has('Inbox (2)'); await p.shot(D+n+'2.png')
-  await until('window.box && !box.paused && box.currentTime>0.2'); await p.click('.music'); await p.click('.volume .row button:first-child'); await has('Music off'); await until('box.paused'); await p.wait(200); await until('box.paused')
+  // Some nights the browser has no sound at all: its clock for sound stands still on any page (2027-01-02). Then nothing can be said about playing, and everything else is still checked.
+  const sound=await p.eval('(async()=>{const c=new AudioContext();await Promise.race([c.resume(),new Promise((r)=>setTimeout(r,500))]);const a=c.currentTime;await new Promise((r)=>setTimeout(r,500));const ok=c.currentTime-a>.2;c.close();return ok})()')
+  if (!sound) console.log(n+' NOT CHECKED: whether the music plays. This browser has no sound right now')
+  await until('window.box && !box.paused'+(sound?' && box.currentTime>0.2':'')); await p.click('.music'); await p.click('.volume .row button:first-child'); await has('Music off'); await until('box.paused'); await p.wait(200); await until('box.paused')
   await p.click('.volume .row button:first-child'); await has('Music 6'); await until('!box.paused'); await p.click('.volume input'); await has('Music 5'); await until('localStorage.getItem("marlow-music")==="5"'); await p.shot(D+n+'-volume.png'); await p.click('.volume .row button:last-child'); await until('!document.querySelector(".volume")'); say('music plays, stops, plays,', await p.eval('Math.round(box.duration)+" seconds"'))
   await has('assistant!'); await p.click('.bubble button:first-child'); await has('There\'s a training waiting'); await quiet(); await until('!document.querySelector(".bubble")&&document.querySelector(".helper.away")')
   // Out to the menu and back in: the same day. Then the page as a visitor opens it.
@@ -126,7 +129,7 @@ for (const [i,t] of ['The game isn','Every morning is saved','180 days','Nobody 
   for (let i=1;i<=10;i++) {
     await has(`Picture ${i} of 10`); await until('document.querySelector("img.picture")?.naturalWidth>0')
     // The tune is never cut off: it ends by itself, and the next one fits the hour.
-    if (i===2) { await until('/morning/.test(box.src)&&box.duration>0'); await p.eval('box.currentTime=box.duration-.1,0'); await until('/box/.test(box.src)&&!box.paused') }
+    if (i===2 && sound) { await until('/morning/.test(box.src)&&box.duration>0'); await p.eval('box.currentTime=box.duration-.1,0'); await until('/box/.test(box.src)&&!box.paused') }
     if (i===3) { await reload(); await has('Picture 3 of 10'); say('reload keeps login, page and progress') }
     if (i===3) { await p.click('.face'); await has('that\'s what I look like'); await p.shot(D+n+'-helper.png'); if (await p.eval('(()=>{const b=document.querySelector(".bubble").getBoundingClientRect(); return [...document.querySelectorAll(".choices button")].some(e=>{const r=e.getBoundingClientRect(); return r.right>b.left&&r.left<b.right&&r.bottom>b.top&&r.top<b.bottom})})()')) throw new Error(n+' the bubble covers a button'); await quiet() }
     if (i===5||i===7) { await p.shot(`${D}${n}-task${i}.png`); say('last button bottom', await p.eval('Math.round([...document.querySelectorAll(".choices button")].at(-1).getBoundingClientRect().bottom)+", page ends "+Math.round(document.querySelector(".page").getBoundingClientRect().bottom)')) }
@@ -152,7 +155,7 @@ for (const [i,t] of ['The game isn','Every morning is saved','180 days','Nobody 
   await p.click('a[href="#write"]'); await field('.to input','smith.j@example.com'); await field('textarea','Hello?'); await p.click('.write .primary'); await has('inside the company only')
   await p.eval('document.querySelector(".to input").select()'); await p.type('smith.j'); await p.click('.write .primary'); await has('Sent mail'); await p.click('nav a:nth-child(1)'); await has('Not delivered'); await p.shot(D+n+'-inbox.png')
   await p.click('.list li:first-child a'); await p.click('summary'); await has('X-Kept'); await p.shot(D+n+'-bounce.png')
-  await until('/evening/.test(box.src)&&!box.paused')
+  if (sound) await until('/evening/.test(box.src)&&!box.paused')
   await p.click('nav a:nth-child(4)'); await has('work for today is done'); await p.click('.page button'); await has('clocked out of day 1'); await until('box.paused'); await p.shot(D+n+'6.png')
   // Day 2: the sample came back, two kinds of work, in the order the player likes.
   await p.click('.center .primary'); await has('Inbox (2)'); await p.click('.list li:nth-child(2) a'); await has('burned the bread. My uncle came late and nobody asked him why. There was a chair free next to you.'); await p.shot(D+n+'-day2-sample.png')

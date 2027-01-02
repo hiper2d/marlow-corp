@@ -121,6 +121,13 @@ const LATE: [string, number, boolean, string, string | null, string, string?][] 
   ['helpdesk', 5, false, 'Who writes the wrong lines? Some of them are funny.', 'friend', 'none'],
   ['dunstan', 5, false, 'Which of your lines did you mean?', 'laughs', 'none'],
   ['helpdesk', 5, false, 'Hey Nev. Is Bett all right, do you think?', 'friend', 'none'],
+  // Colm has told Bett that the player thinks along with him, and she has asked.
+  ['bett', 3, false, 'I never said that. He makes things up. I like it here.', 'fond', 'none', 'bettheard'],
+  ['bett', 3, false, 'Yes, I said it. They are hiding something from us.', 'against', 'none', 'bettheard'],
+  ['colm', 3, false, 'Why did you tell her what I wrote to you?', 'chat', 'none', 'bettheard'],
+  // Wendy has written first, and nothing came back all day.
+  ['wendy', 4, false, 'Sorry, I had a long day! Seven is perfect. What are we eating?', 'flirts', 'none', 'wendyhurt4'],
+  ['wendy', 6, false, 'I did not ask for a puzzle piece. Please stop writing to me.', 'unkind', 'none', 'wendyhurt6'],
   // Day 7: Colm before eleven, in the dark, and after his light came back.
   ['colm', 7, false, 'Go home, Colm. Please. Something is wrong with that building.', 'chat', 'none'],
   ['colm', 7, false, 'Are you all right up there?', 'chat', 'none', 'topfloor'],

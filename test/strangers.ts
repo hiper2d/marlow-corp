@@ -1,5 +1,5 @@
-// node test/strangers.ts [day] [how many]: a place for test plays of the second version. Starts the game with the fake writer and
-// prints logins for employees who have done the days before and have written a few mails. Runs until it is stopped.
+// node test/strangers.ts [day] [how many] [friends]: a place for test plays of the second version. Starts the game with the fake writer and
+// prints logins for employees who have done the days before and have written a few mails. With `friends` Wendy likes them very much and Colm has told Bett about them. Runs until it is stopped.
 import { spawn } from 'node:child_process'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -18,6 +18,13 @@ const MAILS: [number, string, string, string, string][] = [
   [2, 'ruta', 'Which one could you hear?', 'believes', 'The one with the kettle. It clicks before it boils, and it never boils. You are the first one who asked.\n\nRuta'],
   [3, 'bett', 'Is that your cardigan in the picture?', 'sees', 'its mine and its on MY chair. nobody has been in my kitchen. i checked the door twice\n\nBett'],
 ]
+const FRIENDS: typeof MAILS = [
+  [1, 'wendy', 'How was your evening? I hope the soup was good.', 'warm', "It was lovely, thank you! Nobody has asked me that on a form or off it.\n\nWendy Aldous\nHuman Resources"],
+  [2, 'wendy', 'I had to think of you at breakfast. What is on your radio?', 'flirts', "Of me! I've put the form down for a moment. It's the station with the slow songs. I sing along when nobody can hear it.\n\nWendy"],
+  [2, 'colm', 'No, I do not believe that it is for a computer. They are hiding something.', 'agrees', "I KNEW it. We should compare notes. Have you ever seen a picture of a beach here?\n\nColm"],
+  [3, 'wendy', 'Toast is right. Did you dream of anything nice?', 'flirts', "Of a harbor! One piece was missing, and you came and brought it. Isn't that silly?\n\nWendy"],
+]
+if (process.argv[4] === 'friends') MAILS.push(...FRIENDS)
 const store = new FileStore(dir), pictures = Object.values(next.sets).flatMap((s) => s.type === 'picture' ? s.tasks : [])
 for (let i = 1; i <= many; i++) {
   const engine = createEngine(next, Math.random, Date.now, HOLD), p = engine.start()

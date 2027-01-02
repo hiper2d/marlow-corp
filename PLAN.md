@@ -9,11 +9,11 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 2. [x] New likes and dislikes for Wendy, Nev, Bett, Ruta and Colm. Bad moods that are madder and truer for Bett, Ruta and Colm, and a Wendy in love. Old answer names are kept, so no save jumps
 3. [x] Bett loves the company: her life, what she knows, what she thinks when she is back
 4. [x] Gordon: a boss and no help, with something small and true now and then. On day 7 the automatic reply is his last mail, then something better has his job and gives every wanted line
-5. [ ] **Simona runs `npm run test:live:next`** (119 mails, the verdicts are counted at the end), then `test:live:bett` and `test:live:ruta`. Fix what is wrong
+5. [ ] **Simona runs `npm run test:live:next`** (124 mails, the verdicts are counted at the end), then `test:live:bett` and `test:live:ruta`. Fix what is wrong
 6. [x] So that one can guess it: everybody drops what they like in their own words. Bett and Ruta in the remarks on days 1 and 2, Wendy in her first mail. Colm and Nev did already
-7. [ ] A change of mood shows in the next answer: a `now` that says what has just changed, not only how it is
-8. [ ] Wendy at very good writes first, too often, and is hurt when nothing comes. Nothing that costs points, and one can't miss why. She is the trap
-9. [ ] Colm tells Bett what the player said about the company. One mail from her, only if the judge said so
+7. [x] A change of mood shows in the next answer: one text for each person and each step, up and down (`turned` in `content/next/moods.json`). Only the mail that caused it gets it
+8. [x] Wendy at very good writes first on the next morning (days 3 to 7, on 4 and 6 twice), and in the evening she is hurt if the player wrote nothing to her. No points, no step, and nobody has to read it to clock out. On day 6 the mail about the train nearly always takes the place of the hurt one
+9. [x] Colm tells Bett that the player thinks along with him: one mail from her on the morning of day 3, only if the judge said so on day 2 and the player has written to her. He makes more of it than it was, so she asks
 10. [x] Gordon's morning mails on days 2 to 5 are about items, points and deadlines now, with one small true thing in each. Day 6 stays: that is the morning on which he stops pretending
 11. [x] When Bett is back (day 6), blaming the company pleases her and praising it hurts
 12. [ ] Strangers for days 1 to 7, with the fake writer only for what is scripted. Then design, review, docs
