@@ -89,6 +89,24 @@ test('the answer to a mail that moves somebody shows it, and only that answer', 
   assert.equal(turned('bett', 'I count five, too.', 'sees') !== undefined, !g.p.run.taken?.bett)
 })
 
+test('Wendy at very good writes first the next day, and is hurt if nothing comes back', () => {
+  const game = (talks: (day: number) => boolean) => { const g = fresh(), by: string[] = []
+    for (let day = 1; day <= 7; day++) {
+      const from = g.p.run.mail.length, was = [g.p.run.quality, g.p.run.notices]
+      if (talks(day)) write(g, 'wendy', 'I thought of you last night.', 'flirts')
+      assert.deepEqual([g.p.run.quality, g.p.run.notices], was)
+      assert.ok(workDay(g.e, g.p, any(0)), `day ${day}`); g.p.run.notices = 0
+      by.push(...g.p.run.mail.filter((m, i) => 'text' in m && m.day === day && (i >= from || day > 1) && /^wendy(first|more|hurt)/.test(m.text)).map((m) => (m as { text: string }).text))
+      if (day < 7) g.e.act(g.p, { type: 'clockIn' })
+    }
+    return [...new Set(by)] }
+  assert.deepEqual(game(() => false), []); assert.deepEqual(game((d) => d === 1), [], 'she only likes them')
+  assert.deepEqual(game(() => true), ['wendyfirst3', 'wendyfirst4', 'wendymore4', 'wendyfirst5', 'wendyfirst6', 'wendymore6', 'wendyfirst7'])
+  // She isn't hurt twice in a row: after a day without a mail she waits for the player.
+  assert.deepEqual(game((d) => d < 3), ['wendyfirst3', 'wendyhurt3'])
+  assert.deepEqual(game((d) => d < 4 || d === 5 || d === 6), ['wendyfirst3', 'wendyfirst4', 'wendymore4', 'wendyhurt4', 'wendyfirst6', 'wendymore6', 'wendyfirst7', 'wendyhurt7'])
+})
+
 test('there is a text for every way in which a feeling can change, and none of them says it in so many words', () => {
   for (const [person, { states, turned }] of Object.entries(next.moods!)) {
     const ids = states.map((s) => s.id)

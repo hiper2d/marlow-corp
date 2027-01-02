@@ -22,6 +22,8 @@ const AFRAID = Object.keys(story.moods ?? {}).filter((x) => story.moods![x].fear
 
 /** How the player treats somebody, day by day: 1 kind, 0 a hello, -1 unkind, null no mail. The last one goes on. */
 const WAYS: Record<string, (number | null)[]> = { kind: [1], hello: [0], never: [null], unkind: [-1], 'unkind, then kind': [-1, -1, 1], 'kind, then never': [1, 1, null] }
+/** Only for Wendy: friends with her, and then one day without a mail. */
+const FORGETS: Record<string, (number | null)[]> = Object.fromEntries([3, 4, 5, 6, 7].map((d) => [`forgets her on day ${d}`, [...Array(d - 1).fill(1), null]]))
 /** What the player says in mails that the story remembers, by the state in which they say it. */
 const DOES: Record<string, string>[] = [{ day3: 'toldColm' }, { day1: 'sample', day2: 'toldColm' }, { day1: 'refused', day2: 'passedOn', day3cardigan: 'toldColm' }, {}]
 export type Played = { states: string[]; arrows: string[]; mails: string[]; taken: string[]; ending: string | null; lastDay: number }
@@ -45,7 +47,7 @@ function play(ways: Record<string, string>, from: number, luck: number, does: Re
   for (;;) {
     const { day } = p.run
     for (const [person, way] of Object.entries(ways)) {
-      const step = WAYS[way][Math.min(day, WAYS[way].length) - 1], answers = story.moods![person].talk!.answers
+      const plan = WAYS[way] ?? FORGETS[way], step = plan[Math.min(day, plan.length) - 1], answers = story.moods![person].talk!.answers
       if (step === null) continue
       engine.act(p, { type: 'sendMail', key: `map-${++n}-xxxxxx`, to: story.people[person].address.split('@')[0], subject: 'Hello', body: person === 'bett' && luck < .5 ? 'Is that your cardigan?' : 'How are you today?' })
       const sent = p.run.sent.at(-1)
@@ -63,6 +65,8 @@ export function games(): Played[] {
   for (let from = 0; from < 4; from++) all.push(play({}, from, from / 4, {}, true))
   // Somebody who writes to only one person, and that is whom the last train takes.
   all.push(play({ dunstan: 'kind' }, 0, .5))
+  // Ruta and Colm as well, because the trains take the two best friends, and then she writes about that.
+  for (const wendy of Object.keys(FORGETS)) all.push(play({ wendy, ruta: 'kind', colm: 'kind' }, 0, .5))
   return all
 }
 
@@ -95,8 +99,8 @@ function say(c: Condition, inside = false): string {
   if ('workDone' in c) return 'all tasks of the day are finished'
   if ('sets' in c) return c.sets === 1 ? 'one task is finished' : `${c.sets} tasks are finished`
   if ('signal' in c) return `the player ${signals[c.signal]?.text ?? c.signal}`
-  if ('wroteTo' in c) return `the player has written to ${first(c.wroteTo)}${c.today ? ` today about ${c.today[0]}` : ''}`
-  if ('mood' in c) return `${first(c.mood)}'s feelings for the player are ${[c.from && `${plain(c.from)} or better`, c.to && `${plain(c.to)} or worse`].filter(Boolean).join(' and ')}`
+  if ('wroteTo' in c) return `the player has written to ${first(c.wroteTo)}${c.today ? ` today${c.today[0] && ` about ${c.today[0]}`}` : ''}`
+  if ('mood' in c) return `${first(c.mood)}'s feelings for the player ${c.yesterday ? 'were' : 'are'} ${[c.from && `${plain(c.from)} or better`, c.to && `${plain(c.to)} or worse`].filter(Boolean).join(' and ')}${c.yesterday ? ' the evening before' : ''}`
   if ('taken' in c) return `${first(c.taken)} has been replaced`
   if ('scoreBelow' in c) return `the quality score is below ${c.scoreBelow}%`
   if ('named' in c) return `the player has said the name of ${first(c.named)} ${c.from} times`

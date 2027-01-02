@@ -65,7 +65,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if ('wroteTo' in c) return run.sent.some((s) => s.to === story.people[c.wroteTo].address && (!c.today || s.day === run.day && c.today.some((w) => `${s.subject}\n${s.body}`.toLowerCase().includes(w))))
     if ('picked' in c) return run.picks.some((p) => p.picture === c.picked && c.as.includes(saidIn(p)))
     if ('chose' in c) return c.as.includes(run.choices[c.chose])
-    if ('mood' in c) return (!c.from || feelsLike(run, c.mood, c.from)) && (!c.to || moodAt(run, c.mood) <= rank(c.mood, c.to))
+    if ('mood' in c) { const at = moodAt(run, c.mood, c.yesterday ? run.day - 1 : run.day); return (!c.from || at >= rank(c.mood, c.from)) && (!c.to || at <= rank(c.mood, c.to)) }
     if ('held' in c) return isHeld(run, c.held)
     if ('loose' in c) return run.picks.some((p) => p.picture === c.loose) && !isHeld(run, c.loose)
     if ('taken' in c) return !!run.taken?.[c.taken]

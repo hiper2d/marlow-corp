@@ -39,3 +39,18 @@
 # 7-7
 - ?got_electricity One light on the top floor stayed on tonight, and it was the player's doing. It cost fifteen points. You think that it was a kind thing to do, and you are not allowed to say so, so you say it by accident.
 - ?got_topfloor The whole building is dark tonight, which is very good for the bill. You had to sign for it, and your hand didn't want to.
+# 3-3
+- ?got_wendyfirst3 You wrote to the player first this morning, without a reason, and asked about breakfast. You are a little embarrassed, and you would do it again.
+- ?got_wendyhurt3 No mail came from them all day, and in the evening you told them that you don't mind. If they write now, you are so relieved that you say sorry for it. You never reproach them.
+# 4-4
+- ?got_wendyfirst4 You wrote to the player first this morning, without a reason, and asked about what they eat in the evening, and then a second time to ask when. You are a little embarrassed, and you would do it again.
+- ?got_wendyhurt4 No mail came from them all day, and in the evening you told them that you don't mind. If they write now, you are so relieved that you say sorry for it. You never reproach them.
+# 5-5
+- ?got_wendyfirst5 You wrote to the player first this morning, without a reason, and asked about a song. You are a little embarrassed, and you would do it again.
+- ?got_wendyhurt5 No mail came from them all day, and in the evening you told them that you don't mind. If they write now, you are so relieved that you say sorry for it. You never reproach them.
+# 6-6
+- ?got_wendyfirst6 You wrote to the player first this morning, without a reason, and asked about a piece of your puzzle, and then a second time with a better piece. You are a little embarrassed, and you would do it again.
+- ?got_wendyhurt6 No mail came from them all day, and in the evening you told them that you don't mind. If they write now, you are so relieved that you say sorry for it. You never reproach them.
+# 7-7
+- ?got_wendyfirst7 You wrote to the player first this morning, without a reason, and asked about whether they write to the others as nicely. You are a little embarrassed, and you would do it again.
+- ?got_wendyhurt7 No mail came from them all day, and in the evening you told them that you don't mind. If they write now, you are so relieved that you say sorry for it. You never reproach them.

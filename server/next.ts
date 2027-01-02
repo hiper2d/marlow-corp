@@ -36,6 +36,12 @@ const nowElse = (person: string, mail: string): Effect => ({ mail, when: { all: 
 /** Before the choices that cost points: what a low score leads to, and who can help. */
 const LOW: Effect = { mail: 'yournumber', when: { scoreBelow: 80 } }
 
+/** Wendy at very good is the trap: on the next morning she writes first, on two days twice, and if nothing comes back she is hurt in the evening and says why. It costs nothing. Only from day 3 on: she writes to everybody on day 2. */
+const ADORED: Condition = { mood: 'wendy', from: 'very_good', yesterday: true }, TWICE = [4, 6]
+const courts = (day: number): Effect[] => [{ mail: `wendyfirst${day}`, when: ADORED }, ...(TWICE.includes(day) ? [{ mail: `wendymore${day}`, when: ADORED }] : [])]
+/** An empty word is in every mail. A train has gone past her window on some evenings of day 6, and one mail about that is enough. */
+const waits = (day: number): Effect => ({ mail: `wendyhurt${day}`, when: { all: [{ got: `wendyfirst${day}` }, no({ wroteTo: 'wendy', today: [''] }), ...(day === 6 ? [no({ routed: 'wendy' })] : [])] } })
+
 const also = (s: State, ...e: Effect[]): State => ({ ...s, enter: [...s.enter ?? [], ...e] })
 
 /** A colleague's name in any mail (`names` below): the notice has come at once, and the training waits for the next morning. Once. */
@@ -67,25 +73,25 @@ export const next: Story = {
     day1: { ...day1, about: day1.about!.replace('ten easy pictures', 'eight easy pictures') }, day1done,
     day2: { ...also(day2, { mail: 'colm' }, SEEN), about: 'Wendy returns the sample with one sentence more in it. Whoever wrote none gets one anyway, made from their own label. She also asks for something that the player would never say. Colm writes for the first time and wants names. Eight pictures and Lost property.' }, day2done,
     // Whoever has given Colm a name finds out the next morning where it went, or the same day if it is the last one.
-    day3: also({ ...pairs(day3), about: 'Two pictures from day 1 return, changed to match what the player said about them. Wendy would like to have a goodbye, for later. Human or machine starts.' }, SEEN, ...NOTICE),
+    day3: also({ ...pairs(day3), about: 'Two pictures from day 1 return, changed to match what the player said about them. Wendy would like to have a goodbye, for later. Human or machine starts.' }, SEEN, ...NOTICE, ...courts(3)),
     day3cardigan: also({
       ...pairs(day3cardigan), about: 'Bett recognizes her own cardigan at a desk she never had. It is her last mail before somebody else writes from her address. Ruta asks the player to pick for her, and helping her counts as much as the second task.',
       // Whoever has written to her about it already isn't asked if they have seen it.
-      enter: [{ oneOf: [{ when: { wroteTo: 'bett', today: ['cardigan', 'yellow', 'your desk'] }, mail: 'cardiganstill' }, { when: { wroteTo: 'bett' }, mail: 'cardigan' }, { mail: 'cardigannew' }] }, { mail: 'ticketopen', when: { signal: 'passedOn' } }],
+      enter: [{ oneOf: [{ when: { wroteTo: 'bett', today: ['cardigan', 'yellow', 'your desk'] }, mail: 'cardiganstill' }, { when: { wroteTo: 'bett' }, mail: 'cardigan' }, { mail: 'cardigannew' }] }, waits(3), { mail: 'ticketopen', when: { signal: 'passedOn' } }],
       clockOut: [{ all: [{ read: 'day3' }, { any: ['cardigan', 'cardigannew', 'cardiganstill'].map((read) => ({ read })) }, { any: [{ setDone: 'person01' }, { signal: 'rutaWaits' }, { signal: 'rutaTold' }] }] }],
     }, ...NOTICE),
     day4: {
       ...day4,
       about: 'Somebody else answers from her address and nobody says so. She helps with every picture, at once and for nothing, and her lines are wrong.',
       // Whoever gave Colm a name on the evening before finds out now.
-      enter: [{ mail: 'day4' }, { mail: 'goodmorning' }, SEEN, ...NOTICE, { assign: 'set04' }, { assign: 'person02' }],
+      enter: [{ mail: 'day4' }, ...courts(4), { mail: 'goodmorning' }, SEEN, ...NOTICE, { assign: 'set04' }, { assign: 'person02' }],
       next: [{ when: { workDone: true }, to: 'day4evening' }],
     },
     day4evening: {
       ...day4evening,
       about: 'Ruta has noticed, too, knows how to find out, and says what a name in a picture does.',
       enter: [
-        { mail: 'probation' },
+        { mail: 'probation' }, waits(4),
         { oneOf: [{ when: { wroteTo: 'ruta' }, mail: 'rutabett' }, { mail: 'rutabettnew' }] },
       ],
       clockOut: [{ all: [{ read: 'day4' }, { read: 'goodmorning' }, { read: 'probation' }, { any: RUTA.map((read) => ({ read })) }] }],
@@ -94,7 +100,7 @@ export const next: Story = {
       day: 5,
       title: 'The radio', about: 'Saying in the pictures that the radio plays costs five points for good, and Ruta hears hers play until morning. If Colm likes the player, he sends a hint without being asked.',
       enter: [
-        { mail: 'day5' }, LOW, { mail: 'radio', when: no({ taken: 'ruta' }) },
+        { mail: 'day5' }, ...courts(5), LOW, { mail: 'radio', when: no({ taken: 'ruta' }) },
         // Everybody hears from him in the middle of the week, or he is a stranger by the time he stands in that window.
         { oneOf: [{ when: { all: [no({ taken: 'colm' }), { mood: 'colm', from: 'good' }] }, mail: 'colmtip' }, { when: no({ taken: 'colm' }), mail: 'threecats' }] },
         SEEN, { assign: 'set05' }, { assign: 'image01' },
@@ -107,6 +113,7 @@ export const next: Story = {
       day: 5,
       title: 'Is the radio on?', about: 'Ruta says what became of her radio, and Nev that somebody else used his name in the assistant.',
       enter: [
+        waits(5),
         { mail: 'stillon', when: { all: [RADIO_ON, no({ taken: 'ruta' })] } },
         { mail: 'battery', when: { all: [RADIO_OFF, no({ taken: 'ruta' })] } },
         // Two test players took the wrong line for a mistake of the game, so somebody says it.
@@ -119,7 +126,7 @@ export const next: Story = {
       day: 6,
       title: 'Trains', about: 'A second chair is empty at the dinner, with the radio of Ruta on it. Calling it a family of seven is right, and puts her on it. The trains start harmless and end with people the player knows. The last one goes where it wants.',
       enter: [
-        { mail: 'day6' }, { mail: 'fourteen', when: no({ taken: 'ruta' }) }, { mail: 'colmnote', when: no({ taken: 'colm' }) },
+        { mail: 'day6' }, ...courts(6), { mail: 'fourteen', when: no({ taken: 'ruta' }) }, { mail: 'colmnote', when: no({ taken: 'colm' }) },
         SEEN, { assign: 'set06' }, { assign: 'train01' },
       ],
       next: [{ when: { workDone: true }, to: 'day6evening' }],
@@ -130,7 +137,7 @@ export const next: Story = {
       day: 6,
       title: 'The mugs', about: 'Whoever a train took writes about it: one person or two, by the track that the player gave the fifth train. Gordon has gone through the list, and everybody is still on it. Ruta writes about the second chair, and somebody writes from the address of Bett: herself, if her name was said three times.',
       enter: [
-        { free: 'bett', when: BETT_OUT },
+        { free: 'bett', when: BETT_OUT }, waits(6),
         ...Object.entries(TRAINS).map(([routed, mail]) => ({ mail, when: { routed } })),
         { mail: 'rutaseven', when: { all: [SEVEN, no({ taken: 'ruta' })] } }, { mail: 'rutachair', when: no({ any: [SEVEN, { taken: 'ruta' }] }) },
         { mail: 'mugsboth', when: { all: [no({ taken: 'ruta' }), no({ taken: 'colm' })] } },
@@ -145,7 +152,7 @@ export const next: Story = {
       title: 'The building', about: 'Whoever called it a family of seven has lost Ruta this morning. Gordon sends an automatic reply, and then something else has his job. It answers at once and really helps. Colm is working late on the top floor and tells everybody which window is his. All pictures want the line in which nobody is there, and then the lights in the building have to go out, his last.',
       enter: [
         { take: 'ruta', when: SEVEN },
-        { mail: 'away' }, { mail: 'atonce' }, nowElse('ruta', 'rutarested'), { mail: 'bedside', when: no({ taken: 'ruta' }) }, { mail: 'nineteen', when: BETT_OUT },
+        { mail: 'away' }, { mail: 'atonce' }, ...courts(7), nowElse('ruta', 'rutarested'), { mail: 'bedside', when: no({ taken: 'ruta' }) }, { mail: 'nineteen', when: BETT_OUT },
         // On top: one has to know him before the window.
         { mail: 'colmlate', when: no({ taken: 'colm' }) },
         SEEN, { assign: 'set07' }, { assign: 'night01' },
@@ -158,6 +165,7 @@ export const next: Story = {
       day: 7,
       title: 'Eleven o\'clock', about: 'If the player switched off the light on the top floor, Nev has gone up and found nobody, and Colm still answers, in the dark. If it was left on, Colm is there and has seen something. That costs fifteen points.',
       enter: [
+        waits(7),
         { mail: 'topfloor', when: { all: [COLM_OUT, no({ taken: 'colm' })] } },
         { mail: 'electricity', when: COLM_LIT }, { mail: 'eleven', when: { all: [COLM_LIT, no({ taken: 'colm' })] } },
       ],

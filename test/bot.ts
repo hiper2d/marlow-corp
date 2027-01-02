@@ -1,5 +1,8 @@
 // Plays without ever raising a signal: what a player can do when no character answers.
 import type { Engine, Progress } from '../server/engine.ts'
+import { next } from '../server/next.ts'
+
+const EXTRA = new Set(['yournumber', 'threecats', ...Object.keys(next.mails).filter((m) => /^wendy(first|more|hurt)\d$/.test(m))].map((m) => next.mails[m].subject))
 
 /** Works through the day and clocks out. False if the day can't be ended this way. */
 export function workDay(engine: Engine, p: Progress, choose: (n: number) => string): boolean {
@@ -8,8 +11,8 @@ export function workDay(engine: Engine, p: Progress, choose: (n: number) => stri
     if (view.ending || view.clockedOut) return true
     const open = view.work.find((w) => !w.finished), task = open?.task
     const unread = view.mail.find((m) => !m.read)
-    // Two mails don't count: with them, `i` and every answer after it would be another one.
-    if (unread) { engine.act(p, { type: 'readMail', id: unread.id }); if (['Your number!', 'Three cats'].includes(unread.subject)) i-- }
+    // Mails that only some players get don't count: with them, `i` and every answer after it would be another one.
+    if (unread) { engine.act(p, { type: 'readMail', id: unread.id }); if (EXTRA.has(unread.subject)) i-- }
     else if (view.training) for (const o of view.training.options) engine.act(p, { type: 'train', number: view.training.number, option: o.id })
     else if (task?.type === 'picture') engine.act(p, { type: 'pick', picture: task.picture, description: choose(i) })
     else if (task?.type === 'lost') engine.act(p, { type: 'sort', item: task.id, box: task.boxes[i % task.boxes.length].id })
