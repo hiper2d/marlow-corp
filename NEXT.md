@@ -1,20 +1,25 @@
 # NEXT (spoilers)
 
-State (2027-01-01, late evening for Alex): **active**. The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7 (`npm run dev:next`, then http://localhost:5173 and a new game).
+State (2027-01-02, early morning for Alex): **active**. The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7 (`npm run dev:next`, then http://localhost:5173 and a new game).
 
-**Done in the last session:** Alex's note about what each person likes (`handoffs/in/2027-01-01-simona-what-people-like-and-the-judge.md`), parts 1 to 4, 6, 10 and 11 of it. The list is in `PLAN.md` under "Now". The report of 2027-01-02 (UTC) went out with it.
+**Done in the last session:** parts 7, 8 and 9 of Alex's note about what each person likes. **Part 12, the strangers, was started and has no result:** three of them played (from day 1, and two from day 3 with `friends`), the Mac seems to have slept, their servers ran out and no report came. Their screenshots are in `shots/s1`, `s2`, `s3`, mixed with older ones. Start the round again. The report of 2027-01-02 (UTC) was out before, so **this session isn't reported yet**. Tell him: a change of mood shows in the next answer, Wendy writes first, Colm talks to Bett, 124 mails for Simona.
 
 **First:** `chat/new/`, and `handoffs/in/` for what Simona says about `npm run test:live:next`. The last line of it counts the verdicts of the game: ok, same (another answer, the same step), none, WRONG. If the second opinion works, it can be switched on for the first version, too (`second` in `moods.ts` and `brief.ts`).
 
-**Then:** parts 7, 8 and 9 in `PLAN.md`, then the strangers. Everything in them can be written without real models.
+**Then:** the strangers again (one from day 1, one who writes to nobody and one who flirts, both from day 3 with `friends`), then design, review, docs. Nobody but me has read the new mails. After that the company's page: `content/drafts/company.md` has the texts, and both photos are done (`art/work/staff-2.jpg` and `staff-gone.jpg`, only on this Mac).
 
 **New and easy to trip over**
-- `alike` in a question: answers with the same step are added up. Only for `talk`, never for answers to a request, because those do something else in the story
-- The judge gets the conversation in `mail`, with "[The writer's new mail]" before the last one. The fake judge cuts it off there
-- Gordon is `replaced` on day 7 for everybody. His stand-in has its own favors (`content/next/newboss.json`): the wanted line, no lie, no limit. His last mail keeps the old photo (`lastWords`)
-- Gordon's notes are `gordon2.txt` and `gordon2-new.txt` now. The first version has its own `gordon.txt`
-- The first mail of Wendy and the remarks on day 1 exist twice now, in `content/` and in `content/next/`. What is wrong in one is wrong in the other
-- `npm run plays` is one queue, four at a time, and the long play goes in six parts. Each line says how long it took
+- `turned` in `moods.json`: a note only for the answer to the mail that moved somebody. A new state or a new person needs all its texts, a test counts them
+- `yesterday` in a `mood` condition is the evening before. In the morning nobody is at very good anymore
+- `{ said: 'colm', as: [...] }` is about earlier days, never about today
+- On day 6 `wendyhurt6` only comes if two others are liked as much as she is, because the last train takes the best friend
+- **The headless browser had no sound this night,** on any page. `play.mjs` part 1 tests that first and prints NOT CHECKED. If it still says so, nobody has checked the music since 2027-01-01
+- `node test/strangers.ts 3 2 friends`: Wendy likes them very much, and Colm has told Bett
+- A play that fails leaves its tabs open in the browser. Close them (`/json/list` on port 9444)
+- `npm run check` takes 30 seconds, and `docs.test.ts` is all of that. `npm run plays` takes two minutes if nothing else runs, and one play (`next:desk`) went from 39 to 117 seconds because I ran scripts beside it
+- `alike` in a question: answers with the same step are added up. Only for `talk`, never for answers to a request
+- Gordon is `replaced` on day 7 for everybody. His stand-in has its own favors (`content/next/newboss.json`)
+- The first mail of Wendy and the remarks on day 1 exist twice, in `content/` and in `content/next/`. What is wrong in one is wrong in the other
 
 **Nobody has read a real mail of the living Bett, the living Ruta, Pike, anybody on day 7, or about the names, and no real line of the assistant.** `npm run test:live:bett`, `test:live:ruta`, `test:live:next`, `test:live:assistant`. For Simona or Alex, needs keys. Look first at Colm in the dark, and at whether the others really understand "the one with the parrot".
 

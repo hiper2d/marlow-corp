@@ -16,7 +16,7 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 9. [x] Colm tells Bett that the player thinks along with him: one mail from her on the morning of day 3, only if the judge said so on day 2 and the player has written to her. He makes more of it than it was, so she asks
 10. [x] Gordon's morning mails on days 2 to 5 are about items, points and deadlines now, with one small true thing in each. Day 6 stays: that is the morning on which he stops pretending
 11. [x] When Bett is back (day 6), blaming the company pleases her and praising it hurts
-12. [ ] Strangers for days 1 to 7, with the fake writer only for what is scripted. Then design, review, docs
+12. [ ] (started on 2027-01-02, no report came, start again) Strangers for days 1 to 7, with the fake writer only for what is scripted. Then design, review, docs
 
 **After that: "Pages outside the game", the company's page.** On paper first, half a page: in character, not to be mixed up with About, Rules and Policies, a staff photo, exactly one open position that leads to the aptitude test, and no name that only one of the two versions has. The staff photo has one person fewer when one comes back. One stranger on a phone. Not reachable until it is finished.
 
