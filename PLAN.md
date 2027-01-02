@@ -16,7 +16,7 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 9. [x] Colm tells Bett that the player thinks along with him: one mail from her on the morning of day 3, only if the judge said so on day 2 and the player has written to her. He makes more of it than it was, so she asks
 10. [x] Gordon's morning mails on days 2 to 5 are about items, points and deadlines now, with one small true thing in each. Day 6 stays: that is the morning on which he stops pretending
 11. [x] When Bett is back (day 6), blaming the company pleases her and praising it hurts
-12. [ ] (started on 2027-01-02, no report came, start again) Strangers for days 1 to 7, with the fake writer only for what is scripted. Then design, review, docs
+12. [ ] (one short round on 2027-01-02, list below, needs another) Strangers for days 1 to 7, with the fake writer only for what is scripted. Then design, review, docs
 
 **After that: "Pages outside the game", the company's page.** On paper first, half a page: in character, not to be mixed up with About, Rules and Policies, a staff photo, exactly one open position that leads to the aptitude test, and no name that only one of the two versions has. The staff photo has one person fewer when one comes back. One stranger on a phone. Not reachable until it is finished.
 
@@ -24,6 +24,17 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 - Fixed in the last session: the first three lights cost nothing when they stay on, and the page says that the last one is on the bill. "Nobody else can switch it off" is now "somebody has tried, and it came on again", which is what Colm sees at eleven. Gordon says that he heard the trains and that they only take the lamp. Ruta says that she heard it coming, so her sign was true. After a train it is dark for a second. The page for clocking out names the unread mail, or says that it is the training. A page opened from a scrolled list starts at the top (both versions). The list of lights fits on a phone. The table of day 6 says "We had expected seven" to whoever didn't say it
 - Declined: the sign "She can hear it" stays. One of the two new strangers fell for it and remembers Ruta on the track most of all. The other one saw that she is tied up and didn't trust it. The bill names no amount: 15 was a shock to one of them, but both would do it again, and both liked Wendy's mail about it. Whoever is hit twice writes only once
 - Open: the middle of day 7 is dull as soon as the assistant says "They like it when a place is empty". Both strangers say so. Either the hint comes later or there are two pictures less. Wait for Alex, he hasn't played that day yet. The gutters (day 2), the pool (day 3), the window and the cake (day 6) are guesses for whoever has no friend. Only real answers can show if that is fair
+
+**Strangers of 2027-01-02.** One played day 1 and half of day 2, one days 3 and 4 as a flirt on a phone. The third, who should write to nobody, never reported, so nobody has read a hurt mail of Wendy. Days 5 to 7 weren't played.
+- Worked: Colm telling Bett, and every new mail was understood. Two spoons touched them. "I believed it" about Bett at very good
+- [ ] "And when?" right after "Two spoons" was too much for one of them, but "it fits her". Too much is the idea. Wait for a second opinion
+- [ ] Naming Colm to Nev as an answer to Bett's new mail cost 5 points, "before I had read the warning". A name should be free until the notice is read or a night has passed. Look at what happened there (`noticeName` in `engine.ts`). Bett's mail about him invites it, so it has to be fair
+- [ ] Wendy went from very good to good overnight and they saw no reason. That is the rule for everybody. Does her morning mail need a word about it?
+- [ ] Ruta's request to ask for the parrot's name comes after the work is done, and one clocks out before answering
+- [ ] The training starts again at slide 1 when one looks at the inbox from question 1
+- [ ] The sample that comes back has the whole mail in it, with the greeting and a question to Wendy, so the added chair looks pasted on
+- [ ] Day 4: "working late" and "only asleep" seemed as harmless as the right lines. Human or machine on day 4 was too easy, although Gordon says that it is harder
+- [ ] A remark on day 1 is about somebody on a bus, and there was no bus picture. "Not twice on one day" came without a warning that there is a limit
 
 ## What Alex has decided (high (Alex))
 
