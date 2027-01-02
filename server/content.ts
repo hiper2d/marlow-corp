@@ -100,7 +100,8 @@ export type Talk = {
   wants: string
   /** The question for the judge, if nothing else was asked for. */
   judge: string
-  answers: Record<string, { brief: string; means: string; step: number; now?: string }>
+  /** `back`: only for somebody who was taken over and is themselves again (true), or only before that (false). */
+  answers: Record<string, { brief: string; means: string; step: number; now?: string; back?: boolean }>
 }
 /** What this person can really do for the player. The judge says what a mail asks for, the game decides whether it happens, and the model only tells it. */
 export type Favors = {

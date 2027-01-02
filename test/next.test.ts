@@ -170,6 +170,16 @@ test('the same sentence about the company pleases Colm and hurts Bett, and loud 
   assert.deepEqual(['colm', 'bett', 'ruta', 'wendy'].map((x) => feels(g, x)), ['good', 'bad', 'bad', 'neutral'])
 })
 
+test('when Bett is back, the same sentence about the company does the opposite', () => {
+  const g = fresh(); toDay(g, 6)
+  const asks = () => { g.e.act(g.p, mail(ADDRESS.bett, 'They only use us.')); const q = g.e.ask(g.p, BAND)!.question; g.p.run.waiting = []; return q }
+  delete g.p.run.taken!.bett
+  const before = asks()!; assert.ok('against' in before.answers && !('blames' in before.answers) && !('blames' in before.alike!))
+  g.p.run.back = { bett: { since: 4, mails: g.p.run.mail.length } }
+  const after = asks()!; assert.ok('blames' in after.answers && 'praises' in after.answers && !('against' in after.answers) && !('fond' in after.answers))
+  assert.deepEqual([before.alike!.against, after.alike!.blames], [-1, 1])
+})
+
 test('a save from before the new likes loads, and nobody changes their mind', () => {
   const old: Record<string, Record<string, number>> = { wendy: { warm: 1, polite: 0, unkind: -1 }, helpdesk: { friend: 1, work: 0, request: -1, boss: -1 }, bett: { sees: 1, chat: 0, doubts: -1 }, ruta: { believes: 1, chat: 0, doubts: -1 }, colm: { agrees: 1, chat: 0, laughs: -1 }, dunstan: { laughs: 1, chat: 0, scolds: -1 } }
   for (const [person, answers] of Object.entries(old)) for (const [id, step] of Object.entries(answers)) assert.equal(next.moods![person].talk!.answers[id]?.step, step, `${person}: ${id}`)

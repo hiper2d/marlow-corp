@@ -274,7 +274,15 @@
           "brief": "Speaks well of the company",
           "means": "They say something good about the company, the colleagues as a family, the boss or the work: that they like it here, are glad to have the job, are proud of it, or want to do it well.",
           "step": 1,
-          "now": "They like it here. So do you, and hardly anybody says it. It warms you more than you let on."
+          "now": "They like it here. So do you, and hardly anybody says it. It warms you more than you let on.",
+          "back": false
+        },
+        "blames": {
+          "brief": "Blames the company for what happened to her",
+          "means": "They say that the company did this to her, that it is to blame, that it hides something or only uses people, or they are angry at it for her sake.",
+          "step": 1,
+          "now": "They blame the company. You had that thought once, standing up. Now somebody else has said it, and you don't argue. You are relieved and sad at once, and you don't write much about it.",
+          "back": true
         },
         "chat": {
           "brief": "Writes about something else",
@@ -291,7 +299,15 @@
           "brief": "Criticizes the company",
           "means": "They criticize the company, the boss or the work, distrust them, say that the company hides something, does something evil or only uses people, or tell her to leave.",
           "step": -1,
-          "now": "They speak badly of the company. That is your family they are talking about. You defend it, and you are hurt, and a small part of you is afraid that they are right. You don't say that part."
+          "now": "They speak badly of the company. That is your family they are talking about. You defend it, and you are hurt, and a small part of you is afraid that they are right. You don't say that part.",
+          "back": false
+        },
+        "praises": {
+          "brief": "Praises the company to her",
+          "means": "They speak well of the company or the work, say that it meant no harm, or that she should be grateful or go on as before.",
+          "step": -1,
+          "now": "They praise the company to you. Two weeks ago you would have been glad. You go quiet, and your mail is short. Eleven years, and nobody rang.",
+          "back": true
         }
       }
     },

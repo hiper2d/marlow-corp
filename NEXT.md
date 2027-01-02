@@ -2,11 +2,11 @@
 
 State (2027-01-01, late evening for Alex): **active**. The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7 (`npm run dev:next`, then http://localhost:5173 and a new game).
 
-**Done in the last session:** Alex's note about what each person likes (`handoffs/in/2027-01-01-simona-what-people-like-and-the-judge.md`), parts 1 to 4, 6 and 10 of it. The list is in `PLAN.md` under "Now". The report of 2027-01-02 (UTC) went out with it.
+**Done in the last session:** Alex's note about what each person likes (`handoffs/in/2027-01-01-simona-what-people-like-and-the-judge.md`), parts 1 to 4, 6, 10 and 11 of it. The list is in `PLAN.md` under "Now". The report of 2027-01-02 (UTC) went out with it.
 
 **First:** `chat/new/`, and `handoffs/in/` for what Simona says about `npm run test:live:next`. The last line of it counts the verdicts of the game: ok, same (another answer, the same step), none, WRONG. If the second opinion works, it can be switched on for the first version, too (`second` in `moods.ts` and `brief.ts`).
 
-**Then:** parts 7, 8, 9 and 11 in `PLAN.md`, then the strangers. Everything in them can be written without real models.
+**Then:** parts 7, 8 and 9 in `PLAN.md`, then the strangers. Everything in them can be written without real models.
 
 **New and easy to trip over**
 - `alike` in a question: answers with the same step are added up. Only for `talk`, never for answers to a request, because those do something else in the story

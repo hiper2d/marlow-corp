@@ -82,7 +82,7 @@ export function createMoods(story: Story) {
   }
   /** What a mail is judged by: what was asked for, how the player talks, or both on one list. */
   function questionFor(run: Run, person: string, sent: SavedSent): Omit<Question, 'mail'> | undefined {
-    const r = requestFor(run, person, sent), talk = story.moods?.[person]?.talk
+    const r = requestFor(run, person, sent), all = story.moods?.[person]?.talk, talk = all && { ...all, answers: Object.fromEntries(Object.entries(all.answers).filter(([, a]) => a.back === undefined || a.back === !!run.back?.[person])) }
     if (!r && !talk || run.verdicts.some((v) => v.sent === sent.id)) return
     const rest = { ...(talk && { alike: Object.fromEntries(Object.entries(talk.answers).map(([id, a]) => [id, a.step])) }), ...(story.edition && { second: true as const }) }, mixed = story.edition ? MIXED : ''
     const means = (all: Record<string, { means: string }>) => Object.fromEntries(Object.entries(all).map(([id, a]) => [id, a.means]))

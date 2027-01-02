@@ -9,13 +9,13 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 2. [x] New likes and dislikes for Wendy, Nev, Bett, Ruta and Colm. Bad moods that are madder and truer for Bett, Ruta and Colm, and a Wendy in love. Old answer names are kept, so no save jumps
 3. [x] Bett loves the company: her life, what she knows, what she thinks when she is back
 4. [x] Gordon: a boss and no help, with something small and true now and then. On day 7 the automatic reply is his last mail, then something better has his job and gives every wanted line
-5. [ ] **Simona runs `npm run test:live:next`** (117 mails, the verdicts are counted at the end), then `test:live:bett` and `test:live:ruta`. Fix what is wrong
+5. [ ] **Simona runs `npm run test:live:next`** (119 mails, the verdicts are counted at the end), then `test:live:bett` and `test:live:ruta`. Fix what is wrong
 6. [x] So that one can guess it: everybody drops what they like in their own words. Bett and Ruta in the remarks on days 1 and 2, Wendy in her first mail. Colm and Nev did already
 7. [ ] A change of mood shows in the next answer: a `now` that says what has just changed, not only how it is
 8. [ ] Wendy at very good writes first, too often, and is hurt when nothing comes. Nothing that costs points, and one can't miss why. She is the trap
 9. [ ] Colm tells Bett what the player said about the company. One mail from her, only if the judge said so
 10. [x] Gordon's morning mails on days 2 to 5 are about items, points and deadlines now, with one small true thing in each. Day 6 stays: that is the morning on which he stops pretending
-11. [ ] When Bett is back (day 6), criticizing the company still counts against the player, although she doesn't defend it anymore. Her two answers about the company need other texts and steps from then on
+11. [x] When Bett is back (day 6), blaming the company pleases her and praising it hurts
 12. [ ] Strangers for days 1 to 7, with the fake writer only for what is scripted. Then design, review, docs
 
 **After that: "Pages outside the game", the company's page.** On paper first, half a page: in character, not to be mixed up with About, Rules and Policies, a staff photo, exactly one open position that leads to the aptitude test, and no name that only one of the two versions has. The staff photo has one person fewer when one comes back. One stranger on a phone. Not reachable until it is finished.
