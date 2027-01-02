@@ -101,7 +101,7 @@ export type Story = Content & {
   /** Person to the first day of their automatic reply: from then on nobody writes for them, and it comes once a day. */
   away?: Record<string, number>
   /** No mail may name somebody who works here, except the one it is for. `notice`: the mail that comes at once, the first time. `people`: everybody who counts, with the name that people use. `capital`: names that are also words. `known`: words by which one can tell who is meant without the name. */
-  names?: { notice: string; people: Record<string, string>; capital: string[]; known: Record<string, string[]> }
+  names?: { notice: string; training: string; people: Record<string, string>; capital: string[]; known: Record<string, string[]> }
   /** Person to the day somebody else took over the address. Nothing the first one would have said is said after that. */
   replaced: Record<string, number>
   /** Mails that came on the day somebody was replaced and are still from the first one. They keep the old photo. */

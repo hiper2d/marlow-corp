@@ -42,6 +42,9 @@ const courts = (day: number): Effect[] => [{ mail: `wendyfirst${day}`, when: ADO
 /** An empty word is in every mail. A train has gone past her window on some evenings of day 6, and one mail about that is enough. */
 const waits = (day: number): Effect => ({ mail: `wendyhurt${day}`, when: { all: [{ got: `wendyfirst${day}` }, no({ wroteTo: 'wendy', today: [''] }), ...(day === 6 ? [no({ routed: 'wendy' })] : [])] } })
 
+/** On the evening of day 4 she congratulates everybody. Not so gladly if she is angry, or if she has waited for an answer since the morning. */
+const HURT: Condition = { any: [{ mood: 'wendy', to: 'bad' }, { all: [{ got: 'wendyfirst4' }, no({ wroteTo: 'wendy', today: [''] })] }] }
+
 /** Colm is so pleased about somebody who thinks along that he tells Bett, and she loves the company. He makes more of it than it was, so it fits whatever the player wrote to him. She is gone the day after, so there is only this one morning. It costs nothing: her next mood depends on what they answer. */
 const HEARD: Effect = { mail: 'bettheard', when: { all: [{ said: 'colm', as: ['agrees'] }, { wroteTo: 'bett' }] } }
 
@@ -80,8 +83,8 @@ export const next: Story = {
     day3cardigan: also({
       ...pairs(day3cardigan), about: 'Bett recognizes her own cardigan at a desk she never had. It is her last mail before somebody else writes from her address. Ruta asks the player to pick for her, and helping her counts as much as the second task.',
       // Whoever has written to her about it already isn't asked if they have seen it.
-      enter: [{ oneOf: [{ when: { wroteTo: 'bett', today: ['cardigan', 'yellow', 'your desk'] }, mail: 'cardiganstill' }, { when: { wroteTo: 'bett' }, mail: 'cardigan' }, { mail: 'cardigannew' }] }, waits(3), { mail: 'ticketopen', when: { signal: 'passedOn' } }],
-      clockOut: [{ all: [{ read: 'day3' }, { any: ['cardigan', 'cardigannew', 'cardiganstill'].map((read) => ({ read })) }, { any: [{ setDone: 'person01' }, { signal: 'rutaWaits' }, { signal: 'rutaTold' }] }] }],
+      enter: [{ oneOf: [{ when: { wroteTo: 'bett', today: ['cardigan', 'yellow', 'your desk'] }, mail: 'cardiganstill' }, { when: { all: [{ got: 'bettheard' }, no({ wroteTo: 'bett', today: [''] })] }, mail: 'cardiganheard' }, { when: { wroteTo: 'bett' }, mail: 'cardigan' }, { mail: 'cardigannew' }] }, waits(3), { mail: 'ticketopen', when: { signal: 'passedOn' } }],
+      clockOut: [{ all: [{ read: 'day3' }, { any: ['cardigan', 'cardigannew', 'cardiganstill', 'cardiganheard'].map((read) => ({ read })) }, { any: [{ setDone: 'person01' }, { signal: 'rutaWaits' }, { signal: 'rutaTold' }] }] }],
     }, ...NOTICE),
     day4: {
       ...day4,
@@ -94,10 +97,10 @@ export const next: Story = {
       ...day4evening,
       about: 'Ruta has noticed, too, knows how to find out, and says what a name in a picture does.',
       enter: [
-        { mail: 'probation' }, waits(4),
+        { oneOf: [{ when: HURT, mail: 'probationcool' }, { mail: 'probation' }] }, waits(4),
         { oneOf: [{ when: { wroteTo: 'ruta' }, mail: 'rutabett' }, { mail: 'rutabettnew' }] },
       ],
-      clockOut: [{ all: [{ read: 'day4' }, { read: 'goodmorning' }, { read: 'probation' }, { any: RUTA.map((read) => ({ read })) }] }],
+      clockOut: [{ all: [{ read: 'day4' }, { read: 'goodmorning' }, ...['probation', 'probationcool'].map(readIfGot), { any: RUTA.map((read) => ({ read })) }] }],
     },
     day5: {
       day: 5,
@@ -197,7 +200,7 @@ export const next: Story = {
   remarks: { from: 2 },
   // Martin and Perpetua count as well: Bett and the mail program know them.
   names: {
-    notice: 'nameseen', capital: ['Pike', 'Oakes'],
+    notice: 'nameseen', training: 'names', capital: ['Pike', 'Oakes'],
     people: { ...Object.fromEntries(['gordon', 'wendy', 'bett', 'ruta', 'colm', 'dunstan', 'martin', 'perpetua'].map((x) => [x, story.people[x].name])), helpdesk: 'Nev Stobbs' },
     known: { bett: ['parrot', 'capital letters', 'cardigan'], ruta: ['the radio', 'says sorry', 'always sorry', 'hears'], dunstan: ['wrong lines', 'wrong ones', 'servers before', 'was let go', 'on no list'] },
   },

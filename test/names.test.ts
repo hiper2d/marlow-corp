@@ -54,10 +54,12 @@ test('the first name brings a notice at once and a training in the morning, and 
   e.act(p, { type: 'goBack', day: 1 }); assert.deepEqual([p.run.names, notices(g)], [undefined, []])
 })
 
-test('unread, the notice counts from the next day on', () => {
+test('nobody pays before they have read the notice or done the training, even on the next day', () => {
   const g = fresh(); write(g, 'kowal.b', 'Do you know Ruta?'); night(g); g.p.run.quality = 100
   const m = g.p.run.mail.find((x) => 'text' in x && x.text === 'nameseen')!; m.read = false
-  write(g, 'kowal.b', 'Ruta?'); assert.equal(g.p.run.quality, 95)
+  write(g, 'kowal.b', 'Ruta?'); assert.equal(g.p.run.quality, 100, 'neither read nor trained')
+  for (const q of next.trainings.names.questions) g.e.act(g.p, { type: 'train', number: g.e.view('1', g.p).training!.number, option: q.right })
+  write(g, 'kowal.b', 'Ruta!'); assert.equal(g.p.run.quality, 95, 'the training says it, too')
 })
 
 test('a name for Colm is one notice for the player, and the others hear of it in the morning', () => {

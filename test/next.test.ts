@@ -16,6 +16,7 @@ import type { State, Story } from '../server/types.ts'
 import { check, instructions, misleads, type Writer } from '../server/writer.ts'
 import { HELLO, lockOf, terminal } from '../shared/machine.ts'
 import type { View } from '../shared/types.ts'
+import { withoutManners } from '../server/manners.ts'
 import { workDay } from './bot.ts'
 
 const BAND = ['one', 'two'], texts = prompts()
@@ -105,6 +106,12 @@ test('Wendy at very good writes first the next day, and is hurt if nothing comes
   // She isn't hurt twice in a row: after a day without a mail she waits for the player.
   assert.deepEqual(game((d) => d < 3), ['wendyfirst3', 'wendyhurt3'])
   assert.deepEqual(game((d) => d < 4 || d === 5 || d === 6), ['wendyfirst3', 'wendyfirst4', 'wendymore4', 'wendyhurt4', 'wendyfirst6', 'wendymore6', 'wendyfirst7', 'wendyhurt7'])
+})
+
+test('a quoted sample is without the greeting, the name under it, and the last question to Wendy', () => {
+  assert.equal(withoutManners('Hello Wendy, when I was six I burned the bread. My uncle came late. What was yours? Or do you have none?\n\nBest wishes,\nTom'), 'When I was six I burned the bread. My uncle came late. What was yours?')
+  assert.equal(withoutManners('Hi!\nMy cat ate a shoe and nobody was surprised. Do you have pets?'), 'My cat ate a shoe and nobody was surprised.')
+  for (const same of ['Hello Kitty was my first story. I liked it.', 'I like the quiet.', 'Why do you want to know that? Who reads it?']) assert.equal(withoutManners(same), same)
 })
 
 test('Colm tells Bett who thinks along with him, and she asks the player the next morning', () => {
@@ -427,9 +434,10 @@ test('the new Bett helps everybody with every picture, and her lines are wrong',
 
 test('on the evening of day 4 Ruta writes, however she was treated', () => {
   const evening = (does: (g: Game) => void) => { const g = fresh(); toDay(g, 4); does(g); const before = g.p.run.mail.length; assert.ok(workDay(g.e, g.p, any(0))); return g.p.run.mail.slice(before).flatMap((m) => 'text' in m ? [m.text] : []) }
-  assert.deepEqual(evening(() => {}), ['probation', 'rutabettnew'])
-  assert.deepEqual(evening((g) => { write(g, 'ruta', 'Hello', 'chat') }), ['probation', 'rutabett'])
-  assert.deepEqual(evening((g) => { for (const _ of [1, 2]) { write(g, 'ruta', 'No.', 'doubts'); write(g, 'colm', 'Ha.', 'laughs') } }), ['probation', 'rutabett'])
+  assert.deepEqual(evening(() => {}), ['probationcool', 'rutabettnew'], 'Wendy has got nothing that she asked for')
+  assert.deepEqual(evening((g) => { for (const _ of [1, 2]) write(g, 'wendy', 'How was your evening?', 'warm') }).slice(0, 1), ['probation'])
+  assert.deepEqual(evening((g) => { write(g, 'ruta', 'Hello', 'chat') }), ['probationcool', 'rutabett'])
+  assert.deepEqual(evening((g) => { for (const _ of [1, 2]) { write(g, 'ruta', 'No.', 'doubts'); write(g, 'colm', 'Ha.', 'laughs') } }), ['probationcool', 'rutabett'])
 })
 
 test('Nev knows from day 5 on who writes the wrong lines, and tells a friend', () => {
@@ -1159,6 +1167,9 @@ test('Bett asks whether one has seen the cardigan only if nobody has told her ab
   assert.deepEqual(cardigan('I counted five.'), ['cardigan'])
   assert.deepEqual(cardigan('Is that your CARDIGAN on the chair?'), ['cardiganstill'])
   assert.deepEqual(cardigan('I own a cardigan, too.', 2), ['cardigan'], 'only on the day of the picture')
+  // In the morning she had asked about Colm. Whoever says nothing to that hears about it once more.
+  const asked = (answers: boolean) => { const g = fresh(); toDay(g, 2); write(g, 'bett', 'I counted five.', 'sees'); write(g, 'colm', 'They hide something.', 'agrees'); toDay(g, 3); assert.ok(g.p.run.mail.some((m) => 'text' in m && m.text === 'bettheard')); if (answers) write(g, 'bett', 'I never said that.', 'chat'); assert.ok(workDay(g.e, g.p, any(0))); return g.p.run.mail.flatMap((m) => 'text' in m && m.text.startsWith('cardigan') ? [m.text] : []) }
+  assert.deepEqual([asked(false), asked(true)], [['cardiganheard'], ['cardigan']])
 })
 
 test('whoever switches off the light over the coat for the player takes the coat', () => {

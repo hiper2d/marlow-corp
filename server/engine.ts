@@ -16,6 +16,7 @@ import { createTasks, TITLES } from './tasks/index.ts'
 import { shuffled } from './tasks/draw.ts'
 import { layout } from './tasks/lights.ts'
 import { saidIn, type Condition, type State, type Story, type SavedText, type Waiting, type SavedSent, type Run, type Progress } from './types.ts'
+import { withoutManners } from './manners.ts'
 
 export type * from './types.ts'
 export { TITLES, layout }
@@ -103,7 +104,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     const judged = Object.keys(story.moods ?? {}).flatMap(allRequests).map((r) => ({ verdict: standing(run, r), r })).find(({ verdict, r }) => verdict && r.signals?.[verdict.answer] === name)?.verdict
     const answers = Object.values(story.answers).flat()
     const mail = [...run.mail, ...run.waiting.map((w) => w.mail)].find((m) => 'said' in m && m.said.some((id) => answers.find((a) => a.id === id)?.signals.includes(name)))
-    const id = judged?.sent ?? (mail && 're' in mail ? mail.re : ''), body = run.sent.find((s) => s.id === id)?.body ?? ''
+    const id = judged?.sent ?? (mail && 're' in mail ? mail.re : ''), body = withoutManners(run.sent.find((s) => s.id === id)?.body ?? '')
     return /[.!?"')]$/.test(body) ? body : `${body}.`
   }
   /** {wrote:signal} and {pick:picture} put the player's own words into a mail. {command} is the way to the machine, with another number in every game. */
@@ -145,9 +146,9 @@ export function createEngine(story: Story, random: () => number = Math.random, c
   function noticeName(run: Run, person: string, sent: SavedSent) {
     const lines = () => run.sets.flatMap((id) => { const s = story.sets[id]; return s.type === 'picture' ? s.tasks.flatMap((t) => [t, ...t.looks ?? [], ...t.instead ?? []].flatMap((x) => Object.values(x.descriptions ?? {}))) : [] })
     if (!namesSomebody(person, sent, () => [...run.mail.map((m) => letter(run, '', m).body), ...lines()])) return
-    const before = run.names ?? [], { notice } = story.names!
-    // Nobody pays for a rule that they haven't heard of: the notice is read, or a night has passed.
-    const told = before.some((n) => n.day < run.day) || holds(run, { read: notice }), cost = told && !before.some((n) => n.day === run.day && n.cost) ? Math.min(story.rules.named ?? 0, run.quality) : 0
+    const before = run.names ?? [], { notice, training } = story.names!
+    // Nobody pays for a rule that they haven't heard of: the notice is read, or the training is done. Both can't be put off for long, because the pictures of the next day wait for the training.
+    const told = before.length > 0 && (holds(run, { read: notice }) || holds(run, { trained: training })), cost = told && !before.some((n) => n.day === run.day && n.cost) ? Math.min(story.rules.named ?? 0, run.quality) : 0
     run.names = [...before, { day: run.day, to: person, cost, sent: sent.id }]
     if (cost) score(run, -cost)
     if (!before.length) deliver(run, { text: notice })

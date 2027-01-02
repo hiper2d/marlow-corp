@@ -92,7 +92,9 @@ export function createFavors(story: Story, { moodAt, rank }: ReturnType<typeof c
     if (w.outcome === 'none') return {}
     const wish = favors.wishes[w.wish], news = { given: wish.given.replace('{what}', () => w.what ?? ''), nothing: wish.nothing, why: favors.why, spent: favors.spent, cold: wish.cold ?? favors.cold }[w.outcome]
     const hint = w.what && w.picture ? { line: w.what, others: tasks.pictures.linesOf(run, w.picture).filter((l) => l !== w.what) } : undefined
-    return { news, hint, address: w.outcome === 'given' && wish.does === 'address' ? w.what!.split(', ')[1] : undefined }
+    // Somebody who does one a day says so when they do it, and not only when the second one is refused.
+    const limited = w.outcome === 'given' && favors.limit && moodAt(run, person) < story.moods![person].states.length - 1 ? `${news} ${favors.limit}` : news
+    return { news: limited, hint, address: w.outcome === 'given' && wish.does === 'address' ? w.what!.split(', ')[1] : undefined }
   }
   return { decide, told }
 }

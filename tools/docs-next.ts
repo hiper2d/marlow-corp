@@ -67,6 +67,8 @@ export function games(): Played[] {
   all.push(play({ dunstan: 'kind' }, 0, .5))
   // Ruta and Colm as well, because the trains take the two best friends, and then she writes about that.
   for (const wendy of Object.keys(FORGETS)) all.push(play({ wendy, ruta: 'kind', colm: 'kind' }, 0, .5))
+  // Colm tells Bett about somebody who then doesn't answer her.
+  all.push(play({ bett: 'kind, then never', colm: 'kind' }, 0, .6))
   return all
 }
 

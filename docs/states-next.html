@@ -7,7 +7,7 @@ details{background:#fff;border:1px solid #cdd3d1;border-radius:5px;margin:6px 0;
 table{border-collapse:collapse;background:#fff;min-width:900px;font-size:14px}th,td{border:1px solid #cdd3d1;padding:6px 9px;text-align:left;vertical-align:top}</style></head><body><main>
 <h1>The states of the second version</h1>
 <p class="warn"><b>Spoilers.</b> Every day and every mail of the second version, as far as it is built: days 1 to 7. It is not open to players yet. The version that is online has <a href="states.html">its own map</a>.</p>
-<p>Made from the game's own files with <code>npm run docs</code>. 154 games were played, with other mails and other labels each time, to make sure that everything on it can happen. How a mail was meant was set by the script: no model read any of them.</p>
+<p>Made from the game's own files with <code>npm run docs</code>. 155 games were played, with other mails and other labels each time, to make sure that everything on it can happen. How a mail was meant was set by the script: no model read any of them.</p>
 <h2>The whole game</h2><p>Click a state to open it below. The arrow to the right is the night.</p>
 <div class="wide"><div class="map"><div><h3>Day 1</h3><a href="#day1">The first set</a><a href="#day1done">After the first set</a></div><div><h3>Day 2</h3><a href="#day2">The writing sample comes back</a><a href="#day2done">A request that nobody explains</a></div><div><h3>Day 3</h3><a href="#day3">The pictures come back</a><a href="#day3cardigan">The cardigan</a></div><div><h3>Day 4</h3><a href="#day4">Bett is lovely today</a><a href="#day4evening">Did Bett write to you?</a></div><div><h3>Day 5</h3><a href="#day5">The radio</a><a href="#day5evening">Is the radio on?</a></div><div><h3>Day 6</h3><a href="#day6">Trains</a><a href="#day6evening">The mugs</a></div><div><h3>Day 7</h3><a href="#day7">The building</a><a href="#day7evening">Eleven o'clock</a></div></div></div>
 <div class="ends"><div><b>Fired</b><br>The third bad night. The first two bring a notice.</div><div><b>After day 7</b><br>The story is not written further yet.</div></div>
@@ -233,6 +233,16 @@ I dont have a desk. I do my sets in the kitchen. I have never been in that room 
 
 and I am wearing it. I am looking at the button now
 
+Bett</pre></details><details class="mail"><summary><b>Bett</b> "thats my cardigan"<span>if &quot;him with the birthdays&quot; from Bett has come before and not: the player has written to Bett today</span></summary><pre>you never said, about him with the birthdays. I asked you straight out this morning. leave it for now, theres something else
+
+did you get the desk one just now. with the yellow cardigan
+
+thats MINE. the middle buttons blue because I lost the real one &amp; blue was what I had in the tin
+
+I dont have a desk. I do my sets in the kitchen. I have never been in that room in my life
+
+and I am wearing it. I am looking at the button now
+
 Bett</pre></details><details class="mail"><summary><b>Bett</b> "thats my cardigan"<span>if the player has written to Bett</span></summary><pre>did you get the desk one just now. with the yellow cardigan
 
 thats MINE. the middle buttons blue because I lost the real one &amp; blue was what I had in the tin
@@ -326,7 +336,18 @@ Wendy Aldous
 Human Resources</pre></details><p>Task: <b>Pictures</b> (8)</p><p>Task: <b>Sounds like a person</b> (6)</p>
 <h4>Where it goes</h4><ul><li>To <a href="#day4evening">Did Bett write to you?</a> when all tasks of the day are finished</li></ul>
 <h4>Who is still there</h4><p>Bett: replaced &middot; Ruta: there</p></details><details class="state" id="day4evening"><summary><b>Did Bett write to you?</b> <code>day4evening</code><span>Ruta has noticed, too, knows how to find out, and says what a name in a picture does.</span></summary>
-<h4>What comes</h4><details class="mail"><summary><b>Wendy</b> "Congratulations!"</summary><pre>Good evening!
+<h4>What comes</h4><div class="one"><p>The first of these that fits:</p><details class="mail"><summary><b>Wendy</b> "Your probation"<span>if Wendy's feelings for the player are bad or worse or (&quot;Two spoons&quot; from Wendy has come before and not: the player has written to Wendy today)</span></summary><pre>Good evening.
+
+Your probation is over, and you passed. Congratulations. I'm supposed to put an exclamation mark there, so please imagine one.
+
+I had written a nicer version of this, with something in it that was only for you. You've got the one that everybody gets. It's a perfectly good one!
+
+There is nothing to sign. We used your writing sample.
+
+See you tomorrow. It's already in your file.
+
+Wendy Aldous
+Human Resources</pre></details><details class="mail"><summary><b>Wendy</b> "Congratulations!"<span>otherwise</span></summary><pre>Good evening!
 
 Your probation is over, and you passed! You are one of us now. Nothing changes. You have been one of us since Tuesday, we only waited for you to notice.
 
@@ -335,7 +356,7 @@ There is nothing to sign. We used your writing sample.
 See you tomorrow! We know that you'll be there, because it's already in your file.
 
 Wendy Aldous
-Human Resources</pre></details><details class="mail"><summary><b>Wendy</b> "It was only soup"<span>only if &quot;Two spoons&quot; from Wendy has come before and not: the player has written to Wendy today</span></summary><pre>Hello you,
+Human Resources</pre></details></div><details class="mail"><summary><b>Wendy</b> "It was only soup"<span>only if &quot;Two spoons&quot; from Wendy has come before and not: the player has written to Wendy today</span></summary><pre>Hello you,
 
 I wrote to you twice this morning, about dinner. You must have had so much to do!
 
@@ -355,7 +376,7 @@ I think that she can hear us in there. They want us to call it a family. If one 
 
 Yesterday I took &quot;An empty desk&quot; for her cardigan, like everybody. I don't think that it's too late.
 
-Ask the other one what the parrot is called. Please. Bett would never let anybody forget it.
+Ask the other one what the parrot is called. Please. Bett would never let anybody forget it. It doesn't have to be tonight. She'll be there tomorrow, too. That's what I don't like about it.
 
 Ruta</pre></details><details class="mail"><summary><b>Ruta</b> "Did Bett write to you?"<span>otherwise</span></summary><pre>I'm Ruta. I write in the remarks sometimes. I'm sorry to bother you, but I think that you know Bett, too.
 
@@ -367,12 +388,12 @@ I think that she can hear us in there. They want us to call it a family. If one 
 
 Yesterday I took &quot;An empty desk&quot; for her cardigan, like everybody. I don't think that it's too late.
 
-Ask the other one what the parrot is called. Please. Bett would never let anybody forget it.
+Ask the other one what the parrot is called. Please. Bett would never let anybody forget it. It doesn't have to be tonight. She'll be there tomorrow, too. That's what I don't like about it.
 
 And if you'd rather not answer me, that's all right. Most people don't. I only notice it more lately.
 
 Ruta Sandell</pre></details></div>
-<h4>Where it goes</h4><ul><li>The player can go home when:<ul><li>&quot;Day four&quot; from Gordon is read</li><li>&quot;Good morning!&quot; from Bett is read</li><li>&quot;Congratulations!&quot; from Wendy is read</li><li>&quot;You don't have to answer this&quot; from Ruta is read or &quot;Did Bett write to you?&quot; from Ruta is read</li></ul></li></ul>
+<h4>Where it goes</h4><ul><li>The player can go home when:<ul><li>&quot;Day four&quot; from Gordon is read</li><li>&quot;Good morning!&quot; from Bett is read</li><li>&quot;Congratulations!&quot; from Wendy is read, if it came</li><li>&quot;Your probation&quot; from Wendy is read, if it came</li><li>&quot;You don't have to answer this&quot; from Ruta is read or &quot;Did Bett write to you?&quot; from Ruta is read</li></ul></li></ul>
 <h4>Who is still there</h4><p>Bett: replaced &middot; Ruta: there</p></details><h3>Day 5</h3><details class="state" id="day5"><summary><b>The radio</b> <code>day5</code><span>Saying in the pictures that the radio plays costs five points for good, and Ruta hears hers play until morning. If Colm likes the player, he sends a hint without being asked.</span></summary>
 <h4>What comes</h4><details class="mail"><summary><b>Gordon</b> "Day five"</summary><pre>Good morning,
 

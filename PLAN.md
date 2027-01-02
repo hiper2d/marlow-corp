@@ -28,18 +28,18 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 **Strangers of 2027-01-02.** One played day 1 and half of day 2, one days 3 and 4 as a flirt on a phone. The third wrote to nobody on day 3 and played to the middle of day 5. Days 6 and 7 weren't played.
 - Worked: Colm telling Bett, and every new mail was understood. Two spoons touched them. "I believed it" about Bett at very good
 - Worked: the hurt mail. "I only had lunch at my desk today, in case" made the silent one feel guilty, and they knew why it came
-- [ ] Wendy's "Congratulations!" on the evening of day 4 is cheerful while the line says that she isn't sure about the player
-- [ ] Bett's question about Colm vanishes when nobody answers it. One sentence in her cardigan mail of the same day?
-- [ ] Three people are cooler after about a day of silence. Too fast? `cools` is 2 days, and a request without an answer counts on top
+- [x] Wendy's "Congratulations!" has a cool version (`probationcool`) for whoever she is angry with, or whoever let her wait since the morning
+- [x] Whoever doesn't answer Bett's question about Colm hears about it in her cardigan mail (`cardiganheard`)
+- Declined: "three people cooler after a day of silence". It takes two days. The stranger began on day 3, and the prepared games had old mails. I looked whether an unanswered request and two silent days can fall into one night: they can't
 - Declined: the parrot's line about "yourself" comes from the fake writer. The page that was tiled four times was one screenshot and gone in the next
 - [ ] "And when?" right after "Two spoons" was too much for one of them, but "it fits her". Too much is the idea. Wait for a second opinion
-- [ ] Naming Colm to Nev as an answer to Bett's new mail cost 5 points, "before I had read the warning". A name should be free until the notice is read or a night has passed. Look at what happened there (`noticeName` in `engine.ts`). Bett's mail about him invites it, so it has to be fair
-- [ ] Wendy went from very good to good overnight and they saw no reason. That is the rule for everybody. Does her morning mail need a word about it?
-- [ ] Ruta's request to ask for the parrot's name comes after the work is done, and one clocks out before answering
-- [ ] The training starts again at slide 1 when one looks at the inbox from question 1
-- [ ] The sample that comes back has the whole mail in it, with the greeting and a question to Wendy, so the added chair looks pasted on
-- [ ] Day 4: "working late" and "only asleep" seemed as harmless as the right lines (two of two say so, it cost both points). Human or machine on day 4 was too easy, although Gordon says that it is harder
-- [ ] A remark on day 1 is about somebody on a bus, and there was no bus picture. "Not twice on one day" came without a warning that there is a limit
+- [x] A name is free until the notice is read or the training is done. Before, a night was enough, and a mail before the training cost points for a rule nobody had seen
+- Declined: Wendy goes from very good to good overnight without a word. The strongest feelings fade for everybody, her morning mail shows that she still cares, and Alex wants to guess
+- [x] Ruta says that the parrot can wait until tomorrow, because the other one will be there then, too
+- Declined: the training starting again at slide 1. The place is kept in the tab, and the stranger's scripts open a new tab each time
+- [x] The sample comes back without the greeting, the name under it and a last question to her (`server/manners.ts`), in both versions
+- [x] Human or machine on day 4: the machine doesn't ask what something is like anymore. It knows something it shouldn't. Declined for the pictures: on day 4 the wanted line can't be seen, that is what friends are for
+- [x] The remark about the bus is about the cake now. Whoever does one favor a day says so with the first one (`limit` in `moods.json`)
 
 ## What Alex has decided (high (Alex))
 
