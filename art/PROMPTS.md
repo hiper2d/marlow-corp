@@ -313,3 +313,11 @@ The people in t4 have to be six different ones, in pairs. That is the expensive 
 
 **f32** (p43, edit of f31, `telephone-on`)
 > Edit this photograph. The receiver no longer lies on the table. It is back on the telephone, resting in the cradle, connected by its one curly cord. There is exactly one receiver, and nothing else lies on the table. Everything else stays exactly the same: the same telephone, table, wallpaper, framing, light, colors and film grain. Photorealistic, the same photograph.
+
+`staff-2` and `staff-gone` (the company's page, 2027-01-02, not in the game yet). Midjourney, the third of four:
+
+> amateur 35mm film group photo from the early 1990s, the staff of a small office, nine adults of different ages in two rows in front of a plain beige wall, cardigans, shirts and ties, polite stiff smiles, direct camera flash, slightly faded color, film grain, everybody looks into the camera, a little too much space between them --ar 4:3 --v 8.2 --raw
+
+It has eight people. The edit of it has seven:
+
+> Edit this photograph. Remove the young man in the white shirt and dark tie who stands at the far right. Where he stood there is only the plain beige wall, with an empty space the width of one person. The other seven people stay exactly as they are and don't move closer together: exactly seven people, the same faces, the same clothes, the same framing, light and wall. Photorealistic, the same photograph

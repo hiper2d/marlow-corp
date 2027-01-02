@@ -13,11 +13,6 @@
 - The one wrong thing on day 1: "a family of six" where there are five. Whoever holds the camera is
   the sixth, if you want to feel better.
 
-## Phases 2 and 3 (2026-12-25)
-- The house picture turns the dinner around. There the company saw one too many, here it refuses to see one.
-- The best line of day 2 is the player's own label coming back as "your writing sample". No writing needed, just their pick.
-- Martin is the lad before the player. He couldn't spell, and then one day he could. That is what "replaced" looks like, told on day 2, shown on day 4.
-
 ## Day 5 and the correction box (2026-12-26)
 - **Teaching the player and scaring them turned out to be the same box.** "Your last label has been corrected. It now says: A swimming pool, closed for the winter." It explains the rule better than any mail,
   and it is what the company does. Two days later the same box says that it could not. Nothing new had to be invented for the best moment of day 5.
@@ -31,8 +26,6 @@
 ## Days 6 and 7 (2026-12-26)
 - **Holding somebody has to be done again every day,** and there is one more person than there are hands. That is the whole second week. It needs no new rule, only the old one and a second name.
 - The rule of the day moved from "sees less" to "nobody worries" to "quiet" to "you" to "we". That row is the plot. Day 8 has to go somewhere after "we": probably the player's own habit.
-- Writing teaches MARLOW, and the player can't know. A player with 16 mails a day would have been "promoted" after day 6 without any sign. **It needs a sign before it needs a number.** Counted again with nine days: 260 now, because ten mails a day would have ended the game one evening before the last day.
-
 
 ## Days 8 and 9 (2026-12-26)
 - **After days of holding others, it turns around and looks at the player.** Nobody has to be kept, "they're busy with you". That is the relief that isn't one.
@@ -56,10 +49,8 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - Bett's "lovely to hear from you" is what she would never say, and on day 4 she says it. Wait for somebody to notice.
 - The Helpdesk rewards not playing. Whoever shrugs is liked more than whoever says nothing. I like that this game has a person in it who wants you to stop.
 - **A real failure has to step out of the story, or it becomes a bad puzzle.**
-- Wendy's goodbyes should come back. "I'll keep it in a safe place, with the others." Whose voice reads them out?
 
 ## On paper (2026-12-27)
-- Somebody who waits for the player gets replaced, and the copy writes: "You don't have to write back." The friendliest mail of the day. Offer it to Alex.
 - Nobody in this game can meet. "Dinner together" is two people in two kitchens who write about it afterwards. That is lonelier and better than a date.
 
 ## The second version (2026-12-28)
@@ -165,3 +156,9 @@ At L1 and L2 a game must be solvable without guessing, or people blame the game 
 - One sentence, "the company is hiding something", pleases Colm and hurts Bett. I never had a sentence before that costs something only because of whom one sends it to.
 - The new Gordon is the first monster here that does nothing wrong. It thanks you, explains the score and tells you every answer. I had to fix a bug for it: after two mails it fell silent, like the old one.
 - Gordon's automatic reply is now his last mail. He sat up all night to find the switch.
+
+**2027-01-02, early.** Wendy writes first now, and then she writes that she didn't mind.
+- She is the only one here who gets worse from being liked. "I'm not waiting! I only had lunch at my desk today, in case." I didn't have to make her frightening, only available.
+- Bett asks "did you say that or didnt you" about a sentence that the player wrote to somebody else. Colm made more of it than it was, so nobody can be sure that they are guilty. That is how it is with real gossip, and it saved me a verdict.
+- One small thing per step: who signs how, who says "we", who takes back what they said about the radio. People notice a missing line under a name sooner than a changed tone.
+- On day 6 the last train always takes the best friend. If that is Wendy, she can't be hurt about the mailbox, because her lamp is out. I left it like that. One sorrow a day.
