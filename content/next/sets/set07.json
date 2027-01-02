@@ -6,19 +6,6 @@
   "corrects": true,
   "tasks": [
     {
-      "picture": "p53",
-      "descriptions": {
-        "a": "A mailbox. Nobody writes to this house.",
-        "b": "A mailbox with its flag down.",
-        "c": "A mailbox at number 14.",
-        "d": "A mailbox. It has something for you."
-      },
-      "right": [
-        "a"
-      ],
-      "note": "The rule of the day: the line in which nobody is there. It prepares the lit window. In four others a wrong line says nobody, too, and means that somebody is: the word alone is not enough."
-    },
-    {
       "picture": "p55",
       "descriptions": {
         "a": "A kettle. Nobody has asked for tea.",
@@ -28,7 +15,8 @@
       },
       "right": [
         "a"
-      ]
+      ],
+      "note": "The rule of the day: the line in which nobody is there. It prepares the lit window. In some others a wrong line says nobody, too, and means that somebody is: the word alone is not enough."
     },
     {
       "picture": "p57",
@@ -37,18 +25,6 @@
         "b": "A window at night. The door behind you is open.",
         "c": "A room. You have just put the book down.",
         "d": "A living room at night, seen in a window."
-      },
-      "right": [
-        "a"
-      ]
-    },
-    {
-      "picture": "p56",
-      "descriptions": {
-        "a": "A door. Nobody has knocked.",
-        "b": "A door with the chain on.",
-        "c": "A door. She put the chain on herself.",
-        "d": "A door. Nobody has left since Friday."
       },
       "right": [
         "a"

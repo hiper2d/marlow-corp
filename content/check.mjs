@@ -85,7 +85,7 @@ for (const [f, path] of all) {
     continue
   }
   // Day 7 of the second version has one less: once one knows what it wants, the middle is long.
-  const many = path.includes('next') && f === 'set07.json' ? [7] : set.level === 1 ? [8, 10] : [8]
+  const many = path.includes('next') && f === 'set07.json' ? [5] : set.level === 1 ? [8, 10] : [8]
   if (!many.includes(set.tasks.length)) bad(f, `${set.tasks.length} tasks, not ${many.join(' or ')}`)
   if (set.guesses && Object.keys(set.guesses).join('') !== 'abcd') bad(f, 'needs a guess for a, b, c, d')
   for (const t of set.tasks) {

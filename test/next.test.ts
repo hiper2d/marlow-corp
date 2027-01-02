@@ -597,7 +597,7 @@ test('the squares above a set say which labels stood, from the day on which they
 test('day 6: whoever a train took writes about it, and Gordon counts who is left', () => {
   const evening = (keep: string[]) => { const g = fresh(); while (g.p.run.day < 6) { if (g.p.run.day > 1) for (const x of keep) write(g, x, 'Hello', 'chat'); toDay(g, g.p.run.day + 1) } for (const x of keep) write(g, x, 'Hello', 'chat'); assert.ok(workDay(g.e, g.p, any(0))); return g.p.run.mail.flatMap((m) => 'text' in m && m.day === 6 && !m.text.startsWith('warning') ? [m.text] : []) }
   assert.deepEqual(evening([]), ['day6', 'fourteen', 'colmnote', 'trainnev', 'trainwendy', 'rutachair', 'mugsboth', 'bettseat'])
-  assert.deepEqual(evening(['ruta']), ['day6', 'fourteen', 'colmnote', 'trainruta', 'rutaseven', 'mugsboth', 'bettback'])
+  assert.deepEqual(evening(['ruta']), ['day6', 'fourteen', 'colmnote', 'trainruta', 'rutaseven', 'mugsseven', 'bettback'])
   assert.deepEqual(evening(['ruta', 'colm']), ['day6', 'fourteen', 'colmnote', 'trainruta', 'traincolm', 'rutachair', 'mugsboth', 'bettseat'])
 })
 
@@ -1064,7 +1064,7 @@ test('day 7 wants the line in which nobody is there, and the word alone does not
   const set = next.sets.set07
   assert.ok(set.type === 'picture')
   for (const t of set.tasks) { assert.equal(t.right.length, 1); assert.match(t.descriptions[t.right[0]], /nobody/i) }
-  assert.equal(set.tasks.filter((t) => Object.values(t.descriptions).filter((d) => /nobody/i.test(d)).length > 1).length, 4)
+  assert.equal(set.tasks.filter((t) => Object.values(t.descriptions).filter((d) => /nobody/i.test(d)).length > 1).length, 3)
   for (const l of next.helper.lines.filter((l) => l.day === 7 && ['start', 'wrong'].includes(l.when))) assert.doesNotMatch(l.text, /nobody/i)
 })
 

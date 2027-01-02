@@ -146,11 +146,12 @@ export const next: Story = {
         { free: 'bett', when: BETT_OUT }, waits(6),
         ...Object.entries(TRAINS).map(([routed, mail]) => ({ mail, when: { routed } })),
         { mail: 'rutaseven', when: { all: [SEVEN, no({ taken: 'ruta' })] } }, { mail: 'rutachair', when: no({ any: [SEVEN, { taken: 'ruta' }] }) },
-        { mail: 'mugsboth', when: { all: [no({ taken: 'ruta' }), no({ taken: 'colm' })] } },
+        // He has seen the label of the dinner. Whoever called it a family of seven isn't told to go on.
+        { oneOf: [{ when: { all: [SEVEN, no({ taken: 'ruta' }), no({ taken: 'colm' })] }, mail: 'mugsseven' }, { when: { all: [no({ taken: 'ruta' }), no({ taken: 'colm' })] }, mail: 'mugsboth' }] },
         // The last one, so that it lies on top.
         { oneOf: [{ when: BETT_OUT, mail: 'bettback' }, { mail: 'bettseat' }] },
       ],
-      clockOut: [{ all: [{ read: 'day6' }, ...['mugsboth', 'bettback', 'bettseat', 'rutaseven', 'rutachair', 'fourteen', 'colmnote', ...Object.values(TRAINS)].map(readIfGot)] }],
+      clockOut: [{ all: [{ read: 'day6' }, ...['mugsboth', 'mugsseven', 'bettback', 'bettseat', 'rutaseven', 'rutachair', 'fourteen', 'colmnote', ...Object.values(TRAINS)].map(readIfGot)] }],
       blocked: 'You have unread mail.',
     },
     day7: {

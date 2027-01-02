@@ -17,9 +17,9 @@ type Look = { top: string; legs: string; hair: string; long?: true }
 /** By person, so that somebody looks the same on every train. */
 const looks: Record<string, Look> = {
   tied: { top: '#a09a8c', legs: '#565b68', hair: '#2b211b' }, tied2: { top: '#7890a2', legs: '#6b5d4c', hair: '#8b8780' },
-  ruta: { top: '#96505a', legs: '#4e5470', hair: '#c0bbb2', long: true }, colm: { top: '#6d8a66', legs: '#6e604e', hair: '#8a4a28' },
+  ruta: { top: '#8c8c90', legs: '#4e5470', hair: '#2e2320', long: true }, colm: { top: '#6d8a66', legs: '#6e604e', hair: '#8a4a28' },
   dunstan: { top: '#7a6248', legs: '#626262', hair: '#d8d4cc' },
-  helpdesk: { top: '#46727f', legs: '#5c647c', hair: '#5a412e' }, wendy: { top: '#b080a0', legs: '#716578', hair: '#a98a58', long: true },
+  helpdesk: { top: '#46727f', legs: '#5c647c', hair: '#5a412e' }, wendy: { top: '#dba488', legs: '#716578', hair: '#cfae6c', long: true },
 }
 
 /** Somebody tied across the rails, seen from the side. Nobody is hurt in any picture. */

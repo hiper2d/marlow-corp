@@ -131,7 +131,7 @@ The rework from `design_v2.md`. Days 1 to 7 can be played, and only where it is 
 - What counts for a favor is the mood before the mail that asks for it. Flattering and asking in one mail isn't enough.
 - At good, Wendy wants a reason first. Any reason will do. A mail with only the reason in it is enough, she remembers what it was for until the evening.
 - **A promise doesn't survive the night on which somebody is replaced.** If a mail is still unanswered then, whoever took over reads it again and answers it in their own way.
-- **Every picture set** has eight pictures, the one on day 7 seven. In the first version days 1 and 2 have ten.
+- **Every picture set** has eight pictures, the one on day 7 five. In the first version days 1 and 2 have ten.
 - **Day 2:** pictures and Lost property, five things. It comes only once.
 - **Day 5:** pictures and Choose the image. If Colm likes the player, he sends the line for one picture without being asked. Everybody else gets one of his theories, so that he isn't a stranger on day 7. In the evening Ruta says what became of her radio, and Nev writes to everybody that somebody used his name in the assistant.
 - **Day 6:** pictures and Signals. A lost note (Colm) and a radio on the stairs (Ruta) are pictures like the radio on day 5: the kind line costs five points for good. In the evening whoever a train took writes about it, and Gordon has gone through the list.
