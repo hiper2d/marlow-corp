@@ -10,6 +10,9 @@ export type Request = Motive['requests'][number] & { motive: Motive }
 /** Under this name the verdicts on small talk are saved. */
 export const talkOf = (person: string) => `${person}:talk`
 
+/** Most mails begin with a greeting and end with a thank you. */
+const MIXED = ' If a mail has small talk in it and also something that another answer describes, the small talk does not count: pick that other answer.'
+
 /** How far a fear can go. */
 const TAKEN = 5
 
@@ -81,11 +84,12 @@ export function createMoods(story: Story) {
   function questionFor(run: Run, person: string, sent: SavedSent): Omit<Question, 'mail'> | undefined {
     const r = requestFor(run, person, sent), talk = story.moods?.[person]?.talk
     if (!r && !talk || run.verdicts.some((v) => v.sent === sent.id)) return
+    const rest = { ...(talk && { alike: Object.fromEntries(Object.entries(talk.answers).map(([id, a]) => [id, a.step])) }), ...(story.edition && { second: true as const }) }, mixed = story.edition ? MIXED : ''
     const means = (all: Record<string, { means: string }>) => Object.fromEntries(Object.entries(all).map(([id, a]) => [id, a.means]))
-    if (!r) return { text: talk!.judge, answers: means(talk!.answers) }
+    if (!r) return { text: talk!.judge + mixed, answers: means(talk!.answers), ...rest }
     // Small talk isn't "something else" anymore, it is what the player and this person have.
     const { other, ...asked } = means(r.motive.answers)
-    return { text: r.motive.judge.replace('{asked}', r.text), answers: talk ? { ...asked, ...means(talk.answers) } : { ...asked, ...(other && { other }) } }
+    return { text: r.motive.judge.replace('{asked}', r.text) + mixed, ...rest, answers: talk ? { ...asked, ...means(talk.answers) } : { ...asked, ...(other && { other }) } }
   }
   return { questionFor, allRequests, requestsOf, standing, moodAt, rank, feels, feelsLike, feelings, requestFor, fearAt, isLost, slipping }
 }

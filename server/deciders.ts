@@ -19,7 +19,7 @@ export function decider(id: DecisionModelId, key: string): Decider {
           { answer: { type: 'choice', instructions: q.text, criteria: q.answers } }, { timeoutMs: TIMEOUT, optionalQuestions: ['answer'] })
         // It may decline. Then there is no answer, whatever the type says.
         const a = answers.answer as typeof answers.answer | undefined
-        return { answer: a?.choice ?? null, confidence: a?.confidence ?? 0, cost: inputTokens ? costUSD : null }
+        return { answer: a?.choice ?? null, confidence: a?.confidence ?? 0, ...(a && { chances: a.probabilities }), cost: inputTokens ? costUSD : null }
       } catch (e) {
         if (e instanceof DecisionError && e.status !== null && e.status >= 400) throw new Unpaid(String(e.status))
         throw e

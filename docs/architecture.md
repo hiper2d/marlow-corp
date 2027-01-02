@@ -33,7 +33,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `server/content.ts`, `content/` | The handwritten files and the code that loads them |
 | `server/answers.ts` | Picks the handwritten answer to a mail |
 | `server/writer.ts`, `ai.ts`, `models.ts` | The AI that writes the mails |
-| `server/judge.ts`, `deciders.ts` | The AI that says what the player did in a mail. `deciders.ts` has the real ones, from ai-agents: OpenAI's decision API first, and Jev if that one fails or isn't sure (key `TYPESAFE_API_KEY`) |
+| `server/judge.ts`, `deciders.ts` | The AI that says what the player did in a mail. `deciders.ts` has the real ones, from ai-agents: OpenAI's decision API first, and Jev if that one fails or isn't sure (key `TYPESAFE_API_KEY`). In the second version the cheapest chat model is the last one asked (`secondOpinion` in `writer.ts`), unless 3.5 seconds are over |
 | `server/purse.ts` | Every paid call goes through here. It counts the cost and stops at the limit |
 | `server/numbers.ts` | Counts how many games get how far. Only names of days and tasks, never who. Off without its setting |
 | `server/store.ts`, `redis.ts` | Saves: files on a computer, Upstash Redis online |
@@ -106,7 +106,7 @@ Photos: `photo` in a picture task is a file in `client/public/p/`, `content/next
 | `npm run play:pages` | Lost property, the mail form and the attitudes page in a browser |
 | `npm run play:keys` | The first day of the second version with the keyboard alone: after every answer the focus has to be on the heading of what comes next (`goOn` in `App.tsx`) |
 | `node test/strangers.ts 4 2` | For test plays of the second version: starts it with the fake writer and prints two logins on the morning of day 4. One player per host name (`127.0.0.1`, `localhost`), because the browser shares the login |
-| `npm run test:live:next` | Real models and the real judge, about 80 mails, the last eleven about day 7. Needs keys and costs money. `-- --dry` costs nothing |
+| `npm run test:live:next` | Real models and the real judge, about 105 mails, the last eleven about day 7. At the end it counts how many verdicts of the game were right. Needs keys and costs money. `-- --dry` costs nothing |
 | `npm run test:live:assistant` | The assistant's own lines from real models, twelve moments with three voices each. In two of them it should say nothing. About a cent (estimate). `-- --dry` costs nothing |
 
 ## The map of the states

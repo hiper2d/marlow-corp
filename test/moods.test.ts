@@ -13,7 +13,7 @@ import { next as nextStory } from '../server/next.ts'
 import { createPurse, Unpaid } from '../server/purse.ts'
 import { FileStore, parseSave, SAVE_VERSION } from '../server/store.ts'
 import { story } from '../server/story.ts'
-import { check, createWriter, instructions, type Models } from '../server/writer.ts'
+import { check, createWriter, instructions, secondOpinion, type Models } from '../server/writer.ts'
 import type { View } from '../shared/types.ts'
 import { dice } from '../tools/walk.ts'
 import { workDay } from './bot.ts'
@@ -327,6 +327,32 @@ test('the second decider is asked when the first one fails, declines, is unsure 
   }
   assert.equal(await createJudge([], pay)(Q), null)
 }))
+
+test('answers that are alike count together, and a second opinion comes last and only where it may', () => quietly(async () => {
+  const { log } = console; console.log = () => {}
+  try {
+    const pay = createPurse(new FileStore(dir)), q: Question = { mail: 'Hi', text: '?', answers: { warm: '', flirts: '', polite: '', unkind: '' }, alike: { warm: 1, flirts: 1, polite: 0, unkind: -1 }, second: true }
+    const split = (chances: Record<string, number>) => { const d = decider('a', () => ({ answer: 'polite', confidence: 0.38 })), { decide } = d; d.decide = async (x) => ({ ...await decide(x), chances }); return d }
+    const chat = decider('chat', () => ({ answer: 'unkind', confidence: 1 }))
+    assert.equal(await createJudge([split({ warm: 0.3, flirts: 0.34, polite: 0.36 })], pay, chat)(q), 'flirts'); assert.equal(chat.calls, 0)
+    const unsure = split({ warm: 0.3, flirts: 0.1, polite: 0.38, unkind: 0.22 })
+    assert.equal(await createJudge([unsure], pay)(q), null)
+    assert.equal(await createJudge([unsure], pay, chat)({ ...q, second: undefined }), null, 'not in the first version')
+    assert.equal(await createJudge([unsure], pay, chat)(q), 'unkind')
+    let t = 0
+    assert.equal(await createJudge([unsure], pay, chat, () => (t += 4_000))(q), null, 'too late for another model'); assert.equal(chat.calls, 1)
+  } finally { console.log = log }
+}))
+
+test('the second opinion is the cheapest model, and only one word from the list counts', async () => {
+  const asked: string[] = []
+  let text = ' "Did". '
+  const models: Models = { band: ['dear', 'cheap'], price: (m) => m === 'cheap' ? 0.001 : 0.01, call: async (m) => { asked.push(m); return { text, cost: 0.0001 } } }
+  assert.equal(secondOpinion({ ...models, band: [] }), undefined)
+  const second = secondOpinion(models)!
+  assert.equal((await second.decide(Q)).answer, 'did'); assert.deepEqual(asked, ['cheap'])
+  for (text of ['I would say did, because', 'constructor', '']) assert.equal((await second.decide(Q)).answer, null)
+})
 
 test('the judge pays out of the same 5 dollars', () => quietly(async () => {
   const store = new FileStore(dir), today = () => Date.UTC(2026, 11, 26), sure = () => ({ answer: 'did', confidence: 1 })

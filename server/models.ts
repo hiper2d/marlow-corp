@@ -23,18 +23,18 @@ export function band(env: NodeJS.ProcessEnv): string[] {
 
 const quiet = () => {}
 /** The library logs prompts and answers in two ways, and those are the player's mails. Neither may reach a log. */
-export function agentFor(model: string, name: string, system: string, key: string, maxTokens: number) {
+export function agentFor(model: string, name: string, system: string, key: string, maxTokens: number, timeout = TIMEOUT) {
   setLlmLogger({ debug: quiet, info: quiet, warn: quiet, error: quiet, agentActivity: quiet })
   const agent = AgentFactory.createAgent(name, system, model, { [SupportedAiModels[model].apiKeyName]: key })
   // `logger` is protected and prints to the console, whatever setLlmLogger says (0.53.0).
-  return Object.assign(agent, { logger: quiet, maxOutputTokens: maxTokens, requestTimeoutMs: TIMEOUT, reasoningEffort: 'low' as const, thinkingBudgetTokens: 1024 })
+  return Object.assign(agent, { logger: quiet, maxOutputTokens: maxTokens, requestTimeoutMs: timeout, reasoningEffort: 'low' as const, thinkingBudgetTokens: 1024 })
 }
 
 export function realModels(env: NodeJS.ProcessEnv): Models {
   return {
     band: band(env), price,
-    async call(model, name, system, messages, maxTokens) {
-      const agent = agentFor(model, name, system, env[SupportedAiModels[model].apiKeyName]!, maxTokens)
+    async call(model, name, system, messages, maxTokens, timeout) {
+      const agent = agentFor(model, name, system, env[SupportedAiModels[model].apiKeyName]!, maxTokens, timeout)
       try {
         const [text, , usage] = await agent.askText(messages)
         return { text, cost: usage?.costUSD ?? null }

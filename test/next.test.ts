@@ -63,7 +63,7 @@ test('seven days can be played, and then the story waits', () => {
 
 test('talk is judged on every mail, also without a request, and counts one step up a day', () => {
   const g = fresh(), { first } = write(g, 'helpdesk', 'What are you playing?', 'friend')
-  assert.deepEqual(Object.keys(first.question!.answers), ['friend', 'work', 'request', 'boss'])
+  assert.deepEqual(Object.keys(first.question!.answers), ['friend', 'work', 'request', 'shop', 'boss'])
   assert.equal(feels(g, 'helpdesk'), 'good')
   write(g, 'helpdesk', 'And what are you brewing?', 'friend')
   assert.equal(feels(g, 'helpdesk'), 'good', 'nobody becomes a friend by lunchtime')
@@ -75,7 +75,7 @@ test('talk is judged on every mail, also without a request, and counts one step 
 
 test('while Wendy waits for something, doing it and being kind to her are on one list', () => {
   const g = fresh(), { first } = write(g, 'wendy', 'You have a lovely way of writing. How was your day?', 'warm')
-  assert.deepEqual(Object.keys(first.question!.answers), ['did', 'refused', 'mocked', 'warm', 'polite', 'unkind'])
+  assert.deepEqual(Object.keys(first.question!.answers), ['did', 'refused', 'mocked', 'warm', 'flirts', 'polite', 'unkind'])
   assert.equal(feels(g, 'wendy'), 'good')
   write(g, 'wendy', 'Here is my story.', 'did')
   assert.equal(feels(g, 'wendy'), 'very_good')
@@ -136,16 +136,43 @@ test('who else works here is not a question about the one who is named', () => {
 test('the judge sees what the player is answering, and only what they have read', () => {
   const g = fresh(), send = (body: string) => { g.e.act(g.p, mail(ADDRESS.helpdesk, body)); return g.e.ask(g.p, BAND)! }
   const first = send('What are you playing?')
-  assert.doesNotMatch(first.question!.text, /Before that/, 'nothing came from him yet')
+  assert.doesNotMatch(first.question!.text, /earlier mails/, 'nothing came from him yet'); assert.equal(first.question!.mail, 'Hello\n\nWhat are you playing?')
   g.e.answered(g.p, g.e.judged(g.p, first, 'friend', 'none')!, 'The old one with two players. What do you play?\n\nNev')
   const unread = send('Hello?')
-  assert.doesNotMatch(unread.question!.text, /two players/)
+  assert.doesNotMatch(unread.question!.mail, /two players/)
   g.e.answered(g.p, unread, 'Still here.\n\nNev')
   g.e.act(g.p, { type: 'readMail', id: g.p.run.mail.find((m) => 're' in m && m.body.startsWith('The old one'))!.id })
   const third = send('Chess.')
-  for (const q of [third.question!, third.wish!]) { assert.match(q.text, /Before that.*never this one:\n\nThe old one with two players/s); assert.match(q.mail, /Chess/); assert.doesNotMatch(q.mail, /two players/) }
+  for (const q of [third.question!, third.wish!]) { assert.match(q.text, /Judge only the writer's new mail/); assert.match(q.mail, /^\[Earlier mails.*The writer: What are you playing\?\n---\nhelpdesk: The old one with two players.*The writer: Hello\?\n\n\[The writer's new mail\]\nHello\n\nChess\.$/s) }
   nextDay(g); nextDay(g)
-  assert.doesNotMatch(send('Hello again').question!.text, /two players/, 'that was days ago')
+  assert.match(send('Hello again').question!.mail, /two players/, 'the whole conversation counts, also after days')
+})
+
+test('the judge gets the last twenty mails, and nothing that somebody else wrote from that address', () => {
+  const g = fresh()
+  for (let i = 0; i < 15; i++) { write(g, 'helpdesk', `Mail number ${i}.`, 'work'); g.p.run.mail.at(-1)!.read = true }
+  g.e.act(g.p, mail(ADDRESS.helpdesk, 'And now?'))
+  const { mail: last } = g.e.ask(g.p, BAND)!.question!
+  assert.equal(last.split('\n---\n').length, 20); assert.doesNotMatch(last, /number 4\./); assert.match(last, /number 14\./)
+  const b = fresh(); toDay(b, 4); write(b, 'bett', 'Are you the old one?', null); b.p.run.mail.at(-1)!.read = true
+  b.p.run.back = { bett: { since: 4, mails: b.p.run.mail.length } }; delete b.p.run.taken!.bett
+  b.e.act(b.p, mail(ADDRESS.bett, 'There you are.'))
+  assert.doesNotMatch(b.e.ask(b.p, BAND)!.question!.mail, /old one|Fine\./)
+})
+
+test('the same sentence about the company pleases Colm and hurts Bett, and loud flirting works only on Wendy', () => {
+  const g = fresh(); nextDay(g)
+  const asks = (person: string) => Object.keys(write(g, person, 'The company is hiding something.', null).first.question!.answers)
+  assert.ok(asks('colm').includes('agrees')); assert.ok(asks('bett').includes('against')); assert.ok(asks('ruta').includes('bold'))
+  write(g, 'colm', 'The company is hiding something.', 'agrees'); write(g, 'bett', 'The company is hiding something.', 'against')
+  assert.equal(feels(g, 'wendy'), 'bad', 'nobody wrote to her on day 1')
+  write(g, 'ruta', 'Hey gorgeous.', 'bold'); write(g, 'wendy', 'Hey gorgeous.', 'flirts')
+  assert.deepEqual(['colm', 'bett', 'ruta', 'wendy'].map((x) => feels(g, x)), ['good', 'bad', 'bad', 'neutral'])
+})
+
+test('a save from before the new likes loads, and nobody changes their mind', () => {
+  const old: Record<string, Record<string, number>> = { wendy: { warm: 1, polite: 0, unkind: -1 }, helpdesk: { friend: 1, work: 0, request: -1, boss: -1 }, bett: { sees: 1, chat: 0, doubts: -1 }, ruta: { believes: 1, chat: 0, doubts: -1 }, colm: { agrees: 1, chat: 0, laughs: -1 }, dunstan: { laughs: 1, chat: 0, scolds: -1 } }
+  for (const [person, answers] of Object.entries(old)) for (const [id, step] of Object.entries(answers)) assert.equal(next.moods![person].talk!.answers[id]?.step, step, `${person}: ${id}`)
 })
 
 test('a favor that was decided and never told is not kept by whoever takes over', () => {
@@ -609,7 +636,7 @@ test('it can only be begun where it is open, and both versions live side by side
     await call(false, 'me/action', mail('helpdesk', 'What are you brewing?'), token)
     const view = await call(false, 'me/answer', {}, token) as View
     assert.equal(view.mail.at(-1)!.body, 'Batch seven.\n\nHelpdesk')
-    assert.deepEqual(asked.sort(), ['friend,work,request,boss', 'hint,address,none'])
+    assert.deepEqual(asked.sort(), ['friend,work,request,shop,boss', 'hint,address,none'])
     assert.equal(engines[1].feels((await store.read(slip.employee))!.progress.run, 'helpdesk'), 'good')
   } finally { await rm(dir, { recursive: true }) }
 })

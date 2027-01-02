@@ -9,8 +9,10 @@ import type { Ask, Progress, Run, SavedSent, Story, Waiting } from './types.ts'
 const ADDRESS = /[a-z0-9.]+@marlow\.corp/g
 /** How many old answers a model sees. */
 const EXAMPLES = 10
-/** How much of the mail before the judge gets to see. */
-const CONTEXT = 600
+/** How many mails of the conversation the judge gets to see (Alex, 2027-01-01), and how much of each. */
+const THREAD = 20, CONTEXT = 1000
+/** Added to every question about a conversation. */
+const ONLY_NEW = " Judge only the writer's new mail. The earlier mails only show what the writer is answering; do not judge them."
 /** How many of the player's earlier mails a model sees, with the answers. Whoever makes up their own life has to see all of it, or it doesn't stay true. So does whoever takes over from them. */
 const EARLIER = 8, WHOLE_LIFE = 60
 
@@ -42,13 +44,20 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
     }).join('\n')
   }
 
-  /** For the judge: what the player is answering. "And this one?" or "A wasp sat on it." means nothing alone. Only a mail that they had read, from today or yesterday. */
-  function context(run: Run, person: string, sent: SavedSent): string {
-    const since = replacedOn(run, person) ?? 0, n = Number(sent.id.slice(1))
-    const last = run.mail.findLast((m) => !('bounce' in m) && m.read && (m.day ?? 0) >= Math.max(since, sent.day - 1) && (m.day ?? 0) <= sent.day && ('text' in m ? story.mails[m.text].from === person : m.from === person && Number(m.re.slice(1)) < n))
-    if (!last || 'bounce' in last) return ''
-    const body = 'text' in last ? fill(run, story.mails[last.text].body) : last.body
-    return `\n\nBefore that, the writer had got the mail below. It is only there so that you understand what they are answering. Judge the writer's own mail, never this one:\n\n${body.length > CONTEXT ? `...${body.slice(-CONTEXT)}` : body}`
+  /** For the judge: the last mails between the two, oldest first, and then the new one. "And this one?" or "A wasp sat on it." means nothing alone. Only mails that the player had read, and nothing that somebody else wrote from that address. */
+  function thread(run: Run, person: string, sent: SavedSent, whole: string): string {
+    const since = replacedOn(run, person) ?? 0, n = Number(sent.id.slice(1)), { address } = story.people[person], all: string[] = []
+    const mine = run.sent.filter((s) => s.to === address && s.day >= since && Number(s.id.slice(1)) < n && !run.mail.some((m) => 're' in m && m.re === s.id && byOther(run, person, m)))
+    const add = (who: string, body: string) => all.push(`${who}: ${body.length > CONTEXT ? `...${body.slice(-CONTEXT)}` : body}`)
+    const upTo = (fits: (s: SavedSent) => boolean) => { while (mine.length && fits(mine[0])) add('The writer', mine.shift()!.body) }
+    for (const m of run.mail) {
+      if ('bounce' in m || !m.read || (m.day ?? 0) < since || (m.day ?? 0) > sent.day || byOther(run, person, m)) continue
+      if ('text' in m) { if (story.mails[m.text].from === person) { upTo((s) => s.day < (m.day ?? 0)); add(person, fill(run, story.mails[m.text].body)) } }
+      else if (m.from === person && Number(m.re.slice(1)) < n) { upTo((s) => Number(s.id.slice(1)) <= Number(m.re.slice(1))); add(person, m.body) }
+    }
+    upTo(() => true)
+    const last = all.slice(-THREAD)
+    return last.length ? `[Earlier mails between ${person} and the writer, oldest first]\n${last.join('\n---\n')}\n\n[The writer's new mail]\n${whole}` : whole
   }
 
   /** What the model gets. */
@@ -73,9 +82,9 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
     const knows = (story.knows?.[story.as?.[voice] ?? voice] ?? []).filter((f) => f.from <= run.day && run.day <= f.to && f.needs.every((n) => n.startsWith('-') ? !facts.includes(n.slice(1)) : facts.includes(n))).map((f) => fill(run, f.text))
     if (mood) for (const r of requestsOf(run, person)) knows.push(`${r.day === run.day ? 'Today' : `On day ${r.day}`} ${r.motive.line.replace('{asked}', r.text)} ${r.motive.answers[standing(run, r)?.answer ?? '']?.knows ?? r.motive.open[r.day === run.day ? 0 : 1]}`.trim())
     if (wish?.unsure) knows.push(wish.unsure)
-    const earlierMail = story.edition && (asks || wish?.question) ? context(run, person, sent) : ''
     // The subject of a reply is somebody else's words.
     const whole = /^(re:|\(no subject\)$)/i.test(sent.subject) ? sent.body : `${sent.subject}\n\n${sent.body}`
+    const evidence = story.edition && (asks || wish?.question) ? thread(run, person, sent, whole) : whole, rule = evidence === whole ? '' : ONLY_NEW
     const earlier = run.sent.filter((s) => s.to === sent.to && s.id !== re && Number(s.id.slice(1)) < Number(re.slice(1)) && !run.mail.some((m) => 're' in m && m.re === s.id && byOther(run, person, m))).slice(story.alive?.[person] ? -WHOLE_LIFE : -EARLIER)
     // Mails the story sent count as said, too.
     const letters = run.mail.filter((m) => 'text' in m && story.mails[m.text].from === person && !byOther(run, person, m) && !(since && (story.replacedWhen?.[person] || m.day! < since))).slice(-2).map((m) => fill(run, story.mails[(m as { text: string }).text].body))
@@ -93,8 +102,8 @@ export function createBrief(story: Story, { requestsOf, standing, moodAt, feelin
       say: wish?.news ? [] : now.filter((a) => a.kind !== 'default' && a.kind !== 'always' && !a.signals.length).map((a) => fill(run, a.body.replace(SIGNATURE, ''))),
       moves: [...(news ? [news] : now.filter((a) => a.signals.length > 0).map((a) => a.body.replace(SIGNATURE, ''))), ...(tone && !alive ? [tone] : []), ...(wish?.news ? [wish.news] : [])],
       ...(mood && { mood: [mood.states[moodAt(run, person)].tells, ...(slipping(run, person) ? [mood.fear!.tells] : [])].join('\n\n') }),
-      ...(asks && { question: { mail: whole, ...asks, text: asks.text + earlierMail } }),
-      ...(wish?.question && { wish: { mail: whole, ...wish.question, text: wish.question.text + earlierMail } }),
+      ...(asks && { question: { mail: evidence, ...asks, text: asks.text + rule } }),
+      ...(wish?.question && { wish: { mail: evidence, ...wish.question, text: wish.question.text + rule, ...(story.edition && { second: true as const }) } }),
       must: [...now.flatMap((a) => a.must.map((m) => fill(run, m))), ...(wish?.address ? [wish.address] : [])],
       ...(wish?.hint && { hint: wish.hint }),
       ...(alive && { alive: { letters, ...(tone && { lands: tone }), still: earlier.length % 3 === 2 && !now.length } }),

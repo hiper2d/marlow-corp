@@ -74,9 +74,9 @@ Everything above is the version that is online. The new one keeps the machine an
 | 7 | Colm works late on the top floor, and the player is told to switch off all the lights. If his goes out, Nev finds a dark floor without a switch. If it stays on, Colm has seen a number over the door | The building at night, mail |
 
 - **Bett** can't be kept on day 4, but she can be brought back. In five pictures one line has her name in it. Said three times, she writes on the evening of day 6, annoyed about her cup.
-- **Bett, before this:** she counted children in school photographs for nineteen years. Once there was one too many, and she signed. That is why she won't write six.
+- **Bett, before this:** she counted children in school photographs for nineteen years. Once there was one too many, and she signed. That is why she won't write six. She loves the company, it is her family, and she thinks that the mistakes in the pictures have to be reported so that somebody can put them right. The company that she loves is what takes her. When she is back, she doesn't defend it anymore and doesn't curse it either.
 - **Ruta, before this:** she listened at a radio station on the coast. One night she heard a voice, was believed, and nobody was found. The next night she heard it again and wrote "nothing heard". She tells that only to somebody who believes her.
-- **Colm** passes names on and doesn't know what for.
+- **Colm** trusts nobody above him. He gives the names to Gordon as bait, to see what happens, and it doesn't occur to him that the notices come from it. Whoever makes fun of him hears his darker theories, and those are partly true: the mails are read.
 - **Names in mails** are noticed by the mail program, which tells Wendy. So the player can only talk about people without saying who.
 - **Dunstan Pike** ran the servers and was let go seven years ago. He still writes the wrong lines, every night, and nobody has switched him off. They are the ways out, and that is why a wrong answer can help somebody.
 - **Ruta** is lost overnight if the player called it a family of seven. Then the mail on day 7 is from somebody who slept very well. Otherwise the second chair is gone, her radio is back, and there is a big fan to be heard in it.

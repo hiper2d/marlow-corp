@@ -98,18 +98,20 @@ The rework from `design_v2.md`. Days 1 to 7 can be played, and only where it is 
 
 - **Six people like the player more or less:** Wendy, Nev (the Helpdesk), Bett, Ruta, Colm and Dunstan Pike. Same five states. Ruta and Colm turn up on day 2.
 - **One has to be found.** Dunstan Pike ran the servers, was let go, and secretly writes the wrong lines. Colm gives his address to a player he likes very much, Nev to one he likes, from day 5 on. Whoever knows how addresses are made can guess it from the name. He can't be lost.
-- **Every mail to them is judged,** not only answers to a request. Kindness to the person counts as one step up, once a day. Unkindness is a step down every time. A greeting or a question about work changes nothing.
+- **Every mail to them is judged,** not only answers to a request. Everybody has a few things they like and a few that hurt them. Something they like counts as one step up, once a day. What hurts them is a step down every time. A greeting, a thank you or a practical question changes nothing. The same sentence can please one and hurt another.
+- **The mood is also their health.** Bett, Ruta and Colm get calmer when they like the player, and a little madder when they don't. Then their mails are more frightening and closer to the truth, and they don't help. Nobody needs a bad mood to understand the story or to win. Nev never goes mad. Wendy is the other way around: at very good she is a little obsessed.
 - **Very good and very bad last until the next morning.** Then they are only good and bad.
-- **The judge also gets the mail that the player is answering,** if they have read it and it is from today or yesterday. Without it, "And this one?" or "Five." would mean nothing.
+- **The judge also gets the conversation:** the last twenty mails between the two, as far as the player has read them, and the new one marked as the one to judge. Without it, "And this one?" or "Five." would mean nothing.
+- **When the judge isn't sure.** Under 0.6 an answer doesn't count. But answers that do the same to somebody are added up first: "kind" with 0.3 and "flirts" with 0.35 are enough for a step up. If that isn't enough either, the cheapest chat model is asked the same question, out of the same 5 dollars. If it can't say, nothing moves.
 - **Favors.** A second question to the judge, asked at the same time: what does the mail ask for? The game decides whether it happens, and the model only tells the player.
 
 | Who | Likes | Doesn't like | Does |
 |---|---|---|---|
-| Wendy | Kindness to her, doing what she asks | Insults, refusing, silence after a request | Changes today's last wrong label, adds 15 to the score, clears the notices, gives an address |
-| Nev | Talk that isn't about work, jokes about the company | Questions about requests, praise for the company | A hint for the picture that is open, an address |
-| Bett | Somebody who sees what is wrong in the pictures | Doubt, remarks about her spelling | A hint |
-| Ruta | Being believed | Being told that pictures have no sound | A hint |
-| Colm | Thinking along with his theories | Being laughed at, or called a spy | A hint. Very good: Pike's address |
+| Wendy | Flirting, interest in her own life, doing what she asks | Insults, refusing, silence after a request | Changes today's last wrong label, adds 15 to the score, clears the notices, gives an address |
+| Nev | Talk that isn't about work, complaining about the company together | Questions about requests, the company or his work, praise for the company | A hint for the picture that is open, an address |
+| Bett | Somebody who sees what is wrong in the pictures, or speaks well of the company, her family | Doubt, remarks about her spelling, criticism of the company | A hint |
+| Ruta | Being believed, gentle company, somebody who decides for her | Being told that pictures have no sound, loud flirting | A hint |
+| Colm | Thinking along with his theories, hearing something about somebody | Being laughed at or called a spy, praise for the company | A hint. Very good: Pike's address |
 | Pike | Somebody who finds his wrong lines funny | Complaints about them | A hint |
 
 - **Saying Bett's name** in a picture costs points and is corrected like every wrong label, but the portal adds a sentence, another one each time: somebody in the picture moved, was standing up, left a door open. Three times brings her back on the evening of day 6. If Wendy puts such a label right, the points come back and what was said stays said.
