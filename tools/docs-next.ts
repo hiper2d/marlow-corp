@@ -100,6 +100,7 @@ function say(c: Condition, inside = false): string {
   if ('sets' in c) return c.sets === 1 ? 'one task is finished' : `${c.sets} tasks are finished`
   if ('signal' in c) return `the player ${signals[c.signal]?.text ?? c.signal}`
   if ('wroteTo' in c) return `the player has written to ${first(c.wroteTo)}${c.today ? ` today${c.today[0] && ` about ${c.today[0]}`}` : ''}`
+  if ('said' in c) return `the player has written something to ${first(c.said)} that counts as "${c.as.map((x) => story.moods![c.said].talk!.answers[x].brief).join('" or "')}"`
   if ('mood' in c) return `${first(c.mood)}'s feelings for the player ${c.yesterday ? 'were' : 'are'} ${[c.from && `${plain(c.from)} or better`, c.to && `${plain(c.to)} or worse`].filter(Boolean).join(' and ')}${c.yesterday ? ' the evening before' : ''}`
   if ('taken' in c) return `${first(c.taken)} has been replaced`
   if ('scoreBelow' in c) return `the quality score is below ${c.scoreBelow}%`

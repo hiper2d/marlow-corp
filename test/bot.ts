@@ -2,7 +2,7 @@
 import type { Engine, Progress } from '../server/engine.ts'
 import { next } from '../server/next.ts'
 
-const EXTRA = new Set(['yournumber', 'threecats', ...Object.keys(next.mails).filter((m) => /^wendy(first|more|hurt)\d$/.test(m))].map((m) => next.mails[m].subject))
+const EXTRA = new Set(['yournumber', 'threecats', 'bettheard', ...Object.keys(next.mails).filter((m) => /^wendy(first|more|hurt)\d$/.test(m))].map((m) => next.mails[m].subject))
 
 /** Works through the day and clocks out. False if the day can't be ended this way. */
 export function workDay(engine: Engine, p: Progress, choose: (n: number) => string): boolean {

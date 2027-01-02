@@ -107,6 +107,16 @@ test('Wendy at very good writes first the next day, and is hurt if nothing comes
   assert.deepEqual(game((d) => d < 4 || d === 5 || d === 6), ['wendyfirst3', 'wendyfirst4', 'wendymore4', 'wendyhurt4', 'wendyfirst6', 'wendymore6', 'wendyfirst7', 'wendyhurt7'])
 })
 
+test('Colm tells Bett who thinks along with him, and she asks the player the next morning', () => {
+  const heard = (bett: boolean, verdict: string, day = 2) => { const g = fresh(); if (bett) write(g, 'bett', 'Hello Bett.', 'chat'); toDay(g, day); write(g, 'colm', 'They are hiding something.', verdict); nextDay(g); const was = feels(g, 'bett'); return { g, was, came: g.p.run.mail.some((m) => 'text' in m && m.text === 'bettheard') } }
+  const { g, came } = heard(true, 'agrees'); assert.ok(came); assert.equal(g.p.run.day, 3)
+  for (const person of ['bett', 'colm']) assert.match(write(g, person, 'Who told whom?', 'chat').told, person === 'bett' ? /asked if that is true/ : /you told a colleague last night/)
+  const before = g.e.feels(g.p.run, 'bett'); write(g, 'bett', 'Yes. They only use us.', 'against'); assert.notEqual(feels(g, 'bett'), before)
+  assert.equal(heard(true, 'chat').came, false); assert.equal(heard(true, 'laughs').came, false)
+  assert.equal(heard(false, 'agrees').came, false, 'she has never heard of the player')
+  assert.equal(heard(true, 'agrees', 3).came, false, 'by then it is not her anymore')
+})
+
 test('there is a text for every way in which a feeling can change, and none of them says it in so many words', () => {
   for (const [person, { states, turned }] of Object.entries(next.moods!)) {
     const ids = states.map((s) => s.id)

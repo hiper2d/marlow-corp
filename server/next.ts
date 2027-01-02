@@ -42,6 +42,9 @@ const courts = (day: number): Effect[] => [{ mail: `wendyfirst${day}`, when: ADO
 /** An empty word is in every mail. A train has gone past her window on some evenings of day 6, and one mail about that is enough. */
 const waits = (day: number): Effect => ({ mail: `wendyhurt${day}`, when: { all: [{ got: `wendyfirst${day}` }, no({ wroteTo: 'wendy', today: [''] }), ...(day === 6 ? [no({ routed: 'wendy' })] : [])] } })
 
+/** Colm is so pleased about somebody who thinks along that he tells Bett, and she loves the company. He makes more of it than it was, so it fits whatever the player wrote to him. She is gone the day after, so there is only this one morning. It costs nothing: her next mood depends on what they answer. */
+const HEARD: Effect = { mail: 'bettheard', when: { all: [{ said: 'colm', as: ['agrees'] }, { wroteTo: 'bett' }] } }
+
 const also = (s: State, ...e: Effect[]): State => ({ ...s, enter: [...s.enter ?? [], ...e] })
 
 /** A colleague's name in any mail (`names` below): the notice has come at once, and the training waits for the next morning. Once. */
@@ -73,7 +76,7 @@ export const next: Story = {
     day1: { ...day1, about: day1.about!.replace('ten easy pictures', 'eight easy pictures') }, day1done,
     day2: { ...also(day2, { mail: 'colm' }, SEEN), about: 'Wendy returns the sample with one sentence more in it. Whoever wrote none gets one anyway, made from their own label. She also asks for something that the player would never say. Colm writes for the first time and wants names. Eight pictures and Lost property.' }, day2done,
     // Whoever has given Colm a name finds out the next morning where it went, or the same day if it is the last one.
-    day3: also({ ...pairs(day3), about: 'Two pictures from day 1 return, changed to match what the player said about them. Wendy would like to have a goodbye, for later. Human or machine starts.' }, SEEN, ...NOTICE, ...courts(3)),
+    day3: also({ ...pairs(day3), about: 'Two pictures from day 1 return, changed to match what the player said about them. Wendy would like to have a goodbye, for later. Human or machine starts.' }, SEEN, ...NOTICE, ...courts(3), HEARD),
     day3cardigan: also({
       ...pairs(day3cardigan), about: 'Bett recognizes her own cardigan at a desk she never had. It is her last mail before somebody else writes from her address. Ruta asks the player to pick for her, and helping her counts as much as the second task.',
       // Whoever has written to her about it already isn't asked if they have seen it.

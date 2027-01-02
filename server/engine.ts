@@ -6,7 +6,7 @@ import { isWord } from './terminal.ts'
 import { createBrief } from './brief.ts'
 import { createFavors } from './favors.ts'
 import { createAttitudes } from './attitudes.ts'
-import { createMoods } from './moods.ts'
+import { createMoods, talkOf } from './moods.ts'
 import { createHelper } from './helper.ts'
 import { createNames } from './names.ts'
 import { createPost } from './post.ts'
@@ -65,6 +65,7 @@ export function createEngine(story: Story, random: () => number = Math.random, c
     if ('wroteTo' in c) return run.sent.some((s) => s.to === story.people[c.wroteTo].address && (!c.today || s.day === run.day && c.today.some((w) => `${s.subject}\n${s.body}`.toLowerCase().includes(w))))
     if ('picked' in c) return run.picks.some((p) => p.picture === c.picked && c.as.includes(saidIn(p)))
     if ('chose' in c) return c.as.includes(run.choices[c.chose])
+    if ('said' in c) return run.verdicts.some((v) => v.request === talkOf(c.said) && v.day < run.day && c.as.includes(v.answer))
     if ('mood' in c) { const at = moodAt(run, c.mood, c.yesterday ? run.day - 1 : run.day); return (!c.from || at >= rank(c.mood, c.from)) && (!c.to || at <= rank(c.mood, c.to)) }
     if ('held' in c) return isHeld(run, c.held)
     if ('loose' in c) return run.picks.some((p) => p.picture === c.loose) && !isHeld(run, c.loose)

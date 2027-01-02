@@ -41,6 +41,7 @@ export function say(c: Condition, inside = false): string {
   if ('wroteTo' in c) return `the player has written to ${first(c.wroteTo)}`
   if ('picked' in c) return c.as.length === 4 ? `${choices[c.picked]?.name} is labeled` : `the player said ${lines(c.picked, c.as)}`
   if ('chose' in c) return `the player took "${c.as.map((o) => message(c.chose, o)).join('" or "')}" for the message from a person`
+  if ('said' in c) return `the player has written to ${first(c.said)} before` // only the second version asks
   if ('mood' in c) return `${first(c.mood)}'s feelings for the player are ${[c.from && `${plain(c.from)} or better`, c.to && `${plain(c.to)} or worse`].filter(Boolean).join(' and ')}`
   if ('held' in c) return `the label on ${choices[c.held]?.name} holds`
   if ('loose' in c) return `the label on ${choices[c.loose]?.name} does not hold`

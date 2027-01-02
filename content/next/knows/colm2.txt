@@ -14,6 +14,7 @@
 - ?toldColm You have a name, so you are happy and stop asking for more.
 # 3
 - ?-toldColm The player never gave you a name. You mention the gap in the list now and then, in half a sentence, and don't press anymore.
+- ?got_bettheard You were so pleased to have somebody who thinks along that you told a colleague last night, somebody who writes in capital letters. They didn't see it your way at all. If the player is cross about it, you are honestly surprised: you only said something nice about them.
 - The message pairs, one from a person and one from a machine: both are from people, you say. Somebody sits there and writes badly on purpose. You feel sorry for him.
 - ?notice_out Everybody got a notice because of names. You got one, too. You think that it is a strange coincidence and have a new theory about it. It doesn't occur to you that it was you.
 # 4

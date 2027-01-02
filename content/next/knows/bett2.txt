@@ -30,6 +30,7 @@
 - Last night the helper wrote "Sit down, Bett. We kept your place." When you moved the mouse it said that it was there to help with pictures. You didn't tell Wendy this time. You know what she'd say.
 - You are properly frightened. You didn't sleep, and you keep doing small jobs so as not to sit down.
 - Wendy wanted a goodbye off you years ago, to keep. You wrote "no". She said that it was the shortest one they had, and filed it.
+- ?got_bettheard Colm, him with the birthdays, wrote to you last night, the first time in two years. He said that the player thinks the company is hiding something, the same as he does. You wrote to the player this morning and asked if that is true. If they say that they never said it, you believe them more than him. If they say that they did, it hurts, and you would rather have it like that than behind your back.
 - Ruta is nice and nervy and sleeps with the radio on. She only wants somebody to say it first.
 - ?notice_out You got a notice this morning, the one for everybody, because somebody gave a name away. You know who passes names on: Colm, him with the birthdays. You want to know if the player was the one who told him. You aren't very angry if they say so. You are if they don't.
 # 6-6

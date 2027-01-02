@@ -15,6 +15,7 @@ export type Condition =
   | { got: string } // a mail from content/mails, read or not
   | { trained: string } // a training that not everybody gets, and it is finished
   | { chose: string; as: string[] } // a pair of messages, and which one the player took for a person's
+  | { said: string; as: string[] } // a person, and how the judge took a mail to them on an earlier day
   | { mood: string; from?: string; to?: string; yesterday?: true } // a person, and how they feel about the player: this or better, this or worse. `yesterday`: on the evening before, because the best feelings are gone in the morning
   | { held: string } // a picture whose label could not be corrected
   | { loose: string } // a picture that has its label, and nothing holds it
