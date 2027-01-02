@@ -25,15 +25,20 @@ How the game works now is in `docs/`. This file is only about what comes next. W
 - Declined: the sign "She can hear it" stays. One of the two new strangers fell for it and remembers Ruta on the track most of all. The other one saw that she is tied up and didn't trust it. The bill names no amount: 15 was a shock to one of them, but both would do it again, and both liked Wendy's mail about it. Whoever is hit twice writes only once
 - Open: the middle of day 7 is dull as soon as the assistant says "They like it when a place is empty". Both strangers say so. Either the hint comes later or there are two pictures less. Wait for Alex, he hasn't played that day yet. The gutters (day 2), the pool (day 3), the window and the cake (day 6) are guesses for whoever has no friend. Only real answers can show if that is fair
 
-**Strangers of 2027-01-02.** One played day 1 and half of day 2, one days 3 and 4 as a flirt on a phone. The third, who should write to nobody, never reported, so nobody has read a hurt mail of Wendy. Days 5 to 7 weren't played.
+**Strangers of 2027-01-02.** One played day 1 and half of day 2, one days 3 and 4 as a flirt on a phone. The third wrote to nobody on day 3 and played to the middle of day 5. Days 6 and 7 weren't played.
 - Worked: Colm telling Bett, and every new mail was understood. Two spoons touched them. "I believed it" about Bett at very good
+- Worked: the hurt mail. "I only had lunch at my desk today, in case" made the silent one feel guilty, and they knew why it came
+- [ ] Wendy's "Congratulations!" on the evening of day 4 is cheerful while the line says that she isn't sure about the player
+- [ ] Bett's question about Colm vanishes when nobody answers it. One sentence in her cardigan mail of the same day?
+- [ ] Three people are cooler after about a day of silence. Too fast? `cools` is 2 days, and a request without an answer counts on top
+- Declined: the parrot's line about "yourself" comes from the fake writer. The page that was tiled four times was one screenshot and gone in the next
 - [ ] "And when?" right after "Two spoons" was too much for one of them, but "it fits her". Too much is the idea. Wait for a second opinion
 - [ ] Naming Colm to Nev as an answer to Bett's new mail cost 5 points, "before I had read the warning". A name should be free until the notice is read or a night has passed. Look at what happened there (`noticeName` in `engine.ts`). Bett's mail about him invites it, so it has to be fair
 - [ ] Wendy went from very good to good overnight and they saw no reason. That is the rule for everybody. Does her morning mail need a word about it?
 - [ ] Ruta's request to ask for the parrot's name comes after the work is done, and one clocks out before answering
 - [ ] The training starts again at slide 1 when one looks at the inbox from question 1
 - [ ] The sample that comes back has the whole mail in it, with the greeting and a question to Wendy, so the added chair looks pasted on
-- [ ] Day 4: "working late" and "only asleep" seemed as harmless as the right lines. Human or machine on day 4 was too easy, although Gordon says that it is harder
+- [ ] Day 4: "working late" and "only asleep" seemed as harmless as the right lines (two of two say so, it cost both points). Human or machine on day 4 was too easy, although Gordon says that it is harder
 - [ ] A remark on day 1 is about somebody on a bus, and there was no bus picture. "Not twice on one day" came without a warning that there is a limit
 
 ## What Alex has decided (high (Alex))

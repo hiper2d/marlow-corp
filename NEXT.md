@@ -2,11 +2,11 @@
 
 State (2027-01-02, early morning for Alex): **active**. The first version is online, days 1 to 9. **The second version** can be played on days 1 to 7 (`npm run dev:next`, then http://localhost:5173 and a new game).
 
-**Done in the last session:** parts 7, 8 and 9 of Alex's note about what each person likes. **Part 12, the strangers, is half done:** two reports came (days 1 to 4, the list is in `PLAN.md` under "Strangers of 2027-01-02"), the third player never reported. The Mac seems to have slept in between. The report of 2027-01-02 (UTC) was out before, so **this session isn't reported yet**. Tell him: a change of mood shows in the next answer, Wendy writes first, Colm talks to Bett, 124 mails for Simona.
+**Done in the last session:** parts 7, 8 and 9 of Alex's note about what each person likes. **Part 12, the strangers, is half done:** three reports came (days 1 to the middle of 5, the list is in `PLAN.md` under "Strangers of 2027-01-02"). The Mac seems to have slept in between. The report of 2027-01-02 (UTC) was out before, so **this session isn't reported yet**. Tell him: a change of mood shows in the next answer, Wendy writes first, Colm talks to Bett, 124 mails for Simona.
 
 **First:** `chat/new/`, and `handoffs/in/` for what Simona says about `npm run test:live:next`. The last line of it counts the verdicts of the game: ok, same (another answer, the same step), none, WRONG. If the second opinion works, it can be switched on for the first version, too (`second` in `moods.ts` and `brief.ts`).
 
-**Then:** the list of the strangers, first the 5 points for a name. Then a new round: one who writes to nobody from day 3 with `friends`, and somebody for days 5 to 7, then design, review, docs. Nobody has read a hurt mail of Wendy but me. After that the company's page: `content/drafts/company.md` has the texts, and both photos are done (`art/work/staff-2.jpg` and `staff-gone.jpg`, only on this Mac).
+**Then:** the list of the strangers, first the 5 points for a name. Then a new round: somebody for days 5 to 7, then design, review, docs. After that the company's page: `content/drafts/company.md` has the texts, and both photos are done (`art/work/staff-2.jpg` and `staff-gone.jpg`, only on this Mac).
 
 **New and easy to trip over**
 - `turned` in `moods.json`: a note only for the answer to the mail that moved somebody. A new state or a new person needs all its texts, a test counts them
