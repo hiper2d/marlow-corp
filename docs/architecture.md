@@ -13,6 +13,7 @@ React and Vite in the browser, a small Hono server, TypeScript everywhere. Node 
 | `shared/types.ts` | What client and server say to each other: `View` and `Action` |
 | `shared/floor.ts` | The rules of Lights out |
 | `shared/apply.ts`, `client/src/Apply.tsx` | The aptitude test for guests. It runs in the browser alone, the server knows nothing about it |
+| `shared/company.ts`, `client/src/Company.tsx` | The company's page for guests. In the browser alone, too |
 | `server/app.ts` | The API: login, limits, checking what comes in |
 | `server/engine.ts` | The state machine: days, mails, conditions. Runs any story, knows none |
 | `server/view.ts` | What the player sees of a game, built field by field: mails with their badges, today's tasks, the rest of the page. Changes nothing |
@@ -78,6 +79,7 @@ A new kind needs its file, a line in `index.ts`, a type in `content.ts` and `sha
 | `npm run play` | Plays all days in a real browser, on desktop and phone. `node test/play.mjs --part=1` to `6` plays a part |
 | `node test/play.mjs --ai` | The same with a fake writer that fails every third time, and a fake judge (`test/ai-server.ts`). Takes `--part`, too |
 | `node test/apply.mjs` | A guest takes the aptitude test twice, on desktop and phone |
+| `node test/company.mjs` | A guest visits the company's page, and again on another day |
 | `npm run play:built` | The same with the finished build |
 | `npm run plays` | All browser plays of both versions side by side, then the sheet. About two minutes |
 | `npm run sheet` | Every kind of screen, both versions, computer and phone, in a few big pictures (`shots/sheet-*.png`), made from the pictures of the plays. After a change to `style.css` or a shared component somebody who knows nothing looks at all of them |

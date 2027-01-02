@@ -92,6 +92,7 @@ export function Desktop({ title, children }: { title: string; children: ReactNod
     { to: 'new', icon: 'paper', label: 'New game' },
     ...(number ? [{ to: 'inbox', icon: 'computer', label: 'Continue' } as const] : []),
     { to: 'apply', icon: 'test', label: 'Aptitude test' },
+    { to: 'company', icon: 'building', label: 'Marlow Corp' },
     { to: 'about', icon: 'help', label: 'About' },
   ]
   return (

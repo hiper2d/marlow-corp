@@ -1,12 +1,13 @@
 // The windows around the game. What they say is plain and honest, never in character: only the computer looks old.
 import { useEffect, useState, type ReactNode } from 'react'
 import { Apply } from './Apply.tsx'
+import { Company } from './Company.tsx'
 import { employee, logOut, serverDoes } from './api.ts'
 import { go } from './App.tsx'
 import { Desktop, Window } from './Desktop.tsx'
 import { Login } from './Login.tsx'
 
-const PAGES = { about: About, rules: Rules, policies: Policies, profile: Profile, apply: Test }
+const PAGES = { about: About, rules: Rules, policies: Policies, profile: Profile, apply: Test, company: Firm }
 /** No page in the address means the login window on the desktop, so that's where everybody arrives. */
 export const isOutside = (page: string) => ['', 'menu', 'new'].includes(page) || page in PAGES
 
@@ -28,6 +29,10 @@ function Sheet({ title, children }: { title: string; children: ReactNode }) {
 
 function Test() {
   return <Desktop title="Aptitude test"><Window title="Aptitude test" heading={false} className="sheet test"><Apply /></Window></Desktop>
+}
+
+function Firm() {
+  return <Desktop title="Marlow Corp"><Window title="Marlow Corp" heading={false} className="sheet company"><div className="well"><Company /></div></Window></Desktop>
 }
 
 function About() {
@@ -63,7 +68,7 @@ function Policies() {
   useEffect(() => { serverDoes().then(setDoes, () => setDoes(null)) }, [])
   return (
     <Sheet title="Policies">
-      <p><b>This is a draft.</b> It describes what the game does today, 29 December 2026.</p>
+      <p><b>This is a draft.</b> It describes what the game does today, 2 January 2027.</p>
       <h2>What is saved on the server</h2>
       <ul>
         <li>Your employee number and password. The game makes up both. The password is saved as it is, which is one reason why you can't choose your own.</li>
@@ -76,6 +81,7 @@ function Policies() {
       <ul>
         <li>That you are logged in, that the old computer is switched on, whether the assistant is quiet, the music volume, a starting slip you haven't used yet, and, until you close the tab, mails you haven't sent and rooms you marked. There are no cookies.</li>
         <li>Your answers in the aptitude test. They are never sent to the server. You can delete them on the first page of the test.</li>
+        <li>On which day you first opened the company's page, and how many tests you had taken by then. It is never sent to the server either.</li>
       </ul>
       <h2>What the game doesn't do</h2>
       <ul>

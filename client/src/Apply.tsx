@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { own, photoOf, QUESTIONS, result, ROOM_LIMIT, tidyRoom, type Answers, type Applied } from '../../shared/apply.ts'
 
-const DONE = 'marlow-applied', NOW = 'marlow-applying'
-const read = <T,>(store: Storage, key: string): T | null => { try { return JSON.parse(store.getItem(key)!) as T | null } catch { return null } }
+export const DONE = 'marlow-applied'
+const NOW = 'marlow-applying'
+export const read = <T,>(store: Storage, key: string): T | null => { try { return JSON.parse(store.getItem(key)!) as T | null } catch { return null } }
 
 /** `before` stays as it was when the test began: finishing it doesn't change the letter. */
 /** A double click is one answer, not two. In milliseconds. */

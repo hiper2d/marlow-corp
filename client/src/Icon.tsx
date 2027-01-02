@@ -106,6 +106,23 @@ kkkkkkkkkkkkkkkk
 ..kwwwwwwwwwwk..
 ..kkkkkkkkkkkk..
 ................`,
+  building: `
+................
+..kkkkkkkkkkkk..
+..kggggggggggk..
+..kgbbgbbgyygk..
+..kgbbgbbgyygk..
+..kggggggggggk..
+..kgbbgbbgbbgk..
+..kgbbgbbgbbgk..
+..kggggggggggk..
+..kgbbgbbgbbgk..
+..kgbbgbbgbbgk..
+..kggggggggggk..
+..kggggkkggggk..
+..kggggkkggggk..
+.kkkkkkkkkkkkkk.
+................`,
   test: `
 .....kkkkkk.....
 ..kkkkllllkkkk..

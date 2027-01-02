@@ -17,6 +17,14 @@ A link in the menu, ten questions, about three minutes, no login. Nobody fails i
 - The guest writes one sentence, and four clicks later has to say which sentence was theirs.
 - All answers stay on the device, and the first page says so. They can be deleted there. That promise is also why they don't turn up in the game.
 
+## Before the game: the company's page
+
+An icon in the menu, one page, in character: what the company does, a photo of the staff, one open position, a button to the test. It looks like a letter and not like About, Rules and Policies, and its first line says that it is part of the game.
+
+- Whoever comes back on another day, or after a test, finds one person fewer in the photo, and a gap. The text stays the same. Nothing mentions it, and it stays that way.
+- The device remembers the first visit for that. The server knows nothing.
+- No names, and no face from the badges: both versions begin at this menu, and they have different people.
+
 ## Days
 
 - Nine workdays can be played. Day 10, the last one, is not built.
